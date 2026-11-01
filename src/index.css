@@ -234,10 +234,16 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* One stray wide element (a long formula, a 5-column table, a code sample)
+       must not turn the whole page into a sideways scroller on a phone.
+       `clip` rather than `hidden`: hidden makes the element a scroll container,
+       which silently breaks `position: sticky` on the header inside it. */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     text-rendering: optimizeLegibility;

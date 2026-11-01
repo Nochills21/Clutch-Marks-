@@ -121,7 +121,20 @@ async function main() {
     totalRows += rows.length;
   };
 
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // retired-key: intentional — this file names the retired credential only to refuse it.
+  // Ignored on purpose. A SUPABASE_SERVICE_ROLE_KEY in the environment can only be a
+  // legacy JWT now: legacy keys were disabled 2026-10-30 and PostgREST answers
+  // 401 "Legacy API keys are disabled", while the modern secret key returned by the
+  // Management API is masked (401 "Invalid API key"). The SQL path below is therefore the
+  // working one, not a fallback. The REST branch is kept for the day a usable secret key
+  // exists again — until then it must not be selected by a stale env var, or the nightly
+  // content snapshot fails silently with a 401 nobody can read.
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.warn(
+      "[backup-content] ignoring SUPABASE_SERVICE_ROLE_KEY: it is a retired legacy key. Using the Management API.",
+    );
+  }
+  const serviceKey = undefined;
   if (serviceKey) {
     // REST with the service role: paged so a large table is not truncated.
     const base = process.env.SUPABASE_URL || `https://${PROJECT_REF}.supabase.co`;

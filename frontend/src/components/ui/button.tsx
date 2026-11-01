@@ -17,10 +17,14 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
+        // Phones first. At the old sizes the default button was 40px, the small one
+        // 36px and an icon button 40px square — all under the 44px a thumb needs, on
+        // the controls a student taps most. The desktop sizes return at md, so dense
+        // admin tables do not get taller on a wide screen.
+        default: "h-11 px-4 py-2 md:h-10",
+        sm: "h-10 rounded-md px-3 md:h-9",
         lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        icon: "h-11 w-11 md:h-10 md:w-10",
       },
     },
     defaultVariants: {

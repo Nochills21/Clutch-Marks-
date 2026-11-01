@@ -33,10 +33,16 @@ loadEnv();
 const DRY_RUN = process.argv.includes("--dry-run");
 
 const URL_ = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
+// retired-key: intentional — this file names the retired credential only to refuse it.
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!URL_ || !KEY) {
   if (!DRY_RUN) {
-    console.error("Missing SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY in .env (service role required for uploads).");
+    console.error(
+      "Storage uploads need a service-role credential, and none can be obtained for this project any more:\n" +
+        "the legacy service_role JWT is disabled (401 \"Legacy API keys are disabled\") and the modern\n" +
+        "secret key returned by the Management API is masked (401 \"Invalid API key\"). Run with\n" +
+        "--dry-run to validate the manifest without uploading.",
+    );
     process.exit(1);
   }
   console.warn("(no service key found — dry run only)");

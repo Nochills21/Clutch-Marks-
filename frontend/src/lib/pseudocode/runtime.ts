@@ -980,6 +980,10 @@ class Interpreter {
       }
       return value;
     };
+    // The board's numbers are digits, a sign and at most one decimal point. The
+    // JavaScript grammar is wider — Number("0x10") is 16 and Number("1e3") is 1000 —
+    // so STR_TO_NUM and IS_NUM read through this and not through Number().
+    const NUMERIC = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
 
     switch (name) {
       case "length": {
@@ -1032,8 +1036,7 @@ class Interpreter {
       case "str_to_num": {
         arity(1, 'STR_TO_NUM("42") is 42.');
         const raw = text(args()[0], "STR_TO_NUM's argument").trim();
-        const parsed = Number(raw);
-        if (raw === "" || Number.isNaN(parsed)) {
+        if (!NUMERIC.test(raw)) {
           throw new PseudocodeError(
             `STR_TO_NUM("${raw}") is not a number`,
             expr.line,
@@ -1041,12 +1044,12 @@ class Interpreter {
             "Check the text contains only digits, a sign and at most one decimal point.",
           );
         }
-        return parsed;
+        return Number(raw);
       }
       case "is_num": {
         arity(1, 'IS_NUM("42") is TRUE.');
         const raw = args()[0];
-        return typeof raw === "string" ? raw.trim() !== "" && !Number.isNaN(Number(raw)) : typeof raw === "number";
+        return typeof raw === "string" ? NUMERIC.test(raw.trim()) : typeof raw === "number";
       }
       case "int": {
         arity(1, "INT(3.9) is 3 — it truncates toward zero.");
@@ -1058,13 +1061,15 @@ class Interpreter {
           throw new PseudocodeError("ROUND takes 1 or 2 arguments", expr.line, 1, "ROUND(3.14159, 2) is 3.14.");
         }
         const places = values.length === 2 ? this.toInteger(values[1], expr.line, "ROUND's places") : 0;
-        const factor = 10 ** places;
         const value = this.toNumber(values[0], expr.line, "ROUND");
-        // Half away from zero, which is what an examiner's mark scheme means by
-        // "round to 2 decimal places" — not banker's rounding.
-        const scaled = Math.abs(value) * factor;
-        const rounded = Math.round(scaled + Number.EPSILON);
-        return (Math.sign(value) * rounded) / factor;
+        // Half away from zero, scaled on the decimal the student wrote rather than
+        // on the binary value: 2.675 * 100 is 267.49999999999997 in floats, so
+        // multiplying first returned 2.67 where a mark scheme says 2.68. Shifting
+        // the exponent through the string form ("2.675" -> "2.675e2") is exact.
+        const shifted = Number(`${value}e${places}`);
+        if (!Number.isFinite(shifted)) return value;
+        const magnitude = Math.round(Math.abs(shifted));
+        return (value < 0 ? -1 : 1) * Number(`${magnitude}e${-places}`);
       }
       case "abs": {
         arity(1, "ABS(-3) is 3.");
