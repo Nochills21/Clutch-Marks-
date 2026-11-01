@@ -1,5 +1,38 @@
 [
  {
+  "id": "0042bfdb-015d-4d75-a3bb-019230fad794",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "title": "Number",
+  "content": "\n<h2>Number</h2>\n<h3>Fractions, decimals and percentages</h3>\n<p>They are three ways to write the same quantity. Convert by dividing (fraction to decimal), multiplying by 100 (decimal to percentage), and reversing.</p>\n<ul>\n<li>Percentage change = change ÷ original × 100.</li>\n<li>Repeated change: multiply by the multiplier each time — a 20% rise is × 1.2, a 15% fall is × 0.85.</li>\n<li>Reverse percentages: if a price after 20% off is £64, the original is 64 ÷ 0.8, not 64 × 1.2.</li>\n</ul>\n<h3>Standard form</h3>\n<p>A × 10<sup>n</sup> with 1 ≤ A &lt; 10. Multiply by adding indices, divide by subtracting, and adjust if A leaves the range.</p>\n<h3>Surds and indices</h3>\n<p>√2 is exact; 1.414 is not. Rationalise a denominator by multiplying by the conjugate: 1/√2 = √2/2.</p>\n<h3>Ratio, proportion and bounds</h3>\n<p>Share in a ratio by adding the parts to find one part. For bounds, halve the degree of accuracy: a length of 8 cm to the nearest cm lies in 7.5 ≤ x &lt; 8.5.</p>\n<h3>Exam trap</h3>\n<p>\"Increase £240 by 15%\" is 240 × 1.15. Adding 15% of 240 and then 15% again later is a different total — compound change is multiplicative.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:50.402767+00",
+  "updated_at": "2026-11-01 08:40:50.402767+00",
+  "zoom_url": null
+ },
+ {
+  "id": "02da4d32-0112-4dfc-b39b-980ef20d6e90",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "title": "Computer systems",
+  "content": "\n<h2>Computer systems</h2>\n<h3>The CPU</h3>\n<p>The processor runs the <strong>fetch–decode–execute</strong> cycle:</p>\n<ol>\n<li>Fetch the next instruction from memory, addressed by the program counter.</li>\n<li>Decode it into operations the control unit understands.</li>\n<li>Execute it in the ALU (arithmetic/logic) or move data.</li>\n</ol>\n<p>Performance improves with clock speed, more cores, and more cache. Cores let work run in parallel only when the task can be split.</p>\n<h3>Memory and storage</h3>\n<ul>\n<li><strong>RAM</strong> — volatile working memory holding the running program and data.</li>\n<li><strong>ROM</strong> — non-volatile, holds the start-up instructions.</li>\n<li><strong>Cache</strong> — small, very fast memory close to the CPU.</li>\n<li><strong>Secondary storage</strong> — magnetic (large, cheap), solid state (fast, no moving parts), optical (cheap, slow).</li>\n</ul>\n<h3>Embedded systems</h3>\n<p>A computer built into a device to do one job (washing machine, car engine). Cheap, dedicated, usually no general interface.</p>\n<h3>Exam trap</h3>\n<p>More RAM does not make a CPU faster; it lets more programs be held open. Speed comes from clock speed, cores and cache.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:45.086938+00",
+  "updated_at": "2026-11-01 08:40:45.086938+00",
+  "zoom_url": null
+ },
+ {
+  "id": "05aa39f3-8b33-4be5-98f4-2471c08e7f12",
+  "topic_id": "ad5bc1b3-2a42-4821-90dc-3aee2ef25285",
+  "title": "Organisation: cells to organ systems",
+  "content": "\n<h2>Organisation: cells to organ systems</h2>\n<p>Living things are organised at increasing levels of size. Each level is built from the one below it, and the exam asks you to say <em>which</em> level a structure belongs to.</p>\n<h3>The hierarchy</h3>\n<ul>\n<li><strong>Cell</strong> — the smallest unit that can carry out all the processes of life: cytoplasm, cell membrane, nucleus, mitochondria, ribosomes.</li>\n<li><strong>Tissue</strong> — a group of similar cells doing one job (muscle tissue, xylem).</li>\n<li><strong>Organ</strong> — several tissues working together (heart, leaf, stomach).</li>\n<li><strong>Organ system</strong> — organs cooperating on one function (circulatory, digestive, gas exchange).</li>\n<li><strong>Organism</strong> — all the systems together.</li>\n</ul>\n<h3>Plant and animal differences</h3>\n<p>Plant cells additionally have a cell wall of cellulose, a permanent vacuole and chloroplasts. Animal cells have none of these, but both have a nucleus and mitochondria.</p>\n<h3>Surface area to volume</h3>\n<p>As an organism gets larger its volume grows faster than its surface area. A single cell can exchange gases across its surface; a large animal cannot, which is why it needs lungs, gills and a circulatory system. Any question asking \"why does this organism need a transport system?\" is asking for this ratio.</p>\n<h3>Exam trap</h3>\n<p>\"A group of similar cells\" is a tissue, not an organ. Read the wording: <em>similar cells</em> means one type, so it cannot be an organ (which needs several tissues).</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:24.578884+00",
+  "updated_at": "2026-11-01 08:40:24.578884+00",
+  "zoom_url": null
+ },
+ {
   "id": "07ae256d-f9ba-47c4-a70d-a65469f635de",
   "topic_id": "ce670b3a-a111-4f36-bf7e-7dc86ce1ff0b",
   "title": "Scatter Diagrams and Correlation",
@@ -11,6 +44,17 @@
   "zoom_url": null
  },
  {
+  "id": "07e79062-edf4-4918-b4bc-6ff766806a72",
+  "topic_id": "46504379-8215-4510-9f2f-ef14806b7c70",
+  "title": "Structure, bonding and properties",
+  "content": "\n<h2>Structure, bonding and properties of matter</h2>\n<p>The properties of a substance follow from how its particles are held together. Three bonding types cover almost every question.</p>\n<h3>Ionic bonding</h3>\n<p>A metal transfers electrons to a non-metal, producing oppositely charged ions. The structure is a <strong>giant ionic lattice</strong>. Consequences: high melting point, conducts when molten or dissolved (ions free to move), does not conduct when solid.</p>\n<h3>Covalent bonding</h3>\n<p>Non-metals share electron pairs. Simple molecular substances (water, carbon dioxide) have <strong>weak forces between molecules</strong>, so low melting points; they do not conduct because there are no free ions or electrons. Giant covalent substances (diamond, graphite, silicon dioxide) have high melting points.</p>\n<ul>\n<li><strong>Diamond:</strong> each carbon bonded to four others, very hard.</li>\n<li><strong>Graphite:</strong> layers of hexagons, each carbon bonded to three, one delocalised electron per atom — conducts and is slippery.</li>\n<li><strong>Graphene and fullerenes:</strong> one layer, and cage structures.</li>\n</ul>\n<h3>Metallic bonding</h3>\n<p>A lattice of positive ions in a sea of delocalised electrons: conducts, is malleable, and has a melting point that rises with stronger attraction.</p>\n<h3>Exam trap</h3>\n<p>Simple molecular substances are held together by weak <em>intermolecular</em> forces, but the covalent bonds inside each molecule are strong. Melting breaks the weak forces, not the bonds.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:32.139226+00",
+  "updated_at": "2026-11-01 08:40:32.139226+00",
+  "zoom_url": null
+ },
+ {
   "id": "07fdde01-8178-4a29-acec-3a8d65cc6b21",
   "topic_id": "3aef5c79-5146-499d-b4ce-b7118005ffe7",
   "title": "Hardware & Architecture",
@@ -19,6 +63,17 @@
   "sort_order": 1,
   "created_at": "2026-09-18 14:12:57.300134+00",
   "updated_at": "2026-09-19 06:22:35.295127+00",
+  "zoom_url": null
+ },
+ {
+  "id": "08b97d1e-ef3f-4e70-bddd-a77b9517abd7",
+  "topic_id": "5ddc6faa-51ff-4097-83ba-8cb135557028",
+  "title": "Nuclear physics",
+  "content": "\n<h2>Nuclear physics</h2>\n<h3>The atom</h3>\n<p>A nucleus of protons and neutrons, with electrons orbiting. Atomic number = protons; mass number = protons + neutrons. Isotopes have the same protons and different neutrons, so the same chemistry but different nuclear stability.</p>\n<h3>Radioactive decay</h3>\n<p>An unstable nucleus emits radiation to become more stable. It is random: you cannot predict which nucleus decays or when.</p>\n<ul>\n<li><strong>Alpha</strong> — a helium nucleus (2 protons, 2 neutrons). Highly ionising, stopped by paper, range a few cm in air.</li>\n<li><strong>Beta</strong> — an electron from the nucleus, with an antineutrino; a neutron becomes a proton. Moderately ionising, stopped by a few mm of aluminium.</li>\n<li><strong>Gamma</strong> — electromagnetic radiation. Weakly ionising, only reduced by thick lead.</li>\n</ul>\n<h3>Half-life</h3>\n<p>The time for half the nuclei to decay. After one half-life half remains, after two a quarter. Half-life never reaches zero, and activity is measured in becquerels (decays per second).</p>\n<h3>Fission and fusion</h3>\n<p>Fission splits a large nucleus (uranium-235) releasing energy and neutrons, which can sustain a chain reaction. Fusion joins light nuclei (hydrogen to helium) and releases more energy per kilogram, but needs extreme temperature — the reason it is not yet a power source.</p>\n<h3>Exam trap</h3>\n<p>Alpha is the least penetrating because it deposits its energy quickly — that also makes it the most dangerous if inhaled.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:41:01.528543+00",
+  "updated_at": "2026-11-01 08:41:01.528543+00",
   "zoom_url": null
  },
  {
@@ -74,6 +129,17 @@
   "sort_order": 1,
   "created_at": "2026-08-22 14:07:12.083304+00",
   "updated_at": "2026-10-26 06:32:01.776078+00",
+  "zoom_url": null
+ },
+ {
+  "id": "13fc398e-9ce7-4a11-bb88-e46ffb36aca3",
+  "topic_id": "81ecc571-f908-4a48-ad91-06046fa1b34a",
+  "title": "Organic chemistry",
+  "content": "\n<h2>Organic chemistry</h2>\n<p>Organic compounds contain carbon; hydrocarbons contain only hydrogen and carbon.</p>\n<h3>Families</h3>\n<ul>\n<li><strong>Alkanes</strong> (methane, ethane, propane, butane) — single bonds, saturated, general formula C<sub>n</sub>H<sub>2n+2</sub>. React by burning and with halogens in substitution.</li>\n<li><strong>Alkenes</strong> (ethene, propene) — one double bond, unsaturated, C<sub>n</sub>H<sub>2n</sub>. Decolourise bromine water (orange to colourless) — the test for unsaturation.</li>\n<li><strong>Alcohols</strong> — the -OH group; ethane → ethanol; burn, dissolve in water, can be oxidised.</li>\n<li><strong>Carboxylic acids</strong> — the -COOH group; react like weak acids to form salts.</li>\n</ul>\n<h3>Combustion</h3>\n<p>Complete combustion gives carbon dioxide and water. Incomplete combustion gives carbon monoxide (toxic) and carbon — which is why a blocked flue can kill.</p>\n<h3>Cracking and polymers</h3>\n<p>Cracking breaks long-chain alkanes into shorter, more useful alkanes plus an alkene. Addition polymerisation joins alkene monomers; the polymer's repeat unit has the double bond opened.</p>\n<h3>Exam trap</h3>\n<p>The monomers of a nylon or protein are joined by condensation (losing water), while poly(ethene) is an addition polymer with nothing lost. Read which one the question is describing.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:40.824403+00",
+  "updated_at": "2026-11-01 08:40:40.824403+00",
   "zoom_url": null
  },
  {
@@ -440,6 +506,28 @@
   "zoom_url": null
  },
  {
+  "id": "40ee88d8-f9d3-48bf-856e-1ecf84c51906",
+  "topic_id": "c734d063-1522-483b-8e98-2a760aa45833",
+  "title": "Chemical analysis",
+  "content": "\n<h2>Chemical analysis</h2>\n<p>Analysis answers two questions: is a substance pure, and what is in a mixture?</p>\n<h3>Purity</h3>\n<p>A pure substance melts and boils at one exact temperature. An impurity lowers the melting point and widens the range, and raises the boiling point.</p>\n<h3>Tests for gases</h3>\n<ul>\n<li><strong>Hydrogen</strong> — lit splint pops.</li>\n<li><strong>Oxygen</strong> — glowing splint relights.</li>\n<li><strong>Carbon dioxide</strong> — turns limewater milky.</li>\n<li><strong>Chlorine</strong> — bleaches damp litmus.</li>\n</ul>\n<h3>Flame tests (cations)</h3>\n<p>Lithium crimson, sodium yellow, potassium lilac, calcium orange-red, copper green.</p>\n<h3>Chromatography</h3>\n<p>Separates dissolved colourings by how far each travels up the paper. The <strong>R<sub>f</sub></strong> value = distance moved by the spot ÷ distance moved by the solvent. R<sub>f</sub> is constant for a substance under the same conditions — that is how you identify it.</p>\n<h3>Exam trap</h3>\n<p>A mixture is not impure in the chemistry sense. A formulation (a paint, a medicine) is a deliberate mixture and often needs no separation at all.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:34.3912+00",
+  "updated_at": "2026-11-01 08:40:34.3912+00",
+  "zoom_url": null
+ },
+ {
+  "id": "41967037-74cb-417d-a0ec-01a49bf8878e",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "title": "Statistics and probability",
+  "content": "\n<h2>Statistics and probability</h2>\n<h3>Averages</h3>\n<ul>\n<li><strong>Mean</strong> — total ÷ count; affected by outliers.</li>\n<li><strong>Median</strong> — the middle value once ordered; robust to outliers.</li>\n<li><strong>Mode</strong> — the most common value; the only one usable for categories.</li>\n<li><strong>Range</strong> — a measure of spread, not an average.</li>\n</ul>\n<p>For grouped data, use the midpoint of each class to estimate the mean. Cumulative frequency gives the median and quartiles from a curve; the interquartile range is a spread that ignores the extremes.</p>\n<h3>Charts</h3>\n<p>Bar charts for categories, histograms for continuous data (frequency density = frequency ÷ class width), scatter graphs for two variables with a line of best fit and a description of correlation.</p>\n<h3>Probability</h3>\n<p>Probability = favourable outcomes ÷ all equally likely outcomes, always between 0 and 1. The probabilities of all outcomes sum to 1.</p>\n<ul>\n<li>Independent events: multiply (P(A and B) = P(A) × P(B)).</li>\n<li>Mutually exclusive events: add (P(A or B) = P(A) + P(B)).</li>\n<li>Tree diagrams multiply along a branch and add between branches.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>\"At least one\" is usually easiest as 1 − P(none). Do not add probabilities of events that can happen together without subtracting the overlap.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:53.549825+00",
+  "updated_at": "2026-11-01 08:40:53.549825+00",
+  "zoom_url": null
+ },
+ {
   "id": "435ea01f-996d-4c6c-a598-f760b331ea21",
   "topic_id": "d2429c9a-82ec-4a86-8bdc-a119666cecef",
   "title": "Functions",
@@ -528,6 +616,17 @@
   "zoom_url": null
  },
  {
+  "id": "4aa50d7f-a32a-441d-9b7d-4b2196e8b423",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "title": "Algorithms",
+  "content": "\n<h2>Algorithms</h2>\n<p>An algorithm is a sequence of steps that solves a problem. Computational thinking is how you get there:</p>\n<ul>\n<li><strong>Decomposition</strong> — break the problem into smaller problems you know how to solve.</li>\n<li><strong>Abstraction</strong> — remove detail that does not matter to the solution.</li>\n<li><strong>Pattern recognition</strong> — spot the part that repeats.</li>\n</ul>\n<h3>Representing an algorithm</h3>\n<p>Pseudocode or a flowchart. Both must be unambiguous, finite, and have definable inputs and outputs.</p>\n<h3>Searching</h3>\n<ul>\n<li><strong>Linear search</strong> — check each item in turn. Works on unsorted data; slow on large lists.</li>\n<li><strong>Binary search</strong> — repeatedly halve a <em>sorted</em> list. Much faster, but the data must be sorted first.</li>\n</ul>\n<h3>Sorting</h3>\n<ul>\n<li><strong>Bubble sort</strong> — compare neighbours and swap; repeat until no swaps.</li>\n<li><strong>Merge sort</strong> — split until single items, then merge in order.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>Binary search on unsorted data is not \"wrong results\" — it is undefined, and the mark is lost. State the precondition.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:42.026231+00",
+  "updated_at": "2026-11-01 08:40:42.026231+00",
+  "zoom_url": null
+ },
+ {
   "id": "4c2b6995-025a-4430-8b44-3c3d8575fb57",
   "topic_id": "22663ac7-9e0c-49ca-8225-76616bce8aa1",
   "title": "Characteristics and Classification of Living Organisms",
@@ -572,6 +671,17 @@
   "zoom_url": null
  },
  {
+  "id": "51f75b62-6c09-4e3c-b8a7-eb11b6da35c8",
+  "topic_id": "049a241b-af94-4f3f-ab03-d55260b5fe3b",
+  "title": "Generating, distributing and using electricity",
+  "content": "\n<h2>Generating, distributing and using electricity</h2>\n<h3>AC and DC</h3>\n<p>Direct current flows one way (batteries). Alternating current reverses direction (mains, 50 Hz in the UK) — the reason mains can be transformed.</p>\n<h3>Generators</h3>\n<p>Coil rotating in a magnetic field induces a voltage; slip rings give AC, a split-ring commutator gives DC. The output depends on the number of turns, the strength of the field and the speed of rotation.</p>\n<h3>Transformers</h3>\n<p>Change voltage by electromagnetic induction between two coils. For an ideal transformer V<sub>p</sub>/V<sub>s</sub> = N<sub>p</sub>/N<sub>s</sub>, and V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub> — a step-up in voltage is a step-down in current, so the power is unchanged.</p>\n<h3>The National Grid</h3>\n<p>Transmits at very high voltage because for a given power, higher voltage means lower current, and the heat lost in cables is I<sup>2</sup>R. Step-up transformers at the power station, step-down near homes.</p>\n<h3>Household electricity</h3>\n<ul>\n<li>Live (brown), neutral (blue), earth (green/yellow). The earth is a safety connection to the case.</li>\n<li>Fuse or circuit breaker melts/trips when current is too high, disconnecting the live wire.</li>\n<li>Metal cases must be earthed; double-insulated appliances need no earth.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>A fuse protects by breaking the <em>live</em> wire. Fitting it in the neutral leaves the appliance live even when the fuse has blown.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:41:00.165574+00",
+  "updated_at": "2026-11-01 08:41:00.165574+00",
+  "zoom_url": null
+ },
+ {
   "id": "525747d5-08cc-430d-ab13-40fa5936390f",
   "topic_id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
   "title": "Nuclear Physics",
@@ -580,6 +690,17 @@
   "sort_order": 1,
   "created_at": "2026-09-20 18:42:29.243009+00",
   "updated_at": "2026-10-26 07:51:36.594396+00",
+  "zoom_url": null
+ },
+ {
+  "id": "5300b9c2-7750-4ad7-ae03-cb66ea42d14d",
+  "topic_id": "7b80c6e6-d761-4ea0-bd86-14f4f39f5b5d",
+  "title": "Atomic structure and the periodic table",
+  "content": "\n<h2>Atomic structure and the periodic table</h2>\n<p>An atom is a nucleus of protons and neutrons surrounded by electrons.</p>\n<h3>The three particles</h3>\n<ul>\n<li><strong>Proton</strong> — relative mass 1, charge +1, in the nucleus.</li>\n<li><strong>Neutron</strong> — relative mass 1, charge 0, in the nucleus.</li>\n<li><strong>Electron</strong> — negligible mass, charge -1, in shells around the nucleus.</li>\n</ul>\n<p><strong>Atomic number</strong> = number of protons. <strong>Mass number</strong> = protons + neutrons. Atoms of the same element always have the same atomic number.</p>\n<h3>Isotopes</h3>\n<p>Isotopes have the same protons but different neutrons, so they have the same chemical properties and different masses. Relative atomic mass is a weighted mean of the isotopes, which is why chlorine is 35.5.</p>\n<h3>The periodic table</h3>\n<p>Elements are ordered by atomic number. A <strong>group</strong> is a vertical column (same number of outer electrons, so similar reactions); a <strong>period</strong> is a horizontal row (outer shell fills across it).</p>\n<h3>Exam trap</h3>\n<p>Electrons fill shells 2, 8, 8. Group 1 has one outer electron, group 7 has seven, group 0 has a full outer shell. Answer \"why is potassium more reactive than sodium?\" with \"the outer electron is further from the nucleus and lost more easily\".</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:31.156487+00",
+  "updated_at": "2026-11-01 08:40:31.156487+00",
   "zoom_url": null
  },
  {
@@ -638,6 +759,17 @@
   "zoom_url": null
  },
  {
+  "id": "5d9f33d0-6b50-479f-9ad4-b7c97b112afe",
+  "topic_id": "590fde94-26ee-4a63-a87b-1f2bcc3d00a4",
+  "title": "Quantitative chemistry",
+  "content": "\n<h2>Quantitative chemistry</h2>\n<p>Three relationships carry almost every calculation on the paper.</p>\n<h3>Amount of substance</h3>\n<p><strong>moles = mass ÷ Mr</strong>. The Mr (relative formula mass) is the sum of the relative atomic masses in the formula. One mole of any substance contains 6.02 × 10<sup>23</sup> particles, and has a mass in grams equal to its Mr.</p>\n<h3>Concentration</h3>\n<p><strong>concentration = moles ÷ volume</strong> (volume in dm<sup>3</sup>). Because 1 dm<sup>3</sup> = 1000 cm<sup>3</sup>, divide cm<sup>3</sup> by 1000 first. In g/dm<sup>3</sup>, use mass instead of moles.</p>\n<h3>Reacting masses</h3>\n<ol>\n<li>Write the balanced equation.</li>\n<li>Convert the known mass to moles.</li>\n<li>Use the ratio from the equation.</li>\n<li>Convert back to mass or volume.</li>\n</ol>\n<h3>Yield and economy</h3>\n<ul>\n<li><strong>Percentage yield</strong> = actual ÷ theoretical × 100. It is below 100 because reactions are reversible or incomplete, some product is lost in handling, or side reactions occur.</li>\n<li><strong>Atom economy</strong> = Mr of desired product ÷ total Mr of reactants × 100. It measures useful atoms, not the amount made.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>Atom economy and yield are different questions. Yield asks \"how much did I get\"; atom economy asks \"how much of what reacted became what I wanted\".</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:36.524706+00",
+  "updated_at": "2026-11-01 08:40:36.524706+00",
+  "zoom_url": null
+ },
+ {
   "id": "60b3ef8c-f51b-4e2d-a480-870f37ba35dd",
   "topic_id": "35f68612-7b75-4b25-be1a-76da65c19f92",
   "title": "Congruence and Similarity",
@@ -646,6 +778,17 @@
   "sort_order": 1,
   "created_at": "2026-08-22 14:11:17.107163+00",
   "updated_at": "2026-10-26 06:32:01.776078+00",
+  "zoom_url": null
+ },
+ {
+  "id": "61fe60cb-4008-4103-97b3-6fe0fd38392a",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "title": "Web page design",
+  "content": "\n<h2>Web page design</h2>\n<h3>Structure versus presentation</h3>\n<p>HTML describes what things are (a heading, a list, a paragraph); CSS describes how they look. Keeping them apart means the same page can be restyled and read by screen readers.</p>\n<h3>The skeleton</h3>\n<pre><code>&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;&lt;title&gt;Page title&lt;/title&gt;&lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;One main heading&lt;/h1&gt;\n    &lt;p&gt;A paragraph.&lt;/p&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</code></pre>\n<h3>Semantic elements</h3>\n<p><code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code> say what a region is for. They help search engines and assistive technology far more than a <code>div</code> can.</p>\n<h3>Accessibility and responsiveness</h3>\n<ul>\n<li>Every image needs meaningful <code>alt</code> text.</li>\n<li>Contrast must be readable; text cannot rely on colour alone.</li>\n<li>Use relative units and a viewport meta tag so the layout adapts to phones.</li>\n<li>Labels must be tied to inputs, and every control reachable by keyboard.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>One <code>h1</code> per page, then <code>h2</code> for sections. Jumping from <code>h1</code> to <code>h4</code> because it looks better is a heading-order error — change the CSS, not the level.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:49.414667+00",
+  "updated_at": "2026-11-01 08:40:49.414667+00",
   "zoom_url": null
  },
  {
@@ -858,6 +1001,28 @@
   "zoom_url": null
  },
  {
+  "id": "76ed2a06-5c2f-4e60-a108-2466b8b7b0db",
+  "topic_id": "ed6c6121-ec7d-4d03-8a0b-90a72e0e3492",
+  "title": "Energy changes",
+  "content": "\n<h2>Energy changes</h2>\n<h3>Exothermic and endothermic</h3>\n<ul>\n<li><strong>Exothermic</strong> — releases energy to the surroundings, temperature rises (combustion, neutralisation, oxidation).</li>\n<li><strong>Endothermic</strong> — takes energy in, temperature falls (thermal decomposition, photosynthesis, dissolving ammonium nitrate).</li>\n</ul>\n<h3>Reaction profiles</h3>\n<p>Reactants rise to a <strong>peak</strong> — the activation energy — then fall to the products. If the products sit lower than the reactants, the reaction is exothermic and the difference is the energy released. A catalyst lowers the peak; it does not change the products or the energy difference.</p>\n<h3>Bond energies</h3>\n<p>Breaking bonds takes energy in; forming bonds releases it.</p>\n<p>Energy change ≈ (energy to break the bonds in the reactants) − (energy released forming the bonds in the products). A net negative value means exothermic.</p>\n<h3>Practical</h3>\n<p>Measure temperature change of a known mass of water, then use q = mcΔT (4.2 J per gram per °C). Simple calorimetry loses heat, so the measured value is lower than the calculated one — say so if asked.</p>\n<h3>Exam trap</h3>\n<p>\"Energy released\" is not the same as \"activation energy\". Placement on the diagram matters: activation energy is left-to-right up to the peak.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:39.78582+00",
+  "updated_at": "2026-11-01 08:40:39.78582+00",
+  "zoom_url": null
+ },
+ {
+  "id": "78101541-f521-4c87-9be9-60990e6304d6",
+  "topic_id": "958b2c29-3f0b-4852-b000-5b9d3b457708",
+  "title": "Acids, bases and salts",
+  "content": "\n<h2>Acids, bases and salts</h2>\n<p>An acid releases hydrogen ions (H<sup>+</sup>) in water. A base neutralises an acid to form water. An alkali is a soluble base that releases hydroxide ions (OH<sup>-</sup>).</p>\n<h3>pH and strength</h3>\n<p>pH 0–3 strong acid, 4–6 weak acid, 7 neutral, 8–11 weak alkali, 12–14 strong alkali. <strong>Strength</strong> is how fully the acid ionises (strong acids ionise almost fully); <strong>concentration</strong> is how much acid is dissolved. A dilute strong acid can have a higher pH than a concentrated weak one — the two words are not synonyms.</p>\n<h3>Making salts</h3>\n<ul>\n<li>Metal or metal oxide + acid, then filter and evaporate to crystallise.</li>\n<li>Titration is used when the base is soluble (e.g. sodium chloride).</li>\n<li>Salt name: hydrochloric → chloride, sulfuric → sulfate, nitric → nitrate.</li>\n</ul>\n<h3>Neutralisation</h3>\n<p>Acid + base → salt + water. The ionic form is H<sup>+</sup> + OH<sup>-</sup> → H<sub>2</sub>O. Applications: antacids, treating acidic soil, adjusting industrial waste.</p>\n<h3>Exam trap</h3>\n<p>All alkalis are bases, not all bases are alkalis — insoluble metal oxides and carbonates are bases too.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:35.568342+00",
+  "updated_at": "2026-11-01 08:40:35.568342+00",
+  "zoom_url": null
+ },
+ {
   "id": "788f6af8-f0d1-43d3-b206-7f475e122a92",
   "topic_id": "aaf10859-fd35-43b2-9c10-581ee9ddb33c",
   "title": "Gas Exchange in Humans",
@@ -888,6 +1053,17 @@
   "sort_order": 1,
   "created_at": "2026-10-18 06:26:06.25873+00",
   "updated_at": "2026-10-26 07:57:05.523422+00",
+  "zoom_url": null
+ },
+ {
+  "id": "7ab93040-9884-4317-90f6-a6f30dee70a3",
+  "topic_id": "558c0ed3-c706-4895-84e9-154faf514514",
+  "title": "Particle model of matter",
+  "content": "\n<h2>Particle model of matter</h2>\n<h3>States</h3>\n<ul>\n<li><strong>Solid</strong> — particles closely packed in a fixed pattern, vibrating in place. Fixed shape and volume.</li>\n<li><strong>Liquid</strong> — particles close but able to slide. Fixed volume, takes the shape of the container.</li>\n<li><strong>Gas</strong> — particles far apart moving quickly. Fills the container.</li>\n</ul>\n<p>Melting and boiling break the forces between particles; the particles themselves do not change size.</p>\n<h3>Density</h3>\n<p>Density = mass ÷ volume (ρ = m/V). A solid usually has the highest density because its particles are closest.</p>\n<h3>Internal energy and temperature</h3>\n<p>Internal energy is the total kinetic and potential energy of the particles. Heating increases it. During a change of state the temperature stays constant while energy goes into breaking bonds — that is why a graph has flat sections.</p>\n<h3>Specific heat and latent heat</h3>\n<ul>\n<li>E = mcΔT warms a substance.</li>\n<li>E = mL changes its state, where L is the specific latent heat (fusion for melting, vaporisation for boiling).</li>\n</ul>\n<h3>Gas pressure</h3>\n<p>Pressure comes from particles colliding with the container walls. Heating a fixed volume raises pressure (faster collisions); compressing a gas raises pressure (more frequent collisions).</p>\n<h3>Exam trap</h3>\n<p>\"Heat\" and \"temperature\" are different: a bath of warm water contains more internal energy than a spark, at a much lower temperature.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:57.856742+00",
+  "updated_at": "2026-11-01 08:40:57.856742+00",
   "zoom_url": null
  },
  {
@@ -943,6 +1119,17 @@
   "sort_order": 1,
   "created_at": "2026-09-20 17:50:56.565715+00",
   "updated_at": "2026-10-26 06:47:26.132021+00",
+  "zoom_url": null
+ },
+ {
+  "id": "87b387d0-7aa8-4f06-8ccf-65fb8f58f6c9",
+  "topic_id": "459d6a6f-4159-4536-b41d-f28aa3979c55",
+  "title": "Electricity and magnetism",
+  "content": "\n<h2>Electricity and magnetism</h2>\n<h3>Circuits</h3>\n<p>Current is the rate of flow of charge (I = Q/t). In series, current is the same everywhere and voltage divides; in parallel, voltage is the same across each branch and current divides.</p>\n<p><strong>V = IR</strong> (Ohm's law) holds for a resistor at constant temperature. A filament lamp's resistance rises as it heats, so its I–V graph curves.</p>\n<h3>Power and energy</h3>\n<p>P = VI, and P = I<sup>2</sup>R. Energy transferred = power × time.</p>\n<h3>Magnetism</h3>\n<p>A current-carrying wire has a magnetic field around it; a coil concentrates it into an electromagnet, which can be switched off — the reason it is used in relays, cranes and bells.</p>\n<h3>Motor effect</h3>\n<p>A current-carrying conductor in a magnetic field feels a force (Fleming's left hand rule). A motor uses this with a commutator to keep turning.</p>\n<h3>Induction</h3>\n<p>Moving a magnet near a coil, or changing the current in a nearby coil, induces a voltage. The induced current opposes the change (Lenz's law). A generator is the same principle driven mechanically.</p>\n<h3>Exam trap</h3>\n<p>Ammeters go in series, voltmeters in parallel. Connecting a voltmeter in series gives a nearly-zero current and wrong readings everywhere.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:58.842091+00",
+  "updated_at": "2026-11-01 08:40:58.842091+00",
   "zoom_url": null
  },
  {
@@ -1100,6 +1287,28 @@
   "zoom_url": null
  },
  {
+  "id": "96271c90-3a06-47b7-a150-9a90f87aa111",
+  "topic_id": "81b4a741-373d-404f-b5e2-91a31fb1a1aa",
+  "title": "Inheritance: genes and crosses",
+  "content": "\n<h2>Inheritance: genes and crosses</h2>\n<p>Characteristics pass from parents to offspring through genes, which are lengths of DNA carried on chromosomes.</p>\n<h3>Definitions you must get exactly right</h3>\n<ul>\n<li><strong>Gene</strong> — a section of DNA that codes for a protein, and so for a characteristic.</li>\n<li><strong>Allele</strong> — a version of a gene.</li>\n<li><strong>Genotype</strong> — the alleles present (e.g. Bb). <strong>Phenotype</strong> — the visible characteristic.</li>\n<li><strong>Dominant</strong> — expressed even when only one copy is present. <strong>Recessive</strong> — expressed only when two copies are present.</li>\n<li><strong>Homozygous</strong> — two identical alleles. <strong>Heterozygous</strong> — two different alleles.</li>\n</ul>\n<h3>Punnett squares</h3>\n<p>Cross two heterozygotes Bb x Bb: the offspring are BB, Bb, Bb, bb — a 3:1 ratio of dominant to recessive phenotype. Always write the gametes along the top and side, then fill the four boxes.</p>\n<h3>Sex determination</h3>\n<p>Human females are XX and males XY. The father's gamete determines sex, because the mother can only give X.</p>\n<h3>Exam trap</h3>\n<p>\"Carrier\" means heterozygous with a recessive allele and no visible condition. Do not call a carrier affected.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:29.000767+00",
+  "updated_at": "2026-11-01 08:40:29.000767+00",
+  "zoom_url": null
+ },
+ {
+  "id": "964800ce-f68b-4e44-b0a6-ff4ec86fb4ce",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "title": "Programming",
+  "content": "\n<h2>Programming</h2>\n<h3>The three constructs</h3>\n<ul>\n<li><strong>Sequence</strong> — statements run in order.</li>\n<li><strong>Selection</strong> — IF … THEN … ELSE / CASE decides which statement runs.</li>\n<li><strong>Iteration</strong> — FOR (count-controlled) and WHILE / REPEAT (condition-controlled).</li>\n</ul>\n<h3>Data types and variables</h3>\n<p>INTEGER, REAL, STRING, CHAR, BOOLEAN. A variable holds a value that can change; a constant does not. Choose the type that fits and cannot hold impossible values (a mark cannot be a STRING if you need to total it).</p>\n<h3>Subprograms</h3>\n<p>A procedure does something; a function returns a value. Parameters pass data in. Use a local variable when it only matters inside the subprogram, a global one only when it genuinely must be shared.</p>\n<h3>Validation versus verification</h3>\n<ul>\n<li><strong>Validation</strong> — is the data sensible? Range check, type check, length check, presence check, format check.</li>\n<li><strong>Verification</strong> — is the data what was intended? Double entry, visual check.</li>\n</ul>\n<h3>Testing</h3>\n<p>Test with normal, boundary and erroneous data, and say what you expect. A trace table proves the logic step by step — the exam often asks for one.</p>\n<h3>Exam trap</h3>\n<p>Validation cannot stop deliberate wrong data. It reduces mistakes, it does not guarantee truth.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:42.913286+00",
+  "updated_at": "2026-11-01 08:40:42.913286+00",
+  "zoom_url": null
+ },
+ {
   "id": "968dbd42-7dea-442d-b6ff-3c25b42d9d65",
   "topic_id": "0745f8f9-88a6-4f86-8476-dcaf63ce9d12",
   "title": "Ratio, Rate and Proportion",
@@ -1155,6 +1364,17 @@
   "zoom_url": null
  },
  {
+  "id": "97f1a4d2-e247-485c-937a-e436a0d18129",
+  "topic_id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "title": "Computer networks",
+  "content": "\n<h2>Computer networks</h2>\n<h3>LAN, WAN and the hardware</h3>\n<ul>\n<li><strong>LAN</strong> — one site, owned by the organisation. <strong>WAN</strong> — spans sites, usually over infrastructure the organisation does not own.</li>\n<li>Router connects networks and chooses routes; switch connects devices inside a LAN; NIC connects a device to the medium; WAP provides wireless access.</li>\n</ul>\n<h3>Topologies</h3>\n<p>Star: each device to a central switch — easy to fault-find, but the switch is a single point of failure. Mesh: every node connects to others — resilient, more cabling.</p>\n<h3>Addressing and packets</h3>\n<p>Data is split into packets with a header (source, destination, sequence) and a payload. Packets can take different routes and are reassembled at the destination. IP identifies a device on a network; MAC identifies the hardware.</p>\n<h3>Protocols</h3>\n<p>TCP/IP moves and reassembles data; HTTP/HTTPS fetch web pages; FTP transfers files; SMTP sends and IMAP/POP3 receives mail.</p>\n<h3>Wired and wireless</h3>\n<p>Ethernet is fast and stable but needs cable; Wi-Fi is convenient but affected by walls and interference. Encryption (WPA2/WPA3) protects wireless traffic.</p>\n<h3>Exam trap</h3>\n<p>\"The internet is the web\" is wrong: the internet is the network, the web is one service running on it.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:46.168888+00",
+  "updated_at": "2026-11-01 08:40:46.168888+00",
+  "zoom_url": null
+ },
+ {
   "id": "9811355f-158e-40bd-830d-b837f237dde3",
   "topic_id": "4a4ae03f-b502-41f7-8136-209e2a811174",
   "title": "Complex Numbers",
@@ -1177,6 +1397,17 @@
   "zoom_url": null
  },
  {
+  "id": "9964fbfb-fbec-48bf-bc18-05e553187a94",
+  "topic_id": "5b7a1a5b-74d3-4fae-8da5-7b977a3b1f3c",
+  "title": "Trends within the periodic table",
+  "content": "\n<h2>Trends within the periodic table</h2>\n<h3>Group 1 — alkali metals</h3>\n<p>Soft, low density, relatively low melting points, one outer electron, reactivity <strong>increases down the group</strong> because the outer electron is further from the nucleus and lost more easily.</p>\n<ul>\n<li>React with water producing hydrogen: 2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>.</li>\n<li>Form white salts and dissolve in water.</li>\n</ul>\n<h3>Group 7 — halogens</h3>\n<p>Diatomic, reactivity <strong>decreases down the group</strong>; colour darkens; melting point rises. A halogen higher in the group displaces one lower from its salt solution — that is the test for relative reactivity.</p>\n<h3>Group 0 — noble gases</h3>\n<p>Full outer electron shell, so very unreactive. Used where a non-reacting atmosphere is needed (argon in welding, helium in balloons, neon in signs).</p>\n<h3>Transition metals</h3>\n<p>In the central block: less reactive, high density and melting point, useful as catalysts, and they form coloured compounds with variable valency.</p>\n<h3>Exam trap</h3>\n<p>Vigour of reaction with water is not the same as \"the element is strong\". Explaining reactivity always means explaining how easily the outer electron is lost (group 1) or gained (group 7).</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:37.47825+00",
+  "updated_at": "2026-11-01 08:40:37.47825+00",
+  "zoom_url": null
+ },
+ {
   "id": "9a69be12-380c-4403-886e-f07d48341337",
   "topic_id": "5c676555-0574-4e0e-a3c9-ee162f8f019b",
   "title": "Variation and Selection",
@@ -1185,6 +1416,28 @@
   "sort_order": 1,
   "created_at": "2026-10-29 15:34:24.070431+00",
   "updated_at": "2026-10-29 15:34:24.070431+00",
+  "zoom_url": null
+ },
+ {
+  "id": "9dedf9cb-9f33-42ee-9211-a1cc6275bc13",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "title": "Data representation",
+  "content": "\n<h2>Data representation</h2>\n<h3>Number bases</h3>\n<p>Binary is base 2, denary base 10, hexadecimal base 16. One hex digit represents exactly four bits, which is why hex is used to write binary compactly (2A = 0010 1010).</p>\n<h3>Units</h3>\n<p>1 byte = 8 bits; 1 kibibyte = 1024 bytes, 1 mebibyte = 1024 KiB. Storage sizes are usually powers of 1024; network speeds are usually powers of 1000.</p>\n<h3>Characters</h3>\n<p>ASCII uses 7 bits for 128 codes. Unicode has far more capacity so it can represent every language and emoji, which is why a web page can mix scripts.</p>\n<h3>Images and sound</h3>\n<ul>\n<li>Image size in bits = width × height × colour depth. Fewer colours or smaller pixels give a smaller file.</li>\n<li>Sound: sample rate × bit depth × duration. A higher sample rate records a more faithful (and larger) file.</li>\n</ul>\n<h3>Compression</h3>\n<ul>\n<li><strong>Lossless</strong> — the original can be recovered exactly (RLE, Huffman, ZIP, PNG).</li>\n<li><strong>Lossy</strong> — data is discarded permanently for a much smaller file (JPEG, MP3).</li>\n</ul>\n<h3>Exam trap</h3>\n<p>Lossy is not \"worse quality for no reason\" — the answer is \"smaller file, acceptable loss for a photo or music, unacceptable for a program or text\".</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:43.9316+00",
+  "updated_at": "2026-11-01 08:40:43.9316+00",
+  "zoom_url": null
+ },
+ {
+  "id": "9e7141dc-940f-4590-bb82-f5e7894e57c6",
+  "topic_id": "be041537-e876-4d99-a3be-52f32b22bb92",
+  "title": "Space physics",
+  "content": "\n<h2>Space physics</h2>\n<h3>The solar system</h3>\n<p>The Sun, eight planets, dwarf planets, moons, asteroids and comets, held by gravity. A planet orbits faster when it is closer to the Sun; a moon orbits its planet for the same reason.</p>\n<h3>Orbits</h3>\n<p>An object in orbit is in free fall: gravity provides the centripetal force. A satellite further out travels more slowly and takes longer. Changing speed changes the orbit radius — the reason a spacecraft fires thrusters to move to another orbit rather than simply steering.</p>\n<h3>Life cycle of a star</h3>\n<ol>\n<li>A cloud of gas and dust collapses under gravity, forming a protostar.</li>\n<li>The core heats until hydrogen fuses into helium — a main-sequence star.</li>\n<li>A star the size of the Sun becomes a red giant, then a white dwarf.</li>\n<li>A much more massive star becomes a red supergiant, then a supernova, leaving a neutron star or a black hole.</li>\n</ol>\n<h3>Redshift and the Big Bang</h3>\n<p>Light from distant galaxies is shifted towards the red end of the spectrum, which means they are moving away. The further away a galaxy is, the faster it recedes (Hubble's law), which is evidence that the universe is expanding — and therefore was once hot and dense.</p>\n<h3>Exam trap</h3>\n<p>Redshift is not \"the galaxy is red\". It is the stretching of wavelengths because of relative motion; the same effect makes an ambulance siren drop in pitch as it passes.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:41:02.584645+00",
+  "updated_at": "2026-11-01 08:41:02.584645+00",
   "zoom_url": null
  },
  {
@@ -1232,6 +1485,17 @@
   "zoom_url": null
  },
  {
+  "id": "a2f3d65d-81c6-41cd-a124-d8427b3a9a41",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "title": "Cyber security",
+  "content": "\n<h2>Cyber security</h2>\n<h3>Threats</h3>\n<ul>\n<li><strong>Social engineering</strong> — phishing emails, pharming, blagging (inventing a reason to be given information), shoulder surfing.</li>\n<li><strong>Malware</strong> — virus (attaches to a file), worm (self-spreading), trojan (hidden in something wanted), spyware, ransomware, adware.</li>\n<li><strong>Brute force</strong> — trying every combination; slow but certain without a lockout.</li>\n<li><strong>Denial of service</strong> — flooding a service so real users cannot use it.</li>\n<li><strong>Data interception</strong> — reading traffic on a network, especially unencrypted wireless.</li>\n</ul>\n<h3>Prevention</h3>\n<ul>\n<li>Strong passwords plus two-factor authentication; lockouts after repeated failures.</li>\n<li>Encryption of traffic and stored data, so interception yields nothing readable.</li>\n<li>Firewall rules, anti-malware, and patching — most attacks use a known hole.</li>\n<li>Access levels: give each user the least permission the job needs.</li>\n<li>Backups, kept offline, so ransomware cannot encrypt them too.</li>\n<li>Staff training, because phishing targets people, not software.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>A firewall cannot stop a user handing over their password. Match the defence to the threat, and say which threat it addresses.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:47.221593+00",
+  "updated_at": "2026-11-01 08:40:47.221593+00",
+  "zoom_url": null
+ },
+ {
   "id": "a437b2b1-1dc1-4e2c-96e8-2ac4a561f557",
   "topic_id": "f1b2a357-bf31-42e4-bd85-5d0dc790bb69",
   "title": "Integration II",
@@ -1262,6 +1526,28 @@
   "sort_order": 1,
   "created_at": "2026-09-18 14:13:00.082487+00",
   "updated_at": "2026-09-19 06:22:36.722844+00",
+  "zoom_url": null
+ },
+ {
+  "id": "a5e9970e-55fb-4233-9d9b-ba044d20908b",
+  "topic_id": "93bc7494-0b7b-4f70-b7c1-06c4637435f0",
+  "title": "Ecology: ecosystems and cycles",
+  "content": "\n<h2>Ecology: ecosystems and cycles</h2>\n<p>An <strong>ecosystem</strong> is all the organisms in an area together with the non-living conditions they live in. The <strong>community</strong> is just the living part; a <strong>population</strong> is one species.</p>\n<h3>Feeding relationships</h3>\n<ul>\n<li>Producers make their own food by photosynthesis and start every food chain.</li>\n<li>Primary, secondary and tertiary consumers eat them in turn; decomposers break down dead material.</li>\n<li>Energy is lost at each level through respiration, movement, and material not eaten or not digested — typically around 90% per level.</li>\n<li>A pyramid of biomass can look inverted in a short snapshot (a tree supporting many insects), while a pyramid of energy never is.</li>\n</ul>\n<h3>Carbon cycle</h3>\n<p>Photosynthesis removes carbon dioxide; respiration, combustion and decomposition return it. Exam answers must name the process at each arrow, not just \"carbon moves\".</p>\n<h3>Water and decay</h3>\n<p>Decomposers need warmth, moisture and oxygen. That is why compost heaps are turned (oxygen) and kept damp and warm.</p>\n<h3>Exam trap</h3>\n<p>Arrows in a food chain show the direction of <em>energy flow</em>, not \"who eats whom\" in the sense of a preference. Always draw them from the eaten to the eater.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:26.874644+00",
+  "updated_at": "2026-11-01 08:40:26.874644+00",
+  "zoom_url": null
+ },
+ {
+  "id": "a6bbbddc-f38b-4b90-915c-1180f370e804",
+  "topic_id": "ffa3e11b-4bb3-4efd-a201-c4fbec877cad",
+  "title": "Variation and evolution",
+  "content": "\n<h2>Variation and evolution</h2>\n<p>Individuals differ; those differences are either inherited, environmental, or a mixture of both.</p>\n<h3>Types of variation</h3>\n<ul>\n<li><strong>Continuous</strong> — any value in a range (height, mass). Shown as a line graph or histogram.</li>\n<li><strong>Discontinuous</strong> — distinct categories (blood group, eye colour). Shown as a bar chart.</li>\n</ul>\n<h3>Natural selection</h3>\n<ol>\n<li>Within a population there is variation, some of it inherited.</li>\n<li>More offspring are produced than can survive, so there is competition.</li>\n<li>Individuals with a characteristic that suits the environment survive and reproduce.</li>\n<li>They pass the alleles on, so the characteristic becomes more common over generations.</li>\n</ol>\n<h3>Evidence and consequences</h3>\n<p>Antibiotic resistance is natural selection you can watch: a random mutation gives some bacteria resistance, antibiotics kill the rest, and the resistant ones multiply. That is why a full course must be completed.</p>\n<p>Selective breeding is the human-directed version: choosing parents with desired traits over many generations, which reduces genetic diversity.</p>\n<h3>Exam trap</h3>\n<p>Say \"alleles are passed on\", not \"the organism adapts and passes on its adaptation\". Acquired changes are not inherited.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:29.921275+00",
+  "updated_at": "2026-11-01 08:40:29.921275+00",
   "zoom_url": null
  },
  {
@@ -1331,6 +1617,17 @@
   "zoom_url": null
  },
  {
+  "id": "af296d15-dad6-4207-97bc-144adfcf52cd",
+  "topic_id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
+  "title": "Rate and extent of chemical change",
+  "content": "\n<h2>Rate and extent of chemical change</h2>\n<h3>Collision theory</h3>\n<p>Reaction happens when particles collide with at least the activation energy. Anything that increases the frequency of successful collisions increases the rate.</p>\n<ul>\n<li><strong>Concentration:</strong> more particles per volume, more collisions.</li>\n<li><strong>Pressure:</strong> gases pushed into a smaller volume, particles closer together.</li>\n<li><strong>Temperature:</strong> particles move faster, and more collisions exceed the activation energy.</li>\n<li><strong>Surface area:</strong> more exposed particles, so more contact (powder reacts faster than a lump).</li>\n<li><strong>Catalyst:</strong> lowers activation energy by providing an alternative pathway; it is not used up.</li>\n</ul>\n<h3>Measuring rate</h3>\n<p>Collect the volume of gas over time (with a gas syringe) or watch the loss of mass. The steeper the gradient of the graph, the faster the rate; the line flattening means the reactants are used up.</p>\n<h3>Reversible reactions and equilibrium</h3>\n<p>In a closed system a reversible reaction reaches dynamic equilibrium: forward and reverse rates are equal and concentrations stay constant. Le Chatelier's principle predicts the shift:</p>\n<ul>\n<li>Increase temperature → moves in the endothermic direction.</li>\n<li>Increase pressure → moves to the side with fewer gas molecules.</li>\n<li>Remove product → moves forwards.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>Equilibrium is dynamic, not stopped. Saying \"the reaction has finished\" is wrong.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:38.578484+00",
+  "updated_at": "2026-11-01 08:40:38.578484+00",
+  "zoom_url": null
+ },
+ {
   "id": "b0e30a64-512f-4703-8718-836878ff7f92",
   "topic_id": "a7777cab-478a-471d-8bd8-475dca83ab0e",
   "title": "Data Representation",
@@ -1339,6 +1636,17 @@
   "sort_order": 1,
   "created_at": "2026-09-18 14:12:53.174208+00",
   "updated_at": "2026-10-26 06:20:26.173131+00",
+  "zoom_url": null
+ },
+ {
+  "id": "b183b7e4-272a-48ec-8d03-fc7969cf5493",
+  "topic_id": "d45a3e48-6391-4f8d-a2ea-63b8e8545591",
+  "title": "Chemical changes",
+  "content": "\n<h2>Chemical changes</h2>\n<p>Chemical change means new substances form, which is visible as a new colour, a gas, a precipitate, or energy given out.</p>\n<h3>Reactivity series</h3>\n<p>Potassium, sodium, calcium, magnesium, aluminium, (carbon), zinc, iron, (hydrogen), copper, silver, gold.</p>\n<ul>\n<li>A metal above another displaces it from a salt solution: iron + copper sulfate → iron sulfate + copper.</li>\n<li>Metals above carbon are extracted by electrolysis; metals below by reduction with carbon.</li>\n</ul>\n<h3>Acids and metals</h3>\n<p>Metal + acid → salt + hydrogen. Test for hydrogen: a lit splint squeaks. Metal oxide + acid → salt + water.</p>\n<h3>Electrolysis</h3>\n<p>An ionic compound is broken down by electricity. At the cathode positive ions gain electrons (reduction); at the anode negative ions lose electrons (oxidation). Aqueous solutions need the reactivity series to decide which ion is discharged.</p>\n<h3>Redox</h3>\n<p>Oxidation is loss of electrons, reduction is gain (OIL RIG). In terms of oxygen, oxidation gains oxygen.</p>\n<h3>Exam trap</h3>\n<p>\"Corrosion\" of iron needs both water and oxygen; rusting is prevented by excluding one — painting, oiling, galvanising, or sacrificial protection with zinc.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:33.348799+00",
+  "updated_at": "2026-11-01 08:40:33.348799+00",
   "zoom_url": null
  },
  {
@@ -1361,6 +1669,17 @@
   "sort_order": 1,
   "created_at": "2026-10-29 15:34:18.889677+00",
   "updated_at": "2026-10-29 15:34:18.889677+00",
+  "zoom_url": null
+ },
+ {
+  "id": "b3659979-8283-4e73-9cb1-5f6b0b332ee8",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "title": "Geometry and measures",
+  "content": "\n<h2>Geometry and measures</h2>\n<h3>Angle facts</h3>\n<p>Angles on a straight line sum to 180°, around a point to 360°, in a triangle to 180°, in a quadrilateral to 360°. Alternate angles are equal, corresponding angles are equal, co-interior angles sum to 180°.</p>\n<h3>Circles</h3>\n<ul>\n<li>Circumference = πd; area = πr<sup>2</sup>.</li>\n<li>Arc length = (angle ÷ 360) × πd; sector area = (angle ÷ 360) × πr<sup>2</sup>.</li>\n<li>The tangent meets the radius at 90°; the angle in a semicircle is 90°.</li>\n</ul>\n<h3>Right-angled triangles</h3>\n<p>Pythagoras: a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup> for the hypotenuse. Trigonometry: sin = opp/hyp, cos = adj/hyp, tan = opp/adj (SOHCAHTOA). Use the inverse functions to find an angle.</p>\n<h3>Volume and surface area</h3>\n<p>Prism: area of cross-section × length. Cone: ⅓πr<sup>2</sup>h. Sphere: 4/3πr<sup>3</sup>. Curved surface of a cone: πrl.</p>\n<h3>Transformations</h3>\n<p>Translation (vector), reflection (mirror line), rotation (centre, angle, direction), enlargement (scale factor from a centre; area scales by k<sup>2</sup>, volume by k<sup>3</sup>).</p>\n<h3>Exam trap</h3>\n<p>Units must match before you calculate: convert cm to m first, and give area in square units.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:52.46686+00",
+  "updated_at": "2026-11-01 08:40:52.46686+00",
   "zoom_url": null
  },
  {
@@ -1441,6 +1760,17 @@
   "zoom_url": null
  },
  {
+  "id": "beb5b2d9-abd4-49a9-9695-ebbf492a845c",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "title": "Algebra",
+  "content": "\n<h2>Algebra</h2>\n<h3>Manipulation</h3>\n<p>Expand brackets, then collect like terms. Factorise by taking out the highest common factor first, then look for a difference of two squares (a<sup>2</sup> − b<sup>2</sup> = (a+b)(a−b)) or a quadratic.</p>\n<h3>Solving</h3>\n<ul>\n<li>Linear: do the same thing to both sides until the unknown is alone.</li>\n<li>Quadratic: factorise, complete the square, or use the formula x = (−b ± √(b<sup>2</sup> − 4ac)) / 2a.</li>\n<li>Simultaneous: elimination (match coefficients, subtract) or substitution.</li>\n</ul>\n<h3>Sequences</h3>\n<p>For an arithmetic sequence the nth term is a + (n−1)d. For a quadratic sequence the second difference is constant and the nth term starts with (second difference ÷ 2)n<sup>2</sup>.</p>\n<h3>Graphs</h3>\n<p>y = mx + c: m is the gradient, c the intercept. Parallel lines share m; perpendicular gradients multiply to −1. A curve's turning point comes from completing the square.</p>\n<h3>Inequalities</h3>\n<p>Solve like an equation, but reverse the sign when multiplying or dividing by a negative. Show the solution on a number line, with open or closed circles for &lt; and ≤.</p>\n<h3>Exam trap</h3>\n<p>x<sup>2</sup> = 9 has two solutions, x = 3 and x = −3. Losing the negative root is the most common lost mark here.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:51.418979+00",
+  "updated_at": "2026-11-01 08:40:51.418979+00",
+  "zoom_url": null
+ },
+ {
   "id": "bf53adf9-5763-47d1-8896-32310e726c79",
   "topic_id": "51150c0c-c3dd-4edd-b870-5eba0ce9ffd0",
   "title": "Permutations and Combinations",
@@ -1504,6 +1834,28 @@
   "sort_order": 1,
   "created_at": "2026-08-22 14:11:28.682959+00",
   "updated_at": "2026-10-26 07:57:05.523422+00",
+  "zoom_url": null
+ },
+ {
+  "id": "ca310f47-f692-41bd-8259-c22a6c3def05",
+  "topic_id": "ddcbaa2e-8b99-469a-8d20-dcc2a29bff43",
+  "title": "Bioenergetics: photosynthesis and respiration",
+  "content": "\n<h2>Bioenergetics: photosynthesis and respiration</h2>\n<p>Two reactions move energy through life: photosynthesis stores it in glucose, respiration releases it.</p>\n<h3>Photosynthesis</h3>\n<p><strong>carbon dioxide + water → glucose + oxygen</strong>, using light energy trapped by chlorophyll in chloroplasts. It is endothermic: energy is taken in.</p>\n<ul>\n<li>Limiting factors: light intensity, carbon dioxide concentration, temperature. At any moment the <em>slowest</em> factor limits the rate.</li>\n<li>On a graph, the rate plateaus when another factor becomes limiting — say which one.</li>\n<li>Uses of glucose: respiration, starch storage, cellulose for cell walls, amino acids when combined with nitrate.</li>\n</ul>\n<h3>Respiration</h3>\n<p><strong>Aerobic:</strong> glucose + oxygen → carbon dioxide + water, releasing a large amount of energy. Happens continuously in mitochondria.</p>\n<p><strong>Anaerobic in muscles:</strong> glucose → lactic acid, releasing much less energy. Lactic acid builds up and must be broken down in the liver using oxygen — the \"oxygen debt\" that keeps you breathing hard after exercise.</p>\n<p><strong>Anaerobic in yeast:</strong> glucose → ethanol + carbon dioxide (fermentation), used in bread and brewing.</p>\n<h3>Exam trap</h3>\n<p>Respiration is not \"breathing\". Breathing moves air; respiration is the chemical release of energy inside cells. Writing \"respiration is inhaling and exhaling\" loses the mark.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:25.780195+00",
+  "updated_at": "2026-11-01 08:40:25.780195+00",
+  "zoom_url": null
+ },
+ {
+  "id": "ca66202a-309e-45e0-9352-5f817139ce1e",
+  "topic_id": "07ed58e0-8fc0-4827-a2fb-d8a78810885f",
+  "title": "Waves",
+  "content": "\n<h2>Waves</h2>\n<h3>Describing a wave</h3>\n<p>Amplitude (height from rest), wavelength (crest to crest), frequency (waves per second, Hz), period (seconds per wave; period = 1 ÷ frequency).</p>\n<p><strong>Wave speed = frequency × wavelength</strong> (v = fλ).</p>\n<h3>Transverse and longitudinal</h3>\n<p>Transverse: the vibration is perpendicular to travel (light, water ripples, seismic S-waves). Longitudinal: the vibration is parallel, as compressions and rarefactions (sound, P-waves).</p>\n<h3>Reflection and refraction</h3>\n<p>Reflection: angle of incidence equals angle of reflection, measured from the normal. Refraction: the wave changes speed at a boundary, so it bends — towards the normal when slowing (into glass), away when speeding up. The frequency stays the same.</p>\n<h3>The electromagnetic spectrum</h3>\n<p>Radio, microwave, infrared, visible, ultraviolet, X-ray, gamma — in order of increasing frequency and decreasing wavelength. All travel at the speed of light in a vacuum. Uses and dangers follow from the energy: gamma is ionising, infrared is heat.</p>\n<h3>Sound and hearing</h3>\n<p>Sound needs a medium. Higher frequency means higher pitch; larger amplitude means louder. The range of human hearing is roughly 20 Hz to 20 kHz.</p>\n<h3>Exam trap</h3>\n<p>Amplitude is not loudness in general — it is the measure that loudness (and brightness, for light) depends on. Use the physical quantity in the answer.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:56.829697+00",
+  "updated_at": "2026-11-01 08:40:56.829697+00",
   "zoom_url": null
  },
  {
@@ -1606,6 +1958,17 @@
   "zoom_url": null
  },
  {
+  "id": "d06c1d30-cdf6-492a-a7fb-43abb807c195",
+  "topic_id": "f27c0795-ba3a-4d16-87ad-e3f7643fe961",
+  "title": "Forces and their effects",
+  "content": "\n<h2>Forces and their effects</h2>\n<h3>Forces as vectors</h3>\n<p>A force has size and direction. Add forces along a line by subtracting opposing ones; at an angle, resolve into components or draw a scale diagram. A resultant of zero means constant velocity — which includes being still.</p>\n<h3>Newton's laws</h3>\n<ol>\n<li>An object stays still or moves at constant velocity unless a resultant force acts.</li>\n<li>Resultant force = mass × acceleration (F = ma).</li>\n<li>Every action has an equal and opposite reaction, on a different object.</li>\n</ol>\n<h3>Weight, friction and stopping</h3>\n<p>Weight = mass × gravitational field strength (W = mg), about 10 N/kg on Earth. Friction opposes motion and converts kinetic energy to heat. Stopping distance = thinking distance (speed × reaction time) + braking distance (which grows with the square of speed).</p>\n<h3>Moments and pressure</h3>\n<ul>\n<li>Moment = force × perpendicular distance from the pivot. A balanced beam has clockwise moments equal to anticlockwise moments.</li>\n<li>Pressure = force ÷ area (p = F/A), in pascals. A sharp knife has a small area, so high pressure.</li>\n<li>Pressure in a liquid increases with depth: p = ρgh.</li>\n</ul>\n<h3>Hooke's law</h3>\n<p>Extension is proportional to force up to the limit of proportionality: F = kx. Beyond that the graph curves and the spring is permanently deformed.</p>\n<h3>Exam trap</h3>\n<p>Mass is in kilograms and does not change with gravity; weight is a force in newtons and does.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:54.803745+00",
+  "updated_at": "2026-11-01 08:40:54.803745+00",
+  "zoom_url": null
+ },
+ {
   "id": "d0bc346b-ac46-435a-869c-eacb65a1fdb4",
   "topic_id": "39682f0d-d101-4e70-8f91-05961d6c2a80",
   "title": "Waves & Sound",
@@ -1658,6 +2021,28 @@
   "sort_order": 1,
   "created_at": "2026-08-22 14:07:06.379943+00",
   "updated_at": "2026-09-19 06:22:55.493173+00",
+  "zoom_url": null
+ },
+ {
+  "id": "ddfd3fa0-ad21-4176-84a0-12403c3b6862",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "title": "Relational databases and SQL",
+  "content": "\n<h2>Relational databases and SQL</h2>\n<h3>Tables, records and fields</h3>\n<p>A table holds records (rows); each record has fields (columns) of a defined type. A <strong>primary key</strong> uniquely identifies a record. A <strong>foreign key</strong> in one table refers to a primary key in another, and that link is what makes the database relational.</p>\n<h3>Why split tables</h3>\n<p>Repeating a customer's address on every order risks inconsistency and wastes space. Splitting it into a customers table and an orders table (each order holding a customer id) removes the duplication — that is normalisation in one sentence.</p>\n<h3>SQL you must be able to write</h3>\n<pre><code>SELECT Title, Year FROM Papers\nWHERE Subject = 'Physics' AND Year &gt;= 2020\nORDER BY Year DESC;</code></pre>\n<ul>\n<li><code>SELECT</code> chooses fields; <code>*</code> means all.</li>\n<li><code>WHERE</code> filters records; combine with <code>AND</code>, <code>OR</code>, <code>LIKE</code>, <code>BETWEEN</code>.</li>\n<li><code>ORDER BY</code> sorts, <code>ASC</code> or <code>DESC</code>.</li>\n<li><code>COUNT</code>, <code>SUM</code>, <code>AVG</code> aggregate; <code>GROUP BY</code> aggregates per value.</li>\n</ul>\n<h3>Exam trap</h3>\n<p>Text values need single quotes; numbers do not. Writing <code>WHERE Year = 2020</code> is fine, <code>WHERE Subject = Physics</code> is not.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:48.236727+00",
+  "updated_at": "2026-11-01 08:40:48.236727+00",
+  "zoom_url": null
+ },
+ {
+  "id": "def24f17-dbe7-424f-8ae8-b625d5d6bb91",
+  "topic_id": "cbe0be6a-c20d-4465-81a0-af1b97ca68f2",
+  "title": "Organisms and their environment",
+  "content": "\n<h2>Organisms and their environment</h2>\n<p>Every organism is adapted to the conditions it lives in, and those conditions are either living (biotic) or non-living (abiotic).</p>\n<h3>Biotic and abiotic factors</h3>\n<ul>\n<li><strong>Biotic:</strong> competition for food and mates, predation, disease, availability of prey.</li>\n<li><strong>Abiotic:</strong> light intensity, temperature, moisture, soil pH, oxygen concentration, wind.</li>\n</ul>\n<h3>Adaptations</h3>\n<p>Adaptations are structural (shape, insulation, colour), behavioural (migration, nocturnal feeding) or functional (water conservation, concentrated urine). A good answer names the adaptation, then explains the advantage — \"thick fur, so it loses less heat\".</p>\n<h3>Extremophiles and indicator species</h3>\n<p>Some organisms tolerate conditions others cannot: lichens indicate clean air, and freshwater invertebrates indicate oxygen levels. Their presence is evidence about the environment.</p>\n<h3>Practical work</h3>\n<p>Quadrats sample plants; random placement avoids bias. Capture-recapture estimates populations: estimate = (first sample x second sample) ÷ number marked in the second sample.</p>\n<h3>Exam trap</h3>\n<p>Competition happens within a species (for the same food) and between species (for overlapping resources). Questions often want you to distinguish these two.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:28.004997+00",
+  "updated_at": "2026-11-01 08:40:28.004997+00",
   "zoom_url": null
  },
  {
@@ -1823,6 +2208,17 @@
   "sort_order": 1,
   "created_at": "2026-09-21 17:57:01.650115+00",
   "updated_at": "2026-10-26 06:47:26.132021+00",
+  "zoom_url": null
+ },
+ {
+  "id": "f6183e1e-821a-4947-988a-966f6f5c941e",
+  "topic_id": "ac5a1e54-a1a7-4f8d-9f5b-37ad8ba87e87",
+  "title": "Energy",
+  "content": "\n<h2>Energy</h2>\n<h3>Stores and transfers</h3>\n<p>Energy is stored in a system and transferred by heating, by work done by forces, or by electricity. Common stores: kinetic, gravitational potential, elastic potential, chemical, thermal, nuclear.</p>\n<h3>Equations</h3>\n<ul>\n<li>Kinetic: E<sub>k</sub> = ½mv<sup>2</sup></li>\n<li>Gravitational potential: E<sub>p</sub> = mgh</li>\n<li>Work: W = Fd (force × distance moved in the direction of the force)</li>\n<li>Power: P = E ÷ t, in watts</li>\n<li>Efficiency = useful output ÷ total input × 100%</li>\n</ul>\n<h3>Conservation and dissipation</h3>\n<p>Energy is never created or destroyed, only transferred. A falling ball converts gravitational potential to kinetic; after bouncing, some has been transferred to thermal energy and sound, so it rises less high. That is dissipation, not loss.</p>\n<h3>Specific heat capacity</h3>\n<p>Energy to warm a mass: E = mcΔT, where c is the specific heat capacity (4.2 J/g°C for water).</p>\n<h3>Exam trap</h3>\n<p>Efficiency can never exceed 100%. If a calculation gives more, you have mixed up the input and output.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 08:40:55.86617+00",
+  "updated_at": "2026-11-01 08:40:55.86617+00",
   "zoom_url": null
  },
  {
