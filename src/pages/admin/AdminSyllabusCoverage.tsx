@@ -139,7 +139,7 @@ export default function AdminSyllabusCoverage() {
       {summary.specs.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {summary.specs.map((spec) => (
-            <Badge key={spec.key} variant="outline" className="gap-1.5 py-1 text-[11px] font-normal">
+            <Badge key={spec.key} variant="outline" className="gap-1.5 py-1 text-[12px] md:text-[11px] font-normal">
               <span className="font-semibold">{spec.label}</span>
               <span className="text-muted-foreground">
                 {spec.statements} statements · {spec.mapped} mapped · {spec.aStarReady} A*-ready
@@ -218,7 +218,7 @@ export default function AdminSyllabusCoverage() {
                     <TableRow key={`${row.spec_code}-${row.level}-${row.code}`}>
                       <TableCell>
                         <p className="font-mono text-sm">{row.code}</p>
-                        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                        <p className="text-[11px] md:text-[10px] uppercase tracking-wide text-muted-foreground">
                           {row.spec_code} · {row.level}
                         </p>
                       </TableCell>
@@ -235,12 +235,12 @@ export default function AdminSyllabusCoverage() {
                         {row.topic_slug ? (
                           <>
                             <p className="text-sm">{row.topic_name ?? row.topic_slug}</p>
-                            <p className="font-mono text-[10px] text-muted-foreground break-all">
+                            <p className="font-mono text-[11px] md:text-[10px] text-muted-foreground break-all">
                               {row.topic_slug}
                             </p>
                           </>
                         ) : (
-                          <Badge variant="destructive" className="gap-1 text-[11px]">
+                          <Badge variant="destructive" className="gap-1 text-[12px] md:text-[11px]">
                             <AlertTriangle className="h-3 w-3" /> Unmapped
                           </Badge>
                         )}
@@ -248,26 +248,26 @@ export default function AdminSyllabusCoverage() {
                       <TableCell>
                         <div className="flex flex-wrap gap-1">
                           {rank === 0 && (
-                            <Badge variant="destructive" className="text-[11px]">No topic</Badge>
+                            <Badge variant="destructive" className="text-[12px] md:text-[11px]">No topic</Badge>
                           )}
                           {rank === 1 && (
-                            <Badge variant="outline" className="text-[11px] text-amber-600">
+                            <Badge variant="outline" className="text-[12px] md:text-[11px] text-amber-600">
                               Below the floor
                             </Badge>
                           )}
                           {(rank === 2 || rank === 3) && (
-                            <Badge variant="secondary" className="text-[11px]">Notes + practice</Badge>
+                            <Badge variant="secondary" className="text-[12px] md:text-[11px]">Notes + practice</Badge>
                           )}
                           {rank === 2 && (
-                            <Badge variant="outline" className="text-[11px]">No A* layer</Badge>
+                            <Badge variant="outline" className="text-[12px] md:text-[11px]">No A* layer</Badge>
                           )}
                           {rank === 3 && (
-                            <Badge variant="secondary" className="gap-1 text-[11px]">
+                            <Badge variant="secondary" className="gap-1 text-[12px] md:text-[11px]">
                               <CheckCircle2 className="h-3 w-3" /> A*-ready
                             </Badge>
                           )}
                         </div>
-                        <p className="mt-1 text-[10px] text-muted-foreground">
+                        <p className="mt-1 text-[11px] md:text-[10px] text-muted-foreground">
                           {row.topic_note_chars.toLocaleString()} chars · {row.topic_questions} questions ·{" "}
                           {row.exam_tier_questions} exam-tier · {row.technique_materials} technique
                         </p>
@@ -276,7 +276,7 @@ export default function AdminSyllabusCoverage() {
                             zero here inside a topic with 29 questions is the
                             finding the topic-level figure cannot show. */}
                         <p
-                          className={`mt-0.5 text-[10px] ${
+                          className={`mt-0.5 text-[11px] md:text-[10px] ${
                             row.mapped && row.statement_questions === 0
                               ? "text-amber-600 dark:text-amber-500"
                               : "text-muted-foreground"

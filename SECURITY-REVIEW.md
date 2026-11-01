@@ -512,3 +512,125 @@ History rewrite (30 Oct, later the same day):
   `production/` and `dist-single/` removed as artifacts.
 - `.gitignore` — `dist-single/`, so a rebuild cannot recommit the key-bearing bundle.
 
+
+## Round 3 — 31 October 2026
+
+Round 3 asked a different question again: not "is every policy right" but "what
+does the *grant* let a browser read, regardless of policy". Introspecting the
+live catalog (73 functions, 15 unconditional SELECT policies, 6 buckets,
+column privileges) found one hole that made the whole grading model optional.
+
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| H-7 | **High** | `anon` **and** `authenticated` held `SELECT` on `questions.correct_option`, so the answer key for all 4,373 questions was readable with the publishable key. RLS cannot fix a column, and a column REVOKE cannot subtract from a table-level GRANT | **Fixed** |
+| M-9 | Medium | Twelve `SECURITY DEFINER` trigger bodies were executable by `anon` and `authenticated`; `get_profile_id` was an unused uid-existence oracle | **Fixed** |
+| L-4 | Low | `lesson-resources` was a **public** storage bucket (0 objects, 0 references) | **Fixed** |
+| M-10 | Low | Auth `uri_allow_list` accepted `https://clutch-*-clutch-marks.vercel.app/**`, a wildcard preview domain that can receive tokens | **Fixed** |
+| L-5 | Low | CSP had no `script-src-attr`, `worker-src`, `manifest-src` or `media-src`; no CORP / cross-domain-policy headers | **Fixed** |
+
+### H-7 — the answer key was a readable column (fixed)
+
+**Evidence.** `information_schema.column_privileges` showed
+`anon` and `authenticated` each holding `SELECT` on
+`correct_option, created_at, difficulty, explanation, id, objective_id, options,
+question_text, quiz_id, sort_order, statement_id` on `public.questions`, and
+`role_table_grants` showed a **table-level** `SELECT` behind it. The only RLS
+policy on the table is `using (true)` for `authenticated`.
+
+**Impact.** One request — `GET /rest/v1/questions?select=id,correct_option` with
+the publishable key every browser already holds — returned the answer key for the
+entire estate. `grade_quiz`, the whole "correct answers never reach the browser"
+invariant, and every quiz percentage were advisory only. `explanation` was worse
+in practice: it states the answer in prose, so a student could read it before
+answering.
+
+**Why the earlier review missed it.** Round 1 checked the *functions*
+(`browse_questions`, `get_practice_questions`, `get_review_questions`,
+`get_student_questions`) and found none of them selected the column. That was
+true and irrelevant: the table itself was still granted. This is the same class
+as H-4 — the policy layer was reviewed, the privilege layer was not.
+
+**Fix.** The table-level `SELECT` is revoked from `anon` and `authenticated`,
+and the safe columns are granted back explicitly (`id, quiz_id, question_text,
+options, difficulty, objective_id, statement_id, sort_order, created_at`).
+Postgres cannot subtract a column from a table grant, so this order is the only
+one that works. The two admin screens that legitimately need the key
+(`AdminQuizzes`, `AdminQuestionBank`) moved to `admin_quiz_questions(uuid)` and
+`admin_question_bank(integer)`: `SECURITY DEFINER`, `is_admin(auth.uid())`-gated
+(role **and** AAL2), `EXECUTE` to `authenticated`/`service_role` only.
+
+**Verified live, not asserted.** `.freebuff/probe-answer-key-live.cjs` creates a
+throwaway funded student, and with its real access token: safe columns read 200;
+`correct_option` and `explanation` both 403 `42501`; both admin RPCs 403
+`not authorized`; the student's own `get_student_questions` still 200; the
+publishable key alone is refused. The account is deleted in the same run (9/9).
+
+### M-9 — internal definer machinery off the browser grant (fixed)
+
+`handle_new_user`, `log_student_activity`, `notify_admins_error_feedback`,
+`notify_admins_new_feedback`, `notify_feedback_reply`,
+`pdpl_notify_admins_of_request`, `pdpl_snapshot_request_email`,
+`send_welcome_email`, `trg_practice_attempt_objective`, the three `xp_on_*`
+triggers and `rls_auto_enable` are all `RETURNS trigger` or event-trigger
+bodies, so PostgREST cannot call them — a plain `CALL` is refused. They were
+still `EXECUTE`-able by `PUBLIC`, which is one `CREATE OR REPLACE` (which resets
+the ACL to the default) away from being the `notify_admins_of_sensitive_event`
+bug again. `EXECUTE` is now `service_role` only; triggers are unaffected because
+trigger firing does not check the privilege. `get_profile_id(uuid)` — an unused
+uid → profile-id oracle — loses its browser grant for the same reason.
+
+### M-10 / L-4 / L-5
+
+- `uri_allow_list` no longer accepts `https://clutch-*-clutch-marks.vercel.app`.
+  A wildcard preview host is a host an attacker may be able to claim; an auth
+  redirect to it hands over the recovery token. Preview deployments now need a
+  host added deliberately.
+- `storage.buckets.public` is `false` for `lesson-resources`. A public bucket
+  serves any object to anyone with the path, which would have bypassed the lesson
+  sales gate the moment a file was uploaded. It held 0 objects and nothing in the
+  code referenced it, so nothing breaks.
+- `vercel.json` gains `script-src-attr 'none'` (React never needs an inline
+  handler), `worker-src`, `manifest-src`, `media-src`,
+  `X-Permitted-Cross-Domain-Policies: none` and
+  `Cross-Origin-Resource-Policy: same-site`.
+
+### Regression probe
+
+`.freebuff/probe-security-hardening.cjs` is **29/29** and now asserts: neither
+browser role can read `correct_option` or `explanation`; both admin RPCs exist,
+are `is_admin`-gated and are not anon-reachable; the fourteen internal definer
+functions are not browser-executable; no storage bucket is public.
+
+### Still open
+
+H-3 (the unrotated `sbp_` project token) and H-6 (no PITR; the encrypted backup
+job still needs the owner's passphrase and bucket) are unchanged and remain the
+only items that need you.
+
+## Round 4 — 1 November 2026
+
+### Injection audit: nothing to fix, and that is the finding
+
+Rounds 1–3 closed privilege holes. This round asked the question the report had
+not answered: **is any browser-reachable SQL built from caller text?** Exactly two
+`public` functions use dynamic SQL — `rls_auto_enable` (service-role only) and
+`export_my_data` (browser-executable). `export_my_data` formats with `%I` over a
+literal array of table names; its `EXECUTE` line concatenates nothing, and the
+only value bound is `auth.uid()`. No browser-executable `SECURITY DEFINER`
+function writes rows. The probe now asserts all three, so a future function
+cannot quietly reintroduce the pattern.
+
+### Rate limiting: added
+
+One limiter existed (`login_lookup_throttle`); nothing stood in front of AI
+marking or Checkout. `20261101120000` adds `rate_limit_events` and
+`consume_rate_limit`, wired to two buckets: `ai_marking` 6/hour in
+`ai-correction` and `billing_checkout` 10/hour in `billing`, both failing closed
+with their own 503. Verified live by `.freebuff/probe-rate-limits.cjs` (12/12):
+the budget refuses the call over the limit with a `retry_after`, buckets are
+independent, a session cannot charge another account's uid (403), and the counter
+table is unreadable through PostgREST.
+
+**Stated plainly: this does not make injection less likely.** It limits how many
+times an action can be attempted. The parameterised statements are what make
+injection impossible.

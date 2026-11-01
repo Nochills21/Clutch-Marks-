@@ -373,7 +373,7 @@ export default function TopicNotes() {
                   )}
                   <Badge
                     variant={m.material_type === "notes" ? "secondary" : "outline"}
-                    className="text-[10px] capitalize"
+                    className="text-[11px] md:text-[10px] capitalize"
                   >
                     {m.material_type}
                   </Badge>
@@ -510,7 +510,7 @@ export default function TopicNotes() {
                       }
                     />
                   )}
-                  <Badge variant="outline" className="text-[10px]">Notes</Badge>
+                  <Badge variant="outline" className="text-[11px] md:text-[10px]">Notes</Badge>
                   <ArrowRight className="h-4 w-4 text-muted-foreground" />
                 </div>
               </Link>
@@ -582,7 +582,7 @@ export default function TopicNotes() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-4">
-                  <Badge variant="outline" className="text-[10px]">{q.questions?.length ?? "Questions"}</Badge>
+                  <Badge variant="outline" className="text-[11px] md:text-[10px]">{q.questions?.length ?? "Questions"}</Badge>
                   <ArrowRight className="h-4 w-4 text-muted-foreground" />
                 </div>
               </Link>

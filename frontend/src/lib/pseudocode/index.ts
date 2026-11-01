@@ -15,6 +15,7 @@ export type { Level, LevelInfo } from "./types";
 export { BUILTIN_NAMES } from "./runtime";
 export type { RunOptions, RunResult, VariableSnapshot } from "./runtime";
 export { SAMPLES, samplesForLevel } from "./samples";
+export { formatPseudocode, formatWouldChange } from "./format";
 export type { Sample } from "./samples";
 
 /** Options with a sensible default level, so a caller can omit it. */

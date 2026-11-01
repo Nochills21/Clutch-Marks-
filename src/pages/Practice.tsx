@@ -820,7 +820,7 @@ export default function Practice() {
                     <CardContent className="p-4 flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          {i === 0 && <Badge className="text-[10px] bg-primary/15 text-primary border-primary/30">Top priority</Badge>}
+                          {i === 0 && <Badge className="text-[11px] md:text-[10px] bg-primary/15 text-primary border-primary/30">Top priority</Badge>}
                           <span className="text-xs text-muted-foreground">Avg {t.avg}%</span>
                         </div>
                         <p className="font-semibold text-sm truncate">{t.name}</p>

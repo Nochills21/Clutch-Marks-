@@ -56,7 +56,7 @@ export function TopicMasteryRing({
           strokeDashoffset={offset}
         />
       </svg>
-      <span className="absolute text-[10px] font-bold tabular-nums text-foreground">
+      <span className="absolute text-[11px] md:text-[10px] font-bold tabular-nums text-foreground">
         {clamped}%
       </span>
     </div>

@@ -252,7 +252,7 @@ export function MarkedPapersHistory({ refreshKey = 0 }: { refreshKey?: number })
                         <div key={`${paper.question}-${index}`} className="rounded-lg border p-3">
                           <div className="flex items-start justify-between gap-3">
                             <p className="text-sm font-medium">{paper.question}</p>
-                            <Badge variant="outline" className="shrink-0 font-mono text-[11px]">
+                            <Badge variant="outline" className="shrink-0 font-mono text-[12px] md:text-[11px]">
                               {paper.marks_earned}/{paper.total_marks}
                             </Badge>
                           </div>

@@ -246,7 +246,7 @@ export default function Index() {
                   </div>
                   {/* Full-strength muted: the /50 variant failed the WCAG
                       contrast audit (PageSpeed Accessibility). */}
-                  <span className="num font-mono text-[11px] tracking-widest text-muted-foreground">
+                  <span className="num font-mono text-[12px] md:text-[11px] tracking-widest text-muted-foreground">
                     {t.index}
                   </span>
                 </div>

@@ -71,13 +71,13 @@ export function QuestionList({ items, attempts, onStart, onBookmark, loading }: 
           >
             <CardContent className="p-4 flex items-center gap-4">
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] text-muted-foreground mb-1 truncate">{q.quiz_title}</p>
+                <p className="text-[12px] md:text-[11px] text-muted-foreground mb-1 truncate">{q.quiz_title}</p>
                 <p className="text-sm font-medium line-clamp-2"><MathText text={q.question_text} /></p>
                 <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                  <Badge variant="outline" className="text-[10px] capitalize">{q.difficulty}</Badge>
-                  {q.is_ai_generated && <Badge variant="outline" className="text-[10px]">Gen</Badge>}
+                  <Badge variant="outline" className="text-[11px] md:text-[10px] capitalize">{q.difficulty}</Badge>
+                  {q.is_ai_generated && <Badge variant="outline" className="text-[11px] md:text-[10px]">Gen</Badge>}
                   {a && (
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-[12px] md:text-[11px] text-muted-foreground">
                       Tried {a.attempts_count}× · last {a.last_correct ? "correct" : "incorrect"}
                     </span>
                   )}
@@ -86,7 +86,7 @@ export function QuestionList({ items, attempts, onStart, onBookmark, loading }: 
               <Badge
                 variant="outline"
                 className={cn(
-                  "shrink-0 text-[10px]",
+                  "shrink-0 text-[11px] md:text-[10px]",
                   status === "mastered" && "border-primary/40 text-primary",
                   status === "wrong" && "border-destructive/40 text-destructive",
                 )}
@@ -255,19 +255,19 @@ export function SavedProgressPanel({
       <CardContent className="space-y-5">
         <div className="grid gap-3 sm:grid-cols-4 text-sm">
           <div>
-            <p className="text-[11px] text-muted-foreground">Attempts logged</p>
+            <p className="text-[12px] md:text-[11px] text-muted-foreground">Attempts logged</p>
             <p className="text-xl font-semibold mt-0.5">{totals.attempts}</p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground">Questions tried</p>
+            <p className="text-[12px] md:text-[11px] text-muted-foreground">Questions tried</p>
             <p className="text-xl font-semibold mt-0.5">{totals.answered}<span className="text-xs text-muted-foreground"> / {totals.questions}</span></p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground">Accuracy</p>
+            <p className="text-[12px] md:text-[11px] text-muted-foreground">Accuracy</p>
             <p className="text-xl font-semibold mt-0.5">{overallAcc}%</p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground flex items-center gap-1"><Clock className="h-3 w-3" /> Last practice</p>
+            <p className="text-[12px] md:text-[11px] text-muted-foreground flex items-center gap-1"><Clock className="h-3 w-3" /> Last practice</p>
             <p className="text-xl font-semibold mt-0.5">
               {lastSeen ? formatDistanceToNow(new Date(lastSeen), { addSuffix: true }) : "—"}
             </p>
@@ -293,17 +293,17 @@ export function SavedProgressPanel({
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{s.topic_name}</p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                      <p className="text-[12px] md:text-[11px] text-muted-foreground mt-0.5">
                         {s.answered}/{s.total_questions} tried · {s.correct} correct · {s.attempts} attempts
                       </p>
                     </div>
-                    <Badge variant="outline" className={cn("text-[10px] shrink-0", READINESS_TONE[readiness])}>
+                    <Badge variant="outline" className={cn("text-[11px] md:text-[10px] shrink-0", READINESS_TONE[readiness])}>
                       {s.answered === 0 ? READINESS_LABEL[readiness] : `${acc}% · ${READINESS_LABEL[readiness]}`}
                     </Badge>
                   </div>
                   <div className="mt-2 flex items-center gap-2">
                     <Progress value={coverage} className="h-1.5 flex-1" />
-                    <span className="text-[10px] text-muted-foreground w-10 text-right">{coverage}%</span>
+                    <span className="text-[11px] md:text-[10px] text-muted-foreground w-10 text-right">{coverage}%</span>
                   </div>
                 </button>
               );

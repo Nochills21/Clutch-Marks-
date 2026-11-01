@@ -19,24 +19,15 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  FileText,
-  Keyboard,
-  Play,
-  Plus,
-  RotateCcw,
-  Terminal,
-  Trash2,
-  Variable,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileText, Keyboard, Play, Plus, RotateCcw, Terminal, Trash2, Variable, FlaskConical, MessageSquareWarning, TriangleAlert, Wand2, Wrench } from "lucide-react";
 import {
   LEVELS,
   LEVEL_INFO,
   SAMPLES,
   runPseudocode,
+  formatPseudocode,
   samplesForLevel,
   type Level,
   type RunResult,
@@ -53,26 +44,37 @@ interface ReferenceRow {
 const REFERENCE: ReferenceRow[] = [
   { level: "igcse", syntax: "DECLARE age : INTEGER", meaning: "Declare a variable with its type. Types: INTEGER, REAL, STRING, CHAR, BOOLEAN, DATE." },
   { level: "igcse", syntax: "DECLARE scores : ARRAY[1:30] OF INTEGER", meaning: "Declare an array. The indexes run from the lower bound to the upper one, both included." },
+  { level: "igcse", syntax: "scores[3] ← 12", meaning: "Read or write one element. Index 0 is out of range for a [1:30] array, and the error names the real bounds." },
   { level: "igcse", syntax: "CONSTANT Pi = 3.14", meaning: "A value the program cannot reassign." },
-  { level: "igcse", syntax: "total ← total + 1", meaning: "Assignment. `<-` and `=` are accepted, but the guide prints ←." },
-  { level: "igcse", syntax: 'OUTPUT "Total: ", total', meaning: "Print the values on one line, separated by a space." },
+  { level: "igcse", syntax: "total ← total + 1", meaning: "Assignment. <- and = are accepted, but the guide prints ←." },
+  { level: "igcse", syntax: "OUTPUT \"Total: \", total", meaning: "Print the values on one line, separated by a space." },
   { level: "igcse", syntax: "INPUT mark", meaning: "Read the next value from the Inputs panel and convert it to the variable's type." },
   { level: "igcse", syntax: "IF … THEN … ELSE … ENDIF", meaning: "Selection. ELSE IF chains share one ENDIF." },
   { level: "igcse", syntax: "CASE OF mark … 1 TO 5 : … OTHERWISE : … ENDCASE", meaning: "Multi-way selection; a branch is one value or a range." },
   { level: "igcse", syntax: "FOR i ← 1 TO 10 STEP 2 … NEXT i", meaning: "Counted loop. The end value is included; STEP may be negative." },
   { level: "igcse", syntax: "WHILE cond DO … ENDWHILE", meaning: "Pre-condition loop — zero or more iterations." },
   { level: "igcse", syntax: "REPEAT … UNTIL cond", meaning: "Post-condition loop — always at least one iteration." },
-  { level: "igcse", syntax: "PROCEDURE Name(a : INTEGER) … ENDPROCEDURE", meaning: "A subroutine that does something; call it with CALL Name(3)." },
+  { level: "igcse", syntax: "PROCEDURE Name(a : INTEGER) … ENDPROCEDURE", meaning: "A subroutine that does something; run it with CALL Name(3)." },
+  { level: "igcse", syntax: "CALL Name(3)", meaning: "Run a procedure. A function is instead called by writing its name inside an expression." },
   { level: "igcse", syntax: "FUNCTION Name(a : INTEGER) RETURNS INTEGER … ENDFUNCTION", meaning: "A subroutine that produces a value; call it inside an expression." },
   { level: "igcse", syntax: "LENGTH, LEFT, RIGHT, MID, UCASE, LCASE", meaning: "String handling. MID and LEFT count from position 1." },
-  { level: "igcse", syntax: "DIV, MOD, ROUND, INT, RANDOM, RAND", meaning: "Arithmetic. DIV truncates, MOD gives the remainder, ROUND rounds half away from zero." },
+  { level: "igcse", syntax: "Text ← \"Hello\" & \" \" & Name", meaning: "Join strings with &. A number inside a string expression is converted for you." },
+  { level: "igcse", syntax: "DIV, MOD, ROUND, INT, ABS, SQRT, RANDOM, RAND", meaning: "Arithmetic. DIV truncates, MOD gives the remainder, ROUND rounds half away from zero." },
+  { level: "igcse", syntax: "ASC, CHR", meaning: "Character to code and code to character: the ASC of capital A is 65." },
+  { level: "igcse", syntax: "NUM_TO_STR, STR_TO_NUM, IS_NUM", meaning: "Explicit conversion. IS_NUM is the check to write before STR_TO_NUM." },
+  { level: "igcse", syntax: "=   <>   <   >   <=   >=   AND   OR   NOT", meaning: "Comparison and logic. Only a BOOLEAN may sit where a condition belongs — 5 is an error, not TRUE." },
+  { level: "igcse", syntax: "// explanation", meaning: "A comment to the end of the line, ignored by the run." },
   { level: "as", syntax: "TYPE Student … DECLARE Name : STRING … ENDTYPE", meaning: "A record type. Declare a variable of it, then use pupil.Name." },
-  { level: "as", syntax: "PROCEDURE Swap(BYREF a : INTEGER, BYREF b : INTEGER)", meaning: "by-reference parameter: the caller's variable changes, not a copy." },
-  { level: "a2", syntax: 'OPENFILE "data.txt" FOR READ', meaning: "Open a file for READ, WRITE (empties it) or APPEND." },
-  { level: "a2", syntax: 'READFILE "data.txt", line', meaning: "Read the next line into a variable." },
-  { level: "a2", syntax: 'WRITEFILE "data.txt", line', meaning: "Write one line to the file." },
-  { level: "a2", syntax: 'EOF("data.txt")', meaning: "TRUE when there is nothing left to read — the usual WHILE condition." },
-  { level: "a2", syntax: 'CLOSEFILE "data.txt"', meaning: "Close the file when the program has finished with it." },
+  { level: "as", syntax: "DECLARE pupils : ARRAY[1:30] OF Student", meaning: "An array of records, read as pupils[i].Name — one field per element." },
+  { level: "as", syntax: "DECLARE grid : ARRAY[1:3, 1:3] OF INTEGER", meaning: "A two-dimensional array, addressed grid[row, col]. Each bound starts where you declared it." },
+  { level: "as", syntax: "PROCEDURE Swap(BYREF a : INTEGER, BYREF b : INTEGER)", meaning: "By-reference parameter: the caller's variable changes, not a copy." },
+  { level: "as", syntax: "PROCEDURE Show(a : INTEGER)", meaning: "By-value, which is the default: the procedure gets a copy, so the caller's value is unchanged." },
+  { level: "a2", syntax: "OPENFILE \"data.txt\" FOR READ", meaning: "Open a file for READ, WRITE (empties it) or APPEND." },
+  { level: "a2", syntax: "OPENFILE \"log.txt\" FOR APPEND", meaning: "Add to the end of an existing file instead of replacing it." },
+  { level: "a2", syntax: "READFILE \"data.txt\", line", meaning: "Read the next line into a variable." },
+  { level: "a2", syntax: "WRITEFILE \"data.txt\", line", meaning: "Write one line to the file." },
+  { level: "a2", syntax: "EOF(\"data.txt\")", meaning: "TRUE when there is nothing left to read — the usual WHILE condition." },
+  { level: "a2", syntax: "CLOSEFILE \"data.txt\"", meaning: "Close the file when the program has finished with it." },
 ];
 
 const KEYBOARD_SHORTCUT = "Ctrl/⌘ + Enter";
@@ -85,6 +87,10 @@ export default function Pseudocode() {
   const [inputsText, setInputsText] = useState<string>((samples[0]?.inputs ?? []).join("\n"));
   const [files, setFiles] = useState<Record<string, string[]>>(samples[0]?.files ?? {});
   const [result, setResult] = useState<RunResult | null>(null);
+  // The fix is opt-in: after a failed run the student reads the error first,
+  // and asks for the remedy when they want it rather than being handed both
+  // at once. Reset on every run so a stale fix cannot outlive its error.
+  const [showFix, setShowFix] = useState(false);
   const [fileName, setFileName] = useState("");
   const [fileBody, setFileBody] = useState("");
 
@@ -113,6 +119,7 @@ export default function Pseudocode() {
   };
 
   const run = useCallback(() => {
+    setShowFix(false);
     const inputs = inputsText.split("\n").map((line) => line.trim()).filter((line) => line.length > 0);
     setResult(
       runPseudocode(source, {
@@ -153,12 +160,46 @@ export default function Pseudocode() {
 
   const writtenFiles = result ? Object.keys(result.files) : Object.keys(files);
 
+  // The report carries what only this page knows: the level, the program and the
+  // error. A blank form makes the student retype a 30-line program from the page
+  // they are looking at, which is where most reports stop.
+  const reportHref = useMemo(() => {
+    const errorLine = result?.error
+      ? `Error: ${result.error.message} (line ${result.error.line})${result.error.hint ? ` — ${result.error.hint}` : ""}`
+      : "No error: the program ran but the result looks wrong.";
+    const body = [
+      `Pseudocode lab (${LEVEL_INFO[level].label} ${LEVEL_INFO[level].codes}) — beta`,
+      errorLine,
+      "",
+      "What happened:",
+      "",
+      "What I expected (the guide's behaviour):",
+      "",
+      "Program:",
+      // Long enough for any exam answer, short enough for a URL.
+      source.slice(0, 1200),
+    ].join("\n");
+    const params = new URLSearchParams({
+      tool: "pseudocode",
+      rating: "error",
+      label: `${LEVEL_INFO[level].label} ${LEVEL_INFO[level].codes}`,
+      message: body,
+    });
+    return `/feedback?${params.toString()}`;
+  }, [level, source, result]);
+
   return (
     <div className="space-y-6">
       <SEOHead path="/pseudocode" />
       <div>
         <h1 className="flex items-center gap-2 text-3xl font-bold">
           <Terminal className="h-7 w-7 text-primary" /> Pseudocode lab
+          <Badge
+            variant="outline"
+            className="border-amber-500/40 text-[12px] font-semibold uppercase tracking-wide text-amber-600"
+          >
+            Beta
+          </Badge>
         </h1>
         <p className="mt-1 max-w-3xl text-muted-foreground">
           Write the pseudocode you would write in the exam and run it. The output, the final value of
@@ -167,14 +208,50 @@ export default function Pseudocode() {
         </p>
       </div>
 
+      {/* Honesty about where this stands. The lab is a real interpreter, but
+          "real" is not "exactly what the board prints", and a student who finds
+          a mismatch needs a route to report it that does not mean retyping the
+          program into a blank form. */}
+      <div className="flex flex-col gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-1">
+          <p className="flex items-center gap-2 font-medium text-amber-600">
+            <FlaskConical className="h-4 w-4" /> Beta — still being tested
+          </p>
+          <p className="text-muted-foreground">
+            It is not guaranteed to match the board's pseudocode 100% yet: a construct may behave
+            differently, or the guide may accept something this lab rejects. Treat the output as a
+            check on your reasoning, not as the mark scheme. If something looks wrong, tell us — the
+            report opens with your program and the error already filled in.
+          </p>
+        </div>
+        <Button asChild size="sm" variant="outline" className="shrink-0 gap-1.5">
+          <Link to={reportHref}>
+            <MessageSquareWarning className="h-3.5 w-3.5" /> Report a problem
+          </Link>
+        </Button>
+      </div>
+
       <Tabs defaultValue="run" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList>
-            <TabsTrigger value="run" className="gap-1.5">
+            <TabsTrigger
+              value="run"
+              className="gap-1.5"
+              // The tab is the control a student reaches for: it is labelled Run and it
+              // sits where the action belongs. It used to only switch tab, so pressing
+              // it on the Run tab did nothing at all and read as a broken button. It now
+              // selects the tab AND runs, so choosing "Run" from the Reference tab runs
+              // the program instead of only showing it.
+              onClick={() => run()}
+              title="Run the program"
+            >
               <Play className="h-3.5 w-3.5" /> Run
             </TabsTrigger>
             <TabsTrigger value="reference" className="gap-1.5">
               <FileText className="h-3.5 w-3.5" /> Reference
+            </TabsTrigger>
+            <TabsTrigger value="limits" className="gap-1.5">
+              <TriangleAlert className="h-3.5 w-3.5" /> Limits
             </TabsTrigger>
           </TabsList>
 
@@ -217,6 +294,15 @@ export default function Pseudocode() {
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5"
+                    onClick={() => setSource((current) => formatPseudocode(current))}
+                    title="Reindent the program without changing what it does"
+                  >
+                    <Wand2 className="h-3.5 w-3.5" /> Format
+                  </Button>
                   <Button onClick={run} size="sm" className="gap-1.5">
                     <Play className="h-3.5 w-3.5" /> Run
                   </Button>
@@ -279,7 +365,7 @@ export default function Pseudocode() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 px-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70">
+                  <span className="text-[12px] md:text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70">
                     {LEVEL_INFO[level].label} examples
                   </span>
                   {samples.map((item) => (
@@ -289,7 +375,7 @@ export default function Pseudocode() {
                       onClick={() => loadSample(item)}
                       aria-pressed={sampleId === item.id}
                       className={cn(
-                        "rounded-full border px-2.5 py-1 text-[11px] transition-colors",
+                        "rounded-full border px-2.5 py-1 text-[12px] md:text-[11px] transition-colors",
                         sampleId === item.id
                           ? "border-primary/60 bg-primary/10 text-primary"
                           : "border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground",
@@ -298,7 +384,7 @@ export default function Pseudocode() {
                       {item.title}
                     </button>
                   ))}
-                  <span className="ml-auto flex items-center gap-1 text-[11px] text-muted-foreground/70">
+                  <span className="ml-auto flex items-center gap-1 text-[12px] md:text-[11px] text-muted-foreground/70">
                     <Keyboard className="h-3 w-3" /> {KEYBOARD_SHORTCUT}
                   </span>
                 </div>
@@ -314,7 +400,7 @@ export default function Pseudocode() {
                     {result && (
                       <Badge
                         variant={result.ok ? "secondary" : "destructive"}
-                        className="gap-1 font-mono text-[10px]"
+                        className="gap-1 font-mono text-[11px] md:text-[10px]"
                       >
                         {result.ok ? (
                           <CheckCircle2 className="h-3 w-3" />
@@ -333,14 +419,58 @@ export default function Pseudocode() {
                     <div className="space-y-3">
                       {result.error && (
                         <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm">
-                          <p className="flex items-start gap-2 font-medium text-destructive">
-                            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                            <span>
-                              Line {result.error.line}: {result.error.message}
-                            </span>
-                          </p>
-                          {result.error.hint && (
-                            <p className="mt-1.5 pl-6 text-muted-foreground">{result.error.hint}</p>
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <p className="flex items-start gap-2 font-medium text-destructive">
+                              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                              <span>
+                                Error on line {result.error.line}: {result.error.message}
+                              </span>
+                            </p>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="shrink-0 gap-1.5"
+                              aria-expanded={showFix}
+                              onClick={() => setShowFix((current) => !current)}
+                            >
+                              <Wrench className="h-3.5 w-3.5" />
+                              {showFix ? "Hide fix" : "Show fix"}
+                            </Button>
+                          </div>
+
+                          {/* The line itself, quoted, because "line 7" means nothing
+                              while the editor is scrolled somewhere else. */}
+                          {source.split("\n")[result.error.line - 1] !== undefined && (
+                            <pre className="mt-2 overflow-x-auto rounded bg-background/60 px-2 py-1 font-mono text-[12px] text-foreground/80">
+                              {source.split("\n")[result.error.line - 1]}
+                            </pre>
+                          )}
+
+                          {showFix && (
+                            <div className="mt-2 space-y-1.5 border-t border-destructive/30 pt-2">
+                              <p className="font-medium text-foreground">How to fix it</p>
+                              <p className="text-muted-foreground">
+                                {result.error.hint ?? "Check the line shown above against the Reference tab: the construct may belong to a higher level, or a bracket, ENDIF, NEXT or ENDPROCEDURE may be missing."}
+                              </p>
+                              <button
+                                type="button"
+                                className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-2"
+                                onClick={() => {
+                                  // Put the caret where the error is, so fixing it means
+                                  // typing, not hunting.
+                                  const editor = editorRef.current;
+                                  if (!editor) return;
+                                  const lines = source.split("\n");
+                                  const index = Math.max(0, result.error!.line - 1);
+                                  const offset = lines.slice(0, index).join("\n").length + (index > 0 ? 1 : 0);
+                                  editor.focus();
+                                  editor.setSelectionRange(offset, offset + (lines[index]?.length ?? 0));
+                                }}
+                              >
+                                Select line {result.error.line} in the editor
+                              </button>
+                            </div>
                           )}
                         </div>
                       )}
@@ -471,7 +601,7 @@ export default function Pseudocode() {
                             </button>
                           </span>
                         </summary>
-                        <pre className="mt-1 max-h-32 overflow-auto whitespace-pre-wrap break-words font-mono text-[11px] text-muted-foreground">
+                        <pre className="mt-1 max-h-32 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] md:text-[11px] text-muted-foreground">
                           {(result?.files ?? files)[name]?.join("\n") ?? ""}
                         </pre>
                       </details>
@@ -525,13 +655,15 @@ export default function Pseudocode() {
               <CardDescription>
                 The constructs the interpreter understands, grouped by the level that introduces them.
                 Field names, values and conditions below are examples, not fixed.
+                Press <span className="font-medium text-foreground">Format</span> above the editor to
+                reindent a program — it changes whitespace only, never what the program does.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
               {LEVELS.map((id) => (
                 <div key={id} className="space-y-2">
                   <h3 className="flex items-center gap-2 text-sm font-semibold">
-                    <Badge variant="outline" className="font-mono text-[10px]">
+                    <Badge variant="outline" className="font-mono text-[11px] md:text-[10px]">
                       {LEVEL_INFO[id].label} {LEVEL_INFO[id].codes}
                     </Badge>
                     <span className="text-muted-foreground">{LEVEL_INFO[id].adds}</span>
@@ -552,6 +684,47 @@ export default function Pseudocode() {
                   </div>
                 </div>
               ))}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="limits" className="space-y-4">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base">What it deliberately does not do</CardTitle>
+              <CardDescription>
+                Being explicit about the edges is more useful than a claim of completeness: these are
+                the places the lab differs from the guide on purpose, or has not caught up yet.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-muted-foreground">
+              <p>
+                <span className="font-medium text-foreground">No CLASS blocks.</span> The 9618 guide
+                defines no class syntax, so object-oriented questions stay conceptual rather than
+                being taught syntax the board never prints.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Files are in memory.</span> They last
+                for the browser session and are never uploaded — nothing leaves the tab.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">INPUT reads the Inputs panel</span> in
+                order, converting to the declared type. It does not prompt inside the output.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">A run is capped</span> at 200,000
+                statements and 200 nested calls, so an endless loop reports itself instead of
+                freezing the tab.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Two things are strict on purpose:</span>
+                a condition must be BOOLEAN, and a REAL assigned to an INTEGER variable is refused
+                rather than truncated — those are the mistakes that cost marks.
+              </p>
+              <p>
+                Anything else that looks wrong is worth reporting: the button at the top of the page
+                opens the feedback form with your program attached.
+              </p>
             </CardContent>
           </Card>
         </TabsContent>

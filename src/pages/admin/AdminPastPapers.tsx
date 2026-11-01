@@ -536,8 +536,8 @@ export default function AdminPastPapers() {
                             <TableCell className="text-sm">{[c.session, c.year].filter(Boolean).join(" ")}</TableCell>
                             <TableCell>
                               {c.ok
-                                ? <Badge variant="outline" className="text-[10px] text-green-600">Live</Badge>
-                                : <Badge variant="outline" className="text-[10px] text-amber-600">{c.status ? `HTTP ${c.status}` : "Unverified"}</Badge>}
+                                ? <Badge variant="outline" className="text-[11px] md:text-[10px] text-green-600">Live</Badge>
+                                : <Badge variant="outline" className="text-[11px] md:text-[10px] text-amber-600">{c.status ? `HTTP ${c.status}` : "Unverified"}</Badge>}
                             </TableCell>
                             <TableCell className="text-right space-x-1 whitespace-nowrap">
                               <Button
@@ -651,7 +651,7 @@ export default function AdminPastPapers() {
                 {visiblePapers.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.title}</TableCell>
-                    <TableCell>{p.level ? <Badge variant="outline" className="text-[10px] uppercase">{p.level}</Badge> : "—"}</TableCell>
+                    <TableCell>{p.level ? <Badge variant="outline" className="text-[11px] md:text-[10px] uppercase">{p.level}</Badge> : "—"}</TableCell>
                     <TableCell>{p.year}</TableCell>
                     <TableCell>{p.session ?? "—"}</TableCell>
                     <TableCell>{p.paper_number ?? "—"}</TableCell>

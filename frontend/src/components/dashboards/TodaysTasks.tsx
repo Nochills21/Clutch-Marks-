@@ -126,7 +126,7 @@ export function TodaysTasks() {
             <ol className="divide-y divide-border/60">
               {planItems.map((p, i) => (
                 <li key={i} className="flex gap-3 py-2.5 text-sm">
-                  <span className="num mt-0.5 text-[11px] text-primary/80">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="num mt-0.5 text-[12px] md:text-[11px] text-primary/80">{String(i + 1).padStart(2, "0")}</span>
                   <span className="flex-1 leading-relaxed">{p.line}</span>
                 </li>
               ))}

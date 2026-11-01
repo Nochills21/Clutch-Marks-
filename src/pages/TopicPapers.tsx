@@ -354,7 +354,7 @@ export default function TopicPapers() {
               return (
                 <div className="space-y-3">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                    <p className="text-[11px] md:text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
                       {archivePaperGroup(paper)} · {LEVEL_LABELS[levelCode]}
                     </p>
                     <h3 className="mt-1 text-sm font-semibold leading-snug">{paper.title}</h3>
@@ -386,7 +386,7 @@ export default function TopicPapers() {
                     </Button>
                   </div>
                   <div className="space-y-1.5 border-t pt-3">
-                    <p className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                    <p className="text-[11px] md:text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
                       Bridge into the topic
                     </p>
                     <Link
@@ -408,7 +408,7 @@ export default function TopicPapers() {
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" /> Practise the ones you got wrong
                     </Link>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-[12px] md:text-[11px] text-muted-foreground">
                     Papers and mark schemes stay on the board's own site — we link there, we never host or copy them.
                   </p>
                 </div>

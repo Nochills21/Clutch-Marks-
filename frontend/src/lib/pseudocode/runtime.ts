@@ -323,6 +323,8 @@ class Interpreter {
         if (!cell) {
           cell = scope.declare(stmt.name, { value: from, type: { kind: "primitive", name: "INTEGER" }, constant: false });
         }
+        let ranBody = false;
+        let lastCounter = from;
         for (let i = from; step > 0 ? i <= to : i >= to; i += step) {
           this.steps += 1;
           if (this.steps > this.options.stepLimit) {
@@ -334,8 +336,15 @@ class Interpreter {
             );
           }
           cell.value = i;
+          ranBody = true;
+          lastCounter = i;
           this.execBlock(stmt.body, scope);
         }
+        // Cambridge increments the counter after each iteration and then tests it,
+        // so the loop ends holding the value that failed the test: end plus one
+        // step, not the last value the body saw. A loop whose body never ran keeps
+        // its start value, because nothing was incremented.
+        cell.value = ranBody ? lastCounter + step : from;
         return;
       }
 
@@ -988,7 +997,11 @@ class Interpreter {
     switch (name) {
       case "length": {
         arity(1, "LENGTH(\"hello\") is 5.");
-        return text(args()[0], "LENGTH's argument").length;
+        const value = args()[0];
+        // LENGTH counts the elements of an array as well as the characters of a
+        // string; refusing an array told students their correct program was wrong.
+        if (isArray(value)) return value.data.length;
+        return text(value, "LENGTH's argument").length;
       }
       case "left": {
         arity(2, 'LEFT("computing", 4) is "comp".');

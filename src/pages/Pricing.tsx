@@ -328,7 +328,7 @@ export default function Pricing() {
                   if (!plan) return null;
                   const term = plan.months === 1 ? "per month" : plan.months === 12 ? "per year" : "per term";
                   return (
-                    <p className="text-center text-[11px] text-muted-foreground">
+                    <p className="text-center text-[12px] md:text-[11px] text-muted-foreground">
                       Free for {TRIAL_DAYS} days, then {totalOf(plan)} {term}
                     </p>
                   );

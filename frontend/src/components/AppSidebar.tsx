@@ -182,12 +182,12 @@ export function AppSidebar() {
       <SidebarContent className="px-3">
         {studentPreview && (
           <div className="mx-1 mt-3 flex items-center justify-between gap-2 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-primary">
+            <span className="flex items-center gap-1.5 text-[12px] md:text-[11px] font-semibold text-primary">
               <Eye className="h-3.5 w-3.5" /> Viewing as student
             </span>
             <button
               onClick={exitStudentPreview}
-              className="text-[11px] font-medium text-primary/80 underline underline-offset-2 hover:text-primary"
+              className="text-[12px] md:text-[11px] font-medium text-primary/80 underline underline-offset-2 hover:text-primary"
             >
               Exit
             </button>
@@ -271,34 +271,34 @@ export function AppSidebar() {
         <div className="flex items-center justify-center gap-1">
             <a
               href="/privacy"
-              className="text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
             >
               Privacy
             </a>
-            <span className="text-sidebar-foreground/20 text-[11px]">·</span>
+            <span className="text-sidebar-foreground/20 text-[12px] md:text-[11px]">·</span>
             <a
               href="/terms"
-              className="text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
             >
               Terms
             </a>
-            <span className="text-sidebar-foreground/20 text-[11px]">·</span>
+            <span className="text-sidebar-foreground/20 text-[12px] md:text-[11px]">·</span>
             <a
               href="/refunds"
-              className="text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
             >
               Refunds
             </a>
-            <span className="text-sidebar-foreground/20 text-[11px]">·</span>
+            <span className="text-sidebar-foreground/20 text-[12px] md:text-[11px]">·</span>
             <a
               href={`mailto:${SITE.supportEmail}`}
               title="Contact support"
-              className="text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
             >
               Support
             </a>
         </div>
-        <p className="pt-1 text-center text-[10px] tabular-nums text-sidebar-foreground/30">
+        <p className="pt-1 text-center text-[11px] md:text-[10px] tabular-nums text-sidebar-foreground/30">
           v{APP_VERSION}
         </p>
       </SidebarFooter>

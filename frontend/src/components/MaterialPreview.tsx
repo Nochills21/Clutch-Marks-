@@ -36,12 +36,12 @@ export function MaterialPreview({ fileUrl, previewUrl, pageCount, sourceRange, v
   const badges = (
     <>
       {pageCount != null && (
-        <span className="inline-flex items-center rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+        <span className="inline-flex items-center rounded bg-muted px-1.5 py-0.5 text-[11px] md:text-[10px] font-medium text-muted-foreground">
           {pageCount} {pageCount === 1 ? "page" : "pages"}
         </span>
       )}
       {sourceRange && (
-        <span className="inline-flex items-center rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+        <span className="inline-flex items-center rounded bg-primary/10 px-1.5 py-0.5 text-[11px] md:text-[10px] font-medium text-primary">
           {sourceRange}
         </span>
       )}

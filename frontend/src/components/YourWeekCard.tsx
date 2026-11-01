@@ -97,7 +97,7 @@ export function YourWeekCard() {
             <li key={d.iso} className="flex flex-1 flex-col items-center gap-1.5">
               <span
                 className={cn(
-                  "flex h-9 w-full items-center justify-center rounded-lg border text-[11px] uppercase tracking-[0.08em]",
+                  "flex h-9 w-full items-center justify-center rounded-lg border text-[12px] md:text-[11px] uppercase tracking-[0.08em]",
                   d.studied
                     ? "border-[hsl(var(--gold-deep))]/60 bg-[hsl(var(--gold-deep))]/15 text-foreground"
                     : "border-border/70 text-muted-foreground/70",

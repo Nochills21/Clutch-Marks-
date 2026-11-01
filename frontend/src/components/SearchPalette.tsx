@@ -127,7 +127,7 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+      className={`rounded-full border px-2.5 py-1 text-[12px] md:text-[11px] font-medium transition-colors ${
         active
           ? "border-primary/50 bg-primary/10 text-primary"
           : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -373,7 +373,7 @@ export function SearchPalette() {
       >
         <Search className="h-4 w-4" />
         <span className="hidden text-xs sm:inline">Search</span>
-        <kbd className="hidden rounded border px-1.5 py-0.5 text-[10px] font-medium md:inline">
+        <kbd className="hidden rounded border px-1.5 py-0.5 text-[11px] md:text-[10px] font-medium md:inline">
           {shortcutInDialog}
         </kbd>
       </Button>
@@ -483,7 +483,7 @@ export function SearchPalette() {
                       >
                         <BookOpen className="mr-2 h-4 w-4 shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1 truncate">{hub.subjectName}</span>
-                        <span className="ml-2 shrink-0 text-[11px] text-muted-foreground">
+                        <span className="ml-2 shrink-0 text-[12px] md:text-[11px] text-muted-foreground">
                           {hub.levelLabel}
                         </span>
                       </CommandItem>
@@ -508,11 +508,11 @@ export function SearchPalette() {
                           <Icon className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate">{topic.name}</span>
-                            <span className="block truncate text-[11px] text-muted-foreground">
+                            <span className="block truncate text-[12px] md:text-[11px] text-muted-foreground">
                               {topic.subjectName} · {topic.levelLabel}
                             </span>
                           </span>
-                          <span className="ml-2 shrink-0 self-center rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                          <span className="ml-2 shrink-0 self-center rounded border px-1.5 py-0.5 text-[11px] md:text-[10px] text-muted-foreground">
                             {destination.label}
                           </span>
                         </CommandItem>
@@ -522,7 +522,7 @@ export function SearchPalette() {
                 </>
               )}
             </CommandList>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2 text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2 text-[12px] md:text-[11px] text-muted-foreground">
               <span className="flex items-center gap-3">
                 <span>↑↓ to move</span>
                 <span>↵ to open</span>

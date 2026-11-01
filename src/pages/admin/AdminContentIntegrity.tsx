@@ -190,7 +190,7 @@ export default function AdminContentIntegrity() {
                   return (
                     <TableRow key={`${f.category}-${f.table_name}-${f.row_id}-${f.field}-${i}`}>
                       <TableCell>
-                        <Badge variant={error ? "destructive" : "secondary"} className="gap-1 text-[11px]">
+                        <Badge variant={error ? "destructive" : "secondary"} className="gap-1 text-[12px] md:text-[11px]">
                           {error && <AlertTriangle className="h-3 w-3" />}
                           {error ? "Error" : "Warning"}
                         </Badge>
@@ -199,7 +199,7 @@ export default function AdminContentIntegrity() {
                         <p className="text-sm font-medium">{meta.label}</p>
                         <p className="text-xs text-muted-foreground">{f.detail}</p>
                         {f.snippet && (
-                          <p className="mt-1 max-w-[420px] truncate font-mono text-[11px] text-muted-foreground">
+                          <p className="mt-1 max-w-[420px] truncate font-mono text-[12px] md:text-[11px] text-muted-foreground">
                             {f.snippet}
                           </p>
                         )}
@@ -210,7 +210,7 @@ export default function AdminContentIntegrity() {
                           {f.table_name}
                           {f.field ? ` · ${f.field}` : ""}
                         </p>
-                        <p className="font-mono text-[10px] text-muted-foreground/70 break-all">
+                        <p className="font-mono text-[11px] md:text-[10px] text-muted-foreground/70 break-all">
                           {f.row_id}
                         </p>
                       </TableCell>

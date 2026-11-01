@@ -216,7 +216,7 @@ export default function Flashcards() {
     if (!name) return null;
     const lv = t ? topicLevelOf(t.id) : "";
     const label = t && dupTopicNames.has(name) && lv ? `${name} · ${lv}` : name;
-    return <Badge variant="secondary" className="text-[10px] shrink-0 max-w-full">{label}</Badge>;
+    return <Badge variant="secondary" className="text-[11px] md:text-[10px] shrink-0 max-w-full">{label}</Badge>;
   };
 
   //_visibleTopicIds picks the topic ids used for the per-topic tab triggers.
@@ -384,7 +384,7 @@ export default function Flashcards() {
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">{s.flashcards?.length ?? 0} cards</span>
                     {(dueCount[s.id] ?? 0) > 0 && (
-                      <Badge className="bg-warning text-warning-foreground text-[10px] gap-1">
+                      <Badge className="bg-warning text-warning-foreground text-[11px] md:text-[10px] gap-1">
                         <RotateCcw className="h-3 w-3" /> {dueCount[s.id]} due
                       </Badge>
                     )}

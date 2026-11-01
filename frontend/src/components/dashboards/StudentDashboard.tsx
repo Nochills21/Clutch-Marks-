@@ -284,7 +284,7 @@ export function StudentDashboard() {
         <div className="flex items-center gap-4">
           <p className="eyebrow">Overview</p>
           <hr className="rule-gold hidden flex-1 sm:block" />
-          <p className="num text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{todayLabel}</p>
+          <p className="num text-[12px] md:text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{todayLabel}</p>
         </div>
         <div>
           <h1 className="display-xl text-4xl sm:text-5xl">
@@ -415,7 +415,7 @@ export function StudentDashboard() {
           </div>
           <Link
             to="/progress"
-            className="num shrink-0 text-[11px] uppercase tracking-[0.14em] text-primary/90 transition-colors hover:text-primary"
+            className="num shrink-0 text-[12px] md:text-[11px] uppercase tracking-[0.14em] text-primary/90 transition-colors hover:text-primary"
           >
             View details
           </Link>
@@ -449,14 +449,14 @@ export function StudentDashboard() {
               return (
                 <li key={`${r.subject_id}-${r.subject_level_id}`} className="p-5 transition-colors duration-300 hover:bg-secondary/40">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <span className="num text-[11px] text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="num text-[12px] md:text-[11px] text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
                     <Link
                       to={`/study/${r.subject_slug}/${r.level}`}
                       className="font-display text-lg tracking-tight transition-colors hover:text-primary"
                     >
                       {r.subject_name}
                     </Link>
-                    <Badge variant="outline" className="border-border/70 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                    <Badge variant="outline" className="border-border/70 text-[11px] md:text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                       {LEVEL_LABELS[r.level] ?? r.level}
                     </Badge>
                     <span className="num ml-auto text-xs text-muted-foreground">
@@ -517,7 +517,7 @@ export function StudentDashboard() {
             <Link key={a.label} to={a.to} className="group">
               <div className="glass-card h-full p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="num text-[11px] text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="num text-[12px] md:text-[11px] text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
                   <a.icon className="h-4 w-4 shrink-0 text-primary/70 transition-colors group-hover:text-primary" />
                 </div>
                 <p className="font-display mt-4 flex items-center gap-2 text-base tracking-tight">

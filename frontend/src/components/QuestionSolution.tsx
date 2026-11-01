@@ -42,7 +42,7 @@ export function ProvenanceBadges({
         <Badge
           key={badge.label}
           variant="outline"
-          className={`text-[10px] font-medium ${toneClass(badge.tone)}`}
+          className={`text-[11px] md:text-[10px] font-medium ${toneClass(badge.tone)}`}
           title={badge.title}
         >
           {badge.label}

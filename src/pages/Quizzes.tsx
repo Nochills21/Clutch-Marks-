@@ -140,6 +140,27 @@ export default function Quizzes() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Headings need the subject's name, which the quiz row does not carry: it
+  // embeds its topic, and a topic knows only subject_level_id. One small public
+  // read gives every heading. If it fails the list still renders — the sections
+  // simply fall back to "General" instead of the page going blank.
+  const [levelLabels, setLevelLabels] = useState<Map<string, { subject: string; level: string }>>(new Map());
+  useEffect(() => {
+    supabase
+      .from("subject_levels")
+      .select("id, level, subjects(name)")
+      .then(({ data, error }) => {
+        if (error) return;
+        const map = new Map<string, { subject: string; level: string }>();
+        for (const row of data ?? []) {
+          const subject = (row as { subjects?: { name?: string | null } | null }).subjects?.name;
+          if (subject) map.set(String(row.id), { subject, level: String(row.level) });
+        }
+        setLevelLabels(map);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Subject & level gate INPUTS. The gate itself renders below, after every
   // hook: returning early from above the hooks would change the hook count
   // between renders and trip React's "fewer hooks than expected" guard.
@@ -184,6 +205,45 @@ export default function Quizzes() {
     visibleQuizzes.every((q) => teacher.coversLevel(q.topics?.subject_level_id as string | undefined));
   const shownQuizzes = teacherOwnsList ? visibleQuizzes : planQuizzes;
   const hiddenCount = teacherOwnsList ? 0 : planHidden;
+
+  // One section per subject-level. Subject alphabetically, then level from the
+  // lowest a student meets, so the same order appears on every visit. Grouping
+  // happens after the preview slice, so a free student still sees the same two
+  // quizzes — they are simply labelled with the subject they belong to.
+  const quizGroups = useMemo(() => {
+    const LEVEL_RANK = ["OL", "IGCSE", "AS", "A2"];
+    const rank = (level: string) => {
+      const at = LEVEL_RANK.indexOf(level);
+      return at === -1 ? LEVEL_RANK.length : at;
+    };
+    const groups = new Map<
+      string,
+      { key: string; title: string; subject: string; level: string; quizzes: QuizRow[] }
+    >();
+    for (const quiz of shownQuizzes) {
+      const levelId = quiz.topics?.subject_level_id as string | undefined;
+      const meta = levelId ? levelLabels.get(levelId) : undefined;
+      const key = levelId && meta ? levelId : "general";
+      const group =
+        groups.get(key) ??
+        {
+          key,
+          // OL and IGCSE are the same level with two names; a student knows IGCSE.
+          title: meta ? `${meta.subject} · ${meta.level === "OL" ? "IGCSE" : meta.level}` : "General",
+          subject: meta?.subject ?? "",
+          level: meta?.level ?? "",
+          quizzes: [],
+        };
+      group.quizzes.push(quiz);
+      groups.set(key, group);
+    }
+    return [...groups.values()].sort((a, b) => {
+      if (a.key === "general") return 1;
+      if (b.key === "general") return -1;
+      // localeCompare so the order is stable across machines and locales.
+      return a.subject.localeCompare(b.subject) || rank(a.level) - rank(b.level);
+    });
+  }, [shownQuizzes, levelLabels]);
 
   const timeLimitSeconds = useMemo(() => {
     const minutes = Number(activeQuiz?.time_limit_minutes ?? 0);
@@ -589,17 +649,17 @@ export default function Quizzes() {
             <CardContent className="grid grid-cols-3 gap-3 text-center">
               <div>
                 <p className="font-mono text-lg font-semibold">{formatSeconds(pacing.totalSeconds)}</p>
-                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Total on answers</p>
+                <p className="text-[12px] md:text-[11px] uppercase tracking-wide text-muted-foreground">Total on answers</p>
               </div>
               <div>
                 <p className="font-mono text-lg font-semibold">{formatSeconds(pacing.medianSeconds)}</p>
-                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Typical question</p>
+                <p className="text-[12px] md:text-[11px] uppercase tracking-wide text-muted-foreground">Typical question</p>
               </div>
               <div>
                 <p className="font-mono text-lg font-semibold">
                   {pacing.slowest ? formatSeconds(pacing.slowest.seconds) : "—"}
                 </p>
-                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <p className="text-[12px] md:text-[11px] uppercase tracking-wide text-muted-foreground">
                   {pacing.slowest ? `Slowest (Q${pacing.slowest.ordinal + 1})` : "Slowest"}
                 </p>
               </div>
@@ -708,14 +768,23 @@ export default function Quizzes() {
           </Button>
         </CardContent></Card>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shownQuizzes.map((q) => (
+        <div className="space-y-8">
+          {quizGroups.map((group) => (
+            <section key={group.key} className="space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h2 className="text-lg font-semibold tracking-tight">{group.title}</h2>
+                <span className="text-xs text-muted-foreground">
+                  {group.quizzes.length} {group.quizzes.length === 1 ? "quiz" : "quizzes"}
+                </span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {group.quizzes.map((q) => (
             <Card key={q.id} className="cursor-pointer neon-border bg-card hover:border-primary/40 transition-all" onClick={() => startQuiz(q)}>
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <Badge variant="secondary">{q.topics?.name ?? "General"}</Badge>
                   <div className="flex items-center gap-2">
-                    {q.exam_file_url && <Badge variant="outline" className="border-primary/30 text-primary text-[10px]">📎 Exam</Badge>}
+                    {q.exam_file_url && <Badge variant="outline" className="border-primary/30 text-primary text-[11px] md:text-[10px]">📎 Exam</Badge>}
                     {q.time_limit_minutes && <span className="flex items-center gap-1 text-xs text-muted-foreground"><Clock className="h-3 w-3" />{q.time_limit_minutes}m</span>}
                   </div>
                 </div>
@@ -726,6 +795,9 @@ export default function Quizzes() {
                 <Button size="sm" className="w-full bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">Start Quiz</Button>
               </CardContent>
             </Card>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}

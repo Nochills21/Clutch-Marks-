@@ -235,8 +235,8 @@ export default function AdminFlashcards() {
                           <p className="text-sm font-medium truncate"><MathText text={c.front} /></p>
                           <p className="text-xs text-muted-foreground truncate"><MathText text={c.back} /></p>
                         </div>
-                        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Edit card “${c.front}”`} title="Edit card" onClick={() => startEditCard(c)}><Pencil className="h-3 w-3" /></Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Delete card “${c.front}”`} title="Delete card" onClick={() => deleteCard(c.id)}><Trash2 className="h-3 w-3 text-destructive" /></Button>
+                        <Button variant="ghost" size="icon" className="h-11 w-11 md:h-8 md:w-8" aria-label={`Edit card “${c.front}”`} title="Edit card" onClick={() => startEditCard(c)}><Pencil className="h-3 w-3" /></Button>
+                        <Button variant="ghost" size="icon" className="h-11 w-11 md:h-8 md:w-8" aria-label={`Delete card “${c.front}”`} title="Delete card" onClick={() => deleteCard(c.id)}><Trash2 className="h-3 w-3 text-destructive" /></Button>
                       </div>
                     ))}
                   </div>

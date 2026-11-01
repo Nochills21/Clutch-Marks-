@@ -29,6 +29,18 @@ elif [ -x ".freebuff/gitleaks.exe" ]; then
   GITLEAKS=".freebuff/gitleaks.exe"
 elif [ -x ".freebuff/gitleaks" ]; then
   GITLEAKS=".freebuff/gitleaks"
+else
+  # A winget install writes the binary under Packages/ and only puts a shim on
+  # PATH, which an already-open shell — and therefore this hook — does not see
+  # until it restarts. Without this branch `winget install gitleaks` succeeds and
+  # the hook still refuses every commit with "scanner unavailable", which is the
+  # same silently-off control the exit code 2 exists to prevent.
+  for candidate in "${LOCALAPPDATA:-}/Microsoft/WinGet/Packages"/*Gitleaks*/gitleaks.exe; do
+    if [ -x "$candidate" ]; then
+      GITLEAKS="$candidate"
+      break
+    fi
+  done
 fi
 
 if [ -z "$GITLEAKS" ]; then

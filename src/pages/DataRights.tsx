@@ -296,7 +296,7 @@ export default function DataRights() {
                   <ul className="space-y-2">
                     {rows.map(r => (
                       <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-border/60 px-3 py-2 text-xs">
-                        <span className="font-mono text-[11px] text-muted-foreground">{r.id.slice(0, 8)}</span>
+                        <span className="font-mono text-[12px] md:text-[11px] text-muted-foreground">{r.id.slice(0, 8)}</span>
                         <span className="text-foreground">{statusLabel(r.kind)}</span>
                         <Badge variant="secondary" className={STATUS_STYLE[r.status] ?? ""}>
                           {statusLabel(r.status)}
@@ -309,7 +309,7 @@ export default function DataRights() {
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="ml-auto h-6 gap-1 px-2 text-[11px] text-destructive hover:bg-destructive/10"
+                            className="ml-auto h-10 gap-1 px-2 md:h-6 text-[12px] md:text-[11px] text-destructive hover:bg-destructive/10"
                             disabled={withdrawing === r.id}
                             onClick={() => withdraw(r.id)}
                           >

@@ -427,7 +427,7 @@ export default function ProgressPage() {
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-semibold text-sm leading-tight">{s.name}</p>
-                    <Badge variant="outline" className="gap-1 text-[10px]">
+                    <Badge variant="outline" className="gap-1 text-[11px] md:text-[10px]">
                       <Icon className="h-3 w-3" /> {band.label}
                     </Badge>
                   </div>
@@ -441,12 +441,12 @@ export default function ProgressPage() {
                   {(s.practiceIncorrect > 0 || s.bookmarked > 0) && (
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {s.practiceIncorrect > 0 && (
-                        <Badge variant="outline" className="gap-1 text-muted-foreground text-[10px]">
+                        <Badge variant="outline" className="gap-1 text-muted-foreground text-[11px] md:text-[10px]">
                           <RotateCcw className="h-3 w-3" /> {s.practiceIncorrect} to revisit
                         </Badge>
                       )}
                       {s.bookmarked > 0 && (
-                        <Badge variant="outline" className="gap-1 text-primary border-primary/40 text-[10px]">
+                        <Badge variant="outline" className="gap-1 text-primary border-primary/40 text-[11px] md:text-[10px]">
                           <Bookmark className="h-3 w-3" /> {s.bookmarked} saved
                         </Badge>
                       )}

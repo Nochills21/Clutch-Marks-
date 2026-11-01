@@ -131,7 +131,7 @@ export function NotificationCenter() {
               // spilled sideways and collided with the header controls; the
               // word survives for screen readers instead.
               <Badge
-                className="absolute -top-1 -right-1 h-5 min-w-5 justify-center border-2 border-background bg-primary p-0 text-[10px] tabular-nums text-primary-foreground"
+                className="absolute -top-1 -right-1 h-5 min-w-5 justify-center border-2 border-background bg-primary p-0 text-[11px] md:text-[10px] tabular-nums text-primary-foreground"
                 aria-label={`${unread} unread ${unread === 1 ? "announcement" : "announcements"}`}
               >
                 <span aria-hidden="true">{unread > 9 ? "9+" : unread}</span>
@@ -148,7 +148,7 @@ export function NotificationCenter() {
             <div className="flex items-center text-sm font-semibold">
               Notifications
               {unread > 0 && (
-                <Badge className="ml-2 text-[10px] bg-red-500/15 text-red-600 border-red-500/20">
+                <Badge className="ml-2 text-[11px] md:text-[10px] bg-red-500/15 text-red-600 border-red-500/20">
                   {unread} new
                 </Badge>
               )}
@@ -200,7 +200,7 @@ export function NotificationCenter() {
                           {n.title}
                         </p>
                         <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">{n.content}</p>
-                        <p className="text-[10px] text-muted-foreground/70 mt-1">
+                        <p className="text-[11px] md:text-[10px] text-muted-foreground/70 mt-1">
                           {formatDistanceToNow(new Date(n.publishedAt), { addSuffix: true })}
                         </p>
                       </div>

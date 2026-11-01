@@ -620,7 +620,7 @@ export default function PastPapers() {
                   <div className="text-sm text-muted-foreground space-y-1">
                     <div className="flex items-center gap-1.5">
                       {p.topics?.subject_levels?.level && (
-                        <Badge variant="outline" className="text-[10px] uppercase tracking-[0.08em]">
+                        <Badge variant="outline" className="text-[11px] md:text-[10px] uppercase tracking-[0.08em]">
                           {levelLabel(p.topics?.subject_levels?.level)}
                         </Badge>
                       )}
@@ -685,7 +685,7 @@ export default function PastPapers() {
                       const score = attemptsByPaper.get(p.id);
                       if (!score) return null;
                       return (
-                        <Badge variant="outline" className="gap-1 text-[10px] text-primary">
+                        <Badge variant="outline" className="gap-1 text-[11px] md:text-[10px] text-primary">
                           <Trophy className="h-3 w-3" /> Best {score.best}%
                           {score.count > 1 ? ` · ${score.count} sittings` : ""}
                         </Badge>

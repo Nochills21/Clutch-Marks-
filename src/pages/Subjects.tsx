@@ -128,7 +128,7 @@ export default function Subjects() {
                   <p className="text-xs text-muted-foreground">{o.levelLabel}</p>
                 </div>
                 {isYours ? (
-                  <Badge variant="secondary" className="shrink-0 text-[10px]">
+                  <Badge variant="secondary" className="shrink-0 text-[11px] md:text-[10px]">
                     Yours
                   </Badge>
                 ) : isAdmin || !user ? null : (

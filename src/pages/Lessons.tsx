@@ -359,8 +359,8 @@ export default function Lessons() {
                     </div>
                     {meta && (
                       <div className="ml-1 flex flex-wrap gap-1">
-                        <Badge variant="secondary" className="text-[10px]">{meta.subject}</Badge>
-                        <Badge variant="outline" className="text-[10px]">{LEVEL_LABELS[meta.level as "OL"] ?? meta.level}</Badge>
+                        <Badge variant="secondary" className="text-[11px] md:text-[10px]">{meta.subject}</Badge>
+                        <Badge variant="outline" className="text-[11px] md:text-[10px]">{LEVEL_LABELS[meta.level as "OL"] ?? meta.level}</Badge>
                       </div>
                     )}
                   </div>
@@ -381,7 +381,7 @@ export default function Lessons() {
                       </Button>
                     </div>
                     {topicLessons.length > 0 && (
-                      <p className="px-3 pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Lessons</p>
+                      <p className="px-3 pt-1 text-[12px] md:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Lessons</p>
                     )}
                     {topicLessons.map((lesson) => {
                       const dest = topicLinks[lesson.topic_id]?.notes;
@@ -429,7 +429,7 @@ export default function Lessons() {
                       );
                     })}
                     {topicNotes.length > 0 && (
-                      <p className="px-3 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Files & notes</p>
+                      <p className="px-3 pt-2 text-[12px] md:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Files & notes</p>
                     )}
                     {topicNotes.map((n) => {
                       const dest = topicLinks[n.topic_id]?.notes;

@@ -173,8 +173,8 @@ export default function AdminQuestionBank() {
             <Card key={q.id}>
               <CardContent className="p-4 space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  {topicName && <Badge variant="secondary" className="text-[10px]">{topicName}</Badge>}
-                  {quiz && <Badge variant="outline" className="text-[10px]">{quiz.title}</Badge>}
+                  {topicName && <Badge variant="secondary" className="text-[11px] md:text-[10px]">{topicName}</Badge>}
+                  {quiz && <Badge variant="outline" className="text-[11px] md:text-[10px]">{quiz.title}</Badge>}
                 </div>
                 <p className="text-sm"><MathText text={q.question_text} /></p>
               </CardContent>

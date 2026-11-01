@@ -29,6 +29,7 @@ export const PUBLIC_CONTENT_PREFIXES = [
   "/quizzes",
   "/past-papers",
   "/study/",
+  "/pseudocode",
 ] as const;
 
 /**

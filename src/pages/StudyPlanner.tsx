@@ -314,7 +314,7 @@ export default function StudyPlanner() {
                       <CalendarIcon className="h-3 w-3" />
                       {format(new Date(p.created_at), "MMM d, yyyy")}
                       {p.end_date && <> → exam {format(new Date(p.end_date), "MMM d, yyyy")}</>}
-                      {p.ai_generated && <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider text-primary/70">AI generated</span>}
+                      {p.ai_generated && <span className="ml-2 text-[11px] md:text-[10px] font-semibold uppercase tracking-wider text-primary/70">AI generated</span>}
                     </CardDescription>
                   </div>
                   <div className="flex shrink-0 gap-1">

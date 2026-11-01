@@ -485,7 +485,7 @@ export default function Notes() {
                       <button
                         onClick={() => toggle(n.id)}
                         aria-label={studied ? "Mark as not studied" : "Mark as studied"}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-transform hover:bg-muted"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-transform hover:bg-muted md:h-8 md:w-8"
                       >
                         {studied
                           ? <CheckCircle2 className="h-5 w-5 text-primary" />
@@ -515,13 +515,13 @@ export default function Notes() {
                           </>
                         )}
                         {n.material_type === "summary" && (
-                          <Badge variant="outline" className="text-[10px] capitalize">Summary</Badge>
+                          <Badge variant="outline" className="text-[11px] md:text-[10px] capitalize">Summary</Badge>
                         )}
                         {/* Locked entries stay listed: a free account gets one note
                             per subject and level, and the rows it cannot open are
                             what the plan is selling. */}
                         {locked && (
-                          <Badge variant="outline" className="gap-1 border-dashed text-[10px] text-muted-foreground">
+                          <Badge variant="outline" className="gap-1 border-dashed text-[11px] md:text-[10px] text-muted-foreground">
                             <Lock className="h-3 w-3" /> Full plan
                           </Badge>
                         )}

@@ -13,6 +13,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -393,7 +394,7 @@ export default function Auth() {
                   </Button>
                   <div className="flex items-center gap-3" aria-hidden="true">
                     <span className="h-px flex-1 bg-border" />
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">or</span>
+                    <span className="text-[12px] md:text-[11px] uppercase tracking-[0.14em] text-muted-foreground">or</span>
                     <span className="h-px flex-1 bg-border" />
                   </div>
                 </div>
@@ -439,7 +440,7 @@ export default function Auth() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="login-password" className="text-sm font-medium">Password</Label>
-                    <Input id="login-password" type="password" placeholder="••••••••" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required className={inputClasses} />
+                    <PasswordInput id="login-password" autoComplete="current-password" placeholder="••••••••" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required className={inputClasses} />
                   </div>
                   <Button type="submit" className="w-full h-11 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] hover:opacity-90 transition-opacity shadow-md glow-shadow font-semibold text-sm text-primary-foreground" disabled={loading}>
                     {loading ? "Signing in…" : "Sign In"}
@@ -486,7 +487,7 @@ export default function Auth() {
                   )}
                   <div className="space-y-2">
                     <Label htmlFor="signup-password" className="text-sm font-medium">Password</Label>
-                    <Input id="signup-password" type="password" placeholder="6+ chars, mixed case, number, symbol" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} required minLength={6} className={inputClasses} />
+                    <PasswordInput id="signup-password" autoComplete="new-password" placeholder="6+ chars, mixed case, number, symbol" value={signupPassword} onChange={e => setSignupPassword(e.target.value)} required minLength={6} className={inputClasses} />
                     <p className="text-xs text-muted-foreground">{PASSWORD_RULES_TEXT}</p>
                   </div>
                   <div className="space-y-2">

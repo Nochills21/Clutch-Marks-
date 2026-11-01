@@ -65,7 +65,7 @@ export function MasteryNextCard() {
             <GraduationCap className="h-5 w-5 text-primary" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <p className="text-[12px] md:text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               {copy.title}
               {dueCount > 0 && (
                 <span className="ml-2 inline-flex items-center gap-1 normal-case tracking-normal text-amber-600">

@@ -87,7 +87,7 @@ export class AppErrorBoundary extends Component<Props, State> {
             <summary className="cursor-pointer text-xs text-muted-foreground">
               Technical details
             </summary>
-            <pre className="mt-2 max-h-48 overflow-auto rounded-md bg-muted p-3 text-left text-[11px] leading-relaxed text-muted-foreground">
+            <pre className="mt-2 max-h-48 overflow-auto rounded-md bg-muted p-3 text-left text-[12px] md:text-[11px] leading-relaxed text-muted-foreground">
               {error.name}: {error.message}
             </pre>
           </details>

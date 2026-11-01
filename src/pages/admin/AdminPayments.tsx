@@ -168,7 +168,7 @@ export default function AdminPayments() {
                         {r.status.replace("_", " ")}
                       </Badge>
                       {r.stripe_status && r.stripe_status !== r.status && (
-                        <span className="mt-1 block text-[10px] text-muted-foreground">Stripe: {r.stripe_status}</span>
+                        <span className="mt-1 block text-[11px] md:text-[10px] text-muted-foreground">Stripe: {r.stripe_status}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-xs">{dateOf(r.starts_at ?? r.created_at)}</TableCell>
@@ -187,7 +187,7 @@ export default function AdminPayments() {
                           href={`https://dashboard.stripe.com/subscriptions/${r.stripe_subscription_id}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-primary underline"
+                          className="font-mono text-[12px] md:text-[11px] text-primary underline"
                         >
                           {r.stripe_subscription_id}
                         </a>

@@ -304,7 +304,7 @@ export default function AdminSubjects() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-semibold">{LEVEL_LABELS[l.level]}</p>
-                        <p className="text-[11px] text-muted-foreground">{lvlTopics.length} topic{lvlTopics.length === 1 ? "" : "s"}</p>
+                        <p className="text-[12px] md:text-[11px] text-muted-foreground">{lvlTopics.length} topic{lvlTopics.length === 1 ? "" : "s"}</p>
                       </div>
                       {/* A bare switch announces just "switch, on": name it for the
                           subject + level it actually controls. */}

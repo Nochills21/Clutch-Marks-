@@ -313,11 +313,11 @@ export default function Mastery() {
                     </div>
                     <div className="flex items-center gap-2">
                       {summary.examReady ? (
-                        <Badge variant="secondary" className="gap-1 text-[11px] text-emerald-600">
+                        <Badge variant="secondary" className="gap-1 text-[12px] md:text-[11px] text-emerald-600">
                           <CheckCircle2 className="h-3 w-3" /> Exam-ready
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="text-[11px]">
+                        <Badge variant="outline" className="text-[12px] md:text-[11px]">
                           {group.mastered} / {group.objectives.length} mastered
                         </Badge>
                       )}
@@ -344,7 +344,7 @@ export default function Mastery() {
                             {row.statement}
                           </p>
                           <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                            <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${meta.tone}`}>
+                            <span className={`rounded px-1.5 py-0.5 text-[11px] md:text-[10px] font-medium ${meta.tone}`}>
                               {meta.label}
                             </span>
                             <span>{checksLabel(row)}</span>

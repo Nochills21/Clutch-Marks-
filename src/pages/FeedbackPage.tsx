@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
+import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,6 +25,7 @@ const TOOLS = [
   { value: "flashcards", label: "Flashcards" },
   { value: "past_papers", label: "Past papers" },
   { value: "planner", label: "Study planner" },
+  { value: "pseudocode", label: "Pseudocode lab" },
   { value: "lesson", label: "Lesson" },
   { value: "other", label: "Something else" },
 ] as const;
@@ -49,6 +51,26 @@ export default function FeedbackPage() {
   const [mine, setMine] = useState<FeedbackRow[]>([]);
   const [loading, setLoading] = useState(true);
   const { failure, report, clear } = useLoadFailure("your feedback history");
+
+  // A tool can hand the reader here with the context already in the form —
+  // the pseudocode lab sends the level, the program and the error message.
+  // Without this the student retypes what the page already knew, and a report
+  // that takes two minutes to write is a report most people do not send.
+  const [searchParams] = useSearchParams();
+  useEffect(() => {
+    const preTool = searchParams.get("tool");
+    const preLabel = searchParams.get("label");
+    const preRating = searchParams.get("rating");
+    const preMessage = searchParams.get("message");
+    if (preTool && TOOLS.some((entry) => entry.value === preTool)) setTool(preTool);
+    if (preLabel) setLabel(preLabel);
+    if (preRating === "error" || preRating === "unclear" || preRating === "suggestion" || preRating === "helpful") {
+      setRating(preRating);
+    }
+    if (preMessage) setMessage(preMessage);
+    // Only when the query string changes: typing must not be overwritten.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const loadMine = useCallback(async () => {
     setLoading(true);
@@ -203,7 +225,7 @@ export default function FeedbackPage() {
                       {f.tool_label && <span className="text-muted-foreground font-normal"> · {f.tool_label}</span>}
                     </p>
                     <p className="text-xs text-muted-foreground line-clamp-2">{f.message}</p>
-                    <p className="text-[10px] text-muted-foreground mt-1">{format(new Date(f.created_at), "MMM d, yyyy")}</p>
+                    <p className="text-[11px] md:text-[10px] text-muted-foreground mt-1">{format(new Date(f.created_at), "MMM d, yyyy")}</p>
                   </div>
                   {statusBadge(f.status)}
                 </CardContent>
