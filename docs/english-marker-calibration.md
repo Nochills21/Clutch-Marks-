@@ -131,6 +131,34 @@ Against the examiner, the marker before the fix was **2.3× further out on 9280*
    acceptable, and it is why the panel says "Assessment criteria — <band>"
    rather than asserting a fact.
 
+## 2026-11-01 — the probe was broken, not the marker
+
+The English evaluator had one live gate, `probe-english-marker-live.cjs`, and
+after the key rotation of 2026-10-30 it stopped working **before marking
+anything**: it resolved `service_role` from `GET /api-keys`, and that endpoint
+now answers 403 to the Management token while the legacy JWT is disabled. The
+failure read as a marker defect and was not one.
+
+The probe now needs no secret key: it creates its throwaway student through the
+Management API (`/database/query`), signs in through GoTrue with the
+publishable key, and cleans up in SQL. Two things had to be discovered rather
+than assumed:
+
+- A hand-made `auth.users` row needs the `auth.identities` row as well, or the
+  password grant fails.
+- GoTrue scans `confirmation_token`, `recovery_token`, `email_change`,
+  `email_change_token_new` and `last_sign_in_at` into non-nullable fields, so a
+  row that leaves them NULL answers **500 "Database error querying schema"** —
+  not a clean credential error. `auth.identities.email` is a **generated**
+  column and cannot be inserted (428C9).
+
+It also now marks **both** qualifications in one run — a 0500/22 composition and
+a 9280/W letter — and asserts the board's own criteria per paper
+(`Content and Structure` + `Style and Accuracy` for 0500; `Content and
+Communication` + `Language` for 9280), that a placed band carries marks, that
+no `M1`/`A1`/`B1` label appears on a writing task, and that the stored
+`ai_correction` row keeps `marking_mode: "band"` with its criteria.
+
 ## Known limits
 
 - **Small sample.** 13 scripts, 26 markings, one session. Enough to pin the

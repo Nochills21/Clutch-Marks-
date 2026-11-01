@@ -143,6 +143,47 @@ and `paper_url` stays null so nothing in the app can serve a board PDF. The rows
 are filed round-robin onto the eight topics, which is enough for every topic page
 to show sittings rather than the empty-state banner.
 
+## Phase 4 complete — all five qualifications activated (2026-11-01)
+
+The activation step this page used to defer has been taken. What is true now:
+
+| | 9201 Biology | 9202 Chemistry | 9203 Physics | 9260 Maths | 9210 Computer Science |
+|---|---|---|---|---|---|
+| `subjects.is_active` / `subject_levels.is_active` | true | true | true | true | true |
+| Topics | 6 | 10 | 8 | 4 | 8 |
+| Notes | 6 | 10 | 8 | 8 | 16 |
+| Questions | 144 | 150 | 193 | 58 | 119 |
+| Flashcard cards | 240 | 120 | 321 | 61 | 115 |
+| Paper rows (board-linked) | 18 | 18 | 18 | 36 | 18 |
+| In `topicManifest.generated.ts` | yes | yes | yes | yes | yes |
+
+`mathematics-oxfordaqa` has four papers per May/June series (Paper 1C/2C Core,
+Paper 1E/2E Extension, 80 marks each) and `computer-science-oxfordaqa` two
+(Paper 1 Programming, Paper 2 Concepts and principles), both read from the
+board's own specification text rather than assumed. Every `paper_url` stays
+null: the rows are board links, and `pastPaperFiles.ts` now maps all five
+board-qualified `subject/LEVEL/oxfordaqa` keys to their qualification pages,
+each opened and confirmed 200 before being written.
+
+Three things had to change for activation to be safe:
+
+1. **`scripts/generate-topic-manifest.cjs` ignored `is_active`.** It selected
+   every topic in the database, so regenerating the manifest while these five
+   were still hidden would have published 36 hidden topics into
+   `topicManifest.generated.ts`, the sitemap and the prerendered routes. It now
+   filters `s.is_active and sl.is_active`.
+2. **`subjectCatalogue.ts` would have invented names.** `familyOf` returned the
+   slug, so copy would have read "Chemistry Oxfordaqa" beside "Chemistry" and
+   counted both. A `-oxfordaqa` suffix now folds into the base family, which
+   keeps the public subject list at six and leaves the picker untouched — it
+   lists `subject_levels`, so both qualifications stay choosable.
+3. **`public/llms.txt` must link every hub.** The SEO suite fails if a
+   subject+level hub is missing, so the five IGCSE hubs were added.
+
+Measured after activation: `npm run build` prerendered **703 study pages** and
+wrote a **715-URL sitemap** (from 590 and 602), `tsc` clean, and the SEO,
+global-search and past-paper suites pass 78/78.
+
 ## What remains
 
 - **Biology 9201 question bank** (6 topics) and **its past papers**; the Physics
@@ -167,3 +208,44 @@ to show sittings rather than the empty-state banner.
   (3.4 Particle model of matter, 3.5 Electricity and magnetism) carry only two
   subsections each — which is why a Physics note has to work harder to reach the
   depth bar than a Chemistry one did.
+
+
+## Depth pass, 2026-10-31
+
+`gate-notes-depth.cjs` was green for all 24 science notes, but green only means
+the structural floor. Measured against the depth standard in
+`docs/notes-depth.md`, the OxfordAQA block was the thinnest in the estate:
+9,129–22,381 characters of text, 9–16 `<h3>` sections, and **not one figure in
+twenty-four notes**.
+
+Six notes were deepened by append (the existing body is never rewritten), each
+with mechanism-level explanation, a worked argument where arithmetic exists, a
+command-word table, and four marked exam questions:
+
+| Note | Text before | Text after | Figure |
+| --- | --- | --- | --- |
+| Biology: Inheritance | 9,129 | 12,872 | Punnett square |
+| Biology: Variation and Evolution | 9,563 | 12,486 | — |
+| Biology: Ecology | 10,995 | 13,731 | energy pyramid |
+| Biology: Organisation | 11,309 | 14,131 | surface-area cubes |
+| Physics: Particle Model of Matter | 11,308 | 13,701 | — |
+| Chemistry: Energy Changes | 11,799 | 15,163 | reaction profile |
+
+The block went from **14,090 mean text / 11.8 mean sections / 0 figures** to
+**15,194 / 13.0 / 4 of 24**. All three units still pass the gate (6/6, 10/10,
+8/8), and the formula and answer audits were re-run; the two spelled-out
+`delta theta` occurrences the formula audit caught in the new sections were
+replaced with the glyph.
+
+### What this pass did not do
+
+- **Eighteen of the 24 science notes are still at the older standard** (no
+  figure, 9–16 sections). They pass the gate; they do not yet meet the depth
+  standard.
+- **OxfordAQA Mathematics (9260) and Computer Science (9210) do not exist in
+  this database.** The board publishes both, but there is no `subjects` row, no
+  level, no topics, no statements and no notes for either. Building one is the
+  full pipeline in `docs/oxfordaqa-9202.md`: specification parse, subject and
+  level, topics, statements, notes, question bank, papers, then activation. It
+  was not fabricated here, and no note was written against a topic that does not
+  exist.

@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-10-30T10:18:00.141Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-01T04:29:31.666Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -266,6 +266,13 @@ create table if not exists public."profiles" (
   "email" text,
   constraint "profiles_pkey" PRIMARY KEY (id),
   constraint "profiles_user_id_key" UNIQUE (user_id)
+);
+create table if not exists public."rate_limit_events" (
+  "id" bigint default nextval('rate_limit_events_id_seq'::regclass) not null,
+  "bucket" text not null,
+  "subject" uuid not null,
+  "created_at" timestamp with time zone default now() not null,
+  constraint "rate_limit_events_pkey" PRIMARY KEY (id)
 );
 create table if not exists public."streaks" (
   "user_id" uuid not null,
@@ -775,6 +782,7 @@ create index if not exists idx_question_bookmarks_user ON public.question_bookma
 create index if not exists question_timings_user_quiz_idx ON public.question_timings USING btree (user_id, quiz_id);
 create index if not exists idx_questions_objective ON public.questions USING btree (objective_id);
 create index if not exists idx_questions_statement ON public.questions USING btree (statement_id);
+create index if not exists rate_limit_events_lookup_idx ON public.rate_limit_events USING btree (bucket, subject, created_at DESC);
 create index if not exists idx_student_subject_prefs_user ON public.student_subject_prefs USING btree (user_id);
 create UNIQUE index if not exists study_sessions_one_active ON public.study_sessions USING btree (user_id) WHERE (status = 'active'::text);
 create index if not exists study_sessions_user_time ON public.study_sessions USING btree (user_id, started_at DESC);
@@ -934,6 +942,40 @@ alter table public."xp_events" drop constraint if exists "xp_events_user_id_fkey
 alter table public."xp_events" add constraint "xp_events_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 
 -- ============ functions ============
+CREATE OR REPLACE FUNCTION public.admin_question_bank(_limit integer DEFAULT 5000)
+ RETURNS SETOF questions
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if not public.is_admin(auth.uid()) then
+    raise exception 'not authorized' using errcode = '42501';
+  end if;
+  return query
+    select q.* from public.questions q
+    order by q.created_at desc
+    limit greatest(1, least(coalesce(_limit, 5000), 10000));
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.admin_quiz_questions(_quiz_id uuid)
+ RETURNS SETOF questions
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if not public.is_admin(auth.uid()) then
+    raise exception 'not authorized' using errcode = '42501';
+  end if;
+  return query
+    select q.* from public.questions q
+    where q.quiz_id = _quiz_id
+    order by q.sort_order, q.created_at;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.ai_marker_quota_today()
  RETURNS TABLE(marked_today integer, refusals_today integer, last_refusal_at timestamp with time zone, window_start timestamp with time zone)
  LANGUAGE plpgsql
@@ -1246,6 +1288,69 @@ begin
     'corrected_mistake', _corrected,
     'first_attempt', _first_try
   );
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.consume_rate_limit(_bucket text, _subject uuid, _limit integer, _window_seconds integer)
+ RETURNS TABLE(allowed boolean, remaining integer, retry_after integer)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  _used integer;
+  _oldest timestamptz;
+begin
+  -- Validate the shape, not just the values: a bucket is a fixed label chosen by
+  -- the server, so anything long, short or null is a programming error rather
+  -- than something to silently accept.
+  if _bucket is null or length(_bucket) < 3 or length(_bucket) > 64 then
+    raise exception 'invalid rate-limit bucket' using errcode = '22023';
+  end if;
+  if _subject is null then
+    raise exception 'rate limit needs a subject' using errcode = '22023';
+  end if;
+  if _limit is null or _limit < 1 or _limit > 10000 then
+    raise exception 'invalid rate-limit limit' using errcode = '22023';
+  end if;
+  if _window_seconds is null or _window_seconds < 1 or _window_seconds > 86400 then
+    raise exception 'invalid rate-limit window' using errcode = '22023';
+  end if;
+
+  if auth.uid() is not null and _subject <> auth.uid() then
+    raise exception 'not authorized' using errcode = '42501';
+  end if;
+
+  -- Keep the table bounded without a cron job: anything older than a day can
+  -- never satisfy a window of at most one day, so it is dead weight.
+  delete from public.rate_limit_events e
+   where e.bucket = _bucket
+     and e.subject = _subject
+     and e.created_at < now() - interval '1 day';
+
+  select count(*), min(e.created_at)
+    into _used, _oldest
+    from public.rate_limit_events e
+   where e.bucket = _bucket
+     and e.subject = _subject
+     and e.created_at > now() - make_interval(secs => _window_seconds);
+
+  if _used >= _limit then
+    -- retry_after is when the oldest event falls out of the window, so a client
+    -- can wait exactly as long as it needs to instead of guessing.
+    return query
+      select false,
+             0,
+             greatest(
+               1,
+               ceil(extract(epoch from (_oldest + make_interval(secs => _window_seconds)) - now()))
+             )::integer;
+    return;
+  end if;
+
+  insert into public.rate_limit_events (bucket, subject) values (_bucket, _subject);
+
+  return query select true, _limit - _used - 1, 0;
 end;
 $function$;
 
@@ -2747,6 +2852,29 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.rate_limit_status(_bucket text, _limit integer, _window_seconds integer)
+ RETURNS TABLE(used integer, remaining integer, resets_at timestamp with time zone)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  _uid uuid := auth.uid();
+begin
+  if _uid is null then
+    raise exception 'not authorized' using errcode = '42501';
+  end if;
+  return query
+    select count(*)::integer,
+           greatest(0, _limit - count(*)::integer),
+           min(e.created_at) + make_interval(secs => _window_seconds)
+      from public.rate_limit_events e
+     where e.bucket = _bucket
+       and e.subject = _uid
+       and e.created_at > now() - make_interval(secs => _window_seconds);
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.record_objective_evidence(_user_id uuid, _question_id uuid, _is_correct boolean)
  RETURNS void
  LANGUAGE plpgsql
@@ -3649,11 +3777,11 @@ alter table public."announcements" enable row level security;
 alter table public."user_roles" enable row level security;
 alter table public."study_materials" enable row level security;
 alter table public."homework_submissions" enable row level security;
+alter table public."questions" enable row level security;
 alter table public."quiz_attempts" enable row level security;
 alter table public."xp_daily" enable row level security;
 alter table public."quizzes" enable row level security;
 alter table public."lessons" enable row level security;
-alter table public."questions" enable row level security;
 alter table public."lesson_progress" enable row level security;
 alter table public."homework" enable row level security;
 alter table public."subjects" enable row level security;
@@ -3692,6 +3820,7 @@ alter table public."consent_records" enable row level security;
 alter table public."teacher_subjects" enable row level security;
 alter table public."data_requests" enable row level security;
 alter table public."learning_objectives" enable row level security;
+alter table public."rate_limit_events" enable row level security;
 
 drop policy if exists "Admin audit log read - approved admins only" on public."admin_audit_log";
 create policy "Admin audit log read - approved admins only" on public."admin_audit_log" for select using ((EXISTS ( SELECT 1
@@ -4136,8 +4265,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."q
 grant SELECT on public."question_timings" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."question_timings" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."question_timings" to service_role;
-grant SELECT on public."questions" to anon;
-grant DELETE, INSERT, SELECT, UPDATE on public."questions" to authenticated;
+grant DELETE, INSERT, UPDATE on public."questions" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."questions" to service_role;
 grant SELECT on public."quiz_attempts" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."quiz_attempts" to authenticated;
@@ -4145,6 +4273,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."q
 grant SELECT on public."quizzes" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."quizzes" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."quizzes" to service_role;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."rate_limit_events" to service_role;
 grant SELECT on public."streaks" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."streaks" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."streaks" to service_role;
@@ -4199,7 +4328,7 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('homework-uploads', 'homework-uploads', false, 26214400, array['application/pdf','image/png','image/jpeg','image/webp','image/gif','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document']::text[])
 on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('lesson-resources', 'lesson-resources', true, 52428800, array['application/pdf','image/png','image/jpeg','image/webp','image/gif','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','text/plain','text/markdown','text/csv']::text[])
+values ('lesson-resources', 'lesson-resources', false, 52428800, array['application/pdf','image/png','image/jpeg','image/webp','image/gif','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','text/plain','text/markdown','text/csv']::text[])
 on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('past-papers', 'past-papers', false, 52428800, array['application/pdf']::text[])
@@ -4245,4 +4374,5 @@ comment on table public."content_revisions" is $dd$Version history for lessons a
 comment on table public."mark_disputes" is $dd$Phase 3.2 self-override claims: a student asserts a missed mark-scheme point was actually earned. Awarded in the marker panel immediately; reviewed here. Never rewrites ai_correction.$dd$;
 comment on table public."teacher_subjects" is $dd$One row per teacher account: the single subject it may open in full. Written only by manage-accounts (service role).$dd$;
 comment on table public."learning_objectives" is $dd$Per-topic syllabus objectives: the micro-lesson and the unit of mastery.$dd$;
+comment on table public."rate_limit_events" is $dd$Per-account counters behind consume_rate_limit(). Not a security boundary: it throttles abuse of expensive paths, and RLS plus parameterised queries remain the access control.$dd$;
 

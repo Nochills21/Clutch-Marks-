@@ -101,6 +101,47 @@ a statement with no question, `correct_option` 4 on a four-option item, a key
 piled on index 0, U+FFFD in a stem, and an "all of the above" option. The
 `--self-test` breaks each rule in turn and fails if the rule stops biting.
 
+## Phase 4 complete — all five qualifications activated (2026-11-01)
+
+The activation step this page used to defer has been taken. What is true now:
+
+| | 9201 Biology | 9202 Chemistry | 9203 Physics | 9260 Maths | 9210 Computer Science |
+|---|---|---|---|---|---|
+| `subjects.is_active` / `subject_levels.is_active` | true | true | true | true | true |
+| Topics | 6 | 10 | 8 | 4 | 8 |
+| Notes | 6 | 10 | 8 | 8 | 16 |
+| Questions | 144 | 150 | 193 | 58 | 119 |
+| Flashcard cards | 240 | 120 | 321 | 61 | 115 |
+| Paper rows (board-linked) | 18 | 18 | 18 | 36 | 18 |
+| In `topicManifest.generated.ts` | yes | yes | yes | yes | yes |
+
+`mathematics-oxfordaqa` has four papers per May/June series (Paper 1C/2C Core,
+Paper 1E/2E Extension, 80 marks each) and `computer-science-oxfordaqa` two
+(Paper 1 Programming, Paper 2 Concepts and principles), both read from the
+board's own specification text rather than assumed. Every `paper_url` stays
+null: the rows are board links, and `pastPaperFiles.ts` now maps all five
+board-qualified `subject/LEVEL/oxfordaqa` keys to their qualification pages,
+each opened and confirmed 200 before being written.
+
+Three things had to change for activation to be safe:
+
+1. **`scripts/generate-topic-manifest.cjs` ignored `is_active`.** It selected
+   every topic in the database, so regenerating the manifest while these five
+   were still hidden would have published 36 hidden topics into
+   `topicManifest.generated.ts`, the sitemap and the prerendered routes. It now
+   filters `s.is_active and sl.is_active`.
+2. **`subjectCatalogue.ts` would have invented names.** `familyOf` returned the
+   slug, so copy would have read "Chemistry Oxfordaqa" beside "Chemistry" and
+   counted both. A `-oxfordaqa` suffix now folds into the base family, which
+   keeps the public subject list at six and leaves the picker untouched — it
+   lists `subject_levels`, so both qualifications stay choosable.
+3. **`public/llms.txt` must link every hub.** The SEO suite fails if a
+   subject+level hub is missing, so the five IGCSE hubs were added.
+
+Measured after activation: `npm run build` prerendered **703 study pages** and
+wrote a **715-URL sitemap** (from 590 and 602), `tsc` clean, and the SEO,
+global-search and past-paper suites pass 78/78.
+
 ## What remains before it can be published
 
 - ~~**Notes**~~ — done: all ten topics carry a note at the bar.

@@ -2187,6 +2187,14 @@ export type Database = {
           statement_years: string | null
         }[]
       }
+      admin_question_bank: {
+        Args: { _limit?: number }
+        Returns: Database["public"]["Tables"]["questions"]["Row"][]
+      }
+      admin_quiz_questions: {
+        Args: { _quiz_id: string }
+        Returns: Database["public"]["Tables"]["questions"]["Row"][]
+      }
       check_practice_answer: {
         Args: { _question_id: string; _selected: number }
         Returns: Json

@@ -166,6 +166,29 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({})) as { action?: string; planId?: string };
     const action = body.action === "portal" ? "portal" : "checkout";
 
+    // ── rate limit ───────────────────────────────────────────────────────
+    // Opening a Checkout session costs us nothing but clutters the Stripe
+    // account and can be looped. Ten an hour is far beyond what a student
+    // changing plan legitimately needs.
+    const { data: limitRows, error: limitError } = await admin.rpc("consume_rate_limit", {
+      _bucket: "billing_checkout",
+      _subject: user.id,
+      _limit: 10,
+      _window_seconds: 3600,
+    });
+    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
+    if (limitError) {
+      console.error("billing: rate limit check failed:", limitError.message);
+      return json({ error: "Billing is temporarily unavailable. Please try again shortly.", code: "rate_limit_unavailable" }, 503);
+    }
+    if (limit && limit.allowed === false) {
+      return json({
+        error: "Too many billing attempts. Please try again later.",
+        code: "rate_limited",
+        retry_after: limit.retry_after ?? 60,
+      }, 429);
+    }
+
     // A live subscription owns the account's billing state. Starting a second
     // Checkout on top of one would bill twice, so the portal is the way through
     // (cancel, then subscribe again — or change plan there).

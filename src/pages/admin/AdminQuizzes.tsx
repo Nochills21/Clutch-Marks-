@@ -67,7 +67,10 @@ export default function AdminQuizzes() {
   useEffect(() => { load(); }, []);
 
   const loadQuestions = async (quizId: string) => {
-    const { data, error } = await supabase.from("questions").select("*").eq("quiz_id", quizId).order("sort_order");
+    // `correct_option` and `explanation` are deliberately not SELECTable on the
+    // table — the answer key was readable with the publishable key — so the admin
+    // console reads them through the is_admin()-gated RPC instead.
+    const { data, error } = await supabase.rpc("admin_quiz_questions", { _quiz_id: quizId });
     // Otherwise a failed read showed "this quiz has no questions".
     if (error) {
       report(error);

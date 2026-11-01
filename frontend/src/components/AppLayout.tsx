@@ -1,4 +1,5 @@
 // Shell: sidebar + topbar + routed content; device-aware layout.
+import { useEffect } from "react";
 import { Outlet, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { AppSidebar } from "@/components/AppSidebar";
@@ -21,12 +22,21 @@ import { isPublicContentPath } from "@/lib/authBootstrap";
 export function AppLayout() {
   const { user, loading } = useAuth();
   const device = useDeviceType();
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const isPublicContent = isPublicContentPath(pathname);
   // Carry the page they asked for through the sign-in form. Without this a
   // signed-out deep link ended on /dashboard and the visitor had to find the
   // page again; `postLoginPath` re-validates whatever comes back.
   const signInHref = `/auth?next=${encodeURIComponent(`${pathname}${search}`)}`;
+
+  // A new route opens at its top. Without this, navigating from the bottom of a
+  // long notes page landed halfway down the next page, which reads as a broken
+  // link rather than a fast one. A URL carrying a hash keeps the browser's own
+  // anchor behaviour, so deep links still jump to their section.
+  useEffect(() => {
+    if (hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [pathname, hash]);
 
 
   if (loading) {
@@ -61,7 +71,11 @@ export function AppLayout() {
           <main className="flex-1 p-4 sm:p-5 md:p-7 lg:p-9">
             {/* Says what the subject picker is hiding, and undoes it. */}
             <SubjectFilterNotice />
-            <Outlet />
+            {/* Keyed on pathname so the enter animation replays per navigation;
+                a query-string change alone keeps the page mounted. */}
+            <div key={pathname} className="cm-page-in">
+              <Outlet />
+            </div>
           </main>
         </div>
       </div>

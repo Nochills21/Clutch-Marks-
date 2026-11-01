@@ -34,7 +34,10 @@ export default function AdminQuestionBank() {
   const load = async () => {
     const [t, q, qz] = await Promise.all([
       supabase.from("topics").select("*").order("sort_order"),
-      supabase.from("questions").select("id, question_text, quiz_id, correct_option, options"),
+      // The bank needs the answer key to clone rows, which the table no longer
+      // exposes to a browser session; the RPC is is_admin-gated and returns the
+      // same rows.
+      supabase.rpc("admin_question_bank", { _limit: 10000 }),
       supabase.from("quizzes").select("id, title, topic_id"),
     ]);
     setTopics(t.data ?? []);

@@ -664,6 +664,34 @@ export async function handler(req: Request): Promise<Response> {
       }, 403);
     }
 
+    // ── rate limit ───────────────────────────────────────────────────────
+    // The plan gate decides who may mark; it says nothing about how often.
+    // This is the one path in the app that spends money on every call, so it
+    // is throttled per account: six markings an hour is above any plausible
+    // revision session and far below what a loop would burn. The check fails
+    // closed (503) rather than open, so a broken limiter cannot become a
+    // free-for-all, and it fails with its own message so a paying student is
+    // never told to upgrade because of it.
+    const { data: limitRows, error: limitError } = await admin.rpc("consume_rate_limit", {
+      _bucket: "ai_marking",
+      _subject: user.id,
+      _limit: 6,
+      _window_seconds: 3600,
+    });
+    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
+    if (limitError) {
+      console.error("ai-correction: rate limit check failed:", limitError.message);
+      return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+    }
+    if (limit && limit.allowed === false) {
+      const minutes = Math.max(1, Math.ceil((limit.retry_after ?? 60) / 60));
+      return json({
+        error: `You have used your markings for this hour. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+        code: "rate_limited",
+        retry_after: limit.retry_after ?? 60,
+      }, 429);
+    }
+
     // ── input ───────────────────────────────────────────────────────────
     const body = await req.json().catch(() => ({}));
     const { paper: rawPaper, model } = body;

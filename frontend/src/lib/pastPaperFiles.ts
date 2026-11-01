@@ -275,6 +275,14 @@ const BOARD_PAPER_PAGES: Record<string, string> = {
   "chemistry/A2/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   // OxfordAQA — the qualification page itself.
   "english-as-a-second-language-oxford/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  // The five International GCSE qualifications. Each URL was opened and
+  // answered 200 before it was written here — a paper desk that links a board
+  // 404 is worse than one that links nothing.
+  "biology-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-biology-9201/",
+  "chemistry-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-chemistry-9202/",
+  "physics-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-physics-9203/",
+  "mathematics-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "computer-science-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
 };
 
 /** Map `archiveBoard`'s label onto the key used above. */

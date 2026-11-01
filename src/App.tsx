@@ -84,6 +84,10 @@ const AdminFlashcards = lazy(() => import("./pages/admin/AdminFlashcards"));
 const AdminQuestionBank = lazy(() => import("./pages/admin/AdminQuestionBank"));
 const Flashcards = lazy(() => import("./pages/Flashcards"));
 const PastPapers = lazy(() => import("./pages/PastPapers"));
+// The pseudocode lab: a browser-side interpreter for the boards' own pseudocode.
+// Public and client-only, so it sits with the study pages rather than behind the
+// approval gate — a signed-out visitor can use it, and it makes no network call.
+const Pseudocode = lazy(() => import("./pages/Pseudocode"));
 const AiMarker = lazy(() => import("./pages/AiMarker"));
 const AdminPastPapers = lazy(() => import("./pages/admin/AdminPastPapers"));
 const AdminAuditLog = lazy(() => import("./pages/admin/AdminAuditLog"));
@@ -251,6 +255,7 @@ const App = () => (
                 <Route path="/notes/:materialId" element={<NoteView />} />
                 <Route path="/quizzes" element={<Quizzes />} />
                 <Route path="/past-papers" element={<PastPapers />} />
+                <Route path="/pseudocode" element={<Pseudocode />} />
 
                 <Route element={<AdminRoute />}>
                   <Route path="/admin/subjects" element={<AdminSubjects />} />

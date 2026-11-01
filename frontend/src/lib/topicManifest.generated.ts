@@ -9,7 +9,7 @@
 // Regenerate after adding, renaming or removing topics:
 //   node scripts/generate-topic-manifest.cjs
 //
-// Generated: 2026-10-23 · 191 topics
+// Generated: 2026-11-01 · 227 topics
 export interface TopicManifestEntry {
   subjectSlug: string;
   subjectName: string;
@@ -49,6 +49,12 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "biology", subjectName: "Biology", level: "OL", topicSlug: "transport-in-animals", topicName: "Transport in Animals" },
   { subjectSlug: "biology", subjectName: "Biology", level: "OL", topicSlug: "transport-in-plants", topicName: "Transport in Plants" },
   { subjectSlug: "biology", subjectName: "Biology", level: "OL", topicSlug: "variation-and-selection", topicName: "Variation and Selection" },
+  { subjectSlug: "biology-oxfordaqa", subjectName: "Biology (OxfordAQA)", level: "IGCSE", topicSlug: "bioenergetics", topicName: "Bioenergetics" },
+  { subjectSlug: "biology-oxfordaqa", subjectName: "Biology (OxfordAQA)", level: "IGCSE", topicSlug: "ecology", topicName: "Ecology" },
+  { subjectSlug: "biology-oxfordaqa", subjectName: "Biology (OxfordAQA)", level: "IGCSE", topicSlug: "inheritance", topicName: "Inheritance" },
+  { subjectSlug: "biology-oxfordaqa", subjectName: "Biology (OxfordAQA)", level: "IGCSE", topicSlug: "organisation", topicName: "Organisation" },
+  { subjectSlug: "biology-oxfordaqa", subjectName: "Biology (OxfordAQA)", level: "IGCSE", topicSlug: "organisms-interaction-with-the-environment", topicName: "Organisms' interaction with the environment" },
+  { subjectSlug: "biology-oxfordaqa", subjectName: "Biology (OxfordAQA)", level: "IGCSE", topicSlug: "variation-and-evolution", topicName: "Variation and evolution" },
   { subjectSlug: "chemistry", subjectName: "Chemistry", level: "A2", topicSlug: "acid-base-equilibria", topicName: "Acid-base Equilibria" },
   { subjectSlug: "chemistry", subjectName: "Chemistry", level: "A2", topicSlug: "chemical-equilibria", topicName: "Chemical Equilibria" },
   { subjectSlug: "chemistry", subjectName: "Chemistry", level: "A2", topicSlug: "entropy-and-energetics", topicName: "Entropy and Energetics" },
@@ -81,6 +87,16 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "chemistry", subjectName: "Chemistry", level: "OL", topicSlug: "states-of-matter", topicName: "States of Matter" },
   { subjectSlug: "chemistry", subjectName: "Chemistry", level: "OL", topicSlug: "stoichiometry", topicName: "Stoichiometry" },
   { subjectSlug: "chemistry", subjectName: "Chemistry", level: "OL", topicSlug: "the-periodic-table", topicName: "The Periodic Table" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "acids-bases-and-salts", topicName: "Acids, Bases and Salts" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "atomic-structure-and-the-periodic-table", topicName: "Atomic Structure and the Periodic Table" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "chemical-analysis", topicName: "Chemical Analysis" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "chemical-changes", topicName: "Chemical Changes" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "energy-changes", topicName: "Energy Changes" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "organic-chemistry", topicName: "Organic Chemistry" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "quantitative-chemistry", topicName: "Quantitative Chemistry" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "structure-bonding-and-the-properties-of-matter", topicName: "Structure, Bonding and the Properties of Matter" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "the-rate-and-extent-of-chemical-change", topicName: "The Rate and Extent of Chemical Change" },
+  { subjectSlug: "chemistry-oxfordaqa", subjectName: "Chemistry (OxfordAQA)", level: "IGCSE", topicSlug: "trends-within-the-periodic-table", topicName: "Trends within the Periodic Table" },
   { subjectSlug: "computer-science", subjectName: "Computer Science", level: "A2", topicSlug: "abstract-data-types", topicName: "Abstract Data Types" },
   { subjectSlug: "computer-science", subjectName: "Computer Science", level: "A2", topicSlug: "artificial-intelligence", topicName: "Artificial Intelligence" },
   { subjectSlug: "computer-science", subjectName: "Computer Science", level: "A2", topicSlug: "computational-thinking-and-problem-solving", topicName: "Computational Thinking and Problem-Solving" },
@@ -110,6 +126,14 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "computer-science", subjectName: "Computer Science", level: "OL", topicSlug: "programming-concepts", topicName: "Programming Concepts" },
   { subjectSlug: "computer-science", subjectName: "Computer Science", level: "OL", topicSlug: "robotics-ai", topicName: "Robotics & AI" },
   { subjectSlug: "computer-science", subjectName: "Computer Science", level: "OL", topicSlug: "web-technologies", topicName: "Web Technologies" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "algorithms", topicName: "Algorithms" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "computer-networks", topicName: "Computer networks" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "computer-systems", topicName: "Computer systems" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "cyber-security", topicName: "Cyber security" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "data-representation", topicName: "Data representation" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "programming", topicName: "Programming" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "relational-databases-and-structured-query-language-sql", topicName: "Relational databases and structured query language (SQL)" },
+  { subjectSlug: "computer-science-oxfordaqa", subjectName: "Computer Science (OxfordAQA)", level: "IGCSE", topicSlug: "web-page-design", topicName: "Web page design" },
   { subjectSlug: "english-as-a-second-language-oxford", subjectName: "English as a Second Language (Oxford)", level: "IGCSE", topicSlug: "articles-and-determiners", topicName: "Articles and Determiners" },
   { subjectSlug: "english-as-a-second-language-oxford", subjectName: "English as a Second Language (Oxford)", level: "IGCSE", topicSlug: "formal-writing-register-and-linking-words", topicName: "Formal Writing: Register and Linking Words" },
   { subjectSlug: "english-as-a-second-language-oxford", subjectName: "English as a Second Language (Oxford)", level: "IGCSE", topicSlug: "listening-strategies", topicName: "Listening Strategies" },
@@ -181,6 +205,10 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "mathematics", subjectName: "Mathematics", level: "OL", topicSlug: "transformations-and-vectors", topicName: "Transformations and Vectors" },
   { subjectSlug: "mathematics", subjectName: "Mathematics", level: "OL", topicSlug: "trigonometry-right-angled-triangles", topicName: "Trigonometry — Right-Angled Triangles" },
   { subjectSlug: "mathematics", subjectName: "Mathematics", level: "OL", topicSlug: "trigonometry-sine-and-cosine-rules", topicName: "Trigonometry — Sine and Cosine Rules" },
+  { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "algebra", topicName: "Algebra" },
+  { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "geometry-and-measures", topicName: "Geometry and measures" },
+  { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "number", topicName: "Number" },
+  { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "statistics-and-probability", topicName: "Statistics and probability" },
   { subjectSlug: "physics", subjectName: "Physics", level: "A2", topicSlug: "astronomy-and-cosmology", topicName: "Astrophysics and Cosmology" },
   { subjectSlug: "physics", subjectName: "Physics", level: "A2", topicSlug: "circular-motion-and-shm", topicName: "Circular Motion and SHM" },
   { subjectSlug: "physics", subjectName: "Physics", level: "A2", topicSlug: "electric-fields-and-capacitance", topicName: "Electric Fields" },
@@ -211,4 +239,12 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "physics", subjectName: "Physics", level: "OL", topicSlug: "pressure-density", topicName: "Pressure & Density" },
   { subjectSlug: "physics", subjectName: "Physics", level: "OL", topicSlug: "thermal-physics", topicName: "Thermal Physics" },
   { subjectSlug: "physics", subjectName: "Physics", level: "OL", topicSlug: "waves-sound", topicName: "Waves & Sound" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "electricity-and-magnetism", topicName: "Electricity and magnetism" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "energy", topicName: "Energy" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "forces-and-their-effects", topicName: "Forces and their effects" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "generating-and-distributing-electricity-and-household-use", topicName: "Generating and distributing electricity and household use" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "nuclear-physics", topicName: "Nuclear physics" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "particle-model-of-matter", topicName: "Particle model of matter" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "space-physics", topicName: "Space physics" },
+  { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "waves", topicName: "Waves" },
 ];

@@ -102,6 +102,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "020f35af-4ba8-4684-be54-2f92bc6fb1f8",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.7",
+  "title": "Input/output and file handling",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 7,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "023b395c-3114-452e-a8bd-911bafb2111c",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -185,6 +202,23 @@
   "sort_order": 315,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "03457877-b6de-4ce3-9a62-9aa71b19c2c6",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.4.4",
+  "title": "Systems architecture",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "03920de1-5d64-46f0-a55f-2dde3caf2941",
@@ -918,6 +952,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "0c662b75-e9dd-4088-a51c-f19675b08843",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.1.1",
+  "title": "Representing algorithms",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "0c7d4d6f-d74d-4c23-b1e5-04b2bc3b7e14",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -933,6 +984,23 @@
   "sort_order": 3,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "0d23139c-2d5b-4e6f-a6ac-c9e1c8dff82a",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.3.2",
+  "title": "Mensuration and calculation",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "0d4ef8e1-bb3e-442d-8726-c02d51fcc63b",
@@ -1411,6 +1479,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "12c61c11-d58c-4860-a289-803d4871b256",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.1",
+  "title": "Number bases",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "138a58e3-5399-40a9-8b98-85cf26c3ef64",
   "board": "CAIE",
   "spec_code": "9618",
@@ -1785,6 +1870,23 @@
   "updated_at": "2026-10-30 19:08:20.174536+00"
  },
  {
+  "id": "185ecd31-236d-4698-97e1-d84c0b09613a",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.4.3",
+  "title": "Software classification",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "18d3f514-b2ce-49d7-b7c8-c1e4afc188ee",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -1851,6 +1953,23 @@
   "sort_order": 41,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "19c493e6-c4d5-4b04-a32f-6851b656fadd",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.2.3",
+  "title": "Solving equations and inequalities",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "1a32ea8d-f557-4de6-9e62-5b83596fe45a",
@@ -2380,6 +2499,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "2231bcc8-1598-4ebc-a87a-450dd78783a5",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.3",
+  "title": "Units of information",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "2259a1e3-3e9a-4682-9d54-96fc7d3693c1",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -2667,6 +2803,23 @@
   "sort_order": 31,
   "created_at": "2026-10-09 16:49:54.823404+00",
   "updated_at": "2026-10-20 04:48:13.341831+00"
+ },
+ {
+  "id": "25464bf7-1927-46aa-bfd3-694625c460b1",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.8.2",
+  "title": "Hypertext Markup Language (HTML)",
+  "area": "3.8",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "255e7a62-4c8d-4345-a2e0-f27beb63451e",
@@ -3060,6 +3213,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "2b5ed461-7502-4e00-a8b8-6eaeba2700d9",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.1.2",
+  "title": "Efficiency of algorithms",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "2b7c11d2-90c7-4189-9ee1-83da7e896763",
   "board": "CAIE",
   "spec_code": "9702",
@@ -3126,6 +3296,23 @@
   "sort_order": 69,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "2cdb334d-75ae-4e31-8aaa-8758ad2dc85d",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.4",
+  "title": "Relational operations in a programming language",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "2ce8ee95-361e-4fc9-aad5-f859f21340ab",
@@ -3330,6 +3517,23 @@
   "sort_order": 18,
   "created_at": "2026-10-09 16:49:54.823404+00",
   "updated_at": "2026-10-20 04:48:13.341831+00"
+ },
+ {
+  "id": "2f5722b4-ae67-48f5-b50e-270310f25554",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.1.4",
+  "title": "Sorting algorithms",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "30b2c163-d45b-43d5-a5b9-d7d4c456452f",
@@ -3944,6 +4148,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "3a297319-3d09-44e8-b035-cac402fabee0",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.2.2",
+  "title": "Functions, graphs and calculus",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
   "id": "3a927033-1273-4861-9327-73028d56aca1",
   "board": "CAIE",
   "spec_code": "9709",
@@ -4061,6 +4282,23 @@
   "sort_order": 89,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "3bf2d8c0-aec0-419d-8a57-799c5cbfc056",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.4",
+  "title": "Binary arithmetic",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "3c5bb82e-08cd-418c-8d22-b16f07a7d02a",
@@ -4214,6 +4452,23 @@
   "sort_order": 4,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "3e8b0c1c-9074-4a14-8006-3fb7b308c4f9",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.1.3",
+  "title": "Searching algorithms",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "3e951fea-9732-4a3c-b657-ac29fa30d7a9",
@@ -4896,6 +5151,57 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "4bc24ea4-c76e-4694-b049-5f08fcd8d4f2",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.2.4",
+  "title": "Sequences",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
+  "id": "4bfb0531-0d10-4685-b07d-c1e9099e5e27",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.6.1",
+  "title": "Cyber security threats",
+  "area": "3.6",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "4c0ddfa5-e5c9-4fcd-8505-12e42c96132b",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.6",
+  "title": "Data structures",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 6,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "4c1471e2-4fc9-4feb-8a6e-7da1445d80f6",
   "board": "CAIE",
   "spec_code": "9709",
@@ -5166,6 +5472,23 @@
   "sort_order": 64,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "5307ed13-1450-4063-a993-28281da4b185",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.3.3",
+  "title": "Transformations, Matrices and Vectors",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "5372efd4-948e-4097-9a50-9dbe6da3464d",
@@ -5525,6 +5848,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "58e71ab9-143c-485b-a564-2495d3a53ab5",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.11",
+  "title": "Structured programming",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 11,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "58fcc360-fb22-405a-aea6-0b61396e813b",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -5727,6 +6067,23 @@
   "sort_order": 50,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "5b7fa8b0-bc83-4413-9500-fe0fdc406759",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.1.3",
+  "title": "Ratio and proportion",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "5c1753e3-43d6-4c49-8276-8bd38b468cd1",
@@ -5950,6 +6307,23 @@
   "updated_at": "2026-10-19 11:43:02.354416+00"
  },
  {
+  "id": "5f8a44e2-34fb-4d1e-a234-e8b42df7a89c",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.8.1",
+  "title": "Key concepts",
+  "area": "3.8",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "5fc8414e-34a8-4f9c-9993-7b2321bc561f",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -6135,6 +6509,23 @@
   "sort_order": 174,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "619dacae-7b0b-4861-9645-db63d6300bea",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.5",
+  "title": "Boolean operations in a programming language",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "61a47ee7-2886-4282-80bd-7998aac23851",
@@ -6698,6 +7089,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "6c32c28f-86d5-4a5a-b7dd-ccd55133be4b",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.6",
+  "title": "Representing images",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 6,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "6cc922bf-c7c7-44ab-82b8-cac1fc594a0d",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -7036,6 +7444,23 @@
   "sort_order": 1,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "73ebec73-f983-42f7-9fb7-27f51383d34d",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.4.2",
+  "title": "Boolean logic",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "7405afbe-e28a-4f24-adfd-346d948bc3cc",
@@ -7599,6 +8024,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "7b626ee1-b7dd-47c0-8a2b-999d63d1f7e5",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.4.1",
+  "title": "Hardware and software",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "7bafc581-0cdd-42ec-be41-f9f87c4a556d",
   "board": "CAIE",
   "spec_code": "0625",
@@ -7835,6 +8277,23 @@
   "sort_order": 17,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "7e526525-08ca-423f-92c2-3bf3158a24c3",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.4.2",
+  "title": "Interpretation",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "7eadb2f6-26f9-4887-9b74-2557ddf19a09",
@@ -8262,6 +8721,23 @@
   "updated_at": "2026-10-20 04:48:13.341831+00"
  },
  {
+  "id": "8539e3b0-0308-4d57-b60a-87be02e47eba",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.7.1",
+  "title": "Relational databases",
+  "area": "3.7",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "854f1efe-247e-4701-a2bf-f13542e8860c",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -8585,6 +9061,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "8a8b9067-a140-4029-a3d5-77927043a090",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.1.1",
+  "title": "Structure and calculation",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
   "id": "8add7426-60ce-4d44-b138-6b099a13e185",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -8857,6 +9350,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "8d6e5cb1-fcea-4f28-a253-b496196ccc11",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.1.2",
+  "title": "Fractions, decimal and percentages",
+  "area": "3.1",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
   "id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5",
   "board": "CAIE",
   "spec_code": "9618",
@@ -9059,6 +9569,23 @@
   "sort_order": 129,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "90b9c290-e4f1-4a63-b563-4ff43f906bc0",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.4.1",
+  "title": "Presentation and analysis",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "912b88bb-d5c8-4a2c-910a-653a11177d9a",
@@ -9367,6 +9894,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "9662eacf-9325-48e8-a318-d9e993c4a0c6",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.8",
+  "title": "String handling operations in a programming language",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 8,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "96dc1bfc-70d4-4bd5-9663-f152b61a0c83",
   "board": "CAIE",
   "spec_code": "9702",
@@ -9382,6 +9926,23 @@
   "sort_order": 41,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "9721430b-ab93-4222-a80e-44ec48f484e1",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.4.3",
+  "title": "Probability",
+  "area": "3.4",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
  },
  {
   "id": "97440997-edd1-49d8-b0e6-9d67270a9cf7",
@@ -9775,6 +10336,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "9d2a6393-de13-4c1b-841b-a0754cd058b3",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.2",
+  "title": "Programming concepts",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "9d2cde29-bf9a-4eb0-a2be-4203cdfd2ba7",
   "board": "CAIE",
   "spec_code": "0580",
@@ -9807,6 +10385,23 @@
   "sort_order": 68,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "9d7f7428-84fa-4d58-8393-2dbe5b199251",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.7.2",
+  "title": "Database design",
+  "area": "3.7",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "9d9b8986-d7be-4a18-bca2-67356af97106",
@@ -10011,6 +10606,40 @@
   "sort_order": 76,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "a069dc28-c113-47ea-989a-694d049756b2",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.3.1",
+  "title": "Properties and constructions",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
+  "id": "a06aba3e-da5a-4213-85d0-e25bf144332c",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.7.3",
+  "title": "Structured Query Language (SQL)",
+  "area": "3.7",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "a0cecb42-f952-4f99-a0d8-9b23ee6da359",
@@ -10472,6 +11101,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "a7e71833-b9fb-43c0-af3c-9cc60309b37f",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.8",
+  "title": "Data compression",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 8,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "a8c8e25d-efac-410b-9941-b4773759f8be",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -10487,6 +11133,23 @@
   "sort_order": 39,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "a8f91208-0984-4d01-9e44-f8ded3dfab7b",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.3",
+  "title": "Arithmetic operations in a programming language",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "a958d335-3cb6-44c9-bb71-59b19579eeaa",
@@ -10829,6 +11492,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "ae29f2e9-1b6f-4c99-b27f-bd59b4a8e60b",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.5",
+  "title": "Character encoding",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "ae2a6611-a7d7-4315-b507-b1a523c3bfe2",
   "board": "CAIE",
   "spec_code": "0478",
@@ -11065,6 +11745,23 @@
   "sort_order": 246,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "b0ebd20f-1d9b-47e7-9ae5-d1db464f0137",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.6.2",
+  "title": "Methods to detect and prevent cyber security threats",
+  "area": "3.6",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "b0f642bf-d8e3-4866-bb2d-447cbce4de37",
@@ -11543,6 +12240,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "b8c209f1-58b7-4d9c-9e65-1a9d899dad67",
+  "board": "OxfordAQA",
+  "spec_code": "9260",
+  "level": "IGCSE",
+  "code": "3.2.1",
+  "title": "Notation and manipulation",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf",
+  "syllabus_years": "2018 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
   "id": "b8f56a64-54b8-49c9-aad8-69ed4b159fb3",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11747,6 +12461,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "bbc6f28d-3ff0-44fd-88c9-940216dc14a2",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.12",
+  "title": "Robust and secure programming",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 12,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "bc17b951-b1b9-4725-bbe9-452778bf19fb",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -11847,6 +12578,23 @@
   "sort_order": 121,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "bcf238bb-234d-40b8-935b-eea90c40a71a",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.9",
+  "title": "Random number generation in a programming language",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 9,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "bdb64728-cf17-4e3c-9e54-20c9a9ca6a95",
@@ -12034,6 +12782,23 @@
   "sort_order": 30,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "c1874332-76fd-47f8-843a-75e447384c8a",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.10",
+  "title": "Subroutines (procedures and functions)",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 10,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "c19406ec-f322-4bcc-9ed9-d066b270ed09",
@@ -12699,6 +13464,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "cb9ca046-025f-4280-8064-f3c10d25e667",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.13",
+  "title": "Classification of programming languages and translators",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 13,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "cbe812fc-8934-4e76-a406-386437375349",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -13122,6 +13904,23 @@
   "sort_order": 52,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "d21f5fc6-08e0-4628-90df-ec157a9fb966",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.7",
+  "title": "Representing sound",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 7,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "d24826de-acc6-41e6-a213-17bb13068030",
@@ -14263,6 +15062,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "de711297-c705-444b-9b47-86886d8541dc",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.3.2",
+  "title": "Converting between number bases",
+  "area": "3.3",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
   "id": "df0bac04-1403-4a43-9845-12ae6710adbd",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -14584,6 +15400,23 @@
   "sort_order": 43,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "e36cb2aa-ee1d-4c13-b82c-b411a389ab5c",
+  "board": "OxfordAQA",
+  "spec_code": "9210",
+  "level": "IGCSE",
+  "code": "3.2.1",
+  "title": "Data types",
+  "area": "3.2",
+  "tier": "both",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2025/02/oxfordaqa-gcse-computer-science-specification.pdf",
+  "syllabus_years": "2019 onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
   "id": "e36feda4-eba4-4b0e-957a-f45c124fbbcf",

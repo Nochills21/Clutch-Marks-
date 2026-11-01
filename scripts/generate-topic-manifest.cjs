@@ -30,7 +30,11 @@ from (
   from topics t
   join subject_levels sl on sl.id = t.subject_level_id
   join subjects s on s.id = sl.subject_id
+  -- An inactive subject or level is content nobody may reach yet (the OxfordAQA
+  -- rows are seeded hidden on purpose). Without this filter, regenerating the
+  -- manifest published a hidden qualification's topic pages and sitemap URLs.
   where coalesce(t.slug, '') <> '' and coalesce(s.slug, '') <> ''
+    and s.is_active and sl.is_active
 ) x;
 `;
 

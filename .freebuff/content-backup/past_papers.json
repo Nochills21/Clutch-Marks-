@@ -1,5 +1,20 @@
 [
  {
+  "id": "0014e4b2-2b40-4801-94ac-d28b20d2b803",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 2 (22)",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "1837cee6-60d1-43f5-a16a-821e0cedaad2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "0015b5c4-02d4-4314-9a6a-d17ca87b35e6",
   "title": "OxfordAQA International GCSE Physics 9203 — Paper 1",
   "year": 2021,
@@ -12,6 +27,21 @@
   "updated_at": "2026-10-30 20:18:07.706499+00",
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-physics-9203/",
   "subject_slug": "physics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "001e40aa-b0cd-4f05-9063-67b8175a7e21",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
   "level": "IGCSE"
  },
  {
@@ -90,6 +120,21 @@
   "level": "A2"
  },
  {
+  "id": "00f7b53b-a265-46be-92fa-0ef28008e87b",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "0120761a-d92d-40b9-a4cf-dd2710f09c27",
   "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
   "year": 2024,
@@ -103,6 +148,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-2/International/QP/March%202024%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "014f4cde-942e-4893-8eca-fffe303c0441",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 2 (22)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "039033f5-a544-456a-928d-b9e8e29026b9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
  },
  {
   "id": "019e13a1-78bb-486d-8d82-e47c50bfe9d0",
@@ -345,6 +405,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "048eacf5-d305-48c4-b364-971ceacf7690",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "94dafd0c-5508-4cb6-a34b-518ff03e78f4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "04b6e764-8ba4-45ac-916e-37a5ef933980",
   "title": "Cambridge IGCSE Physics 0625 — Paper 1 (0625/12)",
   "year": 2025,
@@ -390,6 +465,36 @@
   "level": "OL"
  },
  {
+  "id": "059a3340-6c16-44de-82f2-89a85ca028e9",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "05fb4110-f86c-4793-924e-222a0a59fefe",
+  "title": "Edexcel IAL Chemistry — Unit 6: Practical Skills in Chemistry II (WCH16/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 6 (WCH16/01)",
+  "topic_id": "0206e311-d1ae-486b-b36f-00ab2dd007ce",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
+ },
+ {
   "id": "06a7f39c-c97c-45d2-81a6-26fe5cfd2afe",
   "title": "OxfordAQA International GCSE Biology 9201 — Paper 1",
   "year": 2019,
@@ -418,6 +523,36 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
   "subject_slug": "computer-science",
   "level": "A2"
+ },
+ {
+  "id": "06d33d1f-976a-4b8e-b28a-0833d7c5ec81",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "b7daf14f-974d-4ad7-a848-07dd64176630",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-3/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "06db6028-ea80-4d8e-9e80-e6b72850e54e",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "07046e84-1fa0-4571-8cfc-4986c56fb299",
@@ -480,6 +615,21 @@
   "level": "AS"
  },
  {
+  "id": "0730b489-5534-470a-b8c8-a9e8e1bd80de",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "14ea77ff-1fff-4eb6-96ae-6499d086bd9f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "075d620e-bbd1-4df4-8462-955750d6c1f2",
   "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
   "year": 2018,
@@ -510,6 +660,21 @@
   "level": "AS"
  },
  {
+  "id": "07916376-5fcc-4c92-a597-4c243ed56073",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "07c6231e-7709-408d-9c8a-f211f5176d9c",
   "title": "Edexcel IAL Physics — Unit 2: Waves and Electricity (WPH12/01)",
   "year": 2024,
@@ -522,6 +687,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "0819576c-352c-4193-a48e-e9a5a606aa73",
+  "title": "Edexcel IAL Biology — Unit 3: Practical Biology and Research Skills (WBI13/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 3 (WBI13/01)",
+  "topic_id": "13f60c5e-232b-43a2-b2d1-92c181f204a0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
   "level": "AS"
  },
  {
@@ -675,6 +855,21 @@
   "level": "A2"
  },
  {
+  "id": "09e863fa-6269-4b75-991b-be9b8b55e8a6",
+  "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
   "id": "0a24523e-9c8d-4d71-bd5e-53e2153be51f",
   "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
   "year": 2023,
@@ -718,6 +913,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/March%202018%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "0a9b0712-8593-4b0b-85ec-1ddfc940a778",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "0ab1c692-5528-4adf-817e-95b69aa4ca31",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 5 (52)",
+  "topic_id": "39682f0d-d101-4e70-8f91-05961d6c2a80",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
  },
  {
   "id": "0b0b6b1a-d42d-4d7e-861f-f0934b43d7bd",
@@ -793,6 +1018,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
   "subject_slug": "english-as-a-second-language-oxford",
   "level": "IGCSE"
+ },
+ {
+  "id": "0be3d39a-10e5-412e-b8c4-56fb43f370ff",
+  "title": "Computer Science 9618 — Paper 3: Advanced Theory",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3 (12)",
+  "topic_id": "d731e71c-1bcb-47b4-8837-644b3fd97e29",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "A2"
  },
  {
   "id": "0bf7000e-1e3c-4b73-8b5a-40cb326cdda4",
@@ -930,6 +1170,21 @@
   "level": "OL"
  },
  {
+  "id": "0d159d9f-5ef6-46f4-a04e-a6448c4d9f41",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 2",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "34cac24b-22ca-439b-a12c-599dfbf6e832",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "0d49d6ab-34a8-436f-945b-72bbec3b4b4d",
   "title": "Cambridge International A Level Physics 9702 — Paper 5",
   "year": 2022,
@@ -988,6 +1243,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/Paper-P3/QP/November%202019%20(v1)%20QP%20-%20P3.pdf",
   "subject_slug": "mathematics",
   "level": "A2"
+ },
+ {
+  "id": "0e50f46a-1da6-4458-8bbc-99a358cdcb54",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "b9c00307-b10e-4727-aa8c-d43940fa0448",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "0e614963-c863-46d4-b00d-524bcdc2fcb7",
@@ -1065,6 +1335,21 @@
   "level": "AS"
  },
  {
+  "id": "0eafc8e2-cd9a-4289-ac3a-0c46362c9ae3",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "0ec1b6c6-f2ab-433d-b1d1-e0832be997e5",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
   "year": 2021,
@@ -1125,6 +1410,21 @@
   "level": "AS"
  },
  {
+  "id": "0f7ce6c3-b92e-46a1-82f9-c88cec5e9d50",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "0f835f1d-6ce8-4cf6-969f-ce5bf42b5314",
   "title": "Edexcel IAL Biology — Unit 6: Practical Biology and Investigative Skills (WBI16/01)",
   "year": 2026,
@@ -1137,6 +1437,21 @@
   "updated_at": "2026-10-25 11:38:56.537899+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
+  "id": "0fcef31e-e6b2-4eca-8eb4-594c3754b637",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 3",
+  "topic_id": "cd2ded77-54dc-4b5f-8f4f-a066f9b40184",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-3/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "mathematics",
   "level": "A2"
  },
  {
@@ -1170,6 +1485,36 @@
   "level": "IGCSE"
  },
  {
+  "id": "1025808e-114b-44e9-8aad-4bc0a870c07c",
+  "title": "Edexcel IAL Chemistry — Unit 4: Rates, Equilibria and Further Organic Chemistry (WCH14/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 4 (WCH14/01)",
+  "topic_id": "7b9f688a-f185-40e3-9582-998d4fadc07f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
+ },
+ {
+  "id": "1030ccfd-9d6b-43a4-8968-bd61e3a4f7df",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "ebe3caea-37e6-47ae-ba8e-1a5cb713196b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Mechanics-1/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
   "id": "10600c00-1d00-4f34-b49a-7a43af578ed1",
   "title": "Cambridge International AS Level Physics 9702 — Paper 2",
   "year": 2017,
@@ -1198,6 +1543,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-3/International/QP/March%202022%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "106ff630-01f0-4acd-b95d-5bf215948061",
+  "title": "Edexcel IAL Chemistry — Unit 5: Transition Metals, Arene Chemistry and Nitrogen Compounds (WCH15/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 5 (WCH15/01)",
+  "topic_id": "52c399a1-e52c-446a-a7e4-31be0ca35a87",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
  },
  {
   "id": "1086c412-a1c3-48d8-aeb0-3dcbbd0fb376",
@@ -1314,8 +1674,8 @@
   "paper_url": "papers/ebc9d219-bf5b-4b5a-849d-39035a0fa862.pdf",
   "mark_scheme_url": "mark-schemes/749e67f0-609e-4654-bb99-939c14b4b4e3.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
  },
@@ -1530,6 +1890,36 @@
   "level": "A2"
  },
  {
+  "id": "148a705d-1f8a-453f-a8dc-e91c9c817741",
+  "title": "Cambridge International AS Level Physics 9702 — Paper 1",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "46485f71-55f2-4888-9462-d12d7a3833a2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-1/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "14b2429a-dd14-4e97-a1cc-7e00cbbe8462",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "14c2f38c-601b-4978-8de1-a8021dbc4948",
   "title": "Edexcel IAL Maths — Pure Mathematics P3 (WMA13/01)",
   "year": 2018,
@@ -1618,6 +2008,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "A2"
+ },
+ {
+  "id": "158c27ba-3fd1-4d17-b334-7d187bb66d46",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "15ae602a-5f10-4d66-be63-7d7f36f9cc13",
@@ -1860,6 +2265,36 @@
   "level": "A2"
  },
  {
+  "id": "192bc92d-0036-4ab2-b4c5-057cae79f962",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "1935db02-5061-4bca-bfdb-8d52395296b2",
+  "title": "Edexcel IAL Chemistry — Unit 4: Rates, Equilibria and Further Organic Chemistry (WCH14/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 4 (WCH14/01)",
+  "topic_id": "52c399a1-e52c-446a-a7e4-31be0ca35a87",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
+ },
+ {
   "id": "194a58b0-2730-407a-b0d4-b88b10710d57",
   "title": "Cambridge IGCSE Physics 0625 — Paper 4: Theory Extended (0625/42)",
   "year": 2025,
@@ -1935,6 +2370,21 @@
   "level": "AS"
  },
  {
+  "id": "19c088ab-2590-4b45-85c7-31c3e8ab54d5",
+  "title": "Cambridge International AS Level Physics 9702 — Paper 2",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2",
+  "topic_id": "3688b9a5-187f-429d-b812-7b76fc6010ad",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-2/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
   "id": "19c6ded3-decb-4529-a932-d14335ce3034",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
   "year": 2020,
@@ -1946,6 +2396,21 @@
   "created_at": "2026-10-10 06:25:04.364572+00",
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/June%202020%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "19ca336c-f38b-4891-b50e-206f4b1ae4f2",
+  "title": "Edexcel IAL Maths — Statistics S1 (WST01/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 5 (12)",
+  "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/June%202025%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
  },
@@ -2100,6 +2565,21 @@
   "level": "A2"
  },
  {
+  "id": "1b04135c-61d2-4c17-af89-3c0fa2be6653",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "1b0732f0-60a3-4d5b-a96f-10507973777b",
   "title": "Cambridge IGCSE Physics 0625 — Paper 4: Theory Extended (0625/42)",
   "year": 2018,
@@ -2203,6 +2683,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-chemistry-9202/",
   "subject_slug": "chemistry-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "1c73ca8a-7312-4ead-94a1-eb98dcccf602",
+  "title": "Edexcel IAL Chemistry — Unit 6: Practical Skills in Chemistry II (WCH16/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 6 (WCH16/01)",
+  "topic_id": "98baf7fe-92b2-4fe5-aad9-80ff57fa0f74",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
  },
  {
   "id": "1c8b963c-6e25-4d06-a4a3-4c0699c851d3",
@@ -2655,6 +3150,21 @@
   "level": "OL"
  },
  {
+  "id": "205ae657-69b3-4169-9a9e-2f8d3b510f81",
+  "title": "Edexcel IAL Biology — Unit 5: Respiration, Internal Environment, Coordination and Gene Technology (WBI15/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 5 (WBI15/01)",
+  "topic_id": "a771b518-48d0-4c6a-bef3-dc8db61653cb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
   "id": "2094a2d3-4afa-43c8-bb3c-a39bed453198",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2018,
@@ -2880,6 +3390,21 @@
   "level": "AS"
  },
  {
+  "id": "22f93033-aaf6-4d8b-bafd-eb1af62df7a8",
+  "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4 (12)",
+  "topic_id": "ebe3caea-37e6-47ae-ba8e-1a5cb713196b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Mechanics/M1/QP/June%202025%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
   "id": "22f973b8-b6a0-4233-bc32-887e0d1b89e9",
   "title": "Edexcel IAL Physics — Unit 5: Thermodynamics, Radiation, Oscillations (WPH15/01)",
   "year": 2023,
@@ -2919,8 +3444,8 @@
   "paper_url": "papers/3f6c7da3-edc0-4549-8862-b5c2540f1818.pdf",
   "mark_scheme_url": "mark-schemes/c3a34081-fe09-4d51-a416-160b55c8f0cb.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
  },
@@ -3015,6 +3540,21 @@
   "level": "AS"
  },
  {
+  "id": "255e91fe-c9ff-4a93-bbe4-5545d241fe11",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "25b9dd25-8229-4bfc-9e07-004d7c02b15e",
   "title": "Edexcel IAL Maths — Pure Mathematics P1 (WMA11/01)",
   "year": 2020,
@@ -3028,6 +3568,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/P1/QP/January%202020%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "260ed4e8-2004-43e2-aeda-86dbbe54755d",
+  "title": "Edexcel IAL Chemistry — Unit 6: Practical Skills in Chemistry II (WCH16/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 6 (WCH16/01)",
+  "topic_id": "6d1c8b2b-45f7-46bc-a46b-df7c5ba1b065",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
  },
  {
   "id": "261fd6ee-b780-4d33-85df-444e14ebafd3",
@@ -3058,6 +3613,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Paper-4/June%202018%20(v1)%20QP%20-%20Paper%204%20CAIE%20Computer%20Science%20A-level.pdf",
   "subject_slug": "computer-science",
   "level": "A2"
+ },
+ {
+  "id": "26755b3c-1acb-47f2-a199-120dcb192e4d",
+  "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "3aef5c79-5146-499d-b4ce-b7118005ffe7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "OL"
  },
  {
   "id": "26a9f3c8-e0f2-421b-a50a-99bfcdc6cdad",
@@ -3105,6 +3675,21 @@
   "level": "AS"
  },
  {
+  "id": "2782ec71-361b-4801-8033-9cfd8d6733c7",
+  "title": "Edexcel IAL Chemistry — Unit 5: Transition Metals, Arene Chemistry and Nitrogen Compounds (WCH15/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 5 (WCH15/01)",
+  "topic_id": "0206e311-d1ae-486b-b36f-00ab2dd007ce",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
+ },
+ {
   "id": "278a5b84-ded2-406d-9db1-6736e81de312",
   "title": "Cambridge International A Level Physics 9702 — Paper 4",
   "year": 2020,
@@ -3133,6 +3718,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Spec-2021/Paper-2/QP/November%202024%20(v1)%20QP.pdf",
   "subject_slug": "computer-science",
   "level": "AS"
+ },
+ {
+  "id": "27aa2b3d-c96d-4a9f-8de6-a42087ac184f",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 4: Theory Extended (0625/42)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 4 (42)",
+  "topic_id": "3cbd0390-fca7-434d-aa02-241ce0947848",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
  },
  {
   "id": "27fb324b-a1c5-429c-ad4c-fc6af5158cf4",
@@ -3313,6 +3913,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/GCSE/Past-Papers/CAIE-9-1/Paper-2/QP/Specimen%20(2019)%20QP.pdf",
   "subject_slug": "computer-science",
   "level": "OL"
+ },
+ {
+  "id": "2aa1bde3-2e62-4137-952d-a9628d577fdc",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 4",
+  "topic_id": "26473ecc-28e3-439a-9b19-a50032d1eef7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Mechanics-1/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
  },
  {
   "id": "2ac788f0-dd8c-491c-a8ea-221cda69ab37",
@@ -3540,6 +4155,21 @@
   "level": "AS"
  },
  {
+  "id": "2d6f8c44-372e-418f-8fb5-8be449e12e06",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "2df853b8-bf49-425d-bedd-4e96f7ea0053",
   "title": "Computer Science 9618 — Paper 4: Practical",
   "year": 2021,
@@ -3568,6 +4198,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-3/QP/March%202023%20(v3)%20QP.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "2e4a68a4-a91a-4128-9bbe-e308e0aeb4c9",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "2e4e5b76-8f90-43e9-9fe2-59cb081155bc",
@@ -3643,6 +4288,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-1/International/QP/March%202021%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "2fd17cb2-aaa3-4535-9481-57a56e721775",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "927ba4a9-fc3e-4b8c-b660-8578a41b0dd7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "300a846e-b3d0-4899-bdd0-9e120299bb00",
@@ -3765,6 +4425,21 @@
   "level": "OL"
  },
  {
+  "id": "313f5a5a-a9e5-4bd3-baae-56a358887134",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "3170cfc9-9b63-424d-8f29-d0cb4203f8d7",
   "title": "Edexcel IAL Maths — Pure Mathematics P3 (WMA13/01)",
   "year": 2019,
@@ -3825,6 +4500,21 @@
   "level": "AS"
  },
  {
+  "id": "3224abac-28aa-40fd-8956-e08d3f9a22a7",
+  "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "1fb446d5-10eb-407d-9d60-e5ca030eeb1c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-1/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
   "id": "32516153-ab13-45c8-8e57-c8e01c976603",
   "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
   "year": 2019,
@@ -3870,6 +4560,21 @@
   "level": "OL"
  },
  {
+  "id": "32b4809b-7a04-4657-a225-baf875e7cc69",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 6: Alternative to Practical (0625/62)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 6 (62)",
+  "topic_id": "35b1da75-be47-4c45-8751-9a70ae75875a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
   "id": "32ea2df6-74c9-4254-adbf-80781c9591ae",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2020,
@@ -3897,6 +4602,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/P3/QP/Specimen%202018%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "335529c2-2233-44af-8614-17e98a46a192",
+  "title": "Edexcel IAL Physics — Unit 5: Thermodynamics, Radiation, Oscillations (WPH15/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 5 (12)",
+  "topic_id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
   "level": "A2"
  },
  {
@@ -3969,8 +4689,8 @@
   "paper_url": "papers/f9f9cf64-b093-4656-8083-1e4e2f2f5126.pdf",
   "mark_scheme_url": "mark-schemes/cd1006fd-918e-406b-aa15-7ef7dddcb9ce.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "A2"
  },
@@ -4140,6 +4860,21 @@
   "level": "A2"
  },
  {
+  "id": "371df77d-bf47-4afd-abbf-b02c00b019b3",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 6: Alternative to Practical (0625/62)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 6 (62)",
+  "topic_id": "35b1da75-be47-4c45-8751-9a70ae75875a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
   "id": "37238bfd-78ba-413d-9490-6c54ae045c8c",
   "title": "Cambridge IGCSE Physics 0625 — Paper 3 (0625/32)",
   "year": 2018,
@@ -4153,6 +4888,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/9-1/QP/Specimen%202018%20(9-1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "377fce18-d614-4b49-9f80-f931fb8b31db",
+  "title": "Edexcel IAL Chemistry — Unit 3: Practical Skills in Chemistry I (WCH13/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 3 (WCH13/01)",
+  "topic_id": "707ec3c7-7efb-4793-ae95-de061ba8ff42",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
  },
  {
   "id": "37903f9e-9c4d-4215-bf9f-7506e09da36c",
@@ -4182,6 +4932,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/January%202018%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "37bca4b3-da2a-4f5a-be28-a69b7b78ab89",
+  "title": "Edexcel IAL Physics — Unit 2: Waves and Electricity (WPH12/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2 (12)",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
   "level": "AS"
  },
  {
@@ -4230,6 +4995,21 @@
   "level": "OL"
  },
  {
+  "id": "38976bc2-a6bc-4eb2-b917-cbc94f3812f4",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 1",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "d52fc891-6965-47d1-9f6b-6997066cb5df",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "38ff208c-6419-45b4-9252-6386be7c651a",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2018,
@@ -4243,6 +5023,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-4/International/QP/June%202018%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "39032763-bf87-42c5-8861-d659bb09dc8e",
+  "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2 (12)",
+  "topic_id": "d2429c9a-82ec-4a86-8bdc-a119666cecef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/P2/QP/June%202025%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
  },
  {
   "id": "3909295e-41fc-4769-a624-48ba1a293b66",
@@ -4290,6 +5085,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "393a31f4-1bdd-45fc-98ba-dd35fd6cb0e8",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 1",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "34cac24b-22ca-439b-a12c-599dfbf6e832",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "39455466-89b5-42ad-b074-d93bfc03b3ab",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
   "year": 2017,
@@ -4333,6 +5143,51 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/",
   "subject_slug": "chemistry",
   "level": "OL"
+ },
+ {
+  "id": "39bfc9c1-aa6b-4c3e-9f7b-81f2b4041a7d",
+  "title": "Edexcel IAL Maths — Statistics S1 (WST01/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 5 (12)",
+  "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/January%202025%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "39c15776-3bfa-49f3-937c-911006645bd2",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "b5ce7a38-98cf-46ba-8e83-758e98c7b7bb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
+  "id": "3a1243ed-e9c5-4a19-8299-1b14e4bdd986",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "43ca4b50-83b4-4542-a818-4db33ac901fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "3a487eb4-df6f-4ea4-a695-6e6fbd09ecaa",
@@ -4393,6 +5248,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "3a9f69eb-bf77-4548-a011-a36f306266f9",
+  "title": "Edexcel IAL Maths — Pure Mathematics P3 (WMA13/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 3 (12)",
+  "topic_id": "4a4ae03f-b502-41f7-8136-209e2a811174",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
+  "subject_slug": "mathematics",
+  "level": "A2"
  },
  {
   "id": "3adb7d4c-e0ba-401e-9b95-1914918fc0f7",
@@ -4554,8 +5424,8 @@
   "paper_url": "papers/7c7713d4-6741-4515-b72f-3f1249dbbfc9.pdf",
   "mark_scheme_url": "mark-schemes/eed22ec3-6696-4c30-8409-a02b4e51d7b9.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "AS"
  },
@@ -4602,6 +5472,21 @@
   "updated_at": "2026-10-25 11:38:56.537899+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
+  "id": "3cb2fb6f-7a4b-425d-baa3-de3cf97a3980",
+  "title": "Cambridge International A Level Physics 9702 — Paper 5",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 5",
+  "topic_id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-5/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
   "level": "A2"
  },
  {
@@ -4830,6 +5715,21 @@
   "level": "A2"
  },
  {
+  "id": "3f3d65a7-1e12-4e70-83a2-708b7adac030",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 1 (0625/12)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "4fbcf844-f1cc-41c3-a81d-e4dba7ad964b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-1/9-1/QP/June%202025%20(9-1)%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
   "id": "3f9abd70-e369-40c1-a964-10d73fb7217e",
   "title": "Edexcel IAL Maths — Statistics S2 (WST02/01)",
   "year": 2024,
@@ -4995,6 +5895,21 @@
   "level": "AS"
  },
  {
+  "id": "4366a745-42bf-4873-b50e-848adc3236f6",
+  "title": "Cambridge International A Level Physics 9702 — Paper 5",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 5",
+  "topic_id": "52889198-3121-4be7-8cd7-e3bd37e97430",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-5/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
   "id": "437f48f3-6344-4463-8777-408b4de92323",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
   "year": 2017,
@@ -5055,6 +5970,21 @@
   "level": "A2"
  },
  {
+  "id": "44c049e1-5b0b-4501-b0cf-90e8cca64e28",
+  "title": "Edexcel IAL Biology — Unit 2: Cells, Development, Biodiversity and Conservation (WBI12/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 2 (WBI12/01)",
+  "topic_id": "13f60c5e-232b-43a2-b2d1-92c181f204a0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
+ },
+ {
   "id": "45399d87-1885-4cc0-a3d4-29a4adaf2a32",
   "title": "Edexcel IAL Maths — Statistics S1 (WST01/01)",
   "year": 2025,
@@ -5112,6 +6042,21 @@
   "updated_at": "2026-10-30 20:28:06.577923+00",
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-biology-9201/",
   "subject_slug": "biology-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "45d78828-3d97-4452-a184-7fa223a428e5",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
   "level": "IGCSE"
  },
  {
@@ -5400,6 +6345,21 @@
   "level": "A2"
  },
  {
+  "id": "48f340a6-ba76-4baa-9369-e2a812273234",
+  "title": "Edexcel IAL Maths — Pure Mathematics P1 (WMA11/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
   "id": "48f73714-d1f8-4079-991f-8dec734f7c11",
   "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
   "year": 2025,
@@ -5547,6 +6507,21 @@
   "updated_at": "2026-10-07 15:12:35.012508+00",
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
   "subject_slug": "computer-science",
+  "level": "A2"
+ },
+ {
+  "id": "49f19eb7-2adb-46fa-8303-0e57bd5916b5",
+  "title": "Edexcel IAL Biology — Unit 4: Energy, Environment, Microbiology and Immunity (WBI14/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 4 (WBI14/01)",
+  "topic_id": "3f3c0154-5946-4d1c-ac42-12749a11f41e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
   "level": "A2"
  },
  {
@@ -5940,6 +6915,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "4f0feb0b-bb8a-4bfa-bda5-5a2b986ae226",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 4 (42)",
+  "topic_id": "4a093751-70de-4b7b-a451-94efe48c280c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+  "subject_slug": "mathematics",
+  "level": "OL"
+ },
+ {
   "id": "4f141fbe-5d30-4790-8600-dd4b6ffabfba",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 4",
   "year": 2024,
@@ -5953,6 +6943,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Spec-2021/Paper-4/QP/November%202024%20(v1)%20QP.pdf",
   "subject_slug": "computer-science",
   "level": "A2"
+ },
+ {
+  "id": "4f251fa2-66be-4a6e-94bf-583b26a2d229",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "d52fc891-6965-47d1-9f6b-6997066cb5df",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "4f25210e-f8c8-4060-9020-1cb7ad0e5aed",
@@ -6030,6 +7035,51 @@
   "level": "AS"
  },
  {
+  "id": "4f687ebc-04fc-4662-8eed-35eee3984bc8",
+  "title": "Edexcel IAL Biology — Unit 5: Respiration, Internal Environment, Coordination and Gene Technology (WBI15/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 5 (WBI15/01)",
+  "topic_id": "8fb378b7-7c2d-4899-a050-4d9120fc7d28",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
+  "id": "4f896eb5-f35d-42ff-b7df-b4fdd1875874",
+  "title": "Edexcel IAL Maths — Statistics S2 (WST02/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 6 (12)",
+  "topic_id": "7ea1e393-fa84-4b4d-8673-86465d48e9c4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
+  "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "4fd117cd-5f11-43d6-8862-f2640d93ee54",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "a0b52a05-fbc8-4c2d-8adb-2525fa781341",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "503827c1-d5e8-4aa7-8513-445c6fbb6c10",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics",
   "year": 2021,
@@ -6103,6 +7153,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-5/QP/June%202021%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "507d12ab-2d9c-4ff0-8a04-fda67d82d497",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3 (32)",
+  "topic_id": "295188ea-695e-4f5b-b9d1-4eec5a9a3655",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-3/International/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "OL"
  },
  {
   "id": "5096ce23-c71c-4641-8dce-6952a9dc0c87",
@@ -6195,6 +7260,21 @@
   "level": "OL"
  },
  {
+  "id": "521e58b8-638e-4f0e-9dd0-03858fc5466f",
+  "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "35378b08-5638-4278-84b4-def6b1041f0a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "OL"
+ },
+ {
   "id": "52634ba9-9812-42e5-9601-2f6f09e4acf6",
   "title": "Edexcel IAL Physics — Unit 2: Waves and Electricity (WPH12/01)",
   "year": 2025,
@@ -6238,6 +7318,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/Paper-M1/QP/June%202019%20(v1)%20QP%20-%20M1.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "5321f3d5-0e10-46a0-9423-87fc9a185ab7",
+  "title": "Edexcel IAL Maths — Statistics S2 (WST02/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 6 (12)",
+  "topic_id": "cd2ded77-54dc-4b5f-8f4f-a066f9b40184",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
+  "subject_slug": "mathematics",
+  "level": "A2"
  },
  {
   "id": "533bd980-e042-4789-aab4-ff6fe41782cc",
@@ -6343,6 +7438,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/June%202021%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "54c45c84-be38-4abe-b5d3-a8a7105d09c2",
+  "title": "Edexcel IAL Biology — Unit 6: Practical Biology and Investigative Skills (WBI16/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 6 (WBI16/01)",
+  "topic_id": "8fb378b7-7c2d-4899-a050-4d9120fc7d28",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
  },
  {
   "id": "54d27929-7b0c-4d79-b2fa-5669bc2be634",
@@ -6765,6 +7875,36 @@
   "level": "A2"
  },
  {
+  "id": "5924169b-9f24-441f-8a80-81a80f405057",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 2",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "4b882cb4-6e6e-4f2a-82e8-4e004eaf5af8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
+  "id": "5944200a-7fe2-4e2d-8bd9-706e9f5b3cdc",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "927ba4a9-fc3e-4b8c-b660-8578a41b0dd7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "597da2b7-b5ca-4259-84e8-1eca7eef5c8d",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 6: Probability & Statistics 2",
   "year": 2023,
@@ -6855,6 +7995,21 @@
   "level": "A2"
  },
  {
+  "id": "5a84e519-faa5-4722-ade4-e2e44869451e",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "fd93b421-eb46-414b-992a-21ccb119aeae",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "5ab049d3-80b0-4324-8e83-dbd1f0263902",
   "title": "Cambridge IGCSE Physics 0625 — Paper 6: Alternative to Practical (0625/62)",
   "year": 2021,
@@ -6913,6 +8068,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-1/International/QP/March%202020%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "5b72c810-3f71-4334-8055-0e6cb442969e",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "94dafd0c-5508-4cb6-a34b-518ff03e78f4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
+  "id": "5baa0792-8681-49bc-b7ce-4d0df99ddf01",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "5bcd8701-23db-4d3b-ba41-6e120a4f8904",
@@ -7104,8 +8289,8 @@
   "paper_url": "papers/8829c6be-8d8f-4fbe-89ca-8e9de761ff20.pdf",
   "mark_scheme_url": "mark-schemes/126aaf79-bfb8-40da-9ef8-0816e20e97d6.pdf",
   "created_at": "2026-10-02 18:53:15.687543+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
  },
@@ -7200,6 +8385,21 @@
   "level": "AS"
  },
  {
+  "id": "5ee241ee-5ab3-4f83-82aa-70ec2cd787c1",
+  "title": "Computer Science 9618 — Paper 1: Theory Fundamentals",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "95591ce6-a270-4b09-b12e-bd4ec21ca1a0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "AS"
+ },
+ {
   "id": "5ef30531-250f-4c5c-87ff-bf9aa3a4a9c2",
   "title": "Edexcel IAL Maths — Statistics S2 (WST02/01)",
   "year": 2021,
@@ -7260,6 +8460,21 @@
   "level": "AS"
  },
  {
+  "id": "5f8f1461-b4d9-4861-a679-e805fb85df26",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "b9c00307-b10e-4727-aa8c-d43940fa0448",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "5fa507cb-cffa-40a2-8703-fb47c450c2eb",
   "title": "Edexcel IAL Chemistry — Unit 5: Transition Metals, Arene Chemistry and Nitrogen Compounds (WCH15/01)",
   "year": 2024,
@@ -7273,6 +8488,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "A2"
+ },
+ {
+  "id": "5fb63804-f46c-4780-b896-1e04050ca915",
+  "title": "Computer Science 9618 — Paper 2: Fundamental Problem-solving and Programming",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2 (12)",
+  "topic_id": "ced121cb-433c-4a2a-bc15-d33098a610eb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "AS"
  },
  {
   "id": "60026b91-2c63-46ee-b62d-3cb8cbe9f3ae",
@@ -7350,6 +8580,21 @@
   "level": "OL"
  },
  {
+  "id": "60957da2-c524-40f3-8584-7de4943f5929",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4 (42)",
+  "topic_id": "4a093751-70de-4b7b-a451-94efe48c280c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+  "subject_slug": "mathematics",
+  "level": "OL"
+ },
+ {
   "id": "60ace232-7a85-491c-8cf8-d2e28c6dfa16",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2023,
@@ -7408,6 +8653,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "61ca73fd-1804-49df-8eaa-f784ca0097c5",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 4: Theory Extended (0625/42)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4 (42)",
+  "topic_id": "3cbd0390-fca7-434d-aa02-241ce0947848",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
  },
  {
   "id": "61cd6887-5c82-4728-b202-4aa25951c9bc",
@@ -7620,6 +8880,21 @@
   "level": "AS"
  },
  {
+  "id": "64ef174b-932e-4d71-8e00-a3a1c6eb733e",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 2 (22)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "0d13c88b-1c48-4bbd-9a2f-07a991960694",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "650d27ad-ea1c-41b7-b32f-0ceb41683515",
   "title": "Computer Science 9618 — Paper 4: Practical",
   "year": 2019,
@@ -7644,8 +8919,8 @@
   "paper_url": "papers/2df8a424-429e-4456-85f3-e751c4c80e76.pdf",
   "mark_scheme_url": "mark-schemes/1a0a75d6-6066-430d-ac38-3297ea72bfdf.pdf",
   "created_at": "2026-10-02 18:53:15.687543+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
  },
@@ -7678,6 +8953,36 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "65592698-44a2-4ddd-9805-1110cd61182b",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "4149e92f-7b66-43ee-af8a-cab08f65524a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "656bd34e-7158-4b97-8dcd-725f565cba4e",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "656ce8a9-22da-4ecc-8524-76b8d4b6b9bc",
@@ -7753,6 +9058,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/Unit-6/January%202018%20(IAL)%20QP%20-%20Unit%206%20Edexcel%20Physics%20A-level.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "6717a797-6734-4b48-b5f1-3846b76a0d11",
+  "title": "Edexcel IAL Biology — Unit 1: Molecules, Diet, Transport and Health (WBI11/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 1 (WBI11/01)",
+  "topic_id": "4ee8687b-e42e-46e9-98e0-3e84db785f2a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
  },
  {
   "id": "672ff53a-5c67-4705-8a47-918ebc615ef9",
@@ -7875,6 +9195,36 @@
   "level": "A2"
  },
  {
+  "id": "69a885f3-1f8d-4696-b10a-4a7882476334",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "b5ce7a38-98cf-46ba-8e83-758e98c7b7bb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
+  "id": "69d35747-5013-4392-b674-0bf3fbcbeeb5",
+  "title": "Cambridge International AS Level Physics 9702 — Paper 1",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-1/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
   "id": "69f3226d-7ac9-4173-a136-743e709328db",
   "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
   "year": 2023,
@@ -7965,6 +9315,21 @@
   "level": "AS"
  },
  {
+  "id": "6b5ad8c2-3173-4da8-846c-06b6c0d84196",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "6b89b215-e1cf-42ba-8d16-9c8b7e43da2a",
   "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
   "year": 2017,
@@ -8008,6 +9373,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/October%202023%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "6bf7fef7-e3dc-4f1a-a94b-c79ed508f010",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 3 (0625/32)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3 (32)",
+  "topic_id": "bb600e06-32eb-473e-ac3e-6e1bd64cb01e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/9-1/QP/June%202025%20(9-1)%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "OL"
  },
  {
   "id": "6c12d8c1-cd2b-4fbd-94ce-15b6343a46bb",
@@ -8068,6 +9448,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-1/QP/March%202023%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "6cd3f323-b755-4c3c-9432-ec38a4a2434c",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "6cf7f1a6-4eb2-467b-8ebb-d49a452ce24b",
@@ -8190,6 +9585,21 @@
   "level": "OL"
  },
  {
+  "id": "6dea4e68-8137-41e6-b3a4-deabf470e456",
+  "title": "Edexcel IAL Biology — Unit 3: Practical Biology and Research Skills (WBI13/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 3 (WBI13/01)",
+  "topic_id": "4ee8687b-e42e-46e9-98e0-3e84db785f2a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
+ },
+ {
   "id": "6dea9b08-e305-449b-96a5-b3369b436e83",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
   "year": 2021,
@@ -8235,6 +9645,21 @@
   "level": "AS"
  },
  {
+  "id": "6e415a89-7d7d-45d0-a4bd-fd343153e56a",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "6e41835d-0e25-4a45-9a7f-f8a0db50fe48",
   "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
   "year": 2018,
@@ -8248,6 +9673,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/M1/Papers-Edexcel/QP/June%202018%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "6e9cfc33-e347-4e09-9c37-3142eb909d3a",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "6ea72abd-44f1-4ace-85a6-ec6593613e9e",
@@ -8370,6 +9810,21 @@
   "level": "AS"
  },
  {
+  "id": "704477be-a8df-49fe-bd0a-2ffee90a1318",
+  "title": "Computer Science 9618 — Paper 4: Practical",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4 (12)",
+  "topic_id": "965f1ced-091e-4f23-8f27-57fdb3db0b24",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "A2"
+ },
+ {
   "id": "7047784f-5e9d-42e2-a1f1-19c1111bf698",
   "title": "Computer Science 9618 — Paper 3: Advanced Theory",
   "year": 2025,
@@ -8398,6 +9853,66 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/International/QP/June%202019%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "7063907f-b663-499a-b9a3-b49ef1f8bb5b",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "7096ed15-93a5-41ff-a880-38501d542a92",
+  "title": "Cambridge International A Level Physics 9702 — Paper 4",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 4",
+  "topic_id": "e8237701-4e22-468e-a25f-6bd96b5f22e1",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "70afb33f-7f2d-415e-9346-6b591f27ba8d",
+  "title": "Edexcel IAL Physics — Unit 3: Practical Skills in Physics I (WPH13/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3 (12)",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "70c2d653-f375-4ed7-80f8-c4638dc676c5",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "70e66cee-2fe4-4033-8460-9283751d6c93",
@@ -8445,6 +9960,36 @@
   "level": "IGCSE"
  },
  {
+  "id": "713a7102-9f3c-4a20-9ab2-9203dbd5fbc6",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "71706022-659c-46b6-950a-f6a7f6c2797b",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 2",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "8b9545f6-944a-46c4-948c-245a1b9dbd02",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "71c494a6-9a08-4eb1-af50-8b3ee8f4a91b",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2025,
@@ -8473,6 +10018,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/November%202023%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "71f2a1b8-f216-4e56-b3b5-1cc66f054514",
+  "title": "Edexcel IAL Physics — Unit 4: Further Mechanics, Fields and Particles (WPH14/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 4 (12)",
+  "topic_id": "33144da3-195d-4c11-b5f8-a1c05eec5286",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "A2"
  },
  {
   "id": "7216ef23-f866-4d52-8af4-5fbf95d78a9f",
@@ -8638,6 +10198,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-6/International/QP/March%202020%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "733eccfe-b49a-4838-9d01-17121a11c154",
+  "title": "Edexcel IAL Chemistry — Unit 1: Structure, Bonding and Introduction to Organic Chemistry (WCH11/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 1 (WCH11/01)",
+  "topic_id": "4bbf548c-f900-449c-9631-bc4b638d623d",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
+ },
+ {
+  "id": "73b262fa-12fe-4191-83b6-56dc994aaab8",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "73b72e19-a726-499a-938a-943212baf1b0",
@@ -8820,6 +10410,21 @@
   "level": "A2"
  },
  {
+  "id": "755721e2-ba87-4e7e-ad90-c609f69bf5d3",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 1",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "43ca4b50-83b4-4542-a818-4db33ac901fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "755b32b2-59ff-456e-8b6f-5a47bcf17256",
   "title": "Cambridge IGCSE Maths 0580 — Paper 2: Extended (0580/22)",
   "year": 2020,
@@ -8910,6 +10515,21 @@
   "level": "A2"
  },
  {
+  "id": "76538e4d-2c2e-40ab-aa97-5a7c5f3b7b8f",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "768c4b36-004c-4ed3-84ff-cd3ba256f256",
   "title": "Cambridge International AS Level Computer Science 9618 — Paper 1",
   "year": 2018,
@@ -8936,6 +10556,21 @@
   "created_at": "2026-10-15 10:47:59.016279+00",
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/C2/Papers-Edexcel/QP/June%202017%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "76b6fd08-6639-485b-830f-ec482c885f23",
+  "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1",
+  "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-1/QP/March%202025%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
  },
@@ -9090,6 +10725,21 @@
   "level": "AS"
  },
  {
+  "id": "7885aef2-1194-4108-8509-c9b03ba3b2bc",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "8b9545f6-944a-46c4-948c-245a1b9dbd02",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "7892f542-1a0c-4cc3-bb62-a3fae86f30cb",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2016,
@@ -9103,6 +10753,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-1/International/QP/March%202016%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "78abdada-f2af-49d0-aa03-66f5434153d7",
+  "title": "Edexcel IAL Biology — Unit 1: Molecules, Diet, Transport and Health (WBI11/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 1 (WBI11/01)",
+  "topic_id": "557df8f5-af3a-4af1-a92e-78b41e90ca27",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
  },
  {
   "id": "78b1c375-51b8-4a84-ac82-c7c3735c4018",
@@ -9255,6 +10920,21 @@
   "level": "OL"
  },
  {
+  "id": "7bd20f7d-0a25-4741-9b32-18660d9dba63",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "34cac24b-22ca-439b-a12c-599dfbf6e832",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "7bda047e-11b8-4534-8813-c374776f7ed6",
   "title": "Computer Science 9618 — Paper 1: Theory Fundamentals",
   "year": 2015,
@@ -9264,8 +10944,8 @@
   "paper_url": "papers/3fb6dba7-36b2-4b7a-af01-513ea8491df6.pdf",
   "mark_scheme_url": "mark-schemes/17c7f6a1-4066-407f-9a15-573f3708966c.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
   "subject_slug": "computer-science",
   "level": "AS"
  },
@@ -9313,6 +10993,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-3/International/QP/November%202017%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "7c6c8967-b968-4dd2-9484-8b1244d3cea3",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "7c814e55-01ec-4505-a55d-d1f8537b42e6",
@@ -9369,8 +11064,8 @@
   "paper_url": "papers/0a1da1fb-f47d-4fb7-a7b3-e1e29025fb1b.pdf",
   "mark_scheme_url": "mark-schemes/7ab1662b-4095-44e9-937d-f7956677e257.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "AS"
  },
@@ -9480,6 +11175,21 @@
   "level": "AS"
  },
  {
+  "id": "7e6c1f44-0281-4f1b-ae85-be10212d30c7",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "4fbcf844-f1cc-41c3-a81d-e4dba7ad964b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
   "id": "7f230d80-e498-43f7-b5c4-b2bdc3859ebd",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2017,
@@ -9525,6 +11235,21 @@
   "level": "A2"
  },
  {
+  "id": "7f8953d5-d97d-4d6e-b1cc-a7d314a229cb",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "7fb2a2cf-707d-4470-b5c6-f076bbf934b6",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 3",
   "year": 2019,
@@ -9567,6 +11292,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-1/International/QP/March%202017%20(v2)%20QP.pdf",
   "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
+  "id": "7ffa9ee1-3b89-458b-8c6f-0ac7455ff1be",
+  "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "3aef5c79-5146-499d-b4ce-b7118005ffe7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+  "subject_slug": "computer-science",
   "level": "OL"
  },
  {
@@ -9870,6 +11610,21 @@
   "level": "OL"
  },
  {
+  "id": "82cc1410-cd1a-46a4-813d-cfdc30744769",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "fd93b421-eb46-414b-992a-21ccb119aeae",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "830e2bc7-b5d6-4bbb-a049-98ad3100f7f7",
   "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
   "year": 2023,
@@ -9894,10 +11649,25 @@
   "paper_url": "papers/6bd8bd91-7589-40b6-9c40-1420c9359092.pdf",
   "mark_scheme_url": "mark-schemes/ae93a5d2-2881-485a-81fe-484208494700.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-25 09:39:11.235236+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "A2"
+ },
+ {
+  "id": "837bf87b-7057-419b-969e-02fef019e24e",
+  "title": "Cambridge International AS Level Computer Science 9618 — Paper 1",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "95591ce6-a270-4b09-b12e-bd4ec21ca1a0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Spec-2021/Paper-1/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "computer-science",
+  "level": "AS"
  },
  {
   "id": "83940b7d-8036-469e-ac06-3bc8f1f6a53b",
@@ -9973,6 +11743,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/2018-spec/Unit-6/QP/June%202023%20(IAL)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "83f8cb32-834e-49ba-abc1-7e1c1638bcaf",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "a0b52a05-fbc8-4c2d-8adb-2525fa781341",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
  },
  {
   "id": "843277c4-adfc-49ac-adf3-b3ed0071af87",
@@ -10095,6 +11880,21 @@
   "level": "AS"
  },
  {
+  "id": "85d1e042-a961-45d5-b3c6-64651d2115b1",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 2: Extended (0580/22)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "0bea2707-6672-4f20-8be1-a847f759f0ca",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+  "subject_slug": "mathematics",
+  "level": "OL"
+ },
+ {
   "id": "8641613a-e6ce-401c-aecd-28589044b8d3",
   "title": "Computer Science 9618 — Paper 2: Fundamental Problem-solving and Programming",
   "year": 2022,
@@ -10213,6 +12013,51 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-3/International/QP/June%202017%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "8843b3da-1439-48db-afc6-eaa269e288a5",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "88777a2e-fd91-4656-9b7e-88b3d799c642",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 3 (32)",
+  "topic_id": "2e24998f-13bf-4bd7-815c-0c822640fa94",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-3/International/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "OL"
+ },
+ {
+  "id": "88b77607-c096-4dd0-972a-75edbc7c866b",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2",
+  "topic_id": "d2429c9a-82ec-4a86-8bdc-a119666cecef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
  },
  {
   "id": "88beced0-ec8c-4d78-9919-399d5944484e",
@@ -10344,8 +12189,8 @@
   "paper_url": "papers/b37b7034-c3a3-491e-aa96-e645a5031151.pdf",
   "mark_scheme_url": "mark-schemes/b13b5a82-1930-41a5-b559-8096b9dec139.pdf",
   "created_at": "2026-10-02 18:53:15.687543+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "A2"
  },
@@ -10393,6 +12238,36 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-chemistry-9202/",
   "subject_slug": "chemistry-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "8aaf2a85-7b6a-44d6-bde6-d715e6404691",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "8ab7e8eb-9170-4e57-a485-dbd5f90dbd47",
+  "title": "Edexcel IAL Biology — Unit 2: Cells, Development, Biodiversity and Conservation (WBI12/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 2 (WBI12/01)",
+  "topic_id": "4ee8687b-e42e-46e9-98e0-3e84db785f2a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
  },
  {
   "id": "8ae8b303-5cde-4b65-b09e-3d309879db42",
@@ -10665,6 +12540,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "8dc53acc-11a5-4c38-a398-1f4e053fe11d",
+  "title": "Cambridge International AS Level Physics 9702 — Paper 2",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "d6c1020a-24ea-4820-b974-1126d494e3ab",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-2/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
   "id": "8de2f439-54a9-4af5-8f5c-0da1c5273caf",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
   "year": 2024,
@@ -10708,6 +12598,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/Paper-P2/QP/June%202018%20(v1)%20QP%20-%20P2.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "8eb91b30-2440-4320-81bf-4a30de3e8e30",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 1 (0625/12)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "4d916da8-2ce0-46a4-9af9-bc20b007cc91",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-1/International/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "OL"
  },
  {
   "id": "8ec5ba15-0e02-49f9-84a7-0db320698431",
@@ -10800,6 +12705,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "8f88c527-f256-4054-9040-2424cb2f452a",
+  "title": "Edexcel IAL Chemistry — Unit 1: Structure, Bonding and Introduction to Organic Chemistry (WCH11/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 1 (WCH11/01)",
+  "topic_id": "fa365fb5-a2eb-4767-905b-4afc5dbd8de4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
+ },
+ {
   "id": "8f9ec1d1-b68b-4915-ae44-2bbf9adea0db",
   "title": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)",
   "year": 2021,
@@ -10858,6 +12778,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
   "subject_slug": "computer-science",
   "level": "AS"
+ },
+ {
+  "id": "8fc6a107-8bbf-4ef8-a4ea-ff100fbda92d",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "9029dc23-4ddf-4e7e-a286-58c1c398842d",
@@ -10980,6 +12915,21 @@
   "level": "AS"
  },
  {
+  "id": "91bb7c4d-0c82-4dc2-9200-d102eb179046",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "92221da7-697b-4915-8a50-8b9ba3fcdd0b",
   "title": "Edexcel IAL Physics — Unit 3: Practical Skills in Physics I (WPH13/01)",
   "year": 2018,
@@ -11008,6 +12958,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
   "subject_slug": "computer-science",
   "level": "OL"
+ },
+ {
+  "id": "92763347-95ea-4264-8a4d-a18a9c911680",
+  "title": "Edexcel IAL Biology — Unit 6: Practical Biology and Investigative Skills (WBI16/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 6 (WBI16/01)",
+  "topic_id": "a771b518-48d0-4c6a-bef3-dc8db61653cb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
  },
  {
   "id": "92971b08-87b5-4359-9953-9ced1cbc022a",
@@ -11130,6 +13095,21 @@
   "level": "OL"
  },
  {
+  "id": "945cfa62-d9ed-4f6b-ad95-6fe6d265412b",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "948a822e-9b25-47c8-9601-24ac448d4fdf",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
   "year": 2020,
@@ -11220,6 +13200,21 @@
   "level": "OL"
  },
  {
+  "id": "9526653f-7f62-4d97-a92d-fbb35bbbb607",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "0745f8f9-88a6-4f86-8476-dcaf63ce9d12",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-1/International/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "OL"
+ },
+ {
   "id": "95289ad2-f5c5-45d5-b363-75df32234315",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
   "year": 2023,
@@ -11295,6 +13290,21 @@
   "level": "OL"
  },
  {
+  "id": "969f8ca7-4ae2-4cc3-8c2a-5888fcc1415b",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "96aa6cdb-42c7-4bcc-83a6-f3eb0dc6ce8d",
   "title": "Cambridge International AS Level Physics 9702 — Paper 3",
   "year": 2018,
@@ -11308,6 +13318,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-3/QP/March%202018%20(v3)%20QP.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "96b85ebe-22f6-4303-b8a1-ef2e6f2ae39b",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "71c9573e-0ab6-40e9-89c7-9f5a68410548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-1/International/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "OL"
  },
  {
   "id": "96c5639f-3006-47bd-b0d3-899ad7932e57",
@@ -11685,6 +13710,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "9b669559-b4a8-4643-846f-90a1e165ea81",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "9b75896b-27b9-405a-96cb-1632da322971",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2021,
@@ -11775,6 +13815,21 @@
   "level": "A2"
  },
  {
+  "id": "9c83e0d1-9bd3-4232-abf4-0f2f4707651b",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "9c86e3dc-865e-4b64-9a6a-02d578870506",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 3",
   "year": 2024,
@@ -11802,6 +13857,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "9d2fe2f4-345b-4a67-b9c7-2f9c5f291260",
+  "title": "Edexcel IAL Chemistry — Unit 5: Transition Metals, Arene Chemistry and Nitrogen Compounds (WCH15/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 5 (WCH15/01)",
+  "topic_id": "ecb0d454-2166-4969-ad80-57fdeed4a953",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
   "level": "A2"
  },
  {
@@ -11968,6 +14038,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/November%202023%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "9fc66ac2-3dc1-408f-94ec-92b55c423e92",
+  "title": "Edexcel IAL Chemistry — Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols (WCH12/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 2 (WCH12/01)",
+  "topic_id": "c00c11ce-1dcc-43c9-8d5a-2683f2149492",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
  },
  {
   "id": "9feee7a8-5cc8-42da-9ec2-8a3b3abb94dd",
@@ -12195,6 +14280,21 @@
   "level": "A2"
  },
  {
+  "id": "a1d8a77b-f438-4ffc-a80f-09bd553c1c0d",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 2 (22)",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "0d13c88b-1c48-4bbd-9a2f-07a991960694",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "a1fb30f9-ff1e-4398-acd3-174220aa375c",
   "title": "Edexcel IAL Chemistry — Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols (WCH12/01)",
   "year": 2026,
@@ -12222,6 +14322,21 @@
   "updated_at": "2026-10-07 15:14:58.742894+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "a230c10e-6533-42db-9e45-55486ab6081a",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 6: Probability & Statistics 2",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 6",
+  "topic_id": "f1b2a357-bf31-42e4-bd85-5d0dc790bb69",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Statistics-1/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "mathematics",
   "level": "A2"
  },
  {
@@ -12390,6 +14505,21 @@
   "level": "A2"
  },
  {
+  "id": "a4766ada-d72a-419e-aab4-26acef6e9da6",
+  "title": "Cambridge International A Level Computer Science 9618 — Paper 4",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "d731e71c-1bcb-47b4-8837-644b3fd97e29",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Spec-2021/Paper-4/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "computer-science",
+  "level": "A2"
+ },
+ {
   "id": "a4a20edf-73c0-4326-ae98-68de9d997177",
   "title": "Cambridge International AS Level Physics 9702 — Paper 3",
   "year": 2022,
@@ -12534,8 +14664,8 @@
   "paper_url": "papers/f80581ca-4e67-48f3-ac69-b313a83a19af.pdf",
   "mark_scheme_url": "mark-schemes/425b83cd-da8b-48ae-9cb5-f264b2147b9e.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-25 09:39:11.235236+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "AS"
  },
@@ -12690,6 +14820,21 @@
   "level": "AS"
  },
  {
+  "id": "a9a8589b-bc6e-47e9-a22f-f54730967307",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "a9b84e7b-580b-4c1c-aab5-4023ebd15439",
   "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
   "year": 2019,
@@ -12735,6 +14880,36 @@
   "level": "OL"
  },
  {
+  "id": "aa28644f-221c-469b-882b-15826e8f1f40",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "aa35e3bd-5614-48dc-900d-27e134815f5d",
+  "title": "Edexcel IAL Biology — Unit 4: Energy, Environment, Microbiology and Immunity (WBI14/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 4 (WBI14/01)",
+  "topic_id": "a771b518-48d0-4c6a-bef3-dc8db61653cb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
   "id": "aa48218e-3d88-4691-849d-f44e05ac0099",
   "title": "Cambridge International AS Level Physics 9702 — Paper 1",
   "year": 2021,
@@ -12763,6 +14938,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/Unit-6/October%202017%20(IAL)%20QP%20-%20Unit%206%20Edexcel%20Physics%20A-level.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "aa990ff8-2e3d-454f-bf4c-65b6f73ad91b",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "aa9a140b-00a1-4aa1-81c9-fc570ab6ebbe",
@@ -12807,6 +14997,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Mechanics-1/QP/June%202022%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "ab33c9aa-2a6a-44c2-8b35-1cbe409ab77a",
+  "title": "Edexcel IAL Physics — Unit 2: Waves and Electricity (WPH12/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2 (12)",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
   "level": "AS"
  },
  {
@@ -12855,6 +15060,21 @@
   "level": "OL"
  },
  {
+  "id": "abb61654-be90-40e9-921c-b7665af202f9",
+  "title": "Edexcel IAL Chemistry — Unit 3: Practical Skills in Chemistry I (WCH13/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 3 (WCH13/01)",
+  "topic_id": "4cde8094-6c1b-4fb9-9b92-38d6670887ca",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
+ },
+ {
   "id": "abf8ce48-1acf-4222-9953-2e336bbe7014",
   "title": "Edexcel IAL Physics — Unit 5: Thermodynamics, Radiation, Oscillations (WPH15/01)",
   "year": 2024,
@@ -12868,6 +15088,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "ac239a3e-cf20-4640-9e32-bd1f75f6a46e",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "ac525e3c-76e7-4edb-9a58-e7141230655b",
@@ -12960,6 +15195,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "adfd2d63-fc0e-4f2c-a03f-0147e9253d23",
+  "title": "Edexcel IAL Physics — Unit 5: Thermodynamics, Radiation, Oscillations (WPH15/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 5 (12)",
+  "topic_id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
   "id": "ae3f9546-7bd4-4794-a6f7-e86ce6e6f98e",
   "title": "Cambridge IGCSE Physics 0625 — Paper 1 (0625/12)",
   "year": 2023,
@@ -13018,6 +15268,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-1/QP/March%202019%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "af25a276-1d6e-4c28-9f26-1207b4015553",
+  "title": "Cambridge IGCSE Maths 0580 — Paper 2: Extended (0580/22)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "0bea2707-6672-4f20-8be1-a847f759f0ca",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+  "subject_slug": "mathematics",
+  "level": "OL"
  },
  {
   "id": "af48e160-f2ef-4f9f-894a-f775103aab37",
@@ -13170,6 +15435,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "b1337a13-dfbb-416b-a5c1-f9b51d23763a",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 2",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "927ba4a9-fc3e-4b8c-b660-8578a41b0dd7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "b24cf8f3-ce38-4255-91fc-b096ddd05a01",
   "title": "Cambridge International AS Level Physics 9702 — Paper 3",
   "year": 2021,
@@ -13245,6 +15525,21 @@
   "level": "A2"
  },
  {
+  "id": "b2c47f1d-27ca-4150-9e15-13a22295c106",
+  "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 2 (12)",
+  "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/P2/QP/January%202025%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
   "id": "b2e4030f-d233-4bb5-96a5-5e1030618385",
   "title": "Cambridge IGCSE Physics 0625 — Paper 3 (0625/32)",
   "year": 2025,
@@ -13255,6 +15550,21 @@
   "mark_scheme_url": "mark-schemes/pmt/0625-paper-3-32--feb-mar-2025-v2-ms.pdf",
   "created_at": "2026-10-15 10:14:18.13935+00",
   "updated_at": "2026-10-25 07:00:33.057877+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/International/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
+  "id": "b2f1da15-0fe3-4d13-90b7-c11bb54af380",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 3 (0625/32)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 3 (32)",
+  "topic_id": "50490955-308d-4170-b70a-697d18aaec9f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/International/QP/March%202025%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
@@ -13440,6 +15750,36 @@
   "level": "A2"
  },
  {
+  "id": "b58eb390-283a-4872-96ef-9624aab9c8e9",
+  "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 4 (12)",
+  "topic_id": "ebe3caea-37e6-47ae-ba8e-1a5cb713196b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Mechanics/M1/QP/January%202025%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "b5f927a2-66cf-42ad-8d6b-f0ae2e066c6a",
+  "title": "Edexcel IAL Chemistry — Unit 3: Practical Skills in Chemistry I (WCH13/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 3 (WCH13/01)",
+  "topic_id": "715fe208-43e9-4c24-987d-b0512b6b83e1",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
+ },
+ {
   "id": "b6447f23-481f-4efc-833a-596f39205abf",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
   "year": 2023,
@@ -13468,6 +15808,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/C34/QP/January%202018%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "A2"
+ },
+ {
+  "id": "b6a6b5d2-aa46-419d-b3c4-b0255ae55c57",
+  "title": "Edexcel IAL Physics — Unit 3: Practical Skills in Physics I (WPH13/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 3 (12)",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "AS"
  },
  {
   "id": "b6b1ee23-8d74-41ac-ac38-5c1fc9d791e6",
@@ -13509,8 +15864,8 @@
   "paper_url": "papers/54a681f0-8ad1-4b19-bc8f-bad934d45e95.pdf",
   "mark_scheme_url": "mark-schemes/7ca9c7c0-61ff-4344-950f-2694345c46ee.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
   "subject_slug": "computer-science",
   "level": "OL"
  },
@@ -13558,6 +15913,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/Unit-3/October%202018%20(IAL)%20QP%20-%20Unit%203%20Edexcel%20Physics%20A-level.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "b7e638f2-5595-4c43-aa94-b2fb4527331a",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 1",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "14ea77ff-1fff-4eb6-96ae-6499d086bd9f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "b7eedf6e-4548-491e-baee-37aa49f926e0",
@@ -13650,6 +16020,21 @@
   "level": "A2"
  },
  {
+  "id": "b82dbc9d-7261-4c9d-92f1-557632f05fd5",
+  "title": "Edexcel IAL Biology — Unit 2: Cells, Development, Biodiversity and Conservation (WBI12/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 2 (WBI12/01)",
+  "topic_id": "557df8f5-af3a-4af1-a92e-78b41e90ca27",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
+ },
+ {
   "id": "b8aeb400-c3da-4e5a-a47c-ac3a7d24624f",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
   "year": 2023,
@@ -13677,6 +16062,21 @@
   "updated_at": "2026-10-25 09:39:11.235236+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/P2/QP/October%202023%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "b8b98bc1-6ccc-4a26-92a8-3fb192b2b2d9",
+  "title": "Edexcel IAL Chemistry — Unit 1: Structure, Bonding and Introduction to Organic Chemistry (WCH11/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 1 (WCH11/01)",
+  "topic_id": "03510ba9-e8c6-4770-868b-2978e2f4ba0a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
   "level": "AS"
  },
  {
@@ -13843,6 +16243,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-1/International/QP/November%202023%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "b97b02b2-b097-4f49-8913-93a20dce90c5",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "b986c063-c1fc-4d08-8d05-9af1cd3e5877",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "b98f2021-9e79-45ed-9466-2cb5892d6801",
@@ -14055,6 +16485,21 @@
   "level": "A2"
  },
  {
+  "id": "bd6a7173-d95d-4506-b023-c1c23a6c4b04",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 2",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "bd881bed-b7f3-42e3-9db9-890ce32baf1a",
   "title": "Cambridge International AS Level Physics 9702 — Paper 2",
   "year": 2020,
@@ -14250,6 +16695,21 @@
   "level": "OL"
  },
  {
+  "id": "bf876027-7ed1-4ace-a95b-71e5a27031d1",
+  "title": "Cambridge International AS Level Physics 9702 — Paper 3",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 3",
+  "topic_id": "91eac2dd-1acc-4ec2-8800-90ce2d4cc43e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-3/QP/March%202025%20(v3)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
   "id": "bfce48d8-da64-408e-ae1d-15f4123a2dcf",
   "title": "Cambridge International A Level Physics 9702 — Paper 4",
   "year": 2021,
@@ -14274,8 +16734,8 @@
   "paper_url": "papers/4a2fe255-ac93-407b-a7db-a64797311154.pdf",
   "mark_scheme_url": "mark-schemes/89c1a688-2a9e-4e34-bc11-9396febf29f4.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
  },
@@ -14520,6 +16980,36 @@
   "level": "A2"
  },
  {
+  "id": "c19af92e-af43-4f00-97c3-12219d265492",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1E",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "c1c9d25f-3c82-4da9-a746-d39b3a59535a",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 1",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "4b882cb4-6e6e-4f2a-82e8-4e004eaf5af8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "c1e72aac-ac75-4012-96a6-48207157fd7c",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2022,
@@ -14535,6 +17025,21 @@
   "level": "AS"
  },
  {
+  "id": "c2130685-2cc0-41c7-b90b-1db9512fa489",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 1",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "b9c00307-b10e-4727-aa8c-d43940fa0448",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "c28cd1a8-479f-45a2-a0d0-e04c28defacd",
   "title": "Cambridge IGCSE Physics 0625 — Paper 6: Alternative to Practical (0625/62)",
   "year": 2021,
@@ -14548,6 +17053,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-6/International/QP/March%202021%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "c2938f4f-84e9-47a2-a5f9-4ea41b826a29",
+  "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "AS"
  },
  {
   "id": "c2af4ffb-8366-4ed3-8736-7243515bfe03",
@@ -14638,6 +17158,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/Unit-3/June%202018%20(IAL)%20QP%20-%20Unit%203%20Edexcel%20Physics%20A-level.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "c44cb221-ec83-4794-9ee0-343218068d73",
+  "title": "Edexcel IAL Biology — Unit 5: Respiration, Internal Environment, Coordination and Gene Technology (WBI15/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 5 (WBI15/01)",
+  "topic_id": "d151b2ce-23ed-4570-a15f-a5e50d92884c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
  },
  {
   "id": "c463e676-d064-4930-9fef-6f3f5a6c78fc",
@@ -14850,6 +17385,21 @@
   "level": "A2"
  },
  {
+  "id": "c72fffb5-154b-4399-acb4-84dd53fd1d60",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "c75d3daf-522c-4419-8216-59493e8ed0f2",
   "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
   "year": 2016,
@@ -14859,8 +17409,8 @@
   "paper_url": "papers/38f8c196-783c-43ad-813f-f1db8330dd32.pdf",
   "mark_scheme_url": "mark-schemes/384d3b24-1822-433b-9ea1-93ac3f341976.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
  },
@@ -15039,8 +17589,8 @@
   "paper_url": "papers/370da4b9-d0af-4e80-932e-adf38ff52385.pdf",
   "mark_scheme_url": "mark-schemes/b0a49508-2d52-4e31-a324-f1645596ded5.pdf",
   "created_at": "2026-10-02 18:53:15.687543+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "A2"
  },
@@ -15148,6 +17698,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Mechanics/M1/QP/October%202023%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "cb34eaa3-ef6c-4e0e-abb7-b333b85d56c2",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "cbb2a49c-915c-41ce-8235-3d80e88cfab2",
@@ -15540,6 +18105,21 @@
   "level": "OL"
  },
  {
+  "id": "cf423417-d06d-49c0-ac3f-2f5ab953ad6d",
+  "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "U6",
+  "topic_id": "1b6d51a7-a379-4b4a-9d3b-b461c1cf291a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/2018-spec/Unit-6/QP/June%202025%20(IAL)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
   "id": "cf4af12e-ad33-40ca-a948-c24497c6d0e2",
   "title": "Computer Science 9618 — Paper 4: Practical",
   "year": 2024,
@@ -15615,6 +18195,21 @@
   "level": "A2"
  },
  {
+  "id": "d0100e3c-f1e7-4bc6-8e93-1dcf0007c5e7",
+  "title": "Edexcel IAL Chemistry — Unit 4: Rates, Equilibria and Further Organic Chemistry (WCH14/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 4 (WCH14/01)",
+  "topic_id": "62210c38-aeda-4e3d-a6ec-bf161d9060e8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "A2"
+ },
+ {
   "id": "d01a762a-48d3-4708-9c93-41290876768c",
   "title": "Edexcel IAL Maths — Pure Mathematics P3 (WMA13/01)",
   "year": 2024,
@@ -15628,6 +18223,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "A2"
+ },
+ {
+  "id": "d043a585-9767-474d-a9c7-a72bc5305916",
+  "title": "Edexcel IAL Biology — Unit 3: Practical Biology and Research Skills (WBI13/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 3 (WBI13/01)",
+  "topic_id": "2b466f1b-04cf-4937-a711-efe8672838ff",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "AS"
  },
  {
   "id": "d093eeaa-d44a-46c6-b5aa-2200758d37c1",
@@ -15780,6 +18390,21 @@
   "level": "OL"
  },
  {
+  "id": "d1b6c57b-e7f2-48b0-a314-ed2ed1b3d446",
+  "title": "Edexcel IAL Maths — Pure Mathematics P1 (WMA11/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 1 (12)",
+  "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
+  "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
   "id": "d1ca117e-662b-4446-972d-9c065811fb78",
   "title": "Cambridge IGCSE Physics 0625 — Paper 3 (0625/32)",
   "year": 2020,
@@ -15915,6 +18540,21 @@
   "level": "AS"
  },
  {
+  "id": "d3276e15-8997-4076-8a2f-fe944dcbfdf9",
+  "title": "Edexcel IAL Biology — Unit 4: Energy, Environment, Microbiology and Immunity (WBI14/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 4 (WBI14/01)",
+  "topic_id": "d151b2ce-23ed-4570-a15f-a5e50d92884c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
   "id": "d3946653-076a-4910-8025-ada055f118d0",
   "title": "Cambridge International A Level Physics 9702 — Paper 5",
   "year": 2020,
@@ -15939,8 +18579,8 @@
   "paper_url": "papers/703028f9-b54e-4aaf-adb7-320e22e05538.pdf",
   "mark_scheme_url": "mark-schemes/b0a5349d-56db-4539-a3a3-8edee7f19d31.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
  },
@@ -15960,6 +18600,21 @@
   "level": "A2"
  },
  {
+  "id": "d3de47f0-9a43-45da-a2db-50590600b7f8",
+  "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "35378b08-5638-4278-84b4-def6b1041f0a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+  "subject_slug": "computer-science",
+  "level": "OL"
+ },
+ {
   "id": "d3e10afb-431b-482d-b0d2-768679fab9fb",
   "title": "Edexcel IAL Maths — Mechanics M1 (WME01/01)",
   "year": 2018,
@@ -15969,10 +18624,25 @@
   "paper_url": "papers/cfdd0c1c-b2fa-48ae-92a7-b550b6ddbd0e.pdf",
   "mark_scheme_url": "mark-schemes/1b09290e-28db-477b-8e2d-5202c45b4adf.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "d3ef0b55-1884-4d9f-939e-e8ef62efc12c",
+  "title": "OxfordAQA International GCSE Computer Science 9210 — Paper 1",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:19.237724+00",
+  "updated_at": "2026-11-01 05:55:19.237724+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  "subject_slug": "computer-science-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "d3fca7a0-6cde-4614-a6fa-07ef897c9df2",
@@ -16155,6 +18825,21 @@
   "level": "AS"
  },
  {
+  "id": "d5f2511a-3740-4283-8de8-3c1b0ceaf7c0",
+  "title": "Cambridge International AS Level Computer Science 9618 — Paper 2",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "f5ce9e1c-9c8f-46d2-95bd-ac9687b6ea07",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Spec-2021/Paper-2/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "computer-science",
+  "level": "AS"
+ },
+ {
   "id": "d604141b-e923-4319-9a7e-f63570cc0044",
   "title": "Computer Science 9618 — Paper 3: Advanced Theory",
   "year": 2021,
@@ -16215,6 +18900,21 @@
   "level": "A2"
  },
  {
+  "id": "d7618130-51a8-415b-a007-0882d589cccd",
+  "title": "Edexcel IAL Physics — Unit 4: Further Mechanics, Fields and Particles (WPH14/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4 (12)",
+  "topic_id": "33144da3-195d-4c11-b5f8-a1c05eec5286",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
   "id": "d78a217a-316b-4a72-b8d9-a19b84feebff",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
   "year": 2022,
@@ -16260,6 +18960,21 @@
   "level": "OL"
  },
  {
+  "id": "d86631d5-4bb8-4d35-b457-55c26828d89f",
+  "title": "Cambridge International A Level Physics 9702 — Paper 4",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "98dfbd94-3f76-4fa5-8e2e-c72c0c9a154a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
   "id": "d8af1585-95cf-40a2-81a8-11f949fb6bc0",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
   "year": 2019,
@@ -16288,6 +19003,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "d8bee16e-a2f5-42de-afa5-c06af513de75",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 2 (22)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "1837cee6-60d1-43f5-a16a-821e0cedaad2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
  },
  {
   "id": "d8c1407e-6cb0-4880-8954-a0667953822d",
@@ -16378,6 +19108,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL"
+ },
+ {
+  "id": "d9f28000-72a3-412c-aa91-199504dfe7f4",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2018,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "da02beb1-ed4c-40e0-91f7-b4180475a314",
@@ -16620,6 +19365,21 @@
   "level": "A2"
  },
  {
+  "id": "dcbe28de-dfff-43e3-bd5c-c8ac24d3081d",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2E",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "dd6e78f1-08d4-4960-9e3b-d052f5a5e710",
   "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
   "year": 2024,
@@ -16648,6 +19408,36 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "AS"
+ },
+ {
+  "id": "ddfdba44-40b4-4235-bc73-80a9085657eb",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
+  "id": "de450780-9ece-4f36-9b93-ad3df8e85004",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 5 (52)",
+  "topic_id": "39682f0d-d101-4e70-8f91-05961d6c2a80",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
  },
  {
   "id": "de876b5c-47c3-4b6b-a97d-3a4be7e548d3",
@@ -16692,6 +19482,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "df2fd270-3613-44cf-b6ce-b4bc21f665c5",
+  "title": "Edexcel IAL Biology — Unit 1: Molecules, Diet, Transport and Health (WBI11/01)",
+  "year": 2025,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 1 (WBI11/01)",
+  "topic_id": "2b466f1b-04cf-4937-a711-efe8672838ff",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
   "level": "AS"
  },
  {
@@ -16815,6 +19620,21 @@
   "level": "AS"
  },
  {
+  "id": "e092edc1-42b0-424e-bd4e-5996fba8e1dd",
+  "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "U6",
+  "topic_id": "33144da3-195d-4c11-b5f8-a1c05eec5286",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/2018-spec/Unit-6/QP/January%202025%20(IAL)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
   "id": "e0ae09cf-b69a-4435-9bdd-867713e79093",
   "title": "Cambridge IGCSE Physics 0625 — Paper 1 (0625/12)",
   "year": 2022,
@@ -16890,6 +19710,21 @@
   "level": "OL"
  },
  {
+  "id": "e10b12c0-92c3-42fb-b45e-a900cc659291",
+  "title": "Cambridge IGCSE English First Language 0500 — Paper 2 (22)",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "039033f5-a544-456a-928d-b9e8e29026b9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:51.09949+00",
+  "updated_at": "2026-11-01 06:00:51.09949+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
+  "subject_slug": "english-first-language-cambridge",
+  "level": "IGCSE"
+ },
+ {
   "id": "e110decb-6604-4c86-ab89-a10756d8bb8b",
   "title": "Cambridge IGCSE Biology 0610 — Paper 4 (0610/42)",
   "year": 2025,
@@ -16903,6 +19738,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL"
+ },
+ {
+  "id": "e13cdf00-2b96-47fd-8aa6-c94b699895f4",
+  "title": "Edexcel IAL Maths — Pure Mathematics P3 (WMA13/01)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3 (12)",
+  "topic_id": "4a4ae03f-b502-41f7-8136-209e2a811174",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
+  "subject_slug": "mathematics",
+  "level": "A2"
  },
  {
   "id": "e14369f0-4a1f-4746-b66b-dd06fc028822",
@@ -17025,6 +19875,21 @@
   "level": "A2"
  },
  {
+  "id": "e29ed194-8f1a-4269-a407-5c0cd39873b5",
+  "title": "Cambridge International A Level Mathematics 9709 — Paper 6: Probability & Statistics 2",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Paper 6",
+  "topic_id": "7ea1e393-fa84-4b4d-8673-86465d48e9c4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Statistics-1/QP/March%202025%20(v2)%20QP.pdf",
+  "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
   "id": "e2f491d5-827e-45f5-9039-88c473108c21",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
   "year": 2015,
@@ -17034,8 +19899,8 @@
   "paper_url": "papers/7836b583-720a-49ef-ad87-538e2c7f2406.pdf",
   "mark_scheme_url": "mark-schemes/248c7dc3-ef0c-4d1e-88dd-b400c46be332.pdf",
   "created_at": "2026-10-02 18:40:23.446685+00",
-  "updated_at": "2026-10-16 08:58:34.721931+00",
-  "source_url": null,
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
   "subject_slug": "computer-science",
   "level": "OL"
  },
@@ -17325,6 +20190,21 @@
   "level": "A2"
  },
  {
+  "id": "e761911b-cd84-4b5a-9809-46d06f93ca90",
+  "title": "Cambridge International A Level Computer Science 9618 — Paper 3",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "ec102c32-7550-40e8-91ec-985ec72ff83c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Spec-2021/Paper-3/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "computer-science",
+  "level": "A2"
+ },
+ {
   "id": "e78c2201-91f6-4d77-9a49-d81b2f12edc9",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics",
   "year": 2017,
@@ -17353,6 +20233,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "e7ad2abf-0e98-4439-8216-aa5deb14d53f",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 2",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "43ca4b50-83b4-4542-a818-4db33ac901fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "e7ebaa08-767b-4a23-97e3-f964f75136fc",
@@ -17460,6 +20355,36 @@
   "level": "AS"
  },
  {
+  "id": "e89396a3-dfe8-4f23-a696-a807592d8d10",
+  "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 2 (22)",
+  "topic_id": "4fbcf844-f1cc-41c3-a81d-e4dba7ad964b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+  "subject_slug": "physics",
+  "level": "OL"
+ },
+ {
+  "id": "e8f17ddf-c0b4-48d8-9a76-202e61d75062",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2C",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
+ },
+ {
   "id": "e9bdb0f4-6110-40dd-9139-eb5151aeee00",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2024,
@@ -17473,6 +20398,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-4/International/QP/March%202024%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "e9fa06d0-81f9-45d3-becf-9e1f9eedc1ee",
+  "title": "Edexcel IAL Biology — Unit 6: Practical Biology and Investigative Skills (WBI16/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 6 (WBI16/01)",
+  "topic_id": "3f3c0154-5946-4d1c-ac42-12749a11f41e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
+  "subject_slug": "biology",
+  "level": "A2"
  },
  {
   "id": "ea1753cb-27d6-4290-8fff-f756e4359121",
@@ -17698,6 +20638,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL"
+ },
+ {
+  "id": "ec8517bb-06ca-48db-b7c3-1827ea2b9169",
+  "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1C",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 05:55:17.842258+00",
+  "updated_at": "2026-11-01 05:55:17.842258+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
+  "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE"
  },
  {
   "id": "eca002a6-ffc1-4e6a-a9dd-0bb96a0596e8",
@@ -18195,6 +21150,21 @@
   "level": "AS"
  },
  {
+  "id": "f411f4a1-0ef8-4ad4-b229-1ae1216af121",
+  "title": "Edexcel IAL Chemistry — Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols (WCH12/01)",
+  "year": 2026,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 2 (WCH12/01)",
+  "topic_id": "4cde8094-6c1b-4fb9-9b92-38d6670887ca",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
+ },
+ {
   "id": "f4126b3b-6674-49ed-a7d1-54d5ee23120e",
   "title": "Cambridge International A Level Physics 9702 — Paper 4",
   "year": 2021,
@@ -18298,6 +21268,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "f529aa72-8426-4a03-80b0-729d20a61b07",
+  "title": "Cambridge International AS Level Physics 9702 — Paper 3",
+  "year": 2026,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "333739b9-8c29-4b03-b1c0-ec9767823dfd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-3/QP/June%202025%20(v1)%20QP.pdf",
+  "subject_slug": "physics",
+  "level": "AS"
  },
  {
   "id": "f52d92aa-ad20-4e20-819e-8928988a5b4a",
@@ -18480,6 +21465,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "f699f566-dc0d-4a85-acaf-20f4a0f66619",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 2",
+  "year": 2020,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "d52fc891-6965-47d1-9f6b-6997066cb5df",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
+ },
+ {
   "id": "f6bca413-d87e-4f2b-827f-cb61d8ee1553",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
   "year": 2021,
@@ -18538,6 +21538,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL"
+ },
+ {
+  "id": "f7351781-6f44-4f31-a959-a75ed8f990da",
+  "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 4",
+  "topic_id": "8b9545f6-944a-46c4-948c-245a1b9dbd02",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-01 06:00:52.477799+00",
+  "updated_at": "2026-11-01 06:00:52.477799+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE"
  },
  {
   "id": "f754f58f-125a-4070-a054-39b5394cdba5",
@@ -18988,6 +22003,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/November%202018%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "fe7d3a00-668a-4d44-afc2-7ab3aae8e3ab",
+  "title": "Edexcel IAL Chemistry — Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols (WCH12/01)",
+  "year": 2024,
+  "session": "Feb/Mar",
+  "paper_number": "Unit 2 (WCH12/01)",
+  "topic_id": "03510ba9-e8c6-4770-868b-2978e2f4ba0a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-10-31 20:05:13.448647+00",
+  "updated_at": "2026-10-31 20:05:13.448647+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  "subject_slug": "chemistry",
+  "level": "AS"
  },
  {
   "id": "ff2961f2-2d66-4f06-a6b2-099e182f2281",

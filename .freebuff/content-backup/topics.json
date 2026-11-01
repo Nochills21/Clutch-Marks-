@@ -1,5 +1,15 @@
 [
  {
+  "id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "name": "Algebra",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "algebra"
+ },
+ {
   "id": "0206e311-d1ae-486b-b36f-00ab2dd007ce",
   "name": "Entropy and Energetics",
   "description": null,
@@ -118,6 +128,16 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
   "slug": "continuous-random-variables"
+ },
+ {
+  "id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "name": "Geometry and measures",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "geometry-and-measures"
  },
  {
   "id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
@@ -250,6 +270,16 @@
   "slug": "ethics-and-ai"
  },
  {
+  "id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "name": "Computer systems",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "computer-systems"
+ },
+ {
   "id": "1db268f3-7071-4515-8d9f-311291cfca94",
   "name": "Transition Metals and their Chemistry",
   "description": null,
@@ -310,6 +340,16 @@
   "slug": "coordinate-geometry"
  },
  {
+  "id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "name": "Algorithms",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "algorithms"
+ },
+ {
   "id": "295188ea-695e-4f5b-b9d1-4eec5a9a3655",
   "name": "Number — Indices and Standard Form",
   "description": "Laws of indices (powers), zero and negative indices, fractional indices, and standard form calculations.",
@@ -358,6 +398,26 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
   "slug": "number-fractions-decimals-and-percentages"
+ },
+ {
+  "id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "name": "Relational databases and structured query language (SQL)",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "relational-databases-and-structured-query-language-sql"
+ },
+ {
+  "id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "name": "Computer networks",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "computer-networks"
  },
  {
   "id": "33144da3-195d-4c11-b5f8-a1c05eec5286",
@@ -540,6 +600,16 @@
   "slug": "trigonometry"
  },
  {
+  "id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "name": "Programming",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "programming"
+ },
+ {
   "id": "43ca4b50-83b4-4542-a818-4db33ac901fb",
   "name": "Word Formation: Prefixes and Suffixes",
   "description": "Word Formation: Prefixes and Suffixes — Oxford IGCSE English as a Second Language",
@@ -578,6 +648,16 @@
   "updated_at": "2026-10-30 12:38:15.353967+00",
   "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
   "slug": "structure-bonding-and-the-properties-of-matter"
+ },
+ {
+  "id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "name": "Cyber security",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "cyber-security"
  },
  {
   "id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
@@ -878,6 +958,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
   "slug": "variation-and-selection"
+ },
+ {
+  "id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "name": "Data representation",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "data-representation"
  },
  {
   "id": "5ddc6faa-51ff-4097-83ba-8cb135557028",
@@ -1550,6 +1640,16 @@
   "slug": "reading-for-information-and-inference"
  },
  {
+  "id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "name": "Number",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "number"
+ },
+ {
   "id": "a771b518-48d0-4c6a-bef3-dc8db61653cb",
   "name": "Microbiology, Immunity and Forensics",
   "description": null,
@@ -1758,6 +1858,16 @@
   "updated_at": "2026-10-30 12:38:15.353967+00",
   "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
   "slug": "chemical-analysis"
+ },
+ {
+  "id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "name": "Web page design",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "web-page-design"
  },
  {
   "id": "cbe0be6a-c20d-4465-81a0-af1b97ca68f2",
@@ -2128,6 +2238,16 @@
   "updated_at": "2026-10-17 10:32:46.222911+00",
   "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
   "slug": "summary-writing"
+ },
+ {
+  "id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "name": "Statistics and probability",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "statistics-and-probability"
  },
  {
   "id": "fef757a2-daef-44fc-983d-4c0ce8c6e3b9",

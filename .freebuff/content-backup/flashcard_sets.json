@@ -1,5 +1,13 @@
 [
  {
+  "id": "00aa42de-de5b-46e6-9938-ea165b3b520f",
+  "topic_id": "5b7a1a5b-74d3-4fae-8da5-7b977a3b1f3c",
+  "title": "Trends within the Periodic Table — Key Terms & Definitions",
+  "description": "Recall cards for Trends within the Periodic Table, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "010182a1-42b0-493f-ba7f-e703323a79b2",
   "topic_id": "13f60c5e-232b-43a2-b2d1-92c181f204a0",
   "title": "Cell Structure, Reproduction and Development — Key Terms & Definitions",
@@ -126,6 +134,14 @@
   "description": "Extra recall for the Cambridge IGCSE physics topic.",
   "created_at": "2026-10-13 14:13:02.496566+00",
   "updated_at": "2026-10-13 14:13:02.496566+00"
+ },
+ {
+  "id": "0fdcddb2-9e65-403b-9b3f-89ce0fcf0afa",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "title": "Relational Databases and SQL — Key Terms & Definitions",
+  "description": "Recall cards for Relational Databases and SQL, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "10f2b7d3-5228-4d2a-9aea-7f282cff2c6b",
@@ -288,6 +304,22 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "25e8d054-1e70-418a-8f63-d4f30e7d1863",
+  "topic_id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
+  "title": "Physical Quantities and Measurement — Key Terms & Definitions",
+  "description": "Recall cards for Physical Quantities and Measurement, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
+  "id": "27f89bdb-48f9-4513-85b2-03b06376df10",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "title": "Web Page Design — Key Terms & Definitions",
+  "description": "Recall cards for Web Page Design, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "28bb1f09-6952-4f4e-92c4-6c35021913dd",
   "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
   "title": "Quadratics",
@@ -310,6 +342,14 @@
   "description": "Rapid-recall cards for Narrative Writing.",
   "created_at": "2026-10-19 10:17:40.897405+00",
   "updated_at": "2026-10-19 10:17:40.897405+00"
+ },
+ {
+  "id": "30799548-97b7-402e-8708-b97224bd438f",
+  "topic_id": "4b882cb4-6e6e-4f2a-82e8-4e004eaf5af8",
+  "title": "Speaking Skills — Key Terms & Definitions",
+  "description": "Recall cards for Speaking Skills, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "32a196b1-1330-4f0e-ae9d-2827a1579e78",
@@ -382,6 +422,14 @@
   "description": "Recall cards for Particle Model of Matter, each tagged with the specification statement it covers.",
   "created_at": "2026-10-30 20:16:57.841733+00",
   "updated_at": "2026-10-30 20:16:57.841733+00"
+ },
+ {
+  "id": "40079a4e-a983-4d69-9964-f5bc85c4b7cc",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "title": "Algebra — Key Terms & Definitions",
+  "description": "Recall cards for Algebra, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "42b5774a-86db-4df8-b193-cd18168ff9fe",
@@ -464,6 +512,14 @@
   "updated_at": "2026-09-30 17:20:50.23248+00"
  },
  {
+  "id": "49649e53-a1ad-437c-9161-b885c0bfd315",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "title": "Data Representation — Key Terms & Definitions",
+  "description": "Recall cards for Data Representation, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "497ae389-85dc-4f75-96e7-df7758a38994",
   "topic_id": "39682f0d-d101-4e70-8f91-05961d6c2a80",
   "title": "Waves & Sound",
@@ -494,6 +550,14 @@
   "description": "Recall the core definitions, graph rules and SUVAT choices.",
   "created_at": "2026-10-13 13:39:55.455544+00",
   "updated_at": "2026-10-13 13:39:55.455544+00"
+ },
+ {
+  "id": "4b56be5a-abf1-4f61-a7a7-04ba8688cefa",
+  "topic_id": "14ea77ff-1fff-4eb6-96ae-6499d086bd9f",
+  "title": "Listening Strategies — Key Terms & Definitions",
+  "description": "Recall cards for Listening Strategies, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "4bd9acba-8969-48f9-861c-81e8b133fb61",
@@ -584,6 +648,14 @@
   "updated_at": "2026-10-30 20:39:42.134737+00"
  },
  {
+  "id": "5adc8beb-eb0e-48b0-9180-a1bf5c43ad6b",
+  "topic_id": "94dafd0c-5508-4cb6-a34b-518ff03e78f4",
+  "title": "Writing Tasks and Themes — Key Terms & Definitions",
+  "description": "Recall cards for Writing Tasks and Themes, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "5c7002f9-daef-436a-8030-1a1460e9f83e",
   "topic_id": "71c9573e-0ab6-40e9-89c7-9f5a68410548",
   "title": "Number — Arithmetic and Place Value",
@@ -606,6 +678,14 @@
   "description": "Recall angular speed, centripetal force and the SHM condition.",
   "created_at": "2026-10-13 13:47:24.513655+00",
   "updated_at": "2026-10-13 13:47:24.513655+00"
+ },
+ {
+  "id": "5e95cbe5-6d66-44d3-9362-065e74d2c067",
+  "topic_id": "958b2c29-3f0b-4852-b000-5b9d3b457708",
+  "title": "Acids, Bases and Salts — Key Terms & Definitions",
+  "description": "Recall cards for Acids, Bases and Salts, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "60fc4ffd-a179-4306-86c5-7b7fca0ce2de",
@@ -800,6 +880,14 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "726dad66-b04d-4c46-be52-5025389991f4",
+  "topic_id": "dee533c8-388e-453f-836c-e22b73a58bbc",
+  "title": "Differential Equations — Key Terms & Definitions",
+  "description": "Recall cards for Differential Equations, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "7463d2f4-4f0a-4029-b8a0-5bb48c68384c",
   "topic_id": "84ddf7e9-d4cd-41f6-878b-938dc1a098ca",
   "title": "Coordinate Geometry — Key Terms & Definitions",
@@ -840,6 +928,14 @@
   "updated_at": "2026-10-19 10:13:23.382937+00"
  },
  {
+  "id": "78b95356-0ffb-45c9-a47e-29bd3959c3b2",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "title": "Number — Key Terms & Definitions",
+  "description": "Recall cards for Number, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "79119282-c5be-42e0-8b0f-43ad890e4099",
   "topic_id": "580136d1-5758-460e-8f79-7a04e39b9899",
   "title": "Programming Paradigms and Low-Level",
@@ -864,6 +960,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "7dca9627-469f-4de1-a4e5-d7baa2b72480",
+  "topic_id": "d45a3e48-6391-4f8d-a2ea-63b8e8545591",
+  "title": "Chemical Changes — Key Terms & Definitions",
+  "description": "Recall cards for Chemical Changes, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "7e0f6250-7bb4-4623-9b84-d8751a983f45",
   "topic_id": "68a0c8be-5eba-4a82-a948-a4baef78c57d",
   "title": "Key terms: Astronomy and cosmology",
@@ -878,6 +982,14 @@
   "description": "Rapid-recall cards for Coordination and Response.",
   "created_at": "2026-10-24 10:02:47.07526+00",
   "updated_at": "2026-10-24 10:02:47.07526+00"
+ },
+ {
+  "id": "7ea07b4a-ecd4-4035-8d85-80a80f0158a1",
+  "topic_id": "7b80c6e6-d761-4ea0-bd86-14f4f39f5b5d",
+  "title": "Atomic Structure and the Periodic Table — Key Terms & Definitions",
+  "description": "Recall cards for Atomic Structure and the Periodic Table, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "7edf67d1-2f28-4b1f-baa8-e124db29bc83",
@@ -920,6 +1032,14 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "83233164-7ddd-4880-9d17-942985eaab23",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "title": "Geometry and Measures — Key Terms & Definitions",
+  "description": "Recall cards for Geometry and Measures, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "836bf0d6-799a-4f3d-8cc3-6b00ce91d143",
   "topic_id": "6fad4983-f0cf-47b7-8bb1-f02724d77800",
   "title": "Transport in Animals — Key Terms & Definitions",
@@ -934,6 +1054,14 @@
   "description": "Key terms and facts from the Algebra — Sequences and Functions study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "83ec2987-289a-47c1-bd6d-ffea934e4c8e",
+  "topic_id": "ed6c6121-ec7d-4d03-8a0b-90a72e0e3492",
+  "title": "Energy Changes — Key Terms & Definitions",
+  "description": "Recall cards for Energy Changes, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "85a133cc-d478-41de-9fdc-0f7ba8c1c491",
@@ -1272,6 +1400,14 @@
   "updated_at": "2026-10-24 10:14:17.093296+00"
  },
  {
+  "id": "af3de32e-1317-4c6b-b42b-40cf42b3e338",
+  "topic_id": "46504379-8215-4510-9f2f-ef14806b7c70",
+  "title": "Structure, Bonding and the Properties of Matter — Key Terms & Definitions",
+  "description": "Recall cards for Structure, Bonding and the Properties of Matter, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "afe11917-e1c6-4ca5-b710-9ebab500ae91",
   "topic_id": "1bdc4fd6-0627-40d3-a8e4-bbe5827c51e0",
   "title": "Ethics and AI",
@@ -1286,6 +1422,14 @@
   "description": "Key terms and facts from the Circular Motion and SHM study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "b37febc4-6705-4605-8eb5-3dac376d8985",
+  "topic_id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
+  "title": "The Rate and Extent of Chemical Change — Key Terms & Definitions",
+  "description": "Recall cards for The Rate and Extent of Chemical Change, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "b41bc26b-0fe3-4e91-bd86-5d2caff40c5c",
@@ -1310,6 +1454,22 @@
   "description": "Rapid-recall cards for Redox Chemistry and Groups 1, 2 and 7.",
   "created_at": "2026-10-19 09:56:24.235503+00",
   "updated_at": "2026-10-19 09:56:24.235503+00"
+ },
+ {
+  "id": "b5ea10c0-b870-4abc-b201-689f7c11f901",
+  "topic_id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "title": "Computer Networks — Key Terms & Definitions",
+  "description": "Recall cards for Computer Networks, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
+  "id": "b600da01-05b8-459e-b44c-ccce9c68d3bc",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "title": "Statistics and Probability — Key Terms & Definitions",
+  "description": "Recall cards for Statistics and Probability, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "b6d38ab4-e653-4ed5-88d1-f5edf9f032e2",
@@ -1376,6 +1536,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "c00d9019-ba67-4d79-a0ec-0f5dc70597c2",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "title": "Computer Systems — Key Terms & Definitions",
+  "description": "Recall cards for Computer Systems, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "c00d9e5c-b51b-4f4a-bf17-00c87ec8cceb",
   "topic_id": "d6c1020a-24ea-4820-b974-1126d494e3ab",
   "title": "Materials: Deformation",
@@ -1440,6 +1608,22 @@
   "updated_at": "2026-10-19 10:05:40.927242+00"
  },
  {
+  "id": "c4be6d35-94df-41b7-b117-2571538fc3fa",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "title": "Programming — Key Terms & Definitions",
+  "description": "Recall cards for Programming, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
+  "id": "c6726b0e-a8ab-4535-8230-fd589aa1d586",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "title": "Cyber Security — Key Terms & Definitions",
+  "description": "Recall cards for Cyber Security, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "c9d47fa8-2b86-4fdb-8d3c-be016881473c",
   "topic_id": "ddcbaa2e-8b99-469a-8d20-dcc2a29bff43",
   "title": "Bioenergetics — Key Terms & Definitions",
@@ -1454,6 +1638,14 @@
   "description": "Rapid-recall cards for Plant Structure and Function, Biodiversity and Conservation.",
   "created_at": "2026-10-19 10:13:23.382937+00",
   "updated_at": "2026-10-19 10:13:23.382937+00"
+ },
+ {
+  "id": "cce84fef-14fa-4d53-9c19-d1c057d3c677",
+  "topic_id": "590fde94-26ee-4a63-a87b-1f2bcc3d00a4",
+  "title": "Quantitative Chemistry — Key Terms & Definitions",
+  "description": "Recall cards for Quantitative Chemistry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "cd385889-515c-4680-b051-d794d6c084b0",
@@ -1480,6 +1672,14 @@
   "updated_at": "2026-10-30 20:39:42.134737+00"
  },
  {
+  "id": "cfaa6424-3fbd-46af-add6-4dd2cb109139",
+  "topic_id": "c2c5db34-d333-4417-851e-4ef3121f0b35",
+  "title": "Artificial Intelligence — Key Terms & Definitions",
+  "description": "Recall cards for Artificial Intelligence, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "d07f3437-4abc-43a2-aa64-5fb7c1ebaa84",
   "topic_id": "bb600e06-32eb-473e-ac3e-6e1bd64cb01e",
   "title": "Key terms: pressure-density",
@@ -1502,6 +1702,14 @@
   "description": "Key terms and facts from the Communication and Networking study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "d3bd9894-d1f9-421d-84f1-01e86e632d8e",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "title": "Algorithms — Key Terms & Definitions",
+  "description": "Recall cards for Algorithms, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "d6404f6a-be7e-4be1-a4d5-23aee76c05e3",
@@ -1582,6 +1790,14 @@
   "description": "Key terms and facts from the Algebra — Inequalities study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "e1fafcdb-db47-4b89-9dae-79bbb7b51033",
+  "topic_id": "c734d063-1522-483b-8e98-2a760aa45833",
+  "title": "Chemical Analysis — Key Terms & Definitions",
+  "description": "Recall cards for Chemical Analysis, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "e200a783-40f0-47d2-b9c2-157f9750ce5b",
@@ -1696,6 +1912,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "f2a9c893-a88f-4738-bb6b-c62ff3a1f554",
+  "topic_id": "81ecc571-f908-4a48-ad91-06046fa1b34a",
+  "title": "Organic Chemistry — Key Terms & Definitions",
+  "description": "Recall cards for Organic Chemistry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
   "id": "f2e12ba5-d2ba-4e7e-9fac-c1c1d79c6b9a",
   "topic_id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
   "title": "Key terms: Nuclear physics",
@@ -1718,6 +1942,14 @@
   "description": "Key terms and facts from the Magnetic Fields and Electromagnetism study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "f7ef30db-5a1e-4752-817e-9e29d11068af",
+  "topic_id": "7c02291a-b2f0-48e9-998f-24b0c2d673e2",
+  "title": "Medical Physics — Key Terms & Definitions",
+  "description": "Recall cards for Medical Physics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-01 05:45:35.147427+00",
+  "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
   "id": "f92450e5-9f32-4bbb-9426-046d34e591e3",

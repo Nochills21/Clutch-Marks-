@@ -225,3 +225,49 @@ Two bugs were found and fixed by that testing: `URL.host` includes the port, whi
 - A backup nobody proves is not a backup. Re-run
   `node .freebuff/probe-db-restore.cjs <file>` after changing the dump or restore code, and restore
   one file into a scratch project once a quarter.
+
+## Nightly copy into a cloud-synced folder (2026-11-01)
+
+`scripts/backup-nightly.cjs` builds the whole set and writes one archive into a folder a sync client
+already uploads. That folder *is* the off-site leg, so there is no bucket credential to leak: the
+trade is that the destination must exist on disk, and the script exits 2 rather than report a backup
+that never left the machine.
+
+Order: encrypted DB dump (`db-backup.cjs --local-only --keep 14`) → curriculum snapshot →
+`git bundle --all` → uncommitted worktree tarball → `dist` archive → fresh `MANIFEST.txt` →
+`clutchmarks-nightly-<stamp>.tar.gz` plus a `.sha256` sidecar in the destination → prune to
+`--keep` (default 14).
+
+- `node scripts/backup-nightly.cjs --dest "C:/Users/<you>/OneDrive/ClutchMarksBackup" [--dest <second folder>] [--keep 14] [--skip-db]`
+- `--dest` is **repeatable**: the archive is written once and copied byte-for-byte into every other
+  destination, with each copy re-read and hashed (a sync client that drops a file must not look like
+  a backup). Retention prunes per destination.
+- **Google Drive is reachable only through a synced folder, and that is how it is set up now.** The
+  Drive connector cannot upload local bytes at all — a local path answers
+  `403 … The file key does not belong to this project or session`, and `UPLOAD_FROM_URL` needs a
+  publicly reachable source, which an encrypted student-data archive must never have. So Google Drive
+  for desktop was installed on 2026-11-01, it mounts `G:` (`G:\My Drive`), and the folder
+  `ClutchMarksBackup` exists in Drive root for it.
+- `backups/nightly.cmd` therefore passes **two** destinations, guarded by `if exist` because `G:` only
+  exists while Drive is signed in and running: with Drive mounted it writes OneDrive *and*
+  `G:\My Drive\ClutchMarksBackup`; without it, OneDrive only and logs `Drive not mounted` rather than
+  failing the night. A Drive write returns before the upload finishes, so "the file is on `G:`" is not
+  yet "it is in Drive" — verify through Drive itself (`GOOGLEDRIVE_FIND_FILE` in the folder).
+- Both destinations need the machine awake and the user logged in at 02:00 (Drive and OneDrive sync in
+  the user session); a missed run is visible as a missing night in `backups/nightly.log`, not as silence.
+- Exit codes: 0 done, 1 a step failed, 2 no destination or no passphrase.
+- The passphrase comes from `BACKUP_PASSPHRASE` or `backups/.backup-passphrase.txt` and is never
+  copied into the destination; dotfiles are excluded from the manifest so it cannot be hashed there.
+- **Windows tar:** every call passes `--force-local` and uses Git's GNU `tar`. Without
+  `--force-local`, GNU tar reads the drive letter in `C:\...` as a remote `host:path` and fails with
+  `Cannot connect to C: resolve failed`; the Windows `bsdtar` rejects `--null`/`--ignore-failed-read`.
+- **Each archive holds only that run's artifacts** plus the newest dump. Packing the whole `db`,
+  `code` and `site` folders made every night carry all previous nights: measured 250 MB on the first
+  archive and 342 MB on the second. Local working copies now prune to the newest 3 (dumps keep 14
+  inside `db-backup`), so an archive stays around 100 MB.
+- Scheduled as the Windows task **"ClutchMarks nightly backup"**, daily at 02:00, running
+  `backups/nightly.cmd` (append-only log at `backups/nightly.log`):
+  `schtasks /create /tn "ClutchMarks nightly backup" /tr "<repo>\backups\nightly.cmd" /sc daily /st 02:00 /f`.
+  It runs as the logged-in user, which is exactly what the sync client needs.
+- **Still not backed up:** storage object bytes (every bucket is private; needs a `service_role`
+  key) and dashboard-held secrets. `backups/storage-inventory.json` catalogues the 2,166 objects.

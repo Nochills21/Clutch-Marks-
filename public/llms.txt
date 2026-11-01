@@ -6,7 +6,7 @@ A student-and-admin platform for revision in Maths, Physics, Chemistry, Biology 
 
 ## Subjects and levels
 
-Each subject has one hub page per level it is taught at, and each hub lists its topics with revision notes and exam-style questions. The past-paper archive files papers under all six subjects: the paper and mark-scheme files are hosted for Maths, Physics and Computer Science, while the Chemistry, Biology and English rows link to the exam board's own page.
+Each subject has one hub page per level it is taught at, and each hub lists its topics with revision notes and exam-style questions. The past-paper archive files papers under all six subjects and all six boards: where the board publishes a paper we host it, and everywhere else — Chemistry, Biology, English and every OxfordAQA qualification — a row links to the exam board's own page rather than redistributing the paper.
 
 - [IGCSE Maths](/study/mathematics/ol), [AS Maths](/study/mathematics/as), [A2 Maths](/study/mathematics/a2)
 - [IGCSE Physics](/study/physics/ol), [AS Physics](/study/physics/as), [A2 Physics](/study/physics/a2)
@@ -14,6 +14,7 @@ Each subject has one hub page per level it is taught at, and each hub lists its 
 - [IGCSE Biology](/study/biology/ol), [AS Biology](/study/biology/as), [A2 Biology](/study/biology/a2)
 - [IGCSE Computer Science](/study/computer-science/ol), [AS Computer Science](/study/computer-science/as), [A2 Computer Science](/study/computer-science/a2)
 - [IGCSE English First Language](/study/english-first-language-cambridge/igcse), [IGCSE English as a Second Language](/study/english-as-a-second-language-oxford/igcse)
+- OxfordAQA International GCSE: [Biology 9201](/study/biology-oxfordaqa/igcse), [Chemistry 9202](/study/chemistry-oxfordaqa/igcse), [Physics 9203](/study/physics-oxfordaqa/igcse), [Maths 9260](/study/mathematics-oxfordaqa/igcse), [Computer Science 9210](/study/computer-science-oxfordaqa/igcse)
 
 ## Pages
 

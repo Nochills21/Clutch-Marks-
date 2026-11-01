@@ -227,6 +227,13 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Anchors land below the sticky 3.5rem header instead of under it, and
+       in-page jumps glide rather than teleport. Both are switched off again
+       under prefers-reduced-motion at the end of this file. */
+    scroll-padding-top: 4.75rem;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -250,6 +257,28 @@
 
   ::selection {
     background: hsl(var(--gold) / 0.28);
+  }
+
+  /* One focus ring for the whole app. shadcn primitives already set
+     `focus-visible:outline-none` plus a ring, and a utility class outranks this
+     element selector, so those are untouched — this is the safety net for the
+     plain links, nav rows, cards and summary elements that had no visible focus
+     at all, which made the keyboard path unusable. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Clicking with a mouse should not paint a ring; only keyboard focus should. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* A large image can never push the reading column wider than the viewport. */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
   }
 
   /* Slim, unobtrusive scrollbars to match the ink canvas. */
@@ -350,6 +379,24 @@
 
   .hairline {
     border-color: hsl(var(--hairline) / 1);
+  }
+
+  /* Route enter: the page settles in instead of snapping. Short and shallow on
+     purpose — a long fade reads as lag, not polish. */
+  .cm-page-in {
+    animation: cm-page-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cm-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   /* A hairline gold divider — used sparingly as a brand signature. */
@@ -1135,5 +1182,10 @@
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+
+  /* Smooth scrolling is motion: someone who asked for less should jump. */
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -39,7 +39,15 @@ const LABELS: Record<string, string> = { mathematics: "Maths", english: "English
  * study — otherwise copy would offer "English" three times and count the two
  * syllabi twice.
  */
-const familyOf = (slug: string) => (slug.startsWith("english-") ? "english" : slug);
+const familyOf = (slug: string) => {
+  if (slug.startsWith("english-")) return "english";
+  // A board can ship the same subject under its own slug: OxfordAQA arrives as
+  // chemistry-oxfordaqa beside Cambridge's chemistry. Copy names a subject once
+  // ("Chemistry", not "Chemistry" and "Chemistry Oxfordaqa"), so the board
+  // suffix folds into the base family. The subject picker is unaffected — it
+  // lists subject_levels, so both qualifications stay choosable.
+  return slug.replace(/-oxfordaqa$/, "");
+};
 
 /** `computer-science` → `Computer Science`: no database name can leak odd casing into copy. */
 const titleCaseSlug = (slug: string) =>

@@ -375,3 +375,35 @@ acted at 4.0 m (which produced a false inconsistency and a paragraph explaining 
 and a lamp-tension example whose numbers were right but whose cosine labels were
 muddled. Both were caught by re-deriving rather than by re-reading — worth doing on
 every worked example that carries arithmetic.
+
+## Completed 2026-10-31: the three topics that had no notes
+
+`gate-notes-depth.cjs --all` had been green for the notes that existed, which
+hid the fact that three topics had **no notes row at all** — the gate can only
+score rows it is given. A topic-level join found them:
+
+| Subject / level | Topic | Text | `<h3>` | Tables |
+| --- | --- | --- | --- | --- |
+| Mathematics A2 | `differential-equations` | 15,809 | 14 | 2 |
+| Physics AS | `physical-quantities-and-measurement` | 15,683 | 13 | 4 |
+| Physics A2 | `medical-physics` | 17,971 | 13 | 3 |
+
+They are written to the same house shape as the rest of the estate and applied
+by `.freebuff/content-missing-notes.cjs` through
+`.freebuff/seed-missing-notes.cjs`, which scores each body with the gate's own
+`check()` before emitting SQL and is idempotent in both directions: an INSERT
+when the topic has no notes row, an UPDATE of that row when it does. The
+formula audit then asked for Greek symbols rather than spelled names and a
+`Key:` line under each formula block, and the answer audit for two answers that
+jumped straight to a result; both were fixed and both audits now report **0
+materials with findings** for Mathematics and Physics.
+
+**The estate is 215 notes, 215 at the bar, and zero topics without notes.**
+Two things are deliberately not claimed by that number. Edexcel content is
+Biology and Chemistry at AS and A2 only — there is no Edexcel Physics, Maths,
+Computer Science or English qualification in the database, and building one is
+a new subject with its own specification, topics, statements and papers, not a
+notes task. And one legacy row, "AS Pure Mathematics — Full Revision Booklet",
+has `topic_id` null and is therefore invisible to students; it was left in place
+rather than deleted.
+

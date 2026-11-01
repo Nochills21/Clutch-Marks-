@@ -252,6 +252,20 @@
   "correction_file_url": null
  },
  {
+  "id": "0b316e2c-a963-4e56-8bd7-8dcf55d6ef36",
+  "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "title": "Practice — Algorithms",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:41:37.569138+00",
+  "updated_at": "2026-11-01 04:41:37.569138+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "0b4b6134-1872-4438-be88-fe2b4ab19d08",
   "topic_id": "a7777cab-478a-471d-8bd8-475dca83ab0e",
   "title": "Checkpoints — Data Representation",
@@ -378,6 +392,20 @@
   "correction_file_url": null
  },
  {
+  "id": "10f421cb-170a-48ca-9830-adcf62e782ec",
+  "topic_id": "4b882cb4-6e6e-4f2a-82e8-4e004eaf5af8",
+  "title": "Practice — Speaking Skills",
+  "description": "Practice questions for Speaking Skills, written against the topic's own specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 05:11:47.140686+00",
+  "updated_at": "2026-11-01 05:11:47.140686+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "118cf8cf-5a1a-496f-878e-e9127a09d12f",
   "topic_id": "87cf1ec5-bd34-4f37-9a40-a18f51d9b64b",
   "title": "Stoichiometry — Topic Questions",
@@ -415,6 +443,20 @@
   "created_at": "2026-10-30 20:16:43.898256+00",
   "updated_at": "2026-10-30 20:16:43.898256+00",
   "exam_type": "quiz",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "146e6712-431c-4644-b8f5-83d73f424db8",
+  "topic_id": "c2c5db34-d333-4417-851e-4ef3121f0b35",
+  "title": "Practice — Artificial Intelligence",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:48:59.394965+00",
+  "updated_at": "2026-11-01 04:48:59.394965+00",
+  "exam_type": "ai_bank",
   "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
@@ -738,6 +780,20 @@
   "updated_at": "2026-10-12 11:42:44.515413+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "225d7ee4-27f2-4ba7-8134-2f31530d21ef",
+  "topic_id": "7c02291a-b2f0-48e9-998f-24b0c2d673e2",
+  "title": "Practice — Medical Physics",
+  "description": "Practice questions for Medical Physics, written against the topic's own specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 05:11:48.567725+00",
+  "updated_at": "2026-11-01 05:11:48.567725+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },
@@ -1204,6 +1260,20 @@
   "correction_file_url": null
  },
  {
+  "id": "3413507b-15a7-453f-9b7e-52335be2489a",
+  "topic_id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "title": "Practice — Algebra",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:38:30.656722+00",
+  "updated_at": "2026-11-01 04:38:30.656722+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "3637c640-0eb1-4fc1-adce-91b2684e23a8",
   "topic_id": "f77dc80c-eb16-4cfe-9819-c5ace7fd3080",
   "title": "Networking & Communication Quiz",
@@ -1284,6 +1354,20 @@
   "updated_at": "2026-10-14 04:40:11.518937+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "3ada5f0d-f744-4a82-a53f-89cf7e594bb0",
+  "topic_id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "title": "Practice — Web page design",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:48:18.276239+00",
+  "updated_at": "2026-11-01 04:48:18.276239+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },
@@ -1395,6 +1479,20 @@
   "created_at": "2026-10-18 06:26:06.25873+00",
   "updated_at": "2026-10-18 06:26:06.25873+00",
   "exam_type": "quiz",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "424bddc7-f5e6-43e1-980e-d22a76737faf",
+  "topic_id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "title": "Practice — Cyber security",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:46:03.041241+00",
+  "updated_at": "2026-11-01 04:46:03.041241+00",
+  "exam_type": "ai_bank",
   "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
@@ -1904,6 +2002,20 @@
   "correction_file_url": null
  },
  {
+  "id": "5c061399-fd3b-46f4-b812-3daa5783f562",
+  "topic_id": "94dafd0c-5508-4cb6-a34b-518ff03e78f4",
+  "title": "Practice — Writing Tasks and Themes",
+  "description": "Practice questions for Writing Tasks and Themes, written against the topic's own specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 05:11:42.045675+00",
+  "updated_at": "2026-11-01 05:11:42.045675+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "5c0fd6d7-780f-442f-a303-172338598c89",
   "topic_id": "5544b2b0-b23f-43e5-baf3-080a6f3c5411",
   "title": "Transport in Plants — Topic Questions",
@@ -2152,6 +2264,20 @@
   "updated_at": "2026-10-12 11:42:44.515413+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "70bdf342-de6a-410e-9150-1b0c997933c7",
+  "topic_id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "title": "Practice — Statistics and probability",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:40:25.947414+00",
+  "updated_at": "2026-11-01 04:40:25.947414+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },
@@ -2543,6 +2669,20 @@
   "created_at": "2026-10-18 06:26:06.25873+00",
   "updated_at": "2026-10-18 06:26:06.25873+00",
   "exam_type": "quiz",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "8356386b-b72b-412a-836d-007130768340",
+  "topic_id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "title": "Practice — Geometry and measures",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:39:28.411247+00",
+  "updated_at": "2026-11-01 04:39:28.411247+00",
+  "exam_type": "ai_bank",
   "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
@@ -3276,6 +3416,20 @@
   "correction_file_url": null
  },
  {
+  "id": "a0aa3908-fe16-49bc-b8da-7041b086b69b",
+  "topic_id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "title": "Practice — Relational databases and structured query language (SQL)",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:46:53.624334+00",
+  "updated_at": "2026-11-01 04:46:53.624334+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "a14cca7f-ad6a-46b1-8de1-532c2a1cd900",
   "topic_id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
   "title": "Exponentials and Logarithms — Topic Questions",
@@ -3468,6 +3622,20 @@
   "updated_at": "2026-10-12 11:42:44.515413+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "acb490a3-33f9-4000-85a0-aff9b0a76c12",
+  "topic_id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "title": "Practice — Computer systems",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:43:04.188289+00",
+  "updated_at": "2026-11-01 04:43:04.188289+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },
@@ -3696,6 +3864,20 @@
   "correction_file_url": null
  },
  {
+  "id": "b6e78967-8e89-4187-8bca-619666059386",
+  "topic_id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "title": "Practice — Programming",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:42:17.916846+00",
+  "updated_at": "2026-11-01 04:42:17.916846+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "b766da52-675a-44ce-9035-4a75adc436ef",
   "topic_id": "91eac2dd-1acc-4ec2-8800-90ce2d4cc43e",
   "title": "Forces and Equilibrium Quiz",
@@ -3902,6 +4084,20 @@
   "updated_at": "2026-10-12 11:42:44.515413+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "c3971186-2007-4e88-8779-1b1e91bc4785",
+  "topic_id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
+  "title": "Practice — Physical Quantities and Measurement",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:51:21.620244+00",
+  "updated_at": "2026-11-01 04:51:21.620244+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },
@@ -4116,6 +4312,34 @@
   "correction_file_url": null
  },
  {
+  "id": "ce47d9f1-62b0-4c05-8081-24de8fa75292",
+  "topic_id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "title": "Practice — Number",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:37:25.998013+00",
+  "updated_at": "2026-11-01 04:37:25.998013+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "ce9836ae-d114-40ae-88be-e6a584be39b7",
+  "topic_id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "title": "Practice — Data representation",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:42:20.398823+00",
+  "updated_at": "2026-11-01 04:42:20.398823+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "d02804f3-29cb-420c-a765-b2e60e24ae74",
   "topic_id": "628446d9-f59a-4542-a298-a0cd8234fc25",
   "title": "Practice — Hypothesis Testing",
@@ -4270,6 +4494,20 @@
   "correction_file_url": null
  },
  {
+  "id": "df63efb0-0dcb-4d4e-87a7-d946cc624339",
+  "topic_id": "14ea77ff-1fff-4eb6-96ae-6499d086bd9f",
+  "title": "Practice — Listening Strategies",
+  "description": "Practice questions for Listening Strategies, written against the topic's own specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 05:11:43.957148+00",
+  "updated_at": "2026-11-01 05:11:43.957148+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "dfdda856-ceda-4ff0-af6a-1e4924ce1775",
   "topic_id": "59f8ecd0-7203-4de2-bd02-01f15a70529b",
   "title": "Checkpoints — Database Systems",
@@ -4406,6 +4644,20 @@
   "updated_at": "2026-10-12 11:42:44.515413+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "e8ca6e02-e93f-4e2b-b531-19324aff5b2b",
+  "topic_id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "title": "Practice — Computer networks",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:44:37.928432+00",
+  "updated_at": "2026-11-01 04:44:37.928432+00",
+  "exam_type": "ai_bank",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },
@@ -4657,6 +4909,20 @@
   "created_at": "2026-10-12 11:19:02.58804+00",
   "updated_at": "2026-10-12 11:19:02.58804+00",
   "exam_type": "quiz",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "f63e72dc-f08a-4b27-8bfb-634886859c38",
+  "topic_id": "dee533c8-388e-453f-836c-e22b73a58bbc",
+  "title": "Practice — Differential Equations",
+  "description": "Practice questions written against this topic's specification statements.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-01 04:50:16.176586+00",
+  "updated_at": "2026-11-01 04:50:16.176586+00",
+  "exam_type": "ai_bank",
   "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null

@@ -4,7 +4,7 @@ import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
   Megaphone, LogOut, Users, GraduationCap, FileCheck,
   Layers, Library, BookMarked, Archive, Sparkles, Database,
   Target, Eye, EyeOff, History, CreditCard, MessageSquareHeart, Trophy, MailX,
-  ShieldCheck, Wand2, ShieldAlert, ListChecks, Gauge, PenLine, CalendarDays, LogIn, Scale,
+  ShieldCheck, Wand2, ShieldAlert, ListChecks, Gauge, PenLine, CalendarDays, LogIn, Scale, Terminal,
   Settings as SettingsIcon,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
@@ -41,6 +41,8 @@ const studentLinkGroups = [
       { title: "Quizzes", url: "/quizzes", icon: Brain },
       { title: "Practice", url: "/practice", icon: Target },
       { title: "Past Papers", url: "/past-papers", icon: Archive },
+      // The only page that runs code: pseudocode at the student's own level.
+      { title: "Pseudocode lab", url: "/pseudocode", icon: Terminal },
       { title: "AI Marker", url: "/ai-marker", icon: Wand2 },
     ],
   },

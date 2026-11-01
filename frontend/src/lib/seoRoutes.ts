@@ -346,6 +346,16 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
+    // A free, client-side interpreter for the boards' own pseudocode. It needs no
+    // account and no network call, so it is indexable like the study pages:
+    // "cambridge pseudocode interpreter" is a search a student types the week
+    // before Paper 2.
+    path: "/pseudocode",
+    title: "Pseudocode Interpreter — Clutch Marks",
+    description:
+      "Run Cambridge IGCSE 0478 and AS/A2 9618 pseudocode in your browser: output, every variable's final value, and a line-numbered error for each mistake.",
+  },
+  {
     path: "/flashcards",
     ogImage: "/og/flashcards.png",
     title: "Flashcards — Clutch Marks",

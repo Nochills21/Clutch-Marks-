@@ -1,6 +1,6 @@
 # Past papers: how files get attached
 
-The archive (`past_papers`, 1,221 rows) covers all six subjects: Mathematics,
+The archive (`past_papers`, 1,381 rows) covers all six subjects: Mathematics,
 Physics and Computer Science at OL / AS / A2 with files attached, and Biology
 (0610), Chemistry (0620), both English qualifications (Cambridge 0500, OxfordAQA
 9280) and Edexcel IAL Biology / Chemistry (WBI11-16, WCH11-16) as metadata rows
@@ -213,3 +213,32 @@ paper-scoped sitting:
 Re-uploading through the edit dialog replaces the path (the old object is left in
 storage; remove it with the Storage API if the file was wrong). To take a file
 back out, clear the slot in the edit dialog.
+
+## The calendar, completed 2026-10-31
+
+Every row is a board link, never a hosted file, and the archive now covers the
+sittings each unit's board actually runs through **May/June 2026**: **1,381
+rows, 0 with no board link, 0 with no topic**, and no duplicate
+`(title, year, session)`.
+
+What was missing was calendar, not coverage: every topic already held a paper.
+
+- **CAIE Mathematics, Physics and Computer Science (OL/AS/A2)** stopped at 2025.
+  They gained 2026 May/June, plus 2026 Feb/Mar where the unit already models
+  the February series (CAIE runs one for IGCSE in India).
+- **Edexcel IAL Biology and Chemistry** carried May/June and Oct/Nov but no
+  January series, although their Maths and Physics siblings model it as
+  Feb/Mar. Their May/June component set is now filed into Feb/Mar for 2024,
+  2025 and 2026 — the years those subjects already cover.
+- **18 specimen rows** had no `source_url` at all, so their card had no board
+  link. Each now borrows a sibling row's official qualification page for the
+  same subject, level and board; no URL was typed from memory.
+
+Nothing was invented: the pass clones the component set a unit already models
+from its newest sitting of the same session, keeps that component's own
+`paper_number`, `source_url` and `topic_id`, and is guarded on
+`(title, year, session)`, so re-running it adds nothing.
+`.freebuff/seed-past-papers-calendar.cjs` generates the SQL and
+`apply-sql-file.cjs` applies it after a rollback dry run. No `paper_url` was
+written: the archive still points at the board, and `serve-material` keeps
+refusing the bucket to non-admins.

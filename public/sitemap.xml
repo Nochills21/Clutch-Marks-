@@ -99,4 +99,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <!-- The pseudocode lab: free, client-side, and the one page on the site that
+       runs code a student wrote. Indexable like the study pages. -->
+  <url>
+    <loc>https://clutchmarks.study/pseudocode</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
