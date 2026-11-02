@@ -1,5 +1,5 @@
 {
- "dumped_at": "2026-11-02T13:37:24.944Z",
+ "dumped_at": "2026-11-02T14:38:26.362Z",
  "project_ref": "zzliiazovezhxbmfeqco",
  "tables": [
   "subjects",
@@ -20,9 +20,9 @@
   "plans"
  ],
  "row_counts": {
-  "subjects": 12,
-  "subject_levels": 22,
-  "topics": 227,
+  "subjects": 13,
+  "subject_levels": 24,
+  "topics": 267,
   "lessons": 209,
   "questions": 5140,
   "quizzes": 365,
@@ -33,7 +33,7 @@
   "announcements": 1,
   "content_revisions": 1889,
   "content_file_versions": 0,
-  "syllabus_statements": 1018,
+  "syllabus_statements": 1111,
   "learning_objectives": 146,
   "plans": 4
  }

@@ -70,6 +70,16 @@
   "updated_at": "2026-11-01 05:55:20.433884+00"
  },
  {
+  "id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "subject_id": "15d04f50-cdab-4c8e-835d-6f88f9f22a63",
+  "level": "AS",
+  "description": "OxfordAQA International AS Biology (9610)",
+  "is_active": false,
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
   "subject_id": "84501ceb-494b-4c08-b999-3daba11b9c4e",
   "level": "AS",
@@ -118,6 +128,16 @@
   "sort_order": 1,
   "created_at": "2026-10-17 10:32:52.350219+00",
   "updated_at": "2026-10-22 06:18:34.248972+00"
+ },
+ {
+  "id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "subject_id": "15d04f50-cdab-4c8e-835d-6f88f9f22a63",
+  "level": "A2",
+  "description": "OxfordAQA International A2 Biology (9610)",
+  "is_active": false,
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "94178b69-9872-4e61-b32b-60a71b953e81",

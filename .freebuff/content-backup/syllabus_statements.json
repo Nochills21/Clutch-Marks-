@@ -136,6 +136,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "0295eb0a-06ed-465a-a781-ff4e36693f87",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.7.1",
+  "title": "The structure of nucleic acids",
+  "area": "3.1.7",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "91b7a610-f198-410e-b388-1104f58715e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "02a67d31-e8a3-4668-940b-55bc0aa20b70",
   "board": "CAIE",
   "spec_code": "0580",
@@ -321,6 +338,23 @@
   "sort_order": 6,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "04a69738-604b-4f1a-ac80-9a5bb1a2a8f1",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.9.3",
+  "title": "Most of a cell's DNA is not translated",
+  "area": "3.4.9",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "04ee8e5b-9651-4308-8159-e62c8869e2eb",
@@ -697,6 +731,23 @@
   "updated_at": "2026-10-21 09:08:28.88725+00"
  },
  {
+  "id": "096b229f-cf08-4c06-900e-035e59a55bb7",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.10.2",
+  "title": "Biological classification",
+  "area": "3.1.10",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "0b809531-c8fc-41ee-bed7-62407acb52c4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "097b8189-dd6e-4055-adb8-096c75b91dae",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -918,6 +969,23 @@
   "updated_at": "2026-10-19 11:43:02.354416+00"
  },
  {
+  "id": "0bf403a2-0a39-46f5-963f-0f88187377ae",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.8.1",
+  "title": "The theory of evolution",
+  "area": "3.3.8",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "553d3a83-1ae6-4883-9181-842eba00e658",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "0bf56878-5571-4850-9dfc-7aa10aeeebe3",
   "board": "CAIE",
   "spec_code": "0620",
@@ -984,6 +1052,23 @@
   "sort_order": 3,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "0cadd3db-d361-45a1-938d-b9061f1f83ca",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.5.2",
+  "title": "Auxins and tropisms",
+  "area": "3.4.5",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "0d23139c-2d5b-4e6f-a6ac-c9e1c8dff82a",
@@ -1258,6 +1343,23 @@
   "updated_at": "2026-10-20 04:48:13.341831+00"
  },
  {
+  "id": "1063996e-83b5-4d07-bda3-87602f3980b3",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.3.2",
+  "title": "Oral rehydration",
+  "area": "3.2.3",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "ae86ceed-dc49-49d4-b0dd-681ab27d5232",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "10b195e9-3829-4618-bed7-c9534a91e557",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -1290,6 +1392,23 @@
   "sort_order": 3,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "10bafff8-a68e-4a9b-b16b-2dbf3a8a01d7",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.3.1",
+  "title": "Nerve impulses",
+  "area": "3.4.3",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "10e07249-0c61-4ccc-af69-b3dc52030551",
@@ -1802,6 +1921,40 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "174803e2-1952-445b-a35a-898c9fe47d14",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.1.1",
+  "title": "Populations, communities and ecosystems",
+  "area": "3.3.1",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "174b9ff8-404d-437d-ab5f-9d685544eabf",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.8.2",
+  "title": "Phloem and the passage of organic substances through a plant",
+  "area": "3.2.8",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "2bf4a3e3-8648-451c-84cb-5fd228e26c5d",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "174f7eae-737a-42f5-bd96-040c3c92e041",
   "board": "CAIE",
   "spec_code": "0620",
@@ -1870,6 +2023,23 @@
   "updated_at": "2026-10-30 19:08:20.174536+00"
  },
  {
+  "id": "180aab7c-1432-471a-a6fe-8be83aafcefb",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.7.2",
+  "title": "The Hardy-Weinberg principle and the Hardy-Weinberg equation",
+  "area": "3.3.7",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "185ecd31-236d-4698-97e1-d84c0b09613a",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -1919,6 +2089,40 @@
   "sort_order": 1,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "191dd0d6-0599-4e60-994c-50e410f9f886",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.10.1",
+  "title": "The concept of a species",
+  "area": "3.1.10",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "0b809531-c8fc-41ee-bed7-62407acb52c4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "1937d996-144b-41f7-80c1-79cb84b6fa69",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.11.2",
+  "title": "Mutations and cancers",
+  "area": "3.2.11",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "9be38f1a-66b2-463d-9bcb-9b06dfa9ab76",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "19422723-32eb-4595-b735-ca065e64ab8c",
@@ -2125,6 +2329,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "1b6d0986-99fb-4e3a-9749-0c273c9dbf52",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.1.4",
+  "title": "Proteins",
+  "area": "3.1.1",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "1b6f2730-8aa3-481c-b0bd-2ccd24fc2212",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -2329,6 +2550,23 @@
   "updated_at": "2026-10-21 09:08:28.88725+00"
  },
  {
+  "id": "1ec61a98-ebca-4763-ae69-33fb4fce9c8c",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.4.1",
+  "title": "The structure of HIV",
+  "area": "3.2.4",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "0451d33f-4956-43d3-9c16-4ecc7cfadf26",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "1f458db2-8cd7-4f59-a61f-61159367658b",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -2446,6 +2684,23 @@
   "sort_order": 36,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "20a2c70b-562c-4cd7-8cd9-ae223f1a718b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.4.2",
+  "title": "Energy and human food production",
+  "area": "3.3.4",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "0a09dfe9-f07b-4b8d-a8ef-643ef9f0dec2",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "20b56ee7-0fbd-434f-80fc-b13153405f1c",
@@ -3043,6 +3298,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "2817eca8-0971-4b4e-a1c3-e1aff85144ef",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.10.2",
+  "title": "Production of fragments of DNA",
+  "area": "3.4.10",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "282985f6-c28e-4bdf-843b-64317091ace1",
   "board": "CAIE",
   "spec_code": "0625",
@@ -3109,6 +3381,23 @@
   "sort_order": 108,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "289f5da7-bec2-4c68-bef4-4be537745229",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.5.3",
+  "title": "Haemoglobin and the transport of oxygen",
+  "area": "3.1.5",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "72b40675-c9b6-4b33-9a42-3a5e4d7bf623",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "296b4be5-89c4-4ae2-9708-4d9c034b9314",
@@ -3211,6 +3500,23 @@
   "sort_order": 2,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "2b53880c-d7a3-4017-8e83-e4bc348f231b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.9.2",
+  "title": "Aphids as feeders on phloem sap",
+  "area": "3.2.9",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4d98301c-df5b-4e73-a9d9-44d458467d94",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "2b5ed461-7502-4e00-a8b8-6eaeba2700d9",
@@ -3434,6 +3740,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "2e375f17-790c-44b6-a416-ca1ae1170625",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.1.3",
+  "title": "Ecological succession",
+  "area": "3.3.1",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "2eef6a98-742f-4540-9692-8f5a96425361",
   "board": "CAIE",
   "spec_code": "9702",
@@ -3534,6 +3857,40 @@
   "sort_order": 4,
   "created_at": "2026-11-01 04:13:48.780575+00",
   "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "2fd7a4fb-6533-485e-8618-76c8d14bcd34",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.7.2",
+  "title": "DNA, genes and chromosomes",
+  "area": "3.1.7",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "91b7a610-f198-410e-b388-1104f58715e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "2ff2a8cc-98b2-4cc4-a833-e6f55fcfc544",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.4.2",
+  "title": "Diffusion",
+  "area": "3.1.4",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "30b2c163-d45b-43d5-a5b9-d7d4c456452f",
@@ -3927,6 +4284,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "3585566d-2042-4992-b03d-fd73c80f70f7",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.3.3",
+  "title": "Aerobic respiration",
+  "area": "3.3.3",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "363c9091-6c87-4029-85bf-9d55779c431a",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -4061,6 +4435,23 @@
   "sort_order": 101,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "3908f966-33bd-4725-99f4-dc5cbca135fa",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.4.3",
+  "title": "Active transport",
+  "area": "3.1.4",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "3918e3e8-5d1d-4c9b-924c-3930a5685c6b",
@@ -4369,6 +4760,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "3cf95c28-858a-49d4-b688-8b9329137546",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.10.1",
+  "title": "The cell cycle",
+  "area": "3.2.10",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "3d227360-99c3-484b-a38d-79188bb98756",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -4605,6 +5013,23 @@
   "sort_order": 173,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "40ac23af-f440-4c5b-96b6-b899f2e5bbf5",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.5.1",
+  "title": "Principles",
+  "area": "3.4.5",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "40b59a7a-1057-4e78-a0cd-d83d70e29939",
@@ -4862,6 +5287,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "44803973-de3b-48d2-86b7-90a4418fe2b2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.8.3",
+  "title": "Protein folding",
+  "area": "3.1.8",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4f83f419-29d8-409a-8e9e-5e319cee5272",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "448aa081-6a54-48f3-b62b-5f2184c7a150",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -4947,6 +5389,23 @@
   "updated_at": "2026-10-30 19:08:19.066404+00"
  },
  {
+  "id": "4696ccdd-efdd-49e5-be63-e1cd5a6f1b83",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.7.2",
+  "title": "Risk factors associated with coronary heart disease",
+  "area": "3.2.7",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "b5050701-df30-41b1-85b4-c077336ec527",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "46a64740-2caa-400c-9f17-f7f80f317fc3",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -4998,6 +5457,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "47dcca93-1320-4724-8906-78ff71f0993e",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.2.1",
+  "title": "The Pacinian corpuscle",
+  "area": "3.4.2",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "23861578-dacc-4654-992b-b7ae20456cf5",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "4823f52d-2e0d-4ca5-94f3-309df4421c55",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -5030,6 +5506,23 @@
   "sort_order": 55,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "48d04911-bcfd-4b27-a752-432764031412",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.5.2",
+  "title": "The carbon cycle",
+  "area": "3.3.5",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "48e8ca0d-acd8-4f77-aa86-07fedb533734",
@@ -5151,6 +5644,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "4ba3e801-0ac9-4dbf-a7b4-a0808849c8ce",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.1.1",
+  "title": "Monomers and polymers",
+  "area": "3.1.1",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "4bc24ea4-c76e-4694-b049-5f08fcd8d4f2",
   "board": "OxfordAQA",
   "spec_code": "9260",
@@ -5234,6 +5744,23 @@
   "sort_order": 0,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "4d6cc935-292c-4f29-b2bf-0fcc00356142",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.4.1",
+  "title": "Plasma membranes",
+  "area": "3.1.4",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "4d97363c-8ad8-459b-84ed-608b804771b0",
@@ -5372,6 +5899,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "50821dc6-92c6-4cba-850c-0a2d9dcfb1c7",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.4.2",
+  "title": "The replication cycle of HIV",
+  "area": "3.2.4",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "0451d33f-4956-43d3-9c16-4ecc7cfadf26",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "50abb596-0eae-42b2-aac4-a2864242f2ff",
   "board": "CAIE",
   "spec_code": "9702",
@@ -5457,6 +6001,40 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "5284cf61-61a0-4853-9822-f358cf5d1c22",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.2.2",
+  "title": "The structure of prokaryotic cells",
+  "area": "3.1.2",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "61c35ae8-cf16-43b2-b89a-cd6b7aaa0b43",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "52e1e20f-2ed8-4e31-a57d-1506814a4df2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.5.1",
+  "title": "Principles of nutrient cycling",
+  "area": "3.3.5",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "52f512a9-d2c5-423c-abfd-44c9e9f9746c",
   "board": "CAIE",
   "spec_code": "0580",
@@ -5489,6 +6067,23 @@
   "sort_order": 3,
   "created_at": "2026-11-01 04:13:47.252875+00",
   "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
+  "id": "53209f60-9416-4437-88eb-1b88c278df78",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.4.1",
+  "title": "The sliding filament theory of muscle contraction",
+  "area": "3.4.4",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "790b7ddb-9e91-4c0f-aa5a-d4bf692e9d0b",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "5372efd4-948e-4097-9a50-9dbe6da3464d",
@@ -5591,6 +6186,23 @@
   "sort_order": 45,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "5400cfec-909d-4e2a-b49a-c6c1b12cc46f",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.6.1",
+  "title": "Principles",
+  "area": "3.3.6",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "74f4f6be-2e9e-4bcc-b3c9-c9a2b50f0a8e",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "540a3ed9-95f5-4431-b44c-8cd85a36e5c9",
@@ -5744,6 +6356,23 @@
   "sort_order": 79,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "5771a2bf-839f-41cd-bbc1-04090bb3ee43",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.7.2",
+  "title": "The role of insulin",
+  "area": "3.4.7",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "57c11e78-681f-4468-b958-eb7dafb6bbac",
@@ -5967,6 +6596,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "5a66d3b1-4740-48aa-9418-42bf2976e303",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.10.2",
+  "title": "Mitosis",
+  "area": "3.2.10",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "5aa7224b-3c13-4b5f-901f-a1b931e0572d",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -6152,6 +6798,23 @@
   "sort_order": 10,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "5d354e50-5505-44bd-a51b-73a1c78fbf2d",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.9.1",
+  "title": "Plant virus diseases",
+  "area": "3.2.9",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4d98301c-df5b-4e73-a9d9-44d458467d94",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "5dd4e7ae-92af-40da-86fa-618bf2912bfd",
@@ -6630,6 +7293,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "6307a172-a75c-4154-99c5-d1254df691de",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.11.1",
+  "title": "Gene mutations",
+  "area": "3.2.11",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "9be38f1a-66b2-463d-9bcb-9b06dfa9ab76",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "63257b09-e733-4e03-b61c-598c9a90d285",
   "board": "CAIE",
   "spec_code": "0580",
@@ -6662,6 +7342,23 @@
   "sort_order": 9,
   "created_at": "2026-10-09 16:49:54.823404+00",
   "updated_at": "2026-10-20 04:48:13.341831+00"
+ },
+ {
+  "id": "63894fde-9477-4291-8922-1060b42f22f5",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.7.3",
+  "title": "The role of glucagon",
+  "area": "3.4.7",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "63b2efca-d300-48db-a712-4515fd757101",
@@ -6713,6 +7410,23 @@
   "sort_order": 16,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "6555eec2-de20-41f5-a840-aa4a463d9704",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.8.2",
+  "title": "Polypeptide synthesis",
+  "area": "3.1.8",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4f83f419-29d8-409a-8e9e-5e319cee5272",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "659db048-3ec7-4479-bf9a-f0be1847d42e",
@@ -7361,6 +8075,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "71e9380b-7f61-46cf-b6ef-1c7e16ba11b0",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.9.1",
+  "title": "Meiosis",
+  "area": "3.1.9",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "83a2753e-0ad2-4296-8a33-ea2e0b85037f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "7279a426-9bc5-48f0-8c9e-7dcdd86b02ec",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -7648,6 +8379,23 @@
   "sort_order": 82,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "76cfde48-524f-4226-8acd-3b9f10d3e117",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.9.1",
+  "title": "Epigenetic control of gene expression",
+  "area": "3.4.9",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "76dcb39d-bbc9-40b4-9f9d-0988bb24aa6e",
@@ -7990,6 +8738,23 @@
   "updated_at": "2026-10-30 19:08:20.174536+00"
  },
  {
+  "id": "7ac9b4cd-fc30-44b0-8c8a-f6b8835600ce",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.3.1",
+  "title": "Glycolysis",
+  "area": "3.3.3",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "7adb2482-6c2b-4aee-bde5-7043c88d489c",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -8039,6 +8804,23 @@
   "sort_order": 1,
   "created_at": "2026-11-01 04:13:48.780575+00",
   "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "7b888775-5c63-449c-9911-361022bce664",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.3.1",
+  "title": "Cholera and its symptoms",
+  "area": "3.2.3",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "ae86ceed-dc49-49d4-b0dd-681ab27d5232",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "7bafc581-0cdd-42ec-be41-f9f87c4a556d",
@@ -8466,6 +9248,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "815fb360-c123-4b2e-afd6-fc489ca44cf2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.5.1",
+  "title": "Surface area to volume relationship",
+  "area": "3.1.5",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "72b40675-c9b6-4b33-9a42-3a5e4d7bf623",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "8188cf1b-9109-4402-aee0-3fba07c99254",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -8600,6 +9399,23 @@
   "sort_order": 29,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "83922444-2b4b-4674-8d36-31c3dc3e25c5",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.1.3",
+  "title": "Lipids",
+  "area": "3.1.1",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "8398264e-f574-42a0-b1c1-4760bf948530",
@@ -8789,6 +9605,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "859802d0-a509-484c-8e86-46a3530623d1",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.9.2",
+  "title": "RNA interference",
+  "area": "3.4.9",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "85b00f6f-4e63-4a9b-b298-8832b4b4faa5",
   "board": "CAIE",
   "spec_code": "9709",
@@ -8804,6 +9637,40 @@
   "sort_order": 11,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "85b6c011-b413-4e49-a680-a7bf2cee9b04",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.3.2",
+  "title": "Anaerobic respiration",
+  "area": "3.3.3",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "85e8c134-2925-40b2-9f10-cb783c7d1d98",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.2.2",
+  "title": "The light-independent reaction",
+  "area": "3.3.2",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "85f2ff9f-74de-4a7d-974b-becac54a7cc2",
@@ -8925,6 +9792,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "881c66b0-32e5-4593-b149-896e795ef606",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.2.2",
+  "title": "The human retina",
+  "area": "3.4.2",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "23861578-dacc-4654-992b-b7ae20456cf5",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "884ed80a-e625-4486-ae9b-b4adf45dd93d",
   "board": "CAIE",
   "spec_code": "9709",
@@ -9008,6 +9892,40 @@
   "sort_order": 48,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "8932d714-7fd6-4077-b2de-1979958e3af4",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.8.1",
+  "title": "The genetic code",
+  "area": "3.1.8",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4f83f419-29d8-409a-8e9e-5e319cee5272",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "89ec2c0d-9879-4386-9378-91ab6cf94648",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.3.1",
+  "title": "Enzymes and enzyme action",
+  "area": "3.1.3",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4264b66e-f116-4c8b-919c-0b3958ec41fc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "8a08b7b7-bc34-4dc2-a56e-c6ea71f934d8",
@@ -9263,6 +10181,23 @@
   "sort_order": 30,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "8c8a9963-a00e-4639-b9f9-0ec3c48e531f",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.5.3",
+  "title": "The nitrogen cycle",
+  "area": "3.3.5",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "8ca0c501-0aa3-4144-a938-6816ed309459",
@@ -9622,6 +10557,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "91ef1a8d-d421-4a1e-ab9a-b76d2f8d3343",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.5.3",
+  "title": "Vaccination",
+  "area": "3.2.5",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "91f4c72a-98b9-497e-80e4-c0aee387f0b9",
   "board": "CAIE",
   "spec_code": "9702",
@@ -9724,6 +10676,23 @@
   "updated_at": "2026-10-19 11:43:02.354416+00"
  },
  {
+  "id": "92e2e627-b705-454f-94c0-d3cc6902547c",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.2.3",
+  "title": "Absorption",
+  "area": "3.2.2",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "9324c6bb-8d1e-4537-a509-507f03ccd65e",
   "board": "CAIE",
   "spec_code": "0580",
@@ -9756,6 +10725,23 @@
   "sort_order": 30,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "93fdef90-53d0-40fe-8d34-c28f19c43de6",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.4.1",
+  "title": "Energy transfer",
+  "area": "3.3.4",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "0a09dfe9-f07b-4b8d-a8ef-643ef9f0dec2",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "9415cc8c-8452-42c8-bec2-09b003c7aca3",
@@ -10164,6 +11150,23 @@
   "sort_order": 28,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "9aea37cf-a43d-4e82-bd54-9c9b8b759825",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.10.4",
+  "title": "In vivo amplification of DNA fragments",
+  "area": "3.4.10",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "9b0fdc78-97e1-4e13-96a5-aa8082f5faf8",
@@ -10659,6 +11662,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "a0eb3650-2d22-49f7-872e-6e4906a7405d",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.7.1",
+  "title": "Principles and applications",
+  "area": "3.3.7",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "a152d57f-bba8-4ee3-94b8-5cef8b39a712",
   "board": "CAIE",
   "spec_code": "0610",
@@ -10676,6 +11696,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "a152e7d7-38be-4690-a030-774dd684abcf",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.3.2",
+  "title": "The properties of enzymes",
+  "area": "3.1.3",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "4264b66e-f116-4c8b-919c-0b3958ec41fc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "a1e57f34-0a05-461a-8a57-8594abf858d0",
   "board": "CAIE",
   "spec_code": "0610",
@@ -10691,6 +11728,23 @@
   "sort_order": 11,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "a30b3274-a468-4b24-9998-43fbdee30cd2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.1.2",
+  "title": "Variation in population size",
+  "area": "3.3.1",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "a3139e1c-1c73-43d7-b9a7-398560ad4b48",
@@ -11084,6 +12138,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "a777ddd1-2633-4208-94cc-b5207c3f754b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.10.3",
+  "title": "Binary fission",
+  "area": "3.2.10",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "a7d3d618-9d40-4a98-b7b3-3c888331cd66",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11186,6 +12257,23 @@
   "updated_at": "2026-10-30 19:08:20.174536+00"
  },
  {
+  "id": "a9bdb0d4-097c-42df-a49b-8d2b4fe171eb",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.1.2",
+  "title": "Carbohydrates",
+  "area": "3.1.1",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "aa005b53-b303-471e-92c1-fbb74acd484c",
   "board": "CAIE",
   "spec_code": "9702",
@@ -11269,6 +12357,23 @@
   "sort_order": 33,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "aadb00a7-8ea7-487e-8b84-e1f28d414f15",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.2.1",
+  "title": "The structure of eukaryotic cells",
+  "area": "3.1.2",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "61c35ae8-cf16-43b2-b89a-cd6b7aaa0b43",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "aafeb54a-1a58-498b-901a-afb0b0f9dd55",
@@ -11577,6 +12682,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "aee94e18-6728-4373-919c-98d9e66dda9b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.8.2",
+  "title": "Selection and speciation",
+  "area": "3.3.8",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "553d3a83-1ae6-4883-9181-842eba00e658",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "af5fc25f-e4de-4a3d-ae60-24b90f96966c",
   "board": "CAIE",
   "spec_code": "0580",
@@ -11643,6 +12765,23 @@
   "sort_order": 11,
   "created_at": "2026-10-09 16:49:56.607355+00",
   "updated_at": "2026-10-09 20:19:02.282153+00"
+ },
+ {
+  "id": "b006b13d-7c9f-4aae-af2e-d935ff3149af",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.5.3",
+  "title": "Ethene and abscisic acid (ABA)",
+  "area": "3.4.5",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "b0186412-97ef-4012-bf34-25cc1e7f0d02",
@@ -11951,6 +13090,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "b3900dda-530e-4670-ba10-92149a7f46d7",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.6.2",
+  "title": "Feedback",
+  "area": "3.4.6",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "7d013904-2f28-4800-8c2c-7a23885a56bb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "b39071c8-3763-4132-87fa-ee9a94a87351",
   "board": "CAIE",
   "spec_code": "9702",
@@ -12104,6 +13260,23 @@
   "updated_at": "2026-10-09 20:19:02.282153+00"
  },
  {
+  "id": "b6226bb1-a8c4-4538-b9be-eac3c4b89866",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.7.1",
+  "title": "The biological basis of heart disease",
+  "area": "3.2.7",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "b5050701-df30-41b1-85b4-c077336ec527",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "b649cab1-b2c6-4937-9297-a73a870e3b23",
   "board": "CAIE",
   "spec_code": "9702",
@@ -12204,6 +13377,23 @@
   "sort_order": 22,
   "created_at": "2026-10-09 16:49:56.607355+00",
   "updated_at": "2026-10-09 20:19:02.282153+00"
+ },
+ {
+  "id": "b851a739-b62a-4552-8484-7c67be906fd6",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.7.4",
+  "title": "The role of adrenaline",
+  "area": "3.4.7",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "b8bbf25a-b9ad-4a0d-9989-c0b4809651ad",
@@ -12461,6 +13651,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "bbb08294-0daf-4838-840a-9b0bee711221",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.1.1",
+  "title": "Pathogens",
+  "area": "3.2.1",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "cfbce246-b7a9-44d5-8b17-a02a51908f69",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "bbc6f28d-3ff0-44fd-88c9-940216dc14a2",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -12648,6 +13855,23 @@
   "updated_at": "2026-10-09 20:18:55.083222+00"
  },
  {
+  "id": "be57ff94-008e-41af-90f3-bab78ada18d1",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.7.3",
+  "title": "DNA replication",
+  "area": "3.1.7",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "91b7a610-f198-410e-b388-1104f58715e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "be668045-8e0c-4566-a0ae-54af12d1d6a1",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -12731,6 +13955,23 @@
   "sort_order": 17,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "c01c2219-d739-4dd7-a52c-3c1768fb3ad3",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.1.2",
+  "title": "Lifestyle, coronary heart disease and cancer",
+  "area": "3.2.1",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "cfbce246-b7a9-44d5-8b17-a02a51908f69",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "c06fcc24-4d72-424a-9efb-6e8309e9c5c6",
@@ -12833,6 +14074,23 @@
   "sort_order": 259,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "c2993e35-857e-49bd-b9d2-bf6a07059cb8",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.7.1",
+  "title": "Glucose concentration and its control",
+  "area": "3.4.7",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "c29cf3dd-5695-4efd-b901-d720779feb52",
@@ -13362,6 +14620,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "c9cb51a0-9c26-4995-8942-84d29889779a",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.11.1",
+  "title": "Genetic diversity",
+  "area": "3.1.11",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "479737f1-8be4-459f-ab6a-dc0fff5f0786",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "c9e1f170-416b-46d5-aa9a-a2dc50d5a62d",
   "board": "CAIE",
   "spec_code": "0580",
@@ -13617,6 +14892,23 @@
   "updated_at": "2026-10-09 20:18:55.083222+00"
  },
  {
+  "id": "ce105717-8e96-4ca3-b838-1950e79327a3",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.2.1",
+  "title": "The light-dependent reaction",
+  "area": "3.3.2",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "ce17d122-b804-49fe-8130-bdac5b1e0a78",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -13649,6 +14941,23 @@
   "sort_order": 50,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "ce7585b1-059f-437f-ab3f-95caeb16d883",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.6.1",
+  "title": "The mammalian blood system",
+  "area": "3.2.6",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "40c45da5-d7b0-40e0-9174-2ae13931fc75",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "ce906723-ff70-4c74-835c-2eb09b62f67d",
@@ -13802,6 +15111,23 @@
   "sort_order": 49,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "d0d83c1a-b35d-43a5-9f9a-a1e8e19fbb82",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.2.3",
+  "title": "Limiting factors",
+  "area": "3.3.2",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "d10fcaa2-27fa-4bb2-85d3-c7e112527c7d",
@@ -14161,6 +15487,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "d4b83b23-ae2b-40f7-9f79-2c128faa4f6d",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.2.2",
+  "title": "Digestion",
+  "area": "3.2.2",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "d4bb6553-08a1-4ae8-a896-e3e8b8eac405",
   "board": "CAIE",
   "spec_code": "0610",
@@ -14314,6 +15657,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "d67671f3-0998-4580-bb26-3c80e5fd8aa1",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.5.2",
+  "title": "Gas exchange systems",
+  "area": "3.1.5",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "72b40675-c9b6-4b33-9a42-3a5e4d7bf623",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "d67886f6-e61c-4f54-837a-14d1c772193e",
   "board": "OxfordAQA",
   "spec_code": "9202",
@@ -14448,6 +15808,23 @@
   "sort_order": 19,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "d815a8a0-590e-4b3a-9c62-71f5059c7043",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.6.2",
+  "title": "Heart structure and function",
+  "area": "3.2.6",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "40c45da5-d7b0-40e0-9174-2ae13931fc75",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "d82fc5a6-dd67-4e18-882b-1ad28330376a",
@@ -15249,6 +16626,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "e13af02e-1b3a-427e-9d2d-31b6073e2178",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.6.2",
+  "title": "Patterns of inheritance",
+  "area": "3.3.6",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "74f4f6be-2e9e-4bcc-b3c9-c9a2b50f0a8e",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "e143b24e-71fb-44ee-b7d3-1881dbbc8ad4",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -15349,6 +16743,23 @@
   "sort_order": 17,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "e24354e0-0568-4f27-8b36-2fd17c5f28a2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.2.1",
+  "title": "The human digestive system",
+  "area": "3.2.2",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "e35b5294-1b63-4ef0-befa-a2d98f3b167b",
@@ -15502,6 +16913,40 @@
   "sort_order": 256,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "e4e19ee1-248f-459c-9559-66069f82727c",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.3.3.4",
+  "title": "Respiratory substrates",
+  "area": "3.3.3",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "e50b6f58-53bf-4aa8-8d4b-26674876b319",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.4.2",
+  "title": "Muscles as effectors",
+  "area": "3.4.4",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "790b7ddb-9e91-4c0f-aa5a-d4bf692e9d0b",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "e53bbe30-5dd4-4713-b50f-07fa97503ddd",
@@ -15674,6 +17119,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "e7b276c7-7225-4d72-bd6d-55c5a22a8949",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.3.2",
+  "title": "Synaptic transmission",
+  "area": "3.4.3",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "e7b976bd-db46-4faa-9572-c03e64717440",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -15776,6 +17238,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "e8d73275-1720-4b0e-b990-0ef8f6af8c45",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.5.1",
+  "title": "The principles of immunology",
+  "area": "3.2.5",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "e8e320fa-2060-462c-9cf3-fdab5421e10b",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -15827,6 +17306,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "ea2b0be9-3300-4516-9ce0-b2e08ded03a2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.10.1",
+  "title": "Principles",
+  "area": "3.4.10",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "ea7dcdd4-7681-4f87-aae9-531f3e5538f4",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -15842,6 +17338,23 @@
   "sort_order": 136,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "eacc644b-9133-4e3c-b40a-125bd1e3c8d7",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.1.11.2",
+  "title": "Species diversity",
+  "area": "3.1.11",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "479737f1-8be4-459f-ab6a-dc0fff5f0786",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "eb18b566-36b6-4200-91fe-e9effbc79395",
@@ -16303,6 +17816,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "f21ccc18-abaa-491c-ab5d-8b4366e38ecc",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.5.2",
+  "title": "The response of B cells to a foreign antigen",
+  "area": "3.2.5",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "f25e2db9-add8-455a-a641-25d62f297b07",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -16454,6 +17984,23 @@
   "sort_order": 302,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "f4a59cc3-6742-4f73-b949-f234bd9b6637",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.6.1",
+  "title": "The principles of homeostasis",
+  "area": "3.4.6",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "7d013904-2f28-4800-8c2c-7a23885a56bb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "f519bb32-44f6-44c4-8051-bff7db31e88c",
@@ -16609,6 +18156,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "f74f2e35-9d5a-44dd-bec2-73c1db230bc6",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "3.4.10.3",
+  "title": "In vitro amplification of DNA fragments",
+  "area": "3.4.10",
+  "tier": "both",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
   "id": "f7c0092e-12e5-4ff0-895f-89f40bfbf3fe",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -16641,6 +18205,23 @@
   "sort_order": 19,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "f7d4bc30-cc79-4c43-9181-19daf1a3b1fc",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "3.2.8.1",
+  "title": "Xylem and the passage of water and mineral ions through a plant",
+  "area": "3.2.8",
+  "tier": "both",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "topic_id": "2bf4a3e3-8648-451c-84cb-5fd228e26c5d",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
   "id": "f7e3ebdb-cd7b-4cb1-b09a-32e1d0b3831d",
