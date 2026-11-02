@@ -22,6 +22,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "fixture:test": "node scripts/make-test-fixture.cjs --verify",
+    "provision:test": "node scripts/provision-test-env.cjs",
+    "load:test": "node scripts/load-fixture-over-rest.cjs",
     "backup:db": "node scripts/db-backup.cjs",
     "restore:db": "node scripts/db-restore.cjs"
   },

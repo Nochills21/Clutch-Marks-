@@ -11,6 +11,12 @@ create extension if not exists "uuid-ossp" with schema extensions;
 create extension if not exists pgcrypto with schema extensions;
 create extension if not exists moddatetime with schema extensions;
 
+-- Functions are emitted in alphabetical order, so a LANGUAGE sql function can
+-- reference one that appears later (2026-11-02: `public.has_role(uuid, unknown)
+-- does not exist` on a brand-new project). Validate bodies lazily, exactly as
+-- a restore of a dump does, and restore the setting at the end of the file.
+set check_function_bodies = off;
+
 -- ============ enums ============
 do $enum$ begin
   if not exists (select 1 from pg_type t join pg_namespace n on n.oid = t.typnamespace where n.nspname = 'public' and t.typname = 'app_role') then
@@ -267,6 +273,11 @@ create table if not exists public."profiles" (
   constraint "profiles_pkey" PRIMARY KEY (id),
   constraint "profiles_user_id_key" UNIQUE (user_id)
 );
+-- ============ sequences ============
+-- The dump used to reference this sequence without creating it, so a brand-new
+-- project failed on the first table that needs it (ERROR 42P01).
+create sequence if not exists public."rate_limit_events_id_seq";
+
 create table if not exists public."rate_limit_events" (
   "id" bigint default nextval('rate_limit_events_id_seq'::regclass) not null,
   "bucket" text not null,
@@ -4153,6 +4164,24 @@ create policy "xp_daily read own" on public."xp_daily" for select using (((user_
 drop policy if exists "xp read own" on public."xp_events";
 create policy "xp read own" on public."xp_events" for select using (((user_id = auth.uid()) OR is_admin(auth.uid())));
 
+-- ============ views ============
+-- The dump referenced these in GRANTs without creating them, so a fresh
+-- project failed on the first grant (ERROR 42P01 leaderboard_public).
+create or replace view public."leaderboard_public" as
+SELECT p.user_id,
+    COALESCE(p.full_name, split_part(p.email, '@'::text, 1)) AS display_name,
+    COALESCE(sum(e.points), 0::bigint)::integer AS xp_all_time,
+    COALESCE(sum(
+        CASE
+            WHEN e.created_at >= (now() - '30 days'::interval) THEN e.points
+            ELSE NULL::integer
+        END), 0::bigint)::integer AS xp_30d
+   FROM profiles p
+     JOIN user_roles r ON r.user_id = p.user_id AND (r.role = ANY (ARRAY['student'::app_role, 'parent'::app_role])) AND r.is_approved
+     LEFT JOIN xp_events e ON e.user_id = p.user_id
+  GROUP BY p.user_id, (COALESCE(p.full_name, split_part(p.email, '@'::text, 1)))
+ HAVING COALESCE(sum(e.points), 0::bigint) > 0;
+
 -- ============ grants ============
 grant SELECT on public."_seed_fixes" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."_seed_fixes" to authenticated;
@@ -4365,6 +4394,8 @@ drop policy if exists "Users can upload own homework files" on "storage"."object
 create policy "Users can upload own homework files" on "storage"."objects" for insert to "authenticated" with check (((bucket_id = 'homework-uploads'::text) AND ((auth.uid())::text = (storage.foldername(name))[1])));
 drop policy if exists "Users can view own homework files" on "storage"."objects";
 create policy "Users can view own homework files" on "storage"."objects" for select to "authenticated" using (((bucket_id = 'homework-uploads'::text) AND (((auth.uid())::text = (storage.foldername(name))[1]) OR is_admin(auth.uid()))));
+
+reset check_function_bodies;
 
 -- ============ comments ============
 comment on table public."objective_reviews" is $dd$Resurfacing schedule per student and objective; written by answers, never by the client.$dd$;
