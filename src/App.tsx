@@ -17,10 +17,12 @@ import { isTransientError } from "@/lib/net";
 import { PublicShell } from "@/components/PublicShell";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ApprovalGate } from "@/components/ApprovalGate";
+import { isMaintenanceActive } from "@/lib/maintenance";
 // The landing page stays eager: it is the most visited entry point and the one
 // that decides whether a first-time visitor bounces, so it must not wait on a
 // second network round trip for its own chunk.
 import Index from "./pages/Index";
+import Maintenance from "./pages/Maintenance";
 
 // Everything else is fetched on demand. Previously every page was imported
 // statically, so all ~40 routes — including every admin screen and the
@@ -188,105 +190,117 @@ const App = () => (
             resolution are the defaults now, so the v7_* future flags this
             component used to opt into no longer exist. */}
         <BrowserRouter>
-          <AuthProvider>
-            <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/auth" element={<Auth />} />
-              {/* Where Google (and any future social provider) comes back with
-                  its session. Must stay outside AppLayout: there is no signed-in
-                  user yet when the redirect lands. */}
-              <Route path="/auth/callback" element={<AuthCallback />} />
-              {/* Public: blog-funnel gated download page (no auth required). */}
-              <Route path="/downloads" element={<Downloads />} />
-              {/* Public marketing/legal pages: reachable (and indexable) without
-                  signing in. Their actions still require an account. */}
-              <Route element={<PublicShell />}>
-                <Route path="/pricing" element={<Pricing />} />
-                <Route path="/privacy" element={<PrivacyPolicy />} />
-                <Route path="/terms" element={<TermsOfService />} />
-                <Route path="/refunds" element={<RefundPolicy />} />
-                <Route path="/checkout/success" element={<CheckoutSuccess />} />
-                {/* PDPL: where the privacy notice sends a reader to exercise a right. */}
-                <Route path="/data-rights" element={<DataRights />} />
-              </Route>
-              <Route element={<AppLayout />}>
-                {/* Public content pages -- notes, lessons, quizzes, past papers and
-                  the per-topic pages are now openly viewable (the content tables
-                  allow anonymous SELECT; files stay behind private storage).
-                  Students still pick subjects to filter their view, but an
-                  anonymous visitor sees the full content without a login wall so
-                  crawlers can index it. */}
-                <Route element={<ApprovalGate />}>
-                  {/* Personal / account pages stay gated -- they are never indexed. */}
-                  <Route path="/flashcards" element={<Flashcards />} />
-                  <Route path="/practice" element={<Practice />} />
-                  <Route path="/study-planner" element={<StudyPlanner />} />
-                  <Route path="/progress" element={<ProgressPage />} />
-                  <Route path="/settings" element={<Settings />} />
-                  <Route path="/mastery" element={<Mastery />} />
-                  <Route path="/command-words" element={<CommandWords />} />
-                  <Route path="/exam-plan" element={<ExamPlan />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route path="/leaderboard" element={<Leaderboard />} />
-                  <Route path="/feedback" element={<FeedbackPage />} />
-                  <Route path="/reset-password" element={<ResetPassword />} />
-                  <Route path="/announcements" element={<Announcements />} />
-                  {/* AI marking is a paid feature; the page itself is account-gated
-                      and the worker enforces the plan server-side. */}
-                  <Route path="/ai-marker" element={<AiMarker />} />
-                  <Route path="/lessons/:lessonId/notes" element={<LessonNotes />} />
-                  <Route path="/heatmap" element={<RedirectPreservingQuery to="/progress" />} />
-                  <Route path="/smart-revision" element={<RedirectPreservingQuery to="/practice" />} />
-                  <Route path="/homework" element={<Navigate to="/quizzes" replace />} />
-                  <Route path="/review" element={<RedirectPreservingQuery to="/practice" />} />
-                  <Route path="/subject-progress" element={<RedirectPreservingQuery to="/progress" />} />
-                  <Route path="/revision" element={<Navigate to="/notes" replace />} />
-                </Route>
+          {isMaintenanceActive() ? (
+            /* Site is down (database + DNS moving to Cloudflare): render the
+               maintenance page and nothing else. Returning here — before
+               AuthProvider — means no session restore and no Supabase request
+               is made, so no route in the app can work in the meantime. */
+            <Maintenance />
+          ) : (
+            <AuthProvider>
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/auth" element={<Auth />} />
+                  {/* Where Google (and any future social provider) comes back with
+                      its session. Must stay outside AppLayout: there is no signed-in
+                      user yet when the redirect lands. */}
+                  <Route path="/auth/callback" element={<AuthCallback />} />
+                  {/* Public: blog-funnel gated download page (no auth required). */}
+                  <Route path="/downloads" element={<Downloads />} />
+                  {/* Kept as a direct URL for the maintenance notice itself, so a
+                      shared link to it still works once the site is back up. */}
+                  <Route path="/maintenance" element={<Maintenance />} />
+                  {/* Public marketing/legal pages: reachable (and indexable) without
+                      signing in. Their actions still require an account. */}
+                  <Route element={<PublicShell />}>
+                    <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/privacy" element={<PrivacyPolicy />} />
+                    <Route path="/terms" element={<TermsOfService />} />
+                    <Route path="/refunds" element={<RefundPolicy />} />
+                    <Route path="/checkout/success" element={<CheckoutSuccess />} />
+                    {/* PDPL: where the privacy notice sends a reader to exercise a right. */}
+                    <Route path="/data-rights" element={<DataRights />} />
+                  </Route>
 
-                {/* Public study content: visible without signing in. */}
-                <Route path="/subjects" element={<Subjects />} />
-                <Route path="/study/:slug/:level" element={<Subject />} />
-                <Route path="/study/:slug/:level/:topic/notes" element={<TopicNotes />} />
-                <Route path="/study/:slug/:level/:topic/quiz" element={<TopicQuiz />} />
-                <Route path="/study/:slug/:level/:topic/papers" element={<TopicPapers />} />
-                <Route path="/lessons" element={<Lessons />} />
-                <Route path="/notes" element={<Notes />} />
-                <Route path="/notes/:materialId" element={<NoteView />} />
-                <Route path="/quizzes" element={<Quizzes />} />
-                <Route path="/past-papers" element={<PastPapers />} />
-                <Route path="/pseudocode" element={<Pseudocode />} />
+                  <Route element={<AppLayout />}>
+                    {/* Public content pages -- notes, lessons, quizzes, past papers and
+                      the per-topic pages are now openly viewable (the content tables
+                      allow anonymous SELECT; files stay behind private storage).
+                      Students still pick subjects to filter their view, but an
+                      anonymous visitor sees the full content without a login wall so
+                      crawlers can index it. */}
+                    <Route element={<ApprovalGate />}>
+                      {/* Personal / account pages stay gated -- they are never indexed. */}
+                      <Route path="/flashcards" element={<Flashcards />} />
+                      <Route path="/practice" element={<Practice />} />
+                      <Route path="/study-planner" element={<StudyPlanner />} />
+                      <Route path="/progress" element={<ProgressPage />} />
+                      <Route path="/settings" element={<Settings />} />
+                      <Route path="/mastery" element={<Mastery />} />
+                      <Route path="/command-words" element={<CommandWords />} />
+                      <Route path="/exam-plan" element={<ExamPlan />} />
+                      <Route path="/dashboard" element={<Dashboard />} />
+                      <Route path="/leaderboard" element={<Leaderboard />} />
+                      <Route path="/feedback" element={<FeedbackPage />} />
+                      <Route path="/reset-password" element={<ResetPassword />} />
+                      <Route path="/announcements" element={<Announcements />} />
+                      {/* AI marking is a paid feature; the page itself is account-gated
+                          and the worker enforces the plan server-side. */}
+                      <Route path="/ai-marker" element={<AiMarker />} />
+                      <Route path="/lessons/:lessonId/notes" element={<LessonNotes />} />
+                      <Route path="/heatmap" element={<RedirectPreservingQuery to="/progress" />} />
+                      <Route path="/smart-revision" element={<RedirectPreservingQuery to="/practice" />} />
+                      <Route path="/homework" element={<Navigate to="/quizzes" replace />} />
+                      <Route path="/review" element={<RedirectPreservingQuery to="/practice" />} />
+                      <Route path="/subject-progress" element={<RedirectPreservingQuery to="/progress" />} />
+                      <Route path="/revision" element={<Navigate to="/notes" replace />} />
+                    </Route>
 
-                <Route element={<AdminRoute />}>
-                  <Route path="/admin/subjects" element={<AdminSubjects />} />
-                  <Route path="/admin/lessons" element={<AdminLessons />} />
-                  <Route path="/admin/quizzes" element={<AdminQuizzes />} />
-                  <Route path="/admin/materials" element={<AdminMaterials />} />
-                  <Route path="/admin/announcements" element={<AdminAnnouncements />} />
-                  <Route path="/admin/accounts" element={<AdminUsers />} />
-                  <Route path="/admin/users" element={<Navigate to="/admin/accounts" replace />} />
-                  <Route path="/admin/students" element={<Navigate to="/admin/accounts" replace />} />
-                  <Route path="/admin/admins" element={<Navigate to="/admin/accounts" replace />} />
-                  <Route path="/admin/flashcards" element={<AdminFlashcards />} />
-                  <Route path="/admin/question-bank" element={<AdminQuestionBank />} />
-                  <Route path="/admin/submissions" element={<AdminSubmissions />} />
-                  <Route path="/admin/gradebook" element={<AdminGradeBook />} />
-                  <Route path="/admin/past-papers" element={<AdminPastPapers />} />
-                  <Route path="/admin/audit-log" element={<AdminAuditLog />} />
-                  <Route path="/admin/payments" element={<AdminPayments />} />
-                  <Route path="/admin/feedback" element={<AdminFeedback />} />
-                  <Route path="/admin/suppressions" element={<AdminSuppressions />} />
-                  <Route path="/admin/data-requests" element={<AdminDataRequests />} />
-                  <Route path="/admin/content-integrity" element={<AdminContentIntegrity />} />
-                  <Route path="/admin/syllabus-coverage" element={<AdminSyllabusCoverage />} />
-                  <Route path="/admin/ai-quota" element={<AdminAiQuota />} />
-                  <Route path="/admin/mark-disputes" element={<AdminMarkDisputes />} />
-                </Route>
-              </Route>
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            </Suspense>
-          </AuthProvider>
+                    {/* Public study content: visible without signing in. */}
+                    <Route path="/subjects" element={<Subjects />} />
+                    <Route path="/study/:slug/:level" element={<Subject />} />
+                    <Route path="/study/:slug/:level/:topic/notes" element={<TopicNotes />} />
+                    <Route path="/study/:slug/:level/:topic/quiz" element={<TopicQuiz />} />
+                    <Route path="/study/:slug/:level/:topic/papers" element={<TopicPapers />} />
+                    <Route path="/lessons" element={<Lessons />} />
+                    <Route path="/notes" element={<Notes />} />
+                    <Route path="/notes/:materialId" element={<NoteView />} />
+                    <Route path="/quizzes" element={<Quizzes />} />
+                    <Route path="/past-papers" element={<PastPapers />} />
+                    <Route path="/pseudocode" element={<Pseudocode />} />
+
+                    <Route element={<AdminRoute />}>
+                      <Route path="/admin/subjects" element={<AdminSubjects />} />
+                      <Route path="/admin/lessons" element={<AdminLessons />} />
+                      <Route path="/admin/quizzes" element={<AdminQuizzes />} />
+                      <Route path="/admin/materials" element={<AdminMaterials />} />
+                      <Route path="/admin/announcements" element={<AdminAnnouncements />} />
+                      <Route path="/admin/accounts" element={<AdminUsers />} />
+                      <Route path="/admin/users" element={<Navigate to="/admin/accounts" replace />} />
+                      <Route path="/admin/students" element={<Navigate to="/admin/accounts" replace />} />
+                      <Route path="/admin/admins" element={<Navigate to="/admin/accounts" replace />} />
+                      <Route path="/admin/flashcards" element={<AdminFlashcards />} />
+                      <Route path="/admin/question-bank" element={<AdminQuestionBank />} />
+                      <Route path="/admin/submissions" element={<AdminSubmissions />} />
+                      <Route path="/admin/gradebook" element={<AdminGradeBook />} />
+                      <Route path="/admin/past-papers" element={<AdminPastPapers />} />
+                      <Route path="/admin/audit-log" element={<AdminAuditLog />} />
+                      <Route path="/admin/payments" element={<AdminPayments />} />
+                      <Route path="/admin/feedback" element={<AdminFeedback />} />
+                      <Route path="/admin/suppressions" element={<AdminSuppressions />} />
+                      <Route path="/admin/data-requests" element={<AdminDataRequests />} />
+                      <Route path="/admin/content-integrity" element={<AdminContentIntegrity />} />
+                      <Route path="/admin/syllabus-coverage" element={<AdminSyllabusCoverage />} />
+                      <Route path="/admin/ai-quota" element={<AdminAiQuota />} />
+                      <Route path="/admin/mark-disputes" element={<AdminMarkDisputes />} />
+                    </Route>
+                  </Route>
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </AuthProvider>
+          )}
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
