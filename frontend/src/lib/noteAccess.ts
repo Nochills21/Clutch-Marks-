@@ -146,9 +146,15 @@ export async function fetchOpenableNoteIdsForLevel(
     .select("id, created_at, topics!inner(subject_level_id)")
     .eq("topics.subject_level_id", levelId)
     .in("material_type", NOTE_TYPES as unknown as string[])
-    // Same ranking as `newestFirst`: notes before summaries, then newest.
+    // Same ranking as `newestFirst`: notes before summaries, then newest, then
+    // id. The id tie-break is not decoration: two notes seeded in the same
+    // statement carry an identical `created_at`, so without it Postgres returned
+    // whichever row it liked while `newestFirst` named the lower id — the reader
+    // then locked the note the hub had just offered, and (since the body reader
+    // decides entitlement server-side) refused its body too.
     .order("material_type", { ascending: true })
     .order("created_at", { ascending: false })
+    .order("id", { ascending: true })
     .limit(FREE_NOTE_PREVIEW_LIMIT);
   if (error) return null;
   return new Set((data ?? []).map((row) => row.id));
