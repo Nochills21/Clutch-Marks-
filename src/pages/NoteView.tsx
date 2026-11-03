@@ -69,6 +69,9 @@ export default function NoteView() {
     setSearchParams(next, { replace: true });
   };
   const [openableNotes, setOpenableNotes] = useState<Set<string> | null>(null);
+  // `openableNotes === null` means both "not asked" and "nothing is locked", so
+  // the page needs its own flag to know the lock decision has landed.
+  const [lockResolved, setLockResolved] = useState(false);
 
   useEffect(() => {
     if (!materialId) return;
@@ -104,15 +107,35 @@ export default function NoteView() {
   const teacherUnlocksLevel = teacher.coversLevel(material?.topics?.subject_levels?.id);
   useEffect(() => {
     const levelId = material?.topics?.subject_levels?.id;
-    if (hasPaid || teacherUnlocksLevel || !levelId) { setOpenableNotes(null); return; }
+    if (hasPaid || teacherUnlocksLevel || !levelId) { setOpenableNotes(null); setLockResolved(true); return; }
     let cancelled = false;
     fetchOpenableNoteIdsForLevel(levelId, false).then((ids) => {
-      if (!cancelled) setOpenableNotes(ids);
+      if (cancelled) return;
+      setOpenableNotes(ids);
+      setLockResolved(true);
     });
     return () => { cancelled = true; };
   }, [hasPaid, teacherUnlocksLevel, material?.id, material?.topics?.subject_levels?.id]);
 
-  if (loading) {
+  const unavailableCard = (
+    <div className="space-y-4">
+      <SEOHead title="Notes — Clutch Marks" description="Revision notes on Clutch Marks." path={`/notes/${materialId}`} />
+      <StudyLoadError
+        failure={failure}
+        loadTitle="Couldn't load this note"
+        missingTitle="Note not found"
+        missingDetail="This note is no longer available."
+        onRetry={() => setReloadKey((k) => k + 1)}
+        backTo="/notes"
+        backLabel="Back to Notes"
+      />
+    </div>
+  );
+
+  // A locked note's body is refused by the server, so "no body" cannot be read as
+  // "no note": wait for the lock decision and let it answer, or a paid note would
+  // report itself missing.
+  if (loading || (material && !material.content && !lockResolved)) {
     return <div className="space-y-3"><Skeleton className="h-10 w-48" /><Skeleton className="h-40 rounded-xl" /></div>;
   }
 
@@ -120,21 +143,8 @@ export default function NoteView() {
   // reachable by a shared link, so both go through the card the topic pages use:
   // it tells a dropped connection apart from a note that is not there, and keeps
   // the same two ways out.
-  if (failure || !material || !material.content) {
-    return (
-      <div className="space-y-4">
-        <SEOHead title="Notes — Clutch Marks" description="Revision notes on Clutch Marks." path={`/notes/${materialId}`} />
-        <StudyLoadError
-          failure={failure}
-          loadTitle="Couldn't load this note"
-          missingTitle="Note not found"
-          missingDetail="This note is no longer available."
-          onRetry={() => setReloadKey((k) => k + 1)}
-          backTo="/notes"
-          backLabel="Back to Notes"
-        />
-      </div>
-    );
+  if (failure || !material) {
+    return unavailableCard;
   }
 
   const topic = material.topics;
@@ -188,6 +198,10 @@ export default function NoteView() {
       </div>
     );
   }
+
+  // The row exists and the reader is entitled to it, but it carries no body at
+  // all — a note that is genuinely empty is still not a note to read.
+  if (!material.content) return unavailableCard;
 
   // Sanitise first, then typeset: the notes store maths as `\( ... \)` in the
   // same corpus the questions use, and KaTeX's output is generated locally from

@@ -15,7 +15,7 @@ import { WatermarkOverlay } from "@/components/WatermarkOverlay";
 import { useNoteProgress, downloadNote, type NoteRow } from "./Notes";
 import { FeedbackNudge } from "@/components/FeedbackNudge";
 import { LEVEL_LABELS } from "@/lib/subjects";
-import { Download, ExternalLink, CheckCircle2, Circle, ArrowLeft, Pencil } from "lucide-react";
+import { Download, ExternalLink, CheckCircle2, Circle, ArrowLeft, Pencil, Lock, Sparkles } from "lucide-react";
 import { ContentEditor } from "@/components/admin/ContentEditor";
 import { ManuscriptHead, ManuscriptSection } from "@/components/StudyManuscript";
 import DOMPurify from "dompurify";
@@ -173,6 +173,47 @@ export default function LessonNotes() {
   }
 
   const level = lesson.topics?.subject_levels?.level;
+
+  // The body is decided on the server (`lesson_bodies`, `20261103130000`), which
+  // answers an unentitled caller with no row. So a lesson that exists and has no
+  // body is a locked lesson — not a broken page — and this URL is shareable, so
+  // it has to say so rather than render nothing.
+  if (!lesson.content) {
+    return (
+      <div className="cm-study space-y-5">
+        <SEOHead
+          title={`${lesson.title} — Notes | Clutch Marks`}
+          description="View and download the uploaded notes for this lesson and track your completion."
+          path={`/lessons/${lessonId}/notes`}
+        />
+        <Button variant="ghost" asChild className="gap-2"><Link to="/lessons"><ArrowLeft className="h-4 w-4" /> Back to Lessons</Link></Button>
+        <ManuscriptHead
+          eyebrow={
+            lesson.topics?.subject_levels?.subjects?.name
+              ? `${lesson.topics.subject_levels.subjects.name}${level ? ` · ${LEVEL_LABELS[level as "OL"] ?? level}` : ""}`
+              : "Lesson notes"
+          }
+          title={lesson.title}
+          lede={lesson.topics?.name ? `Lesson · ${lesson.topics.name}` : null}
+        />
+        <Card className="neon-border border-dashed">
+          <CardContent className="flex flex-col items-center py-12 text-center">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
+              <Lock className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="mb-1 font-semibold">This lesson is part of the full plan</h3>
+            <p className="mb-5 max-w-md text-sm text-muted-foreground">
+              A free account opens one lesson in each subject and level. The full plan unlocks every
+              lesson, note, quiz and past paper.
+            </p>
+            <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
+              <Link to="/pricing"><Sparkles className="h-4 w-4" /> Unlock all lessons</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="cm-study space-y-5">
