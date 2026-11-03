@@ -13,10 +13,14 @@ import { Badge } from "@/components/ui/badge";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
 import { QueryError } from "@/components/QueryError";
 import { contentGuardMessage, contentSaveError } from "@/lib/contentGuards";
+import { fetchLessonBodies } from "@/lib/contentBodies";
 import type { Tables } from "@/integrations/supabase/types";
 
-/** A lesson row with its topic embed (`select("*, topics(name)")`). */
-type LessonRow = Tables<"lessons"> & { topics: { name: string } | null };
+/**
+ * A lesson row with its topic embed. No `content`: the body is no longer a
+ * readable column (`20261103130000`) and is fetched per row when the editor opens.
+ */
+type LessonRow = Omit<Tables<"lessons">, "content"> & { topics: { name: string } | null };
 
 /** PostgREST's "no rows for .single()" code — an expected result here, not a failure. */
 const NO_ROWS = "PGRST116";
@@ -52,7 +56,10 @@ export default function AdminLessons() {
 
   const load = async () => {
     clear();
-    const { data, error } = await supabase.from("lessons").select("*, topics(name)").order("sort_order");
+    const { data, error } = await supabase
+      .from("lessons")
+      .select("id, title, topic_id, video_url, zoom_url, sort_order, created_at, updated_at, topics(name)")
+      .order("sort_order");
     // Ignoring this showed an empty console to an admin whose request failed.
     if (error) {
       report(error);
@@ -100,8 +107,10 @@ export default function AdminLessons() {
     toast({ title: "Deleted" }); load();
   };
 
-  const openEdit = (l: LessonRow) => {
-    setEditing(l); setTitle(l.title); setContent(l.content ?? ""); setTopicName(l.topics?.name ?? ""); setVideoUrl(l.video_url ?? ""); setZoomUrl(l.zoom_url ?? ""); setSortOrder(l.sort_order); setOpen(true);
+  const openEdit = async (l: LessonRow) => {
+    // The body comes from the entitlement-checked reader, not the row.
+    const body = (await fetchLessonBodies([l.id])).get(l.id) ?? null;
+    setEditing(l); setTitle(l.title); setContent(body ?? ""); setTopicName(l.topics?.name ?? ""); setVideoUrl(l.video_url ?? ""); setZoomUrl(l.zoom_url ?? ""); setSortOrder(l.sort_order); setOpen(true);
   };
 
   return (

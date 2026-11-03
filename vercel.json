@@ -3,7 +3,29 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [{ "source": "/(.*)", "destination": "/spa-fallback.html" }],
+  "rewrites": [
+    { "source": "/.git", "destination": "/__not-found" },
+    { "source": "/.git/:path*", "destination": "/__not-found" },
+    { "source": "/.svn/:path*", "destination": "/__not-found" },
+    { "source": "/.env", "destination": "/__not-found" },
+    { "source": "/.env.local", "destination": "/__not-found" },
+    { "source": "/.env.production", "destination": "/__not-found" },
+    { "source": "/.DS_Store", "destination": "/__not-found" },
+    { "source": "/backup.zip", "destination": "/__not-found" },
+    { "source": "/backup.sql", "destination": "/__not-found" },
+    { "source": "/db.sql", "destination": "/__not-found" },
+    { "source": "/dump.sql", "destination": "/__not-found" },
+    { "source": "/package.json", "destination": "/__not-found" },
+    { "source": "/package-lock.json", "destination": "/__not-found" },
+    { "source": "/bun.lock", "destination": "/__not-found" },
+    { "source": "/vercel.json", "destination": "/__not-found" },
+    { "source": "/composer.json", "destination": "/__not-found" },
+    { "source": "/server-status", "destination": "/__not-found" },
+    { "source": "/wp-admin/:path*", "destination": "/__not-found" },
+    { "source": "/wp-login.php", "destination": "/__not-found" },
+    { "source": "/xmlrpc.php", "destination": "/__not-found" },
+    { "source": "/(.*)", "destination": "/spa-fallback.html" }
+  ],
   "redirects": [
     { "source": "/study/biology/igcse/:path*", "destination": "/study/biology/ol/:path*", "permanent": true },
     { "source": "/study/biology/igcse", "destination": "/study/biology/ol", "permanent": true },
@@ -70,6 +92,7 @@
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()" },
         { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://plausible.io; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.pwnedpasswords.com https://plausible.io; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; upgrade-insecure-requests" },
+        { "key": "Access-Control-Allow-Origin", "value": "https://clutchmarks.study" },
         { "key": "X-Permitted-Cross-Domain-Policies", "value": "none" },
         { "key": "Cross-Origin-Resource-Policy", "value": "same-site" }
       ]

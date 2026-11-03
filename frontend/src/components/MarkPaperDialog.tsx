@@ -21,7 +21,12 @@ export interface MarkablePaper {
   session: string | null;
   year: number | null;
   paper_number: string | null;
-  mark_scheme_url: string | null;
+  /**
+   * Optional since `20261103130000`: the stored board paths are not granted to a
+   * browser role, and the marker resolves the scheme from the paper id on the
+   * server anyway. Kept for a caller that legitimately holds one.
+   */
+  mark_scheme_url?: string | null;
 }
 
 interface MarkPaperDialogProps {

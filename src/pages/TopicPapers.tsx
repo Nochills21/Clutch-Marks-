@@ -160,8 +160,19 @@ export default function TopicPapers() {
         if (active && topicRow) {
           const levelTopicIds = topicList.map((t) => t.id);
           const [ownRes, levelRes] = await Promise.all([
-            supabase.from("past_papers").select("*").eq("topic_id", topicRow.id).order("year", { ascending: false }),
-            supabase.from("past_papers").select("*").in("topic_id", levelTopicIds).order("year", { ascending: false }),
+            // Explicit columns: the stored board file paths are not granted to an
+            // anonymous caller any more (`20261103130000`), and this page links the
+            // board instead of serving them.
+            supabase
+              .from("past_papers")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, created_at, updated_at")
+              .eq("topic_id", topicRow.id)
+              .order("year", { ascending: false }),
+            supabase
+              .from("past_papers")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, created_at, updated_at")
+              .in("topic_id", levelTopicIds)
+              .order("year", { ascending: false }),
           ]);
           if (ownRes.error) throw ownRes.error;
           if (levelRes.error) throw levelRes.error;

@@ -25,6 +25,7 @@ import { SubjectGate } from "@/components/SubjectGate";
 import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSubjects";
 import { StudyLoadError } from "@/components/StudyLoadError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
+import { fetchLessonBodies, fetchNoteBodies } from "@/lib/contentBodies";
 import type { Tables } from "@/integrations/supabase/types";
 
 // The lesson row plus the topic → subject_level → subject join the select above returns.
@@ -55,27 +56,30 @@ export default function LessonNotes() {
       setLoading(true);
       const { data: l, error: lessonError } = await supabase
         .from("lessons")
-        .select("id, title, content, topic_id, topics(name, subject_levels(id, level, subjects(name, slug)))")
+        .select("id, title, topic_id, topics(name, subject_levels(id, level, subjects(name, slug)))")
         .eq("id", lessonId)
         .maybeSingle();
       // Report before bailing, and always settle `loading` — returning here
       // with the spinner still on left the page stuck.
       if (lessonError) { report(lessonError); setLoading(false); return; }
-      setLesson(l);
+      // The body is an entitlement-checked read, not a column (`20261103130000`).
+      const lessonBody = (await fetchLessonBodies([lessonId])).get(lessonId) ?? null;
+      setLesson(l ? { ...l, content: lessonBody } : null);
       if (l?.topic_id) {
         const { data, error: notesError } = await supabase
           .from("study_materials")
-          .select("id, title, file_url, content, topic_id, material_type")
+          .select("id, title, file_url, topic_id, material_type")
           .eq("material_type", "notes")
           .eq("topic_id", l.topic_id)
           .order("title");
         if (notesError) { report(notesError); setLoading(false); return; }
+        const bodies = await fetchNoteBodies((data ?? []).map((m) => m.id));
         const t = l;
         setNotes((data ?? []).map((m) => ({
           id: m.id,
           title: m.title,
           file_url: m.file_url,
-          content: m.content,
+          content: bodies.get(m.id) ?? null,
           material_type: m.material_type ?? "notes",
           topic_id: m.topic_id,
           topic_name: t.topics?.name ?? "",

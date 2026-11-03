@@ -21,11 +21,14 @@ import { MaterialPreview } from "@/components/MaterialPreview";
 import { deleteVersions, listVersions, recordVersion, removeStorageObjects } from "@/lib/contentFiles";
 import { getSafeUploadExtension, validateUploadFile } from "@/lib/fileValidation";
 import { FileVersionHistory } from "@/components/FileVersionHistory";
+import { fetchNoteBodies } from "@/lib/contentBodies";
 import type { Tables } from "@/integrations/supabase/types";
 
 const UNASSIGNED = "unassigned";
 
-type MaterialRow = Tables<"study_materials"> & { topics: { name: string } | null };
+// No `content`: the body is not a readable column (`20261103130000`) and is
+// fetched for the one row whose editor is opening.
+type MaterialRow = Omit<Tables<"study_materials">, "content"> & { topics: { name: string } | null };
 
 interface TopicOption {
   id: string;
@@ -56,7 +59,10 @@ export default function AdminMaterials() {
 
   const load = async () => {
     const [materialsRes, topicsRes] = await Promise.all([
-      supabase.from("study_materials").select("*, topics(name)").order("created_at", { ascending: false }),
+      supabase
+        .from("study_materials")
+        .select("id, title, material_type, topic_id, file_url, preview_url, page_count, source_range, created_at, updated_at, topics(name)")
+        .order("created_at", { ascending: false }),
       supabase.from("topics").select("id, name, subject_level_id").order("name"),
     ]);
     setMaterials(materialsRes.data ?? []);
@@ -201,10 +207,10 @@ export default function AdminMaterials() {
     }
   };
 
-  const openEdit = (m) => {
+  const openEdit = async (m: MaterialRow) => {
     setEditing(m);
     setTitle(m.title);
-    setContent(m.content ?? "");
+    setContent((await fetchNoteBodies([m.id])).get(m.id) ?? "");
     setTopicId(m.topic_id ?? UNASSIGNED);
     setMaterialType(m.material_type ?? "notes");
     setExistingFileUrl(m.file_url ?? null);

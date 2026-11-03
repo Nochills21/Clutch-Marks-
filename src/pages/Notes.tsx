@@ -25,6 +25,7 @@ import {
 import { ContentEditor } from "@/components/admin/ContentEditor";
 import { usePlanAccess } from "@/components/PreviewLimit";
 import { isLockedNote, openableIdsAcrossLevels } from "@/lib/noteAccess";
+import { fetchNoteBodies } from "@/lib/contentBodies";
 
 export interface NoteRow {
   id: string;
@@ -74,36 +75,24 @@ export async function fetchNotes(opts: { levelIds?: string[]; withContent?: bool
     .in("material_type", LIBRARY_TYPES as unknown as string[])
     .order("title")
     .limit(LIBRARY_LIMIT);
-  const full = () => supabase
-    .from("study_materials")
-    .select("id, title, file_url, content, material_type, topic_id, created_at, topics!inner(id, name, subject_levels(id, level, subjects(id, name)))")
-    .in("material_type", LIBRARY_TYPES as unknown as string[])
-    .order("title")
-    .limit(LIBRARY_LIMIT);
-
   const levels = opts.levelIds ?? [];
   type Row = {
     id: string; title: string; file_url: string | null; content?: string | null;
     material_type: string | null; topic_id: string | null; created_at: string | null;
     topics: { name: string | null; subject_levels: { id: string; level: string; subjects: { id: string; name: string } | null } | null } | null;
   };
-  let rows: Row[];
-  if (opts.withContent) {
-    const q = full();
-    const { data, error } = await (levels.length ? q.in("topics.subject_level_id", levels) : q);
-    if (error) throw error;
-    rows = (data ?? []) as unknown as Row[];
-  } else {
-    const q = lean();
-    const { data, error } = await (levels.length ? q.in("topics.subject_level_id", levels) : q);
-    if (error) throw error;
-    rows = (data ?? []) as unknown as Row[];
-  }
+  const q = lean();
+  const { data, error } = await (levels.length ? q.in("topics.subject_level_id", levels) : q);
+  if (error) throw error;
+  const rows = (data ?? []) as unknown as Row[];
+  // Bodies are a separate, entitlement-checked read (`20261103130000` revoked the
+  // column grant); only the admin shelf asks for them, for its inline editor.
+  const bodies = opts.withContent ? await fetchNoteBodies(rows.map((m) => m.id)) : null;
   return rows.map((m) => ({
     id: m.id,
     title: m.title,
     file_url: m.file_url,
-    content: m.content ?? null,
+    content: bodies?.get(m.id) ?? null,
     material_type: m.material_type ?? "notes",
     topic_id: m.topic_id,
     topic_name: m.topics?.name ?? "Unassigned",
@@ -127,16 +116,15 @@ export async function fetchNotes(opts: { levelIds?: string[]; withContent?: bool
 export async function searchNoteIds(term: string, levelIds: string[] = []): Promise<Set<string>> {
   const safe = term.trim().toLowerCase().replace(/[,()*]/g, " ").trim();
   if (safe.length < 2) return new Set();
-  let query = supabase
-    .from("study_materials")
-    .select("id, topics!inner(subject_level_id)")
-    .in("material_type", LIBRARY_TYPES as unknown as string[])
-    .ilike("content", `%${safe}%`)
-    .limit(LIBRARY_LIMIT);
-  if (levelIds.length) query = query.in("topics.subject_level_id", levelIds);
-  const { data, error } = await query;
+  // The `content` column is not granted to a browser role, so the match has to
+  // run where the rows live: `search_note_ids` reads bodies and returns only ids,
+  // and only for notes this caller may actually open.
+  const { data, error } = await supabase.rpc("search_note_ids", {
+    _term: safe,
+    _level_ids: levelIds,
+  });
   if (error) throw error;
-  return new Set((data ?? []).map((r) => r.id));
+  return new Set((data ?? []) as string[]);
 }
 
 export function useNoteProgress() {

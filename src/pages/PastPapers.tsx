@@ -98,7 +98,10 @@ function levelFilterFromParam(raw: string | null): string {
 const archivePapersPage = (from: number) =>
   supabase
     .from("past_papers")
-    .select("*, topics(name, subject_levels(level, subjects(name, slug)))")
+    // Board file paths (`paper_url`, `mark_scheme_url`) are not granted to an
+    // anonymous caller (`20261103130000`); the archive links the board's own page
+    // and never needed them.
+    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, created_at, updated_at, topics(name, subject_levels(level, subjects(name, slug)))")
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);

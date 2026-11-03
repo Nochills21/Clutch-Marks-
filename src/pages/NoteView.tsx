@@ -23,6 +23,7 @@ import { materialContentToHtml } from "@/lib/objectiveTeach";
 import { applyMathHtml } from "@/lib/mathText";
 import { topicNotesPath, topicSlugOf } from "@/lib/topicUrls";
 import { fetchOpenableNoteIdsForLevel, isLockedNote } from "@/lib/noteAccess";
+import { fetchNoteBodies } from "@/lib/contentBodies";
 import { usePlanAccess } from "@/hooks/useSubscription";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { ArrowLeft, BookOpen, Download, Lock, Sparkles, Timer } from "lucide-react";
@@ -76,15 +77,19 @@ export default function NoteView() {
       setLoading(true);
       const { data, error } = await supabase
         .from("study_materials")
-        .select("id, title, content, topics(id, name, slug, subject_levels(id, level, subjects(name, slug)))")
+        .select("id, title, topics(id, name, slug, subject_levels(id, level, subjects(name, slug)))")
         .eq("id", materialId)
         .maybeSingle();
+      // The body is not a readable column any more (`20261103130000`); it comes
+      // from the entitlement-checked reader, which answers with no row when this
+      // caller may not have it — a locked note, not a failed request.
+      const body = data ? (await fetchNoteBodies([materialId])).get(materialId) ?? null : null;
       if (cancelled) return;
       // A retry that succeeds must clear the old failure, or the card would sit
       // there over a note that is now loaded.
       if (error) report(error);
       else clear();
-      setMaterial((data as unknown as MaterialPage) ?? null);
+      setMaterial(data ? { ...(data as unknown as MaterialPage), content: body } : null);
       setLoading(false);
     };
     load();

@@ -2305,6 +2305,28 @@ export type Database = {
         Args: Record<string, never>
         Returns: Json
       }
+      // Document bodies are not readable columns (`20261103130000`): these four
+      // readers are the only way to one, and each decides entitlement in SQL.
+      lesson_bodies: {
+        Args: { _ids: string[] }
+        Returns: { id: string; content: string | null }[]
+      }
+      note_bodies: {
+        Args: { _ids: string[] }
+        Returns: { id: string; content: string | null }[]
+      }
+      note_body_presence: {
+        Args: { _ids: string[] }
+        Returns: { id: string; has_body: boolean }[]
+      }
+      search_note_ids: {
+        Args: { _term: string; _level_ids?: string[] }
+        Returns: string[]
+      }
+      quiz_files: {
+        Args: { _quiz_id: string }
+        Returns: { exam_file_url: string | null; correction_file_url: string | null }[]
+      }
       my_wins: {
         Args: { _days?: number }
         Returns: Json

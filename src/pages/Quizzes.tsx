@@ -73,7 +73,13 @@ type ReviewRow = {
 };
 
 /** A published quiz row with its topic embed (`select("*, topics(*)")`). */
-type QuizRow = Tables<"quizzes"> & { topics: Tables<"topics"> | null };
+// The list read no longer includes the paper's file paths (they are not granted
+// to an anonymous caller, `20261103130000`); they arrive per quiz from
+// `quiz_files()` when a signed-in student opens one.
+type QuizRow = Omit<Tables<"quizzes">, "exam_file_url"> & {
+  exam_file_url?: string | null;
+  topics: Tables<"topics"> | null;
+};
 
 export default function Quizzes() {
   const { toast } = useToast();
@@ -126,7 +132,11 @@ export default function Quizzes() {
   const { loading: planLoading, isPreview, hasPaid } = usePlanAccess();
 
   useEffect(() => {
-    supabase.from("quizzes").select("*, topics(*)").eq("is_published", true).order("created_at", { ascending: false })
+    supabase
+      .from("quizzes")
+      .select("id, title, description, exam_type, is_published, is_ai_generated, time_limit_minutes, topic_id, created_at, updated_at, topics(*)")
+      .eq("is_published", true)
+      .order("created_at", { ascending: false })
       .then(({ data, error }) => {
         // PostgREST resolves with { error } instead of throwing, so ignoring it
         // turned a failed query into an empty list — "no quizzes yet" when the
@@ -342,7 +352,11 @@ export default function Quizzes() {
       return;
     }
     setQuestions((data as StudentQuestion[]) ?? []);
-    setActiveQuiz(quiz);
+    // The exam file is a separate account-only read: the sitting screen used to
+    // get it straight off the row, which also handed the path to every visitor.
+    const { data: fileRows } = await supabase.rpc("quiz_files", { _quiz_id: quiz.id });
+    const fileRow = ((fileRows ?? []) as { exam_file_url: string | null }[])[0];
+    setActiveQuiz({ ...quiz, exam_file_url: fileRow?.exam_file_url ?? null });
     setAnswers({});
     setSubmitted(false);
     setScore(null);

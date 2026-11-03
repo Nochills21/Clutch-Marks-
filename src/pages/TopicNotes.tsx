@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { usePlanAccess } from "@/components/PreviewLimit";
 import { fetchOpenableNoteIdsForLevel, isLockedNote } from "@/lib/noteAccess";
+import { fetchLessonBodies, fetchNoteBodies, noteBodyPresence } from "@/lib/contentBodies";
 import { ContentEditor } from "@/components/admin/ContentEditor";
 import { MaterialPreview } from "@/components/MaterialPreview";
 import { openProtectedFile } from "@/lib/contentFiles";
@@ -49,13 +50,41 @@ export default function TopicNotes() {
   const [topicTitle, setTopicTitle] = useState<string | null>(null);
   const [topicId, setTopicId] = useState<string | null>(null);
   const topicSlug = slugifyTopicName(topic ?? "");
-  const [lessons, setLessons] = useState<Pick<Tables<"lessons">, "id" | "title" | "content">[]>([]);
-  const [materials, setMaterials] = useState<Pick<Tables<"study_materials">, "id" | "title" | "content" | "material_type" | "file_url" | "preview_url" | "page_count" | "source_range">[]>([]);
+  const [lessons, setLessons] = useState<Pick<Tables<"lessons">, "id" | "title" | "topic_id" | "video_url" | "zoom_url" | "sort_order">[]>([]);
+  const [materials, setMaterials] = useState<Pick<Tables<"study_materials">, "id" | "title" | "material_type" | "file_url" | "preview_url" | "page_count" | "source_range">[]>([]);
+  // `content` is no longer a readable column (`20261103130000`): which rows carry
+  // a body is a boolean probe, and the bodies themselves are loaded only for an
+  // admin, whose inline editor opens with them.
+  const [lessonBodies, setLessonBodies] = useState<Map<string, string | null>>(new Map());
+  const [noteBodies, setNoteBodies] = useState<Map<string, string | null>>(new Map());
+  const [notePresence, setNotePresence] = useState<Map<string, boolean>>(new Map());
   // `questions` is not a column; it is only present if a caller embeds it.
   const [quizzes, setQuizzes] = useState<(Pick<Tables<"quizzes">, "id" | "title" | "exam_type" | "is_published"> & { questions?: unknown[] | null })[]>([]);
   const [masteryRows, setMasteryRows] = useState<{ state: string }[] | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const bumpRevision = () => setReloadKey((k) => k + 1);
+
+  useEffect(() => {
+    let active = true;
+    const ids = materials.map((m) => m.id);
+    if (!ids.length) { setNotePresence(new Map()); return; }
+    noteBodyPresence(ids).then((map) => { if (active) setNotePresence(map); });
+    return () => { active = false; };
+  }, [materials]);
+
+  useEffect(() => {
+    if (role !== "admin") { setLessonBodies(new Map()); setNoteBodies(new Map()); return; }
+    let active = true;
+    Promise.all([
+      fetchLessonBodies(lessons.map((l) => l.id)),
+      fetchNoteBodies(materials.map((m) => m.id)),
+    ]).then(([lessonMap, noteMap]) => {
+      if (!active) return;
+      setLessonBodies(lessonMap);
+      setNoteBodies(noteMap);
+    });
+    return () => { active = false; };
+  }, [role, lessons, materials]);
   // Which note of this subject-level a free account may open. The page holds one
   // topic's materials, while the free note may live in a different topic of the
   // same level, so this is resolved against the level (the subject hub and the
@@ -167,9 +196,21 @@ export default function TopicNotes() {
         setTopicId(topicId);
 
         const [ls, ms, qz] = await Promise.all([
-          topicId && supabase.from("lessons").select("*, topics(name)").eq("topic_id", topicId).order("sort_order"),
-          supabase.from("study_materials").select("*, topics(name)").eq("topic_id", topicId).order("created_at", { ascending: false }),
-          supabase.from("quizzes").select("*, topics(name)").eq("topic_id", topicId).order("created_at", { ascending: false }),
+          topicId && supabase
+            .from("lessons")
+            .select("id, title, topic_id, video_url, zoom_url, sort_order, topics(name)")
+            .eq("topic_id", topicId)
+            .order("sort_order"),
+          supabase
+            .from("study_materials")
+            .select("id, title, material_type, file_url, preview_url, page_count, source_range, topic_id, created_at, topics(name)")
+            .eq("topic_id", topicId)
+            .order("created_at", { ascending: false }),
+          supabase
+            .from("quizzes")
+            .select("id, title, description, exam_type, is_published, is_ai_generated, time_limit_minutes, topic_id, created_at, topics(name)")
+            .eq("topic_id", topicId)
+            .order("created_at", { ascending: false }),
         ]);
 
         setLessons((ls.data ?? []).filter(Boolean));
@@ -362,7 +403,7 @@ export default function TopicNotes() {
                       entityType="material"
                       entityId={m.id}
                       initialTitle={m.title}
-                      initialContent={m.content ?? null}
+                      initialContent={noteBodies.get(m.id) ?? null}
                       onSaved={bumpRevision}
                       trigger={
                         <Button size="sm" variant="ghost" className="gap-1 h-8" onClick={(e) => e.preventDefault()}>
@@ -382,7 +423,7 @@ export default function TopicNotes() {
                       through the watermarked proxy. Rendering the whole body
                       inline turned the topic page into one long document and
                       buried the flashcards and questions below it. */}
-                  {m.content && (
+                  {notePresence.get(m.id) && (
                     <Button asChild size="sm" variant="secondary" className="gap-1 h-8">
                       <Link to={`/notes/${m.id}`}>
                         <FileText className="h-3.5 w-3.5" /> Open
@@ -501,7 +542,7 @@ export default function TopicNotes() {
                       entityType="lesson"
                       entityId={l.id}
                       initialTitle={l.title}
-                      initialContent={l.content ?? null}
+                      initialContent={lessonBodies.get(l.id) ?? null}
                       onSaved={bumpRevision}
                       trigger={
                         <Button size="sm" variant="ghost" className="gap-1 h-8" onClick={(e) => e.preventDefault()}>

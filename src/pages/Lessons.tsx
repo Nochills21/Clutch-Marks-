@@ -20,6 +20,7 @@ import { usePlanAccess } from "@/components/PreviewLimit";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { openableLessonIds, isLockedLesson, ranksByLevel } from "@/lib/lessonAccess";
 import { materialContentToHtml } from "@/lib/objectiveTeach";
+import { fetchLessonBodies } from "@/lib/contentBodies";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SubjectGate } from "@/components/SubjectGate";
 import { FeedbackNudge } from "@/components/FeedbackNudge";
@@ -168,7 +169,14 @@ export default function Lessons() {
 
   const openLesson = async (row: LessonRow) => {
     setOpeningId(row.id);
-    const { data, error } = await supabase.from("lessons").select("*").eq("id", row.id).maybeSingle();
+    // `content` is not a readable column (`20261103130000`): the row and the body
+    // are two reads, and the body is the one that can be refused.
+    const { data, error } = await supabase
+      .from("lessons")
+      .select("id, title, topic_id, video_url, zoom_url, sort_order, created_at, updated_at")
+      .eq("id", row.id)
+      .maybeSingle();
+    const body = data ? (await fetchLessonBodies([row.id])).get(row.id) ?? null : null;
     setOpeningId(null);
     if (error || !data) {
       toast({
@@ -178,7 +186,7 @@ export default function Lessons() {
       });
       return;
     }
-    setSelectedLesson(data);
+    setSelectedLesson({ ...data, content: body });
   };
 
   const { loading: planLoading, hasPaid } = usePlanAccess();
