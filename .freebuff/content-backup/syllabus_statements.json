@@ -85,6 +85,23 @@
   "updated_at": "2026-10-20 04:48:13.341831+00"
  },
  {
+  "id": "019c1e21-5c9f-4783-a1b2-b3d325a5acad",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.1.2",
+  "title": "Refraction",
+  "area": "4.4.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "0209a088-8f66-4992-a4bd-772b716989ea",
   "board": "CAIE",
   "spec_code": "0610",
@@ -238,6 +255,23 @@
   "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
+  "id": "034d93e0-de23-46f8-ab72-f3de9419ea48",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.1.1",
+  "title": "Function notation, domain and range",
+  "area": "P2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "03920de1-5d64-46f0-a55f-2dde3caf2941",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -272,6 +306,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "03b46479-5363-4038-b588-7942979a8ecb",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.4.1.1",
+  "title": "Nuclear binding energy",
+  "area": "5.4.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "03bbd4b0-8156-4560-98ec-07721a8aa09d",
   "board": "CAIE",
   "spec_code": "0620",
@@ -287,6 +338,23 @@
   "sort_order": 1,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "03d0d4ec-2bfb-44b1-b9e9-733a4701e28d",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.1.2",
+  "title": "Continuous random variables",
+  "area": "S2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "0421ab4e-f494-441b-9765-13c65a5b5394",
@@ -459,6 +527,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "061a7d21-92ad-4a4e-8971-d4d1ba37ae4d",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.1.3",
+  "title": "Falling objects",
+  "area": "4.1.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "0625319a-491c-4d12-a363-592495de1da1",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -474,6 +559,23 @@
   "sort_order": 127,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "0633aa76-b6a8-42c1-8aeb-0c1a6e33ddb1",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.2.3",
+  "title": "Hadrons",
+  "area": "5.3.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "06876d24-728d-4ca9-b501-c7252d8becf5",
@@ -544,6 +646,23 @@
   "updated_at": "2026-10-30 19:08:19.066404+00"
  },
  {
+  "id": "06dd57b6-699f-4839-8a74-c0e5ef10baf8",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.7",
+  "title": "Potential dividers",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 7,
+  "created_at": "2026-11-03 07:14:19.312029+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "0713c463-8d26-4fd4-90bb-e3ae1101f051",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -559,6 +678,23 @@
   "sort_order": 214,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "0792d5d9-807a-4a09-96ae-a542bd4b8296",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.12.1",
+  "title": "Two- and three-dimensional vectors, position vectors",
+  "area": "P2.12",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "142edce8-6f28-4c4b-a0cb-a36ec7979ad7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "07bea324-fb29-4c53-9b8b-be65464181fc",
@@ -661,6 +797,23 @@
   "sort_order": 32,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "08c6daae-ec11-483c-aaa7-908e746cf655",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.5.3",
+  "title": "Combinations of independent discrete random variables (sums and differences)",
+  "area": "PSM1.5",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "08e5181a-60d4-4c6a-8cf8-e16bfe49e59a",
@@ -969,6 +1122,23 @@
   "updated_at": "2026-10-19 11:43:02.354416+00"
  },
  {
+  "id": "0bdcc7b5-43ed-4d24-b74f-37675242d3e9",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.1.2",
+  "title": "Composite and inverse functions",
+  "area": "P2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "0bf403a2-0a39-46f5-963f-0f88187377ae",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -1105,6 +1275,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "0dd5bd5e-e7ca-4ce8-8692-e82c98cdbd3e",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.3.2",
+  "title": "Polynomial division and the factor theorem",
+  "area": "P2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "0df3fa78-08ba-4868-8365-9c047feb331b",
   "board": "CAIE",
   "spec_code": "0620",
@@ -1137,6 +1324,40 @@
   "sort_order": 245,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "0e602363-5df9-4b2d-b947-2d27b85206e7",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.3.1",
+  "title": "Inclined planes",
+  "area": "M2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "2b13a089-f76f-4c35-8d52-aa3971a85103",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "0e8a28e8-7d9c-464c-9802-21de03e84a7d",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.1.2.2",
+  "title": "Energy in SHM",
+  "area": "5.1.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "0e8cb2e4-164d-47ff-bbad-75c256b2b715",
@@ -1173,6 +1394,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "0eb6c26d-a3bf-4e70-83b3-54b9c6005519",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.2.3",
+  "title": "Trigonometric graphs",
+  "area": "PSM1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "0f0b8c4c-844b-43ac-bc89-3cbee650fc17",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -1205,6 +1443,23 @@
   "sort_order": 43,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "0fbbc9e6-e0cf-4a87-a377-690a16a1a556",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.7.1",
+  "title": "Motion in a straight line with constant acceleration (suvat)",
+  "area": "PSM1.7",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "0fc3a6cd-eb2b-4ce2-8afd-edc32ed9123f",
@@ -1445,6 +1700,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "111a4670-2c74-454c-b8f6-195a6ed44e8d",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.8.2",
+  "title": "Implicit differentiation",
+  "area": "P2.8",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "1129aaac-5d9c-40af-8559-bea98ff85ffe",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -1460,6 +1732,23 @@
   "sort_order": 2,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "11634332-a10b-4759-b2ee-a53b1bb696fc",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.4.1.2",
+  "title": "Nuclear fission",
+  "area": "5.4.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "118fc969-436e-4201-9df2-005fa7add854",
@@ -1547,6 +1836,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "127dba35-240e-4786-9e3d-034bef168abe",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.11.1",
+  "title": "Mid-ordinate rule",
+  "area": "P2.11",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5a794d73-bb24-4ab6-8253-c501c67d5733",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "12abdc4c-6e97-4468-b340-808ab5955df1",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -1613,6 +1919,57 @@
   "sort_order": 1,
   "created_at": "2026-11-01 04:13:48.780575+00",
   "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "133f5b9f-8520-42d7-9dac-5fef37ab5d21",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.6.4",
+  "title": "R formula (a cos θ + b sin θ)",
+  "area": "P2.6",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "1355bb87-a1d4-4bf7-a5e2-d5f370d40924",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.4.1.3",
+  "title": "Nuclear fusion",
+  "area": "5.4.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
+  "id": "1360177a-18ba-4fca-aff0-f99a8428a430",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.8.1",
+  "title": "Connected particles and pulleys",
+  "area": "PSM1.8",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "f035b486-16e9-4cac-be37-6ef604182aa4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "138a58e3-5399-40a9-8b98-85cf26c3ef64",
@@ -1819,6 +2176,23 @@
   "updated_at": "2026-10-30 19:08:20.174536+00"
  },
  {
+  "id": "165eb782-956f-4513-9391-0e95710129b8",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.12.3",
+  "title": "Scalar product and distance from a point to a line",
+  "area": "P2.12",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "142edce8-6f28-4c4b-a0cb-a36ec7979ad7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "167fbdc3-2284-438e-b5dc-51c1379ffb52",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -1868,6 +2242,23 @@
   "sort_order": 291,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "16dcc159-aa40-4acf-a474-9c39821318c9",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.2.1",
+  "title": "Particles and antiparticles",
+  "area": "5.3.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "16e7c5b3-ede1-4bf2-9c57-ad0d67918b09",
@@ -2074,6 +2465,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "1901af62-1b8f-4cb4-a6ce-72fe6f18c1fd",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.3.3",
+  "title": "Stress, strain and the Young modulus",
+  "area": "4.1.3",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
   "id": "191900a3-e010-4e24-a94f-3529ca35d03f",
   "board": "CAIE",
   "spec_code": "0580",
@@ -2174,6 +2582,40 @@
   "sort_order": 3,
   "created_at": "2026-11-01 04:13:47.252875+00",
   "updated_at": "2026-11-01 04:13:47.252875+00"
+ },
+ {
+  "id": "1a204b06-b706-454e-95ab-2919f903df7c",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.2.3",
+  "title": "Power",
+  "area": "4.1.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
+  "id": "1a2eda13-c911-4fe9-91d3-87701abbcaaa",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.3.2",
+  "title": "Polynomial graphs",
+  "area": "P1.3",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "1a32ea8d-f557-4de6-9e62-5b83596fe45a",
@@ -2329,6 +2771,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "1b6932b0-7675-4886-8663-2630537f7e2b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.2.2",
+  "title": "Electromagnetic induction",
+  "area": "5.2.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "1b6d0986-99fb-4e3a-9749-0c273c9dbf52",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -2380,6 +2839,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "1b8d164b-322c-44de-8647-6f15f322fbba",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.2",
+  "title": "Resistance and resistivity",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "1bb84935-0ec3-4309-8dd3-91fa8135cd60",
   "board": "CAIE",
   "spec_code": "9702",
@@ -2395,6 +2871,23 @@
   "sort_order": 33,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "1bd3e74c-0dca-4867-9956-721250169b31",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.8.4",
+  "title": "Differentiation of trigonometric, exponential and logarithmic functions",
+  "area": "P2.8",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "1be89acf-8ae5-4989-958f-702f578c5398",
@@ -2465,6 +2958,40 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "1d5102b4-5686-47ee-a663-a46e2d9448f6",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.1.1.1",
+  "title": "Motion in a circle",
+  "area": "5.1.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
+  "id": "1d6a0f83-ce55-4f22-89fb-c9933de02bfa",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.3.2",
+  "title": "Laws of logarithms",
+  "area": "PSM1.3",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "240b6c60-1585-4461-afa9-1d9e09a772de",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "1db8a9c7-8b1e-4ce4-bc04-fdd21aab5f6c",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -2497,6 +3024,23 @@
   "sort_order": 26,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "1de65e66-23f3-4095-adfd-cf06ae6b9905",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.9.1",
+  "title": "Conservation of momentum and collisions in a straight line, including impact with a fixed surface",
+  "area": "PSM1.9",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6a3cf0ba-6863-4ea6-bef4-e7c0326aa7a5",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "1e36321d-4c1c-40e3-ba66-6794c80c228d",
@@ -2565,6 +3109,40 @@
   "sort_order": 1,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "1ec78a9c-5540-450c-a5a0-c2f14f6da452",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.2.5",
+  "title": "Trigonometric equations",
+  "area": "PSM1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "1f217d08-ed84-44a0-9c1e-22a0776b9813",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.2.3",
+  "title": "Quick practical idea: I-V characteristics",
+  "area": "4.2.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "1f458db2-8cd7-4f59-a61f-61159367658b",
@@ -2973,6 +3551,23 @@
   "sort_order": 169,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "240100a8-b21e-4702-b7c3-261ac46831ed",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.1.2",
+  "title": "Expanding and factorising algebraic expressions",
+  "area": "P1.1",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "2433737a-745c-4bf8-9603-d1a94a7602e4",
@@ -3417,6 +4012,40 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "2a23ec74-fd94-4653-b2eb-47127055d17f",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.3.4",
+  "title": "Elastic potential energy",
+  "area": "4.1.3",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
+  "id": "2a489b99-02ef-4882-8ce6-43eb84976f40",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.2.4",
+  "title": "Trigonometric identities",
+  "area": "PSM1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "2a966157-129f-4f33-91cf-3d48bbc57d36",
   "board": "OxfordAQA",
   "spec_code": "9203",
@@ -3570,6 +4199,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "2bfb9954-86c2-4eaf-8d33-0d380da5acea",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.4.2",
+  "title": "X-ray imaging",
+  "area": "4.1.4",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "2c0c7413-89b9-4a0f-8545-f76a98aa3062",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -3587,6 +4233,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "2cb68f51-e4ec-4b83-aa17-05c34ea4678f",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.8.5",
+  "title": "Tangents and normals",
+  "area": "P2.8",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "2cb92779-872d-4a57-af3c-1145dea56b0a",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -3602,6 +4265,23 @@
   "sort_order": 69,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "2cbf521f-3560-4a45-b2cf-c8ed5e68f0a6",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.3.1",
+  "title": "Binomial hypothesis tests for proportions",
+  "area": "S2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "60c5a869-5b69-42ef-b0ef-f4cbb5bf4787",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "2cdb334d-75ae-4e31-8aaa-8758ad2dc85d",
@@ -3689,6 +4369,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "2d783027-7364-4364-9284-74af330215b9",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.3.2",
+  "title": "Normal hypothesis tests (z and t)",
+  "area": "S2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "60c5a869-5b69-42ef-b0ef-f4cbb5bf4787",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "2dc19ed6-207f-46b1-bdaf-de86317140a7",
   "board": "CAIE",
   "spec_code": "0580",
@@ -3755,6 +4452,23 @@
   "sort_order": 3,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "2e9d76d9-5c31-4d46-b3dc-2090f2a0b35f",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.4.2",
+  "title": "Centres of mass",
+  "area": "M2.4",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "bf7b67d9-fd87-4e75-9db8-475a4ac11816",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "2eef6a98-742f-4540-9692-8f5a96425361",
@@ -3910,6 +4624,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "3130226b-f456-4cb3-932a-7888e08b0bf5",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.4.3",
+  "title": "Rods and ladders",
+  "area": "M2.4",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "bf7b67d9-fd87-4e75-9db8-475a4ac11816",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "31309ccf-5467-4e6d-813b-8214351a7a64",
   "board": "CAIE",
   "spec_code": "9702",
@@ -3993,6 +4724,23 @@
   "sort_order": 9,
   "created_at": "2026-10-09 20:17:50.437744+00",
   "updated_at": "2026-10-09 20:18:55.083222+00"
+ },
+ {
+  "id": "321461f4-f0e8-43f6-8f04-215750e2bd21",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.8.2",
+  "title": "Geometric sequences and series, including sum to infinity",
+  "area": "P1.8",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "3267c8da-6a68-493f-9ced-da8aa239b593",
@@ -4250,6 +4998,40 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "348efa38-f55a-45e2-b808-78d94eb380b1",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.5.1",
+  "title": "Discrete random variables, expectation and variance",
+  "area": "PSM1.5",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "3501f140-e337-41cd-a1db-8d011b30a977",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.9.1",
+  "title": "Integration of trigonometric, exponential and logarithmic functions",
+  "area": "P2.9",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "351f6d89-4b7e-45dc-a4da-b42cd77f1389",
   "board": "CAIE",
   "spec_code": "0625",
@@ -4284,6 +5066,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "3582f51b-3fdf-4e0e-a9c8-23d0eead1026",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.1.2.1",
+  "title": "Simple harmonic motion",
+  "area": "5.1.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "3585566d-2042-4992-b03d-fd73c80f70f7",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -4301,6 +5100,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "35c5fd53-208a-4858-a77d-a3b8517e25db",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.3.1.2",
+  "title": "Energy stored in a stretched material",
+  "area": "4.3.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
   "id": "363c9091-6c87-4029-85bf-9d55779c431a",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -4316,6 +5132,23 @@
   "sort_order": 1,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "367c31c9-172d-4da6-81ea-e0381c3bb53c",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.4.1",
+  "title": "X-ray production",
+  "area": "4.1.4",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "369a367e-d71c-40f2-b35a-1ac27b2d7254",
@@ -4401,6 +5234,23 @@
   "sort_order": 4,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "3862390c-44c8-411d-980c-e25279de3dff",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.2.5",
+  "title": "Transformers",
+  "area": "5.2.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
  },
  {
   "id": "38883880-7032-44b7-9cf5-2fed4b94b7a4",
@@ -4639,6 +5489,23 @@
   "sort_order": 139,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "3b630f6d-ef7d-4bee-9830-c7d548ee62fe",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.2.1",
+  "title": "Modulus equations and inequalities",
+  "area": "P2.2",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "fe718777-5109-452a-8075-5dead76a6c91",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "3ba4b10e-c9d4-4b00-87cb-775bebd23b6c",
@@ -5066,6 +5933,57 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "416c8d2c-a30f-4c00-91cf-da3f8ce11476",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.4.2",
+  "title": "t-tests for means",
+  "area": "S2.4",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "cee08c19-0c9b-4daf-8687-04793e86e5cf",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "418dfdc8-5128-49cb-b768-a8663c61a264",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.3.3",
+  "title": "Partial fractions",
+  "area": "P2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "419a4bb1-8be0-4e18-b743-742e4e85796f",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.2.1",
+  "title": "Quadratic equations and the discriminant",
+  "area": "P1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "41a78348-edde-475a-920d-591b8cbb2b2d",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -5117,6 +6035,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "426ed2f3-fe3f-4ed1-a55e-4b51754d7225",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.1.5",
+  "title": "Reciprocal and rational graphs",
+  "area": "P2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "42a1c206-7717-4a1f-98e0-833be42801e1",
   "board": "OxfordAQA",
   "spec_code": "9203",
@@ -5132,6 +6067,23 @@
   "sort_order": 3,
   "created_at": "2026-10-30 19:08:20.174536+00",
   "updated_at": "2026-10-30 19:08:20.174536+00"
+ },
+ {
+  "id": "42cd41e7-356c-4f8d-8cb4-f3daa583ab82",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.1.1",
+  "title": "Circle equations and properties",
+  "area": "PSM1.1",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "0bf0081b-3b6b-470d-86d8-5908acde31a7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "42ea8aee-33eb-4533-8d48-8248bb382ef5",
@@ -5166,6 +6118,23 @@
   "sort_order": 16,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "43192c1a-8aaa-40e7-8f5e-630eb6095998",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.1.4",
+  "title": "Double-slit interference",
+  "area": "4.4.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "4345136a-afd0-428a-ba9d-dcb5f0763f77",
@@ -5253,6 +6222,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.1.3",
+  "title": "Electric potential",
+  "area": "5.2.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
   "id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a",
   "board": "CAIE",
   "spec_code": "9709",
@@ -5285,6 +6271,23 @@
   "sort_order": 158,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "4472a374-d53a-415c-b3c0-b9c6c8cb3e39",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.2.2",
+  "title": "Estimators and bias, including the central limit theorem",
+  "area": "S2.2",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "d274bd8b-4c4e-4976-9e17-4b570c0a1631",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "44803973-de3b-48d2-86b7-90a4418fe2b2",
@@ -5387,6 +6390,23 @@
   "sort_order": 5,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "461cf768-1017-42b5-a50a-b9d1226a6d6a",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.4.1",
+  "title": "Straight-line graphs and gradients",
+  "area": "P1.4",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "c0f9eaa1-8b56-4551-a689-10d00f5d9f91",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "4696ccdd-efdd-49e5-be63-e1cd5a6f1b83",
@@ -5557,6 +6577,23 @@
   "sort_order": 36,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "4967ba79-35b3-45a3-bd24-29b823f3fd5d",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.1.3",
+  "title": "Total internal reflection",
+  "area": "4.4.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "49cacdc3-67ba-4f80-9983-577503949d5a",
@@ -5814,6 +6851,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "4e315009-cddd-4eb4-bcde-360584266162",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.4",
+  "title": "Electrical power",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "4e5a6df9-d804-4cfd-8e8f-9f8fab45144f",
   "board": "CAIE",
   "spec_code": "9702",
@@ -5846,6 +6900,23 @@
   "sort_order": 16,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "4efb2b72-06a0-47ff-a5cd-1a3b581fed8e",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.1.1.3",
+  "title": "Orbits",
+  "area": "5.1.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
  },
  {
   "id": "4fd2e367-d4a1-4648-afcf-9cb1e46751d9",
@@ -6001,6 +7072,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "5259f9dc-9393-4dd0-b037-455687c578da",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.1.1",
+  "title": "Nucleon number, proton number and isotopes",
+  "area": "5.3.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "5284cf61-61a0-4853-9822-f358cf5d1c22",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -6152,6 +7240,23 @@
   "sort_order": 20,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "53b7899d-0a6e-4a9f-b482-1018777d6487",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.11.2",
+  "title": "Simpson's rule",
+  "area": "P2.11",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5a794d73-bb24-4ab6-8253-c501c67d5733",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "53d2b379-9ad3-4f6e-b6c2-a6e65411bcc8",
@@ -6358,6 +7463,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "574c04f4-76f8-4f39-85be-8c8cd34555ff",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.4.3",
+  "title": "Medical imaging using ionising radiation",
+  "area": "4.1.4",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "5771a2bf-839f-41cd-bbc1-04090bb3ee43",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -6390,6 +7512,23 @@
   "sort_order": 198,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "57fee8ec-5858-4bd6-80ec-7be77cb28d1f",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.6",
+  "title": "Kirchhoff's laws",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 6,
+  "created_at": "2026-11-03 07:14:19.312029+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "582b3967-59c5-4f62-b511-f4e14b3d3e7d",
@@ -6696,6 +7835,23 @@
   "sort_order": 7,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "5b739efa-1859-4cc4-a266-1acab4fe51ab",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.6.1",
+  "title": "Basic indefinite integration",
+  "area": "P1.6",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "e942d7de-2f21-4923-be77-970b7497a59f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "5b766209-c703-47cc-b14e-aabe45ea95f6",
@@ -7055,6 +8211,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "607b6c4c-4d82-4c36-8460-63efca3dac8c",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.1.5",
+  "title": "Combinations of independent Poisson and normal random variables",
+  "area": "S2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "607c0e09-1a27-44c6-8c02-a300ccd7fb6d",
   "board": "CAIE",
   "spec_code": "0620",
@@ -7121,6 +8294,23 @@
   "sort_order": 14,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "60e5a4b8-f5a2-4a25-8b33-86a01ad51eb6",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.10.2",
+  "title": "Iteration, including staircase and cobweb diagrams and convergence/error",
+  "area": "P2.10",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "a0c49ed9-6228-4d0f-972f-39b3512fe615",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "6102c25d-e40d-4644-85e1-c9e6231d0f37",
@@ -7208,6 +8398,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "61c0ed99-8d6f-44fe-a772-c0fba0735997",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.7.2",
+  "title": "Kinematics graphs",
+  "area": "PSM1.7",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "61f3e77b-863c-4276-b39d-0b4da7489bb4",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -7240,6 +8447,23 @@
   "sort_order": 42,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "6273c2d9-c12b-4b77-947f-0a8ca8d1c2f6",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.2.2",
+  "title": "Radian measure, arc length and sector area",
+  "area": "PSM1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "6286dc20-661b-4c10-928a-ac9876cf79a2",
@@ -7308,6 +8532,23 @@
   "sort_order": 1,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "63130ccf-bfe6-4a19-918b-b112404a4683",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.6.2",
+  "title": "Definite integration",
+  "area": "P1.6",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "e942d7de-2f21-4923-be77-970b7497a59f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "63257b09-e733-4e03-b61c-598c9a90d285",
@@ -7684,6 +8925,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "6909e88e-67f1-4c15-afbb-4be416bba7e4",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.1.3",
+  "title": "Exponential distribution",
+  "area": "S2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "699238d5-29dc-4dd0-aa46-ca500f88f209",
   "board": "CAIE",
   "spec_code": "0620",
@@ -7767,6 +9025,23 @@
   "sort_order": 179,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "6b15d2ec-019f-4313-ae74-3a29a97571c2",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.6.1",
+  "title": "Reciprocal and inverse trigonometric functions",
+  "area": "P2.6",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "6b6ae221-7cb4-43a1-b9c4-efd735fed533",
@@ -8007,6 +9282,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "70a7608f-217a-4e4a-ae55-b0e3b48760e6",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.3.1",
+  "title": "Elasticity",
+  "area": "4.1.3",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "70dce5b1-bf19-47f5-8258-af7e16045242",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -8075,6 +9367,40 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "713ae063-85be-449c-9aed-2502d15cee76",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.5.2",
+  "title": "Tangents and normals",
+  "area": "P1.5",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "71b99b5c-00ff-4545-80ce-1e8225015414",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.1.2",
+  "title": "Specific charge",
+  "area": "5.3.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "71e9380b-7f61-46cf-b6ef-1c7e16ba11b0",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -8090,6 +9416,23 @@
   "sort_order": 1,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "725d397b-f16d-4897-8535-1b2c93914019",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.7.2",
+  "title": "Exponential growth and decay",
+  "area": "P2.7",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b963cbab-1e8f-4742-b1ca-a604e9f42582",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "7279a426-9bc5-48f0-8c9e-7dcdd86b02ec",
@@ -8362,6 +9705,23 @@
   "sort_order": 263,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "767178a0-8e15-4cf3-93d1-042912cfbbde",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.2.2",
+  "title": "Projectiles",
+  "area": "M2.2",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "3e7d3c8d-2331-4ccd-8550-9a2ebc146eae",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "76c95a47-0918-480b-9d94-07ccd2c30e59",
@@ -8721,6 +10081,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "7a8d7b53-88af-4f63-8354-4abb544be84b",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.1.4",
+  "title": "Polynomial division and the factor theorem, including the remainder theorem",
+  "area": "P1.1",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "7aa90238-b7c8-41cd-80e2-556eddb6f941",
   "board": "OxfordAQA",
   "spec_code": "9203",
@@ -9061,6 +10438,40 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "7e0db55e-722a-4cb5-b537-a2422cd3ab40",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.1",
+  "title": "Electric current and charge",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
+  "id": "7e487d2a-8b10-4715-a1e9-b990136c04b5",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.9.2",
+  "title": "Integration by substitution",
+  "area": "P2.9",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "7e526525-08ca-423f-92c2-3bf3158a24c3",
   "board": "OxfordAQA",
   "spec_code": "9260",
@@ -9248,6 +10659,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.2.4",
+  "title": "Operational amplifiers",
+  "area": "5.2.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "815fb360-c123-4b2e-afd6-fc489ca44cf2",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -9299,6 +10727,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "81d8b36a-eadc-4b1d-ae44-87af7b82feec",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.3",
+  "title": "E.M.F. and p.d.",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "81f594da-cb49-4371-b91a-870728184b07",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -9348,6 +10793,23 @@
   "sort_order": 28,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "825de8ef-6ea1-4bb6-b099-cc467db1eb39",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.2.1",
+  "title": "Variable acceleration, using calculus in one, two or three dimensions",
+  "area": "M2.2",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "3e7d3c8d-2331-4ccd-8550-9a2ebc146eae",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "826dda55-350b-41a4-a1cc-d0c812b902c8",
@@ -9501,6 +10963,23 @@
   "sort_order": 9,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "84cca657-86e1-40f4-8ba7-a5791d010ed1",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.5.3",
+  "title": "Stationary points, optimisation and second derivatives",
+  "area": "P1.5",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "84d80878-9b81-4f6f-b1f8-6eae9fc29515",
@@ -9690,6 +11169,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "861cb214-0f32-4bd0-9f8b-ee1ac253a565",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.2.2",
+  "title": "Quarks and leptons",
+  "area": "5.3.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "867ce6e9-2bef-439c-9e88-01ac25300e15",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -9860,6 +11356,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "8863a51a-642b-4804-912a-4aff8ddb5d7b",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.8.1",
+  "title": "Product, quotient and chain rules",
+  "area": "P2.8",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "8869c786-4ec6-4754-8f42-18320a5ac476",
   "board": "CAIE",
   "spec_code": "9618",
@@ -9875,6 +11388,23 @@
   "sort_order": 24,
   "created_at": "2026-10-09 16:49:54.823404+00",
   "updated_at": "2026-10-20 04:48:13.341831+00"
+ },
+ {
+  "id": "88b4ffd3-9058-442a-aec1-bc8dfa28bb4a",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.3.1",
+  "title": "Exponential functions, y = a^x",
+  "area": "PSM1.3",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "240b6c60-1585-4461-afa9-1d9e09a772de",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "8907f67e-9b77-48fd-8d21-659d080d7500",
@@ -9943,6 +11473,23 @@
   "sort_order": 33,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "8a11d58d-2a92-4058-858f-4f121e386086",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.1.2",
+  "title": "Tangents and normals to circles",
+  "area": "PSM1.1",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "0bf0081b-3b6b-470d-86d8-5908acde31a7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "8a290027-e463-4de7-8b82-9e0a45c800f8",
@@ -10045,6 +11592,23 @@
   "sort_order": 105,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "8b3377b6-7b16-4ddd-bf3b-ef2e92e07213",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.2.3",
+  "title": "Alternating currents",
+  "area": "5.2.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "8b9d2c53-44ee-4811-a6ab-91ffe5f2db52",
@@ -10557,6 +12121,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "91987a00-627f-4790-9a77-d0112975fcf7",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.7.1",
+  "title": "The trapezium rule",
+  "area": "P1.7",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6d49c5c7-a98b-4a93-8c18-aefbf5006753",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "91ef1a8d-d421-4a1e-ab9a-b76d2f8d3343",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -10642,6 +12223,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "926677cc-555f-48f8-ae7e-5e3417870400",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.3.3",
+  "title": "Exponential equations",
+  "area": "PSM1.3",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "240b6c60-1585-4461-afa9-1d9e09a772de",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "92a0c404-784f-4ce3-92e7-61fa384f1f83",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -10710,6 +12308,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "934caaa2-30f4-4a81-923d-c32efbe0d86a",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.3.1",
+  "title": "Algebraic fractions",
+  "area": "P2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "93fc3e0f-c0be-42cb-ad15-78a3201f58d1",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -10776,6 +12391,23 @@
   "sort_order": 209,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "948ef64d-5e75-425a-a533-8ebcdbe7b07b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.1.4",
+  "title": "Capacitance",
+  "area": "5.2.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
  },
  {
   "id": "950992fd-be38-4a9d-a543-ec3d5da3aac9",
@@ -10861,6 +12493,23 @@
   "sort_order": 1,
   "created_at": "2026-10-09 16:49:54.823404+00",
   "updated_at": "2026-10-20 04:48:13.341831+00"
+ },
+ {
+  "id": "95eab996-a60e-4aa6-9c6c-dcb0083331dc",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.7.4",
+  "title": "Motion in a straight line with variable acceleration, including calculus",
+  "area": "PSM1.7",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "961ae69a-0b86-4102-9b2f-c4dbed518c3b",
@@ -10980,6 +12629,23 @@
   "sort_order": 1,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "98010d73-7f8a-4be1-83f8-7ceca5be8d65",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.1.1",
+  "title": "Kinematics",
+  "area": "4.1.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "981fcd24-b7ae-4680-aba1-e57712db245d",
@@ -11152,6 +12818,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "9ad67f07-d140-4da2-a075-64009f36fed7",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.4.1",
+  "title": "Moments and equilibrium",
+  "area": "M2.4",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "bf7b67d9-fd87-4e75-9db8-475a4ac11816",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "9aea37cf-a43d-4e82-bd54-9c9b8b759825",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -11167,6 +12850,23 @@
   "sort_order": 4,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "9b035eb5-16f7-42df-b40e-3eb3b64c15e2",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.3.3",
+  "title": "Poisson hypothesis tests",
+  "area": "S2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "60c5a869-5b69-42ef-b0ef-f4cbb5bf4787",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "9b0fdc78-97e1-4e13-96a5-aa8082f5faf8",
@@ -11271,6 +12971,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "9c31c1b0-e9d8-4c0e-a46f-73055fb544d0",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.4.1",
+  "title": "Binomial expansion for fractional and negative indices",
+  "area": "P2.4",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "e1c539aa-21e2-4dc4-86b8-18df470636f6",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "9c461139-72b8-4ad6-abb5-29e3afa98db6",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11337,6 +13054,23 @@
   "sort_order": 112,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "9cf4309a-70b0-4dd8-92f9-207c7f095b59",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.1.5",
+  "title": "Internal resistance",
+  "area": "4.2.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:14:19.312029+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "9d2a6393-de13-4c1b-841b-a0754cd058b3",
@@ -11458,6 +13192,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "9e23afb6-4824-402b-a0d0-c6c0df00e95d",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.6.3",
+  "title": "Compound and double-angle formulae",
+  "area": "P2.6",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "9e24e8c9-cf00-44ff-ad0d-42034efa9cfe",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11541,6 +13292,23 @@
   "sort_order": 168,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "9f5d5415-d335-4674-8fd2-60d6f3ffe957",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.4.2",
+  "title": "Parallel and perpendicular lines",
+  "area": "P1.4",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "c0f9eaa1-8b56-4551-a689-10d00f5d9f91",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "9f79309f-94e9-4460-9e54-cbc962a8a18f",
@@ -11679,6 +13447,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "a121bc8d-1cb9-4c88-aa9e-1400dc9fe898",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.1.2",
+  "title": "Ladder on a wall",
+  "area": "4.1.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "a152d57f-bba8-4ee3-94b8-5cef8b39a712",
   "board": "CAIE",
   "spec_code": "0610",
@@ -11781,6 +13566,40 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "a35dc51c-1383-452f-b5a5-ed70f3b877a0",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.1.4",
+  "title": "Newton's laws of motion",
+  "area": "4.1.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
+  "id": "a36ffa00-2a05-41c8-9d4c-618a85efe64f",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.1.1",
+  "title": "Poisson distribution",
+  "area": "S2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "a3ab9d95-8f1b-47b9-8ad8-ac34c43f99de",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11796,6 +13615,23 @@
   "sort_order": 305,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "a44e214c-e9a9-4c70-81d1-5f0b7ad62093",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.8.3",
+  "title": "Recurrence relations",
+  "area": "P1.8",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "a496b876-a477-41cb-b5af-590c08485f32",
@@ -12138,6 +13974,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "a7688d57-0d39-4765-a0fe-705dd27c6e50",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.3.2.1",
+  "title": "Ultrasound",
+  "area": "4.3.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "a777ddd1-2633-4208-94cc-b5207c3f754b",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -12187,6 +14040,57 @@
   "sort_order": 8,
   "created_at": "2026-11-01 04:13:48.780575+00",
   "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "a7f3f55f-630b-48de-ac11-2cf43fa181db",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.1.3",
+  "title": "Transformations of graphs, including combined transformations",
+  "area": "P2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "a8b7ead9-c89f-48a5-aed6-44fb31f2efb9",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.1.3",
+  "title": "Stable and unstable nuclei",
+  "area": "5.3.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
+  "id": "a8c14b1a-3768-4fc6-b62d-f374dafaf24c",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.2.1",
+  "title": "Sampling distributions",
+  "area": "S2.2",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "d274bd8b-4c4e-4976-9e17-4b570c0a1631",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "a8c8e25d-efac-410b-9941-b4773759f8be",
@@ -12359,6 +14263,23 @@
   "updated_at": "2026-10-21 09:08:28.88725+00"
  },
  {
+  "id": "aaaed056-dd4b-4d4a-919b-da8bd8826bc2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.2.1",
+  "title": "Work, energy and power",
+  "area": "4.1.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "aadb00a7-8ea7-487e-8b84-e1f28d414f15",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -12444,6 +14365,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "abb0508a-8172-495f-ab96-3568ba0c3049",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.8.4",
+  "title": "Binomial expansion for a positive integer index",
+  "area": "P1.8",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "abb36afc-231f-432b-a1f6-9a2b8e6f5e86",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -12510,6 +14448,23 @@
   "sort_order": 27,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "ac617ad8-39ee-4c00-8f3f-17d55bdee8d1",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.4.2",
+  "title": "Independent and conditional probability",
+  "area": "PSM1.4",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "5ea58643-2840-422c-ba80-fc7ec00a5876",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "ac72dbe3-a223-44dd-8cc4-3d9ca6650e3e",
@@ -12886,6 +14841,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "b0b8e068-b6de-4f55-9ab5-2a5acc64a4ac",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.1.1",
+  "title": "Indices and surds",
+  "area": "P1.1",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "b0ebd20f-1d9b-47e7-9ae5-d1db464f0137",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -12988,6 +14960,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "b1a71f68-ff96-4ba7-b48a-be7833a5d030",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.4.1",
+  "title": "Type I and type II errors",
+  "area": "S2.4",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "cee08c19-0c9b-4daf-8687-04793e86e5cf",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "b1e253e3-6e7c-4e53-b439-8f40cd6feefe",
   "board": "CAIE",
   "spec_code": "0620",
@@ -13022,6 +15011,40 @@
   "updated_at": "2026-10-30 19:08:19.066404+00"
  },
  {
+  "id": "b29c425b-17f0-4063-8b18-f9d18572435e",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.2.4",
+  "title": "Conservation of energy",
+  "area": "4.1.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
+  "id": "b2e5b7c0-62e5-4310-8cee-b6d4a34b4912",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.2.3",
+  "title": "Polynomial equations",
+  "area": "P1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "b3174c8c-7996-445d-89c4-56e8c3293820",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -13054,6 +15077,23 @@
   "sort_order": 161,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "b362c2d0-a018-4b56-a8d8-e15e4e743f9e",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.5.1",
+  "title": "Parametric equations",
+  "area": "P2.5",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "8979d094-7614-4975-af24-ac5af93146aa",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "b3708433-826d-4c70-b387-a68a0c68989e",
@@ -13141,6 +15181,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "b3edd146-6f43-421d-aff5-18e4f96d4611",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.2.4",
+  "title": "Linear and quadratic inequalities",
+  "area": "P1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "b4995dba-250f-4df2-bde6-852233c3aa3e",
   "board": "CAIE",
   "spec_code": "0610",
@@ -13156,6 +15213,23 @@
   "sort_order": 47,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "b4b59ef2-813d-4de6-b386-ff429b9c52cb",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.7.1",
+  "title": "Exponential functions, including e^x and ln x",
+  "area": "P2.7",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b963cbab-1e8f-4742-b1ca-a604e9f42582",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "b52fcddc-26a9-4fe3-a56a-14f4c13c7a15",
@@ -13377,6 +15451,23 @@
   "sort_order": 22,
   "created_at": "2026-10-09 16:49:56.607355+00",
   "updated_at": "2026-10-09 20:19:02.282153+00"
+ },
+ {
+  "id": "b8373777-14d0-4235-9b0f-670befab0f43",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.3.2",
+  "title": "Friction, including limiting friction and equilibrium",
+  "area": "M2.3",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "2b13a089-f76f-4c35-8d52-aa3971a85103",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "b851a739-b62a-4552-8484-7c67be906fd6",
@@ -13787,6 +15878,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "bcdef9de-8a54-423b-a448-074d78e4aa53",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.8.3",
+  "title": "Parametric differentiation",
+  "area": "P2.8",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "bcf238bb-234d-40b8-935b-eea90c40a71a",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -13889,6 +15997,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "be720601-a5c1-4430-8fbe-c3c26a7cb3b5",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.9.3",
+  "title": "Integration by parts",
+  "area": "P2.9",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "beb19568-9966-423b-8f0f-c53a75e194bc",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -13938,6 +16063,23 @@
   "sort_order": 281,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "bfa82db9-135a-4a95-8696-66de75a32b8e",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.1.4",
+  "title": "Photons",
+  "area": "5.3.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "bfe5c373-2ab3-4887-a7b8-93025ef9f14f",
@@ -14025,6 +16167,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "c15a3b8d-d7ed-4ac6-be75-9b0754b4f5c0",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.9.4",
+  "title": "Integration using partial fractions",
+  "area": "P2.9",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "c1874332-76fd-47f8-843a-75e447384c8a",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -14093,6 +16252,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "c29af8b2-934e-4914-8ef1-32df997301b8",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.1.4",
+  "title": "Modulus graphs",
+  "area": "P2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "c29cf3dd-5695-4efd-b901-d720779feb52",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -14108,6 +16284,23 @@
   "sort_order": 96,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "c2bccf91-de9f-44b3-84ca-5d24226d5400",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.3.1.1",
+  "title": "Elastic and plastic deformation",
+  "area": "4.3.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "c2dad30a-b04b-45da-b44c-496619511cd1",
@@ -14159,6 +16352,23 @@
   "sort_order": 22,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "c2eda3d3-d8dc-4b4a-b984-04e755603f18",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.3.2.4",
+  "title": "Magnetic resonance imaging",
+  "area": "4.3.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
  },
  {
   "id": "c3061080-a1b8-469c-a7ca-3cf8b1979fcd",
@@ -14229,6 +16439,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "c38afeab-f412-4f05-a272-1e75e39a8937",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.3.2.3",
+  "title": "Ultrasound",
+  "area": "4.3.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
   "id": "c3dc3b5c-764d-47b8-bf62-a05f00ec8e3d",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -14263,6 +16490,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "c4be7444-d201-44a7-b6f9-3b7a25889374",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.1.2",
+  "title": "Electric potential",
+  "area": "5.2.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "c4d01cca-a134-4f83-8292-a2c5fdd2e495",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -14278,6 +16522,23 @@
   "sort_order": 205,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "c5326ce1-6e24-4048-a393-053d1cda89b4",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.6.5",
+  "title": "Trigonometric equations",
+  "area": "P2.6",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "c53edd88-6d34-4602-9c0a-5e6908753d65",
@@ -14382,6 +16643,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "c62ab963-bc7d-4eb4-89ef-ef9c587074c1",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.4.1",
+  "title": "Basic probability, including tree diagrams",
+  "area": "PSM1.4",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "5ea58643-2840-422c-ba80-fc7ec00a5876",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "c689fc42-6c18-4778-8e1c-35bce2f66f69",
   "board": "OxfordAQA",
   "spec_code": "9202",
@@ -14397,6 +16675,23 @@
   "sort_order": 2,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "c69f36a5-0757-42f2-8378-40248105bd75",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.5.3",
+  "title": "Uniform circular motion",
+  "area": "M2.5",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b58c5b8d-9bd3-4a0a-9982-80d75663faef",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "c6af52a5-3f5b-4649-96fd-28ee5f3714ec",
@@ -14875,6 +17170,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "ccce7246-1ea2-4610-b465-0b1d60245188",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.9.6",
+  "title": "Volumes of revolution about the x- or y-axis",
+  "area": "P2.9",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 6,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc",
   "board": "CAIE",
   "spec_code": "0478",
@@ -14992,6 +17304,40 @@
   "sort_order": 130,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "cf25e72b-bd95-472a-a7a2-087a901fc01b",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.5.1",
+  "title": "Work, kinetic and potential energy, conservation of energy",
+  "area": "M2.5",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b58c5b8d-9bd3-4a0a-9982-80d75663faef",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "cf3da1b4-f9c1-439c-89f6-796eb686163a",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.2.1",
+  "title": "The photoelectric effect",
+  "area": "4.4.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "cf5a3eef-f385-4037-bdb8-dd6c672f0856",
@@ -15436,6 +17782,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "d472c251-8327-4196-b981-149bed775650",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.5.1",
+  "title": "Basic differentiation",
+  "area": "P1.5",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "d48f5e83-2535-42a2-933b-d97e6f17c935",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -15691,6 +18054,23 @@
   "updated_at": "2026-10-30 12:38:15.353967+00"
  },
  {
+  "id": "d6c8d85d-6e13-4008-9d57-d9abf68ae108",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.5.2",
+  "title": "Power",
+  "area": "M2.5",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "b58c5b8d-9bd3-4a0a-9982-80d75663faef",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "d721dc88-719c-46d5-9769-4b3f19481d97",
   "board": "CAIE",
   "spec_code": "0580",
@@ -15842,6 +18222,23 @@
   "sort_order": 148,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "d845501b-0d5b-4dac-ac01-7e56c672771c",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.1.1",
+  "title": "Waves",
+  "area": "4.4.1",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "d8887a0c-25d0-4ce4-bd9b-79492c5143f2",
@@ -16099,6 +18496,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "db058260-1055-4b55-b19b-52816914720f",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.9.5",
+  "title": "Differential equations (separable)",
+  "area": "P2.9",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "db35ef45-8f36-4141-bbe5-00fcdd562782",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -16252,6 +18666,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "dc87c8d8-c3e0-4800-a349-1c58cbfa3af4",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.6.1",
+  "title": "Units and modelling",
+  "area": "PSM1.6",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "1abfa1ab-7632-44d2-9e2e-7c1e04e25317",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "dca96142-d3c7-436f-99c5-8edb05baab74",
   "board": "CAIE",
   "spec_code": "9618",
@@ -16388,6 +18819,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "de1fc606-3ffd-46ac-b509-c55008eda05f",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.2.3",
+  "title": "Energy levels and emission spectra",
+  "area": "4.4.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
   "id": "de3570a1-242e-4b43-854d-c97bd84e5e91",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -16456,6 +18904,23 @@
   "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
+  "id": "def1fea3-4908-4615-8ffe-1895c6f037e4",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.2.2",
+  "title": "Resistivity",
+  "area": "4.2.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "df0bac04-1403-4a43-9845-12ae6710adbd",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -16471,6 +18936,23 @@
   "sort_order": 146,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "df1a560a-f729-4217-aeb4-0399f9fb9ffe",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.6.3",
+  "title": "Areas under curves",
+  "area": "P1.6",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "e942d7de-2f21-4923-be77-970b7497a59f",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "df201d6e-5d81-4f28-98e2-e463528807df",
@@ -16762,6 +19244,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "e28cc4df-4ee4-4d82-83ec-5cfedfc090ae",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.3.1",
+  "title": "Transformations of graphs",
+  "area": "P1.3",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "e35b5294-1b63-4ef0-befa-a2d98f3b167b",
   "board": "CAIE",
   "spec_code": "0620",
@@ -16898,6 +19397,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "e4146fb0-5124-4e30-8f1d-a87466baf158",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.5.1.1",
+  "title": "Scalars and vectors, units and modelling, including resolving",
+  "area": "M2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "ecffcbc2-903b-4d94-b049-faa37d5fca59",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "e42163e1-5a44-474a-8958-d289f12dc5c8",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -16913,6 +19429,23 @@
   "sort_order": 256,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "e4599c0a-040c-47d4-b508-c4eb6ffe353f",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.3.2",
+  "title": "Deformation of solids",
+  "area": "4.1.3",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "e4e19ee1-248f-459c-9559-66069f82727c",
@@ -16983,6 +19516,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "e59e39f6-44f1-492c-896f-26efae5cdcb4",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.1.1.2",
+  "title": "Gravitational fields",
+  "area": "5.1.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
+ },
+ {
   "id": "e5c2b7a2-47d5-4f43-bcf2-570504bfc1fd",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -16998,6 +19548,23 @@
   "sort_order": 149,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "e5c49ead-900e-43c8-a179-850f687ea0b5",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.8.1",
+  "title": "Arithmetic sequences and series",
+  "area": "P1.8",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "e60fe70f-1ce0-48cc-91db-7c409f102570",
@@ -17066,6 +19633,40 @@
   "sort_order": 171,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "e72e93c8-ea10-42f9-a71b-dfce07ef19ac",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.2.2.1",
+  "title": "Comparing p.d. and e.m.f.",
+  "area": "4.2.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
+  "id": "e75303b0-9601-4109-a5aa-f4adcb3afe37",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.12.2",
+  "title": "Vector geometry, including vector equations of lines and skew lines",
+  "area": "P2.12",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "142edce8-6f28-4c4b-a0cb-a36ec7979ad7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "e781b09a-ba14-446c-9951-a98d038eee07",
@@ -17289,6 +19890,23 @@
   "updated_at": "2026-10-09 20:19:02.282153+00"
  },
  {
+  "id": "e9c7b132-0ba0-46c5-a926-91584762f410",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.4.1.4",
+  "title": "Normal distribution",
+  "area": "S2.1",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "e9d39379-63c8-4462-a1ea-a80f1892a06d",
   "board": "CAIE",
   "spec_code": "9702",
@@ -17338,6 +19956,23 @@
   "sort_order": 136,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "eabbfe57-ee21-4476-b833-4a1021f21160",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.1.1",
+  "title": "Electric fields",
+  "area": "5.2.1",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "eacc644b-9133-4e3c-b40a-125bd1e3c8d7",
@@ -17442,6 +20077,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "eb9c8ebf-2845-4e6f-8774-bc7de247fd9b",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.4.2.2",
+  "title": "Photon momentum",
+  "area": "4.4.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "ebb31131-aef7-4992-8bc5-a48c987aa2b6",
   "board": "CAIE",
   "spec_code": "0580",
@@ -17474,6 +20126,23 @@
   "sort_order": 15,
   "created_at": "2026-10-09 16:49:56.607355+00",
   "updated_at": "2026-10-09 20:19:02.282153+00"
+ },
+ {
+  "id": "ebf55578-e407-4c5f-80a0-af8f3fe16d98",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.2.2.1",
+  "title": "Magnetic fields",
+  "area": "5.2.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "ec29b58d-a0d6-49f3-b4c4-7606659c844c",
@@ -17697,6 +20366,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "eececcf2-691f-456d-9088-9248ed557933",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.10.1",
+  "title": "Sign-change method",
+  "area": "P2.10",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "a0c49ed9-6228-4d0f-972f-39b3512fe615",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "ef4a2196-b0a2-46df-a503-7646cab48e5b",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -17712,6 +20398,23 @@
   "sort_order": 130,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "ef4abd45-d003-459d-9243-a9ae8cc122c2",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.1.2.2",
+  "title": "Kinetic and potential energy",
+  "area": "4.1.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 06:12:38.063587+00"
  },
  {
   "id": "ef4cdb33-58c6-4515-8589-663538991f47",
@@ -17797,6 +20500,23 @@
   "sort_order": 1,
   "created_at": "2026-10-30 19:08:20.174536+00",
   "updated_at": "2026-10-30 19:08:20.174536+00"
+ },
+ {
+  "id": "f1937b60-45a6-4657-9a97-a38e1e0b1256",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "A2",
+  "code": "3.3.6.2",
+  "title": "Trigonometric identities",
+  "area": "P2.6",
+  "tier": "both",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "f205a906-2a53-49fc-8dca-710669f8007a",
@@ -18003,6 +20723,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "f513bc8d-8d61-4363-b9a5-ffb2d499196b",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.5.2",
+  "title": "Binomial distribution, including Bernoulli trials",
+  "area": "PSM1.5",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "f519bb32-44f6-44c4-8051-bff7db31e88c",
   "board": "CAIE",
   "spec_code": "0478",
@@ -18139,6 +20876,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "f6404853-eb72-4100-b5d0-5f533fa2eff9",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.1.2.3",
+  "title": "Damping",
+  "area": "5.1.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "f641af0b-74a3-4e0a-b663-6012377267d2",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -18154,6 +20908,23 @@
   "sort_order": 159,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "f7294d6b-d63c-4984-9e0d-7c86b6f279c2",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.1.3",
+  "title": "Quadratics and completing the square",
+  "area": "P1.1",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "f74f2e35-9d5a-44dd-bec2-73c1db230bc6",
@@ -18292,6 +21063,23 @@
   "updated_at": "2026-10-21 09:08:28.88725+00"
  },
  {
+  "id": "f898c889-265b-4122-bb7a-7b810e3cc6e3",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.8.2",
+  "title": "Friction, including dynamic friction, F = μR",
+  "area": "PSM1.8",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "f035b486-16e9-4cac-be37-6ef604182aa4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "f8b1da55-f443-4e10-afd4-e422d9617b76",
   "board": "OxfordAQA",
   "spec_code": "9202",
@@ -18426,6 +21214,40 @@
   "sort_order": 62,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "fa7ac618-eb3e-4bc2-bd69-9361b91dfcb2",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.2.1",
+  "title": "Sine and cosine rules, including the area formula",
+  "area": "PSM1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "fa8a6142-e0d0-423b-bf91-60da6e7bb7cb",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.2.7.3",
+  "title": "Vertical motion under gravity",
+  "area": "PSM1.7",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "fa8b5e42-52e3-450f-b7d2-1bc4fd5bac75",
@@ -18632,6 +21454,23 @@
   "updated_at": "2026-10-21 09:08:28.88725+00"
  },
  {
+  "id": "fcaa116f-cfba-462a-9a1e-e6190623b4f2",
+  "board": "OxfordAQA",
+  "spec_code": "9660",
+  "level": "AS",
+  "code": "3.1.2.2",
+  "title": "Simultaneous equations",
+  "area": "P1.2",
+  "tier": "both",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "fcb327ef-0bbd-410f-853b-12fe13cdfd3a",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -18647,6 +21486,23 @@
   "sort_order": 38,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "fcd43dcd-7d28-4a8e-b0fc-e4508c8f4420",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "AS",
+  "code": "4.3.2.2",
+  "title": "Medical imaging using non-ionising radiation",
+  "area": "4.3.2",
+  "tier": "both",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "fcd48124-8f06-445c-856e-b6eed1b9b908",
@@ -18851,6 +21707,23 @@
   "sort_order": 1,
   "created_at": "2026-10-09 20:17:50.437744+00",
   "updated_at": "2026-10-09 20:18:55.083222+00"
+ },
+ {
+  "id": "ff5695f5-2e3a-4b6a-8d6b-5aa4e3fb8d90",
+  "board": "OxfordAQA",
+  "spec_code": "9610",
+  "level": "A2",
+  "code": "5.3.2.4",
+  "title": "Conservation laws",
+  "area": "5.3.2",
+  "tier": "both",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
+  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:14:19.312029+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "ffb93950-ebea-4056-8936-dced68b50ea7",

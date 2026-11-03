@@ -110,6 +110,16 @@
   "updated_at": "2026-10-22 07:07:46.163354+00"
  },
  {
+  "id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "subject_id": "03288517-f973-42dc-9b5f-6023962f4b8d",
+  "level": "AS",
+  "description": "OxfordAQA International AS Physics (9610)",
+  "is_active": false,
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
+ },
+ {
   "id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
   "subject_id": "48937e9d-30b1-43c6-92f5-b43765690b35",
   "level": "AS",
@@ -170,6 +180,16 @@
   "updated_at": "2026-10-22 07:07:46.163354+00"
  },
  {
+  "id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "subject_id": "92dbedb5-8a59-4e22-9d6f-172de3366c72",
+  "level": "A2",
+  "description": "OxfordAQA International A2 Mathematics (9660)",
+  "is_active": false,
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
   "id": "b8100a48-b4f7-414b-a796-528259b28a84",
   "subject_id": "84501ceb-494b-4c08-b999-3daba11b9c4e",
   "level": "OL",
@@ -178,6 +198,16 @@
   "sort_order": 1,
   "created_at": "2026-08-22 11:25:30.590181+00",
   "updated_at": "2026-08-22 11:25:30.590181+00"
+ },
+ {
+  "id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "subject_id": "03288517-f973-42dc-9b5f-6023962f4b8d",
+  "level": "A2",
+  "description": "OxfordAQA International A2 Physics (9610)",
+  "is_active": false,
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00"
  },
  {
   "id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
@@ -208,6 +238,16 @@
   "sort_order": 1,
   "created_at": "2026-10-21 05:43:57.755532+00",
   "updated_at": "2026-10-21 05:43:57.755532+00"
+ },
+ {
+  "id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "subject_id": "92dbedb5-8a59-4e22-9d6f-172de3366c72",
+  "level": "AS",
+  "description": "OxfordAQA International AS Mathematics (9660)",
+  "is_active": false,
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
   "id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
