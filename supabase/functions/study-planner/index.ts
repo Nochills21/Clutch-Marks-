@@ -73,11 +73,44 @@ export async function handler(req: Request): Promise<Response> {
       }
     }
 
-    // Approval gate: pending accounts cannot consume AI credits
+    // The approval gate this comment used to describe is gone: accounts have been
+    // auto-approved since 2026-10-20, and signup is not domain-restricted, so this
+    // function was reaching a paid model for any account anyone cared to create —
+    // the one place in the app where a loop of free signups turns into real money.
+    // The plan itself is a free feature (it is not in the paid list), so this is a
+    // throttle and not a paywall: ten an hour is above any revision session and
+    // far below what a loop burns. Like the marker it fails closed with its own
+    // message — a 503, never the upgrade card, because a plan does not cost money
+    // to the student and being told to pay for it would be wrong.
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+    const { data: limitRows, error: limitError } = await admin.rpc("consume_rate_limit", {
+      _bucket: "study_planner",
+      _subject: user.id,
+      _limit: 10,
+      _window_seconds: 3600,
+    });
+    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
+    if (limitError) {
+      console.error("study-planner: rate limit check failed:", limitError.message);
+      return new Response(
+        JSON.stringify({ error: "The study planner is temporarily unavailable. Please try again shortly." }),
+        { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+    if (limit && limit.allowed === false) {
+      const minutes = Math.max(1, Math.ceil((limit.retry_after ?? 60) / 60));
+      return new Response(
+        JSON.stringify({
+          error: `You have generated your plans for this hour. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+          code: "rate_limited",
+          retry_after: limit.retry_after ?? 60,
+        }),
+        { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
     const body = await req.json();
     const clamp = (v: unknown, max = 2000) => typeof v === "string" ? v.slice(0, max) : "";
     const quizPerformance = clamp(body.quizPerformance);

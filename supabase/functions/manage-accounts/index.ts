@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
     const likeLiteral = (value: string) => value.replace(/([\\%_])/g, "\\$1");
 
     // ── Password policy ──
-    // GoTrue enforces the global minimum length (6). Everything stronger than
+    // GoTrue enforces the global minimum length (10). Everything stronger than
     // that is enforced here so it can differ per role: admins must use 12+
     // characters with full character variety; every new/changed password is
     // additionally screened against known breaches (HaveIBeenPwned,
@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
       }
     };
     const passwordPolicyError = async (password: unknown, role: "admin" | "other"): Promise<string | null> => {
-      const min = role === "admin" ? 12 : 8;
+      const min = role === "admin" ? 12 : 10;
       if (typeof password !== "string" || password.length < min) {
         return role === "admin"
           ? `Admin passwords must be at least ${min} characters.`
@@ -400,9 +400,9 @@ Deno.serve(async (req) => {
         if (uErr) return json({ error: uErr.message }, 500);
       }
       if (password) {
-        // Grandfathered minimum stays 8 for self-service changes on non-admin
-        // accounts; admins (and any password an admin sets for someone) must
-        // meet the stronger admin policy.
+        // The floor is 10 for every account (GoTrue's global minimum, raised
+        // 2026-11-03 from 6); admins, and any password an admin sets for
+        // someone, must meet the stronger admin policy on top of that.
         const roleOfTarget = await targetRoleFor(user_id);
         const pwError = await passwordPolicyError(password, roleOfTarget);
         if (pwError) return json({ error: pwError }, 400);

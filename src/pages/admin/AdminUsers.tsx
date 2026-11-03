@@ -286,7 +286,7 @@ export default function AdminUsers() {
     }
     // Same rule the function enforces (8+, every character group), checked here
     // so a weak password is named inline instead of coming back as a failed call.
-    const policyError = validatePassword(newPassword, "student", 8);
+    const policyError = validatePassword(newPassword, "student", 10);
     setCreatePasswordError(policyError);
     if (policyError) return;
     setCreating(true);
@@ -313,7 +313,7 @@ export default function AdminUsers() {
   const handleResetPassword = async () => {
     if (!resetTarget) return;
     // Admins need 12+ on top of the 8-character floor for everyone else.
-    const policyError = validatePassword(resetPassword, resetTarget.role === "admin" ? "admin" : "student", 8);
+    const policyError = validatePassword(resetPassword, resetTarget.role === "admin" ? "admin" : "student", 10);
     if (policyError) {
       toast({ title: "Choose a stronger password", description: policyError, variant: "destructive" });
       return;

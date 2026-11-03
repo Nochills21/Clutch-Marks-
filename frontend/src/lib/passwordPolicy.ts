@@ -10,7 +10,7 @@ import { fetchWithTimeout, TIMEOUT_HEADER } from "@/lib/net";
 const BREACH_CHECK_TIMEOUT_MS = 5_000;
 
 export const PASSWORD_RULES_TEXT =
-  "At least 6 characters, with an uppercase letter, a lowercase letter, a number, and a symbol";
+  "At least 10 characters, with an uppercase letter, a lowercase letter, a number, and a symbol";
 
 const GROUPS: Array<[RegExp, string]> = [
   [/[a-z]/, "a lowercase letter"],
@@ -24,18 +24,24 @@ const GROUPS: Array<[RegExp, string]> = [
  * human-readable reason. Complexity is required for every account; admins must
  * additionally use at least 12 characters.
  *
- * `minLength` raises the floor rather than replacing it: admin-created accounts
- * are held to 8 characters by `manage-accounts` even though self-signup still
- * accepts 6, and the console needs to reject exactly what the server would.
+ * `minLength` raises the floor rather than replacing it, and the console passes
+ * the same floor the edge function enforces, so the form cannot promise less
+ * than the server would.
+ *
+ * Ten, not six. Six was the GoTrue global minimum, and the complexity and
+ * breach checks live only in the browser — anyone posting to `/auth/v1/signup`
+ * directly skipped both and registered a six-character password. Length is the
+ * one part of the policy the auth server enforces on its own, so it is the part
+ * that has to carry the weight.
  */
 export function validatePassword(
   password: string,
   role: "student" | "admin",
   minLength?: number,
 ): string | null {
-  // Students keep their existing 6-character minimum but now need character
-  // variety; admins must use at least 12 characters on top of that.
-  const min = Math.max(role === "admin" ? 12 : 6, minLength ?? 0);
+  // Students need 10 characters plus character variety; admins must use at least
+  // 12 on top of that.
+  const min = Math.max(role === "admin" ? 12 : 10, minLength ?? 0);
   if (password.length < min) {
     return role === "admin"
       ? `Admin passwords must be at least ${min} characters.`

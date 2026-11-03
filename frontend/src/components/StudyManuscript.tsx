@@ -229,7 +229,13 @@ export function ManuscriptFlashcard({
     >
       <span className="relative space-y-4">
         <span className="cm-m-eyebrow block">{eyebrow}</span>
-        <span className="cm-m-flash-text block" dangerouslySetInnerHTML={{ __html: flashcardFaceHtml(face) }} />
+        {/* Card faces are authored as HTML and shown to students, so they are
+            sanitised here rather than trusted: the seeder only refuses markup at
+            write time, and a card edited in the admin console bypasses that. */}
+        <span
+          className="cm-m-flash-text block"
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(flashcardFaceHtml(face)) }}
+        />
         {hint && !flipped && (
           <span className="block text-xs" style={{ color: "hsl(var(--m-subtle))" }}>
             {hint}

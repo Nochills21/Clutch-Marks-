@@ -93,6 +93,7 @@ const Pseudocode = lazy(() => import("./pages/Pseudocode"));
 const AiMarker = lazy(() => import("./pages/AiMarker"));
 const AdminPastPapers = lazy(() => import("./pages/admin/AdminPastPapers"));
 const AdminAuditLog = lazy(() => import("./pages/admin/AdminAuditLog"));
+const AdminSecurity = lazy(() => import("./pages/admin/AdminSecurity"));
 const StudyPlanner = lazy(() => import("./pages/StudyPlanner"));
 const Subjects = lazy(() => import("./pages/Subjects"));
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -291,6 +292,7 @@ const App = () => (
                       <Route path="/admin/suppressions" element={<AdminSuppressions />} />
                       <Route path="/admin/data-requests" element={<AdminDataRequests />} />
                       <Route path="/admin/content-integrity" element={<AdminContentIntegrity />} />
+                      <Route path="/admin/security" element={<AdminSecurity />} />
                       <Route path="/admin/syllabus-coverage" element={<AdminSyllabusCoverage />} />
                       <Route path="/admin/ai-quota" element={<AdminAiQuota />} />
                       <Route path="/admin/mark-disputes" element={<AdminMarkDisputes />} />

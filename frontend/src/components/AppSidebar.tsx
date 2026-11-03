@@ -88,6 +88,10 @@ const adminLinks = [
   // character, a 1-based answer index, a material_type students never read)
   // surfaces here without waiting for an audit.
   { title: "Content Integrity", url: "/admin/content-integrity", icon: ShieldAlert },
+  // Security signals: signups per hour, who is spending throttled budgets,
+  // grading volume — the trail an attack leaves, read from the tables that
+  // already record it.
+  { title: "Security", url: "/admin/security", icon: ShieldCheck },
   // Coverage: the boards' own subtopic lists against our topics, so "the whole
   // specification is covered" is a number an admin can read, per spec.
   { title: "Syllabus Coverage", url: "/admin/syllabus-coverage", icon: ListChecks },

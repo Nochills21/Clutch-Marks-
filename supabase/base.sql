@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-01T04:29:31.666Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-03T15:18:38.788Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -11,10 +11,6 @@ create extension if not exists "uuid-ossp" with schema extensions;
 create extension if not exists pgcrypto with schema extensions;
 create extension if not exists moddatetime with schema extensions;
 
--- Functions are emitted in alphabetical order, so a LANGUAGE sql function can
--- reference one that appears later (2026-11-02: `public.has_role(uuid, unknown)
--- does not exist` on a brand-new project). Validate bodies lazily, exactly as
--- a restore of a dump does, and restore the setting at the end of the file.
 set check_function_bodies = off;
 
 -- ============ enums ============
@@ -28,6 +24,9 @@ do $enum$ begin
     create type public."subject_level" as enum ('IGCSE', 'OL', 'AS', 'A2');
   end if;
 end $enum$;
+
+-- ============ sequences ============
+create sequence if not exists public."rate_limit_events_id_seq";
 
 -- ============ tables ============
 create table if not exists public."_seed_fixes" (
@@ -103,6 +102,12 @@ create table if not exists public."announcements" (
   "unread" boolean default true not null,
   constraint "announcements_no_replacement_character" CHECK (POSITION((chr(65533)) IN (title)) = 0 AND POSITION((chr(65533)) IN (COALESCE(content, ''::text))) = 0),
   constraint "announcements_pkey" PRIMARY KEY (id)
+);
+create table if not exists public."blocked_signup_domains" (
+  "domain" text not null,
+  "reason" text,
+  "added_at" timestamp with time zone default now() not null,
+  constraint "blocked_signup_domains_pkey" PRIMARY KEY (domain)
 );
 create table if not exists public."consent_records" (
   "id" uuid default gen_random_uuid() not null,
@@ -273,11 +278,6 @@ create table if not exists public."profiles" (
   constraint "profiles_pkey" PRIMARY KEY (id),
   constraint "profiles_user_id_key" UNIQUE (user_id)
 );
--- ============ sequences ============
--- The dump used to reference this sequence without creating it, so a brand-new
--- project failed on the first table that needs it (ERROR 42P01).
-create sequence if not exists public."rate_limit_events_id_seq";
-
 create table if not exists public."rate_limit_events" (
   "id" bigint default nextval('rate_limit_events_id_seq'::regclass) not null,
   "bucket" text not null,
@@ -1250,8 +1250,19 @@ declare
   _first_try boolean;
   _xp integer := 0;
   _corrected boolean := false;
+  _rl record;
 begin
   if auth.uid() is null then raise exception 'Not authenticated'; end if;
+
+  -- One call answers one option, so the key is four calls away; the limit is
+  -- what stops that being four calls times every question in the bank.
+  select * into _rl
+    from public.consume_rate_limit('practice_check', auth.uid(), 200, 3600);
+  if not _rl.allowed then
+    raise exception 'You have checked 200 answers this hour. Try again in about % minutes.',
+      greatest(1, ceil(_rl.retry_after / 60.0))
+      using errcode = '53400';
+  end if;
 
   select q.correct_option, q.explanation
     into _q
@@ -1921,13 +1932,27 @@ declare
   _attempt_id uuid;
   _results jsonb := '[]'::jsonb;
   _xp integer := 0;
+  _rl record;
 begin
   if _user_id is null then raise exception 'Not authenticated'; end if;
+
+  -- Before the loop, so a refused call reads nothing. An admin keeps the ability
+  -- to grade a draft: the console's quiz preview is the only caller that needs
+  -- an unpublished quiz, and has_role is a membership test, not a plan test.
+  select * into _rl
+    from public.consume_rate_limit('quiz_grade', _user_id, 60, 3600);
+  if not _rl.allowed then
+    raise exception 'You have submitted 60 quizzes this hour. Try again in about % minutes.',
+      greatest(1, ceil(_rl.retry_after / 60.0))
+      using errcode = '53400';
+  end if;
 
   for _q in
     select q.id, q.correct_option, q.explanation, q.options, q.objective_id
     from public.questions q
+    join public.quizzes z on z.id = q.quiz_id
     where q.quiz_id = _quiz_id
+      and (z.is_published = true or public.has_role(_user_id, 'admin'))
     order by q.sort_order
   loop
     _total := _total + 1;
@@ -3012,6 +3037,30 @@ BEGIN
 END;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.reject_blocked_signup_domain()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  _domain text;
+begin
+  if new.email is null then
+    return new;
+  end if;
+  _domain := lower(btrim(split_part(new.email, '@', 2)));
+  if _domain = '' then
+    return new;
+  end if;
+  if exists (select 1 from public.blocked_signup_domains d where d.domain = _domain) then
+    raise exception 'signups from % are not accepted', _domain
+      using errcode = '42501';
+  end if;
+  return new;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.request_aal()
  RETURNS text
  LANGUAGE sql
@@ -3131,6 +3180,100 @@ BEGIN
      END IF;
   END LOOP;
 END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.security_signals()
+ RETURNS TABLE(section text, label text, detail text, metric bigint, severity text)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  _uid uuid := auth.uid();
+begin
+  if not public.is_admin(_uid) then
+    raise exception 'not authorized' using errcode = '42501';
+  end if;
+
+  -- Accounts created per hour. A launch day looks like a spike here, which is
+  -- why the wording is "warn" and not "blocked" — it is a prompt to look at the
+  -- domains, not an alarm on its own.
+  return query
+    select 'signup'::text,
+           to_char(h.hour, 'Mon DD HH24:00')::text,
+           'accounts created',
+           coalesce(c.n, 0)::bigint,
+           case when coalesce(c.n, 0) >= 20 then 'warn' else 'info' end
+      from generate_series(
+             date_trunc('hour', now()) - interval '23 hours',
+             date_trunc('hour', now()),
+             interval '1 hour'
+           ) as h(hour)
+      left join (
+        select date_trunc('hour', u.created_at) as hour, count(*) as n
+          from auth.users u
+         where u.created_at > now() - interval '24 hours'
+         group by 1
+      ) c on c.hour = h.hour
+     order by h.hour desc;
+
+  -- Who is spending throttled budgets. This is the table that would have shown
+  -- the bulk answer-key extraction: one account with an outlier count on
+  -- quiz_grade, or on practice_check, which is four calls per question.
+  return query
+    select 'throttle'::text,
+           e.bucket,
+           coalesce(p.username, '(no username)') || ' · ' || left(e.subject::text, 8),
+           count(*)::bigint,
+           case when count(*) >= 50 then 'warn' else 'info' end
+      from public.rate_limit_events e
+      left join public.profiles p on p.user_id = e.subject
+     where e.created_at > now() - interval '24 hours'
+     group by e.bucket, e.subject, p.username
+     order by count(*) desc, e.bucket
+     limit 15;
+
+  -- Quiz submissions per account, which is the observable side of grading.
+  return query
+    select 'grading'::text,
+           coalesce(p.username, '(no username)') || ' · ' || left(qa.user_id::text, 8),
+           count(distinct qa.quiz_id) || ' distinct quizzes',
+           count(*)::bigint,
+           case when count(*) >= 25 then 'warn' else 'info' end
+      from public.quiz_attempts qa
+      left join public.profiles p on p.user_id = qa.user_id
+     where qa.completed_at > now() - interval '24 hours'
+     group by qa.user_id, p.username
+     order by count(*) desc
+     limit 10;
+
+  -- Deliverability: a bounce spike usually means someone is signing up with
+  -- addresses they do not own, or a sender is misconfigured.
+  return query
+    select 'email'::text,
+           s.reason,
+           'suppressed recipients, 7 days',
+           count(*)::bigint,
+           'info'::text
+      from public.email_suppressions s
+     where s.created_at > now() - interval '7 days'
+     group by s.reason
+     order by count(*) desc;
+
+  -- Privileged activity, by action, so an unexpected one is visible without
+  -- opening the audit log and paging.
+  return query
+    select 'audit'::text,
+           a.action,
+           'admin actions, 7 days',
+           count(*)::bigint,
+           'info'::text
+      from public.admin_audit_log a
+     where a.created_at > now() - interval '7 days'
+     group by a.action
+     order by count(*) desc
+     limit 12;
+end;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.send_welcome_email()
@@ -3828,6 +3971,7 @@ alter table public."past_paper_attempts" enable row level security;
 alter table public."student_prefs" enable row level security;
 alter table public."study_sessions" enable row level security;
 alter table public."consent_records" enable row level security;
+alter table public."blocked_signup_domains" enable row level security;
 alter table public."teacher_subjects" enable row level security;
 alter table public."data_requests" enable row level security;
 alter table public."learning_objectives" enable row level security;
@@ -4165,8 +4309,6 @@ drop policy if exists "xp read own" on public."xp_events";
 create policy "xp read own" on public."xp_events" for select using (((user_id = auth.uid()) OR is_admin(auth.uid())));
 
 -- ============ views ============
--- The dump referenced these in GRANTs without creating them, so a fresh
--- project failed on the first grant (ERROR 42P01 leaderboard_public).
 create or replace view public."leaderboard_public" as
 SELECT p.user_id,
     COALESCE(p.full_name, split_part(p.email, '@'::text, 1)) AS display_name,
@@ -4202,6 +4344,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."a
 grant SELECT on public."announcements" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."announcements" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."announcements" to service_role;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."blocked_signup_domains" to service_role;
 grant SELECT on public."bookmarks" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."bookmarks" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."bookmarks" to service_role;
@@ -4395,14 +4538,13 @@ create policy "Users can upload own homework files" on "storage"."objects" for i
 drop policy if exists "Users can view own homework files" on "storage"."objects";
 create policy "Users can view own homework files" on "storage"."objects" for select to "authenticated" using (((bucket_id = 'homework-uploads'::text) AND (((auth.uid())::text = (storage.foldername(name))[1]) OR is_admin(auth.uid()))));
 
-reset check_function_bodies;
-
 -- ============ comments ============
 comment on table public."objective_reviews" is $dd$Resurfacing schedule per student and objective; written by answers, never by the client.$dd$;
 comment on table public."admin_audit_log" is $dd$Append-only audit trail of admin content changes and user-management actions. Written only by triggers and the audit_admin_action() SECURITY DEFINER function.$dd$;
 comment on table public."syllabus_statements" is $dd$Official board subtopics (the specification checklist), mapped to the topic that teaches them.$dd$;
 comment on table public."content_revisions" is $dd$Version history for lessons and study materials. A new row is written by trigger before each UPDATE of lessons/study_materials; restore via restore_content_revision().$dd$;
 comment on table public."mark_disputes" is $dd$Phase 3.2 self-override claims: a student asserts a missed mark-scheme point was actually earned. Awarded in the marker panel immediately; reviewed here. Never rewrites ai_correction.$dd$;
+comment on table public."blocked_signup_domains" is $dd$Disposable signup domains refused by reject_blocked_signup_domain(). A speed bump, not a signup allowlist.$dd$;
 comment on table public."teacher_subjects" is $dd$One row per teacher account: the single subject it may open in full. Written only by manage-accounts (service role).$dd$;
 comment on table public."learning_objectives" is $dd$Per-topic syllabus objectives: the micro-lesson and the unit of mastery.$dd$;
 comment on table public."rate_limit_events" is $dd$Per-account counters behind consume_rate_limit(). Not a security boundary: it throttles abuse of expensive paths, and RLS plus parameterised queries remain the access control.$dd$;

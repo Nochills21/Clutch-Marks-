@@ -277,7 +277,11 @@ export default function NoteView() {
           eyebrow="Cram sheet · five minutes"
           title={cram ? describeCramSheet(cram) : undefined}
         >
-          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: cramHtml }} />
+          {/* Note bodies are stored as HTML and render on a student's page, so
+              they go through DOMPurify like every other content surface. This
+              one used to inject the string raw — a stored script in a note
+              pasted from elsewhere would have run with the reader's session. */}
+          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(cramHtml) }} />
           <p className="mt-6 text-sm text-muted-foreground">
             Selected from the note's own equations, definitions and section headings — nothing here
             is written separately, so it cannot disagree with the full note.{" "}
@@ -293,7 +297,7 @@ export default function NoteView() {
         </ManuscriptSection>
       ) : (
         <ManuscriptSection eyebrow="Notes">
-          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
         </ManuscriptSection>
       )}
     </div>

@@ -2035,6 +2035,19 @@ export type Database = {
           table_name: string
         }[]
       }
+      // Admin-only security signals: signups per hour, the accounts spending
+      // throttled budgets, grading volume, suppressions and privileged actions
+      // (supabase/migrations/20261103122000_security_signals.sql).
+      security_signals: {
+        Args: Record<string, never>
+        Returns: {
+          section: string
+          label: string
+          detail: string | null
+          metric: number
+          severity: string
+        }[]
+      }
       // Admin-only AI marker quota counts for the current Gemini day
       // (supabase/migrations/20261014120000_ai_marker_quota.sql).
       ai_marker_quota_today: {
