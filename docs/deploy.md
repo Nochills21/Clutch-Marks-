@@ -92,11 +92,21 @@ Import the repo; settings come from `vercel.json`:
 | Build command | `npm run build` |
 | Output directory | `dist` |
 
-`vercel.json` also carries the SPA fallback for every URL the build wrote no page
-for (`/(.*)` → `/spa-fallback.html`, a `noindex` document — see
+`vercel.json` carries a rewrite to the SPA fallback for each route shape the
+build cannot prerender (`/notes/:materialId`, `/lessons/:lessonId/notes`,
+`/admin/:screen`, `/study/:slug/:level[/:topic/{notes,papers,quiz}]`, and the
+four other file-less pages) — a `noindex` document, see
 `frontend/src/lib/spaRoutes.ts`; it is not `/index.html`, which is the indexable
-homepage), 301s for the legacy alias routes, cache headers for `/assets/*`, and
-the security headers (`nosniff`, `Referrer-Policy`, `X-Frame-Options`).
+homepage. There is deliberately **no `/(.*)` catch-all**: it answered every
+unknown URL with a 200 and the shell, which made a missing page and a present
+file indistinguishable by status (F-CATCHALL-200 in the 3 November assessment),
+so everything the list does not name now gets the platform's 404. `seoRobots.test.ts`
+fails if a catch-all comes back or a declared SPA-only shape loses its rewrite.
+
+The file also carries 301s for the legacy alias routes, cache headers for
+`/assets/*`, `Access-Control-Allow-Origin` pinned to the site origin rather than
+the platform's `*`, and the security headers (`nosniff`, `Referrer-Policy`,
+`X-Frame-Options`).
 
 **Build-time environment variables.** These are public values that ship inside
 the client bundle — the publishable key is protected by Row Level Security, not

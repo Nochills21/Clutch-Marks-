@@ -67,13 +67,30 @@ describe("SPA fallback", () => {
     rewrites?: { source: string; destination: string }[];
   };
 
-  it("sends every URL with no prerendered file to the noindex fallback", () => {
-    const catchAll = (config().rewrites ?? []).filter((rule) => rule.source === "/(.*)");
-    expect(catchAll, "vercel.json needs exactly one catch-all rewrite").toHaveLength(1);
+  // There is no catch-all any more. A `/(.*)` rewrite answers every unknown URL
+  // with a 200 and the application shell, so a missing page and a present file
+  // are indistinguishable by status — a finding of the 3 November assessment
+  // (F-CATCHALL-200). Each shape the build cannot prerender is now named, and
+  // anything else gets the platform's own 404.
+  it("names every route shape the build cannot prerender, and only those", () => {
+    const rewrites = config().rewrites ?? [];
     expect(
-      catchAll[0].destination,
-      "the catch-all must not serve the indexable homepage to unclassified URLs",
-    ).toBe(SPA_FALLBACK_PATH);
+      rewrites.filter((rule) => rule.source === "/(.*)"),
+      "a catch-all hides a missing page behind a 200",
+    ).toHaveLength(0);
+    for (const rule of rewrites) {
+      expect(
+        rule.destination,
+        `${rule.source} must serve the noindex fallback, not the indexable homepage`,
+      ).toBe(SPA_FALLBACK_PATH);
+    }
+  });
+
+  it("answers every declared SPA-only shape", () => {
+    const sources = new Set((config().rewrites ?? []).map((rule) => rule.source));
+    for (const route of SPA_ONLY_ROUTES) {
+      expect(sources.has(route.pattern), `${route.pattern} has no rewrite`).toBe(true);
+    }
   });
 
   it("declares the route shapes that depend on the fallback", () => {
