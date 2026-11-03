@@ -17,10 +17,11 @@
 // Nothing here writes to the database. Apply the emitted SQL with apply-sql-file.cjs.
 const fs = require("fs");
 const path = require("path");
-const https = require("https");
-
-const REF = (fs.readFileSync(".env", "utf8").match(/VITE_SUPABASE_PROJECT_ID\s*=\s*"?([\w-]+)"?/) || [])[1];
-const TOKEN = (fs.readFileSync(".freebuff/get-keys.cjs", "utf8").match(/sbp_[a-f0-9]+/) || [])[0];
+// Management API SQL is the only admin-capable path left. This file used to fetch the
+// service_role key from /api-keys; that JWT is retired (401 Legacy API keys are
+// disabled), and substituting the publishable key would return RLS-filtered rows, so
+// the export would quietly shrink instead of failing loudly.
+const { sql } = require("./lib/supabase.cjs");
 const DRAFTS = path.join(".freebuff", "drafts");
 const REVIEW = path.join(DRAFTS, "question-explanations.json");
 const SNAPSHOT = path.join(DRAFTS, "question-snapshot.json");
@@ -30,38 +31,13 @@ const SQL_ROWS_PER_FILE = 400;
 // Hard rejects: the text cannot be shown to a student as it stands.
 const MARKUP = /<\/?[a-z][^>]*>|\*\*|`|\uFFFD|^\s*#{1,6}\s/im;
 
-function request(hostname, reqPath, headers = {}) {
-  return new Promise((resolve, reject) => {
-    https.get({ hostname, path: reqPath, headers, timeout: 120000 }, (res) => {
-      res.setEncoding("utf8"); // decode multi-byte text across chunk boundaries
-      let data = "";
-      res.on("data", (chunk) => (data += chunk));
-      res.on("end", () => resolve({ status: res.statusCode, body: data }));
-    }).on("error", reject).on("timeout", function () { this.destroy(new Error("timeout")); });
-  });
-}
-
-async function serviceKey() {
-  if (!REF || !TOKEN) throw new Error("missing project ref or management token");
-  const r = await request("api.supabase.com", `/v1/projects/${REF}/api-keys`, { Authorization: `Bearer ${TOKEN}` });
-  if (r.status >= 300) throw new Error(`API keys HTTP ${r.status}`);
-  const key = JSON.parse(r.body).find((k) => k.name === "service_role")?.api_key;
-  if (!key) throw new Error("service_role key unavailable");
-  return key;
-}
-
 async function loadQuestions() {
-  const key = await serviceKey();
-  const rows = [];
-  for (let offset = 0; ; offset += 1000) {
-    const r = await request(`${REF}.supabase.co`,
-      `/rest/v1/questions?select=id,quiz_id,question_text,options,correct_option,explanation,difficulty&order=id&limit=1000&offset=${offset}`,
-      { apikey: key, Authorization: `Bearer ${key}` });
-    if (r.status >= 300) throw new Error(`questions HTTP ${r.status}: ${r.body.slice(0, 200)}`);
-    const batch = JSON.parse(r.body);
-    rows.push(...batch);
-    if (batch.length < 1000) return rows;
-  }
+  const rows = await sql(
+    "select id, quiz_id, question_text, options, correct_option, explanation, difficulty" +
+      " from public.questions order by id"
+  );
+  if (!Array.isArray(rows)) throw new Error("questions query returned no row array");
+  return rows;
 }
 
 function loadReview() {

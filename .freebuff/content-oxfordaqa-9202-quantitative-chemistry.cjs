@@ -111,7 +111,7 @@ module.exports = {
 
 <h3>14. Exam-style questions</h3>
 <ol>
-  <li>Magnesium ribbon is burned in a crucible and the mass of the contents increases. Explain the increase in terms of the balanced equation. <em>Answer:</em> the magnesium combines with oxygen from the air, 2Mg + O₂ → 2MgO, so oxygen atoms are added to the system; the mass increases by exactly the mass of oxygen that reacted, and mass is conserved because the oxygen was part of the surroundings rather than the crucible.</li>
+  <li>Magnesium ribbon is burned in a crucible and the mass of the contents increases. Explain the increase in terms of the balanced equation. <em>Answer:</em> the magnesium combines with oxygen from the air, 2Mg + O₂ → 2MgO, so oxygen atoms are added: Mg 2 = 2 and O 2 = 2; the mass increases by exactly the mass of oxygen that reacted, and mass is conserved because the oxygen was part of the surroundings rather than the crucible.</li>
   <li>Calculate the relative formula mass of aluminium sulfate, Al₂(SO₄)₃. <em>Answer:</em> 2 × 27 + 3 × (32 + 4 × 16) = 54 + 3 × 96 = 342.</li>
   <li>Calculate the mass of carbon dioxide produced when 50.0 g of calcium carbonate is heated. CaCO₃ → CaO + CO₂. <em>Answer:</em> n(CaCO₃) = 50.0 ÷ 100 = 0.500 mol; the ratio is 1 : 1 so n(CO₂) = 0.500 mol; m = n × M = 0.500 × 44 = 22.0 g.</li>
   <li>Explain why a yield greater than 100 % is impossible. <em>Answer:</em> the theoretical yield is the maximum allowed by the limiting reactant and by conservation of mass, so a measured yield above it means the product is impure or still wet rather than that extra product was formed.</li>

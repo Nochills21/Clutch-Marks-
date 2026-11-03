@@ -4,44 +4,24 @@
 // --emit writes SQL only after every stem/key/current explanation is unambiguous.
 const fs = require("fs");
 const path = require("path");
-const https = require("https");
-
-const REF = (fs.readFileSync(".env", "utf8").match(/VITE_SUPABASE_PROJECT_ID\s*=\s*"?([\w-]+)"?/) || [])[1];
-const MANAGEMENT_TOKEN = (fs.readFileSync(".freebuff/get-keys.cjs", "utf8").match(/sbp_[a-f0-9]+/) || [])[0];
+// Management API SQL instead of a service_role PostgREST read: that JWT is retired
+// (401 Legacy API keys are disabled), and the publishable key would return
+// RLS-filtered rows — this file decides which rows to repair, so a filtered read
+// would emit a confident, wrong answer instead of failing.
+const { sql: runSql } = require("./lib/supabase.cjs");
 const REPAIRS = JSON.parse(fs.readFileSync(path.join(__dirname, "content-explanation-repairs.json"), "utf8"));
 const OUTPUT = path.join(__dirname, "repair-short-explanations.sql");
 
-function request(hostname, requestPath, headers = {}) {
-  return new Promise((resolve, reject) => {
-    https.get({ hostname, path: requestPath, headers }, (res) => {
-      let body = "";
-      res.on("data", (chunk) => body += chunk);
-      res.on("end", () => resolve({ status: res.statusCode, body }));
-    }).on("error", reject);
-  });
-}  function sqlString(value) {
+function sqlString(value) {
   return `'${String(value ?? "").replace(/'/g, "''")}'`;
 }
 
 async function main() {
-  if (!REF || !MANAGEMENT_TOKEN) throw new Error("Missing Supabase project ref or management token");
-  const keysResponse = await request("api.supabase.com", `/v1/projects/${REF}/api-keys`, {
-    Authorization: `Bearer ${MANAGEMENT_TOKEN}`,
-  });
-  if (keysResponse.status < 200 || keysResponse.status >= 300) throw new Error(`API keys HTTP ${keysResponse.status}`);
-  const serviceKey = JSON.parse(keysResponse.body).find((key) => key.name === "service_role")?.api_key;
-  if (!serviceKey) throw new Error("service_role key unavailable");
-
-  const rows = [];
-  for (let offset = 0; ; offset += 1000) {
-    const response = await request(`${REF}.supabase.co`,
-      `/rest/v1/questions?select=id,quiz_id,question_text,options,correct_option,explanation&limit=1000&offset=${offset}`,
-      { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` });
-    if (response.status < 200 || response.status >= 300) throw new Error(`Questions HTTP ${response.status}: ${response.body.slice(0, 200)}`);
-    const batch = JSON.parse(response.body);
-    rows.push(...batch);
-    if (batch.length < 1000) break;
-  }
+  const rows = await runSql(
+    "select id, quiz_id, question_text, options, correct_option, explanation" +
+      " from public.questions"
+  );
+  if (!Array.isArray(rows)) throw new Error("questions query returned no row array");
 
   const matched = [];
   const verified = [];

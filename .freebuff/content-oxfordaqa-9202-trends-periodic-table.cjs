@@ -113,7 +113,7 @@ module.exports = {
 <h3>11. Exam-style questions</h3>
 <ol>
   <li>Explain why potassium reacts more vigorously with water than sodium does. <em>Answer:</em> Potassium's outer electron is in a shell further from the nucleus and is shielded by more inner shells than sodium's, so it is held less tightly and lost more easily, making the reaction faster.</li>
-  <li>Chlorine is bubbled through potassium bromide solution. State the observation and write the equation. <em>Answer:</em> The colourless solution turns orange-brown as bromine is formed: Cl₂ + 2KBr → 2KCl + Br₂.</li>
+  <li>Chlorine is bubbled through potassium bromide solution. State the observation and write the equation. <em>Answer:</em> the colourless solution turns orange-brown as bromine is formed: Cl₂ + 2KBr → 2KCl + Br₂, which balances as Cl 2 = 2 and Br 2 = 2.</li>
   <li>Explain why bromine does not displace chlorine from potassium chloride solution. <em>Answer:</em> Chlorine is more reactive than bromine, because its outer shell is closer to the nucleus and less shielded, so chlorine is the one that gains the electron and bromine cannot displace it.</li>
   <li>Give two properties that a transition metal has and a Group 1 metal does not. <em>Answer:</em> It forms coloured compounds, and it can form ions with more than one charge (for example Fe²⁺ and Fe³⁺). It is also harder and denser with a higher melting point.</li>
   <li>Argon is used to fill filament lamps. Explain the property that makes it suitable. <em>Answer:</em> Argon has a full outer shell, so it is unreactive and will not react with the hot filament, which would otherwise burn away.</li>

@@ -116,7 +116,7 @@ module.exports = {
 <ol>
   <li>Explain why petrol has a lower boiling point than bitumen. <em>Answer:</em> Petrol is a mixture of shorter hydrocarbon chains, which have weaker intermolecular forces between the molecules, so less energy is needed to separate them.</li>
   <li>Describe the test that distinguishes ethene from ethane, including the observation. <em>Answer:</em> Shake each gas with orange bromine water; ethene decolourises it, turning it colourless, while ethane leaves it orange.</li>
-  <li>Write the equation for the complete combustion of propane, C₃H₈. <em>Answer:</em> C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.</li>
+  <li>Write the equation for the complete combustion of propane, C₃H₈. <em>Answer:</em> C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, which balances as C 3 = 3, H 8 = 8 and O (5 × 2) = (3 × 2 + 4) = 10.</li>
   <li>Explain why cracking is used in the oil industry. <em>Answer:</em> It breaks long-chain fractions, for which demand is low, into shorter chains that are in demand as fuels, and it produces alkenes such as ethene, which are needed to make polymers.</li>
   <li>State two ways ethanol can be produced and give one advantage of each. <em>Answer:</em> Fermentation of sugar with yeast uses a renewable raw material and is cheap; hydration of ethene is fast and gives a concentrated product.</li>
   <li>Name the type of polymerisation that makes poly(ethene) and state what happens to the double bond. <em>Answer:</em> Addition polymerisation; the double bond opens and the molecules join without losing any atoms.</li>

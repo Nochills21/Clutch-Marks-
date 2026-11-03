@@ -57,6 +57,11 @@ out.push(`create extension if not exists "uuid-ossp" with schema extensions;`);
 out.push(`create extension if not exists pgcrypto with schema extensions;`);
 out.push(`create extension if not exists moddatetime with schema extensions;`);
 out.push(``);
+// Functions come out in alphabetical order here, so a LANGUAGE sql function can
+// reference one that is emitted later. Validate bodies lazily (as a dump
+// restore does) so the file can build a brand-new project; `reset` at the end.
+out.push(`set check_function_bodies = off;`);
+out.push(``);
 
 // ───────── 2. enums ─────────
 const enums = rows(await sqlq(`
@@ -146,6 +151,18 @@ const consByTable = {};
 for (const c of cons) {
   const t = c.tbl.replace(/^public\./, "").replace(/"/g, "");
   (consByTable[t] ||= []).push(c);
+}
+
+// Sequences must exist before any column default can reference them. Without
+// this block a fresh project fails on `nextval('…'::regclass)` — which is
+// exactly what happened when base.sql was first applied to a brand-new project
+// (2026-11-02: ERROR 42P01 relation "rate_limit_events_id_seq" does not exist).
+const seqs = rows(await sqlq(`
+  select sequencename from pg_sequences where schemaname = 'public' order by sequencename`));
+if (seqs.length) {
+  out.push(`-- ============ sequences ============`);
+  for (const s of seqs) out.push(`create sequence if not exists public.${qid(s.sequencename)};`);
+  out.push(``);
 }
 
 out.push(`-- ============ tables ============`);
@@ -264,6 +281,19 @@ const grants = rows(await sqlq(`
     and grantee in ('anon','authenticated','service_role')
   group by grantee, table_name
   order by table_name, grantee`));
+// Views must be created before anything GRANTs to them. The dump used to skip
+// them, so a fresh project failed on `grant … on public.leaderboard_public`
+// (ERROR 42P01) — caught when base.sql was first applied to a new project.
+const views = rows(await sqlq(`
+  select c.relname as name, c.relkind, pg_get_viewdef(c.oid, true) as def
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind in ('v','m') order by c.relname`));
+if (views.length) {
+  out.push(`-- ============ views ============`);
+  for (const v of views) out.push(`create or replace view public.${qid(v.name)} as\n${v.def.trim()}`);
+  out.push(``);
+}
+
 out.push(`-- ============ grants ============`);
 for (const g of grants) {
   const privs = g.privs.split(",").join(", ");

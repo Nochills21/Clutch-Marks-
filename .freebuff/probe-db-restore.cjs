@@ -121,6 +121,57 @@ const check = (name, pass, detail) => checks.push({ name, pass, detail });
         `got ${got}, manifest ${expected.rows}`,
       );
     }
+
+    // ── accounts ───────────────────────────────────────────────────────
+    // Restored into a LIKE copy of the real auth tables, so the column types
+    // and NOT NULLs are production's. A row count alone would pass even if
+    // every password hash came back NULL — which would "restore" an estate
+    // nobody can log into — so the hash count is asserted separately.
+    const auth = bundle.auth || {};
+    check(
+      "bundle carries accounts (auth schema)",
+      Object.keys(auth).length > 0,
+      "no auth section — this is a pre-accounts bundle",
+    );
+
+    for (const table of Object.keys(auth)) {
+      const rows = auth[table];
+      const expected = bundle.manifest.tables[`auth.${table}`];
+      if (!Array.isArray(rows) || !expected) {
+        check(`auth.${table}: present in bundle`, false, "missing");
+        continue;
+      }
+      const tag = `$j_${crypto.randomBytes(4).toString("hex")}$`;
+      await query(`create table ${SCRATCH}."auth_${table}" (like auth."${table}")`);
+      if (rows.length > 0) {
+        await query(
+          `insert into ${SCRATCH}."auth_${table}" select * from json_populate_recordset(null::${SCRATCH}."auth_${table}", ${tag}${JSON.stringify(rows)}${tag})`,
+        );
+      }
+      const counted = await query(`select count(*)::int as n from ${SCRATCH}."auth_${table}"`);
+      const got = counted[0].n;
+      check(
+        `auth.${table}: ${got} rows restored, matches manifest (${expected.rows})`,
+        got === expected.rows,
+        `got ${got}, manifest ${expected.rows}`,
+      );
+    }
+
+    if (Array.isArray(auth.users)) {
+      const hashes = await query(`select count(encrypted_password)::int as n from ${SCRATCH}."auth_users"`);
+      const inBundle = auth.users.filter((u) => u && u.encrypted_password).length;
+      check(
+        `auth.users: ${hashes[0].n} password hashes restored (login still works)`, 
+        hashes[0].n === inBundle,
+        `got ${hashes[0].n}, bundle ${inBundle}`,
+      );
+      check(
+        "auth.users: every restored account keeps its email",
+        (await query(`select count(email)::int as n from ${SCRATCH}."auth_users"`))[0].n ===
+          auth.users.filter((u) => u && u.email).length,
+        "email count differs",
+      );
+    }
   } finally {
     if (created) {
       await query(`drop schema if exists ${SCRATCH} cascade`);

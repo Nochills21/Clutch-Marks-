@@ -6,6 +6,10 @@
  *   node .freebuff/link-question-statements.cjs --apply         # write the links
  *   node .freebuff/link-question-statements.cjs --report        # per-statement counts from the DB
  *
+ * Narrow a pass with --subject <slug> and/or --level <level>; it then writes a
+ * scoped review file (statement-links.<subject>-<level>.json) and leaves the
+ * estate-wide one alone.
+ *
  * Why conservative rather than complete: a wrong link is worse than a null one.
  * `syllabus_coverage()` reads statement_questions, so a question filed under the
  * wrong subsection makes that subsection look better tested than it is, and the
@@ -208,7 +212,13 @@ function proposalFor(question, statements) {
   };
 }
 
-async function loadBank() {
+async function loadBank(scope = {}) {
+  // An optional --subject/--level narrows the pass. Without one the pass is
+  // estate-wide, which is right for a full backfill but wrong for gating one
+  // qualification: a scoped run must not relink another subject's questions.
+  const where = ["q.statement_id is null"];
+  if (scope.subject) where.push(`sub.slug = '${String(scope.subject).replace(/'/g, "''")}'`);
+  if (scope.level) where.push(`sl.level = '${String(scope.level).replace(/'/g, "''")}'`);
   const rows = await query(`select q.id, q.question_text, q.options::text as options, q.explanation,
       t.slug as topic, t.id as topic_id, sub.slug as subject, sl.level
     from public.questions q
@@ -216,7 +226,7 @@ async function loadBank() {
     join public.topics t on t.id = z.topic_id
     join public.subject_levels sl on sl.id = t.subject_level_id
     join public.subjects sub on sub.id = sl.subject_id
-    where q.statement_id is null
+    where ${where.join(" and ")}
     order by sub.slug, sl.level, t.sort_order, q.sort_order`);
 
   const statements = await query(`select s.id, s.code, s.title, s.topic_id
@@ -338,7 +348,16 @@ from (values
     return;
   }
 
-  const { questions, byTopic } = await loadBank();
+  const scopeOf = (flag) => {
+    const i = argv.indexOf(flag);
+    return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : null;
+  };
+  const scope = { subject: scopeOf("--subject"), level: scopeOf("--level") };
+  if (scope.subject || scope.level) {
+    console.log(`scope: ${scope.subject || "any subject"} / ${scope.level || "any level"}`);
+  }
+
+  const { questions, byTopic } = await loadBank(scope);
   const proposals = [];
   let noStatements = 0;
   for (const q of questions) {
@@ -354,7 +373,11 @@ from (values
 
   const linked = proposals.filter((p) => p.code);
   const byRule = linked.reduce((acc, p) => ({ ...acc, [p.rule]: (acc[p.rule] || 0) + 1 }), {});
-  const outPath = path.join(__dirname, "statement-links.json");
+  // A scoped pass writes its own review file: the estate file is the record of
+  // the full backfill, and overwriting it with one qualification's proposals
+  // would destroy what the coverage report's "before" column came from.
+  const suffix = scope.subject || scope.level ? `.${[scope.subject, scope.level].filter(Boolean).join("-")}` : "";
+  const outPath = path.join(__dirname, `statement-links${suffix}.json`);
   // Never clobber a review file that still records an applied pass. A second
   // run proposes nothing (the links exist), and overwriting it with an empty
   // list destroys the only record of what the first run changed — which is what

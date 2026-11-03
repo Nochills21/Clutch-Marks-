@@ -235,6 +235,67 @@ function check(name, pass, detail) {
     JSON.stringify(linkRpc[0] || null),
   );
 
+  // 12. The answer key is not a readable column. A table-level SELECT grant made
+  //     RLS irrelevant for questions.correct_option; this fails the moment a
+  //     later migration grants SELECT on the table again.
+  const keyCol = await query(`
+    select has_column_privilege('anon', 'public.questions', 'correct_option', 'SELECT') as anon_key,
+           has_column_privilege('authenticated', 'public.questions', 'correct_option', 'SELECT') as auth_key,
+           has_column_privilege('authenticated', 'public.questions', 'explanation', 'SELECT') as auth_expl`);
+  check(
+    "no browser role can read questions.correct_option",
+    keyCol.length === 1 && keyCol[0].anon_key === false && keyCol[0].auth_key === false,
+    JSON.stringify(keyCol[0] || null),
+  );
+  check(
+    "questions.explanation (which states the answer) is not readable either",
+    keyCol.length === 1 && keyCol[0].auth_expl === false,
+    JSON.stringify(keyCol[0] || null),
+  );
+
+  // 13. The admin console's replacement read path is AAL2-gated and not anon-reachable.
+  const adminRpcs = await query(`
+    select p.proname,
+           has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can,
+           has_function_privilege('authenticated', p.oid, 'EXECUTE') as auth_can,
+           position('is_admin(' in p.prosrc) > 0 as gated
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname in ('admin_quiz_questions', 'admin_question_bank')`);
+  check(
+    "both admin question RPCs are is_admin-gated and session-only",
+    adminRpcs.length === 2 && adminRpcs.every((r) => r.gated && r.anon_can === false && r.auth_can === true),
+    JSON.stringify(adminRpcs),
+  );
+
+  // 14. Internal definer machinery (trigger bodies, event trigger, uid oracle)
+  //     is service_role only. PUBLIC EXECUTE is the default and comes back on
+  //     every CREATE OR REPLACE, which is why this is asserted by name.
+  const internal = await query(`
+    select p.proname,
+           has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can,
+           has_function_privilege('authenticated', p.oid, 'EXECUTE') as auth_can
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname in (
+      'handle_new_user', 'log_student_activity', 'notify_admins_error_feedback',
+      'notify_admins_new_feedback', 'notify_feedback_reply', 'pdpl_notify_admins_of_request',
+      'pdpl_snapshot_request_email', 'send_welcome_email', 'trg_practice_attempt_objective',
+      'xp_on_flashcard_review', 'xp_on_lesson_complete', 'xp_on_material_complete',
+      'rls_auto_enable', 'get_profile_id')`);
+  check(
+    "internal definer functions are not browser-executable",
+    internal.length === 14 && internal.every((r) => r.anon_can === false && r.auth_can === false),
+    internal.filter((r) => r.anon_can || r.auth_can).map((r) => r.proname).join(", ") || `found ${internal.length}`,
+  );
+
+  // 15. No public bucket: a public bucket serves any object to anyone with the
+  //     path, which sidesteps the lesson and note sales gates.
+  const publicBuckets = await query(`select id from storage.buckets where public = true`);
+  check(
+    "no storage bucket is public",
+    publicBuckets.length === 0,
+    publicBuckets.map((b) => b.id).join(", ") || "none",
+  );
+
   const failed = checks.filter((c) => !c.pass);
   for (const c of checks) console.log(`${c.pass ? "PASS" : "FAIL"}  ${c.name}${c.pass ? "" : `  (${c.detail})`}`);
   console.log(`\n${checks.length - failed.length}/${checks.length} checks passed`);

@@ -1,26 +1,25 @@
 #!/usr/bin/env node
 /**
- * Syllabus coverage probe: does the note content actually cover the items each
- * specification lists? Keyword sets come from the published syllabus content
- * lists (current 2026 exam cycles), not invented.
+ * Coverage report across the whole estate.
+ *
+ * Two questions, both needed before "finish the study materials" can be judged:
+ *   1. per subject-level, how many topics have notes, lessons and a question bank;
+ *   2. does the note/lesson/question text actually mention each item the published
+ *      syllabus content lists? Keyword sets come from the 2026 exam cycles.
+ *
+ * Rewritten 2026-11-01: the previous version fetched `/api-keys` and then queried
+ * PostgREST with the legacy anon/service keys, which were disabled that day, so it
+ * died with 401 and nobody could measure anything. Everything now goes through the
+ * Management API's SQL endpoint, which needs no project key at all.
+ *
+ *   node .freebuff/content-coverage.cjs            report
+ *   node .freebuff/content-coverage.cjs --strict   exit 1 when a syllabus item is uncovered
  */
-const https = require("https");
-const fs = require("fs");
-const path = require("path");
-const PROJECT_REF = "zzliiazovezhxbmfeqco";
-const MGMT_TOKEN = (fs
-  .readFileSync(path.join(__dirname, "get-keys.cjs"), "utf8")
-  .match(/const TOKEN = '([^']+)'/) || [])[1];
-
-function get(url, headers) {
-  return new Promise((resolve, reject) => {
-    https.get(url, { headers }, (res) => {
-      let b = "";
-      res.on("data", (c) => (b += c));
-      res.on("end", () => resolve({ status: res.statusCode, body: b }));
-    }).on("error", reject);
-  });
-}
+// One credential path for the whole repo: .freebuff/lib/supabase.cjs owns the token lookup
+// and the SQL call. This file used to carry its own copy of the regex, and that copy captured
+// three characters instead of the token — every query then failed as
+// 401 JWT could not be decoded, which reads like a permissions problem rather than a bug.
+const { sql: query } = require("./lib/supabase.cjs");
 
 /**
  * Requirements taken from the official syllabus content lists:
@@ -41,7 +40,7 @@ const REQUIREMENTS = {
     ["artificial intelligence", ["artificial intelligence", "machine learning", "expert system"]],
     ["arrays", ["array"]],
     ["file handling", ["file handling", "open a file", "read from a file", "write to a file"]],
-    ["IDE", ["integrated development environment", "IDE"]],
+    ["IDE", ["integrated development environment", "ide"]],
     ["testing / test data", ["test data", "trace table", "validation", "verification"]],
     ["SQL", ["select", "sql", "structured query language"]],
     ["logic expressions", ["boolean expression", "logic expression", "karnaugh", "simplif"]],
@@ -79,69 +78,119 @@ const REQUIREMENTS = {
   ],
 };
 
-(async () => {
-  const { body } = await get(`https://api.supabase.com/v1/projects/${PROJECT_REF}/api-keys`, {
-    Authorization: `Bearer ${MGMT_TOKEN}`,
-  });
-  const KEY = JSON.parse(body).find((k) => k.name === "service_role").api_key;
-  const BASE = `https://${PROJECT_REF}.supabase.co/rest/v1`;
-  const rest = async (p, hdrs = {}) => {
-    const r = await get(`${BASE}/${p}`, { apikey: KEY, Authorization: `Bearer ${KEY}`, ...hdrs });
-    if (r.status >= 400) throw new Error(`${p} → ${r.status} ${r.body.slice(0, 200)}`);
-    return r.body ? JSON.parse(r.body) : [];
-  };
-  const all = async (t, q = "") => {
-    const out = [];
-    for (let from = 0; ; from += 1000) {
-      const c = await rest(`${t}?${q}`, { Range: `${from}-${from + 999}` });
-      out.push(...c);
-      if (c.length < 1000) break;
-    }
-    return out;
-  };
+const strip = (s) =>
+  (s || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[a-z]+;/g, " ")
+    .replace(/\s+/g, " ")
+    .toLowerCase();
 
-  const [subjects, levels, topics, mats, lessons, questions, quizzes] = await Promise.all([
-    all("subjects", "select=id,name"),
-    all("subject_levels", "select=id,level,subject_id"),
-    all("topics", "select=id,name,subject_level_id"),
-    all("study_materials", "select=id,title,content,topic_id,material_type"),
-    all("lessons", "select=id,title,content,topic_id"),
-    all("questions", "select=id,question_text,options,explanation,quiz_id"),
-    all("quizzes", "select=id,title"),
+const PER_SUBJECT = `
+select s.name || ' ' || sl.level as label,
+       count(distinct t.id)::int as topics,
+       count(distinct sm.id)::int as materials,
+       count(distinct l.id)::int  as lessons
+  from topics t
+  join subject_levels sl on sl.id = t.subject_level_id
+  join subjects s        on s.id  = sl.subject_id
+  left join study_materials sm on sm.topic_id = t.id
+  left join lessons l          on l.topic_id  = t.id
+ group by 1
+ order by 1`;
+
+// questions reach their topic through quizzes, not a topic_id of their own.
+const QUESTIONS_PER_SUBJECT = `
+select s.name || ' ' || sl.level as label, count(*)::int as questions
+  from questions q
+  join quizzes z          on z.id  = q.quiz_id
+  join topics t           on t.id  = z.topic_id
+  join subject_levels sl  on sl.id = t.subject_level_id
+  join subjects s         on s.id  = sl.subject_id
+ group by 1
+ order by 1`;
+
+const TEXT_CORPUS = `
+select label, string_agg(body, ' ') as text, count(*)::int as parts
+  from (
+    select s.name || ' ' || sl.level as label,
+           coalesce(sm.title, '') || ' ' || coalesce(sm.content, '') as body
+      from study_materials sm
+      join topics t          on t.id  = sm.topic_id
+      join subject_levels sl on sl.id = t.subject_level_id
+      join subjects s        on s.id  = sl.subject_id
+    union all
+    select s.name || ' ' || sl.level,
+           coalesce(l.title, '') || ' ' || coalesce(l.content, '')
+      from lessons l
+      join topics t          on t.id  = l.topic_id
+      join subject_levels sl on sl.id = t.subject_level_id
+      join subjects s        on s.id  = sl.subject_id
+    union all
+    select s.name || ' ' || sl.level,
+           coalesce(q.question_text, '') || ' ' || coalesce(q.options::text, '') || ' ' || coalesce(q.explanation, '')
+      from questions q
+      join quizzes z         on z.id  = q.quiz_id
+      join topics t          on t.id  = z.topic_id
+      join subject_levels sl on sl.id = t.subject_level_id
+      join subjects s        on s.id  = sl.subject_id
+  ) x
+ group by 1
+ order by 1`;
+
+(async () => {
+  const [perSubject, questionRows, corpusRows] = await Promise.all([
+    query(PER_SUBJECT),
+    query(QUESTIONS_PER_SUBJECT),
+    query(TEXT_CORPUS),
   ]);
 
-  const subj = new Map(subjects.map((s) => [s.id, s.name]));
-  const lvl = new Map(levels.map((l) => [l.id, l]));
-  const topic = new Map(topics.map((t) => [t.id, t]));
-  const label = (topicId) => {
-    const t = topic.get(topicId);
-    if (!t) return "(none)";
-    const l = lvl.get(t.subject_level_id);
-    return l ? `${subj.get(l.subject_id)} ${l.level}` : "(none)";
-  };
-  const strip = (s) => (s || "").replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").toLowerCase();
+  const questions = new Map(questionRows.map((r) => [r.label, Number(r.questions)]));
+  const corpus = new Map(corpusRows.map((r) => [r.label, strip(r.text)]));
 
-  const textFor = new Map();
-  const bump = (k, s) => textFor.set(k, (textFor.get(k) || "") + " " + s);
-  for (const m of mats) bump(label(m.topic_id), strip(m.content) + " " + (m.title || "").toLowerCase());
-  for (const l of lessons) bump(label(l.topic_id), strip(l.content) + " " + (l.title || "").toLowerCase());
-  const quizLabel = new Map(quizzes.map((q) => [q.id, q.title]));
-  for (const q of questions) {
-    const quizTopic = topics.find((t) => quizLabel.get(q.quiz_id)?.includes(t.name));
-    const k = quizTopic ? label(quizTopic.id) : "(unmatched)";
-    bump(k, strip(q.question_text) + " " + (q.options || []).map(strip).join(" ") + " " + strip(q.explanation));
+  console.log("ESTATE COVERAGE (per subject-level)");
+  console.log("label".padEnd(34), "topics".padStart(7), "notes".padStart(7), "lessons".padStart(8), "questions".padStart(10), "gaps".padStart(6));
+  let emptyTopics = 0;
+  for (const row of perSubject) {
+    const notes = Number(row.materials);
+    const lessons = Number(row.lessons);
+    const qs = questions.get(row.label) || 0;
+    const gaps = [notes === 0 ? "notes" : null, lessons === 0 ? "lessons" : null, qs === 0 ? "questions" : null].filter(Boolean);
+    if (gaps.length) emptyTopics += 1;
+    console.log(
+      String(row.label).padEnd(34),
+      String(row.topics).padStart(7),
+      String(notes).padStart(7),
+      String(lessons).padStart(8),
+      String(qs).padStart(10),
+      (gaps.join("+") || "-").padStart(6)
+    );
   }
+  const totalTopics = perSubject.reduce((n, r) => n + Number(r.topics), 0);
+  console.log(`\n${perSubject.length} subject-levels, ${totalTopics} topics, ${emptyTopics} with a missing layer.`);
 
+  let uncoveredTotal = 0;
   for (const [group, items] of Object.entries(REQUIREMENTS)) {
-    const text = textFor.get(group) || "";
-    console.log(`\n════ ${group}   (text corpus ${text.length.toLocaleString()} chars)`);
+    const text = corpus.get(group) || "";
+    console.log(`\n${group} — syllabus items (text corpus ${text.length.toLocaleString()} chars)`);
+    if (!text) {
+      console.log("   ! no text at all for this subject-level — every item reads as uncovered");
+    }
     const missing = [];
     for (const [name, variants] of items) {
       const hit = variants.find((v) => text.includes(v.toLowerCase()));
-      if (hit) console.log(`   ✓ ${name}  (matched "${hit}")`);
-      else { console.log(`   ✗ ${name}  — no mention anywhere (notes, lessons, questions)`); missing.push(name); }
+      if (hit) console.log(`   ok  ${name}`);
+      else {
+        console.log(`   GAP ${name}`);
+        missing.push(name);
+      }
     }
-    console.log(`   → ${missing.length} uncovered of ${items.length}: ${missing.join(", ") || "none"}`);
+    uncoveredTotal += missing.length;
+    console.log(`   ${missing.length} uncovered of ${items.length}${missing.length ? `: ${missing.join(", ")}` : ""}`);
+  }
+
+  if (process.argv.includes("--strict") && uncoveredTotal > 0) {
+    console.error(`\n${uncoveredTotal} syllabus items uncovered`);
+    process.exit(1);
   }
 })().catch((e) => {
   console.error("FAILED:", e.message);
