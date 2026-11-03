@@ -1,4 +1,4 @@
-// Maintenance mode switch — the site is DOWN right now.
+// Maintenance mode switch — the site is UP right now.
 //
 // The database is being moved to Cloudflare and DNS is being re-pointed, so the
 // app is taken offline rather than serving half-broken pages against a database
@@ -16,7 +16,7 @@
 // flipping the constant back and forth.
 
 /** Master switch. `true` = site shows the maintenance page only. */
-export const MAINTENANCE_MODE = true;
+export const MAINTENANCE_MODE = false;
 
 const BYPASS_PARAM = "maintenance";
 
