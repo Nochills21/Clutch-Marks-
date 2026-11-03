@@ -9,7 +9,7 @@
 // Regenerate after adding, renaming or removing topics:
 //   node scripts/generate-topic-manifest.cjs
 //
-// Generated: 2026-11-03 · 265 topics
+// Generated: 2026-11-03 · 282 topics
 export interface TopicManifestEntry {
   subjectSlug: string;
   subjectName: string;
@@ -277,6 +277,23 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "physics", subjectName: "Physics", level: "OL", topicSlug: "pressure-density", topicName: "Pressure & Density" },
   { subjectSlug: "physics", subjectName: "Physics", level: "OL", topicSlug: "thermal-physics", topicName: "Thermal Physics" },
   { subjectSlug: "physics", subjectName: "Physics", level: "OL", topicSlug: "waves-sound", topicName: "Waves & Sound" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-1-1", topicName: "A2 Physics (OxfordAQA International A-level): Motion in a circle" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-1-2", topicName: "A2 Physics (OxfordAQA International A-level): Simple harmonic motion" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-2-1", topicName: "A2 Physics (OxfordAQA International A-level): Electric fields" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-2-2", topicName: "A2 Physics (OxfordAQA International A-level): Magnetic fields" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-3-1", topicName: "A2 Physics (OxfordAQA International A-level): Nuclear physics" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-3-2", topicName: "A2 Physics (OxfordAQA International A-level): Particle physics" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "A2", topicSlug: "5-4-1", topicName: "A2 Physics (OxfordAQA International A-level): Nuclear energy" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-1-1", topicName: "AS Physics (OxfordAQA International A-level): Kinematics" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-1-2", topicName: "AS Physics (OxfordAQA International A-level): Work, energy and power" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-1-3", topicName: "AS Physics (OxfordAQA International A-level): Materials" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-1-4", topicName: "AS Physics (OxfordAQA International A-level): Medical physics — X-rays and imaging" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-2-1", topicName: "AS Physics (OxfordAQA International A-level): Electric circuits" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-2-2", topicName: "AS Physics (OxfordAQA International A-level): Practical electric circuits" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-3-1", topicName: "AS Physics (OxfordAQA International A-level): Materials" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-3-2", topicName: "AS Physics (OxfordAQA International A-level): Medical physics — X-rays, ultrasound and imaging" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-4-1", topicName: "AS Physics (OxfordAQA International A-level): Waves" },
+  { subjectSlug: "physics-ial", subjectName: "Physics (OxfordAQA International A-Level)", level: "AS", topicSlug: "4-4-2", topicName: "AS Physics (OxfordAQA International A-level): Quantum phenomena" },
   { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "electricity-and-magnetism", topicName: "Electricity and magnetism" },
   { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "energy", topicName: "Energy" },
   { subjectSlug: "physics-oxfordaqa", subjectName: "Physics (OxfordAQA)", level: "IGCSE", topicSlug: "forces-and-their-effects", topicName: "Forces and their effects" },
