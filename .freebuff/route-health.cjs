@@ -19,6 +19,7 @@
  *   node .freebuff/route-health.cjs                          # dev server on :8080
  *   node .freebuff/route-health.cjs --base https://clutchmarks.study
  *   node .freebuff/route-health.cjs --limit 12 --json .freebuff-tmp/health.json
+ *   node .freebuff/route-health.cjs --match '^/study/mathematics-ial/'   # one qualification
  *   ROUTE_HEALTH_PASSWORD=... node .freebuff/route-health.cjs --as pupil@example.com
  *
  * `--as` signs in first and injects the session before every navigation, so the
@@ -243,7 +244,23 @@ async function main() {
 
   let list = await routes();
   if (only) list = list.filter((route) => route.kind === only);
+  // A qualification's routes cannot be selected by kind alone, and sweeping all
+  // 597 to check 116 wastes five minutes: `--match` takes a regex over the URL.
+  const match = arg("match", null);
+  if (match) {
+    // A shell that keeps the wrapping quotes turns the pattern into a literal
+    // that matches nothing (measured: `--match '^/study/x/'` selected 0 routes).
+    const pattern = new RegExp(String(match).replace(/^['"]|['"]$/g, ""));
+    list = list.filter((route) => pattern.test(route.url));
+  }
   if (limit) list = list.slice(0, limit);
+  // An empty sweep is not a healthy estate: `0/0 routes healthy` with exit 0 is
+  // how a filter typo passes for a clean run (measured — `--match` with no
+  // match reported PASS).
+  if (!list.length) {
+    console.error(`route-health: 0 routes selected${match ? ` by --match ${match}` : ""} — nothing was checked`);
+    process.exit(2);
+  }
   console.log(`${list.length} routes against ${base}`);
 
   const browser = await puppeteer.launch({

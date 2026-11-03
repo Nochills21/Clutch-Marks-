@@ -9,7 +9,7 @@
 // Regenerate after adding, renaming or removing topics:
 //   node scripts/generate-topic-manifest.cjs
 //
-// Generated: 2026-11-01 · 227 topics
+// Generated: 2026-11-03 · 265 topics
 export interface TopicManifestEntry {
   subjectSlug: string;
   subjectName: string;
@@ -205,6 +205,44 @@ export const TOPIC_MANIFEST: TopicManifestEntry[] = [
   { subjectSlug: "mathematics", subjectName: "Mathematics", level: "OL", topicSlug: "transformations-and-vectors", topicName: "Transformations and Vectors" },
   { subjectSlug: "mathematics", subjectName: "Mathematics", level: "OL", topicSlug: "trigonometry-right-angled-triangles", topicName: "Trigonometry — Right-Angled Triangles" },
   { subjectSlug: "mathematics", subjectName: "Mathematics", level: "OL", topicSlug: "trigonometry-sine-and-cosine-rules", topicName: "Trigonometry — Sine and Cosine Rules" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-1", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Functions and Graphs" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-10", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Numerical Methods" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-11", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Numerical Integration" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-12", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Vectors" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-2", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Equations and Inequalities" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-3", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Algebra and Expressions" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-4", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Sequences, Series and Binomial Expansion" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-5", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Coordinate Geometry (Parametric Equations)" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-6", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Trigonometry" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-7", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Exponentials and Logarithms" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-8", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Differentiation" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-3-9", topicName: "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Integration and Differential Equations" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-4-1", topicName: "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Probability Distributions" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-4-2", topicName: "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Statistical Estimation" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-4-3", topicName: "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Hypothesis Testing" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-4-4", topicName: "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Further Hypothesis Testing" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-5-1", topicName: "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Mechanics Foundations" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-5-2", topicName: "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Kinematics" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-5-3", topicName: "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Forces and Newton's Laws" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-5-4", topicName: "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Moments and Rigid Bodies" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "A2", topicSlug: "3-5-5", topicName: "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Work, Energy and Circular Motion" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-1", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Algebra and Expressions" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-2", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Equations and Inequalities" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-3", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Functions and Graphs" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-4", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Coordinate Geometry" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-5", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Differentiation" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-6", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Integration" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-7", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Numerical Methods" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-1-8", topicName: "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Sequences, Series and Binomial Expansion" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-1", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Coordinate Geometry of Circles" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-2", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Trigonometry" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-3", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Exponentials and Logarithms" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-4", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Probability" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-5", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Probability Distributions" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-6", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Mechanics Foundations" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-7", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Kinematics" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-8", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Forces and Newton's Laws" },
+  { subjectSlug: "mathematics-ial", subjectName: "Mathematics (OxfordAQA International A-Level)", level: "AS", topicSlug: "3-2-9", topicName: "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Momentum and Impulse" },
   { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "algebra", topicName: "Algebra" },
   { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "geometry-and-measures", topicName: "Geometry and measures" },
   { subjectSlug: "mathematics-oxfordaqa", subjectName: "Mathematics (OxfordAQA)", level: "IGCSE", topicSlug: "number", topicName: "Number" },

@@ -1,0 +1,216 @@
+// OxfordAQA International A-Level Mathematics (9660) — AS, P1 Pure Maths.
+// Topic 3.1.1 "Algebra and Expressions".
+//
+// Hand-authored to the estate's own bar: 24 questions, 8 in each tier
+// (check = recall/one-step, drill = apply a method, exam = exam-style reasoning),
+// two per specification statement per tier, so every statement is covered.
+// `c` is the 0-based index of the correct option; the keys are spread
+// 5/7/6/6 across the four indices (29% at the worst index) instead of piling up
+// on option A.
+module.exports = {
+  subject: "mathematics-ial",
+  level: "AS",
+  topicSlug: "3-1-1",
+  title: "Algebra and Expressions — Topic Questions",
+  questions: [
+    // ── 3.1.1.1 Indices and surds ───────────────────────────────────────────
+    {
+      st: "3.1.1.1",
+      d: "check",
+      q: "Simplify (2x^3)^2, giving your answer in its simplest form.",
+      o: ["4x^6", "2x^6", "4x^5", "4x^9"],
+      c: 0,
+      e: "Both parts are squared: 2 squared is 4, and (x^3)^2 multiplies the powers to give x^6. Multiplying the power by 2 rather than squaring it is the usual slip that produces 4x^5.",
+    },
+    {
+      st: "3.1.1.1",
+      d: "check",
+      q: "Simplify the expression x^5 ÷ x^2.",
+      o: ["x^3", "x^7", "x^10", "x^-3"],
+      c: 0,
+      e: "Dividing powers of the same base subtracts the indices: 5 - 2 = 3, so the answer is x^3. Adding them instead gives x^7, which is the multiplication law misapplied.",
+    },
+    {
+      st: "3.1.1.1",
+      d: "drill",
+      q: "Write the surd √50 in the form a√2, where a is an integer.",
+      o: ["2√5", "25√2", "5√2", "10√5"],
+      c: 2,
+      e: "Look for a square factor: 50 = 25 × 2, so √50 = √25 × √2 = 5√2. Leaving 25 inside the root or taking out 2 instead of 25 both show the factor was not identified as a perfect square.",
+    },
+    {
+      st: "3.1.1.1",
+      d: "drill",
+      q: "Evaluate 27^(2/3), giving your answer as an integer.",
+      o: ["18", "3", "6", "9"],
+      c: 3,
+      e: "A power of two thirds means take the cube root and then square. The cube root of 27 is 3, and 3 squared is 9. Answering 3 stops after the root and answer 18 squares 27 first.",
+    },
+    {
+      st: "3.1.1.1",
+      d: "exam",
+      q: "Rationalise the denominator of 6/√3, giving the answer in its simplest form.",
+      o: ["6√3", "3√3", "√18", "2√3"],
+      c: 3,
+      e: "Multiply top and bottom by √3 to get 6√3/3, then divide by the common factor of 3 to leave 2√3. Stopping at 6√3 keeps a surd that is not in simplest form.",
+    },
+    {
+      st: "3.1.1.1",
+      d: "exam",
+      q: "Given that 2^(x + 1) = 8^(x - 1), find the value of x.",
+      o: ["1", "3", "2", "4"],
+      c: 2,
+      e: "Write both sides with base 2: 8 is 2^3, so 2^(x+1) = 2^(3x-3). Equating indices gives x + 1 = 3x - 3, so 4 = 2x and x = 2. Comparing the powers without rewriting 8 is the trap.",
+    },
+
+    // ── 3.1.1.2 Expanding and factorising ───────────────────────────────────
+    {
+      st: "3.1.1.2",
+      d: "check",
+      q: "Expand and simplify (x + 3)(x - 5).",
+      o: ["x^2 + 2x - 15", "x^2 - 2x - 15", "x^2 - 8x - 15", "x^2 - 2x + 15"],
+      c: 1,
+      e: "The four products are x^2, -5x, +3x and -15. Collecting the middle terms gives -2x, and the constant is negative because 3 times -5 is -15.",
+    },
+    {
+      st: "3.1.1.2",
+      d: "check",
+      q: "Expand the brackets in 3x(2x - 5).",
+      o: ["6x^2 + 15x", "6x^2 - 15x", "6x - 15x^2", "6x^2 - 5"],
+      c: 1,
+      e: "Multiply each term inside the bracket by 3x: 3x times 2x is 6x^2 and 3x times -5 is -15x. Dropping the x from the second term gives the wrong answer 6x^2 - 5.",
+    },
+    {
+      st: "3.1.1.2",
+      d: "drill",
+      q: "Factorise 6x^2 + 9x fully.",
+      o: ["3x(2x + 9)", "2x(3x + 3)", "3x(2x + 3)", "3(2x^2 + 9x)"],
+      c: 2,
+      e: "The highest common factor of 6x^2 and 9x is 3x, leaving 2x and 3 inside the bracket. Taking out only 3 leaves a common x still inside, so the factorisation is not complete.",
+    },
+    {
+      st: "3.1.1.2",
+      d: "drill",
+      q: "Factorise x^2 - 7x + 12.",
+      o: ["(x + 3)(x + 4)", "(x - 2)(x - 6)", "(x - 3)(x - 4)", "(x - 1)(x - 12)"],
+      c: 2,
+      e: "Two numbers must multiply to 12 and add to -7, namely -3 and -4. Their product is positive and their sum negative, which is why both signs are minus.",
+    },
+    {
+      st: "3.1.1.2",
+      d: "exam",
+      q: "The expression x^2 + kx + 12 factorises as (x + 3)(x + m), where k and m are integers. Find k.",
+      o: ["4", "7", "9", "15"],
+      c: 1,
+      e: "Comparing the constant terms gives 3m = 12, so m = 4. Comparing the x coefficients then gives k = 3 + 4 = 7. Reporting m as the answer is the trap here.",
+    },
+    {
+      st: "3.1.1.2",
+      d: "exam",
+      q: "Simplify (x^2 - 9)/(x^2 + x - 12), stating the value of x for which the original expression is undefined.",
+      o: ["(x + 3)/(x + 4)", "(x - 3)/(x + 4)", "(x + 3)/(x - 4)", "(x^2 - 9)/(x - 4)"],
+      c: 0,
+      e: "Factorise both parts: (x-3)(x+3) over (x+4)(x-3). The common factor (x-3) cancels to leave (x+3)/(x+4), and the original is undefined at x = 3, the value that makes the cancelled factor zero.",
+    },
+
+    // ── 3.1.1.3 Quadratics and completing the square ────────────────────────
+    {
+      st: "3.1.1.3",
+      d: "check",
+      q: "Write x^2 + 6x + 5 in completed-square form.",
+      o: ["(x + 3)^2 + 4", "(x + 6)^2 - 31", "(x + 3)^2 + 14", "(x + 3)^2 - 4"],
+      c: 3,
+      e: "(x + 3)^2 expands to x^2 + 6x + 9, which is 4 more than the expression given, so subtract 4. Adding the difference instead of subtracting it is the most common error.",
+    },
+    {
+      st: "3.1.1.3",
+      d: "check",
+      q: "Which expression is the discriminant of ax^2 + bx + c = 0?",
+      o: ["b^2 + 4ac", "b^2 - 4ac", "4ac - b^2", "2a/b"],
+      c: 1,
+      e: "The discriminant is b^2 - 4ac, the part under the square root in the quadratic formula. Its sign decides how many real roots the equation has.",
+    },
+    {
+      st: "3.1.1.3",
+      d: "drill",
+      q: "Find the minimum value of x^2 - 8x + 21.",
+      o: ["5", "21", "4", "-5"],
+      c: 0,
+      e: "Completing the square gives (x - 4)^2 + 5. A square is never negative, so the smallest value comes from the square being zero, and the expression is then 5.",
+    },
+    {
+      st: "3.1.1.3",
+      d: "drill",
+      q: "Solve x^2 - 5x + 6 = 0.",
+      o: ["x = -2 or x = -3", "x = 1 or x = 6", "x = -1 or x = 6", "x = 2 or x = 3"],
+      c: 3,
+      e: "The expression factorises as (x - 2)(x - 3). A product is zero when a factor is zero, so x = 2 or x = 3; the roots are the values that make each bracket zero, not the numbers inside it.",
+    },
+    {
+      st: "3.1.1.3",
+      d: "exam",
+      q: "For which values of the constant k does x^2 + kx + 9 = 0 have equal roots?",
+      o: ["k = 6 only", "k = ±6", "k = ±3", "k = 9"],
+      c: 1,
+      e: "Equal roots need the discriminant to be zero: k^2 - 4(1)(9) = 0, so k^2 = 36 and k = 6 or k = -6. Taking only the positive root loses half the solutions.",
+    },
+    {
+      st: "3.1.1.3",
+      d: "exam",
+      q: "The curve y = x^2 + 2x + 5 has a minimum at which point?",
+      o: ["(-1, 4)", "(1, 4)", "(-1, 5)", "(2, 5)"],
+      c: 0,
+      e: "Completing the square gives (x + 1)^2 + 4, so the square is zero at x = -1 and the value there is 4. The turning point is the vertex, not the y-intercept.",
+    },
+
+    // ── 3.1.1.4 Polynomial division, factor and remainder theorems ──────────
+    {
+      st: "3.1.1.4",
+      d: "check",
+      q: "When x^3 - 2x^2 + 4x - 7 is divided by (x - 1), what is the remainder?",
+      o: ["0", "4", "-4", "-7"],
+      c: 2,
+      e: "By the remainder theorem the remainder is the value at x = 1: 1 - 2 + 4 - 7 = -4. Substituting 1 and adding signed terms carelessly gives 0 instead.",
+    },
+    {
+      st: "3.1.1.4",
+      d: "check",
+      q: "According to the factor theorem, (x - a) is a factor of f(x) precisely when which statement holds?",
+      o: ["f(0) = a", "f(a) = 1", "f(-a) = 0", "f(a) = 0"],
+      c: 3,
+      e: "A factor corresponds to a root, so f(a) must be zero. Substituting -a tests the factor (x + a) instead, which is the sign slip the theorem punishes.",
+    },
+    {
+      st: "3.1.1.4",
+      d: "drill",
+      q: "Given that (x - 2) is a factor of x^3 + ax^2 - 4x + 4, find the value of a.",
+      o: ["1", "-2", "2", "-1"],
+      c: 3,
+      e: "A factor of (x - 2) means the value at x = 2 is zero: 8 + 4a - 8 + 4 = 0, so 4a = -4 and a = -1. Check the sign of the constant when substituting.",
+    },
+    {
+      st: "3.1.1.4",
+      d: "drill",
+      q: "Find the remainder when x^3 + 2x^2 - 5 is divided by (x + 1).",
+      o: ["4", "-4", "-5", "-6"],
+      c: 1,
+      e: "The divisor is (x + 1), so substitute x = -1: -1 + 2 - 5 = -4. Substituting +1 instead tests the factor (x - 1) and gives the wrong sign.",
+    },
+    {
+      st: "3.1.1.4",
+      d: "exam",
+      q: "Divide 2x^3 + 3x^2 - 11x - 6 by (x + 3).",
+      o: ["2x^2 + 3x - 2", "2x^2 - 3x - 2", "2x^2 - 9x - 2", "2x^2 - 3x + 2"],
+      c: 1,
+      e: "Long division gives 2x^2, then -3x, then -2, with no remainder because the value at x = -3 is zero. Multiplying back out is the quickest check that the middle term sign is right.",
+    },
+    {
+      st: "3.1.1.4",
+      d: "exam",
+      q: "f(x) = x^3 - 6x^2 + 11x - 6 has f(1) = 0 and f(2) = 0. What is its complete factorisation?",
+      o: ["(x - 1)(x - 2)(x + 3)", "(x + 1)(x - 2)(x - 3)", "(x - 1)(x - 2)(x - 3)", "(x - 1)(x + 2)(x - 3)"],
+      c: 2,
+      e: "Each known root supplies a linear factor: (x - 1) and (x - 2), leaving (x - 3) for the final root. Expanding the candidate choices and checking the constant term of -6 confirms which one is right.",
+    },
+  ],
+};
