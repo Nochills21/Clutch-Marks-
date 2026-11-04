@@ -29,7 +29,8 @@ import { PASSWORD_RULES_TEXT, validatePassword, isBreachedPassword } from "@/lib
 // and the database: one definition in @/lib/username, not three copies.
 import { USERNAME_MAX, USERNAME_RE, USERNAME_RULES, normalizeUsername } from "@/lib/username";
 import { buildSignupConsent } from "@/lib/legal";
-import { fetchEnabledProviders, signInWithGoogle, NO_PROVIDERS } from "@/lib/oauthProviders";
+import { fetchEnabledProviders, signInWithGoogle, signInWithGoogleCredential, NO_PROVIDERS } from "@/lib/oauthProviders";
+import { mountGoogleButton } from "@/lib/googleIdentity";
 // The password step is not the last step for an account with a second factor:
 // GoTrue hands back an AAL1 session and the admin console (and every admin write)
 // stays shut until a code is verified here.
@@ -70,11 +71,52 @@ export default function Auth() {
   // configured — a button that always errors is worse than no button.
   const [providers, setProviders] = useState(NO_PROVIDERS);
   const [socialLoading, setSocialLoading] = useState(false);
+  // Google's own button renders into this slot. When Identity Services cannot load (a
+  // blocked script, or the origin missing from the OAuth client) the styled button below
+  // takes over and uses the redirect flow, which still works.
+  const googleSlotRef = useRef<HTMLDivElement>(null);
+  const [googleFallback, setGoogleFallback] = useState(false);
   useEffect(() => {
     let cancelled = false;
     fetchEnabledProviders().then((p) => { if (!cancelled) setProviders(p); });
     return () => { cancelled = true; };
   }, []);
+
+  // The ID token comes from Google's own button; the auth server verifies its signature,
+  // audience and nonce, so nothing here decides who the student is.
+  const handleGoogleCredential = async (credential: string, nonce: string) => {
+    const error = await signInWithGoogleCredential(credential, nonce);
+    if (error) {
+      toast({
+        title: "Google sign-in failed",
+        description: "Please use your email and password instead.",
+        variant: "destructive",
+      });
+      return;
+    }
+    navigate(postLoginPath(searchParams.get("next")), { replace: true });
+  };
+
+  // Mounted once per provider state: initialize() is global to GIS, so re-running it on
+  // every render would re-render the button while the student is using it.
+  useEffect(() => {
+    const element = googleSlotRef.current;
+    if (!providers.google || !element) return;
+    let cancelled = false;
+    setGoogleFallback(false);
+    void mountGoogleButton(element, {
+      credential: (credential, nonce) => {
+        void handleGoogleCredential(credential, nonce);
+      },
+    }).then((mounted) => {
+      if (!cancelled && !mounted) setGoogleFallback(true);
+    });
+    return () => {
+      cancelled = true;
+      element.replaceChildren();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [providers.google]);
 
   const handleGoogle = async () => {
     if (socialLoading) return;
@@ -382,16 +424,24 @@ export default function Auth() {
                   decision. Rendered only when the provider is configured. */}
               {providers.google && (
                 <div className="space-y-4 pt-4">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-11 w-full gap-2.5 bg-secondary/40 text-sm font-medium"
-                    onClick={handleGoogle}
-                    disabled={socialLoading || loading}
-                  >
-                    <GoogleMark />
-                    {socialLoading ? "Opening Google…" : "Continue with Google"}
-                  </Button>
+                  {/* Google renders this itself, inside an iframe served from
+                      accounts.google.com, so the account chooser names clutchmarks.study.
+                      The redirect flow it replaced named the project's supabase.co
+                      callback — a domain the student has no reason to trust at the
+                      moment they are handing over an account. */}
+                  <div ref={googleSlotRef} className="flex w-full justify-center" />
+                  {googleFallback && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-11 w-full gap-2.5 bg-secondary/40 text-sm font-medium"
+                      onClick={handleGoogle}
+                      disabled={socialLoading || loading}
+                    >
+                      <GoogleMark />
+                      {socialLoading ? "Opening Google…" : "Continue with Google"}
+                    </Button>
+                  )}
                   <div className="flex items-center gap-3" aria-hidden="true">
                     <span className="h-px flex-1 bg-border" />
                     <span className="text-[12px] md:text-[11px] uppercase tracking-[0.14em] text-muted-foreground">or</span>
