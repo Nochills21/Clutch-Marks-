@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-03T15:18:38.788Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-04T16:00:38.725Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -2237,6 +2237,50 @@ AS $function$
   )
 $function$;
 
+CREATE OR REPLACE FUNCTION public.lesson_bodies(_ids uuid[])
+ RETURNS TABLE(id uuid, content text)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select l.id, l.content
+    from public.lessons l
+   where l.id = any(_ids)
+     and (
+       public.has_active_plan(auth.uid())
+       or public.is_admin(auth.uid())
+       or exists (
+         select 1 from public.topics t
+          where t.id = l.topic_id
+            and public.teacher_covers_level(auth.uid(), t.subject_level_id)
+       )
+       or public.lesson_is_free(l.id)
+     );
+$function$;
+
+CREATE OR REPLACE FUNCTION public.lesson_is_free(_lesson_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with target as (
+    select l.id, t.subject_level_id
+      from public.lessons l
+      join public.topics t on t.id = l.topic_id
+     where l.id = _lesson_id
+  ),
+  pick as (
+    select l.id
+      from target x
+      join public.topics t on t.subject_level_id = x.subject_level_id
+      join public.lessons l on l.topic_id = t.id
+     order by t.sort_order nulls first, t.id::text, l.sort_order nulls first, l.id::text
+     limit 1
+  )
+  select exists (select 1 from pick p join target x on p.id = x.id);
+$function$;
+
 CREATE OR REPLACE FUNCTION public.link_student_by_email(p_email text)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -2578,6 +2622,66 @@ AS $function$
   );
 $function$;
 
+CREATE OR REPLACE FUNCTION public.note_bodies(_ids uuid[])
+ RETURNS TABLE(id uuid, content text)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select m.id, m.content
+    from public.study_materials m
+   where m.id = any(_ids)
+     and (
+       public.has_active_plan(auth.uid())
+       or public.is_admin(auth.uid())
+       or exists (
+         select 1 from public.topics t
+          where t.id = m.topic_id
+            and public.teacher_covers_level(auth.uid(), t.subject_level_id)
+       )
+       or public.note_is_free(m.id)
+     );
+$function$;
+
+CREATE OR REPLACE FUNCTION public.note_body_presence(_ids uuid[])
+ RETURNS TABLE(id uuid, has_body boolean)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select m.id, m.content is not null
+    from public.study_materials m
+   where m.id = any(_ids);
+$function$;
+
+CREATE OR REPLACE FUNCTION public.note_is_free(_material_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with target as (
+    select m.id, t.subject_level_id
+      from public.study_materials m
+      join public.topics t on t.id = m.topic_id
+     where m.id = _material_id
+       and t.subject_level_id is not null
+  ),
+  pick as (
+    select m.id
+      from target x
+      join public.topics t on t.subject_level_id = x.subject_level_id
+      join public.study_materials m on m.topic_id = t.id
+     where m.material_type is null
+        or m.material_type in ('notes', 'summary')
+     order by (case when m.material_type = 'notes' then 0 else 1 end),
+              m.created_at desc nulls last,
+              m.id::text
+     limit 1
+  )
+  select exists (select 1 from pick p join target x on p.id = x.id);
+$function$;
+
 CREATE OR REPLACE FUNCTION public.notify_admins_error_feedback()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -2888,6 +2992,19 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.quiz_files(_quiz_id uuid)
+ RETURNS TABLE(exam_file_url text, correction_file_url text)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select z.exam_file_url, z.correction_file_url
+    from public.quizzes z
+   where z.id = _quiz_id
+     and auth.uid() is not null
+     and (z.is_published or public.is_admin(auth.uid()));
+$function$;
+
 CREATE OR REPLACE FUNCTION public.rate_limit_status(_bucket text, _limit integer, _window_seconds integer)
  RETURNS TABLE(used integer, remaining integer, resets_at timestamp with time zone)
  LANGUAGE plpgsql
@@ -3180,6 +3297,32 @@ BEGIN
      END IF;
   END LOOP;
 END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.search_note_ids(_term text, _level_ids uuid[] DEFAULT NULL::uuid[])
+ RETURNS SETOF uuid
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select m.id
+    from public.study_materials m
+    join public.topics t on t.id = m.topic_id
+   where length(btrim(coalesce(_term, ''))) >= 2
+     and m.material_type in ('notes', 'summary')
+     and m.content is not null
+     and strpos(lower(m.content), lower(btrim(_term))) > 0
+     and (
+       cardinality(coalesce(_level_ids, '{}'::uuid[])) = 0
+       or t.subject_level_id = any(_level_ids)
+     )
+     and (
+       public.has_active_plan(auth.uid())
+       or public.is_admin(auth.uid())
+       or public.teacher_covers_level(auth.uid(), t.subject_level_id)
+       or public.note_is_free(m.id)
+     )
+   limit 500;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.security_signals()
@@ -3556,6 +3699,23 @@ AS $function$
    order by st.spec_code, st.sort_order, st.code;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.teacher_covers_level(_user_id uuid, _subject_level_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select _user_id is not null
+     and _subject_level_id is not null
+     and exists (
+       select 1
+         from public.teacher_subjects ts
+         join public.subject_levels sl on sl.subject_id = ts.subject_id
+        where ts.user_id = _user_id
+          and sl.id = _subject_level_id
+     );
+$function$;
+
 CREATE OR REPLACE FUNCTION public.today_goal_met(p_user_id uuid)
  RETURNS boolean
  LANGUAGE sql
@@ -3921,6 +4081,7 @@ alter table public."exam_dates" enable row level security;
 alter table public."xp_events" enable row level security;
 alter table public."email_suppressions" enable row level security;
 alter table public."admin_audit_log_archive" enable row level security;
+alter table public."study_materials" enable row level security;
 alter table public."admin_audit_log" enable row level security;
 alter table public."ai_audit_log" enable row level security;
 alter table public."syllabus_statements" enable row level security;
@@ -3929,16 +4090,15 @@ alter table public."notifications" enable row level security;
 alter table public."bookmarks" enable row level security;
 alter table public."announcements" enable row level security;
 alter table public."user_roles" enable row level security;
-alter table public."study_materials" enable row level security;
 alter table public."homework_submissions" enable row level security;
 alter table public."questions" enable row level security;
 alter table public."quiz_attempts" enable row level security;
 alter table public."xp_daily" enable row level security;
-alter table public."quizzes" enable row level security;
 alter table public."lessons" enable row level security;
 alter table public."lesson_progress" enable row level security;
 alter table public."homework" enable row level security;
 alter table public."subjects" enable row level security;
+alter table public."quizzes" enable row level security;
 alter table public."subject_levels" enable row level security;
 alter table public."topics" enable row level security;
 alter table public."ai_correction" enable row level security;
@@ -3953,8 +4113,8 @@ alter table public."weekly_reports" enable row level security;
 alter table public."parent_student_links" enable row level security;
 alter table public."material_progress" enable row level security;
 alter table public."_seed_fixes" enable row level security;
-alter table public."flashcard_sets" enable row level security;
 alter table public."past_papers" enable row level security;
+alter table public."flashcard_sets" enable row level security;
 alter table public."practice_attempts" enable row level security;
 alter table public."content_feedback" enable row level security;
 alter table public."question_bookmarks" enable row level security;
@@ -4392,8 +4552,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."l
 grant SELECT on public."lesson_progress" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."lesson_progress" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."lesson_progress" to service_role;
-grant SELECT on public."lessons" to anon;
-grant DELETE, INSERT, SELECT, UPDATE on public."lessons" to authenticated;
+grant DELETE, INSERT, UPDATE on public."lessons" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."lessons" to service_role;
 grant SELECT on public."login_lookup_throttle" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."login_lookup_throttle" to authenticated;
@@ -4419,7 +4578,6 @@ grant SELECT on public."past_paper_attempts" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."past_paper_attempts" to service_role;
 grant SELECT on public."past_paper_link_checks" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."past_paper_link_checks" to service_role;
-grant SELECT on public."past_papers" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."past_papers" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."past_papers" to service_role;
 grant SELECT on public."plans" to anon;
@@ -4442,7 +4600,6 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."q
 grant SELECT on public."quiz_attempts" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."quiz_attempts" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."quiz_attempts" to service_role;
-grant SELECT on public."quizzes" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."quizzes" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."quizzes" to service_role;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."rate_limit_events" to service_role;
@@ -4455,8 +4612,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."s
 grant SELECT on public."student_subject_prefs" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."student_subject_prefs" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."student_subject_prefs" to service_role;
-grant SELECT on public."study_materials" to anon;
-grant DELETE, INSERT, SELECT, UPDATE on public."study_materials" to authenticated;
+grant DELETE, INSERT, UPDATE on public."study_materials" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."study_materials" to service_role;
 grant SELECT on public."study_plans" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."study_plans" to authenticated;
