@@ -104,6 +104,14 @@
   "updated_at": "2026-10-24 10:08:54.159664+00"
  },
  {
+  "id": "0a7e3fb8-4040-4fe4-a846-3271dda8f6a7",
+  "topic_id": "d274bd8b-4c4e-4976-9e17-4b570c0a1631",
+  "title": "Statistical Estimation — Key Terms & Definitions",
+  "description": "Recall cards for Statistical Estimation, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:58:43.975105+00",
+  "updated_at": "2026-11-03 12:58:43.975105+00"
+ },
+ {
   "id": "0a9e40cf-30d0-42af-a3e1-073574a67a08",
   "topic_id": "8d0d8de0-b21c-442e-b67f-da1c97070f4e",
   "title": "Experimental Techniques and Chemical Analysis — Key Terms & Definitions",
@@ -118,6 +126,14 @@
   "description": "Rapid-recall cards for Analysing Language Choices.",
   "created_at": "2026-10-19 10:17:40.897405+00",
   "updated_at": "2026-10-19 10:17:40.897405+00"
+ },
+ {
+  "id": "0d637d9a-a316-45c7-9e9c-d8e8b97aa4e2",
+  "topic_id": "6a3cf0ba-6863-4ea6-bef4-e7c0326aa7a5",
+  "title": "Momentum and Impulse — Key Terms & Definitions",
+  "description": "Recall cards for Momentum and Impulse, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:36:48.244445+00",
+  "updated_at": "2026-11-03 12:36:48.244445+00"
  },
  {
   "id": "0dc5b35e-44f8-494e-a6ed-26c37937308b",
@@ -200,6 +216,14 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "1a58f0ff-4e2a-4c35-acf6-f71a5beef012",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "title": "Integration and Differential Equations — Key Terms & Definitions",
+  "description": "Recall cards for Integration and Differential Equations, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:51:36.89173+00",
+  "updated_at": "2026-11-03 12:51:36.89173+00"
+ },
+ {
   "id": "1a78959e-6b0c-49ce-80df-37299230fc86",
   "topic_id": "baa2f4b9-e4de-4c14-a6ec-9ad2a7a2ced8",
   "title": "Sequences and Series — Key Terms & Definitions",
@@ -208,12 +232,28 @@
   "updated_at": "2026-10-19 09:39:56.147114+00"
  },
  {
+  "id": "1acb0ca9-cc3a-4b8e-ba34-09e00cc16dd8",
+  "topic_id": "f035b486-16e9-4cac-be37-6ef604182aa4",
+  "title": "Forces and Newton's Laws — Key Terms & Definitions",
+  "description": "Recall cards for Forces and Newton's Laws, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:36:48.244445+00",
+  "updated_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
   "id": "1afb1d21-a870-449e-9461-d42fcae12a58",
   "topic_id": "3f3c0154-5946-4d1c-ac42-12749a11f41e",
   "title": "Coordination, Response and Gene Technology — Key Terms & Definitions",
   "description": "Rapid-recall cards for Coordination, Response and Gene Technology.",
   "created_at": "2026-10-19 10:13:23.382937+00",
   "updated_at": "2026-10-19 10:13:23.382937+00"
+ },
+ {
+  "id": "1b3a28cb-9313-44f9-aea3-b2b7fbc0530e",
+  "topic_id": "1abfa1ab-7632-44d2-9e2e-7c1e04e25317",
+  "title": "Mechanics Foundations — Key Terms & Definitions",
+  "description": "Recall cards for Mechanics Foundations, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:36:48.244445+00",
+  "updated_at": "2026-11-03 12:36:48.244445+00"
  },
  {
   "id": "1be83c89-e448-48fc-a899-a46b825e27ed",
@@ -262,6 +302,14 @@
   "description": "Key terms and facts from the Sequences and Series study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:50.23248+00"
+ },
+ {
+  "id": "1f1fa675-f31a-44b1-a1bd-202f077d4fdd",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "title": "Probability Distributions — Key Terms & Definitions",
+  "description": "Recall cards for Probability Distributions, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:58:43.975105+00",
+  "updated_at": "2026-11-03 12:58:43.975105+00"
  },
  {
   "id": "1f62daf1-d8a7-49bd-9267-44e7dcd5319e",
@@ -328,6 +376,14 @@
   "updated_at": "2026-09-30 17:20:50.23248+00"
  },
  {
+  "id": "2c8a8a60-992b-4d17-8049-f491dcfe6f9b",
+  "topic_id": "3e7d3c8d-2331-4ccd-8550-9a2ebc146eae",
+  "title": "Kinematics — Key Terms & Definitions",
+  "description": "Recall cards for Kinematics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:06:19.299756+00",
+  "updated_at": "2026-11-03 13:06:19.299756+00"
+ },
+ {
   "id": "2ddc404d-e94b-46ae-a883-586e7d1126d6",
   "topic_id": "049a241b-af94-4f3f-ab03-d55260b5fe3b",
   "title": "Generating and Distributing Electricity — Key Terms & Definitions",
@@ -352,6 +408,14 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "32753c1d-4a73-45fe-bd75-6e106dab8e99",
+  "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
+  "title": "Kinematics — Key Terms & Definitions",
+  "description": "Recall cards for Kinematics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:36:48.244445+00",
+  "updated_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
   "id": "32a196b1-1330-4f0e-ae9d-2827a1579e78",
   "topic_id": "abeb9a4a-93ac-4df3-863c-86b3fe838f76",
   "title": "Key terms: Motion in a circle and gravity",
@@ -374,6 +438,14 @@
   "description": "Key terms and facts from the Number — Ratio, Rate and Proportion study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "33cc128b-1cce-4883-82c8-77cbb7dd9e8f",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "title": "Kinematics — Key Terms & Definitions",
+  "description": "Recall cards for Kinematics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:44:55.956111+00",
+  "updated_at": "2026-11-03 13:44:55.956111+00"
  },
  {
   "id": "3420a053-3d2b-4116-839a-cd1d40989817",
@@ -414,6 +486,14 @@
   "description": "Key terms and facts from the Algorithms & Programming study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "3e6020dd-1da1-46b6-9baa-4e8c4378b41a",
+  "topic_id": "b58c5b8d-9bd3-4a0a-9982-80d75663faef",
+  "title": "Work, Energy and Circular Motion — Key Terms & Definitions",
+  "description": "Recall cards for Work, Energy and Circular Motion, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:06:19.299756+00",
+  "updated_at": "2026-11-03 13:06:19.299756+00"
  },
  {
   "id": "3f64d02c-f322-4125-98fe-a7766cde6919",
@@ -592,6 +672,14 @@
   "updated_at": "2026-10-19 09:56:24.235503+00"
  },
  {
+  "id": "5209924e-a76f-4112-8e4e-fc07a35d8c3c",
+  "topic_id": "142edce8-6f28-4c4b-a0cb-a36ec7979ad7",
+  "title": "Vectors — Key Terms & Definitions",
+  "description": "Recall cards for Vectors, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:58:43.975105+00",
+  "updated_at": "2026-11-03 12:58:43.975105+00"
+ },
+ {
   "id": "523d46a0-2a1f-411f-a791-464a78deb79e",
   "topic_id": "e1e9eead-fb8c-402e-9894-ec34fa6a8e79",
   "title": "Web Technologies",
@@ -608,12 +696,28 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "52d90841-c5b0-4fb1-bc31-8116e9bc2abf",
+  "topic_id": "2b13a089-f76f-4c35-8d52-aa3971a85103",
+  "title": "Forces and Newton's Laws — Key Terms & Definitions",
+  "description": "Recall cards for Forces and Newton's Laws, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:06:19.299756+00",
+  "updated_at": "2026-11-03 13:06:19.299756+00"
+ },
+ {
   "id": "54511eff-803f-49a4-b183-77b3c2fdbb45",
   "topic_id": "52889198-3121-4be7-8cd7-e3bd37e97430",
   "title": "Thermal Physics",
   "description": "Key terms and facts from the Thermal Physics study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "56622b4a-16e5-4c45-ab7d-8fc200a23354",
+  "topic_id": "bf7b67d9-fd87-4e75-9db8-475a4ac11816",
+  "title": "Moments and Rigid Bodies — Key Terms & Definitions",
+  "description": "Recall cards for Moments and Rigid Bodies, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:06:19.299756+00",
+  "updated_at": "2026-11-03 13:06:19.299756+00"
  },
  {
   "id": "56d2f37a-61ab-4b9e-a22b-2ff4c53897ac",
@@ -664,6 +768,14 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "title": "Magnetic Fields — Key Terms & Definitions",
+  "description": "Recall cards for Magnetic Fields, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:58:46.498286+00",
+  "updated_at": "2026-11-03 14:00:59.836097+00"
+ },
+ {
   "id": "5df336d4-7652-425c-bf34-fc170da04975",
   "topic_id": "372710b0-fcac-4f55-af62-67b9bec5940c",
   "title": "Data Structures",
@@ -686,6 +798,22 @@
   "description": "Recall cards for Acids, Bases and Salts, each tagged with the specification statement it covers.",
   "created_at": "2026-11-01 05:45:35.147427+00",
   "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
+  "id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "title": "Motion in a Circle — Key Terms & Definitions",
+  "description": "Recall cards for Motion in a Circle, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:58:46.498286+00",
+  "updated_at": "2026-11-03 14:00:59.836097+00"
+ },
+ {
+  "id": "602e97d5-34f1-4de4-af2e-b8da36693860",
+  "topic_id": "8979d094-7614-4975-af24-ac5af93146aa",
+  "title": "Coordinate Geometry (Parametric Equations) — Key Terms & Definitions",
+  "description": "Recall cards for Coordinate Geometry (Parametric Equations), each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:43:45.02606+00",
+  "updated_at": "2026-11-03 12:43:45.02606+00"
  },
  {
   "id": "60fc4ffd-a179-4306-86c5-7b7fca0ce2de",
@@ -712,12 +840,36 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "62d9d18a-d115-4ff2-a837-d59629786f79",
+  "topic_id": "60c5a869-5b69-42ef-b0ef-f4cbb5bf4787",
+  "title": "Hypothesis Testing — Key Terms & Definitions",
+  "description": "Recall cards for Hypothesis Testing, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:58:43.975105+00",
+  "updated_at": "2026-11-03 12:58:43.975105+00"
+ },
+ {
   "id": "6383f2b6-41d9-4c2f-8251-ec812a3dbc2c",
   "topic_id": "35b1da75-be47-4c45-8751-9a70ae75875a",
   "title": "Key terms: thermal-physics",
   "description": "Extra recall for the Cambridge IGCSE physics topic.",
   "created_at": "2026-10-13 14:13:02.496566+00",
   "updated_at": "2026-10-13 14:13:02.496566+00"
+ },
+ {
+  "id": "64127ca1-82a8-4ae2-a296-cef6f28410a1",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "title": "Trigonometry — Key Terms & Definitions",
+  "description": "Recall cards for Trigonometry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:51:36.89173+00",
+  "updated_at": "2026-11-03 12:51:36.89173+00"
+ },
+ {
+  "id": "64d9ce73-1bf9-4b2e-87fb-e76194ca7bbc",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "title": "Functions and Graphs — Key Terms & Definitions",
+  "description": "Recall cards for Functions and Graphs, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:43:45.02606+00",
+  "updated_at": "2026-11-03 12:43:45.02606+00"
  },
  {
   "id": "656f3c57-d858-48b2-898e-ce99343a124c",
@@ -760,6 +912,22 @@
   "updated_at": "2026-10-19 10:05:40.927242+00"
  },
  {
+  "id": "667e9f92-4342-4595-a2d9-15faa8e8f777",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "title": "Materials — Key Terms & Definitions",
+  "description": "Recall cards for Materials, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:44:55.956111+00",
+  "updated_at": "2026-11-03 13:44:55.956111+00"
+ },
+ {
+  "id": "66cbe1c0-db90-45ab-b860-16b03866b421",
+  "topic_id": "5ea58643-2840-422c-ba80-fc7ec00a5876",
+  "title": "Probability — Key Terms & Definitions",
+  "description": "Recall cards for Probability, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:36:48.244445+00",
+  "updated_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
   "id": "66d7428f-ea79-4fd8-b4d0-1b9431b04809",
   "topic_id": "8eef118f-639b-44a5-b503-80241e2bb58e",
   "title": "Key terms: Quantum physics",
@@ -798,6 +966,14 @@
   "description": "Rapid-recall cards for Plant Nutrition.",
   "created_at": "2026-10-24 09:40:16.826178+00",
   "updated_at": "2026-10-24 09:40:16.826178+00"
+ },
+ {
+  "id": "6a4c263f-1f3a-48a1-843f-e02df8b8ae2f",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "title": "Simple Harmonic Motion — Key Terms & Definitions",
+  "description": "Recall cards for Simple Harmonic Motion, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:58:46.498286+00",
+  "updated_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "6c18fc79-2692-487c-bc28-08ef07a53023",
@@ -896,6 +1072,14 @@
   "updated_at": "2026-10-19 09:39:56.147114+00"
  },
  {
+  "id": "748d9c38-d6c2-4176-88ae-42abb6741cc5",
+  "topic_id": "5a794d73-bb24-4ab6-8253-c501c67d5733",
+  "title": "Numerical Integration — Key Terms & Definitions",
+  "description": "Recall cards for Numerical Integration, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:58:43.975105+00",
+  "updated_at": "2026-11-03 12:58:43.975105+00"
+ },
+ {
   "id": "7498d09d-4d73-4e92-a60f-2f0f76c99193",
   "topic_id": "f1b2a357-bf31-42e4-bd85-5d0dc790bb69",
   "title": "Integration II",
@@ -942,6 +1126,14 @@
   "description": "Key terms and facts from the Programming Paradigms and Low-Level study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "7cdce12f-9251-4c35-8d9a-21d31363100c",
+  "topic_id": "ecffcbc2-903b-4d94-b049-faa37d5fca59",
+  "title": "Mechanics Foundations — Key Terms & Definitions",
+  "description": "Recall cards for Mechanics Foundations, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:06:19.299756+00",
+  "updated_at": "2026-11-03 13:06:19.299756+00"
  },
  {
   "id": "7d26f172-9b8a-40f7-8eb0-5a1d8b6fc034",
@@ -1008,6 +1200,14 @@
   "updated_at": "2026-10-24 09:37:39.672476+00"
  },
  {
+  "id": "8001eb98-e952-4ff9-9bd0-c530d984554a",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "title": "Nuclear Energy — Key Terms & Definitions",
+  "description": "Recall cards for Nuclear Energy, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 14:02:40.433243+00",
+  "updated_at": "2026-11-03 14:03:21.205216+00"
+ },
+ {
   "id": "80486809-9b4a-4872-b410-9dd248bc7ff1",
   "topic_id": "68a0c8be-5eba-4a82-a948-a4baef78c57d",
   "title": "Astronomy and Cosmology",
@@ -1064,12 +1264,28 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "84807873-e960-47b3-89af-15e40bdfb548",
+  "topic_id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
+  "title": "Functions and Graphs — Key Terms & Definitions",
+  "description": "Recall cards for Functions and Graphs, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:30:17.87828+00",
+  "updated_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
   "id": "85a133cc-d478-41de-9fdc-0f7ba8c1c491",
   "topic_id": "59ca94d7-c3b6-482d-a171-197699f10ec8",
   "title": "Further Mechanics — Key Terms & Definitions",
   "description": "Rapid-recall cards for Further Mechanics.",
   "created_at": "2026-10-19 09:48:57.940153+00",
   "updated_at": "2026-10-19 09:48:57.940153+00"
+ },
+ {
+  "id": "884d7df6-b31f-42bb-9e00-326ab5ac591c",
+  "topic_id": "cee08c19-0c9b-4daf-8687-04793e86e5cf",
+  "title": "Further Hypothesis Testing — Key Terms & Definitions",
+  "description": "Recall cards for Further Hypothesis Testing, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:06:19.299756+00",
+  "updated_at": "2026-11-03 13:06:19.299756+00"
  },
  {
   "id": "885776d4-313d-4b22-9d4a-ff3ba4192fac",
@@ -1086,6 +1302,14 @@
   "description": "Key terms and facts from the Binomial Distribution study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "88c1f97a-355d-4148-bc74-3c0c0d1b7ed0",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "title": "Algebra and Expressions — Key Terms & Definitions",
+  "description": "Recall cards for Algebra and Expressions, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:19:48.151113+00",
+  "updated_at": "2026-11-03 10:19:48.151113+00"
  },
  {
   "id": "89f6d854-552e-4107-adc9-f7f8dcd1d35a",
@@ -1208,6 +1432,14 @@
   "updated_at": "2026-10-13 14:13:02.496566+00"
  },
  {
+  "id": "9513b2b8-4b7c-4e67-b2b9-5cccebf96c02",
+  "topic_id": "240b6c60-1585-4461-afa9-1d9e09a772de",
+  "title": "Exponentials and Logarithms — Key Terms & Definitions",
+  "description": "Recall cards for Exponentials and Logarithms, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:38:37.996838+00",
+  "updated_at": "2026-11-03 10:38:37.996838+00"
+ },
+ {
   "id": "958a1d52-82d8-4b15-ac38-a7a0a6abc4ab",
   "topic_id": "75610651-1ff5-4a6d-b629-76b2596814cb",
   "title": "Statistics (S1) — Key Terms & Definitions",
@@ -1222,6 +1454,14 @@
   "description": "Key terms and facts from the Probability Distributions study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "9753526b-8ccd-49d2-99d1-76e161a2c8aa",
+  "topic_id": "a0c49ed9-6228-4d0f-972f-39b3512fe615",
+  "title": "Numerical Methods — Key Terms & Definitions",
+  "description": "Recall cards for Numerical Methods, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:51:36.89173+00",
+  "updated_at": "2026-11-03 12:51:36.89173+00"
  },
  {
   "id": "97b3bd12-83ab-4c3d-8d95-d65e808d9349",
@@ -1296,6 +1536,14 @@
   "updated_at": "2026-10-19 10:17:40.897405+00"
  },
  {
+  "id": "a0607761-3852-4209-bb15-d792c16021c3",
+  "topic_id": "c0f9eaa1-8b56-4551-a689-10d00f5d9f91",
+  "title": "Coordinate Geometry — Key Terms & Definitions",
+  "description": "Recall cards for Coordinate Geometry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:30:17.87828+00",
+  "updated_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
   "id": "a2716338-f90a-4b86-a124-c0ac1cdfa3c4",
   "topic_id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
   "title": "Exponentials and Logarithms — Key Terms & Definitions",
@@ -1334,6 +1582,14 @@
   "description": "Recall cards for Homeostasis and Infection, each tagged with the specification statement it covers.",
   "created_at": "2026-10-30 20:39:42.134737+00",
   "updated_at": "2026-10-30 20:39:42.134737+00"
+ },
+ {
+  "id": "a7858ddc-76f0-41b4-b116-b577805ab6a1",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "title": "Particle Physics — Key Terms & Definitions",
+  "description": "Recall cards for Particle Physics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 14:02:40.433243+00",
+  "updated_at": "2026-11-03 14:02:40.433243+00"
  },
  {
   "id": "a7a4fe7e-5c57-4625-8017-9eca57f15a53",
@@ -1384,6 +1640,14 @@
   "updated_at": "2026-10-19 09:56:24.235503+00"
  },
  {
+  "id": "ab2fb00f-89b0-4bd4-8485-b050b9acbcb1",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "title": "Work, Energy and Power — Key Terms & Definitions",
+  "description": "Recall cards for Work, Energy and Power, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:44:55.956111+00",
+  "updated_at": "2026-11-03 13:44:55.956111+00"
+ },
+ {
   "id": "ab37859a-d1bc-4552-b7ed-d9204226616c",
   "topic_id": "95591ce6-a270-4b09-b12e-bd4ec21ca1a0",
   "title": "Information Representation",
@@ -1398,6 +1662,14 @@
   "description": "Rapid-recall cards for Human Influences on Ecosystems.",
   "created_at": "2026-10-24 10:14:17.093296+00",
   "updated_at": "2026-10-24 10:14:17.093296+00"
+ },
+ {
+  "id": "ae89e7d5-3d79-40b2-b9d8-13e04c3a6897",
+  "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "title": "Algebra and Expressions — Key Terms & Definitions",
+  "description": "Recall cards for Algebra and Expressions, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:43:45.02606+00",
+  "updated_at": "2026-11-03 12:43:45.02606+00"
  },
  {
   "id": "af3de32e-1317-4c6b-b42b-40cf42b3e338",
@@ -1424,6 +1696,22 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "b25a7b6b-9aed-4557-a1b0-d43523363445",
+  "topic_id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
+  "title": "Probability Distributions — Key Terms & Definitions",
+  "description": "Recall cards for Probability Distributions, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:36:48.244445+00",
+  "updated_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
+  "id": "b3491b43-04f3-48b4-97ae-f7c64cc35239",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "title": "Waves — Key Terms & Definitions",
+  "description": "Recall cards for Waves, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:52:41.289396+00",
+  "updated_at": "2026-11-03 13:52:41.289396+00"
+ },
+ {
   "id": "b37febc4-6705-4605-8eb5-3dac376d8985",
   "topic_id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
   "title": "The Rate and Extent of Chemical Change — Key Terms & Definitions",
@@ -1432,12 +1720,28 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "b3b3b222-cb8e-4d93-ab40-da0d66c5b74a",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "title": "Electric Fields — Key Terms & Definitions",
+  "description": "Recall cards for Electric Fields, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:58:46.498286+00",
+  "updated_at": "2026-11-03 13:58:46.498286+00"
+ },
+ {
   "id": "b41bc26b-0fe3-4e91-bd86-5d2caff40c5c",
   "topic_id": "a7b8da87-1a3e-4082-8293-658374b38642",
   "title": "Organic Nitrogen Compounds: Amines, Amides, Amino Acids and Proteins — Key Terms & Definitions",
   "description": "Rapid-recall cards for Organic Nitrogen Compounds: Amines, Amides, Amino Acids and Proteins.",
   "created_at": "2026-10-19 10:05:40.927242+00",
   "updated_at": "2026-10-19 10:05:40.927242+00"
+ },
+ {
+  "id": "b4eea3df-32fb-4df7-a0aa-dc364eaa37bc",
+  "topic_id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "title": "Medical Physics: X-rays and Imaging — Key Terms & Definitions",
+  "description": "Recall cards for Medical Physics: X-rays and Imaging, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:44:55.956111+00",
+  "updated_at": "2026-11-03 13:44:55.956111+00"
  },
  {
   "id": "b5809eed-4089-40e3-84f9-a272d1cb4512",
@@ -1486,6 +1790,22 @@
   "description": "Key terms and facts from the Algebra — Equations study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "b782961b-2389-4851-8825-8a946c470ecf",
+  "topic_id": "fe718777-5109-452a-8075-5dead76a6c91",
+  "title": "Equations and Inequalities — Key Terms & Definitions",
+  "description": "Recall cards for Equations and Inequalities, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:43:45.02606+00",
+  "updated_at": "2026-11-03 12:43:45.02606+00"
+ },
+ {
+  "id": "b78643ec-3922-49e6-90b7-0315d88893b7",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "title": "Differentiation — Key Terms & Definitions",
+  "description": "Recall cards for Differentiation, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:51:36.89173+00",
+  "updated_at": "2026-11-03 12:51:36.89173+00"
  },
  {
   "id": "bab93e39-6cd9-4b12-9f01-ff4dbf41e7fb",
@@ -1584,6 +1904,14 @@
   "updated_at": "2026-10-19 10:13:23.382937+00"
  },
  {
+  "id": "c3cfd9c0-8834-44d8-903a-fefa3909ff96",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "title": "Trigonometry — Key Terms & Definitions",
+  "description": "Recall cards for Trigonometry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:38:37.996838+00",
+  "updated_at": "2026-11-03 10:38:37.996838+00"
+ },
+ {
   "id": "c4738d08-03c9-4492-8940-bc84efd3f4a5",
   "topic_id": "46485f71-55f2-4888-9462-d12d7a3833a2",
   "title": "Work, Energy and Power",
@@ -1624,6 +1952,22 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "c7a6f00b-0e6b-411a-8381-23a6e8800361",
+  "topic_id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
+  "title": "Differentiation — Key Terms & Definitions",
+  "description": "Recall cards for Differentiation, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:30:17.87828+00",
+  "updated_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
+  "id": "c848f5e9-9cf7-4e63-9183-7766b0fc0cd9",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "title": "Medical Physics: Ultrasound, Optics and MRI — Key Terms",
+  "description": "Recall cards for Medical Physics: Ultrasound, Optics and MRI — Key Terms, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:49:05.741909+00",
+  "updated_at": "2026-11-03 13:49:05.741909+00"
+ },
+ {
   "id": "c9d47fa8-2b86-4fdb-8d3c-be016881473c",
   "topic_id": "ddcbaa2e-8b99-469a-8d20-dcc2a29bff43",
   "title": "Bioenergetics — Key Terms & Definitions",
@@ -1632,12 +1976,28 @@
   "updated_at": "2026-10-30 20:39:42.134737+00"
  },
  {
+  "id": "cbc83401-d3bd-4d7e-a71d-ea5a5192b72f",
+  "topic_id": "b963cbab-1e8f-4742-b1ca-a604e9f42582",
+  "title": "Exponentials and Logarithms — Key Terms & Definitions",
+  "description": "Recall cards for Exponentials and Logarithms, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:51:36.89173+00",
+  "updated_at": "2026-11-03 12:51:36.89173+00"
+ },
+ {
   "id": "cc25947c-a679-409d-b156-cd8a085a9a6e",
   "topic_id": "2b466f1b-04cf-4937-a711-efe8672838ff",
   "title": "Plant Structure and Function, Biodiversity and Conservation — Key Terms & Definitions",
   "description": "Rapid-recall cards for Plant Structure and Function, Biodiversity and Conservation.",
   "created_at": "2026-10-19 10:13:23.382937+00",
   "updated_at": "2026-10-19 10:13:23.382937+00"
+ },
+ {
+  "id": "ccb833ef-fb00-45d1-81e0-70f59ba41415",
+  "topic_id": "6d49c5c7-a98b-4a93-8c18-aefbf5006753",
+  "title": "Numerical Methods — Key Terms & Definitions",
+  "description": "Recall cards for Numerical Methods, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:38:37.996838+00",
+  "updated_at": "2026-11-03 10:39:16.414111+00"
  },
  {
   "id": "cce84fef-14fa-4d53-9c19-d1c057d3c677",
@@ -1712,6 +2072,14 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "d4b4639d-2035-453e-8029-060108626808",
+  "topic_id": "0bf0081b-3b6b-470d-86d8-5908acde31a7",
+  "title": "Coordinate Geometry of Circles — Key Terms & Definitions",
+  "description": "Recall cards for Coordinate Geometry of Circles, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:38:37.996838+00",
+  "updated_at": "2026-11-03 10:38:37.996838+00"
+ },
+ {
   "id": "d6404f6a-be7e-4be1-a4d5-23aee76c05e3",
   "topic_id": "f52cc259-2b6e-4aca-818b-56556bf68950",
   "title": "Databases",
@@ -1726,6 +2094,22 @@
   "description": "Key terms and facts from the Probability study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "d8835963-39a7-49de-9709-280b0ed76b15",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "title": "Electric Circuits — Key Terms & Definitions",
+  "description": "Recall cards for Electric Circuits, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:49:05.741909+00",
+  "updated_at": "2026-11-03 13:49:05.741909+00"
+ },
+ {
+  "id": "d9c4bcf6-d8ca-4e51-88c9-aec0e36b36a1",
+  "topic_id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
+  "title": "Materials: Deformation and Stored Energy — Key Terms",
+  "description": "Recall cards for Materials: Deformation and Stored Energy — Key Terms, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:49:05.741909+00",
+  "updated_at": "2026-11-03 13:49:05.741909+00"
  },
  {
   "id": "dc48bdae-3f95-4d47-b7f3-5f6eab566718",
@@ -1782,6 +2166,14 @@
   "description": "Rapid-recall cards for Gas Exchange in Humans.",
   "created_at": "2026-10-24 09:57:07.157918+00",
   "updated_at": "2026-10-24 09:57:07.157918+00"
+ },
+ {
+  "id": "df514f5e-87f5-46d1-878d-1534a4ad87c0",
+  "topic_id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "title": "Sequences, Series and Binomial Expansion — Key Terms & Definitions",
+  "description": "Recall cards for Sequences, Series and Binomial Expansion, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:38:37.996838+00",
+  "updated_at": "2026-11-03 10:38:37.996838+00"
  },
  {
   "id": "e0750335-2d13-422e-82e3-25b64ca0fa46",
@@ -1848,6 +2240,14 @@
   "updated_at": "2026-10-19 10:20:13.94637+00"
  },
  {
+  "id": "e7382de4-3100-42d0-9ad3-06534db7b868",
+  "topic_id": "e1c539aa-21e2-4dc4-86b8-18df470636f6",
+  "title": "Sequences, Series and Binomial Expansion — Key Terms & Definitions",
+  "description": "Recall cards for Sequences, Series and Binomial Expansion, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 12:43:45.02606+00",
+  "updated_at": "2026-11-03 12:43:45.02606+00"
+ },
+ {
   "id": "e7dff2a4-8ff1-4b1b-9c02-e2aa020fd343",
   "topic_id": "333739b9-8c29-4b03-b1c0-ec9767823dfd",
   "title": "Waves",
@@ -1872,6 +2272,14 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "e8abea82-9533-402f-9f5e-202ccdbf951c",
+  "topic_id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "title": "Practical Electric Circuits — Key Terms & Definitions",
+  "description": "Recall cards for Practical Electric Circuits, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:44:55.956111+00",
+  "updated_at": "2026-11-03 13:44:55.956111+00"
+ },
+ {
   "id": "e8b72d9a-9879-43c2-897b-42e2576de483",
   "topic_id": "ae90cac1-2832-4627-86f3-9b53192ca288",
   "title": "Robotics & AI",
@@ -1886,6 +2294,14 @@
   "description": "Key terms and facts from the Coordinate Geometry study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "eb0dfe4c-8b06-4e40-af0a-2bada9585a22",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "title": "Equations and Inequalities — Key Terms & Definitions",
+  "description": "Recall cards for Equations and Inequalities, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:30:17.87828+00",
+  "updated_at": "2026-11-03 10:30:17.87828+00"
  },
  {
   "id": "ece2fe28-6929-44f4-b937-c85c6f37d5d7",
@@ -1928,6 +2344,14 @@
   "updated_at": "2026-10-13 13:54:31.315752+00"
  },
  {
+  "id": "f33f0602-a829-4ea1-8194-a6fd0cf56060",
+  "topic_id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "title": "Quantum Phenomena — Key Terms & Definitions",
+  "description": "Recall cards for Quantum Phenomena, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 13:52:41.289396+00",
+  "updated_at": "2026-11-03 13:52:41.289396+00"
+ },
+ {
   "id": "f411564d-8010-4b91-a19b-df34f3782f25",
   "topic_id": "4a093751-70de-4b7b-a451-94efe48c280c",
   "title": "Geometry — Angles and Polygons",
@@ -1968,6 +2392,14 @@
   "updated_at": "2026-10-13 13:42:55.802533+00"
  },
  {
+  "id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "title": "Nuclear Physics — Key Terms & Definitions",
+  "description": "Recall cards for Nuclear Physics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 14:02:40.433243+00",
+  "updated_at": "2026-11-03 14:03:21.205216+00"
+ },
+ {
   "id": "fb66f416-0798-4f20-8857-210ec9889b83",
   "topic_id": "76639184-3968-4dca-92f4-c5b52f558d8e",
   "title": "Databases and Data Definition",
@@ -1998,5 +2430,13 @@
   "description": "Rapid-recall cards for Acids, Bases and Salts.",
   "created_at": "2026-10-24 10:39:55.869198+00",
   "updated_at": "2026-10-24 10:39:55.869198+00"
+ },
+ {
+  "id": "fecbbd0a-7a38-4de9-8d26-649aa4c8a29e",
+  "topic_id": "e942d7de-2f21-4923-be77-970b7497a59f",
+  "title": "Integration — Key Terms & Definitions",
+  "description": "Recall cards for Integration, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-03 10:30:17.87828+00",
+  "updated_at": "2026-11-03 10:30:17.87828+00"
  }
 ]
