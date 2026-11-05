@@ -414,6 +414,24 @@
   "statement_id": "32a879aa-b39e-4950-981b-2c0e4e141c0f"
  },
  {
+  "id": "00ef3ef0-d0f7-4b67-b99a-0135f6e9ea59",
+  "quiz_id": "f500bb98-c70c-40a9-a168-abbe96425203",
+  "question_text": "Denitrification in the nitrogen cycle…",
+  "options": [
+   "Returns nitrogen to the atmosphere as N₂",
+   "Adds nitrate to soil",
+   "Fixes nitrogen",
+   "Decomposes cellulose"
+  ],
+  "correct_option": 0,
+  "explanation": "Anaerobic bacteria in waterlogged soil reduce nitrate to nitrogen gas, which is why waterlogging reduces soil fertility.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:27:51.345487+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "00f281ba-38fc-43d7-8409-cf6708e9c90c",
   "quiz_id": "f4607e70-cda9-4742-b39f-ce1af17863bf",
   "question_text": "Cars passing the school gate each hour is what type of data?",
@@ -790,6 +808,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "363c9091-6c87-4029-85bf-9d55779c431a"
+ },
+ {
+  "id": "01ce7eb8-bd82-427f-8079-0d357ebc88a1",
+  "quiz_id": "6249ae24-fcd9-4967-85d0-c9215820da7b",
+  "question_text": "The expected phenotypic ratio from a dihybrid cross of two heterozygotes (unlinked genes) is…",
+  "options": [
+   "3:1",
+   "9:3:3:1",
+   "1:1",
+   "1:2:1"
+  ],
+  "correct_option": 1,
+  "explanation": "Independent assortment of two gene pairs gives four phenotype classes in a 9:3:3:1 ratio.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:27:54.208381+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "01da2bd6-504c-4f7d-878c-9a3cd463d9f8",
@@ -2628,6 +2664,24 @@
   "statement_id": "6f7ab10a-34fa-4a22-b64e-542f2469ed83"
  },
  {
+  "id": "060e193d-bcbd-4147-a3e1-cb4637cbfef1",
+  "quiz_id": "16d90015-b0b5-4024-ab79-5f5781a02038",
+  "question_text": "Which statement about discontinuous variation is correct?",
+  "options": [
+   "It is controlled by many genes acting together",
+   "It places individuals in distinct categories",
+   "It is shown by a smooth bell-shaped graph",
+   "It is unaffected by genes"
+  ],
+  "correct_option": 1,
+  "explanation": "Discontinuous variation is categorical — a single gene or a few genes produce distinct phenotypes such as blood group.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:22.090206+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "060ff543-679b-4b8d-b62a-ef03a0b8389e",
   "quiz_id": "96c498c0-c67b-4fa7-896b-a274c9b1802b",
   "question_text": "Why did the wave theory of light fail to explain the photoelectric effect?",
@@ -3922,6 +3976,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "c38afeab-f412-4f05-a272-1e75e39a8937"
+ },
+ {
+  "id": "08aee104-751a-409b-9b30-a565502d016e",
+  "quiz_id": "07fea2f3-c4e9-42c8-83a6-19737a2018df",
+  "question_text": "Bile aids fat digestion by…",
+  "options": [
+   "Hydrolysing triglycerides",
+   "Emulsifying fats into droplets",
+   "Neutralising starch",
+   "Absorbing glucose"
+  ],
+  "correct_option": 1,
+  "explanation": "Bile salts break large fat droplets into smaller ones, increasing surface area for lipase; bile is made in the liver and stored in the gall bladder.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:33.921411+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "08b1b2c7-bd32-4855-a06f-8902be1a77b8",
@@ -7092,6 +7164,24 @@
   "statement_id": "912d33b5-a56d-477a-84a3-aecf0b7f14ce"
  },
  {
+  "id": "0fe1b2e4-19f8-4dc0-90cd-ad5d8501d879",
+  "quiz_id": "2adcfe29-1233-4660-9878-e8a2d441222f",
+  "question_text": "In the Hardy–Weinberg equation, p + q equals…",
+  "options": [
+   "1",
+   "0",
+   "2",
+   "p²"
+  ],
+  "correct_option": 0,
+  "explanation": "p and q are the frequencies of the two alleles of a gene, so together they account for the whole population: p + q = 1.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:55.060118+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "0ff3baa9-9bee-40ab-ad33-0571c0f82e29",
   "quiz_id": "9bbae1cc-d1b4-4b58-a959-db592b762146",
   "question_text": "Velocity is which derivative of displacement?",
@@ -9144,6 +9234,24 @@
   "statement_id": "852b09a3-33c4-4ddf-b814-54be80f67555"
  },
  {
+  "id": "140bfda7-901f-4db3-a044-9dbe5d71ea7b",
+  "quiz_id": "dbf358b2-df07-4acd-a853-8f848a465d36",
+  "question_text": "Enzymes increase the rate of reaction by…",
+  "options": [
+   "Increasing the activation energy",
+   "Lowering the activation energy",
+   "Raising the temperature",
+   "Being used up as a substrate"
+  ],
+  "correct_option": 1,
+  "explanation": "An enzyme holds substrates in the right orientation so less energy is needed for the reaction to proceed.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:15.981801+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "14104dac-bb65-49e8-aaa9-bb4c5d00d8b1",
   "quiz_id": "6e4ac74c-cf48-44a3-910a-2c2cafa25199",
   "question_text": "Which enzyme digests fats?",
@@ -9648,6 +9756,24 @@
   "statement_id": null
  },
  {
+  "id": "1548d692-3c52-4d41-82b5-8dfe3111467c",
+  "quiz_id": "92c21b18-6fbc-4f03-9616-4afa23fe792e",
+  "question_text": "Glycolysis takes place…",
+  "options": [
+   "In the mitochondrial matrix",
+   "In the cytoplasm",
+   "On the inner mitochondrial membrane",
+   "In the nucleus"
+  ],
+  "correct_option": 1,
+  "explanation": "Glucose is converted to pyruvate in the cytoplasm, yielding a net gain of two ATP and reduced NAD.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:45.815214+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "15526ac8-ed24-49e9-ad32-d0bea9004225",
   "quiz_id": "3f0ba45e-9d11-4261-8737-05f34b43b1ca",
   "question_text": "A 0.20 kg block gains 9000 J and its temperature rises by 45 °C. What is its specific heat capacity?",
@@ -9788,6 +9914,24 @@
   "sort_order": 6,
   "created_at": "2026-10-24 09:45:46.959566+00",
   "difficulty": "check",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "15bb7999-b743-4f71-b1a9-21f632704666",
+  "quiz_id": "b845459c-f65d-4e24-acbf-7f1ec370ef1d",
+  "question_text": "An atheroma in a coronary artery causes problems because it…",
+  "options": [
+   "Increases blood flow",
+   "Narrows the artery and reduces blood flow to heart muscle",
+   "Strengthens the artery wall",
+   "Lowers blood pressure"
+  ],
+  "correct_option": 1,
+  "explanation": "Atheromas narrow the lumen; if a coronary artery is blocked, the muscle it supplies is starved of oxygen.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:41.615742+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -10854,6 +10998,24 @@
   "statement_id": null
  },
  {
+  "id": "17a83620-7792-499d-aabc-44edcea16277",
+  "quiz_id": "b845459c-f65d-4e24-acbf-7f1ec370ef1d",
+  "question_text": "Which blood measurement is most closely linked to atheroma formation?",
+  "options": [
+   "High LDL cholesterol",
+   "Low LDL cholesterol",
+   "High red cell count",
+   "Low platelet count"
+  ],
+  "correct_option": 0,
+  "explanation": "LDL carries cholesterol to artery walls where it accumulates; HDL carries it away, which is why the ratio matters.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:41.944321+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "17b1f8ed-5578-49d8-bea2-69ce7c02878d",
   "quiz_id": "2d8b98f4-26ca-4980-8134-a66f1881f168",
   "question_text": "Ammonia gas turns damp red litmus",
@@ -11173,6 +11335,24 @@
   "explanation": "JavaScript makes pages dynamic — buttons, animations, form validation.",
   "sort_order": 3,
   "created_at": "2026-09-18 14:13:15.118559+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "18615055-90d0-4b8e-ad88-2047c40cb79e",
+  "quiz_id": "28a5037d-b9f7-46bb-86ed-2eb997803430",
+  "question_text": "An area with 10 species, one of which accounts for 95% of individuals, has…",
+  "options": [
+   "High species richness and high diversity",
+   "High species richness but low diversity",
+   "Low richness and high diversity",
+   "Low richness and low diversity"
+  ],
+  "correct_option": 1,
+  "explanation": "Diversity depends on both richness and abundance: a single dominant species lowers the index even when many species are present.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:30.354089+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -11608,6 +11788,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "a121bc8d-1cb9-4c88-aa9e-1400dc9fe898"
+ },
+ {
+  "id": "18f4a337-9f64-4826-829d-a85a4cd6bd3a",
+  "quiz_id": "97349fb1-73f1-4029-8c91-4d4cf24b336b",
+  "question_text": "Natural selection requires…",
+  "options": [
+   "Variation, inheritance and differential survival",
+   "Random mating only",
+   "Identical individuals",
+   "A change in the environment only"
+  ],
+  "correct_option": 0,
+  "explanation": "Heritable variation must exist, and some variants must leave more offspring for allele frequencies to shift.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:57.425415+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "18f7526e-d362-4169-bac0-f33c106e0cd1",
@@ -12564,6 +12762,24 @@
   "statement_id": null
  },
  {
+  "id": "1b95be80-ddbe-48a7-a576-7d24a24cb97d",
+  "quiz_id": "a3d53b3f-6355-4f3f-ab93-69a0c7e06def",
+  "question_text": "A Pacinian corpuscle detects…",
+  "options": [
+   "Pressure",
+   "Light",
+   "Temperature",
+   "Chemicals in the blood"
+  ],
+  "correct_option": 0,
+  "explanation": "Mechanical pressure deforms the corpuscle's membrane, opening stretch-mediated sodium channels and generating a potential.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:02.191248+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "1b999478-66fc-40ea-87c4-3264530a8cb8",
   "quiz_id": "6a9a9825-2828-474e-9fe4-482212e896c7",
   "question_text": "X is binomial with 10 trials and probability 0.3. What is P(X = 3)?",
@@ -13027,6 +13243,24 @@
   "explanation": "ΔH is positive and −TΔS is positive, so ΔG is always positive.",
   "sort_order": 15,
   "created_at": "2026-10-18 06:26:06.25873+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "1c773315-d210-4ec3-a04a-5b44aff6af22",
+  "quiz_id": "54929ec2-f0f6-4f89-8b8e-84416413ad28",
+  "question_text": "Cholera is transmitted mainly through…",
+  "options": [
+   "Contaminated water",
+   "Airborne droplets",
+   "Direct skin contact",
+   "Insect bites"
+  ],
+  "correct_option": 0,
+  "explanation": "Faecal contamination of drinking water is the usual route, which is why sanitation is the effective control.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:35.875556+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -13698,6 +13932,24 @@
   "statement_id": null
  },
  {
+  "id": "1e2532fe-d0e2-4ef9-bf07-a593f6a42d07",
+  "quiz_id": "ee8e8152-51c7-4739-9ca1-2a17d43753c5",
+  "question_text": "Insects exchange gases through…",
+  "options": [
+   "Gills",
+   "Spiracles and tracheae",
+   "Alveoli",
+   "Stomata in the abdomen"
+  ],
+  "correct_option": 1,
+  "explanation": "Air enters spiracles and travels along tracheae directly to cells, so no blood pigment is needed to carry oxygen.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:20.031551+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "1e267d8c-31f8-4d16-a320-2e1992625287",
   "quiz_id": "1d7a14bc-adab-4380-8816-1734f366b432",
   "question_text": "NAND followed by NAND of the same inputs gives:",
@@ -14254,6 +14506,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "119ac55b-a1b9-42c0-98ca-c45a9bd4d4bc"
+ },
+ {
+  "id": "1ef2c538-35ae-492a-bea0-a524decaa728",
+  "quiz_id": "5fb28aeb-fba6-4fec-9e1a-635344456d69",
+  "question_text": "A codon consists of…",
+  "options": [
+   "Three bases on mRNA",
+   "Three amino acids",
+   "One base",
+   "A whole gene"
+  ],
+  "correct_option": 0,
+  "explanation": "Three bases code for one amino acid, which is why a triplet code can represent 20 amino acids.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:25.140283+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "1ef7f96e-9bd7-4dcb-81a5-939b151b8453",
@@ -15354,6 +15624,24 @@
   "statement_id": null
  },
  {
+  "id": "21dad022-c794-493c-816a-eff6b4aa716d",
+  "quiz_id": "f3e607ca-75b8-4a64-bd7e-24492cd5bb8f",
+  "question_text": "Photolysis of water produces…",
+  "options": [
+   "ATP and carbon dioxide",
+   "Protons, electrons and oxygen",
+   "Glucose and oxygen",
+   "Reduced NADP and ATP"
+  ],
+  "correct_option": 1,
+  "explanation": "Water is split to supply electrons to replace those lost by photosystem II; oxygen is a by-product and protons contribute to the gradient.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:51.760267+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "21dca47a-ec01-4d38-929a-e37829436239",
   "quiz_id": "7aff4456-04d3-407c-9a58-109abf62a2eb",
   "question_text": "Why may a modulus equation be solved by squaring both sides?",
@@ -15426,6 +15714,24 @@
   "statement_id": null
  },
  {
+  "id": "22025a0d-9bfe-456f-b880-0f01227a9a2e",
+  "quiz_id": "7d4f646e-f7fc-4dc2-b989-9db7adf14c31",
+  "question_text": "Meiosis produces…",
+  "options": [
+   "Two identical diploid cells",
+   "Four genetically different haploid cells",
+   "Four identical haploid cells",
+   "Two haploid cells"
+  ],
+  "correct_option": 1,
+  "explanation": "Two divisions after one replication give four haploid cells, each a different combination of chromosomes.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:26.115895+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "220f7515-1181-44de-909f-459e0aff7b81",
   "quiz_id": "4627d6cf-a01e-40bd-a0e7-bf8e9bde5b7f",
   "question_text": "In the client-server model, the client is:",
@@ -15460,6 +15766,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "a0675d18-75f0-4849-ba44-4080714f0a65"
+ },
+ {
+  "id": "22274cc8-0136-4b12-9553-3f4be1a12274",
+  "quiz_id": "a9ca7841-e07f-4238-8096-069cee1520e5",
+  "question_text": "A pathogen is…",
+  "options": [
+   "A microorganism that causes disease",
+   "Any bacterium",
+   "A virus only",
+   "A toxic chemical"
+  ],
+  "correct_option": 0,
+  "explanation": "Pathogens include bacteria, viruses, fungi and protoctists; not every bacterium or virus causes disease.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:31.79978+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "222a0cf9-bb3d-4d21-8f14-4eaef10296fe",
@@ -15854,6 +16178,24 @@
   "sort_order": 13,
   "created_at": "2026-10-19 10:17:40.897405+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "22e67bb0-a491-4948-99f6-72d2cad8f1fc",
+  "quiz_id": "a9ca7841-e07f-4238-8096-069cee1520e5",
+  "question_text": "Which is a recognised risk factor for coronary heart disease?",
+  "options": [
+   "Smoking",
+   "Regular exercise",
+   "A diet high in fibre",
+   "Low blood pressure"
+  ],
+  "correct_option": 0,
+  "explanation": "Smoking damages artery lining and raises blood pressure, both of which increase atheroma formation.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:32.089016+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -17424,6 +17766,24 @@
   "statement_id": "45128b4e-255e-4db6-a708-f9c9cb3f9834"
  },
  {
+  "id": "270ed6d3-d111-431e-80cb-7ee889454e1f",
+  "quiz_id": "ee8e8152-51c7-4739-9ca1-2a17d43753c5",
+  "question_text": "A fish gill uses a counter-current system because…",
+  "options": [
+   "Water and blood flow in the same direction",
+   "Water and blood flow in opposite directions, maintaining a gradient along the whole gill",
+   "Blood flows faster than water",
+   "Water is pumped only one way"
+  ],
+  "correct_option": 1,
+  "explanation": "Opposite flow keeps a concentration gradient between water and blood along the whole gill, so more oxygen is absorbed than with parallel flow.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:20.38077+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "270fee1a-2cc9-4f21-a07f-4f8911dc78e3",
   "quiz_id": "7ebf9264-c46b-4b35-9ed3-79f247b753cf",
   "question_text": "What is active transport?",
@@ -18736,6 +19096,42 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "eb9c8ebf-2845-4e6f-8774-bc7de247fd9b"
+ },
+ {
+  "id": "29b117b9-5a78-4e87-bd70-7f0e606eb080",
+  "quiz_id": "463db620-7d04-4b0b-87cc-a7be452573b0",
+  "question_text": "The resting potential is maintained by…",
+  "options": [
+   "The sodium-potassium pump and the permeability of the membrane",
+   "Closing all ion channels",
+   "Calcium influx",
+   "Neurotransmitter release"
+  ],
+  "correct_option": 0,
+  "explanation": "The pump moves three sodium out for every two potassium in, and the membrane is more permeable to potassium, giving about −70 mV.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:04.516646+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "29b1321f-b60e-468d-bba1-39b11f2fd716",
+  "quiz_id": "92c21b18-6fbc-4f03-9616-4afa23fe792e",
+  "question_text": "The link reaction converts pyruvate to…",
+  "options": [
+   "Acetyl coenzyme A",
+   "Lactate",
+   "Ethanol",
+   "Glucose"
+  ],
+  "correct_option": 0,
+  "explanation": "In the matrix, pyruvate loses carbon dioxide and is combined with coenzyme A, producing acetyl CoA and reduced NAD.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:27:46.346608+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "29bbbf4f-4b3e-4d67-b0f8-c71495cb92eb",
@@ -20826,6 +21222,24 @@
   "statement_id": "03920de1-5d64-46f0-a55f-2dde3caf2941"
  },
  {
+  "id": "2e99ab59-7073-4524-afec-c5eb1ac7442e",
+  "quiz_id": "962bf711-371c-4674-b7ec-f7cbc17b5658",
+  "question_text": "An antigen is…",
+  "options": [
+   "A molecule on a cell surface that can trigger an immune response",
+   "A type of antibody",
+   "A white blood cell",
+   "A blood-clotting protein"
+  ],
+  "correct_option": 0,
+  "explanation": "Antigens are usually proteins or glycoproteins; the immune system distinguishes self from non-self by them.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:39.051183+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "2ea8fe02-b20c-4acb-96f9-29e9114c17ee",
   "quiz_id": "8a7d8f2b-94e8-4aca-8421-3351c5cad8b8",
   "question_text": "What is the difference between an element selector, a class selector, and an id selector in CSS?",
@@ -21870,6 +22284,24 @@
   "statement_id": "3b630f6d-ef7d-4bee-9830-c7d548ee62fe"
  },
  {
+  "id": "3123649c-e7da-4303-a67a-7ac913c062b3",
+  "quiz_id": "45337a7e-05a8-49e1-88d2-873c8cdd2993",
+  "question_text": "Negative feedback works by…",
+  "options": [
+   "Reversing the change to restore the optimum",
+   "Amplifying the change",
+   "Ignoring the change",
+   "Making the change permanent"
+  ],
+  "correct_option": 0,
+  "explanation": "The response cancels the deviation, bringing the factor back towards its set point.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:00.211533+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "3130320c-653f-4bfd-8117-d9439122e7c0",
   "quiz_id": "9bb53768-f593-491a-8c96-aeaabb2b98df",
   "question_text": "'He's afraid ___ spiders.'",
@@ -21884,6 +22316,24 @@
   "sort_order": 14,
   "created_at": "2026-10-19 10:20:13.94637+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "31374883-1b8f-4360-ac53-6a475075cff8",
+  "quiz_id": "12d1cf00-69aa-4c88-93a5-971990dd4a27",
+  "question_text": "Which test confirms a reducing sugar is present?",
+  "options": [
+   "Biuret test",
+   "Benedict's test with heat",
+   "Iodine in potassium iodide",
+   "Emulsion test"
+  ],
+  "correct_option": 1,
+  "explanation": "Benedict's reagent heated with a reducing sugar turns brick red as the copper(II) ions are reduced to copper(I) oxide.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:13.401552+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -22318,6 +22768,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "e4146fb0-5124-4e30-8f1d-a87466baf158"
+ },
+ {
+  "id": "32686bbf-767a-4cf2-9a26-c3a22d56b7c5",
+  "quiz_id": "7d4f646e-f7fc-4dc2-b989-9db7adf14c31",
+  "question_text": "Crossing over occurs during…",
+  "options": [
+   "Prophase I, between homologous chromosomes",
+   "Metaphase II",
+   "Anaphase I",
+   "Telophase II"
+  ],
+  "correct_option": 0,
+  "explanation": "Homologous chromosomes pair in prophase I and exchange sections at the chiasmata, producing new allele combinations.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:26.518472+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "326e2825-e88d-4f68-956e-e56d256ef3e7",
@@ -23200,6 +23668,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "884ed80a-e625-4486-ae9b-b4adf45dd93d"
+ },
+ {
+  "id": "3442a011-c11a-405c-b299-9cccb86e9b5b",
+  "quiz_id": "6249ae24-fcd9-4967-85d0-c9215820da7b",
+  "question_text": "A sex-linked recessive condition affects more males because…",
+  "options": [
+   "Males have only one X chromosome, so one copy of the allele is enough",
+   "Males have two X chromosomes",
+   "The allele is on the Y chromosome",
+   "Females cannot inherit it"
+  ],
+  "correct_option": 0,
+  "explanation": "With XY, a male has no second X to carry a normal allele, so a single recessive allele on the X is expressed.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:27:53.754469+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "3465ed0a-d77b-4bb5-bdcf-bd966e5669c7",
@@ -24318,6 +24804,24 @@
   "statement_id": "8907f67e-9b77-48fd-8d21-659d080d7500"
  },
  {
+  "id": "36a38a52-fbdd-421a-acb3-be41ba548f05",
+  "quiz_id": "af510f69-5694-4718-a444-9887ca3086e7",
+  "question_text": "Mitosis is important for…",
+  "options": [
+   "Producing gametes",
+   "Growth and repair",
+   "Creating genetic variation",
+   "Halving chromosome number"
+  ],
+  "correct_option": 1,
+  "explanation": "Gametes need meiosis; mitosis replaces damaged cells and adds new ones during growth.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:47.314488+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "36aef05d-3939-45d9-a506-658c6da134e0",
   "quiz_id": "03a9e250-329c-46ee-a73c-d946c5e62fae",
   "question_text": "P(A) = 0.7 and P(B) = 0.4 with A, B independent. P(A ∪ B) =",
@@ -24350,6 +24854,24 @@
   "sort_order": 9,
   "created_at": "2026-10-19 10:20:13.94637+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "36b7bc11-92fc-44e7-a3df-9d189bf5fe20",
+  "quiz_id": "08c79234-4d62-4b18-8368-c925316649f9",
+  "question_text": "Heart rate is controlled by…",
+  "options": [
+   "The cardiovascular centre in the medulla",
+   "The hypothalamus alone",
+   "The sinoatrial node only",
+   "The pituitary gland"
+  ],
+  "correct_option": 0,
+  "explanation": "The medulla sends impulses along the sympathetic and parasympathetic nerves to the sinoatrial node, which sets the rate.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:16.01628+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -24602,6 +25124,24 @@
   "sort_order": 9,
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "37345087-5f4b-443c-9dea-d0323c0cf17e",
+  "quiz_id": "40ab2764-2af3-4369-a18a-88db394d64a0",
+  "question_text": "Which is a consequence of the loss of helper T cells?",
+  "options": [
+   "More antibodies are produced",
+   "B cells are no longer activated effectively",
+   "Red blood cells stop carrying oxygen",
+   "The skin becomes waterproof"
+  ],
+  "correct_option": 1,
+  "explanation": "Helper T cells release cytokines that activate B cells and cytotoxic T cells, so both antibody and cell-mediated responses weaken.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:37.730253+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -27162,6 +27702,24 @@
   "statement_id": null
  },
  {
+  "id": "3c028793-06e7-4a5c-b6b8-178433e07459",
+  "quiz_id": "08c79234-4d62-4b18-8368-c925316649f9",
+  "question_text": "Chemoreceptors in the aorta and carotid arteries detect changes in…",
+  "options": [
+   "Carbon dioxide concentration and pH",
+   "Blood glucose",
+   "Body temperature",
+   "Blood pressure"
+  ],
+  "correct_option": 0,
+  "explanation": "A rise in CO₂ lowers pH; the chemoreceptors signal the medulla, which increases heart rate to remove CO₂ faster.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:17.170589+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "3c0d4502-d1d6-4dcd-bbc9-7bdb1efd4cf5",
   "quiz_id": "79267351-722b-4622-b1a7-4a8437a4ff2f",
   "question_text": "The period of y = sin(3x) is:",
@@ -27196,6 +27754,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "9b035eb5-16f7-42df-b40e-3eb3b64c15e2"
+ },
+ {
+  "id": "3c3dd5a9-7392-4736-b796-15b6edb3e80c",
+  "quiz_id": "fcb421c2-bc98-4261-989b-86c707f73191",
+  "question_text": "Auxin promotes growth by…",
+  "options": [
+   "Increasing cell elongation",
+   "Increasing cell division only",
+   "Causing cells to die",
+   "Reducing water uptake"
+  ],
+  "correct_option": 0,
+  "explanation": "Auxin acidifies the cell wall, making it more extensible, so cells elongate and the shoot bends.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:09.4929+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "3c5e4c76-1664-467b-b184-286ac184b040",
@@ -27934,6 +28510,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "e59e39f6-44f1-492c-896f-26efae5cdcb4"
+ },
+ {
+  "id": "3dad4a9c-4e86-416b-8915-013d80d665c4",
+  "quiz_id": "08c79234-4d62-4b18-8368-c925316649f9",
+  "question_text": "Stimulation of the sympathetic nerve…",
+  "options": [
+   "Increases heart rate",
+   "Decreases heart rate",
+   "Stops the heart",
+   "Has no effect on the heart"
+  ],
+  "correct_option": 0,
+  "explanation": "The sympathetic branch releases noradrenaline at the sinoatrial node, increasing the rate of firing; the vagus nerve slows it.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:17.604606+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "3dae43ed-3850-496f-94c5-1bd6650c67fd",
@@ -28960,6 +29554,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "63130ccf-bfe6-4a19-918b-b112404a4683"
+ },
+ {
+  "id": "400a6a96-1d3e-45e3-a487-379ad54ff8e2",
+  "quiz_id": "a3d53b3f-6355-4f3f-ab93-69a0c7e06def",
+  "question_text": "Rods and cones are found in…",
+  "options": [
+   "The retina",
+   "The cornea",
+   "The optic nerve",
+   "The iris"
+  ],
+  "correct_option": 0,
+  "explanation": "The retina contains the photoreceptors: rods for low-light monochrome vision, cones for colour in bright light.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:02.658682+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "40134c20-a0c5-4098-8a5a-86dc8e3ae59b",
@@ -30456,6 +31068,24 @@
   "statement_id": "63130ccf-bfe6-4a19-918b-b112404a4683"
  },
  {
+  "id": "42c9d584-6557-4396-80e3-b1ddad837420",
+  "quiz_id": "12d1cf00-69aa-4c88-93a5-971990dd4a27",
+  "question_text": "A triglyceride is formed from glycerol and…",
+  "options": [
+   "Three fatty acids",
+   "Two fatty acids and a phosphate group",
+   "Three amino acids",
+   "One fatty acid and two phosphate groups"
+  ],
+  "correct_option": 0,
+  "explanation": "Three fatty acids each join to one of glycerol's three hydroxyl groups by condensation, releasing three water molecules.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:13.10714+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "42d6b15a-bd94-4b7a-a585-a9ccce78ac73",
   "quiz_id": "456e6d9c-3899-4e40-9b88-ddeeb77972c3",
   "question_text": "What does a potential divider circuit do?",
@@ -30650,6 +31280,24 @@
   "sort_order": 3,
   "created_at": "2026-09-20 18:42:46.581915+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "433aafa9-92b7-40e8-b403-2a3ff356686c",
+  "quiz_id": "463db620-7d04-4b0b-87cc-a7be452573b0",
+  "question_text": "At a synapse, neurotransmitter is released when…",
+  "options": [
+   "Calcium ions enter the presynaptic knob",
+   "Sodium ions leave the knob",
+   "Potassium channels open",
+   "The postsynaptic membrane depolarises first"
+  ],
+  "correct_option": 0,
+  "explanation": "The action potential opens calcium channels; calcium triggers vesicles to fuse with the membrane and release transmitter by exocytosis.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:05.842298+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -31334,6 +31982,24 @@
   "sort_order": 10,
   "created_at": "2026-09-20 18:42:49.849266+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "447f02c7-e1e7-46cc-9a58-d9b8ace97413",
+  "quiz_id": "f5f7d3f4-57d7-4e09-aeb7-0c2562d00f20",
+  "question_text": "Which structure is present in a plant cell but never in an animal cell?",
+  "options": [
+   "Cellulose cell wall",
+   "Ribosome",
+   "Mitochondrion",
+   "Cell-surface membrane"
+  ],
+  "correct_option": 0,
+  "explanation": "A cellulose wall is outside the membrane of a plant cell; animal cells have no wall, only a membrane.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:14.305826+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -33102,6 +33768,24 @@
   "statement_id": "0bd53756-50c7-4682-b027-9046bde4b687"
  },
  {
+  "id": "47b24698-a49d-47c3-a733-4674b18f0a1b",
+  "quiz_id": "40ab2764-2af3-4369-a18a-88db394d64a0",
+  "question_text": "HIV is described as a retrovirus because it…",
+  "options": [
+   "Contains DNA",
+   "Converts its RNA into DNA using reverse transcriptase",
+   "Has no capsid",
+   "Infects bacteria"
+  ],
+  "correct_option": 1,
+  "explanation": "Reverse transcriptase copies the viral RNA into DNA, which is inserted into the host genome.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:36.824716+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "47b3b304-e8b1-4da3-9ddc-ea655e92b94a",
   "quiz_id": "f7ca6b86-fa29-43e0-81e4-31d2214922d9",
   "question_text": "For the same X, E(X²) =",
@@ -33282,6 +33966,24 @@
   "statement_id": null
  },
  {
+  "id": "480370c8-1d36-4dbd-83fc-93bfd09135f3",
+  "quiz_id": "16ce2d3b-1a54-4009-ab17-4d81b7c66e0e",
+  "question_text": "The biological definition of a species is a group of organisms that…",
+  "options": [
+   "Look alike",
+   "Can interbreed to produce fertile offspring",
+   "Live in the same habitat",
+   "Share the same genus"
+  ],
+  "correct_option": 1,
+  "explanation": "Reproductive compatibility producing fertile offspring is the criterion; appearance alone can group different species together.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:28.143368+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "480619bd-57c8-49ef-b447-054be9f20694",
   "quiz_id": "c13a1e00-cbcc-41bf-979b-518286e3c770",
   "question_text": "For x = t squared, y = t, what is the Cartesian equation and which branch is traced for t at least 0?",
@@ -33298,6 +34000,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "b362c2d0-a018-4b56-a8d8-e15e4e743f9e"
+ },
+ {
+  "id": "480b5ffd-c9ae-42ca-84dd-2c5f3d9ca6aa",
+  "quiz_id": "598dd6f8-0513-4f6d-8da3-a3bb9bf2e33e",
+  "question_text": "ATP is required in muscle contraction to…",
+  "options": [
+   "Detach the myosin head from actin",
+   "Release calcium ions",
+   "Break down actin",
+   "Conduct nerve impulses"
+  ],
+  "correct_option": 0,
+  "explanation": "Each power stroke ends with the head still bound; ATP binding releases it so the cycle can repeat.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:07.251193+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "480cdd32-43e3-4b4f-a35f-9a009b950dfa",
@@ -34668,6 +35388,24 @@
   "statement_id": "0ae1ba65-706c-47c7-af3f-89d7bcb7863c"
  },
  {
+  "id": "4ad12025-8473-4480-8aa3-d1096925a6fa",
+  "quiz_id": "5e13a70b-b0b3-40cf-90ce-25f359f46607",
+  "question_text": "A mutation is…",
+  "options": [
+   "A change in the base sequence of DNA",
+   "A change in an amino acid",
+   "A type of cell division",
+   "The loss of a chromosome only"
+  ],
+  "correct_option": 0,
+  "explanation": "Substitution, deletion or insertion of bases can change the amino acid sequence of the protein produced.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:48.2939+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "4ad1904c-1836-41f5-9889-3cf7c3f9fbff",
   "quiz_id": "b09b4b54-7b5b-44ba-a4cc-d45b7252def5",
   "question_text": "An exothermic reaction is one that",
@@ -34776,6 +35514,24 @@
   "statement_id": null
  },
  {
+  "id": "4b0ade1c-0be5-4667-8eb6-f08a9c82a7a1",
+  "quiz_id": "7269d3aa-ec1f-4db8-a2fc-61da38922614",
+  "question_text": "The pulmonary artery carries…",
+  "options": [
+   "Oxygenated blood to the body",
+   "Deoxygenated blood to the lungs",
+   "Oxygenated blood to the heart",
+   "Deoxygenated blood to the liver"
+  ],
+  "correct_option": 1,
+  "explanation": "Arteries carry blood away from the heart; the pulmonary artery is the exception to the oxygenation rule because it goes to the lungs.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:40.609484+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "4b11f3f1-8582-4eed-a23e-c6ca16f148e9",
   "quiz_id": "92c88982-d2af-4a9b-8194-017e44ffa0ee",
   "question_text": "How many moles of solute are in 25.0 cm³ of 0.200 mol dm⁻³ solution?",
@@ -34864,6 +35620,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "c69f36a5-0757-42f2-8378-40248105bd75"
+ },
+ {
+  "id": "4b32d611-5d37-4b7b-8ddf-c038ff369e88",
+  "quiz_id": "79727afd-330d-4705-9b25-4412657f9785",
+  "question_text": "DNA methylation typically…",
+  "options": [
+   "Reduces transcription",
+   "Increases transcription",
+   "Has no effect",
+   "Removes the gene"
+  ],
+  "correct_option": 0,
+  "explanation": "Methyl groups condense chromatin and reduce access for transcription factors, so methylated genes are usually silenced.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:19.402323+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "4b35eeea-57c3-4997-b92c-9d1ba8e0978d",
@@ -35100,6 +35874,24 @@
   "statement_id": null
  },
  {
+  "id": "4bc76142-93f3-48c5-a86a-53aecdf1bd27",
+  "quiz_id": "fcb421c2-bc98-4261-989b-86c707f73191",
+  "question_text": "Phototropism is controlled by…",
+  "options": [
+   "Auxin redistributed to the shaded side",
+   "Gibberellin in the roots",
+   "Ethene in the leaves",
+   "Abscisic acid in the shoot tip"
+  ],
+  "correct_option": 0,
+  "explanation": "Auxin moves away from light, accumulates on the shaded side and stimulates elongation there, bending the shoot towards the light.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:09.040121+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "4bca65d6-e724-4be5-a5d3-3a9abf1b90fb",
   "quiz_id": "5e0775b6-96aa-4a90-8415-2ec255bf46d8",
   "question_text": "A car travelling at 20 m/s brakes to rest in 4 s. What is the acceleration?",
@@ -35152,6 +35944,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "6273c2d9-c12b-4b77-947f-0a8ca8d1c2f6"
+ },
+ {
+  "id": "4bd42204-5ced-4df7-884d-f88a19f14959",
+  "quiz_id": "5e13a70b-b0b3-40cf-90ce-25f359f46607",
+  "question_text": "Which is a mutagen?",
+  "options": [
+   "Ultraviolet radiation",
+   "Vitamin C",
+   "Water",
+   "Carbon dioxide"
+  ],
+  "correct_option": 0,
+  "explanation": "UV damages DNA and raises mutation rate; other mutagens include ionising radiation and some chemicals in tobacco smoke.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:49.216135+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "4bda6968-3111-4cb7-bfa0-a256014d08e7",
@@ -35584,6 +36394,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "5d2e0e7f-3dcc-4847-9202-f1685d89ff34"
+ },
+ {
+  "id": "4cf88696-e4e5-474a-8f94-2029cc625e49",
+  "quiz_id": "97349fb1-73f1-4029-8c91-4d4cf24b336b",
+  "question_text": "Allopatric speciation begins with…",
+  "options": [
+   "Geographical isolation of populations",
+   "Random mating within one population",
+   "A single mutation",
+   "Artificial selection"
+  ],
+  "correct_option": 0,
+  "explanation": "A physical barrier stops gene flow, so the separated populations accumulate different allele frequencies and eventually cannot interbreed.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:27:57.913116+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "4cfbf0a2-88dd-4057-9d73-d96a23e0a973",
@@ -36648,6 +37476,42 @@
   "statement_id": "03b46479-5363-4038-b588-7942979a8ecb"
  },
  {
+  "id": "4f93260c-0bbd-4036-8585-debd297e4738",
+  "quiz_id": "97349fb1-73f1-4029-8c91-4d4cf24b336b",
+  "question_text": "Directional selection…",
+  "options": [
+   "Shifts the mean of a characteristic in one direction",
+   "Favours both extremes",
+   "Favours the average",
+   "Removes all variation"
+  ],
+  "correct_option": 0,
+  "explanation": "One extreme has the advantage, so the population mean moves towards it over generations.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:27:58.823121+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "4f952964-e95b-4579-a8a9-4f950985efbd",
+  "quiz_id": "f500bb98-c70c-40a9-a168-abbe96425203",
+  "question_text": "Nitrification is carried out by…",
+  "options": [
+   "Bacteria converting ammonia to nitrite then nitrate",
+   "Plants absorbing nitrate",
+   "Fungi decomposing protein",
+   "Denitrifying bacteria"
+  ],
+  "correct_option": 0,
+  "explanation": "Nitrifying bacteria oxidise ammonium ions to nitrite and then nitrate, the form plants absorb.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:27:50.921154+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "4f98c527-b1fa-44e9-bbab-378412061233",
   "quiz_id": "85469d4a-1614-466c-9339-0d5062762577",
   "question_text": "Enantiomers differ in which property?",
@@ -36824,6 +37688,42 @@
   "sort_order": 3,
   "created_at": "2026-09-21 17:57:00.02858+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5019c76a-c123-46c2-889e-0e5c501c5566",
+  "quiz_id": "16ce2d3b-1a54-4009-ab17-4d81b7c66e0e",
+  "question_text": "Courtship behaviour helps organisms to…",
+  "options": [
+   "Find food",
+   "Recognise members of their own species and choose a mate",
+   "Avoid predators",
+   "Regulate body temperature"
+  ],
+  "correct_option": 1,
+  "explanation": "Species-specific courtship prevents interbreeding and allows mate selection, which maintains reproductive isolation.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:29.158182+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5019f715-4d12-4349-b122-11fdfba903e5",
+  "quiz_id": "3278a1cc-4cce-46ba-801c-650159cbf57c",
+  "question_text": "Polymerase chain reaction requires…",
+  "options": [
+   "Primers and a thermostable DNA polymerase",
+   "Restriction enzymes",
+   "Plasmids",
+   "Antibodies"
+  ],
+  "correct_option": 0,
+  "explanation": "Primers define the region to amplify and Taq polymerase survives the denaturation step, so cycles of heating and cooling copy the DNA exponentially.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:22.484045+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -37258,6 +38158,42 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "825de8ef-6ea1-4bb6-b099-cc467db1eb39"
+ },
+ {
+  "id": "50fe3160-443c-4423-b362-efde22bbe763",
+  "quiz_id": "28a5037d-b9f7-46bb-86ed-2eb997803430",
+  "question_text": "Which farming practice is most likely to reduce biodiversity?",
+  "options": [
+   "Planting hedgerows",
+   "Growing a single crop over a large area",
+   "Using organic fertiliser",
+   "Leaving field margins uncultivated"
+  ],
+  "correct_option": 1,
+  "explanation": "A monoculture removes the variety of food plants and habitats other species depend on.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:30.780903+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5104e15f-b9b9-4de0-a9ac-7462f906095d",
+  "quiz_id": "a3d53b3f-6355-4f3f-ab93-69a0c7e06def",
+  "question_text": "A generator potential must reach a threshold in order to…",
+  "options": [
+   "Trigger an action potential",
+   "Close sodium channels",
+   "Stop the receptor",
+   "Release a hormone"
+  ],
+  "correct_option": 0,
+  "explanation": "Below threshold no action potential fires; above it, the size of the stimulus is coded by the frequency of impulses.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:03.151677+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "510b27bd-e699-4999-b815-ffe356ae1901",
@@ -37710,6 +38646,24 @@
   "statement_id": "cb997980-3783-49e4-84aa-146a34094c91"
  },
  {
+  "id": "51d0a3fa-d6e9-46b5-935b-1373179eacc8",
+  "quiz_id": "463db620-7d04-4b0b-87cc-a7be452573b0",
+  "question_text": "Depolarisation of the axon membrane is caused by…",
+  "options": [
+   "Sodium ions entering the axon",
+   "Potassium ions entering the axon",
+   "Chloride ions leaving",
+   "Calcium ions leaving"
+  ],
+  "correct_option": 0,
+  "explanation": "Voltage-gated sodium channels open and sodium floods in, reversing the potential to about +40 mV.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:04.967616+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "51d417ec-f65c-4fbc-b561-9d89345d5d28",
   "quiz_id": "49d0f15f-4c3f-4e3f-83ff-53094996f200",
   "question_text": "Beta decay: neutron becomes",
@@ -37818,6 +38772,24 @@
   "statement_id": null
  },
  {
+  "id": "52082515-14a9-4aca-b8b4-93dc14ca8276",
+  "quiz_id": "1cf552df-7999-44c4-8a0e-34bc5fd42311",
+  "question_text": "Water is pulled up the xylem because…",
+  "options": [
+   "Root pressure alone",
+   "Evaporation from leaves creates tension, and cohesion holds the column together",
+   "Water is actively pumped by xylem cells",
+   "Phloem pushes it up"
+  ],
+  "correct_option": 1,
+  "explanation": "The cohesion-tension theory: evaporation lowers pressure at the top, and hydrogen bonding keeps the water column continuous.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:43.54478+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "520af9ef-5c73-443e-81d3-ac1b8daed346",
   "quiz_id": "f503245f-fc33-4ced-9dd6-6400cc538dad",
   "question_text": "Given f(1) = -3 and f(2) = 5 with f continuous, what can be concluded?",
@@ -37888,6 +38860,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "351f6d89-4b7e-45dc-a4da-b42cd77f1389"
+ },
+ {
+  "id": "52335c46-a829-4edd-b8b7-ec30a07ef719",
+  "quiz_id": "07fea2f3-c4e9-42c8-83a6-19737a2018df",
+  "question_text": "Villi increase absorption by…",
+  "options": [
+   "Reducing surface area",
+   "Providing a large surface area and a rich blood supply",
+   "Slowing the movement of food",
+   "Secreting enzymes"
+  ],
+  "correct_option": 1,
+  "explanation": "Microvilli multiply the surface area, and each villus has a capillary network to carry absorbed products away, maintaining a gradient.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:34.685096+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "5250559c-18c6-467e-b2a2-359b5e94d15c",
@@ -38322,6 +39312,24 @@
   "statement_id": "1de65e66-23f3-4095-adfd-cf06ae6b9905"
  },
  {
+  "id": "53177645-be85-4c71-8436-49805816f863",
+  "quiz_id": "d0e84302-5a63-4e5a-8d68-fc7f4ed98d48",
+  "question_text": "Insulin is secreted by…",
+  "options": [
+   "Beta cells of the islets of Langerhans",
+   "Alpha cells of the islets of Langerhans",
+   "The adrenal medulla",
+   "The thyroid gland"
+  ],
+  "correct_option": 0,
+  "explanation": "Beta cells respond to rising blood glucose by releasing insulin, which lowers it.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:13.665784+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "532211b3-8ccc-4a1b-8dc2-1fe319f11fef",
   "quiz_id": "8e13e3c0-dd4b-4882-b2ee-3e94d1b819ab",
   "question_text": "Where do repeater, bridge and router each operate, and what does each do?",
@@ -38734,6 +39742,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "884ed80a-e625-4486-ae9b-b4adf45dd93d"
+ },
+ {
+  "id": "54573fd1-b9e4-47b4-91cf-cac87168f665",
+  "quiz_id": "3278a1cc-4cce-46ba-801c-650159cbf57c",
+  "question_text": "A restriction enzyme cuts DNA at…",
+  "options": [
+   "A specific recognition sequence",
+   "Any random point",
+   "Only the ends",
+   "The promoter only"
+  ],
+  "correct_option": 0,
+  "explanation": "Each enzyme recognises a specific palindromic sequence and cuts to leave sticky ends that can be joined.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:21.035653+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "545a5134-af3e-4c0a-9b93-e783730bc000",
@@ -40428,6 +41454,24 @@
   "statement_id": "fbc326d5-29aa-47b3-ad26-9875688a77b7"
  },
  {
+  "id": "581cf6d3-063b-4d30-9030-91f6c8bdfd35",
+  "quiz_id": "1cf552df-7999-44c4-8a0e-34bc5fd42311",
+  "question_text": "Water enters a root hair cell by osmosis because…",
+  "options": [
+   "The soil solution has a higher water potential than the cell",
+   "The cell has a lower water potential than the soil",
+   "Active transport pulls water",
+   "The cell wall is impermeable"
+  ],
+  "correct_option": 0,
+  "explanation": "Water moves from higher water potential (soil) to lower (cell sap), down the gradient.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:44.156207+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5821d4f4-7864-4411-9f72-ab2ab6dc18d6",
   "quiz_id": "429d02b0-2e8b-4d94-a36d-348afd19472d",
   "question_text": "What is the purpose of an interrupt?",
@@ -40948,6 +41992,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "8e98cb64-9b9b-4caa-b605-0f9be53169e0"
+ },
+ {
+  "id": "5929dcca-c592-4b77-b5aa-7ba902f6b02c",
+  "quiz_id": "962bf711-371c-4674-b7ec-f7cbc17b5658",
+  "question_text": "Antibodies are produced by…",
+  "options": [
+   "Phagocytes",
+   "Plasma cells",
+   "Red blood cells",
+   "Platelets"
+  ],
+  "correct_option": 1,
+  "explanation": "A B lymphocyte that meets its complementary antigen divides and differentiates into plasma cells that secrete antibodies.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:38.741993+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "5930c03f-4115-4d00-ade4-093ce444d99c",
@@ -41882,6 +42944,24 @@
   "sort_order": 11,
   "created_at": "2026-10-19 10:17:40.897405+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5b2ac917-e1e4-419f-9996-34a3517410ba",
+  "quiz_id": "7d4f646e-f7fc-4dc2-b989-9db7adf14c31",
+  "question_text": "Independent assortment of chromosomes increases variation because…",
+  "options": [
+   "Chromosomes replicate twice",
+   "Either chromosome of a homologous pair can go to either pole",
+   "Crossing over is prevented",
+   "Sister chromatids separate in meiosis I"
+  ],
+  "correct_option": 1,
+  "explanation": "Each gamete receives one chromosome from each pair at random, giving 2ⁿ combinations for n pairs.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:26.947684+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -42858,6 +43938,24 @@
   "statement_id": null
  },
  {
+  "id": "5ceec603-1f90-421e-9564-15e7d21bc8f3",
+  "quiz_id": "92c21b18-6fbc-4f03-9616-4afa23fe792e",
+  "question_text": "The Krebs cycle produces…",
+  "options": [
+   "Reduced NAD and FAD, and ATP",
+   "Glucose and oxygen",
+   "Pyruvate and lactate",
+   "Only carbon dioxide"
+  ],
+  "correct_option": 0,
+  "explanation": "Oxidation steps reduce NAD and FAD, which carry electrons to the electron transport chain; a small amount of ATP is made directly.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:27:46.765686+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5cf0f811-e8ae-450c-95dd-5507b4354d12",
   "quiz_id": "61c7897a-689f-41bf-bfef-835bd293f075",
   "question_text": "For which values of x is the expansion of (1 + x/3)^-1 valid?",
@@ -43650,6 +44748,24 @@
   "statement_id": "16e7c5b3-ede1-4bf2-9c57-ad0d67918b09"
  },
  {
+  "id": "5ec2cef4-87de-4b85-bb6f-c4f86737951c",
+  "quiz_id": "f3e607ca-75b8-4a64-bd7e-24492cd5bb8f",
+  "question_text": "A graph of photosynthesis against light intensity levels off because…",
+  "options": [
+   "Light is no longer limiting; another factor is",
+   "The plant stops respiring",
+   "Chlorophyll is used up",
+   "Temperature falls"
+  ],
+  "correct_option": 0,
+  "explanation": "Beyond the light saturation point, the rate is limited by carbon dioxide concentration or temperature.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:30:33.497893+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5eccfacd-aca7-43ae-bb13-453dd32cf19d",
   "quiz_id": "811fd8b4-68cf-4b3b-907a-9c8f0bc6745f",
   "question_text": "What is the density of an exponential distribution with rate lambda?",
@@ -43830,6 +44946,24 @@
   "statement_id": "a641b2b8-c0ba-48f6-a631-0c6b238d1e91"
  },
  {
+  "id": "5f4f33fa-468f-4129-a3b2-25763b38cc06",
+  "quiz_id": "a9ca7841-e07f-4238-8096-069cee1520e5",
+  "question_text": "A study finds people who drink more coffee have more heart attacks. This shows…",
+  "options": [
+   "Coffee causes heart attacks",
+   "A correlation that may have another cause",
+   "Nothing at all",
+   "That heart attacks cause coffee drinking"
+  ],
+  "correct_option": 1,
+  "explanation": "A correlation is not causation — a third factor such as stress or age could explain both.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:32.442906+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5f55a2ea-c677-4301-b426-7b0bbf625d47",
   "quiz_id": "8356386b-b72b-412a-836d-007130768340",
   "question_text": "What is the sum of the interior angles of a quadrilateral?",
@@ -43972,6 +45106,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "4064a32a-c8f7-455f-8e8a-76563051d1b7"
+ },
+ {
+  "id": "5fa4194c-abcd-4f2f-8a97-99ffb71f910c",
+  "quiz_id": "d63aea97-c35c-4dbd-9875-36a24b20b245",
+  "question_text": "Which is an abiotic factor?",
+  "options": [
+   "Soil pH",
+   "Predation",
+   "Competition for food",
+   "Disease"
+  ],
+  "correct_option": 0,
+  "explanation": "Abiotic factors are non-living: temperature, light, pH and water availability. Biotic factors are other organisms.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:49.840586+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "5fb83f37-98a6-4fc3-922c-a6eea6c44213",
@@ -44262,6 +45414,24 @@
   "statement_id": null
  },
  {
+  "id": "6033d754-1646-476a-ab2e-7b065ce2582c",
+  "quiz_id": "759224d7-d2f5-4b40-accc-dcd065d2c50a",
+  "question_text": "Diffusion is best described as…",
+  "options": [
+   "Net movement of particles up a concentration gradient using ATP",
+   "Net movement of particles down a concentration gradient, passively",
+   "Movement of water only",
+   "Movement of particles through a partially permeable membrane against the gradient"
+  ],
+  "correct_option": 1,
+  "explanation": "Diffusion needs no energy: particles move randomly until the gradient is removed.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:17.546161+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "603cd3ba-616a-4e02-ba46-fd7c94182871",
   "quiz_id": "460df1a8-bb6c-4344-b607-c2d150a0b104",
   "question_text": "A cumulative frequency diagram is drawn for 80 runners. Which value on the diagram is used to estimate the median time?",
@@ -44296,6 +45466,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "79011a38-b114-4900-a93e-a78bc3c998f8"
+ },
+ {
+  "id": "604f357b-c2df-4adc-bd65-b5518dfe6254",
+  "quiz_id": "d0e84302-5a63-4e5a-8d68-fc7f4ed98d48",
+  "question_text": "Insulin lowers blood glucose by…",
+  "options": [
+   "Increasing glucose uptake by cells and glycogenesis",
+   "Breaking down glycogen",
+   "Increasing glucagon release",
+   "Reducing glucose absorption permanently"
+  ],
+  "correct_option": 0,
+  "explanation": "Insulin promotes glucose entry into cells, conversion to glycogen in liver and muscle, and fat storage.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:14.143664+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "6062ddc2-3003-43c8-b0fb-b1ad04fab0e3",
@@ -45630,6 +46818,24 @@
   "statement_id": "034d93e0-de23-46f8-ab72-f3de9419ea48"
  },
  {
+  "id": "62d9f8dc-a2dd-4ceb-8afb-3850168e0da9",
+  "quiz_id": "79727afd-330d-4705-9b25-4412657f9785",
+  "question_text": "Small interfering RNA reduces gene expression by…",
+  "options": [
+   "Binding mRNA and causing it to be broken down",
+   "Binding DNA and removing bases",
+   "Blocking the ribosome permanently",
+   "Stopping transcription factors from entering the nucleus"
+  ],
+  "correct_option": 0,
+  "explanation": "siRNA guides destruction of complementary mRNA, so less protein is translated.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:19.825422+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "62dc1f64-74ed-417d-beae-cb0f3f4d707f",
   "quiz_id": "5d67cd63-4143-414b-9ae1-13cacd66f7b7",
   "question_text": "Which enzyme extends the new DNA strands in PCR?",
@@ -46422,6 +47628,24 @@
   "statement_id": "ef4abd45-d003-459d-9243-a9ae8cc122c2"
  },
  {
+  "id": "64bb288b-bb16-4372-83d7-4720a32bd2ae",
+  "quiz_id": "b1a0e961-5232-4b9f-9bfb-0f4bd8a0a1cc",
+  "question_text": "A biological control for aphids would be…",
+  "options": [
+   "A broad-spectrum insecticide",
+   "Introducing a natural predator such as ladybirds",
+   "Removing infected leaves",
+   "Increasing fertiliser"
+  ],
+  "correct_option": 1,
+  "explanation": "Biological control uses a predator or parasite of the pest and avoids the resistance and non-target harm of chemical sprays.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:45.700108+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "64c2b335-41d1-49bd-a9c2-5d9889a123f0",
   "quiz_id": "3637c640-0eb1-4fc1-adce-91b2684e23a8",
   "question_text": "DNS translates:",
@@ -46890,6 +48114,24 @@
   "statement_id": null
  },
  {
+  "id": "65abb8e9-c57b-48f7-9d3a-92175e48cafc",
+  "quiz_id": "fcb421c2-bc98-4261-989b-86c707f73191",
+  "question_text": "Roots show positive geotropism because…",
+  "options": [
+   "Auxin accumulates on the lower side and inhibits elongation there",
+   "Auxin accumulates on the upper side",
+   "Roots do not respond to auxin",
+   "Gravity destroys auxin"
+  ],
+  "correct_option": 0,
+  "explanation": "In roots high auxin concentration inhibits elongation, so the upper side grows faster and the root bends downwards.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:10.426424+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "65b782dd-ae16-4db5-8cfa-56166eed94e8",
   "quiz_id": "71b7d94f-909f-486d-8611-774b00bbe1ce",
   "question_text": "Balance the equation __H₂ + __O₂ → __H₂O. Which set of coefficients is correct?",
@@ -47248,6 +48490,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "061a7d21-92ad-4a4e-8971-d4d1ba37ae4d"
+ },
+ {
+  "id": "66e24a9e-2166-462c-9970-4d221006ace3",
+  "quiz_id": "b4e932d4-fb67-41b0-9cfe-6dee4011c3dd",
+  "question_text": "Negative feedback fails in type 1 diabetes because…",
+  "options": [
+   "Beta cells cannot secrete enough insulin",
+   "The liver stops responding to glucagon",
+   "Blood glucose never rises",
+   "Insulin receptors work too well"
+  ],
+  "correct_option": 0,
+  "explanation": "Without insulin, glucose is not taken up by cells and blood glucose stays high after a meal.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:12.677004+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "66ecd97d-66ef-423d-82be-312f079b513d",
@@ -50958,6 +52218,24 @@
   "statement_id": "682cebe0-657a-4b97-af77-5deb489b4909"
  },
  {
+  "id": "6e8712ab-f128-4604-b041-5265f5571879",
+  "quiz_id": "598dd6f8-0513-4f6d-8da3-a3bb9bf2e33e",
+  "question_text": "Calcium ions trigger contraction by…",
+  "options": [
+   "Moving tropomyosin to expose myosin-binding sites on actin",
+   "Breaking the sarcolemma",
+   "Destroying ATP",
+   "Closing the neuromuscular junction"
+  ],
+  "correct_option": 0,
+  "explanation": "Calcium released from the sarcoplasmic reticulum binds troponin, which shifts tropomyosin and exposes the binding sites.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:07.667005+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "6e8bef94-c273-4c94-8025-6ad661cf19a6",
   "quiz_id": "c7d12408-f0ef-4655-a5b3-638a2b6ba16d",
   "question_text": "Data: 4, 8, 6, 10, 2, 8, 6. What is the modal value?",
@@ -51444,6 +52722,24 @@
   "statement_id": null
  },
  {
+  "id": "6f57e7ae-7d9a-4b12-a874-1b790f0dab12",
+  "quiz_id": "d0e84302-5a63-4e5a-8d68-fc7f4ed98d48",
+  "question_text": "Glucagon raises blood glucose by…",
+  "options": [
+   "Converting glycogen to glucose in the liver",
+   "Increasing glucose uptake",
+   "Storing glucose as fat",
+   "Reducing glucose absorption"
+  ],
+  "correct_option": 0,
+  "explanation": "Alpha cells release glucagon when glucose is low; it activates glycogenolysis and gluconeogenesis in the liver.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:14.603375+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "6f5d2f46-68f8-48d9-ab9d-d428dbb5ad77",
   "quiz_id": "816d5d6b-1814-4ef8-ab37-d250ce305fce",
   "question_text": "In a burglar alarm, what does the PIR sensor actually detect?",
@@ -51730,6 +53026,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "9b035eb5-16f7-42df-b40e-3eb3b64c15e2"
+ },
+ {
+  "id": "6fd53a92-7372-4d7c-877f-b9ccddf0c4bb",
+  "quiz_id": "16d90015-b0b5-4024-ab79-5f5781a02038",
+  "question_text": "Which is an example of continuous variation?",
+  "options": [
+   "Blood group",
+   "Height",
+   "Sex",
+   "Attached or unattached earlobes"
+  ],
+  "correct_option": 1,
+  "explanation": "Height varies over a range because it is controlled by many genes and the environment; the others fall into distinct categories.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:21.034937+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "6fd7405a-0851-40a3-95d0-e48fe7d2c6be",
@@ -54612,6 +55926,24 @@
   "statement_id": "fab97451-fb57-4088-bec4-949c3692a849"
  },
  {
+  "id": "757203b3-28fb-4771-b49b-d547ca41b784",
+  "quiz_id": "759224d7-d2f5-4b40-accc-dcd065d2c50a",
+  "question_text": "Which process allows a root hair cell to absorb mineral ions from dilute soil solution?",
+  "options": [
+   "Osmosis",
+   "Simple diffusion",
+   "Active transport",
+   "Plasmolysis"
+  ],
+  "correct_option": 2,
+  "explanation": "Soil ion concentration is lower than inside the cell, so uptake is against the gradient and needs ATP from respiration.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:18.750518+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "75751720-f5ea-4b33-9fc6-c71b46ea3d15",
   "quiz_id": "79331834-a5e4-40b4-950e-377851d95169",
   "question_text": "How is the moment of a force about a point calculated?",
@@ -56086,6 +57418,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "b2e5b7c0-62e5-4310-8cee-b6d4a34b4912"
+ },
+ {
+  "id": "788135c9-4b7b-4454-83c8-9dfd7e21fd7f",
+  "quiz_id": "79727afd-330d-4705-9b25-4412657f9785",
+  "question_text": "Transcription factors regulate gene expression by…",
+  "options": [
+   "Binding to DNA near the gene's promoter",
+   "Breaking down mRNA in the cytoplasm",
+   "Building amino acids",
+   "Copying the whole genome"
+  ],
+  "correct_option": 0,
+  "explanation": "Binding promotes or blocks RNA polymerase, so the gene is transcribed more or less often.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:18.473031+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "7886ad54-4995-407c-a514-138e0fcbbd00",
@@ -57798,6 +59148,24 @@
   "statement_id": "35c5fd53-208a-4858-a77d-a3b8517e25db"
  },
  {
+  "id": "7c54eda9-8235-460f-8b31-97ecfb043da7",
+  "quiz_id": "dbf358b2-df07-4acd-a853-8f848a465d36",
+  "question_text": "A competitive inhibitor reduces reaction rate by…",
+  "options": [
+   "Binding to the active site",
+   "Changing the pH",
+   "Binding away from the active site and altering its shape",
+   "Destroying the substrate"
+  ],
+  "correct_option": 0,
+  "explanation": "It has a shape similar to the substrate and occupies the active site, so fewer substrate molecules can bind.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:16.602684+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "7c5ad4f9-0f3a-4c17-a885-197c40059910",
   "quiz_id": "460df1a8-bb6c-4344-b607-c2d150a0b104",
   "question_text": "Find the median of 3, 5, 7, 9, 11 and 15.",
@@ -58932,6 +60300,24 @@
   "statement_id": "b1a71f68-ff96-4ba7-b48a-be7833a5d030"
  },
  {
+  "id": "7f14b9a1-a259-4deb-9f1f-996ffbd9d051",
+  "quiz_id": "5fb28aeb-fba6-4fec-9e1a-635344456d69",
+  "question_text": "Transcription produces…",
+  "options": [
+   "A polypeptide",
+   "mRNA from a DNA template",
+   "tRNA from mRNA",
+   "A ribosome"
+  ],
+  "correct_option": 1,
+  "explanation": "In the nucleus, RNA polymerase builds a messenger RNA copy of the gene's template strand.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:24.501962+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "7f17d754-e72a-4b2b-9c7c-760e4e6c6132",
   "quiz_id": "1f241d08-18f8-4f37-be14-16cfbe462aad",
   "question_text": "Which transformation is a rotation of 180° about the origin?",
@@ -58966,6 +60352,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "659db048-3ec7-4479-bf9a-f0be1847d42e"
+ },
+ {
+  "id": "7f1b0d4e-0485-4c72-94b7-87ddb19da0b9",
+  "quiz_id": "2adcfe29-1233-4660-9878-e8a2d441222f",
+  "question_text": "Natural selection changes allele frequencies because…",
+  "options": [
+   "Individuals with advantageous alleles survive and reproduce more",
+   "Alleles mutate to fit the environment",
+   "Populations always grow",
+   "All alleles are equally passed on"
+  ],
+  "correct_option": 0,
+  "explanation": "Differential reproductive success increases the frequency of alleles that improve survival in that environment.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:27:56.494673+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "7f1d9856-23c7-4bf3-b35d-111311c07474",
@@ -59182,6 +60586,42 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "afd27e54-e673-4af8-957c-e7944e946d1e"
+ },
+ {
+  "id": "7f7c940d-17ba-4424-82d7-beb646fd9d29",
+  "quiz_id": "1cf552df-7999-44c4-8a0e-34bc5fd42311",
+  "question_text": "Translocation in the phloem requires energy because…",
+  "options": [
+   "Sucrose is loaded into the phloem by active transport",
+   "Water is heavier than sucrose",
+   "Xylem is dead tissue",
+   "Sucrose diffuses freely"
+  ],
+  "correct_option": 0,
+  "explanation": "Active loading of sucrose lowers water potential, drawing water in and generating the pressure that drives bulk flow.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:43.826928+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "7f813a2c-c217-45e4-b1aa-7b03502896d3",
+  "quiz_id": "b1a0e961-5232-4b9f-9bfb-0f4bd8a0a1cc",
+  "question_text": "Aphids feed by…",
+  "options": [
+   "Chewing leaves",
+   "Inserting mouthparts into the phloem and taking sap",
+   "Absorbing water from soil",
+   "Feeding on xylem only"
+  ],
+  "correct_option": 1,
+  "explanation": "They tap the phloem, which is rich in sugars — and it is how they pick up and pass on viruses.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:44.764881+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "7f8551cf-ea24-4cbb-9d22-03434b48fca8",
@@ -63216,6 +64656,24 @@
   "statement_id": "ac38c91e-1819-435a-bb75-75d84817d98a"
  },
  {
+  "id": "87f10652-93df-474b-9fc5-1c9c22deb7a0",
+  "quiz_id": "1cf552df-7999-44c4-8a0e-34bc5fd42311",
+  "question_text": "Xylem transports…",
+  "options": [
+   "Sucrose and amino acids",
+   "Water and mineral ions upwards",
+   "Hormones downwards only",
+   "Oxygen and carbon dioxide"
+  ],
+  "correct_option": 1,
+  "explanation": "Xylem carries water and dissolved minerals from root to leaf, driven by the transpiration stream.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:43.243536+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "87f49446-1211-4c34-a5d4-13275bf3724f",
   "quiz_id": "125e60f5-789c-4ba1-8273-92a5fd648835",
   "question_text": "Self-driving cars use:",
@@ -64170,6 +65628,24 @@
   "statement_id": null
  },
  {
+  "id": "8a19d125-50f9-4c2b-8629-99700b0c817b",
+  "quiz_id": "12d1cf00-69aa-4c88-93a5-971990dd4a27",
+  "question_text": "Hydrolysis of sucrose produces…",
+  "options": [
+   "Two glucose molecules",
+   "Glucose and fructose",
+   "Glucose and galactose",
+   "Maltose and water"
+  ],
+  "correct_option": 1,
+  "explanation": "Sucrose is a disaccharide of glucose and fructose; hydrolysis adds water and breaks the glycosidic bond between them.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:13.721142+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "8a1b1019-70e8-4412-847b-460c8eb7281a",
   "quiz_id": "108e8809-775d-470b-b40a-9eea7e6d4b53",
   "question_text": "What is the integral of 1/x with respect to x?",
@@ -64670,6 +66146,24 @@
   "sort_order": 0,
   "created_at": "2026-10-12 08:33:45.781189+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "8be07fa0-7782-4dd7-ae51-ff9e9b0c59c8",
+  "quiz_id": "ee8e8152-51c7-4739-9ca1-2a17d43753c5",
+  "question_text": "Which feature of alveoli most directly increases the rate of gas exchange?",
+  "options": [
+   "A large surface area and a thin wall",
+   "A thick wall",
+   "A small blood supply",
+   "A layer of mucus"
+  ],
+  "correct_option": 0,
+  "explanation": "Rate of diffusion depends on surface area and distance: many alveoli give a huge area with walls one cell thick.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:19.419916+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -66546,6 +68040,24 @@
   "statement_id": "cf25e72b-bd95-472a-a7a2-087a901fc01b"
  },
  {
+  "id": "90073a00-2b91-4d51-a898-2f563a125207",
+  "quiz_id": "16d90015-b0b5-4024-ab79-5f5781a02038",
+  "question_text": "Variation in a population arises ultimately from…",
+  "options": [
+   "Mutation",
+   "Photosynthesis",
+   "Homeostasis",
+   "Respiration"
+  ],
+  "correct_option": 0,
+  "explanation": "Mutation creates new alleles; meiosis and random fertilisation then shuffle them into new combinations.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:21.38225+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "902f406d-5208-44fa-bcba-61d0fdf2d802",
   "quiz_id": "7a2de2ae-4c99-46fc-ba95-878637ed411a",
   "question_text": "What effect does a catalyst have on activation energy?",
@@ -67624,6 +69136,24 @@
   "difficulty": "check",
   "objective_id": "7f4be4b4-e367-4fde-8a30-3e5c68406740",
   "statement_id": "2d03602e-a489-4cf9-8c06-6f992d3c4747"
+ },
+ {
+  "id": "926ec014-396f-417a-87f5-1ccd306f3a6c",
+  "quiz_id": "79727afd-330d-4705-9b25-4412657f9785",
+  "question_text": "In the lac operon, lactose…",
+  "options": [
+   "Binds the repressor so transcription can proceed",
+   "Binds RNA polymerase directly",
+   "Stops transcription",
+   "Is broken down by the operon's products only"
+  ],
+  "correct_option": 0,
+  "explanation": "Lactose (via allolactose) removes the repressor from the operator, allowing RNA polymerase to transcribe the lactose-digesting enzymes.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:18.899398+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "9280df2b-ed50-44d0-89b6-a26e76461b24",
@@ -69678,6 +71208,24 @@
   "statement_id": "2a23ec74-fd94-4653-b2eb-47127055d17f"
  },
  {
+  "id": "977f853c-a673-4e55-ae95-42ae3eca1a3a",
+  "quiz_id": "af510f69-5694-4718-a444-9887ca3086e7",
+  "question_text": "Mitosis produces…",
+  "options": [
+   "Two genetically identical diploid cells",
+   "Four haploid cells",
+   "Two haploid cells",
+   "Four identical diploid cells"
+  ],
+  "correct_option": 0,
+  "explanation": "One replication and one division give two cells with the same chromosome number and the same alleles.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:47.014746+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "9789bacb-3817-437b-b02e-735b43d6d26a",
   "quiz_id": "c575d822-8b4f-47e0-a8e9-1430b0abde7b",
   "question_text": "A transaction transfers money between accounts then crashes midway. Which ACID properties save it, and how?",
@@ -70164,6 +71712,24 @@
   "statement_id": "5fdcee5c-c24e-405e-aced-c5b9b7a17a1e"
  },
  {
+  "id": "988f8f10-3373-4f80-8610-55cfeda63ebd",
+  "quiz_id": "b1a0e961-5232-4b9f-9bfb-0f4bd8a0a1cc",
+  "question_text": "Which symptom is typical of a plant virus?",
+  "options": [
+   "Mottled or yellowed leaves and stunted growth",
+   "Increased chlorophyll",
+   "Thicker roots",
+   "Faster flowering"
+  ],
+  "correct_option": 0,
+  "explanation": "Viruses disrupt normal cell function, giving mosaic patterns and poor growth.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:45.36224+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "989a0b84-661f-4ffd-ba6a-18dd31693177",
   "quiz_id": "706e051b-0ce7-4f68-8b28-c9f988479b5c",
   "question_text": "A sample of size 5 has sum of squared deviations from its mean equal to 40. What is the unbiased estimate of the population variance?",
@@ -70198,6 +71764,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "f8feb0e3-f7cd-4051-ad7b-8f5ff534a0d7"
+ },
+ {
+  "id": "98bd6a1c-5009-4310-a273-84ecf861c7f5",
+  "quiz_id": "b40e5cd1-a29e-421e-94bf-785d0afbfd78",
+  "question_text": "Net primary production equals…",
+  "options": [
+   "GPP − respiration",
+   "GPP + respiration",
+   "Respiration − GPP",
+   "GPP ÷ respiration"
+  ],
+  "correct_option": 0,
+  "explanation": "Only the energy not used in respiration is available to the next trophic level.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:27:48.590192+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "98c22d90-84d2-4bbe-8d91-cf7bef7597cb",
@@ -70360,6 +71944,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "8c645dfd-2959-4326-bac2-cdf533aa83db"
+ },
+ {
+  "id": "9947c2a5-bf30-4212-98f9-31d886505b4b",
+  "quiz_id": "d63aea97-c35c-4dbd-9875-36a24b20b245",
+  "question_text": "An organism's niche is…",
+  "options": [
+   "Its role in the community, including its habitat and interactions",
+   "Its physical address",
+   "Its species name",
+   "Its population size"
+  ],
+  "correct_option": 0,
+  "explanation": "The niche covers what it eats, when and where it lives, and what eats it — two species cannot occupy the same niche indefinitely.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:50.777726+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "9948e822-6df5-485a-a405-f1c5c5a98cb6",
@@ -70956,6 +72558,24 @@
   "statement_id": null
  },
  {
+  "id": "9b02c3a4-5072-49db-be17-3a36428d8a6a",
+  "quiz_id": "97349fb1-73f1-4029-8c91-4d4cf24b336b",
+  "question_text": "Speciation is complete when…",
+  "options": [
+   "Populations are reproductively isolated",
+   "Populations look different",
+   "They live in the same area",
+   "One population is larger"
+  ],
+  "correct_option": 0,
+  "explanation": "Reproductive isolation — no fertile offspring if they meet again — is the defining criterion of separate species.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:27:58.386624+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "9b0326ba-a55f-4b26-9d32-41a33b7b971e",
   "quiz_id": "56a51c1d-9c62-47c1-92e9-a4daa422628a",
   "question_text": "Which step in an enthalpy cycle uses Hess's law?",
@@ -71080,6 +72700,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "1be89acf-8ae5-4989-958f-702f578c5398"
+ },
+ {
+  "id": "9b31b4b7-59b1-49e2-b8c6-dd9558fbc4a2",
+  "quiz_id": "d63aea97-c35c-4dbd-9875-36a24b20b245",
+  "question_text": "Carrying capacity is…",
+  "options": [
+   "The maximum population a habitat can sustain",
+   "The number of species present",
+   "The rate of reproduction",
+   "The total biomass produced"
+  ],
+  "correct_option": 0,
+  "explanation": "It is set by resource availability and other limiting factors; a population that exceeds it will decline.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:50.162003+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "9b3487d5-6775-4fa3-9f88-4779eec7a962",
@@ -72342,6 +73980,24 @@
   "statement_id": "7e0db55e-722a-4cb5-b537-a2422cd3ab40"
  },
  {
+  "id": "9ded5218-73d8-47e8-ae98-6731a02ea665",
+  "quiz_id": "a3d53b3f-6355-4f3f-ab93-69a0c7e06def",
+  "question_text": "When light strikes a rod cell, the cell…",
+  "options": [
+   "Becomes hyperpolarised",
+   "Depolarises",
+   "Stops producing any signal",
+   "Releases more neurotransmitter"
+  ],
+  "correct_option": 0,
+  "explanation": "Light breaks down rhodopsin, closing sodium channels and hyperpolarising the membrane, which reduces inhibitory transmitter release.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:03.584109+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "9defb75e-46cc-45fa-9001-de9383a14da2",
   "quiz_id": "89edec12-c3b6-4490-a001-4fff5a5d98eb",
   "question_text": "Which structures in the lungs are the main site of gas exchange?",
@@ -72972,6 +74628,24 @@
   "statement_id": "5f5b5a77-8e4d-43e7-945f-30b6144c05aa"
  },
  {
+  "id": "9f472ab8-26f2-4dec-8eae-669658906188",
+  "quiz_id": "af510f69-5694-4718-a444-9887ca3086e7",
+  "question_text": "DNA replication occurs during…",
+  "options": [
+   "Interphase",
+   "Prophase",
+   "Anaphase",
+   "Telophase"
+  ],
+  "correct_option": 0,
+  "explanation": "Replication happens before mitosis begins, so each chromosome already has two sister chromatids when the nucleus divides.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:47.67661+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "9f551ab7-9a6d-4182-ac0d-52b2dad97db2",
   "quiz_id": "baa4d41b-b2cb-4294-9de7-429a58438ae0",
   "question_text": "What acceleration does a 10 N resultant force give a 2 kg mass?",
@@ -73150,6 +74824,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "7d346fe8-1234-4bbd-a52e-4b1a2ee17eca"
+ },
+ {
+  "id": "9fbf33a2-b516-4ad7-b214-d0918e32e798",
+  "quiz_id": "598dd6f8-0513-4f6d-8da3-a3bb9bf2e33e",
+  "question_text": "Muscle contraction by the sliding filament mechanism involves…",
+  "options": [
+   "Actin filaments sliding over myosin",
+   "Myosin filaments shortening",
+   "Actin filaments dissolving",
+   "The sarcomere widening"
+  ],
+  "correct_option": 0,
+  "explanation": "Myosin heads bind actin and pull it towards the centre of the sarcomere, shortening the sarcomere while filament lengths stay the same.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:06.743008+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "9fbfcf31-a52f-48d4-8a64-63d7fa45571a",
@@ -74304,6 +75996,24 @@
   "statement_id": "eb9c8ebf-2845-4e6f-8774-bc7de247fd9b"
  },
  {
+  "id": "a2568934-af41-4799-b32c-fdda4cc9243b",
+  "quiz_id": "5e13a70b-b0b3-40cf-90ce-25f359f46607",
+  "question_text": "A malignant tumour differs from a benign one because malignant cells…",
+  "options": [
+   "Invade nearby tissue and spread",
+   "Grow more slowly",
+   "Stay in one place",
+   "Are always harmless"
+  ],
+  "correct_option": 0,
+  "explanation": "Malignant tumours invade surrounding tissue and can metastasise through the blood or lymph.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:48.898566+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a2593121-900c-44a3-bd10-aa3f0d063ebb",
   "quiz_id": "56a110ae-4b77-4cdd-a97d-019f23860ccb",
   "question_text": "Which feature of an alveolus shortens the distance gases must diffuse?",
@@ -74772,6 +76482,24 @@
   "statement_id": null
  },
  {
+  "id": "a364728a-5e0a-402e-8287-eb2a4c35b3d1",
+  "quiz_id": "7d4f646e-f7fc-4dc2-b989-9db7adf14c31",
+  "question_text": "A human cell entering meiosis II has how many chromosomes?",
+  "options": [
+   "46",
+   "23",
+   "92",
+   "12"
+  ],
+  "correct_option": 1,
+  "explanation": "The first division halves the chromosome number, so each of the two cells entering meiosis II is haploid.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:27.37038+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a36f2cf7-647e-4a32-9061-4cdbe803c558",
   "quiz_id": "a832a613-ca04-4ac1-9aac-1636ba9a591f",
   "question_text": "An electron at 10⁶ m s⁻¹ has λ ≈",
@@ -75024,6 +76752,24 @@
   "statement_id": "78702d11-a769-40f6-a194-5498bfcbabb3"
  },
  {
+  "id": "a3febd28-b8cf-41e5-b51b-7a447d7fb07a",
+  "quiz_id": "f5f7d3f4-57d7-4e09-aeb7-0c2562d00f20",
+  "question_text": "A prokaryotic cell differs from a eukaryotic cell because it lacks…",
+  "options": [
+   "Ribosomes",
+   "A cell-surface membrane",
+   "A membrane-bound nucleus",
+   "DNA"
+  ],
+  "correct_option": 2,
+  "explanation": "Prokaryotes have DNA but no nuclear envelope, so transcription and translation are not separated by a membrane.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:14.949584+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a400c809-7831-4470-b227-f295e4c2351e",
   "quiz_id": "3bf5f40e-c20e-46e3-b909-437f719e8ef0",
   "question_text": "Which vertebrate group has moist skin, external fertilisation and young that usually develop as tadpoles?",
@@ -75256,6 +77002,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "7e0db55e-722a-4cb5-b537-a2422cd3ab40"
+ },
+ {
+  "id": "a4775f80-f4e0-427f-b425-c2260e506032",
+  "quiz_id": "5fb28aeb-fba6-4fec-9e1a-635344456d69",
+  "question_text": "Translation takes place…",
+  "options": [
+   "In the nucleus",
+   "At a ribosome",
+   "In a mitochondrion only",
+   "In the Golgi apparatus"
+  ],
+  "correct_option": 1,
+  "explanation": "The ribosome reads mRNA codons and tRNA delivers the matching amino acids, joining them into a polypeptide.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:24.811455+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "a4865760-5f4f-49cc-af82-e5809336824c",
@@ -76014,6 +77778,24 @@
   "statement_id": null
  },
  {
+  "id": "a6921eeb-443c-4e2b-a650-f83af9229c39",
+  "quiz_id": "b40e5cd1-a29e-421e-94bf-785d0afbfd78",
+  "question_text": "Energy transfer between trophic levels is inefficient mainly because…",
+  "options": [
+   "Organisms use energy in respiration and lose it as heat, and some material is not eaten or is egested",
+   "Energy is destroyed",
+   "Plants absorb all the energy",
+   "Consumers photosynthesise"
+  ],
+  "correct_option": 0,
+  "explanation": "Typically only about 10% of energy is passed on; the rest is lost as heat, in movement, or in uneaten and undigested material.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:27:49.040577+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a695c23f-ce75-4db3-b530-1d4922a20e24",
   "quiz_id": "9bb53768-f593-491a-8c96-aeaabb2b98df",
   "question_text": "She is interested ___ photography.",
@@ -76570,6 +78352,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "7e0db55e-722a-4cb5-b537-a2422cd3ab40"
+ },
+ {
+  "id": "a7df1821-bcb9-4fbf-bb71-303e73079e5e",
+  "quiz_id": "a9ca7841-e07f-4238-8096-069cee1520e5",
+  "question_text": "Influenza spreads mainly by…",
+  "options": [
+   "Droplet infection",
+   "Contaminated food",
+   "Blood transfusion",
+   "Insect vectors"
+  ],
+  "correct_option": 0,
+  "explanation": "Coughing and sneezing release droplets carrying the virus, which others inhale.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:32.852782+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "a7e4096d-1f57-42d1-b8dc-56cec82c27d2",
@@ -77202,6 +79002,24 @@
   "statement_id": null
  },
  {
+  "id": "a9a34d00-9900-4114-a9ed-802a12b8ec78",
+  "quiz_id": "16ce2d3b-1a54-4009-ab17-4d81b7c66e0e",
+  "question_text": "In the binomial system, Homo sapiens is written with…",
+  "options": [
+   "A capital for both words",
+   "A capital for the genus and a lower-case species",
+   "No capitals",
+   "A capital for the species only"
+  ],
+  "correct_option": 1,
+  "explanation": "The genus is capitalised and the species name is lower case, both italicised or underlined by hand.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:28.513974+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a9b61b10-5eb0-4be2-9868-b8c7eec7e191",
   "quiz_id": "c751bf46-7df8-4c13-9504-f33f0e5965f0",
   "question_text": "Which is a chemical change?",
@@ -77454,6 +79272,24 @@
   "statement_id": "d49a1d3b-6fc3-4ea1-94ae-25e2e0c2e5cd"
  },
  {
+  "id": "aa4fbdbc-6862-4748-8014-732bb3a8555d",
+  "quiz_id": "54929ec2-f0f6-4f89-8b8e-84416413ad28",
+  "question_text": "The cholera toxin causes diarrhoea by…",
+  "options": [
+   "Increasing chloride secretion into the gut, so water follows",
+   "Blocking water absorption directly",
+   "Destroying the stomach lining",
+   "Causing fever"
+  ],
+  "correct_option": 0,
+  "explanation": "The toxin opens chloride channels, lowering gut water potential so water leaves the blood — the dehydration is the danger.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:35.599087+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "aa50579a-e3c0-46d7-b6a9-f052a2f50a57",
   "quiz_id": "22483bac-1e39-466d-8f6c-0fc5f436da55",
   "question_text": "A company has experienced a ransomware attack, which has encrypted their files and is demanding payment in exchange for the decryption key. What steps should they take to respond to the attack?",
@@ -77576,6 +79412,24 @@
   "sort_order": 0,
   "created_at": "2026-11-01 04:42:21.176514+00",
   "difficulty": "check",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "aa97505f-5160-4f6f-9fa6-8bf63c4378d8",
+  "quiz_id": "8c84a33c-5be7-40cd-9643-180dc454c3c2",
+  "question_text": "How many chromosomes are in a human body cell?",
+  "options": [
+   "23",
+   "46",
+   "92",
+   "48"
+  ],
+  "correct_option": 1,
+  "explanation": "Body cells are diploid: 23 pairs, one of each pair from each parent.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:23.896363+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -78318,6 +80172,24 @@
   "statement_id": "2a489b99-02ef-4882-8ce6-43eb84976f40"
  },
  {
+  "id": "ac22a941-896e-4a02-a9b8-9b9fb2dec498",
+  "quiz_id": "598dd6f8-0513-4f6d-8da3-a3bb9bf2e33e",
+  "question_text": "At the neuromuscular junction, the neurotransmitter is…",
+  "options": [
+   "Acetylcholine",
+   "Noradrenaline",
+   "Dopamine",
+   "GABA"
+  ],
+  "correct_option": 0,
+  "explanation": "Acetylcholine released from the motor neuron binds receptors on the sarcolemma, depolarising it and starting contraction.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:08.102647+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ac277aff-7732-4852-a5b1-2308818a106f",
   "quiz_id": "0a4b03bf-3f68-4078-942a-26cca88f7536",
   "question_text": "A 2 kg block is pushed forward by 10 N against 4 N of friction. What is its acceleration?",
@@ -78390,6 +80262,24 @@
   "statement_id": "b9733514-c741-4b38-84d0-96fff749e50d"
  },
  {
+  "id": "ac638b45-ef42-4200-a6ad-ea1bf504df03",
+  "quiz_id": "f3e607ca-75b8-4a64-bd7e-24492cd5bb8f",
+  "question_text": "In the Calvin cycle, carbon dioxide combines with…",
+  "options": [
+   "RuBP, catalysed by rubisco",
+   "G3P",
+   "ATP",
+   "Pyruvate"
+  ],
+  "correct_option": 0,
+  "explanation": "Rubisco fixes CO₂ to RuBP, forming two molecules of glycerate-3-phosphate which are reduced to triose phosphate.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:52.071389+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ac6cf787-e704-4cb4-9084-c95b88d3bfe7",
   "quiz_id": "9c690f86-e985-40b9-9d85-1c0f7e64f814",
   "question_text": "Two-factor authentication uses:",
@@ -78460,6 +80350,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "2e9d76d9-5c31-4d46-b3dc-2090f2a0b35f"
+ },
+ {
+  "id": "ac8d3adb-0612-4654-8bae-4cf80cff0356",
+  "quiz_id": "f3e607ca-75b8-4a64-bd7e-24492cd5bb8f",
+  "question_text": "The light-dependent reaction takes place in…",
+  "options": [
+   "The stroma",
+   "The thylakoid membranes",
+   "The cytoplasm",
+   "The mitochondrion"
+  ],
+  "correct_option": 1,
+  "explanation": "Photosystems, electron carriers and ATP synthase sit in the thylakoid membranes, where light energy is captured.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:51.424468+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "ac8ee4f6-e99c-4aeb-8009-0e66884adf27",
@@ -78876,6 +80784,24 @@
   "statement_id": "11634332-a10b-4759-b2ee-a53b1bb696fc"
  },
  {
+  "id": "ad1d4db7-8d0e-497f-9606-8688590e4c1c",
+  "quiz_id": "07fea2f3-c4e9-42c8-83a6-19737a2018df",
+  "question_text": "Glucose is absorbed from the ileum by…",
+  "options": [
+   "Simple diffusion only",
+   "Co-transport with sodium ions",
+   "Osmosis",
+   "Active transport of glucose alone"
+  ],
+  "correct_option": 1,
+  "explanation": "Sodium is actively pumped out of the epithelial cell, and glucose enters with sodium on a co-transporter protein.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:34.278274+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ad3d69b8-9e49-41d5-8dd7-671533a07a46",
   "quiz_id": "d65f1ee7-2305-4446-aab3-69baa1a8f928",
   "question_text": "Why are flowers pollinated at night often white and scented?",
@@ -79020,6 +80946,24 @@
   "statement_id": "5b739efa-1859-4cc4-a266-1acab4fe51ab"
  },
  {
+  "id": "ad649e81-0f08-4be7-b073-a90250b62539",
+  "quiz_id": "f500bb98-c70c-40a9-a168-abbe96425203",
+  "question_text": "Nitrogen fixation converts…",
+  "options": [
+   "Nitrogen gas to ammonia",
+   "Ammonia to nitrate",
+   "Nitrate to nitrogen gas",
+   "Protein to amino acids"
+  ],
+  "correct_option": 0,
+  "explanation": "Rhizobium in root nodules and free-living bacteria reduce atmospheric N₂ to ammonia, which can be used to make amino acids.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:50.472325+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ad6ab955-b6ad-4def-bf22-80cba9061f09",
   "quiz_id": "b7ac7164-c19e-4a0b-a985-b77d0a74f1a1",
   "question_text": "Explain why reactivity increases down group I.",
@@ -79090,6 +81034,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "e5c49ead-900e-43c8-a179-850f687ea0b5"
+ },
+ {
+  "id": "ad8c429b-7287-4765-9ae9-8c3119bc8866",
+  "quiz_id": "3278a1cc-4cce-46ba-801c-650159cbf57c",
+  "question_text": "DNA ligase is used to…",
+  "options": [
+   "Join sticky ends of DNA fragments",
+   "Cut DNA",
+   "Copy DNA",
+   "Transcribe DNA"
+  ],
+  "correct_option": 0,
+  "explanation": "Ligase forms phosphodiester bonds between the sugar-phosphate backbones of the vector and the insert.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:21.623876+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "ada21703-1b7e-4941-816b-aa2feecf72ba",
@@ -80046,6 +82008,24 @@
   "statement_id": "8d6e5cb1-fcea-4f28-a253-b496196ccc11"
  },
  {
+  "id": "b0005b26-6d40-44f8-9016-b8db01d2a231",
+  "quiz_id": "8c84a33c-5be7-40cd-9643-180dc454c3c2",
+  "question_text": "A DNA nucleotide contains…",
+  "options": [
+   "Deoxyribose, a phosphate group and an organic base",
+   "Ribose, a phosphate group and an amino acid",
+   "Glycerol and three fatty acids",
+   "Two amino acids and a peptide bond"
+  ],
+  "correct_option": 0,
+  "explanation": "The sugar-phosphate backbone carries one of four bases, and it is the base sequence that stores information.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:22.741069+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b017deb3-03c0-48f0-9a23-3281ce701728",
   "quiz_id": "1b272975-6334-46e4-93b6-b6f263c4c2bc",
   "question_text": "Estimate the integral of e to the x from 0 to 1 using four strips and Simpson's rule, to 3 significant figures.",
@@ -80458,6 +82438,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "c53edd88-6d34-4602-9c0a-5e6908753d65"
+ },
+ {
+  "id": "b0eb315d-58ba-4a48-a313-04fbdc724871",
+  "quiz_id": "b4e932d4-fb67-41b0-9cfe-6dee4011c3dd",
+  "question_text": "Vasodilation in response to overheating…",
+  "options": [
+   "Increases blood flow near the skin surface, so more heat is lost",
+   "Reduces blood flow to the skin",
+   "Makes the body shiver",
+   "Raises the metabolic rate"
+  ],
+  "correct_option": 0,
+  "explanation": "Arterioles near the surface widen, bringing warm blood closer to the air so heat is radiated away.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:12.200407+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "b0f8ad3d-9c15-49b6-bbe4-e41e8d83a604",
@@ -80944,6 +82942,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "cb997980-3783-49e4-84aa-146a34094c91"
+ },
+ {
+  "id": "b20b0886-7adf-4b9a-b4ac-21d8d0c4e072",
+  "quiz_id": "d0e84302-5a63-4e5a-8d68-fc7f4ed98d48",
+  "question_text": "After a meal, which sequence is correct?",
+  "options": [
+   "Blood glucose rises → insulin rises → glucose uptake increases → glucose falls",
+   "Blood glucose rises → glucagon rises → glucose rises further",
+   "Blood glucose falls → insulin rises",
+   "Blood glucose rises → insulin falls"
+  ],
+  "correct_option": 0,
+  "explanation": "The rise is detected by beta cells, insulin is secreted, and the response returns glucose towards normal.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:15.114408+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "b22a9942-149b-4ccb-be04-ba3e2e30fded",
@@ -82062,6 +84078,42 @@
   "statement_id": null
  },
  {
+  "id": "b4b00b48-a55c-4a54-8af1-ed6b6eb1e35b",
+  "quiz_id": "54929ec2-f0f6-4f89-8b8e-84416413ad28",
+  "question_text": "Cholera is caused by…",
+  "options": [
+   "A virus",
+   "The bacterium Vibrio cholerae",
+   "A fungus",
+   "A protoctist"
+  ],
+  "correct_option": 1,
+  "explanation": "Vibrio cholerae colonises the small intestine and produces a toxin; the disease is bacterial, which is why antibiotics can help.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:35.302944+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "b4b15d5c-0d47-4e0a-8ed3-27595b568f2f",
+  "quiz_id": "8c84a33c-5be7-40cd-9643-180dc454c3c2",
+  "question_text": "Adenine pairs with thymine using how many hydrogen bonds?",
+  "options": [
+   "One",
+   "Two",
+   "Three",
+   "Four"
+  ],
+  "correct_option": 1,
+  "explanation": "A–T pairs share two hydrogen bonds and C–G shares three, which is why GC-rich DNA is more stable at high temperature.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:23.27416+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b4b508d7-b320-42c7-9262-6954a48b358c",
   "quiz_id": "1b272975-6334-46e4-93b6-b6f263c4c2bc",
   "question_text": "A strip width of 0.5 with mid-ordinate values 1, 2, 3 and 4 gives which estimate?",
@@ -82454,6 +84506,24 @@
   "sort_order": 4,
   "created_at": "2026-10-24 10:08:54.159664+00",
   "difficulty": "check",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "b597c112-d192-412c-93e2-09b2f6dd665b",
+  "quiz_id": "b845459c-f65d-4e24-acbf-7f1ec370ef1d",
+  "question_text": "A myocardial infarction happens when…",
+  "options": [
+   "A coronary artery is blocked and heart muscle is starved of oxygen",
+   "The heart beats too slowly",
+   "A valve leaks",
+   "Blood pressure falls"
+  ],
+  "correct_option": 0,
+  "explanation": "Blockage stops oxygen delivery; the affected muscle cannot respire aerobically and dies if flow is not restored quickly.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:42.541989+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -83322,6 +85392,24 @@
   "statement_id": null
  },
  {
+  "id": "b77366d5-f892-482b-a1f3-2afe4e41989e",
+  "quiz_id": "dbf358b2-df07-4acd-a853-8f848a465d36",
+  "question_text": "Which change would increase the rate of an enzyme-controlled reaction that is limited by enzyme concentration?",
+  "options": [
+   "Doubling the substrate concentration",
+   "Adding more enzyme",
+   "Lowering the temperature",
+   "Adding a non-competitive inhibitor"
+  ],
+  "correct_option": 1,
+  "explanation": "When every enzyme molecule is saturated, substrate is in excess and only more active sites can raise the rate.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:16.915471+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b784c030-ecbc-45d8-ae14-6fc75bd6df1e",
   "quiz_id": "1a85fb00-ccb4-41be-8f4b-2a2a266a141d",
   "question_text": "Find dy/dx at x = 0 when y = x eˣ.",
@@ -83754,6 +85842,42 @@
   "statement_id": null
  },
  {
+  "id": "b8606e9b-7ccc-4fd4-a603-7177e71b1317",
+  "quiz_id": "7269d3aa-ec1f-4db8-a2fc-61da38922614",
+  "question_text": "Cardiac output equals…",
+  "options": [
+   "Heart rate ÷ stroke volume",
+   "Heart rate × stroke volume",
+   "Stroke volume − heart rate",
+   "Blood pressure × heart rate"
+  ],
+  "correct_option": 1,
+  "explanation": "Output in dm³ per minute is beats per minute multiplied by the volume ejected per beat.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:40.908733+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "b86b4ad7-9ee1-4112-881a-85bfd695e37d",
+  "quiz_id": "b4e932d4-fb67-41b0-9cfe-6dee4011c3dd",
+  "question_text": "Homeostasis is…",
+  "options": [
+   "Maintaining a stable internal environment within narrow limits",
+   "Keeping the body at one exact value",
+   "Allowing internal conditions to vary widely",
+   "Producing hormones"
+  ],
+  "correct_option": 0,
+  "explanation": "Values fluctuate around an optimum; negative feedback keeps the fluctuation small.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:28:11.301994+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b86cdaeb-0ad1-41e0-b31a-192885c5202b",
   "quiz_id": "82cf2135-3f21-43a9-97bd-d9ab2fe892a3",
   "question_text": "Under what conditions does a reaction become pseudo-first-order?",
@@ -84006,6 +86130,24 @@
   "statement_id": "419a4bb1-8be0-4e18-b743-742e4e85796f"
  },
  {
+  "id": "b8c70962-1560-44b3-9827-81a6fbc9534f",
+  "quiz_id": "b1a0e961-5232-4b9f-9bfb-0f4bd8a0a1cc",
+  "question_text": "Aphids spread plant viruses because…",
+  "options": [
+   "They inject toxins",
+   "Their mouthparts carry virus from one plant to the next",
+   "They lay eggs in leaves",
+   "They remove chlorophyll"
+  ],
+  "correct_option": 1,
+  "explanation": "Feeding on an infected plant contaminates the mouthparts, which then inoculate the next plant the aphid feeds on.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:45.078461+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b8c9558f-6494-452c-82ad-a0f3b1d26ef9",
   "quiz_id": "d57bbb6f-72ea-4998-abcd-b122cb337ffb",
   "question_text": "A fertiliser provides the element",
@@ -84094,6 +86236,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "24e192e8-a223-49c4-92e7-1de1505b04a8"
+ },
+ {
+  "id": "b9083ac9-2fcb-4bc4-82df-12f3b67da492",
+  "quiz_id": "463db620-7d04-4b0b-87cc-a7be452573b0",
+  "question_text": "Myelination increases the speed of conduction because…",
+  "options": [
+   "Impulses jump between nodes of Ranvier (saltatory conduction)",
+   "The axon becomes wider",
+   "More sodium channels are added",
+   "The resting potential falls"
+  ],
+  "correct_option": 0,
+  "explanation": "Depolarisation only occurs at the nodes, so the impulse travels further in one step.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:05.405838+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "b9189212-8a04-48ba-a9cf-233fb6156443",
@@ -84382,6 +86542,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "b69f82fb-cc24-4483-bf27-0f5e1c1ce0b0"
+ },
+ {
+  "id": "b9a2a897-45db-4ce3-9a3a-a38a7cef4aa9",
+  "quiz_id": "7269d3aa-ec1f-4db8-a2fc-61da38922614",
+  "question_text": "The valve between the left atrium and left ventricle is the…",
+  "options": [
+   "Tricuspid valve",
+   "Bicuspid (mitral) valve",
+   "Aortic valve",
+   "Semilunar valve"
+  ],
+  "correct_option": 1,
+  "explanation": "The left side has two cusps (bicuspid) and the right side three (tricuspid).",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:40.29109+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "b9b1a51d-a307-48b0-8d29-11c9f054313f",
@@ -84868,6 +87046,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "5af33cca-f500-440a-a5db-138842427351"
+ },
+ {
+  "id": "baecb184-da7b-4e6e-95a1-3f2fdb3624eb",
+  "quiz_id": "af510f69-5694-4718-a444-9887ca3086e7",
+  "question_text": "Binary fission in bacteria involves…",
+  "options": [
+   "Replication of DNA followed by division into two cells",
+   "Fusion of two cells",
+   "Meiosis",
+   "Formation of a spindle from centrioles"
+  ],
+  "correct_option": 0,
+  "explanation": "The circular DNA replicates, the cell elongates and divides, giving two genetically identical cells.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:46.727892+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "baf493ff-b279-49f5-a81f-f66811dd3c61",
@@ -86310,6 +88506,24 @@
   "statement_id": "a35dc51c-1383-452f-b5a5-ed70f3b877a0"
  },
  {
+  "id": "bdf7833a-70e5-420d-bfa1-591779e6143b",
+  "quiz_id": "45337a7e-05a8-49e1-88d2-873c8cdd2993",
+  "question_text": "Positive feedback is illustrated by…",
+  "options": [
+   "Oxytocin increasing uterine contractions during labour",
+   "Insulin lowering blood glucose",
+   "Vasodilation cooling the body",
+   "Glucagon raising blood glucose"
+  ],
+  "correct_option": 0,
+  "explanation": "In positive feedback the response amplifies the original change — contractions stimulate more oxytocin, which strengthens them.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:00.647109+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "be0005d8-9a49-4243-a54c-4f5ae7f17204",
   "quiz_id": "8680e111-2eb6-498c-8835-c2e8f188a222",
   "question_text": "Why is a coupling gel spread on the skin before an ultrasound scan?",
@@ -86540,6 +88754,24 @@
   "sort_order": 6,
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "be9c2ebb-5b86-4019-952a-f21aa05be9d1",
+  "quiz_id": "f500bb98-c70c-40a9-a168-abbe96425203",
+  "question_text": "Decomposers are important in the carbon cycle because they…",
+  "options": [
+   "Release carbon dioxide by respiration as they break down dead matter",
+   "Fix carbon into glucose",
+   "Store carbon permanently",
+   "Prevent respiration"
+  ],
+  "correct_option": 0,
+  "explanation": "Saprobiotic fungi and bacteria digest dead material and respire, returning CO₂ to the atmosphere.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:27:51.786679+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -87264,6 +89496,24 @@
   "statement_id": "127dba35-240e-4786-9e3d-034bef168abe"
  },
  {
+  "id": "c05e47cd-5bba-404a-b465-1478c1d96afd",
+  "quiz_id": "16ce2d3b-1a54-4009-ab17-4d81b7c66e0e",
+  "question_text": "Which is the correct order of taxonomic groups, largest first?",
+  "options": [
+   "Kingdom, phylum, class, order, family, genus, species",
+   "Phylum, kingdom, order, class, genus, family, species",
+   "Kingdom, class, phylum, family, order, species, genus",
+   "Species, genus, family, order, class, phylum, kingdom"
+  ],
+  "correct_option": 0,
+  "explanation": "Groups narrow from kingdom to species; each level contains fewer organisms with more shared features.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:28.841293+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c0628167-e031-42ed-87b9-652800476815",
   "quiz_id": "b35f35d0-1c08-4be2-893c-60f2f0c87ed5",
   "question_text": "How does structure help a description?",
@@ -87966,6 +90216,24 @@
   "statement_id": "7b626ee1-b7dd-47c0-8a2b-999d63d1f7e5"
  },
  {
+  "id": "c23a0f4e-f5ad-4b1f-9c4d-96521b316154",
+  "quiz_id": "92c21b18-6fbc-4f03-9616-4afa23fe792e",
+  "question_text": "In oxidative phosphorylation, the final electron acceptor is…",
+  "options": [
+   "Oxygen",
+   "Carbon dioxide",
+   "Water",
+   "NAD"
+  ],
+  "correct_option": 0,
+  "explanation": "Oxygen accepts electrons and protons to form water; without oxygen, the chain and the Krebs cycle stop.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:27:47.235693+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c25727c8-f6b5-4b40-a588-f4fef3d5b48a",
   "quiz_id": "cafc7c56-2e49-423b-8f4a-745a1d443553",
   "question_text": "Find the equation of the normal to x^2 + y^2 = 25 at (4, 3).",
@@ -88504,6 +90772,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "dc87c8d8-c3e0-4800-a349-1c58cbfa3af4"
+ },
+ {
+  "id": "c3890de6-6c84-4ded-bde4-6cc9d3092980",
+  "quiz_id": "54929ec2-f0f6-4f89-8b8e-84416413ad28",
+  "question_text": "Oral rehydration solution works because…",
+  "options": [
+   "It contains glucose and sodium, which are co-transported, and water follows",
+   "It replaces lost protein",
+   "It kills the bacteria",
+   "It stops peristalsis"
+  ],
+  "correct_option": 0,
+  "explanation": "Sodium-glucose co-transport continues even when the intestine is damaged, and water is absorbed osmotically with them.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:36.211252+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "c389eb1a-2e07-4895-a137-f2f7e0f0c7fb",
@@ -89494,6 +91780,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "140698d6-ea6e-4c0c-9fb9-8034b1cc5a9f"
+ },
+ {
+  "id": "c599c1e3-074e-4f3a-9d00-c4a5aa8f89d4",
+  "quiz_id": "45337a7e-05a8-49e1-88d2-873c8cdd2993",
+  "question_text": "An effector is…",
+  "options": [
+   "A muscle or a gland",
+   "A receptor",
+   "A sensory neuron",
+   "The brain"
+  ],
+  "correct_option": 0,
+  "explanation": "Effectors carry out the response: a muscle contracts or a gland secretes.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:28:01.126013+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "c5a45f93-4225-4fb3-b1d3-e7661f10f8db",
@@ -91116,6 +93420,24 @@
   "statement_id": null
  },
  {
+  "id": "c8d81672-54fa-4a09-8335-f96867905974",
+  "quiz_id": "b845459c-f65d-4e24-acbf-7f1ec370ef1d",
+  "question_text": "A stent treats a narrowed coronary artery by…",
+  "options": [
+   "Widening the artery to restore blood flow",
+   "Lowering cholesterol",
+   "Dissolving clots",
+   "Replacing the valve"
+  ],
+  "correct_option": 0,
+  "explanation": "A stent is a mesh tube inflated inside the artery to hold it open; it does not address the cause, which is why lifestyle change continues.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:42.25718+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c8d93b7b-8301-42ad-8488-f8722322f226",
   "quiz_id": "3bb31296-dcf7-4c7e-ab6f-1b731886a676",
   "question_text": "What is the role of ATP in the myosin cycle?",
@@ -92250,6 +94572,24 @@
   "statement_id": "0bd53756-50c7-4682-b027-9046bde4b687"
  },
  {
+  "id": "cc0d0a20-5c36-43f1-88c2-9085cb193c50",
+  "quiz_id": "8c84a33c-5be7-40cd-9643-180dc454c3c2",
+  "question_text": "A gene is…",
+  "options": [
+   "A sequence of bases that codes for a polypeptide",
+   "A whole chromosome",
+   "A protein",
+   "A type of nucleotide"
+  ],
+  "correct_option": 0,
+  "explanation": "The base sequence determines the amino acid sequence, which determines the polypeptide's shape and function.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:23.614051+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "cc13b210-0a7f-4241-b289-6b9e9bf4be32",
   "quiz_id": "e76f096c-9ec7-4c0a-a2b6-307feb553b4e",
   "question_text": "Where is the kinetic energy of a body in simple harmonic motion greatest?",
@@ -92502,6 +94842,24 @@
   "statement_id": "03bbd4b0-8156-4560-98ec-07721a8aa09d"
  },
  {
+  "id": "cc97880c-349e-4b7b-a640-14ac793ba736",
+  "quiz_id": "f5f7d3f4-57d7-4e09-aeb7-0c2562d00f20",
+  "question_text": "Magnification is calculated as…",
+  "options": [
+   "Actual size ÷ image size",
+   "Image size ÷ actual size",
+   "Image size × actual size",
+   "Actual size − image size"
+  ],
+  "correct_option": 1,
+  "explanation": "Magnification is how many times larger the image is than the object: image size divided by actual size.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:15.306566+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ccb13577-d81c-444e-92cf-9f5b72c8a3af",
   "quiz_id": "bfc87146-4ab4-4be0-bf32-04e93bca4f11",
   "question_text": "A counter-argument paragraph helps because it:",
@@ -92516,6 +94874,24 @@
   "sort_order": 4,
   "created_at": "2026-10-17 10:32:50.894366+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "ccb5be5f-2aca-4561-aafe-9d3785a73c80",
+  "quiz_id": "5fb28aeb-fba6-4fec-9e1a-635344456d69",
+  "question_text": "If a substitution mutation changes a codon but not the amino acid it codes for, it is called…",
+  "options": [
+   "Silent",
+   "Missense",
+   "Nonsense",
+   "Frameshift"
+  ],
+  "correct_option": 0,
+  "explanation": "The genetic code is degenerate, so several codons specify the same amino acid and the protein is unchanged.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:25.449128+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -92752,6 +95128,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "981fcd24-b7ae-4680-aba1-e57712db245d"
+ },
+ {
+  "id": "cd3de5f0-015e-4ff9-899c-5df188090318",
+  "quiz_id": "07fea2f3-c4e9-42c8-83a6-19737a2018df",
+  "question_text": "Amylase digests starch into…",
+  "options": [
+   "Glucose only",
+   "Maltose",
+   "Amino acids",
+   "Fatty acids"
+  ],
+  "correct_option": 1,
+  "explanation": "Amylase hydrolyses the glycosidic bonds in starch to give the disaccharide maltose, which maltase then splits into glucose.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:33.579325+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "cd45bfb6-b5e6-48d5-8cc0-3e5437b976b3",
@@ -93096,6 +95490,24 @@
   "statement_id": null
  },
  {
+  "id": "cde101d3-83ed-4ff9-94f4-cace68c1bd1b",
+  "quiz_id": "d63aea97-c35c-4dbd-9875-36a24b20b245",
+  "question_text": "Random quadrat sampling avoids bias because…",
+  "options": [
+   "Every area has an equal chance of being chosen",
+   "The largest organisms are counted",
+   "Only obvious species are recorded",
+   "Sampling is done by eye"
+  ],
+  "correct_option": 0,
+  "explanation": "Random coordinates prevent the sampler from unconsciously choosing areas with more of the species being studied.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:50.467613+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "cde43ad1-14fc-4abe-bb9b-6d6d05221add",
   "quiz_id": "8b04284d-b223-4f5e-b755-59a1c5f75705",
   "question_text": "The sum of the first 20 terms with a = 2, d = 3 is:",
@@ -93274,6 +95686,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "fa2af42e-cc13-44a2-9cf5-298dac5438fe"
+ },
+ {
+  "id": "ce48a954-86c6-4668-963d-c5805846a762",
+  "quiz_id": "28a5037d-b9f7-46bb-86ed-2eb997803430",
+  "question_text": "Conservation of a species usually begins with…",
+  "options": [
+   "Protecting and managing its habitat",
+   "Increasing predation",
+   "Removing all competitors",
+   "Keeping individuals in zoos permanently"
+  ],
+  "correct_option": 0,
+  "explanation": "Habitat protection supports the whole community the species depends on, which is more sustainable than ex-situ measures alone.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:31.111695+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "ce56de80-f94c-4752-8871-4133381c925d",
@@ -94120,6 +96550,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+ },
+ {
+  "id": "d0446dd7-4f50-40cb-b8f0-91c86b0736b8",
+  "quiz_id": "ee8e8152-51c7-4739-9ca1-2a17d43753c5",
+  "question_text": "Oxygen is released from haemoglobin most readily where…",
+  "options": [
+   "Carbon dioxide concentration is low",
+   "Carbon dioxide concentration is high",
+   "Temperature is low",
+   "pH is high"
+  ],
+  "correct_option": 1,
+  "explanation": "A high carbon dioxide concentration lowers pH, which reduces haemoglobin's affinity for oxygen (the Bohr effect) and releases it to respiring tissue.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:19.722886+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "d0556755-706b-45c0-b553-bf5cb486c3c7",
@@ -96678,6 +99126,24 @@
   "statement_id": null
  },
  {
+  "id": "d6108c40-2b05-4d80-8df7-ba4e79a437b8",
+  "quiz_id": "45337a7e-05a8-49e1-88d2-873c8cdd2993",
+  "question_text": "The correct sequence in a control system is…",
+  "options": [
+   "Stimulus → receptor → coordinator → effector → response",
+   "Receptor → stimulus → effector → coordinator → response",
+   "Effector → receptor → response → stimulus",
+   "Stimulus → effector → receptor → response"
+  ],
+  "correct_option": 0,
+  "explanation": "A receptor detects the change, a coordinator processes it, and an effector produces the response.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:59.705405+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "d613698d-e873-4bd7-b4f7-ce175cddf2ea",
   "quiz_id": "a7bbf39e-46aa-4f9f-ac74-a65a86fa1921",
   "question_text": "'The report ___ by the team every month.'",
@@ -97506,6 +99972,24 @@
   "statement_id": null
  },
  {
+  "id": "d78b328b-d195-479b-a299-ad19e5642197",
+  "quiz_id": "16d90015-b0b5-4024-ab79-5f5781a02038",
+  "question_text": "Identical twins differ in height mainly because of…",
+  "options": [
+   "Different genes",
+   "Environmental factors",
+   "Different numbers of chromosomes",
+   "Mutation during adulthood"
+  ],
+  "correct_option": 1,
+  "explanation": "They share the same genotype, so differences must come from the environment — diet and health, for example.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:21.734719+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "d79173b9-56f4-41d5-bde6-f79544f96e64",
   "quiz_id": "87f0cd6b-6378-40d9-8256-16f334a88fed",
   "question_text": "What is the purpose of the CLOSEFILE statement?",
@@ -98026,6 +100510,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "dd6c7c39-796c-4bb8-a03d-74323aa3f116"
+ },
+ {
+  "id": "d8959b82-0149-4b61-b440-fea7a536826a",
+  "quiz_id": "6249ae24-fcd9-4967-85d0-c9215820da7b",
+  "question_text": "Codominant alleles…",
+  "options": [
+   "Both contribute to the phenotype",
+   "Mask each other",
+   "Are always recessive",
+   "Cannot be inherited"
+  ],
+  "correct_option": 0,
+  "explanation": "In codominance both alleles are expressed, as in AB blood group where both A and B antigens appear.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:27:53.275674+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "d8981319-85f2-40de-a929-1d2aca48de98",
@@ -99990,6 +102492,24 @@
   "statement_id": "78702d11-a769-40f6-a194-5498bfcbabb3"
  },
  {
+  "id": "dccf69d6-6009-43f7-bcb0-6b867dfb851f",
+  "quiz_id": "b40e5cd1-a29e-421e-94bf-785d0afbfd78",
+  "question_text": "Gross primary production is the…",
+  "options": [
+   "Total energy captured by photosynthesis",
+   "Energy left after respiration",
+   "Energy passed to consumers",
+   "Energy lost as heat"
+  ],
+  "correct_option": 0,
+  "explanation": "GPP is the total chemical energy fixed; net primary production subtracts the plant's own respiratory losses.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:48.124407+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "dcec5e68-3999-4360-a8c2-554baa9d3224",
   "quiz_id": "01c7bc32-c4ea-4f0f-a31a-10606314129d",
   "question_text": "The region of an enzyme where the substrate binds is called the",
@@ -100386,6 +102906,24 @@
   "statement_id": "1bd3e74c-0dca-4867-9956-721250169b31"
  },
  {
+  "id": "ddca0536-dac4-4fce-ba7b-04576d7fe02a",
+  "quiz_id": "7269d3aa-ec1f-4db8-a2fc-61da38922614",
+  "question_text": "The left ventricle has the thickest wall because…",
+  "options": [
+   "It pumps blood to the lungs",
+   "It pumps blood around the whole body at high pressure",
+   "It holds the most blood",
+   "It receives blood from the veins"
+  ],
+  "correct_option": 1,
+  "explanation": "Blood from the left ventricle must reach every tissue, so it is at the highest pressure; the right ventricle only reaches the lungs.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:39.994152+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ddcbbc7c-f533-429e-aa1d-a0df6c192983",
   "quiz_id": "280c52ec-b81f-486c-962f-9a974f77a159",
   "question_text": "For a data set, Q1 = 10 and Q3 = 22. Which value counts as an outlier?",
@@ -100724,6 +103262,24 @@
   "sort_order": 4,
   "created_at": "2026-10-18 06:26:06.25873+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "de8e1bd7-d5ad-497c-9a25-263c9f4f3ca6",
+  "quiz_id": "962bf711-371c-4674-b7ec-f7cbc17b5658",
+  "question_text": "Phagocytes defend the body by…",
+  "options": [
+   "Engulfing pathogens in a vacuole and digesting them",
+   "Producing antibodies",
+   "Releasing histamine",
+   "Carrying oxygen"
+  ],
+  "correct_option": 0,
+  "explanation": "Phagocytosis engulfs the pathogen into a vesicle, which fuses with lysosomes whose enzymes digest it.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:38.342567+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -101322,6 +103878,24 @@
   "statement_id": "570d6c20-7dd8-415a-ad5d-3f255ad0bc3b"
  },
  {
+  "id": "dfa143fc-6e87-440e-874b-0c5e97f50853",
+  "quiz_id": "5e13a70b-b0b3-40cf-90ce-25f359f46607",
+  "question_text": "Cancer is characterised by…",
+  "options": [
+   "Uncontrolled cell division",
+   "Excessive apoptosis",
+   "Loss of the cell membrane",
+   "Failure of DNA to replicate"
+  ],
+  "correct_option": 0,
+  "explanation": "Mutations in genes controlling the cell cycle cause cells to divide repeatedly and form a tumour.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:48.604261+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "dfb58e67-0484-4534-b926-d3c669362fbd",
   "quiz_id": "811fd8b4-68cf-4b3b-907a-9c8f0bc6745f",
   "question_text": "With a Poisson mean of 2, what is the probability of at least one event, to 3 significant figures?",
@@ -101356,6 +103930,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "e59e39f6-44f1-492c-896f-26efae5cdcb4"
+ },
+ {
+  "id": "dfccef76-84da-41ba-b314-08c25af701b6",
+  "quiz_id": "759224d7-d2f5-4b40-accc-dcd065d2c50a",
+  "question_text": "Active transport differs from facilitated diffusion because it…",
+  "options": [
+   "Uses channel proteins",
+   "Requires ATP and carrier proteins",
+   "Only moves water",
+   "Moves particles down the gradient"
+  ],
+  "correct_option": 1,
+  "explanation": "Active transport uses ATP to move substances against their concentration gradient, which is why carrier proteins and energy are both required.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:18.257509+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "dfd2832c-c3ff-4803-b6ff-a8bc667b205a",
@@ -101605,6 +104197,24 @@
   "explanation": "It keeps the meaning and removes the hedging phrases. The other options either repeat filler or change the meaning.",
   "sort_order": 5,
   "created_at": "2026-10-17 10:32:47.089503+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "e050e615-4838-41e7-961a-eec03cfb838d",
+  "quiz_id": "dbf358b2-df07-4acd-a853-8f848a465d36",
+  "question_text": "At a temperature above the optimum, an enzyme stops working because…",
+  "options": [
+   "The substrate is used up",
+   "The active site changes shape as bonds break",
+   "The enzyme is diluted",
+   "The pH falls to zero"
+  ],
+  "correct_option": 1,
+  "explanation": "Heat breaks hydrogen and ionic bonds holding the tertiary structure, so the active site no longer fits the substrate — the enzyme is denatured.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:16.307164+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -103860,6 +106470,24 @@
   "statement_id": "823078da-c6e3-4fbb-85c4-e7321f0bc1ab"
  },
  {
+  "id": "e5210cd2-6b60-4b2d-96b9-aef239a1b1f7",
+  "quiz_id": "2adcfe29-1233-4660-9878-e8a2d441222f",
+  "question_text": "Which condition is required for Hardy–Weinberg equilibrium?",
+  "options": [
+   "Random mating and no selection",
+   "Strong selection",
+   "Small population size",
+   "Frequent mutation"
+  ],
+  "correct_option": 0,
+  "explanation": "The model assumes a large population, random mating, no mutation, no migration and no selection.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:27:56.051919+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e5292780-7763-4fb3-84b5-a822b3c989f8",
   "quiz_id": "1c97a549-ba40-455b-9b81-95139e87178b",
   "question_text": "Two programs run together without corrupting each other's data. Which OS job is demonstrated?",
@@ -104904,6 +107532,24 @@
   "statement_id": "02a67d31-e8a3-4668-940b-55bc0aa20b70"
  },
  {
+  "id": "e6bc0d43-7adc-4203-8a59-abc7a67dcb1d",
+  "quiz_id": "fcb421c2-bc98-4261-989b-86c707f73191",
+  "question_text": "A tropism is…",
+  "options": [
+   "A directional growth response to a stimulus",
+   "A rapid movement",
+   "A hormone",
+   "A type of root"
+  ],
+  "correct_option": 0,
+  "explanation": "Roots growing down (positive geotropism) and shoots growing up (negative geotropism) are directional responses.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:09.948802+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e6c00846-4325-48e1-b091-61423a54fefd",
   "quiz_id": "054731ee-64ab-4ffc-b32e-cbfb87431928",
   "question_text": "How is the scalar product of two vectors calculated from their components?",
@@ -105336,6 +107982,24 @@
   "statement_id": null
  },
  {
+  "id": "e76ff98c-ac67-49b2-98c8-373155028e8e",
+  "quiz_id": "40ab2764-2af3-4369-a18a-88db394d64a0",
+  "question_text": "A person with HIV develops AIDS when…",
+  "options": [
+   "The virus first enters the blood",
+   "The immune system is damaged enough for opportunistic infections to occur",
+   "Antibodies appear",
+   "They catch a cold"
+  ],
+  "correct_option": 1,
+  "explanation": "HIV infection can be symptom-free for years; AIDS names the stage where immune function is lost and secondary infections take hold.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:26:37.429019+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e7720f89-9de7-4a86-869b-35842e5ef898",
   "quiz_id": "585a5792-d38f-4856-83d6-2d7a28bf2ee3",
   "question_text": "A 6 kg block on a smooth plane at 20 degrees is pulled up the slope by 30 N. What is its acceleration, taking g as 9.8?",
@@ -105370,6 +108034,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "d9d8a8a6-63cb-4f1c-9ef0-8d7d09869943"
+ },
+ {
+  "id": "e78263db-cf2d-403a-b1d2-a868b191874b",
+  "quiz_id": "40ab2764-2af3-4369-a18a-88db394d64a0",
+  "question_text": "HIV mainly infects…",
+  "options": [
+   "Red blood cells",
+   "Helper T cells",
+   "Neurons",
+   "Muscle cells"
+  ],
+  "correct_option": 1,
+  "explanation": "HIV binds to the CD4 receptor on helper T cells, and their destruction is what eventually collapses immunity.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:37.128509+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "e783c514-4bd4-4f77-afcc-a7f83a1a4f60",
@@ -106488,6 +109170,24 @@
   "statement_id": "a595e357-854b-4c9a-87fa-9182c945fa3f"
  },
  {
+  "id": "e9ed7dbe-4d47-483c-b505-14f9510384e8",
+  "quiz_id": "6249ae24-fcd9-4967-85d0-c9215820da7b",
+  "question_text": "A test cross is used to…",
+  "options": [
+   "Determine whether an organism showing the dominant phenotype is homozygous or heterozygous",
+   "Create a new allele",
+   "Count chromosomes",
+   "Prove linkage"
+  ],
+  "correct_option": 0,
+  "explanation": "Crossing with a homozygous recessive individual reveals the unknown genotype through the offspring's phenotypes.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:27:52.84411+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e9f719a1-5a1b-49bf-9d7a-9ded0e9d2e64",
   "quiz_id": "2d334c33-e522-43de-963d-b1d987848000",
   "question_text": "Why does a satellite in orbit not fall to the Earth?",
@@ -106848,6 +109548,24 @@
   "statement_id": "ae51debc-69d2-43fb-8363-1deececda677"
  },
  {
+  "id": "eaaea60f-2896-4cbd-aa15-177635cef32b",
+  "quiz_id": "962bf711-371c-4674-b7ec-f7cbc17b5658",
+  "question_text": "The secondary immune response is faster and larger because…",
+  "options": [
+   "Memory cells are already present",
+   "Antibodies last forever",
+   "Phagocytes multiply",
+   "Antigens mutate"
+  ],
+  "correct_option": 0,
+  "explanation": "Memory B and T cells from the first exposure respond rapidly on re-exposure, which is the principle behind vaccination.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:26:39.387242+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "eabce912-7011-48c8-982e-401ce722e9d0",
   "quiz_id": "87893095-1953-431a-a51f-236dd5a3541e",
   "question_text": "In triangle ABC, a = 5, b = 8, C = 60°. What is the area?",
@@ -106882,6 +109600,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "c69f36a5-0757-42f2-8378-40248105bd75"
+ },
+ {
+  "id": "eabe50bf-2b3a-4fba-9fa0-cede09353347",
+  "quiz_id": "759224d7-d2f5-4b40-accc-dcd065d2c50a",
+  "question_text": "A plant cell with water potential −200 kPa is placed in a solution of −500 kPa. What happens?",
+  "options": [
+   "Water enters the cell by osmosis",
+   "Water leaves the cell by osmosis",
+   "Water moves equally in both directions",
+   "The cell bursts"
+  ],
+  "correct_option": 1,
+  "explanation": "Water moves from higher (less negative) water potential to lower, so it leaves the cell — the cell becomes plasmolysed if this continues.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:17.865546+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "eacb9e8f-705f-49f4-a53c-3911fd607cd7",
@@ -110844,6 +113580,24 @@
   "statement_id": "a8c14b1a-3768-4fc6-b62d-f374dafaf24c"
  },
  {
+  "id": "f2fc94c0-a10a-4e7e-a54a-3729f1e391b6",
+  "quiz_id": "3278a1cc-4cce-46ba-801c-650159cbf57c",
+  "question_text": "Plasmids are useful vectors because they…",
+  "options": [
+   "Can replicate inside bacteria and carry an inserted gene",
+   "Are always linear",
+   "Cannot be taken up by bacteria",
+   "Contain no DNA"
+  ],
+  "correct_option": 0,
+  "explanation": "Small circular DNA molecules are taken up by bacteria and replicate with the host, copying the inserted gene alongside.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:28:22.061966+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "f301aee9-2ebe-45ed-9ad2-cc2b9f18dde9",
   "quiz_id": "cafc7c56-2e49-423b-8f4a-745a1d443553",
   "question_text": "The endpoints of a diameter are (2, 1) and (8, 9). What is the centre?",
@@ -114102,6 +116856,24 @@
   "statement_id": "426ed2f3-fe3f-4ed1-a55e-4b51754d7225"
  },
  {
+  "id": "fa93ca13-baf1-430e-9f65-bca79753e45e",
+  "quiz_id": "12d1cf00-69aa-4c88-93a5-971990dd4a27",
+  "question_text": "Which bond forms between two amino acids in a condensation reaction?",
+  "options": [
+   "Glycosidic bond",
+   "Peptide bond",
+   "Ester bond",
+   "Phosphodiester bond"
+  ],
+  "correct_option": 1,
+  "explanation": "A condensation reaction between the amine group of one amino acid and the carboxyl group of the next releases water and forms a peptide bond.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:12.80123+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "fa9b0050-976b-4f60-bf60-eda264ea2a92",
   "quiz_id": "cbaaa62a-dca4-44aa-8309-b9e8020f80a2",
   "question_text": "Why does a pyramid of energy always narrow upward?",
@@ -114624,6 +117396,24 @@
   "statement_id": null
  },
  {
+  "id": "fbda544c-36a6-45fd-9e6e-ce5d6f37d6c3",
+  "quiz_id": "b40e5cd1-a29e-421e-94bf-785d0afbfd78",
+  "question_text": "A pyramid of energy is always widest at the bottom because…",
+  "options": [
+   "Producers hold the most energy",
+   "Producers are the largest organisms",
+   "There are fewer producers",
+   "Energy increases up the chain"
+  ],
+  "correct_option": 0,
+  "explanation": "Energy decreases at each transfer, so each higher level holds less — a pyramid of numbers can be inverted, but energy cannot.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:27:49.49695+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "fbe2b0e4-6544-4af1-8cd7-0039ada826ee",
   "quiz_id": "658a2c85-712c-4a25-94df-7810019f9141",
   "question_text": "Write \\(\\frac{5}{6}\\) as a decimal.",
@@ -114692,6 +117482,24 @@
   "sort_order": 14,
   "created_at": "2026-10-12 08:01:24.968181+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "fc0b9ec1-735b-45db-9dee-3ae29577356b",
+  "quiz_id": "f5f7d3f4-57d7-4e09-aeb7-0c2562d00f20",
+  "question_text": "Which organelle is the main site of ATP synthesis in a eukaryotic cell?",
+  "options": [
+   "Golgi apparatus",
+   "Lysosome",
+   "Mitochondrion",
+   "Nucleolus"
+  ],
+  "correct_option": 2,
+  "explanation": "Oxidative phosphorylation happens on the inner mitochondrial membrane, where the electron transport chain drives ATP synthase.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:26:14.595717+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -114856,6 +117664,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "2dc19ed6-207f-46b1-bdaf-de86317140a7"
+ },
+ {
+  "id": "fcb2156d-4f1b-473b-8668-f65a323757a5",
+  "quiz_id": "28a5037d-b9f7-46bb-86ed-2eb997803430",
+  "question_text": "Species richness is…",
+  "options": [
+   "The number of species in a community",
+   "The number of individuals",
+   "The number of habitats",
+   "The total biomass"
+  ],
+  "correct_option": 0,
+  "explanation": "Richness counts species only; the index of diversity also considers how evenly individuals are distributed between them.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:26:30.058333+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "fcb54f27-5128-4d03-8a98-55525cd3f57f",
@@ -115704,6 +118530,24 @@
   "statement_id": "86c9208f-3a5d-4b13-af57-d4cbbd6f810e"
  },
  {
+  "id": "fe9237c2-9d75-4323-b616-d4baee047372",
+  "quiz_id": "08c79234-4d62-4b18-8368-c925316649f9",
+  "question_text": "The sinoatrial node is…",
+  "options": [
+   "The pacemaker that initiates each heartbeat",
+   "A valve",
+   "A chemoreceptor",
+   "Part of the adrenal gland"
+  ],
+  "correct_option": 0,
+  "explanation": "It generates a wave of excitation that spreads through the atria and then the ventricles, setting the rhythm.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:16.648226+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "fe94f3d9-0f99-494b-b91c-f88b6678e3b7",
   "quiz_id": "0401f396-6f8e-403c-92d2-4ae5ea5ae95b",
   "question_text": "(x + 4)/((x + 1)(x + 3)) equals A/(x + 1) + B/(x + 3). What is A?",
@@ -115954,6 +118798,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "1a2eda13-c911-4fe9-91d3-87701abbcaaa"
+ },
+ {
+  "id": "fefbc7b5-5ac7-47b9-b237-9c52057bf768",
+  "quiz_id": "2adcfe29-1233-4660-9878-e8a2d441222f",
+  "question_text": "If 4% of a population shows a recessive phenotype, the frequency of the recessive allele is…",
+  "options": [
+   "0.04",
+   "0.2",
+   "0.4",
+   "0.8"
+  ],
+  "correct_option": 1,
+  "explanation": "The recessive phenotype frequency is q², so q = √0.04 = 0.2.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:27:55.527018+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "fefc259d-a7cd-4eea-a9ec-2f6de1f980c1",
@@ -116330,6 +119192,24 @@
   "sort_order": 16,
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "ffc2474e-b520-4a40-afdb-5192f42e9857",
+  "quiz_id": "b4e932d4-fb67-41b0-9cfe-6dee4011c3dd",
+  "question_text": "Body temperature is coordinated by…",
+  "options": [
+   "The hypothalamus",
+   "The pituitary gland",
+   "The medulla",
+   "The pancreas"
+  ],
+  "correct_option": 0,
+  "explanation": "The hypothalamus contains thermoreceptors and sends impulses to effectors such as sweat glands and skin arterioles.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:28:11.75584+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
