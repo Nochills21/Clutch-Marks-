@@ -6390,6 +6390,24 @@
   "statement_id": null
  },
  {
+  "id": "0e0a8ea2-adfa-4940-b24f-7c04390238cb",
+  "quiz_id": "095f2af0-d850-4ad4-9ccb-0c76d871249e",
+  "question_text": "In simple harmonic motion, the acceleration is…",
+  "options": [
+   "Proportional to the displacement and directed towards the equilibrium position",
+   "Constant in size and direction",
+   "Proportional to the velocity and in the same direction",
+   "Greatest at the equilibrium position"
+  ],
+  "correct_option": 0,
+  "explanation": "a = −ω²x is the defining condition: the minus sign shows acceleration always points back towards equilibrium. At the centre the displacement is zero, so the acceleration is zero and the speed is greatest.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:52.847382+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "0e0e95b0-68bc-45de-8e57-6eecac8f951b",
   "quiz_id": "82407e59-d602-49f6-9560-a108105de2d7",
   "question_text": "What is binary fission?",
@@ -6460,6 +6478,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "934caaa2-30f4-4a81-923d-c32efbe0d86a"
+ },
+ {
+  "id": "0e18413d-82c6-4dc6-bf37-01cbba3e6215",
+  "quiz_id": "561d0ae2-c303-45e9-a3b3-d644a5afd2b0",
+  "question_text": "The first law of thermodynamics can be written as…",
+  "options": [
+   "ΔU = q + w, where w is the work done on the gas",
+   "ΔU = q − w, where w is the work done on the gas",
+   "ΔU = q × w",
+   "ΔU = q/w"
+  ],
+  "correct_option": 0,
+  "explanation": "Internal energy rises when heat is added to the gas (q positive) or work is done on it (w positive). Expanding does work on the surroundings, so that work is negative in this convention.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:47:00.648884+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "0e25bab9-c740-4250-90e2-91231f885a4b",
@@ -9522,6 +9558,24 @@
   "statement_id": "7405afbe-e28a-4f24-adfd-346d948bc3cc"
  },
  {
+  "id": "14c4ada8-f3f8-4187-ab19-1cbe20b06cdc",
+  "quiz_id": "561d0ae2-c303-45e9-a3b3-d644a5afd2b0",
+  "question_text": "For an ideal gas, the internal energy depends only on…",
+  "options": [
+   "Its temperature",
+   "Its pressure",
+   "Its volume",
+   "Its density"
+  ],
+  "correct_option": 0,
+  "explanation": "An ideal gas has no intermolecular potential energy, so its internal energy is just the total kinetic energy of its molecules — which is set by temperature alone.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:47:00.23543+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "14d11add-5254-40d7-9f8a-66fcaa47dc22",
   "quiz_id": "347f8c7e-da9a-4411-9d67-a02a642a2a6d",
   "question_text": "The quotient rule gives the derivative of u/v as which expression?",
@@ -10994,6 +11048,24 @@
   "sort_order": 8,
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "17a2ef3e-32d8-4cdf-ac0f-e905bd49213f",
+  "quiz_id": "5a053944-b1b0-4e25-bdf1-b4c6d6674937",
+  "question_text": "Three coplanar forces act on a body in equilibrium. Their vector triangle…",
+  "options": [
+   "Closes",
+   "Has a resultant equal to the largest force",
+   "Is always equilateral",
+   "Cannot be drawn"
+  ],
+  "correct_option": 0,
+  "explanation": "Zero resultant means the vectors add to nothing, so drawn head to tail they return to the start. The triangle need not be regular — only closed.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:45.212907+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -17604,6 +17676,24 @@
   "statement_id": "d6727b8c-9a6e-4eea-a03b-2cee973f7705"
  },
  {
+  "id": "269f672d-3458-4f04-b2bd-3e489fbf0017",
+  "quiz_id": "f270045a-bae2-4480-96f2-c18ac4693c68",
+  "question_text": "Sound cannot travel through a vacuum because…",
+  "options": [
+   "There are no particles to vibrate",
+   "Gravity is absent",
+   "The speed of sound is too high",
+   "A vacuum is too cold"
+  ],
+  "correct_option": 0,
+  "explanation": "Sound is a mechanical wave: it needs a medium to carry the vibration. Light, being electromagnetic, does travel through a vacuum.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:43.084585+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "26a9f05a-4fa7-4a59-ad6a-e69640de632e",
   "quiz_id": "cceb7c11-e326-47eb-b6cd-7dcf688daa9c",
   "question_text": "What holds two chlorine atoms together in Cl2?",
@@ -18339,6 +18429,24 @@
   "created_at": "2026-10-12 10:41:33.243005+00",
   "difficulty": "check",
   "objective_id": "7fefa0c6-591e-427e-a652-eeccda266715",
+  "statement_id": null
+ },
+ {
+  "id": "2863633d-6d2a-4d64-bd7f-4d123abf0193",
+  "quiz_id": "f2db116a-e620-42f8-bb42-b3fdfa60f7cf",
+  "question_text": "The fact that light can be polarised shows that it is…",
+  "options": [
+   "A transverse wave",
+   "A longitudinal wave",
+   "A mechanical wave",
+   "A stationary wave"
+  ],
+  "correct_option": 0,
+  "explanation": "Only transverse waves have oscillations confined to one plane. Sound, being longitudinal, cannot be polarised — which is the standard evidence separating the two.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:58.680224+00",
+  "difficulty": "medium",
+  "objective_id": null,
   "statement_id": null
  },
  {
@@ -19472,6 +19580,24 @@
   "sort_order": 12,
   "created_at": "2026-10-18 06:26:06.25873+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "2a3f357e-f809-46a9-a04f-a43777c43968",
+  "quiz_id": "fe27304a-0c36-4600-867f-1217e1f128e7",
+  "question_text": "The force on a current-carrying wire in a magnetic field is…",
+  "options": [
+   "F = BIl sin θ",
+   "F = BIl cos θ",
+   "F = BIl tan θ",
+   "F = BI/l"
+  ],
+  "correct_option": 0,
+  "explanation": "The force is greatest when the wire is perpendicular to the field (sin 90° = 1) and zero when it is parallel, so the sine of the angle between wire and field is the factor.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:54.242006+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -22891,6 +23017,24 @@
   "explanation": "g(f(x)) means apply f first, then put f(x) into g: g(2x + 1) = (2x + 1) − 3 = 2x − 2. Reading it the other way, f(g(x)), would give 2x − 5, which is not an option.",
   "sort_order": 10,
   "created_at": "2026-08-22 14:07:20.154132+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "32918eed-14c1-40b6-9f57-60173ae7536a",
+  "quiz_id": "e974ff36-e049-45de-8a8f-125889e376dd",
+  "question_text": "A geostationary satellite has an orbital period of…",
+  "options": [
+   "24 hours",
+   "12 hours",
+   "1 hour",
+   "365 days"
+  ],
+  "correct_option": 0,
+  "explanation": "It must match the Earth's rotation to stay above the same point, which is 24 hours. Being geostationary also requires an equatorial orbit and the same direction as the Earth's spin.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:57.12883+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -26332,6 +26476,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "240100a8-b21e-4702-b7c3-261ac46831ed"
+ },
+ {
+  "id": "394d9897-4090-4e67-844d-8cd8fa01d057",
+  "quiz_id": "3883fb12-b727-4794-99c6-2a7b76148ecd",
+  "question_text": "Which experiment demonstrates the interference of light?",
+  "options": [
+   "Young's double-slit experiment",
+   "Refraction through a prism",
+   "Reflection in a plane mirror",
+   "Total internal reflection in a fibre"
+  ],
+  "correct_option": 0,
+  "explanation": "Two coherent sources produce alternating bright and dark fringes, which only interference can explain. Refraction and reflection change direction but do not require two sources.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:49.117788+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "395962d0-2947-44d7-b106-e0fd7a723c29",
@@ -31032,6 +31194,24 @@
   "statement_id": "3c5f76f2-e20a-4f81-a364-4d0770b7ab3b"
  },
  {
+  "id": "42a3e157-efea-4020-9ef9-132bb6c3054e",
+  "quiz_id": "5a053944-b1b0-4e25-bdf1-b4c6d6674937",
+  "question_text": "A body is in equilibrium when…",
+  "options": [
+   "The resultant force and the resultant moment are both zero",
+   "The resultant force is zero but it may be rotating",
+   "It is at rest only",
+   "All the forces on it are equal in size"
+  ],
+  "correct_option": 0,
+  "explanation": "Equilibrium needs both conditions: no net force (so no linear acceleration) and no net moment (so no angular acceleration). A body can move at constant velocity and still be in equilibrium.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:44.054345+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "42bc7a25-4fd9-4d44-a927-aa2fb2f29f7e",
   "quiz_id": "540f0bef-c227-48ae-be5d-a0c028390eb4",
   "question_text": "In SHM, KE is maximum:",
@@ -32738,6 +32918,24 @@
   "sort_order": 12,
   "created_at": "2026-10-24 10:41:57.168372+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "45af65a4-1753-4682-8c0f-29edd663ca3d",
+  "quiz_id": "561d0ae2-c303-45e9-a3b3-d644a5afd2b0",
+  "question_text": "The specific latent heat of vaporisation is the energy needed to…",
+  "options": [
+   "Change 1 kg of liquid into gas without changing its temperature",
+   "Raise 1 kg of liquid by 1 K",
+   "Change 1 kg of solid into liquid at any temperature",
+   "Raise the temperature of 1 kg of gas to its boiling point"
+  ],
+  "correct_option": 0,
+  "explanation": "Latent heat is the energy that breaks the bonds between molecules rather than raising their average kinetic energy, so the temperature does not change while the phase does.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:47:01.064395+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -40482,6 +40680,24 @@
   "statement_id": "abb0508a-8172-495f-ab96-3568ba0c3049"
  },
  {
+  "id": "55eb37d8-e4c5-4826-81cb-31b963480c83",
+  "quiz_id": "fe27304a-0c36-4600-867f-1217e1f128e7",
+  "question_text": "A charged particle moving parallel to a uniform magnetic field experiences…",
+  "options": [
+   "No magnetic force",
+   "A force along its motion",
+   "A force towards the field direction",
+   "Maximum magnetic force"
+  ],
+  "correct_option": 0,
+  "explanation": "F = BQv sin θ, and here θ = 0, so sin θ = 0. Only motion across the field lines produces a force, which is why the path bends into a circle when the velocity is perpendicular to the field.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:54.577001+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "55fe46b4-ab5c-4833-baac-68fdb30ad95e",
   "quiz_id": "b204f634-6497-4d4f-9857-671e0d03ff26",
   "question_text": "Which statement about a stationary wave is correct?",
@@ -41850,6 +42066,24 @@
   "statement_id": "e5c49ead-900e-43c8-a179-850f687ea0b5"
  },
  {
+  "id": "58d0f92f-312a-4b19-87b9-88fe09cfa26c",
+  "quiz_id": "f2db116a-e620-42f8-bb42-b3fdfa60f7cf",
+  "question_text": "The diffraction grating equation is…",
+  "options": [
+   "d sin θ = nλ",
+   "d sin θ = λ/n",
+   "d cos θ = nλ",
+   "d tan θ = nλ"
+  ],
+  "correct_option": 0,
+  "explanation": "Constructive interference occurs where the path difference between adjacent slits, d sin θ, equals a whole number of wavelengths; n is the order of the maximum.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:59.042844+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "58d7d42e-16e8-4d1e-88b5-dccb39c1510c",
   "quiz_id": "4627d6cf-a01e-40bd-a0e7-bf8e9bde5b7f",
   "question_text": "SEO helps websites:",
@@ -42334,6 +42568,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "3ad321d9-7d7b-4709-9263-fccb63b551b0"
+ },
+ {
+  "id": "59d5a18f-3db3-4670-9bf4-5d3607ec36b8",
+  "quiz_id": "f270045a-bae2-4480-96f2-c18ac4693c68",
+  "question_text": "Sound waves are longitudinal. This means the particles of the medium…",
+  "options": [
+   "Vibrate parallel to the direction the wave travels",
+   "Vibrate at right angles to the direction the wave travels",
+   "Move along with the wave from source to listener",
+   "Vibrate in circles around the direction of travel"
+  ],
+  "correct_option": 0,
+  "explanation": "In a longitudinal wave the displacement is along the direction of travel, producing compressions and rarefactions; a transverse wave displaces particles perpendicular to it.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:41.842137+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "59e76f88-dba5-40f0-a574-a4f305b08325",
@@ -46022,6 +46274,24 @@
   "sort_order": 0,
   "created_at": "2026-10-12 08:35:52.834633+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "616af1e4-be2d-4fdf-b134-92cc52bea426",
+  "quiz_id": "095f2af0-d850-4ad4-9ccb-0c76d871249e",
+  "question_text": "The centripetal force on a body moving in a circle acts…",
+  "options": [
+   "Towards the centre, perpendicular to the velocity",
+   "Along the velocity, speeding the body up",
+   "Away from the centre, outwards",
+   "Tangentially, opposite the motion"
+  ],
+  "correct_option": 0,
+  "explanation": "The force changes direction, not speed, so it points at the centre perpendicular to the velocity. It is not a separate force — it is the resultant of the real forces acting, such as tension or gravity.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:52.202947+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -50778,6 +51048,24 @@
   "statement_id": null
  },
  {
+  "id": "6b47a9c0-e46f-47eb-b48b-828b992e11b3",
+  "quiz_id": "fe27304a-0c36-4600-867f-1217e1f128e7",
+  "question_text": "Lenz's law states that an induced current…",
+  "options": [
+   "Opposes the change that produced it",
+   "Reinforces the change that produced it",
+   "Flows in the direction of the magnetic field",
+   "Always flows clockwise"
+  ],
+  "correct_option": 0,
+  "explanation": "The opposition is a consequence of energy conservation — if the current aided the change, the system would generate energy from nothing. It is why a magnet falling through a copper tube falls slowly.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:55.173+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "6b4ce207-8247-443a-9ca1-04d01ce4ab4c",
   "quiz_id": "946628c9-a5f0-444f-b6c1-c8aa8fe048a9",
   "question_text": "x² + kx + 9 = 0 has equal roots when:",
@@ -51426,6 +51714,24 @@
   "statement_id": null
  },
  {
+  "id": "6cc86b4a-2708-4caf-9dfe-7c20d6559669",
+  "quiz_id": "2f3296fe-9ab2-4457-aa2b-3c1bdd0946cd",
+  "question_text": "A car slows uniformly from 20 m/s to rest in 5.0 s. Its acceleration is…",
+  "options": [
+   "−4.0 m/s²",
+   "+4.0 m/s²",
+   "−100 m/s²",
+   "−0.25 m/s²"
+  ],
+  "correct_option": 0,
+  "explanation": "a = (v − u)/t = (0 − 20)/5.0 = −4.0 m/s². The negative sign means the acceleration opposes the motion, which is why the car slows.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:46.504327+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "6ce14954-6194-4443-bf92-9d72e36be7fe",
   "quiz_id": "685fcdc2-ffde-4265-b4e4-568746aa375e",
   "question_text": "Simplify (x squared - 9) / (x + 3), stating any value x cannot take.",
@@ -51442,6 +51748,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "b77c6130-049b-4e05-aecb-ce375313c254"
+ },
+ {
+  "id": "6ce2c5d3-560c-4982-a4dd-ea9400bfb484",
+  "quiz_id": "5a053944-b1b0-4e25-bdf1-b4c6d6674937",
+  "question_text": "The moment of a force about a point is…",
+  "options": [
+   "Force × perpendicular distance from the point",
+   "Force × distance moved",
+   "Force ÷ distance",
+   "Force × time"
+  ],
+  "correct_option": 0,
+  "explanation": "Only the perpendicular component turns the body, so the distance must be measured at right angles to the force's line of action. Using a slant distance overstates the moment.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:44.376194+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "6ce84c2b-6b6c-424b-a8a1-cde9134f9e96",
@@ -52954,6 +53278,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "9e23afb6-4824-402b-a0d0-c6c0df00e95d"
+ },
+ {
+  "id": "6fc58de8-8557-43ee-b00c-8638ba7d8dd9",
+  "quiz_id": "5a053944-b1b0-4e25-bdf1-b4c6d6674937",
+  "question_text": "A 20 N weight hangs from two light strings, each at 30° to the vertical. The tension in each string is about…",
+  "options": [
+   "11.5 N",
+   "10 N",
+   "20 N",
+   "40 N"
+  ],
+  "correct_option": 0,
+  "explanation": "The vertical components must balance the weight: 2T cos 30° = 20, so T = 20 ÷ (2 × 0.866) = 11.5 N. Splitting the weight equally (10 N each) ignores the angle.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:44.693769+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "6fc6d760-c2d2-490c-b63f-845c5085ad0d",
@@ -55422,6 +55764,24 @@
   "statement_id": "4bc24ea4-c76e-4694-b049-5f08fcd8d4f2"
  },
  {
+  "id": "744a97be-214a-4f2c-8898-6f670ec7ebb7",
+  "quiz_id": "e974ff36-e049-45de-8a8f-125889e376dd",
+  "question_text": "For a satellite in a circular orbit, the gravitational force provides…",
+  "options": [
+   "The centripetal force, so GMm/r² = mv²/r",
+   "The weight only, with no effect on its path",
+   "The tangential acceleration that keeps it moving",
+   "The escape energy of the satellite"
+  ],
+  "correct_option": 0,
+  "explanation": "The single force acting is gravity, and it points at the centre of the orbit, which is exactly what circular motion requires. Solving for v gives v = √(GM/r).",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:56.508506+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "744f86eb-a705-4dd8-9800-7381eaa314bc",
   "quiz_id": "0fe7f77f-cdeb-4d7e-9777-2f39cba58ecf",
   "question_text": "The same hydraulic system has a 50 cm2 output piston. The force it produces is",
@@ -55597,6 +55957,24 @@
   "explanation": "Sound is longitudinal — particles vibrate along the direction the wave travels, forming compressions and rarefactions.",
   "sort_order": 2,
   "created_at": "2026-09-14 18:41:40.780503+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "74bb8a7f-b9a8-48a0-bcfb-95d31e54759c",
+  "quiz_id": "3883fb12-b727-4794-99c6-2a7b76148ecd",
+  "question_text": "In a stationary wave, a node is a point where…",
+  "options": [
+   "The displacement is always zero",
+   "The displacement is always at maximum",
+   "The wave speed is greatest",
+   "The frequency changes"
+  ],
+  "correct_option": 0,
+  "explanation": "At a node the two travelling waves always cancel, so the point never moves. Antinodes, halfway between nodes, oscillate with maximum amplitude.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:48.811359+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -65664,6 +66042,24 @@
   "statement_id": "3501f140-e337-41cd-a1db-8d011b30a977"
  },
  {
+  "id": "8a2344ed-be6f-4c61-84e9-c450b71f70ce",
+  "quiz_id": "095f2af0-d850-4ad4-9ccb-0c76d871249e",
+  "question_text": "A body completes one circle in 0.50 s. Its angular speed is about…",
+  "options": [
+   "13 rad/s",
+   "6.3 rad/s",
+   "0.50 rad/s",
+   "2.0 rad/s"
+  ],
+  "correct_option": 0,
+  "explanation": "ω = 2π/T = 2π/0.50 = 12.6 rad/s, about 13 rad/s. Dividing 2π by the wrong quantity, or using f instead of T, gives the other options.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:52.510008+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "8a23d6d8-28e7-4325-b267-b8b61805b845",
   "quiz_id": "b2bced9f-1a78-46c9-b911-75419bbb1a18",
   "question_text": "A car travels 240 km in 3 hours. What is its speed in km/h?",
@@ -65788,6 +66184,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "7d0cd4ab-f5d8-4481-bf94-c561d29e2da6"
+ },
+ {
+  "id": "8a95d0c8-d2f6-47ae-80e0-8f6bac347960",
+  "quiz_id": "fe27304a-0c36-4600-867f-1217e1f128e7",
+  "question_text": "Faraday's law says the induced emf is proportional to…",
+  "options": [
+   "The rate of change of magnetic flux linkage",
+   "The magnetic flux itself",
+   "The resistance of the circuit",
+   "The length of the conductor only"
+  ],
+  "correct_option": 0,
+  "explanation": "It is the rate that matters: a coil moving slowly through a field induces a smaller emf than the same coil moving quickly. A constant flux, however large, induces nothing.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:54.881547+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "8aa881f3-f666-4a27-9c3b-76ed3b712e2f",
@@ -66058,6 +66472,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "8d27c991-f932-41d0-9ef0-2cd3b985a925"
+ },
+ {
+  "id": "8b971af8-6fe5-48ab-a3a8-31a02378f5d2",
+  "quiz_id": "f6ed497d-7c6f-442b-916c-a42d96f0872c",
+  "question_text": "A wave has a frequency of 50 Hz. Its period is…",
+  "options": [
+   "0.020 s",
+   "50 s",
+   "0.50 s",
+   "20 s"
+  ],
+  "correct_option": 0,
+  "explanation": "Period is the reciprocal of frequency: T = 1/f = 1/50 = 0.020 s. Frequency says how many cycles per second; period says how long one cycle takes.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:50.218749+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "8b9776be-e219-476e-808d-04537d98955f",
@@ -69440,6 +69872,24 @@
   "sort_order": 17,
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "933ff6b9-6c50-4bf8-b4e3-69e677cfa30a",
+  "quiz_id": "f6ed497d-7c6f-442b-916c-a42d96f0872c",
+  "question_text": "The wave equation is…",
+  "options": [
+   "v = fλ",
+   "v = f/λ",
+   "v = λ/f",
+   "v = f + λ"
+  ],
+  "correct_option": 0,
+  "explanation": "Speed equals the distance of one wavelength multiplied by the number of wavelengths passing per second. Rearranged, f = v/λ and λ = v/f.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:50.535082+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -75384,6 +75834,24 @@
   "statement_id": "33fb8e3c-3e8c-4618-91a2-001db76b6b97"
  },
  {
+  "id": "a0ed9ea8-15ca-478e-a33a-4b0a160ec963",
+  "quiz_id": "2f3296fe-9ab2-4457-aa2b-3c1bdd0946cd",
+  "question_text": "The area under a velocity–time graph represents…",
+  "options": [
+   "Displacement",
+   "Acceleration",
+   "Average speed",
+   "Force"
+  ],
+  "correct_option": 0,
+  "explanation": "Velocity × time is displacement, so the area gives it — including a negative area below the axis, which is displacement in the opposite direction. The gradient, not the area, gives acceleration.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:46.786833+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a0fcda9e-16c7-4da0-9e08-7dc53327759c",
   "quiz_id": "0136a2cb-bcf0-48bb-be4f-02253b54b86d",
   "question_text": "What is the unit of capacitance?",
@@ -78910,6 +79378,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "03b46479-5363-4038-b588-7942979a8ecb"
+ },
+ {
+  "id": "a960946c-63da-4b2b-8229-12803194ad51",
+  "quiz_id": "f2db116a-e620-42f8-bb42-b3fdfa60f7cf",
+  "question_text": "Resonance occurs when…",
+  "options": [
+   "The driving frequency equals the natural frequency of the system",
+   "The driving frequency is much lower than the natural frequency",
+   "The amplitude is at a minimum",
+   "The system is critically damped"
+  ],
+  "correct_option": 0,
+  "explanation": "Energy is transferred most efficiently when the driver matches the natural frequency, giving maximum amplitude. Damping lowers that peak and shifts it slightly lower in frequency.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:58.367121+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "a9757360-396e-4f61-bbc3-084970d334c2",
@@ -83481,6 +83967,24 @@
   "created_at": "2026-10-12 11:23:40.633248+00",
   "difficulty": "check",
   "objective_id": "5a26c6df-3213-4965-8e1f-0e4ca77ed947",
+  "statement_id": null
+ },
+ {
+  "id": "b33497b1-d7ae-4528-a16e-a103f8aab2d6",
+  "quiz_id": "2f3296fe-9ab2-4457-aa2b-3c1bdd0946cd",
+  "question_text": "A stone is dropped from rest. Taking g = 9.8 m/s², its speed after 2.0 s is…",
+  "options": [
+   "19.6 m/s",
+   "9.8 m/s",
+   "4.9 m/s",
+   "39.2 m/s"
+  ],
+  "correct_option": 0,
+  "explanation": "v = u + at = 0 + 9.8 × 2.0 = 19.6 m/s. Ignoring air resistance, the acceleration stays 9.8 m/s² throughout the fall.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:47.142656+00",
+  "difficulty": "medium",
+  "objective_id": null,
   "statement_id": null
  },
  {
@@ -91188,6 +91692,24 @@
   "statement_id": "012861e5-3557-4920-b190-880462eb9ab1"
  },
  {
+  "id": "c42b43f1-cac9-4a1f-995d-f0f040e7885a",
+  "quiz_id": "3883fb12-b727-4794-99c6-2a7b76148ecd",
+  "question_text": "Two waves of equal amplitude meet exactly in antiphase. The resultant displacement is…",
+  "options": [
+   "Zero everywhere they overlap",
+   "Twice the amplitude of one wave",
+   "Equal to one wave's amplitude",
+   "Undefined"
+  ],
+  "correct_option": 0,
+  "explanation": "In antiphase the displacements are equal and opposite at every point, so they cancel — destructive interference. In phase they would add to twice the amplitude.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:48.126423+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c43025af-441c-4df9-877b-28253bea48ff",
   "quiz_id": "ccb42b62-7562-4f90-8dc3-b6b5db3bf553",
   "question_text": "Which encryption type uses a single shared secret key, and what is its main weakness?",
@@ -95652,6 +96174,24 @@
   "statement_id": null
  },
  {
+  "id": "ce3bb9b8-6e5f-4068-af97-7062ea8ce406",
+  "quiz_id": "f6ed497d-7c6f-442b-916c-a42d96f0872c",
+  "question_text": "A progressive wave transfers…",
+  "options": [
+   "Energy without transferring matter",
+   "Matter without transferring energy",
+   "Both energy and matter",
+   "Neither energy nor matter"
+  ],
+  "correct_option": 0,
+  "explanation": "Particles oscillate about fixed positions while the disturbance travels, so energy moves through the medium but the medium itself does not travel with the wave.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:50.927972+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ce40b4be-b276-408f-8560-1813a70b63d2",
   "quiz_id": "b3ec402b-f922-4d01-a846-12eb3273fbc4",
   "question_text": "What is phenol's systematic name?",
@@ -97398,6 +97938,24 @@
   "statement_id": "1fb3f9b8-35da-4ff8-9333-c6e95d720e98"
  },
  {
+  "id": "d2415a15-4bed-4b7c-8de6-bbff169cc747",
+  "quiz_id": "2f3296fe-9ab2-4457-aa2b-3c1bdd0946cd",
+  "question_text": "Which of these is a vector quantity?",
+  "options": [
+   "Velocity",
+   "Speed",
+   "Distance",
+   "Time"
+  ],
+  "correct_option": 0,
+  "explanation": "A vector has both magnitude and direction. Velocity is displacement per unit time, so its direction matters; speed, distance and time are scalars.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:46.167828+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "d24722c1-ad8a-44ec-8b02-c39db6e9f595",
   "quiz_id": "21647987-edbb-4d6c-8ab2-d5c58eab6d5b",
   "question_text": "What is the binary representation of the decimal number 10?",
@@ -97522,6 +98080,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "0e8a28e8-7d9c-464c-9802-21de03e84a7d"
+ },
+ {
+  "id": "d283bf8a-d113-466b-96a9-682985125e2d",
+  "quiz_id": "f6ed497d-7c6f-442b-916c-a42d96f0872c",
+  "question_text": "Diffraction is most noticeable when the gap the wave passes through is…",
+  "options": [
+   "About the same size as the wavelength",
+   "Much larger than the wavelength",
+   "Much smaller than the wavelength",
+   "Exactly 2 wavelengths"
+  ],
+  "correct_option": 0,
+  "explanation": "Diffraction is significant when the gap is comparable to the wavelength; with a much wider gap the wave travels almost straight through. This is why sound diffracts around doorways but light does not.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:51.268879+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "d29501e5-7941-47eb-9eda-affd9621658e",
@@ -102690,6 +103266,24 @@
   "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
+  "id": "dd421bab-1e3f-47db-a328-0bc52f72d35a",
+  "quiz_id": "f270045a-bae2-4480-96f2-c18ac4693c68",
+  "question_text": "Which frequency is in the ultrasonic range?",
+  "options": [
+   "40 000 Hz",
+   "200 Hz",
+   "2 000 Hz",
+   "20 Hz"
+  ],
+  "correct_option": 0,
+  "explanation": "Ultrasound is above the upper limit of human hearing, about 20 kHz, so 40 000 Hz qualifies. 20 Hz is at the lower limit of audible sound, not above the upper one.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:42.76252+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "dd469b33-741a-4e5f-b027-fa0d12974efc",
   "quiz_id": "1b272975-6334-46e4-93b6-b6f263c4c2bc",
   "question_text": "How many strips does the interval from 0 to 4 give with a strip width of 0.5?",
@@ -104994,6 +105588,24 @@
   "statement_id": "c2eda3d3-d8dc-4b4a-b984-04e755603f18"
  },
  {
+  "id": "e1ab57d0-0b5f-4e1d-a0bb-98fae2b60e0b",
+  "quiz_id": "3883fb12-b727-4794-99c6-2a7b76148ecd",
+  "question_text": "Two loudspeakers are driven in phase. A loud sound is heard where the path difference from the speakers is…",
+  "options": [
+   "A whole number of wavelengths",
+   "An odd number of half wavelengths",
+   "A quarter of a wavelength",
+   "Zero only"
+  ],
+  "correct_option": 0,
+  "explanation": "Whole-wavelength path differences put the waves in phase, giving constructive interference and a loud sound; odd half wavelengths give silence.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:48.418557+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e1ab662e-302a-479b-b6b9-ff813f92c8cb",
   "quiz_id": "7c815e2f-b9d1-4662-a088-ab94930eab68",
   "question_text": "Explain why a mutation can be harmful, neutral or useful.",
@@ -105172,6 +105784,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "d9d29318-b5ba-4ae9-8869-59ee9f3f0bab"
+ },
+ {
+  "id": "e22b581b-675e-4499-b5d3-8e8cec9ec802",
+  "quiz_id": "561d0ae2-c303-45e9-a3b3-d644a5afd2b0",
+  "question_text": "An ideal gas expands at constant temperature. Its internal energy…",
+  "options": [
+   "Stays constant while it does work and absorbs heat",
+   "Falls because it does work",
+   "Rises because heat is absorbed",
+   "Falls because its volume increases"
+  ],
+  "correct_option": 0,
+  "explanation": "Isothermal means constant temperature, so ΔU = 0 for an ideal gas. By the first law the heat absorbed equals the work done, which is why the energy balance nets to zero.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:47:01.373769+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "e22bf471-ea86-4977-9f11-6b9c88fbee63",
@@ -107172,6 +107802,24 @@
   "statement_id": null
  },
  {
+  "id": "e63fb458-ec11-4ca6-b30e-4057907875cb",
+  "quiz_id": "f2db116a-e620-42f8-bb42-b3fdfa60f7cf",
+  "question_text": "Damping an oscillating system…",
+  "options": [
+   "Reduces its amplitude over time",
+   "Increases its amplitude over time",
+   "Increases its frequency",
+   "Removes its natural frequency"
+  ],
+  "correct_option": 0,
+  "explanation": "Damping removes energy from the oscillation, so the amplitude falls while the period stays close to the undamped value. Light damping decays gradually; heavy damping returns the system to rest without oscillating.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:58.049306+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e6400bcc-b180-4fdd-8e07-816652bfb916",
   "quiz_id": "85385c3c-ad30-4305-8fdd-4f39cb9c2a9e",
   "question_text": "Which is the main product when magnesium reacts with cold water?",
@@ -108234,6 +108882,24 @@
   "statement_id": null
  },
  {
+  "id": "e7d0a237-78af-46a5-95b4-f9cf2b35cb04",
+  "quiz_id": "e974ff36-e049-45de-8a8f-125889e376dd",
+  "question_text": "Kepler's third law states that the square of the orbital period is proportional to…",
+  "options": [
+   "The cube of the orbital radius",
+   "The orbital radius",
+   "The square of the orbital radius",
+   "The mass of the satellite"
+  ],
+  "correct_option": 0,
+  "explanation": "T² ∝ r³ follows from equating GMm/r² with mrω². The constant of proportionality depends on the mass of the central body, not on the orbiting one.",
+  "sort_order": 3,
+  "created_at": "2026-11-05 09:46:56.835929+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e7f6378c-d920-4521-a3d2-fb5e43a56079",
   "quiz_id": "812687b5-0309-4085-a658-027479df58b1",
   "question_text": "In a GP the 2nd term is 6 and the 5th term is 48. Find r.",
@@ -108482,6 +109148,24 @@
   "sort_order": 7,
   "created_at": "2026-10-24 10:17:46.810394+00",
   "difficulty": "check",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "e8816c6c-700a-4879-ba0e-e23e198d7358",
+  "quiz_id": "e974ff36-e049-45de-8a8f-125889e376dd",
+  "question_text": "The gravitational field strength at a point is…",
+  "options": [
+   "The gravitational force per unit mass on a small test mass there",
+   "The total gravitational force on a satellite",
+   "The escape velocity at that point",
+   "The mass enclosed within that radius"
+  ],
+  "correct_option": 0,
+  "explanation": "g = F/m, measured in N/kg, which is numerically equal to the free-fall acceleration. It is a property of the field at that point, not of the object placed there.",
+  "sort_order": 1,
+  "created_at": "2026-11-05 09:46:56.198436+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -110479,6 +111163,24 @@
   "explanation": "B1: reads sensor → decides → switches actuator: a closed-loop control system",
   "sort_order": 3,
   "created_at": "2026-09-20 18:43:05.243725+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "ecf2958c-d5ae-44b2-98ed-9e94d7e81e39",
+  "quiz_id": "095f2af0-d850-4ad4-9ccb-0c76d871249e",
+  "question_text": "At the point of maximum displacement in SHM, the velocity is…",
+  "options": [
+   "Zero",
+   "Maximum",
+   "Equal to ωA",
+   "Equal to the acceleration"
+  ],
+  "correct_option": 0,
+  "explanation": "The body momentarily stops before reversing, so all the energy is potential. Velocity is maximum at the centre, where displacement is zero.",
+  "sort_order": 4,
+  "created_at": "2026-11-05 09:46:53.23424+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -117628,6 +118330,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "2748700d-757a-4b3f-953f-97298ebe69a4"
+ },
+ {
+  "id": "fc7f176a-b726-4689-a6c3-8bc5b4c6ebb9",
+  "quiz_id": "f270045a-bae2-4480-96f2-c18ac4693c68",
+  "question_text": "A clap is heard as an echo 0.60 s later from a cliff. If sound travels at 330 m/s, how far away is the cliff?",
+  "options": [
+   "99 m",
+   "198 m",
+   "550 m",
+   "330 m"
+  ],
+  "correct_option": 0,
+  "explanation": "The sound travels to the cliff and back, so the distance is half the total path: 330 × 0.60 ÷ 2 = 99 m. Using the full 0.60 s for one way gives the common wrong answer of 198 m.",
+  "sort_order": 2,
+  "created_at": "2026-11-05 09:46:42.219573+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "fca32f11-fd22-47a0-920a-df39e3cd00b4",

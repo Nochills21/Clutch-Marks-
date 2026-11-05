@@ -2085,6 +2085,21 @@
   "created_at": "2026-10-13 14:35:09.159928+00"
  },
  {
+  "id": "125ed4ca-217f-4988-b992-5b3e17ac821b",
+  "entity_type": "lesson",
+  "entity_id": "18cd9ee7-e755-4100-bf21-94a1c780df17",
+  "title": "Speaking Skills",
+  "content": "<h2>Speaking Skills</h2>\n<p>This lesson covers what the specification asks of you in <strong>Speaking Skills</strong>, in the order the ideas are usually taught at IGCSE.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>International GCSE English as a Second Language: Speaking Skills</h3>\n<p>The Speaking component of OxfordAQA International GCSE English as a Second Language (9280) is Paper 4: about 10 minutes plus preparation time, 40 marks, 20% of the qualification. It assesses your ability to communicate and interact in speech through an examiner-led interview that typically opens with a picture or photo-based task and moves into a general conversation on the exam themes.…</p>\n<h3>What the Speaking paper assesses</h3>\nUnlike the written papers, speaking is marked on performance in the moment. The examiner is listening for four things at once — and every one of them can be trained with deliberate practice.\n<h3>The picture task: the five-step description formula</h3>\nWhen the examiner shows you a picture, use the same sequence every time. It guarantees coverage, buys thinking time, and shows organisation:\n<h3>The general conversation: the three-sentence answer formula</h3>\nThe conversation moves through the three themes: identity and culture; local, national, international and global areas of interest; current and future study and employment. The formula for a full answer:\n<h3>Spontaneity toolkit: never freeze</h3>\nFluency is not never pausing — it is pausing gracefully. Keep a small toolkit of filler and repair phrases so that a missing word never becomes dead air:\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:56.847358+00"
+ },
+ {
   "id": "129136b9-0bba-4be7-b7e7-4be28d96f210",
   "entity_type": "material",
   "entity_id": "18c77db3-3d16-4e63-b19a-c8fb9e1bdfc0",
@@ -3540,6 +3555,21 @@
   "created_at": "2026-10-16 07:07:03.453008+00"
  },
  {
+  "id": "1f6bec88-a321-465c-9197-f8787770967a",
+  "entity_type": "lesson",
+  "entity_id": "b67ec964-f012-4fa0-8b7e-de403869d1f6",
+  "title": "Exponentials and Logarithms",
+  "content": "<h2>Exponentials and Logarithms</h2>\n<p>This lesson covers what the specification asks of you in <strong>Exponentials and Logarithms</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: Exponentials and Logarithms</h3>\n<p>The exponential function eˣ is the one function whose gradient equals its value, which is why it describes any process whose rate of change is proportional to its size: cooling, decay, growth, charging a capacitor, the value of an investment. Its inverse, ln x, is the tool that unlocks equations with the unknown in the exponent.…</p>\n<h3>Definitions and the laws</h3>\n<code>log_a x = n  means  a^n = x\nln x = log_e x,  e = 2.718281828...\n\nlog(xy) = log x + log y\nlog(x/y) = log x - log y\nlog(x^n) = n log x\nlog_a a = 1;  log_a 1 = 0</code></pre>\n<p>e is defined as the value that makes the gradient of aˣ equal to aˣ itself. That single property generates the whole calculus of the topic:\n<h3>Solving exponential equations</h3>\n<strong>Worked example 1.</strong> Solve 7^x = 50.\n<h3>Solving logarithmic equations</h3>\n<strong>Worked example 1.</strong> Solve ln(x + 3) + ln(x − 1) = ln 5.\n<h3>The graphs and their transformations</h3>\n<code>y = e^x: through (0, 1), increasing, asymptote y = 0\ny = ln x: through (1, 0), increasing, asymptote x = 0, domain x > 0\nthey are reflections in y = x</code></pre>\n<p><strong>Worked example.</strong> Sketch y = ln(x − 2), stating the asymptote, domain and intercept.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:04.040064+00"
+ },
+ {
   "id": "1fa3833d-3681-430f-8fcd-9c22d685353d",
   "entity_type": "material",
   "entity_id": "7a971f20-7ee9-4a15-9c5d-d0b0420228e0",
@@ -3900,6 +3930,21 @@
   "created_at": "2026-10-15 10:23:18.665838+00"
  },
  {
+  "id": "2445be46-ff1b-487b-b256-2f79b760e53e",
+  "entity_type": "lesson",
+  "entity_id": "0fb5460f-d4f2-43b7-98ca-f2f0194158ac",
+  "title": "Mechanics (M1)",
+  "content": "<h2>Mechanics (M1)</h2>\n<p>This lesson covers what the specification asks of you in <strong>Mechanics (M1)</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>AS Level Mathematics: Mechanics M1 — Kinematics, Dynamics and Statics</h3>\n<p>Mechanics describes motion and the forces causing it. M1 covers three linked strands: kinematics (describing motion with graphs and the constant-acceleration equations), dynamics (Newton's second law applied to single particles and connected bodies), and statics (equilibrium of a particle and moments of forces).…</p>\n<h3>Modelling assumptions and units</h3>\n<code>standard assumptions unless told otherwise:\n  the object is a particle (no size, no rotation)\n  air resistance is negligible\n  the string is light and inextensible; the pulley is smooth\n  g = 9.8 m s⁻² (use 9.81 if the question says so)</code></pre>\n<p>State the assumption when you use it: \"modelling the stone as a particle, so air resistance is ignored\". Marks are awarded for identifying what the model simplifies.\n<h3>Kinematics: the constant-acceleration equations</h3>\n<code>v = u + at\ns = ut + (1/2) a t²\nv² = u² + 2as\ns = ((u + v)/2) t\n\nu initial velocity, v final velocity, a acceleration,\ns displacement, t time</code></pre>\n<p>The equations hold only for constant acceleration. Choose the equation by listing what you know and what you want: exactly one equation omits the quantity you neither know nor need.\n<h3>Velocity-time and displacement-time graphs</h3>\n<code>displacement-time: gradient = velocity\nvelocity-time: gradient = acceleration; area = displacement\nspeed-time: area = distance</code></pre>\n<p><strong>Worked example.</strong> A cyclist accelerates from rest to 12 m/s in 5 s, travels at 12 m/s for 10 s, then decelerates to rest in 4 s. Find the total distance.\n<h3>Newton's second law and forces</h3>\n<code>resultant force F = m a\nweight W = m g\nfriction opposes motion: F <= mu R (limiting case F = mu R)\nnormal reaction R acts perpendicular to the surface</code></pre>\n<p><strong>Worked example 1 (horizontal).</strong> A 5 kg box is pushed with 30 N along a rough floor with friction 8 N. Find the acceleration.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:59.529884+00"
+ },
+ {
   "id": "24779ffa-5cc6-45ca-aa3d-9ae890334ca8",
   "entity_type": "material",
   "entity_id": "0b01158e-1681-416b-986a-b17cb4bc9956",
@@ -4138,6 +4183,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-24 12:19:13.870857+00"
+ },
+ {
+  "id": "260f50bd-685b-4354-9c75-28125898fd58",
+  "entity_type": "lesson",
+  "entity_id": "5c8960d2-ffad-44ac-970b-4b0c450efed6",
+  "title": "Statistics (S1)",
+  "content": "<h2>Statistics (S1)</h2>\n<p>This lesson covers what the specification asks of you in <strong>Statistics (S1)</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>AS Level Mathematics: Statistics S1 — Correlation and Regression</h3>\n<p>Statistics S1 turns data into claims about relationships. Two variables measured together can be displayed on a scatter diagram; the strength of any straight-line relationship is measured by the product-moment correlation coefficient; and the line of best fit — the regression line — predicts one variable from the other.…</p>\n<h3>Bivariate data and scatter diagrams</h3>\n<p>each observation gives a pair (x, y) plot y against x; look for direction, strength and shape Pattern Meaning Points rise left to right Positive correlation Points fall left to right Negative correlation No pattern Little or no linear correlation Curved pattern A relationship, but not linear An outlier is a point far from the pattern.…</p>\n<h3>The product-moment correlation coefficient</h3>\n<code>r = Sxy / √(Sxx Syy)\n\nSxx = sum x² - (sum x)²/n\nSyy = sum y² - (sum y)²/n\nSxy = sum xy - (sum x)(sum y)/n\n\n-1 <= r <= 1</code></pre>\n<p><strong>Worked example (full calculation).</strong> Five pairs give sum x = 20, sum y = 30, sum x² = 90, sum y² = 220, sum xy = 140, n = 5. Find r.\n<h3>The regression line</h3>\n<code>y on x:  y = a + bx  with b = Sxy/Sxx and a = ybar - b xbar\n\nx on y (the other regression): x = c + dy with d = Sxy/Syy</code></pre>\n<p>There are two regression lines because minimising vertical distances is not the same as minimising horizontal distances. The line of y on x is the one used to predict y from x, and its gradient is always steeper (for |r| &lt; 1) than the x-on-y line.\n<h3>Interpreting the gradient and intercept</h3>\nIn context, b is the change in y per unit increase in x, and a is the predicted y when x = 0 (often meaningless: no one weighs 0 kg at 0 cm).\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:58.914799+00"
  },
  {
   "id": "262486f7-5c04-463e-98e5-2a9140799b14",
@@ -5520,6 +5580,21 @@
   "created_at": "2026-10-20 15:11:39.189348+00"
  },
  {
+  "id": "32d8cccc-02e6-4b71-bc4e-2df302c6925d",
+  "entity_type": "lesson",
+  "entity_id": "c9945aae-2d3d-4768-9b99-6efa249a54c4",
+  "title": "Listening Strategies",
+  "content": "<h2>Listening Strategies</h2>\n<p>This lesson covers what the specification asks of you in <strong>Listening Strategies</strong>, in the order the ideas are usually taught at IGCSE.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>International GCSE English as a Second Language: Listening Strategies</h3>\n<p>The Listening component of OxfordAQA International GCSE English as a Second Language (9280) is Paper 3: 45 minutes, 40 marks, 20% of the qualification. It tests understanding of spoken language — recorded monologues and dialogues drawn from the same three themes as the rest of the exam — through tasks such as note completion, multiple-choice and matching.…</p>\n<h3>What the Listening paper looks like</h3>\n<p>You hear recordings of speakers talking in realistic situations: announcements, interviews, conversations between friends, talks and phone messages. Each recording is played more than once, and the paper tells you exactly when to read the questions, when to listen, and when to check your answers.…</p>\n<h3>How listening questions are built</h3>\n<p>Every listening question is engineered: the speaker says one thing, then corrects it, qualifies it, or says something similar that matches a wrong option. Knowing the construction removes the surprise.…</p>\n<ul><li><strong>Distractor:</strong> \"I was going to take the bus, but in the end my sister drove me.\" Question: How did she travel? Options: bus / train / car. The bus is mentioned first and is wrong.</li><li><strong>Correction:</strong> \"The meeting is on Thursday — sorry, no, it's been moved to Friday.\" The marker earns the question from the change.</li><li><strong>Paraphrase:</strong> The audio says \"it wasn't worth the money\"; the answer key says \"disappointing value\". You match meaning, not words.</li></ul>\n<h3>Before the recording plays: the reading window</h3>\nWhen the paper says read the questions, treat that minute as the most valuable in the exam. A tight routine:\n<h3>While listening: the three-pass habit</h3>\nOn the first play, answer everything you are sure of and mark the ones you missed with a light pencil dot — then keep listening. The classic failure is missing four easy answers because you were still replaying one hard one in your head. On the second play, attack only the dotted items. Signpost words tell you where the answers live:\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:56.208424+00"
+ },
+ {
   "id": "33055fc6-0783-48f7-97e2-1c4bfcc4773d",
   "entity_type": "lesson",
   "entity_id": "c258daa5-db1b-4160-a5b3-823fe5c91d8b",
@@ -6043,6 +6118,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-15 10:23:11.116528+00"
+ },
+ {
+  "id": "36c0ea93-45f0-4394-8329-4a17112679f1",
+  "entity_type": "lesson",
+  "entity_id": "84a7989b-d0ee-49fe-b589-7df22882cb21",
+  "title": "Proof",
+  "content": "<h2>Proof</h2>\n<p>This lesson covers what the specification asks of you in <strong>Proof</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: Proof</h3>\n<p>Proof at A2 extends the AS methods with contradiction, disproof by counter-example in unfamiliar settings, and algebraic arguments about divisibility, parity and inequalities. The examinable skills are choosing a method, setting up general notation, and closing the argument — not spotting a clever trick.…</p>\n<h3>The four methods and when to use them</h3>\nChoosing badly wastes time: a \"prove that there is no largest prime\" question cannot be done directly, and a parity statement cannot be done by example.\n<h3>Proof by contradiction</h3>\n<code>assume the negation, derive a contradiction with a known truth,\nconclude the original statement</code></pre>\n<p><strong>Worked example 1 (irrationality of √2).</strong> The classic, examinable in full.\n<h3>Disproof by counter-example</h3>\n<strong>Worked example 1.</strong> Disprove \"if a &gt; b then a² &gt; b²\".\n<h3>Algebraic proof with parity and divisibility</h3>\n<code>even: 2n;  odd: 2n + 1\n\"is a multiple of k\" means the expression equals k times an integer\n</code></pre>\n<p><strong>Worked example 1.</strong> Prove that the difference of the squares of two consecutive odd numbers is a multiple of 8.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:01.551428+00"
  },
  {
   "id": "36c59b53-dfbe-4f9b-a7f9-32a169b80053",
@@ -9315,6 +9405,21 @@
   "created_at": "2026-10-24 12:18:51.065414+00"
  },
  {
+  "id": "4fae2caa-f675-42fd-b8f2-a7b49cdf64d0",
+  "entity_type": "lesson",
+  "entity_id": "502906b7-55d2-4ae7-bcfb-fe8cd8db9175",
+  "title": "Medical Physics",
+  "content": "<h2>Medical Physics</h2>\n<p>This lesson covers what the specification asks of you in <strong>Medical Physics</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Physics: Medical Physics</h3>\n<p>Medical physics is the part of the Cambridge 9702 course where the physics you have learned is asked to justify a clinical choice: which imaging method shows a broken bone, which shows a tumour using sugar metabolism, and why one of those costs the patient a radiation dose.…</p>\n<h3>What each modality can and cannot answer</h3>\n<p>No single method images everything, and the syllabus expects you to compare them on physical grounds rather than by name. Ultrasound reflects at boundaries between media of different acoustic impedance, so it shows structure and fluid-filled spaces but reflects almost completely at a gas boundary.…</p>\n<h3>Producing ultrasound: the piezoelectric effect</h3>\n<p>An alternating voltage applied across a piezoelectric crystal such as lead zirconate titanate makes the crystal change thickness at the driving frequency, launching a pressure wave into the tissue. The same crystal, when a returning pressure wave squeezes it, produces a small voltage: one transducer both transmits and receives, which is why the technique is called pulse-echo.…</p>\n<h3>Acoustic impedance and the reflection coefficient</h3>\nThe acoustic impedance of a medium is Z = density times speed of sound, measured in kg m to the minus 2 s to the minus 1 (the rayl). A boundary between two media reflects a fraction of the incident intensity that depends only on the two impedances:\n<h3>Pulse-echo timing and A-scan versus B-scan</h3>\n<p>If a pulse returns after a time t, it has travelled to the reflector and back, so the depth is d = c t / 2. The factor of two is the most frequently dropped mark in the topic. An A-scan displays returned amplitude against time along a single line, which is enough to measure distances such as the length of an eye.…</p>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:07.628197+00"
+ },
+ {
   "id": "4fafa769-be43-4e60-ac5c-5f4d5d98492e",
   "entity_type": "material",
   "entity_id": "38530bbf-b762-49dc-9a91-707b477f6a0c",
@@ -9448,6 +9553,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-15 04:55:02.538191+00"
+ },
+ {
+  "id": "503cade4-f152-46c4-9e13-2a9362575b01",
+  "entity_type": "lesson",
+  "entity_id": "54fc3581-3061-494c-9bb5-0e2c7bb0eeea",
+  "title": "Exponentials and Logarithms",
+  "content": "<h2>Exponentials and Logarithms</h2>\n<p>This lesson covers what the specification asks of you in <strong>Exponentials and Logarithms</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>AS Level Mathematics: Exponentials and Logarithms</h3>\n<p>Exponentials describe growth and decay — populations, investments, radioactive isotopes, cooling cups of tea — where the change is proportional to the amount present. Logarithms are their inverses: they turn multiplication into addition and, crucially, let you solve equations where the unknown sits in the exponent.…</p>\n<h3>What a logarithm is</h3>\n<code>log_a(x) = n  means  a^n = x\n\ncommon log: log x = log_10 x\nnatural log: ln x = log_e x,  e = 2.71828...</code></pre>\n<p>The logarithm answers \"to what power must I raise the base to get this number?\" So log₂8 = 3 because 2³ = 8, and log₅(1/25) = −2 because 5⁻² = 1/25. Two identities follow immediately and are always true:\n<h3>The three laws of logarithms</h3>\n<p>product: log(xy) = log x + log y quotient: log(x/y) = log x - log y power: log(x^n) = n log x consequences: log(1/x) = -log x; log(sqrt x) = (1/2)log x Why they work. Write x = a^m and y = a^n, so log x = m and log y = n. Then xy = a^(m+n), so log(xy) = m + n = log x + log y. The quotient law follows from a^(m−n) and the power law from (a^m)^n = a^(mn).…</p>\n<h3>Solving exponential equations</h3>\nWhen the unknown is in the exponent, take logs of both sides and use the power law to bring it down.\n<h3>Graphs of exponential and logarithmic functions</h3>\ny = ln x is the reflection of y = e^x in the line y = x, because they are inverse functions. That reflection explains the domain and range swap and the asymptote turning from horizontal to vertical.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:58.174376+00"
  },
  {
   "id": "503e8abf-5c62-4c45-a88d-e4ff209b83ac",
@@ -10258,6 +10378,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-16 07:12:30.337373+00"
+ },
+ {
+  "id": "58026eb8-b272-495f-bf73-86e12d816285",
+  "entity_type": "lesson",
+  "entity_id": "1d62b0aa-4de7-4b58-aa27-bff4116ca317",
+  "title": "Binomial Expansion",
+  "content": "<h2>Binomial Expansion</h2>\n<p>This lesson covers what the specification asks of you in <strong>Binomial Expansion</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: The Binomial Expansion</h3>\n<p>The binomial theorem expands (a + b)ⁿ without multiplying out n brackets. AS work covers positive integer powers with nCr coefficients; A2 extends it to negative and fractional powers as an infinite series, valid only inside a stated range of x.…</p>\n<h3>Pascal's triangle and nCr</h3>\n<code>coefficients of (a + b)^n are nCr = n!/(r!(n - r)!)\n\nn = 0:        1\nn = 1:       1 1\nn = 2:      1 2 1\nn = 3:     1 3 3 1\nn = 4:    1 4 6 4 1</code></pre>\n<p>Each entry is the sum of the two above it. nCr counts the number of ways of choosing r items from n, which is exactly the number of ways the r b's can be selected from n brackets.\n<h3>The binomial theorem</h3>\n<code>(a + b)^n = sum from r = 0 to n of nCr a^(n - r) b^r\n\ngeneral term: nCr a^(n - r) b^r</code></pre>\n<p><strong>Worked example 1.</strong> Expand (2 + 3x)⁴.\n<h3>Negative and fractional powers</h3>\n<code>(1 + x)^n = 1 + nx + n(n-1)x²/2! + n(n-1)(n-2)x³/3! + ...\n\nvalid for |x| < 1 when n is not a positive integer</code></pre>\n<p>The series is infinite, and the validity condition comes from the binomial series converging only for |x| &lt; 1. Always state it.\n<h3>Validity conditions</h3>\n<code>for (1 + ax)^n with n not a positive integer: |ax| < 1\nafter factorising (A + Bx)^n = A^n (1 + Bx/A)^n:\n|Bx/A| < 1  →  |x| < |A/B|</code></pre>\n<p><strong>Worked example.</strong> State the validity range for (3 − 2x)^(−2).\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:00.68877+00"
  },
  {
   "id": "581b2455-3353-4d4a-b0b8-d43b241387b5",
@@ -14700,6 +14835,21 @@
   "created_at": "2026-10-15 09:47:33.160331+00"
  },
  {
+  "id": "7e85db78-4af9-4d16-ad24-64e4d444bc63",
+  "entity_type": "lesson",
+  "entity_id": "488a7d11-ae7a-43be-8c8b-ac2394f987a6",
+  "title": "Artificial Intelligence",
+  "content": "<h2>Artificial Intelligence</h2>\n<p>This lesson covers what the specification asks of you in <strong>Artificial Intelligence</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>Edexcel IAL Computer Science: Artificial Intelligence and Machine Learning</h3>\n<p>Pearson Edexcel International Advanced Level in Computer Science, Unit 3 Advanced Computer Science: artificial intelligence — its definitions and techniques, machine learning, and the engineering of AI systems.…</p>\n<h3>What AI is, precisely</h3>\n<p>Artificial intelligence is software performing tasks we would call intelligent if a human did them — perception, reasoning, learning, planning, language. The classic distinction: strong AI (general, human-equivalent understanding — not achieved) versus narrow AI (excellent at one defined task — everything deployed today).…</p>\n<h3>Search and reasoning</h3>\nMany AI problems are <strong>state-space search</strong>: a start state, goal states, and operators moving between states; the task is to find a path. Strategies: <strong>uninformed</strong> (breadth-first, depth-first — see the graph traversal note) and <strong>informed/heuristic</strong> (best-first, A* using an evaluation function; minimax for games).\n<h3>Expert systems</h3>\n<p>An expert system encodes human expertise as rules over a knowledge base, applied by an inference engine: forward chaining (data-driven: match facts against rules, fire conclusions, repeat — diagnosis) and backward chaining (goal-driven: to prove X, find rules concluding X, prove their conditions — configuration).…</p>\n<h3>Machine learning, in depth</h3>\nMachine learning fits behaviour to data. The three learning styles (supervised: labelled examples; unsupervised: structure in unlabelled data; reinforcement: reward-driven trial) and their main methods:\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:54.696221+00"
+ },
+ {
   "id": "7e917d22-852f-496f-8052-724478575d28",
   "entity_type": "material",
   "entity_id": "9b34477c-27c5-4eb8-9a65-e4fb425f5edc",
@@ -14728,6 +14878,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-24 12:19:13.375666+00"
+ },
+ {
+  "id": "7ec1766b-466a-4f03-9182-d5cdb21f15aa",
+  "entity_type": "lesson",
+  "entity_id": "b1a3d0c6-f70e-4d78-bde8-abf5fdcf5e76",
+  "title": "Physical Quantities and Measurement",
+  "content": "<h2>Physical Quantities and Measurement</h2>\n<p>This lesson covers what the specification asks of you in <strong>Physical Quantities and Measurement</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>AS Level Physics: Physical Quantities and Measurement</h3>\n<p>Every number in physics is a claim about the world, and a claim is only worth something if you can say how precisely it was measured.…</p>\n<h3>The seven base quantities and their units</h3>\nAll mechanical and electrical quantities in the course can be built from a small set of base quantities. The syllabus uses the SI set, and knowing which are base and which are derived is the difference between writing a unit and guessing one.\n<h3>Derived units and checking an equation by homogeneity</h3>\nAn equation is homogeneous when both sides have the same base units. This is not a proof that the equation is correct, but it is a fast way to reject a wrong one, and the syllabus expects you to use it. Work through each term separately, replace every derived unit with its base form, and compare.\n<h3>Prefixes, standard form and the square and cube trap</h3>\nPrefixes are multipliers, and the exam expects them converted before substitution rather than during it. Convert first, then calculate, then attach units.\n<h3>Scalars and vectors</h3>\nA scalar has magnitude only; a vector has magnitude and direction. Mass, time, speed, energy and temperature are scalars. Displacement, velocity, acceleration, force, momentum and electric field strength are vectors. The distinction is not decoration: adding a 3.0 N force and a 4.0 N force gives 7.0 N if they are parallel, 1.0 N if they are opposite, and 5.0 N if they are perpendicular.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:05.826931+00"
  },
  {
   "id": "7ee4917d-0415-4148-95e1-4a022d38a5e8",
@@ -16470,6 +16635,21 @@
   "created_at": "2026-10-24 12:18:22.962975+00"
  },
  {
+  "id": "8f1da85f-d0b4-445b-95f5-8cc649e1ac60",
+  "entity_type": "lesson",
+  "entity_id": "46989469-7e3c-4a85-9949-f5b466a6c9aa",
+  "title": "Further Mechanics",
+  "content": "<h2>Further Mechanics</h2>\n<p>This lesson covers what the specification asks of you in <strong>Further Mechanics</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Physics: Further Mechanics</h3>\n<p>Newton's cradle is the whole topic in one toy: a ball arrives, a ball leaves at the same speed, and something invisible has been conserved through the collision. That something is momentum — mass times velocity — and with impulse and energy it lets you analyse every collision, explosion and crash the papers can invent.…</p>\n<h3>Momentum and its conservation</h3>\n<p>momentum p = m v (kg m s⁻¹; a vector) conservation: in the absence of external forces, the total momentum of a system stays constant: m¹ u1 + m² u2 = m¹ v1 + m² v2 Velocity is a vector, so momentum carries direction: assign positive and negative directions before writing any equation.…</p>\n<h3>Impulse</h3>\n<p>impulse = force x time = change in momentum J = F Δt = Δp = m v - m u on a force-time graph: impulse = area under the graph The analogy: catching a ball. A hard catch (short time) means a huge force; moving your hands back (longer time) spreads the same momentum change over more time and reduces the force.…</p>\n<h3>Elastic and inelastic collisions</h3>\nMomentum is conserved in every collision (absent external forces); kinetic energy is conserved only in elastic ones:\n<h3>Worked examples: the full audit</h3>\n<strong>Worked example.</strong> A 1500 kg car at 20 m s⁻¹ crashes into a stationary 1000 kg car; they lock together. Find the velocity after impact, the kinetic energy lost, and explain where it went.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:06.920053+00"
+ },
+ {
   "id": "8f58a003-b8fd-429f-a7c1-726ca336cd39",
   "entity_type": "material",
   "entity_id": "c0b1214f-49b8-4fbe-99e6-7087b28873d8",
@@ -17220,6 +17400,21 @@
   "created_at": "2026-10-24 11:51:23.175966+00"
  },
  {
+  "id": "97b0ed97-a81a-4705-b31a-3f5a02074bca",
+  "entity_type": "lesson",
+  "entity_id": "31b4c5a4-80fb-4adb-a6ff-0bfe749c06ed",
+  "title": "Proof",
+  "content": "<h2>Proof</h2>\n<p>This lesson covers what the specification asks of you in <strong>Proof</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>AS Level Mathematics: Proof</h3>\n<p>Proof is the difference between &quot;it works for these numbers&quot; and &quot;it must work for all&quot;. AS proof covers four methods — direct proof, proof by exhaustion, proof by counter-example (disproof) and proof by deduction from definitions — plus the algebra of odd, even and consecutive numbers, and completing the square as a tool for inequalities.…</p>\n<h3>The language of proof</h3>\nA single counter-example disproves a \"for all\" statement; no number of examples proves one. That asymmetry is the heart of the topic and the first thing examiners test.\n<h3>Odd, even and consecutive numbers</h3>\n<code>even: 2n           (n integer)\nodd:  2n + 1       (or 2n - 1)\nconsecutive integers: n, n + 1, n + 2\nconsecutive even: 2n, 2n + 2\nconsecutive odd: 2n + 1, 2n + 3</code></pre>\n<p>These forms are not optional decoration: a proof about parity must start from them, because \"let the number be x\" proves nothing about oddness.\n<h3>Direct proof</h3>\nStart from the definitions, manipulate algebraically, and arrive at the required form. Write the conclusion explicitly (\"hence ... as required\") so the argument is closed.\n<h3>Proof by exhaustion</h3>\nWhen the domain is small enough to list, check every case. The proof is only complete if the list is genuinely exhaustive — state why nothing is missed.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:57.53997+00"
+ },
+ {
   "id": "97e07865-9138-46e8-a0cf-2975ded4795a",
   "entity_type": "material",
   "entity_id": "985e5e58-2c70-4482-a993-72769a2c63d1",
@@ -17638,6 +17833,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-30 19:56:53.313128+00"
+ },
+ {
+  "id": "9bff5fed-ee20-4d27-895c-b027175d17ac",
+  "entity_type": "lesson",
+  "entity_id": "9cba9845-e1ee-4dfc-8d33-a9245282c343",
+  "title": "Writing Tasks and Themes",
+  "content": "<h2>Writing Tasks and Themes</h2>\n<p>This lesson covers what the specification asks of you in <strong>Writing Tasks and Themes</strong>, in the order the ideas are usually taught at IGCSE.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>International GCSE English as a Second Language: Writing Tasks and Themes</h3>\n<p>OxfordAQA International GCSE English as a Second Language (9280) assesses writing in a paper of its own (Paper 2 in the current official numbering — some older revision materials list the writing component first, so always check the code on your question paper).…</p>\n<h3>What the Writing paper asks of you</h3>\n<p>The writing component carries 60 marks, is 1 hour 15 minutes long, and counts for 30% of the qualification. Its tasks are progressive: shorter functional writing first, then short-form responses, then one or two extended pieces that may be discursive or narrative.…</p>\n<h3>The three themes and their topic banks</h3>\nEvery question is drawn from the three OxfordAQA theme areas. You cannot predict the exact topic, but you can prepare vocabulary, examples and opinions for each theme bank, and that preparation is the single highest-return revision you can do for this paper.\n<h3>The APF framework: Audience, Purpose, Form</h3>\nBefore writing a single sentence, three decisions control everything else. The exam rewards candidates who make these decisions visibly, because the marker can see that the writing is shaped rather than dumped.\n<h3>Register and tone: the formal–informal continuum</h3>\nRegister is the difference between \"Hiya, can't come, sorry!\" and \"Dear Mr Ahmed, I am writing to apologise for my absence.\" Neither is wrong in itself; each is wrong for the wrong reader. Markers describe the top band as a consistent register suited to audience and purpose — the key word is consistent. One slang phrase in an otherwise formal letter breaks that consistency and costs marks.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:50:55.513356+00"
  },
  {
   "id": "9c04c0de-1d38-43bc-a4ca-4ffe4b24f20e",
@@ -19200,6 +19410,21 @@
   "created_at": "2026-10-24 12:19:18.169855+00"
  },
  {
+  "id": "a8fb36f4-a60e-4b4e-86d2-ba655ccc4d9d",
+  "entity_type": "lesson",
+  "entity_id": "e8765f22-9f2d-4291-b9f7-50c5abbd832f",
+  "title": "Sequences and Series",
+  "content": "<h2>Sequences and Series</h2>\n<p>This lesson covers what the specification asks of you in <strong>Sequences and Series</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: Sequences and Series</h3>\n<p>This note extends the AS work on arithmetic and geometric sequences into the A2 demands: sums to infinity with their conditions, recurrence relations and their closed forms, the σ notation manipulations, and the applied models — savings, depreciation, loan repayment and pendulum decay.…</p>\n<h3>Recap of the core formulas</h3>\n<code>arithmetic: u_n = a + (n - 1)d;  S_n = (n/2)[2a + (n - 1)d]\ngeometric:  u_n = a r^(n - 1);   S_n = a(1 - r^n)/(1 - r)\n            S_inf = a/(1 - r) for |r| < 1</code></pre>\n<p><strong>Worked example (mixed).</strong> The 4th term of a geometric series is 24 and the 7th is 192. Find a, r and S∞ if |r| &lt; 1 (or state that it diverges).\n<h3>Convergence and the sum to infinity</h3>\nA geometric series converges exactly when |r| &lt; 1, because rⁿ → 0 and the term a rⁿ/(1 − r) vanishes. The condition is worth proving in words: each term is a fixed fraction of the last, so the running total approaches a limit rather than growing without bound.\n<h3>Recurrence relations</h3>\n<code>u_(n+1) = a u_n + b\n\nfixed point: L = aL + b  →  L = b/(1 - a)  (a not 1)\nconverges to L when |a| < 1</code></pre>\n<p><strong>Worked example.</strong> u₁ = 5 and u_(n+1) = 0.5u_n + 6. Find the limit and the first four terms.\n<h3>σ notation and manipulation</h3>\n<code>sum from k = 1 to n of (ak + b) = a n(n+1)/2 + bn\n\nsplit sums, factor constants, and shift the index as needed</code></pre>\n<p><strong>Worked example.</strong> Evaluate the sum from k = 1 to 20 of (4k − 3).\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:02.2232+00"
+ },
+ {
   "id": "a8ff88d1-17c6-42b3-839b-c6df8f833fc1",
   "entity_type": "material",
   "entity_id": "022b44ee-69e7-427d-9442-1a55a32580fb",
@@ -19858,6 +20083,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-09-30 16:51:28.718217+00"
+ },
+ {
+  "id": "aeb36b7d-e28c-48c7-9a9a-3d649c1569e5",
+  "entity_type": "lesson",
+  "entity_id": "10cad55c-4ad7-4da6-94a8-792cf409dc23",
+  "title": "Differential Equations",
+  "content": "<h2>Differential Equations</h2>\n<p>This lesson covers what the specification asks of you in <strong>Differential Equations</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: Differential Equations</h3>\n<p>Differential equations are where the calculus you have learned stops being a technique and starts being a language for change. Cambridge 9709 Paper 3 asks you to form an equation from a rate statement, solve it by separating the variables or by an integrating factor, and then interpret the constant of integration in the context of the model.…</p>\n<h3>What a differential equation actually is</h3>\n<p>A differential equation is an equation that relates a function to one or more of its derivatives. The order is the highest derivative present, so dy/dx = 3x is first order and d²y/dx² + 4y = 0 is second order.…</p>\n<h3>Why separating the variables works</h3>\n<p>If dy/dx can be written as f(x) g(y), then dividing both sides by g(y) and multiplying by dx gives an equation in which every y sits with dy and every x sits with dx. Integrating both sides is legitimate because the chain rule says the integral of (1/g(y)) dy/dx with respect to x is the same as the integral of 1/g(y) with respect to y.…</p>\n<h3>Worked example: a separable equation with a condition</h3>\nSolve dy/dx = 2xy given that y = 3 when x = 0.\n<h3>Forming the equation from a rate statement</h3>\nMost Paper 3 modelling questions begin with words rather than symbols, and the wording maps onto a small number of standard forms. Learn the translation, not the example.\n<ul><li>\"The rate of change of y with respect to t is proportional to y\" becomes dy/dt = k y, with k positive for growth and negative for decay.</li><li>\"The rate of decrease is proportional to the amount remaining\" becomes dN/dt = minus k N, which integrates to N = N zero e to the minus k t.</li><li>\"The rate of cooling is proportional to the excess temperature above the surroundings\" becomes dθ/dt = minus k (θ minus θ surroundings), whose solution is an exponential approach to the surroundings.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:05.22278+00"
  },
  {
   "id": "aebd12eb-e9c6-4883-bc6d-75456dbaa26f",
@@ -24975,6 +25215,21 @@
   "created_at": "2026-10-26 05:05:46.66156+00"
  },
  {
+  "id": "dc77dcc7-3632-4052-82a2-bb0186abb728",
+  "entity_type": "lesson",
+  "entity_id": "54f88764-c4da-4dfb-b21d-d43f1fd4c93c",
+  "title": "Coordinate Geometry",
+  "content": "<h2>Coordinate Geometry</h2>\n<p>This lesson covers what the specification asks of you in <strong>Coordinate Geometry</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: Coordinate Geometry</h3>\n<p>Coordinate geometry is the bridge between algebra and shape: every geometric object is described by an equation, and every geometric question becomes an algebraic one. This note starts from the two measurements that define a straight line — how far and how steep — and builds outwards to circles, tangents, chords and the discriminant conditions that decide whether a line meets a curve at all.…</p>\n<h3>Distance, midpoint and gradient</h3>\nEverything else is built on three formulas. They come from Pythagoras and from averaging, and they are worth being able to derive rather than recall.\n<h3>Forms of the equation of a straight line</h3>\nThree forms, each suited to a different piece of information. Choosing the wrong one costs time, not marks, but the wrong one also invites arithmetic slips.\n<h3>Parallel and perpendicular lines</h3>\nParallel means equal gradients. Perpendicular means the gradients multiply to −1, which is the same as one being the negative reciprocal of the other. Recognising that the negative reciprocal is a rotation by 90° prevents the common error of negating without inverting.\n<h3>The equation of a circle</h3>\nA circle is the set of points a fixed distance from a fixed centre, so the distance formula written with an unknown point gives the equation directly.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:03.084911+00"
+ },
+ {
   "id": "dcbee7e4-4ad6-4ee9-9b2d-8ed33dd92fa9",
   "entity_type": "material",
   "entity_id": "a8ebc823-3b62-4380-be53-b636ae87d6b4",
@@ -26218,6 +26473,21 @@
   "created_by": null,
   "created_by_username": null,
   "created_at": "2026-10-28 07:42:41.173255+00"
+ },
+ {
+  "id": "ea9cce37-4571-4222-9bea-fce34b96abaa",
+  "entity_type": "lesson",
+  "entity_id": "ca1c00f6-a6e6-4f65-8dc8-2fc970481cbe",
+  "title": "Numerical Methods",
+  "content": "<h2>Numerical Methods</h2>\n<p>This lesson covers what the specification asks of you in <strong>Numerical Methods</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>A Level Mathematics: Numerical Methods</h3>\n<p>Some equations cannot be solved exactly: x = cos x, x³ − x − 1 = 0, e^x = 4x. Numerical methods find the solutions to any required accuracy by iteration and refinement.…</p>\n<h3>Locating a root: change of sign</h3>\n<code>if f(a) and f(b) have opposite signs and f is continuous on [a, b],\nthere is at least one root in (a, b)</code></pre>\n<p><strong>Worked example.</strong> Show that x³ − x − 1 = 0 has a root between 1 and 2.\n<h3>Fixed-point iteration</h3>\n<code>rearrange f(x) = 0 into x = g(x), then iterate x_(n+1) = g(x_n)\n\nthe iteration converges when |g'(x)| < 1 near the root\n</code></pre>\n<p><strong>Worked example.</strong> Use x_(n+1) = (x_n + 1)^(1/3) with x₁ = 1.3 to find the root of x³ − x − 1 = 0 to 4 d.p.\n<h3>Failure modes of iteration</h3>\n<code>divergence: |g'| > 1 near the root\noscillation: the sequence jumps between two values\nslow convergence: |g'| close to 1</code></pre>\n<p><strong>Worked example.</strong> The rearrangement x = x³ − 1 for x³ − x − 1 = 0 gives g′(x) = 3x², which is about 5.3 near the root: the iteration diverges rapidly. That is why the cube-root rearrangement, with g′ ≈ 0.19, is used instead.\n<h3>Newton-Raphson</h3>\n<code>x_(n+1) = x_n - f(x_n)/f'(x_n)\n\nthe tangent at the current point is followed to the x-axis;\nthe intercept becomes the next estimate</code></pre>\n<p><strong>Derivation.</strong> The tangent at x_n has equation y − f(x_n) = f′(x_n)(x − x_n). Setting y = 0 gives x = x_n − f(x_n)/f′(x_n), which is the formula.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then show the method as numbered steps — the marks are in the working, not the final number. Where a question says \"explain\", each step needs its own cause or justification.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "extra": {
+   "video_url": null,
+   "sort_order": 1
+  },
+  "version": 1,
+  "created_by": null,
+  "created_by_username": null,
+  "created_at": "2026-11-05 09:51:04.647235+00"
  },
  {
   "id": "eabee3b2-74f0-47eb-8d65-52b465876a70",

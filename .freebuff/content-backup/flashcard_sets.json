@@ -40,6 +40,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "02f83cc3-e9bf-40d3-9c6c-93ccd919aa8d",
+  "topic_id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "title": "Control systems in plants — Key Terms & Definitions",
+  "description": "Recall cards for Control systems in plants, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:51.999377+00",
+  "updated_at": "2026-11-05 09:45:51.999377+00"
+ },
+ {
   "id": "037665e5-b521-4f97-ab78-5863a577f8a4",
   "topic_id": "39682f0d-d101-4e70-8f91-05961d6c2a80",
   "title": "Key terms: waves-sound",
@@ -48,12 +56,28 @@
   "updated_at": "2026-10-13 14:13:02.496566+00"
  },
  {
+  "id": "03d86dc7-10a1-4039-8597-c61b1d7cc882",
+  "topic_id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
+  "title": "Digestion and absorption — Key Terms & Definitions",
+  "description": "Recall cards for Digestion and absorption, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:22.520948+00",
+  "updated_at": "2026-11-05 09:45:22.520948+00"
+ },
+ {
   "id": "056e492d-c0f3-49c8-9a02-be16b1fafeec",
   "topic_id": "4149e92f-7b66-43ee-af8a-cab08f65524a",
   "title": "Trigonometry",
   "description": "Key terms and facts from the Trigonometry study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "05b43c69-ac3a-4d5b-981e-795dadaefaff",
+  "topic_id": "cfbce246-b7a9-44d5-8b17-a02a51908f69",
+  "title": "E causes of disease: pathogens, lifestyle and genes — Key Terms & Definitions",
+  "description": "Recall cards for E causes of disease: pathogens, lifestyle and genes, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:22.520948+00",
+  "updated_at": "2026-11-05 09:45:22.520948+00"
  },
  {
   "id": "06130b16-ced4-4683-82a6-78524212d059",
@@ -86,6 +110,14 @@
   "description": "Key terms and facts from the Algebra — Graphs study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "0822a62b-226d-4143-9591-e069d8f0898a",
+  "topic_id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "title": "Photosynthesis — Key Terms & Definitions",
+  "description": "Recall cards for Photosynthesis, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:36.715185+00",
+  "updated_at": "2026-11-05 09:45:36.715185+00"
  },
  {
   "id": "094d9d01-f983-4819-a5f5-f0ce3abc2c90",
@@ -160,12 +192,28 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "1066a731-35d7-4aea-9d54-0725b34e69be",
+  "topic_id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
+  "title": "Nerve impulses and synaptic transmission — Key Terms & Definitions",
+  "description": "Recall cards for Nerve impulses and synaptic transmission, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:48.360755+00",
+  "updated_at": "2026-11-05 09:45:48.360755+00"
+ },
+ {
   "id": "10f2b7d3-5228-4d2a-9aea-7f282cff2c6b",
   "topic_id": "50490955-308d-4170-b70a-697d18aaec9f",
   "title": "Key terms: forces-motion",
   "description": "Extra recall for the Cambridge IGCSE physics topic.",
   "created_at": "2026-10-13 14:08:56.63165+00",
   "updated_at": "2026-10-13 14:08:56.63165+00"
+ },
+ {
+  "id": "11f568a5-a7a9-4cc8-9993-a60bb8c9f4ae",
+  "topic_id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
+  "title": "Allele frequencies in populations — Key Terms & Definitions",
+  "description": "Recall cards for Allele frequencies in populations, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:44.719903+00",
+  "updated_at": "2026-11-05 09:45:44.719903+00"
  },
  {
   "id": "121fc2a9-a3f2-4c3e-b9f5-023ec515f3d4",
@@ -264,6 +312,14 @@
   "updated_at": "2026-10-13 13:42:54.410489+00"
  },
  {
+  "id": "1c0858e1-3679-4409-b5c2-dcdd430af4ad",
+  "topic_id": "0b809531-c8fc-41ee-bed7-62407acb52c4",
+  "title": "Species and taxonomy — Key Terms & Definitions",
+  "description": "Recall cards for Species and taxonomy, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:18.764652+00",
+  "updated_at": "2026-11-05 09:45:18.764652+00"
+ },
+ {
   "id": "1cce5929-18d9-4949-a25e-bd61766e7016",
   "topic_id": "cd2ded77-54dc-4b5f-8f4f-a066f9b40184",
   "title": "Further Algebra",
@@ -318,6 +374,14 @@
   "description": "Rapid-recall cards for Proof.",
   "created_at": "2026-10-19 09:39:56.147114+00",
   "updated_at": "2026-10-19 09:39:56.147114+00"
+ },
+ {
+  "id": "1fdce502-7d3b-43f7-9dfe-53ab84ce3cd8",
+  "topic_id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
+  "title": "Transport into and out of cells — Key Terms & Definitions",
+  "description": "Recall cards for Transport into and out of cells, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:11.239911+00",
+  "updated_at": "2026-11-05 09:45:11.239911+00"
  },
  {
   "id": "201c389b-db44-4298-81ab-e113ff586232",
@@ -376,12 +440,28 @@
   "updated_at": "2026-09-30 17:20:50.23248+00"
  },
  {
+  "id": "2a8e2621-3d6b-47b0-8d6f-701f433a9115",
+  "topic_id": "0a09dfe9-f07b-4b8d-a8ef-643ef9f0dec2",
+  "title": "Energy transfer through ecosystems — Key Terms & Definitions",
+  "description": "Recall cards for Energy transfer through ecosystems, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:40.9314+00",
+  "updated_at": "2026-11-05 09:45:40.9314+00"
+ },
+ {
   "id": "2c8a8a60-992b-4d17-8049-f491dcfe6f9b",
   "topic_id": "3e7d3c8d-2331-4ccd-8550-9a2ebc146eae",
   "title": "Kinematics — Key Terms & Definitions",
   "description": "Recall cards for Kinematics, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:06:19.299756+00",
   "updated_at": "2026-11-03 13:06:19.299756+00"
+ },
+ {
+  "id": "2dbf9f9d-a888-4f8d-a0a4-8abdb55bd207",
+  "topic_id": "4264b66e-f116-4c8b-919c-0b3958ec41fc",
+  "title": "Biochemical reactions in cells are controlled by — Key Terms & Definitions",
+  "description": "Recall cards for Biochemical reactions in cells are controlled by, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:11.239911+00",
+  "updated_at": "2026-11-05 09:45:11.239911+00"
  },
  {
   "id": "2ddc404d-e94b-46ae-a883-586e7d1126d6",
@@ -398,6 +478,14 @@
   "description": "Rapid-recall cards for Narrative Writing.",
   "created_at": "2026-10-19 10:17:40.897405+00",
   "updated_at": "2026-10-19 10:17:40.897405+00"
+ },
+ {
+  "id": "2f43a091-21fd-425b-9dee-ead9f6ff4d09",
+  "topic_id": "4d98301c-df5b-4e73-a9d9-44d458467d94",
+  "title": "The role of aphids in spreading plant viruses — Key Terms & Definitions",
+  "description": "Recall cards for The role of aphids in spreading plant viruses, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:33.171007+00",
+  "updated_at": "2026-11-05 09:45:33.171007+00"
  },
  {
   "id": "30799548-97b7-402e-8708-b97224bd438f",
@@ -544,6 +632,14 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "45807770-3547-46da-931c-e2791e5657de",
+  "topic_id": "479737f1-8be4-459f-ab6a-dc0fff5f0786",
+  "title": "Biodiversity within a community — Key Terms & Definitions",
+  "description": "Recall cards for Biodiversity within a community, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:20.636272+00",
+  "updated_at": "2026-11-05 09:45:20.636272+00"
+ },
+ {
   "id": "45b4d5b2-e0cd-4b82-888e-1589fb3193f9",
   "topic_id": "51150c0c-c3dd-4edd-b870-5eba0ce9ffd0",
   "title": "Permutations and Combinations",
@@ -656,6 +752,14 @@
   "updated_at": "2026-09-30 17:20:50.23248+00"
  },
  {
+  "id": "4e6ce75b-d3ce-458b-b5fe-5e5f867bebb5",
+  "topic_id": "40c45da5-d7b0-40e0-9174-2ae13931fc75",
+  "title": "The circulation of blood and the structure of the — Key Terms & Definitions",
+  "description": "Recall cards for The circulation of blood and the structure of the, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:29.391993+00",
+  "updated_at": "2026-11-05 09:45:29.391993+00"
+ },
+ {
   "id": "4f973854-1af0-40b2-9dfb-3bedc8f864fb",
   "topic_id": "2232b534-eded-4d6f-8ca5-54ad3a4a7ba4",
   "title": "Simulation, Sensors and Real Data",
@@ -760,6 +864,14 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "5ae76d27-b814-4b5d-af8b-cec617a8b039",
+  "topic_id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "title": "Regulation of transcription and translation — Key Terms & Definitions",
+  "description": "Recall cards for Regulation of transcription and translation, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:55.715395+00",
+  "updated_at": "2026-11-05 09:45:55.715395+00"
+ },
+ {
   "id": "5c7002f9-daef-436a-8030-1a1460e9f83e",
   "topic_id": "71c9573e-0ab6-40e9-89c7-9f5a68410548",
   "title": "Number — Arithmetic and Place Value",
@@ -774,6 +886,14 @@
   "description": "Recall cards for Magnetic Fields, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:58:46.498286+00",
   "updated_at": "2026-11-03 14:00:59.836097+00"
+ },
+ {
+  "id": "5db1369f-c506-41d8-b345-37b312e1e8c2",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "title": "Recombinant DNA technology — Key Terms & Definitions",
+  "description": "Recall cards for Recombinant DNA technology, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:57.450793+00",
+  "updated_at": "2026-11-05 09:45:57.450793+00"
  },
  {
   "id": "5df336d4-7652-425c-bf34-fc170da04975",
@@ -792,12 +912,28 @@
   "updated_at": "2026-10-13 13:47:24.513655+00"
  },
  {
+  "id": "5e43dd69-7c67-49c9-b667-2bea97511dd0",
+  "topic_id": "2bf4a3e3-8648-451c-84cb-5fd228e26c5d",
+  "title": "Mass transport systems in plants — Key Terms & Definitions",
+  "description": "Recall cards for Mass transport systems in plants, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:31.369308+00",
+  "updated_at": "2026-11-05 09:45:31.369308+00"
+ },
+ {
   "id": "5e95cbe5-6d66-44d3-9362-065e74d2c067",
   "topic_id": "958b2c29-3f0b-4852-b000-5b9d3b457708",
   "title": "Acids, Bases and Salts — Key Terms & Definitions",
   "description": "Recall cards for Acids, Bases and Salts, each tagged with the specification statement it covers.",
   "created_at": "2026-11-01 05:45:35.147427+00",
   "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
+  "id": "5f268d1f-e049-423e-96ca-03c51e2ff9e0",
+  "topic_id": "91b7a610-f198-410e-b388-1104f58715e4",
+  "title": "Dna, genes and chromosomes — Key Terms & Definitions",
+  "description": "Recall cards for Dna, genes and chromosomes, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:15.079736+00",
+  "updated_at": "2026-11-05 09:45:15.079736+00"
  },
  {
   "id": "5fd15743-3f57-478a-be06-d0a46e46054e",
@@ -960,6 +1096,14 @@
   "updated_at": "2026-10-24 10:15:45.939646+00"
  },
  {
+  "id": "67fe9222-2443-4812-8ddf-9b1ed991e6a0",
+  "topic_id": "9be38f1a-66b2-463d-9bcb-9b06dfa9ab76",
+  "title": "Mutation and cancer — Key Terms & Definitions",
+  "description": "Recall cards for Mutation and cancer, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:34.881171+00",
+  "updated_at": "2026-11-05 09:45:34.881171+00"
+ },
+ {
   "id": "694e998d-5ed0-45a2-894e-409f31f3f88b",
   "topic_id": "682bb9d1-316c-46cd-8392-4ab87682a2ed",
   "title": "Plant Nutrition — Key Terms & Definitions",
@@ -974,6 +1118,14 @@
   "description": "Recall cards for Simple Harmonic Motion, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:58:46.498286+00",
   "updated_at": "2026-11-03 13:58:46.498286+00"
+ },
+ {
+  "id": "6a7b4b18-4a11-409f-9e92-e7e098903d00",
+  "topic_id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "title": "Nutrient cycles — Key Terms & Definitions",
+  "description": "Recall cards for Nutrient cycles, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:40.9314+00",
+  "updated_at": "2026-11-05 09:45:40.9314+00"
  },
  {
   "id": "6c18fc79-2692-487c-bc28-08ef07a53023",
@@ -1126,6 +1278,14 @@
   "description": "Key terms and facts from the Programming Paradigms and Low-Level study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "7bb517c2-34d5-4ad9-a9e2-bea6f0d6d6c4",
+  "topic_id": "553d3a83-1ae6-4883-9181-842eba00e658",
+  "title": "Evolution may lead to speciation — Key Terms & Definitions",
+  "description": "Recall cards for Evolution may lead to speciation, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:44.719903+00",
+  "updated_at": "2026-11-05 09:45:44.719903+00"
  },
  {
   "id": "7cdce12f-9251-4c35-8d9a-21d31363100c",
@@ -1416,6 +1576,14 @@
   "updated_at": "2026-10-19 09:56:24.235503+00"
  },
  {
+  "id": "92e45f96-594d-43d3-89a9-4f6e01d1a54a",
+  "topic_id": "790b7ddb-9e91-4c0f-aa5a-d4bf692e9d0b",
+  "title": "Skeletal muscles as effectors — Key Terms & Definitions",
+  "description": "Recall cards for Skeletal muscles as effectors, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:50.185943+00",
+  "updated_at": "2026-11-05 09:45:50.185943+00"
+ },
+ {
   "id": "935e16f9-12bc-4985-b236-806d79eec3ac",
   "topic_id": "34cac24b-22ca-439b-a12c-599dfbf6e832",
   "title": "Reading for Main Ideas and Detail — Key Terms & Definitions",
@@ -1488,12 +1656,28 @@
   "updated_at": "2026-09-30 17:20:49.128336+00"
  },
  {
+  "id": "9c6efa79-24ec-4d37-bf1d-51d03d9a6f89",
+  "topic_id": "23861578-dacc-4654-992b-b7ae20456cf5",
+  "title": "Receptors — Key Terms & Definitions",
+  "description": "Recall cards for Receptors, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:48.360755+00",
+  "updated_at": "2026-11-05 09:45:48.360755+00"
+ },
+ {
   "id": "9c8b34a2-164c-4087-95ef-8d46d14521cf",
   "topic_id": "52c399a1-e52c-446a-a7e4-31be0ca35a87",
   "title": "Kinetics — Key Terms & Definitions",
   "description": "Rapid-recall cards for Kinetics.",
   "created_at": "2026-10-19 10:05:40.927242+00",
   "updated_at": "2026-10-19 10:05:40.927242+00"
+ },
+ {
+  "id": "9c8f0f79-6819-4759-a84f-0f7b84f63742",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "title": "Respiration — Key Terms & Definitions",
+  "description": "Recall cards for Respiration, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:38.38613+00",
+  "updated_at": "2026-11-05 09:45:38.38613+00"
  },
  {
   "id": "9d2a09c9-8644-444f-9a26-6d7e060f8fbe",
@@ -1526,6 +1710,14 @@
   "description": "Rapid-recall cards for The Periodic Table.",
   "created_at": "2026-10-24 10:39:55.869198+00",
   "updated_at": "2026-10-24 10:39:55.869198+00"
+ },
+ {
+  "id": "9f968bd1-9bcf-44e0-90e9-bb2ffc59433e",
+  "topic_id": "128ec2c3-400d-41b5-b087-6b6f0da0b13f",
+  "title": "Living organisms vary — Key Terms & Definitions",
+  "description": "Recall cards for Living organisms vary, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:15.079736+00",
+  "updated_at": "2026-11-05 09:45:15.079736+00"
  },
  {
   "id": "9fd4e926-d36c-47fe-8282-17d6596f9671",
@@ -1574,6 +1766,14 @@
   "description": "Key terms and facts from the Trigonometry — Sine and Cosine Rules study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "a5c22302-312e-4559-bb22-02a34ff3dd32",
+  "topic_id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
+  "title": "The defensive functions of mammalian blood — Key Terms & Definitions",
+  "description": "Recall cards for The defensive functions of mammalian blood, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:26.890889+00",
+  "updated_at": "2026-11-05 09:45:26.890889+00"
  },
  {
   "id": "a7521be7-2d7a-4cd0-bf07-34cc92e2e107",
@@ -1630,6 +1830,14 @@
   "description": "Recall the force laws, Lenz's law and rectification.",
   "created_at": "2026-10-13 13:51:16.271712+00",
   "updated_at": "2026-10-13 13:51:16.271712+00"
+ },
+ {
+  "id": "a8a961a3-3b3c-49c6-b642-f8f67b52626b",
+  "topic_id": "0451d33f-4956-43d3-9c16-4ecc7cfadf26",
+  "title": "HIV as an example of a human disease caused by a — Key Terms & Definitions",
+  "description": "Recall cards for HIV as an example of a human disease caused by a, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:26.890889+00",
+  "updated_at": "2026-11-05 09:45:26.890889+00"
  },
  {
   "id": "a99409f3-8994-4b81-b821-ac472ee597b3",
@@ -1696,6 +1904,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "b21f961d-8dd8-466a-b957-1d7bf438d74a",
+  "topic_id": "7d013904-2f28-4800-8c2c-7a23885a56bb",
+  "title": "Homeostasis and negative feedback — Key Terms & Definitions",
+  "description": "Recall cards for Homeostasis and negative feedback, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:51.999377+00",
+  "updated_at": "2026-11-05 09:45:51.999377+00"
+ },
+ {
   "id": "b25a7b6b-9aed-4557-a1b0-d43523363445",
   "topic_id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
   "title": "Probability Distributions — Key Terms & Definitions",
@@ -1726,6 +1942,14 @@
   "description": "Recall cards for Electric Fields, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:58:46.498286+00",
   "updated_at": "2026-11-03 13:58:46.498286+00"
+ },
+ {
+  "id": "b3d92e8f-f2f2-437f-a673-1dd6b62d6f5f",
+  "topic_id": "b5050701-df30-41b1-85b4-c077336ec527",
+  "title": "Heart disease may be associated with specific risk — Key Terms & Definitions",
+  "description": "Recall cards for Heart disease may be associated with specific risk, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:31.369308+00",
+  "updated_at": "2026-11-05 09:45:31.369308+00"
  },
  {
   "id": "b41bc26b-0fe3-4e91-bd86-5d2caff40c5c",
@@ -1816,12 +2040,28 @@
   "updated_at": "2026-10-13 13:40:26.838311+00"
  },
  {
+  "id": "bafc6ced-4262-4ecb-8d47-3c15ff0f4f3e",
+  "topic_id": "61c35ae8-cf16-43b2-b89a-cd6b7aaa0b43",
+  "title": "Cells and cell structure — Key Terms & Definitions",
+  "description": "Recall cards for Cells and cell structure, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:09.125355+00",
+  "updated_at": "2026-11-05 09:45:09.125355+00"
+ },
+ {
   "id": "bb3238c1-81b4-4781-8a78-d32a39be7103",
   "topic_id": "628446d9-f59a-4542-a298-a0cd8234fc25",
   "title": "Hypothesis Testing",
   "description": "Key terms and facts from the Hypothesis Testing study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "bc4c5792-6fad-42fe-8877-5af4c0abe675",
+  "topic_id": "2c6782fc-8284-439b-add7-aebcf11086dd",
+  "title": "Control of heart rate — Key Terms & Definitions",
+  "description": "Recall cards for Control of heart rate, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:55.715395+00",
+  "updated_at": "2026-11-05 09:45:55.715395+00"
  },
  {
   "id": "bc5d7ac6-eec3-44fd-857f-c8c64ff858d5",
@@ -1846,6 +2086,14 @@
   "description": "Rapid-recall cards for Alkenes.",
   "created_at": "2026-10-19 09:56:24.235503+00",
   "updated_at": "2026-10-19 09:56:24.235503+00"
+ },
+ {
+  "id": "bf8f1e76-43f7-4335-9789-5fce8637381e",
+  "topic_id": "83a2753e-0ad2-4296-8a33-ea2e0b85037f",
+  "title": "Genetic diversity may arise by meiosis — Key Terms & Definitions",
+  "description": "Recall cards for Genetic diversity may arise by meiosis, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:18.764652+00",
+  "updated_at": "2026-11-05 09:45:18.764652+00"
  },
  {
   "id": "bfaef3bc-ca3d-42c2-b48a-b0c5f94bd6b3",
@@ -1952,12 +2200,28 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "c7900ca8-ba93-4f86-a76a-1b9c77a11997",
+  "topic_id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "title": "The effect of biotic and abiotic factors on — Key Terms & Definitions",
+  "description": "Recall cards for The effect of biotic and abiotic factors on, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:36.715185+00",
+  "updated_at": "2026-11-05 09:45:36.715185+00"
+ },
+ {
   "id": "c7a6f00b-0e6b-411a-8381-23a6e8800361",
   "topic_id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
   "title": "Differentiation — Key Terms & Definitions",
   "description": "Recall cards for Differentiation, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 10:30:17.87828+00",
   "updated_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
+  "id": "c83095ec-f103-48a5-b525-0da0bd7e2b1f",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "title": "Hormones and the control of blood glucose — Key Terms & Definitions",
+  "description": "Recall cards for Hormones and the control of blood glucose, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:53.824024+00",
+  "updated_at": "2026-11-05 09:45:53.824024+00"
  },
  {
   "id": "c848f5e9-9cf7-4e63-9183-7766b0fc0cd9",
@@ -1968,12 +2232,28 @@
   "updated_at": "2026-11-03 13:49:05.741909+00"
  },
  {
+  "id": "c90fc517-7a9b-4de4-b618-e11d0614e725",
+  "topic_id": "bb2b9146-d21a-494c-921c-4a558e57186a",
+  "title": "Control systems involve stimulus and response — Key Terms & Definitions",
+  "description": "Recall cards for Control systems involve stimulus and response, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:46.557099+00",
+  "updated_at": "2026-11-05 09:45:46.557099+00"
+ },
+ {
   "id": "c9d47fa8-2b86-4fdb-8d3c-be016881473c",
   "topic_id": "ddcbaa2e-8b99-469a-8d20-dcc2a29bff43",
   "title": "Bioenergetics — Key Terms & Definitions",
   "description": "Recall cards for Bioenergetics, each tagged with the specification statement it covers.",
   "created_at": "2026-10-30 20:39:42.134737+00",
   "updated_at": "2026-10-30 20:39:42.134737+00"
+ },
+ {
+  "id": "ca594381-34b3-40ea-98d7-fc27a588d6d6",
+  "topic_id": "4f83f419-29d8-409a-8e9e-5e319cee5272",
+  "title": "Protein synthesis — Key Terms & Definitions",
+  "description": "Recall cards for Protein synthesis, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:17.024913+00",
+  "updated_at": "2026-11-05 09:45:17.024913+00"
  },
  {
   "id": "cbc83401-d3bd-4d7e-a71d-ea5a5192b72f",
@@ -2040,6 +2320,14 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "d074747c-17a7-4364-ac94-9157ded15a1b",
+  "topic_id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
+  "title": "Cells divide by binary fission and mitosis — Key Terms & Definitions",
+  "description": "Recall cards for Cells divide by binary fission and mitosis, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:34.881171+00",
+  "updated_at": "2026-11-05 09:45:34.881171+00"
+ },
+ {
   "id": "d07f3437-4abc-43a2-aa64-5fb7c1ebaa84",
   "topic_id": "bb600e06-32eb-473e-ac3e-6e1bd64cb01e",
   "title": "Key terms: pressure-density",
@@ -2104,6 +2392,14 @@
   "updated_at": "2026-11-03 13:49:05.741909+00"
  },
  {
+  "id": "d967e4d0-9f86-4014-bcaf-224d8b69d907",
+  "topic_id": "74f4f6be-2e9e-4bcc-b3c9-c9a2b50f0a8e",
+  "title": "Inheritance — Key Terms & Definitions",
+  "description": "Recall cards for Inheritance, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:42.862995+00",
+  "updated_at": "2026-11-05 09:45:42.862995+00"
+ },
+ {
   "id": "d9c4bcf6-d8ca-4e51-88c9-aec0e36b36a1",
   "topic_id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
   "title": "Materials: Deformation and Stored Energy — Key Terms",
@@ -2150,6 +2446,14 @@
   "description": "Recall moments, couples and the conditions for equilibrium.",
   "created_at": "2026-10-13 13:42:52.459554+00",
   "updated_at": "2026-10-13 13:42:52.459554+00"
+ },
+ {
+  "id": "de42fe4b-4a3a-441b-9005-ae34caa665cd",
+  "topic_id": "72b40675-c9b6-4b33-9a42-3a5e4d7bf623",
+  "title": "Gas exchange and the transport of oxygen in living — Key Terms & Definitions",
+  "description": "Recall cards for Gas exchange and the transport of oxygen in living, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:13.2211+00",
+  "updated_at": "2026-11-05 09:45:13.2211+00"
  },
  {
   "id": "df079636-eed6-4be8-8672-71547e03da2c",
@@ -2392,6 +2696,14 @@
   "updated_at": "2026-10-13 13:42:55.802533+00"
  },
  {
+  "id": "fb37aebf-811e-4d0a-9d32-388554f9b4cf",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "title": "Biological molecules — Key Terms & Definitions",
+  "description": "Recall cards for Biological molecules, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:09.125355+00",
+  "updated_at": "2026-11-05 09:45:09.125355+00"
+ },
+ {
   "id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
   "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
   "title": "Nuclear Physics — Key Terms & Definitions",
@@ -2422,6 +2734,14 @@
   "description": "Rapid-recall cards for Mechanics (M1).",
   "created_at": "2026-10-19 09:39:56.147114+00",
   "updated_at": "2026-10-19 09:39:56.147114+00"
+ },
+ {
+  "id": "fe68ba1a-384f-42ab-b8d3-ae8152cfb366",
+  "topic_id": "ae86ceed-dc49-49d4-b0dd-681ab27d5232",
+  "title": "Cholera — Key Terms & Definitions",
+  "description": "Recall cards for Cholera, drawn from this topic's notes.",
+  "created_at": "2026-11-05 09:45:24.426684+00",
+  "updated_at": "2026-11-05 09:45:24.426684+00"
  },
  {
   "id": "febad72c-d90e-4c7c-9c36-21a833405f25",
