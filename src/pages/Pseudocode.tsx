@@ -19,9 +19,9 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { AlertTriangle, CheckCircle2, FileText, Keyboard, Play, Plus, RotateCcw, Terminal, Trash2, Variable, FlaskConical, MessageSquareWarning, TriangleAlert, Wand2, Wrench } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Copy, FileText, Keyboard, Link2, Play, Plus, RotateCcw, Terminal, Trash2, Variable, FlaskConical, MessageSquareWarning, TriangleAlert, Wand2, Wrench } from "lucide-react";
 import {
   LEVELS,
   LEVEL_INFO,
@@ -33,6 +33,8 @@ import {
   type RunResult,
   type Sample,
 } from "@/lib/pseudocode";
+import { decodeProgram, encodeProgram } from "@/lib/pseudocode/share";
+import { useToast } from "@/hooks/useToast";
 
 /** One line of the syntax reference, tagged with the level that introduces it. */
 interface ReferenceRow {
@@ -93,11 +95,70 @@ export default function Pseudocode() {
   const [showFix, setShowFix] = useState(false);
   const [fileName, setFileName] = useState("");
   const [fileBody, setFileBody] = useState("");
+  const { toast } = useToast();
+  const [searchParams] = useSearchParams();
 
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
 
   const sample: Sample | undefined = samples.find((s) => s.id === sampleId);
+
+  // A shared link (`/pseudocode?p=…`) carries the program, its level and its
+  // inputs, which is how a teacher hands out an exercise and how a student asks
+  // for help without pasting 30 lines into a chat. Read once on mount: after the
+  // first edit the URL is already out of date, and re-reading it would fight the
+  // typing.
+  useEffect(() => {
+    const shared = decodeProgram(searchParams.get("p"));
+    if (!shared) return;
+    setLevel(shared.level);
+    setSampleId("");
+    setSource(shared.source);
+    setInputsText(shared.inputs.join("\n"));
+    setResult(null);
+    // Mount only on purpose — the payload is initial state, not a binding.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const copyLink = useCallback(async () => {
+    const encoded = encodeProgram({
+      level,
+      source,
+      inputs: inputsText.split("\n").map((line) => line.trim()).filter(Boolean),
+    });
+    if (!encoded) {
+      toast({
+        title: "Nothing to share yet",
+        description: source.trim()
+          ? "That program is too long for a link — try a shorter one."
+          : "Write a program first, then copy a link to it.",
+        variant: "destructive",
+      });
+      return;
+    }
+    const url = `${window.location.origin}/pseudocode?p=${encoded}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({
+        title: "Link copied",
+        description: "It opens the lab with this program, its level and its inputs.",
+      });
+    } catch {
+      // A refused clipboard still has to be usable: show the link itself.
+      toast({ title: "Copy this link", description: url });
+    }
+  }, [inputsText, level, source, toast]);
+
+  const copyOutput = useCallback(async () => {
+    if (!result || result.output.length === 0) return;
+    const text = result.output.join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast({ title: "Output copied", description: `${result.output.length} line(s).` });
+    } catch {
+      toast({ title: "Could not copy", description: "Select the output and copy it by hand.", variant: "destructive" });
+    }
+  }, [result, toast]);
 
   const loadSample = useCallback((next: Sample) => {
     setSampleId(next.id);
@@ -298,6 +359,15 @@ export default function Pseudocode() {
                     variant="outline"
                     size="sm"
                     className="gap-1.5"
+                    onClick={copyLink}
+                    title="Copy a link that opens the lab with this program"
+                  >
+                    <Link2 className="h-3.5 w-3.5" /> Share
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5"
                     onClick={() => setSource((current) => formatPseudocode(current))}
                     title="Reindent the program without changing what it does"
                   >
@@ -472,6 +542,20 @@ export default function Pseudocode() {
                               </button>
                             </div>
                           )}
+                        </div>
+                      )}
+
+                      {result.output.length > 0 && (
+                        <div className="flex justify-end">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            className="h-7 gap-1 px-2 text-xs"
+                            onClick={copyOutput}
+                          >
+                            <Copy className="h-3 w-3" /> Copy output
+                          </Button>
                         </div>
                       )}
 

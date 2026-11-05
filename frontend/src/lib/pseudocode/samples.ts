@@ -230,6 +230,98 @@ ENDWHILE
 CLOSEFILE "squares.txt"
 `,
   },
+  {
+    id: "igcse-validation-loop",
+    level: "igcse",
+    title: "Validate input with REPEAT",
+    blurb: "A post-condition loop that will not accept a bad value — the standard 0478 input-validation answer.",
+    inputs: ["150", "-3", "72"],
+    code: `// Keep asking until the mark is a whole number from 0 to 100.
+DECLARE mark : INTEGER
+DECLARE valid : BOOLEAN
+
+valid <- FALSE
+REPEAT
+    OUTPUT "Enter a mark from 0 to 100"
+    INPUT mark
+    IF mark >= 0 AND mark <= 100 THEN
+        valid <- TRUE
+    ELSE
+        OUTPUT "That is not a mark in range - try again"
+    ENDIF
+UNTIL valid
+
+OUTPUT "Accepted mark: ", mark
+// REPEAT is the right loop here: the question must be asked at least once.
+`,
+  },
+  {
+    id: "igcse-string-handling",
+    level: "igcse",
+    title: "Initials from a name",
+    blurb: "LENGTH, LEFT, MID and UCASE over one string, plus a check before using them.",
+    inputs: ["Amara Okonkwo"],
+    code: `// Read a full name and report on it with the string functions.
+DECLARE fullName : STRING
+DECLARE firstInitial : STRING
+DECLARE surname : STRING
+
+OUTPUT "Enter your full name"
+INPUT fullName
+
+firstInitial <- UCASE(LEFT(fullName, 1))
+
+// Everything after the space is the surname. Find the space first.
+DECLARE i : INTEGER
+DECLARE spaceAt : INTEGER
+spaceAt <- 0
+FOR i <- 1 TO LENGTH(fullName)
+    IF MID(fullName, i, 1) = " " THEN
+        spaceAt <- i
+    ENDIF
+NEXT i
+
+IF spaceAt = 0 THEN
+    OUTPUT "Please give a first name and a surname"
+ELSE
+    surname <- MID(fullName, spaceAt + 1, LENGTH(fullName) - spaceAt)
+    OUTPUT "Initial: ", firstInitial
+    OUTPUT "Surname: ", surname
+    OUTPUT "Shouted: ", UCASE(surname)
+ENDIF
+`,
+  },
+  {
+    id: "as-grid-totals",
+    level: "as",
+    title: "Two-dimensional array totals",
+    blurb: "A [1:3, 1:3] grid, nested loops and a per-row total — the 9618 array-of-arrays question.",
+    code: `// Build a 3 by 3 grid, then total it row by row.
+DECLARE grid : ARRAY[1:3, 1:3] OF INTEGER
+DECLARE row : INTEGER
+DECLARE column : INTEGER
+DECLARE rowTotal : INTEGER
+DECLARE total : INTEGER
+
+FOR row <- 1 TO 3
+    FOR column <- 1 TO 3
+        grid[row, column] <- row * 10 + column
+    NEXT column
+NEXT row
+
+total <- 0
+FOR row <- 1 TO 3
+    rowTotal <- 0
+    FOR column <- 1 TO 3
+        rowTotal <- rowTotal + grid[row, column]
+    NEXT column
+    OUTPUT "Row ", row, " totals ", rowTotal
+    total <- total + rowTotal
+NEXT row
+
+OUTPUT "Grid total: ", total
+`,
+  },
 ];
 
 /** The samples for a level, in the order the page lists them. */

@@ -285,18 +285,33 @@ async function s3Put({ endpoint, bucket, region, keyId, secret, prefix }, name, 
 
   for (const table of tables) {
     try {
-      const rows = [];
-      for (let offset = 0; ; offset += PAGE) {
-        // Paged: study_materials carries multi-MB note bodies, so one unbounded
-        // response is a real timeout risk.
-        const page = await sql(
-          token,
-          ref,
-          `select coalesce(json_agg(t), '[]'::json) from (select * from public."${table}" limit ${PAGE} offset ${offset}) t`,
-        );
-        const batch = Array.isArray(page) ? page[0].coalesce : [];
-        rows.push(...batch);
-        if (batch.length < PAGE) break;
+      // A single ECONNRESET while reading one table used to void the whole
+      // backup: on 2026-11-05 `admin_audit_log` reset the socket, the run wrote
+      // a 26,780-row bundle against a 67,129-row database and correctly refused
+      // to upload it. A read is safe to repeat, so each table now gets three
+      // attempts before it is allowed to fail the run.
+      let rows = [];
+      for (let attempt = 1; ; attempt += 1) {
+        try {
+          rows = [];
+          for (let offset = 0; ; offset += PAGE) {
+            // Paged: study_materials carries multi-MB note bodies, so one
+            // unbounded response is a real timeout risk.
+            const page = await sql(
+              token,
+              ref,
+              `select coalesce(json_agg(t), '[]'::json) from (select * from public."${table}" limit ${PAGE} offset ${offset}) t`,
+            );
+            const batch = Array.isArray(page) ? page[0].coalesce : [];
+            rows.push(...batch);
+            if (batch.length < PAGE) break;
+          }
+          break;
+        } catch (retryError) {
+          if (attempt >= 3) throw retryError;
+          console.warn(`  retry ${attempt}/2 ${table}: ${retryError.message}`);
+          await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+        }
       }
       const json = JSON.stringify(rows);
       data[table] = rows;
