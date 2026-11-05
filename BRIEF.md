@@ -1,52 +1,47 @@
-# Clutch Marks: brief
+# Clutch Marks — UI/UX overhaul: brief
 
-**What it is:** A Cambridge IGCSE / AS / A2 revision platform covering six subjects — Maths (0580/9709), Physics (0625/9702), Chemistry (0620), Biology (0610), Computer Science (0478/9618) and English (Cambridge 0500 First Language, OxfordAQA 9280 ESL).
-**For:** Students revising for board exams. The first thing a visitor should do is pick their subject levels and start studying — sign up (free preview) rather than read a brochure.
-**Success in month one:** fewer broken routes, a site that is usable one-handed on a phone, no security holes of the class the last audit found, and every subject's study materials complete rather than partially seeded.
+**What it is:** A premium, bespoke UI/UX overhaul of the existing Clutch Marks revision platform (no rebuild, no route changes, no gate changes), inspired by the northscale-studio reference.
+**For:** Cambridge IGCSE/AS/A2 + OxfordAQA students revising for board exams; first thing they do is pick subject levels and start studying.
+**Success in month one:** the site no longer reads as generic AI output; public pages + student app share one coherent design language; all 597 study routes, paid gates, and admin tooling still work; two local versions exist for side-by-side review with zero pushes.
 
-## Scope (v1 of this work)
+## Scope (v1)
 
-This is an existing, live product. The work is polish and repair, not a rebuild.
-
-- **Pages:** the existing route map stands — public pages (`/`, `/auth`, `/pricing`, `/pseudocode`, `/past-papers`, notes library, lesson pages, `/downloads`, legal), the student app (`/dashboard`, `/quizzes`, `/flashcards`, `/ai-marker`, `/homework`, `/leaderboard`, `/heatmap`, `/exam-plan`, `/settings`, `/announcements`, `/feedback`) and 24 `/admin/*` pages. 597 study routes are prerendered. No new sitemap is invented.
-- **Features in scope:**
-  - Bug hunt across the site, with fixes and a regression check for each.
-  - Phone experience: 360 px and up, thumb-reachable controls, no horizontal overflow, tap targets and legibility.
-  - Security hardening, continuing the audit trail in `SECURITY-REVIEW.md`.
-  - SEO: metadata, sitemap/ROUTE_META consistency, structured data, shareable previews.
-  - More fun and creative: interaction and delight inside the study loop, not a repaint.
-  - Cambridge CS pseudocode lab: test and improve fidelity to the board's own pseudocode.
-  - Study materials completed for all six subjects.
-- **Not in v1:** new subjects, a redesign from scratch, new paid tiers, replacing the framework.
+- **Overhaul, not rebuild:** 37 pages in `src/pages/` keep their routes, data contracts, and paid/free gating (`hasPaid || isAdmin`, teacher scope, note/lesson free-preview rules). Visual language, hierarchy, type, spacing, and motion change; logic does not.
+- **Surfaces:** public (`/`, `/pricing`, `/past-papers`, notes library, lesson pages, `/downloads`, legal, `/pseudocode`), student app (`/dashboard`, `/quizzes`, `/flashcards`, `/ai-marker`, `/homework`, `/leaderboard`, `/heatmap`, `/exam-plan`, `/settings`, `/announcements`, `/feedback`, topic/quiz/paper/note screens), and 24 `/admin/*` pages keep working — admin stays dense and functional.
+- **Two local versions:** current build stays untouched and runnable; overhaul lives as a separate local variant for comparison. No push, no deploy, no production change without explicit go-ahead.
+- **Not in v1:** new subjects, new paid tiers, framework migration, content reseeding, hosting move.
 
 ## Design
 
-- Direction: the owner's existing Clutch Marks brand, refined. No repaint to Convio Design, no new palette.
-- Both themes as they already work today. WCAG 2.2 AA is the floor.
+- Direction: existing Clutch Marks brand (dark luxe, gold signature, Fraunces display + Inter body) refined with structure/pacing lessons from northscale-studio reference — borrow structure and pacing, never its content.
+- Both light/dark themes keep working. WCAG 2.2 AA floor. Hallmark look-and-feel lint applies: tokens in `:root` only, no invented metrics/testimonials, no template trim, transform/opacity motion only with reduced-motion fallback, 360px up with no horizontal overflow.
 
 ## Stack
 
-Existing, and deliberately unchanged — Convio's Website pipeline defaults to Astro + hand-built components, which does not apply to a shipping SPA:
+- Framework: React 18 + Vite 7 + TypeScript 5.8 — the app exists; a rewrite is out of scope.
+- Styling: Tailwind CSS 3.4 with existing tokens — refine, don't replace.
+- Components: shadcn/ui on Radix (49 primitives) — restyle via tokens/variants, no new library.
+- Routing: React Router 7 — route map and prerender step unchanged.
+- Backend: Supabase (Postgres, Auth, Storage, RLS) — live production data; SQL via Management API only.
+- Payments: Stripe Checkout + webhook — gates unchanged.
+- Hosting: Vercel (existing `vercel.json`) — local preview only for this work; no publish.
+- Tests: Vitest (`frontend/src/**/*.test.ts`) + `tsc` + `vite build` + route-health sweep.
 
-| Layer | What it is | Why kept |
-| --- | --- | --- |
-| Framework | React 18 + Vite 7 + TypeScript 5.8 | The app exists; a rewrite is out of scope |
-| Styling | Tailwind CSS 3.4 with tokens | Already the design system |
-| Components | shadcn/ui on Radix (49 primitives) | Already in use across pages |
-| Routing | React Router 7 | Existing route map and prerender step |
-| Backend | Supabase (Postgres, Auth, Storage, RLS) | Live production data and the whole security model |
-| Payments | Stripe Checkout + webhook | Live subscriptions |
-| Email | Resend | Welcome and digest mail |
-| AI | Gemini via the `ai-correction` edge function | The marker and question drafting |
-| Hosting | Vercel | Existing `vercel.json` with HSTS, COOP, CSP |
-| Tests | Vitest (`frontend/src/**/*.test.ts`) | Existing suite; add to it, do not replace it |
+## Content and integrations
 
-## Constraints and assumptions
+- Curriculum lives in live DB; no invented subjects, statements, or questions. Copy stays in the product's own nouns.
+- Integrations unchanged: Supabase Auth (incl. Google Id-token), Stripe, Resend, Gemini via `ai-correction`.
 
-- The live Supabase database is production. Schema changes go live first, then into a migration file, then into `supabase/base.sql` (regenerated and smoke-tested).
-- No Supabase CLI: SQL runs through the Management API.
-- Edge functions deploy through `.freebuff/redeploy-manage-accounts.cjs`.
-- `frontend/src/integrations/supabase/types.ts` is hand-maintained; schema changes must be reflected there or typecheck breaks.
-- Secrets stay out of chat, out of tracked files and out of the built bundle; a pre-commit gitleaks hook enforces that.
-- Assumption: no budget for new paid services; the existing Gemini, Stripe and Resend accounts are the ones to use.
-- Assumption: mobile work targets real phones first (360–430 px), tablets second.
+## Constraints and risks
+
+- Do not break: 597 study routes, `grade_quiz`/`check_practice_answer` throttles, note/lesson body gates (`lesson_bodies`/`note_bodies` return no row = lock, never "not found"), answer-key column revocation, AAL2 admin gates.
+- Live Supabase DB is production; schema changes (none planned) would go live → migration → `supabase/base.sql` + smoke test.
+- Secrets out of chat/files/bundle; pre-commit gitleaks hook stays on.
+- NorthScale reference is inspiration only; no copying of its copy, images, or brand.
+- Vercel deploys currently blocked for one author; this work is local-only anyway.
+
+## Assumptions (please check)
+
+- No budget for new paid services; existing Gemini/Stripe/Resend accounts stand.
+- Mobile first: 360–430px real phones, then desktop gutters (not wider text) at 1920px.
+- Two-version setup: e.g. `main` stays pristine + local worktree/branch for overhaul, each with its own dev/preview port; exact mechanism confirmed before scaffolding.
