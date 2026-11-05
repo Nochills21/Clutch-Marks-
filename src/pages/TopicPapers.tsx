@@ -52,6 +52,9 @@ interface TopicPaper {
   mark_scheme_url: string | null;
   source_url: string | null;
   topic_id: string | null;
+  /** The row's own qualification — a level can hold papers from two boards. */
+  subject_slug?: string | null;
+  level?: string | null;
 }
 
 export default function TopicPapers() {
@@ -364,16 +367,17 @@ export default function TopicPapers() {
             renderDetail={(paper) => {
               // The board's own page for this qualification — the only place a
               // paper is opened from now on.
-              const boardPage = officialPaperPage({
+              // The row's own subject-level wins; the page's is only a fallback.
+              // Mathematics AS holds Cambridge 9709 papers *and* Edexcel IAL ones,
+              // and forcing the page's values here sent every Edexcel paper to the
+              // Cambridge page — a link that opened the wrong qualification.
+              const linkable = {
                 ...paper,
-                subject_slug: subjectMeta.slug,
-                level: subjectLevel.level,
-              });
-              const access = boardPaperAccess({
-                ...paper,
-                subject_slug: subjectMeta.slug,
-                level: subjectLevel.level,
-              });
+                subject_slug: paper.subject_slug ?? subjectMeta.slug,
+                level: paper.level ?? subjectLevel.level,
+              };
+              const boardPage = officialPaperPage(linkable);
+              const access = boardPaperAccess(linkable);
               const accessNote = paperAccessNote(access);
               return (
                 <div className="space-y-3">
