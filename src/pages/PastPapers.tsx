@@ -24,6 +24,9 @@ import { Badge } from "@/components/ui/badge";
 import {
   archiveBoard,
   archivePaperGroup,
+  boardPaperAccess,
+  paperAccessNote,
+  paperLinkLabel,
   paperSortKey,
   officialPaperPage,
   sortSessions,
@@ -610,6 +613,11 @@ export default function PastPapers() {
               // paper is opened from now on.
               const boardPage = officialPaperPage(p);
               const boardName = archiveBoard(p);
+              // What the destination really offers: a paper, a sign-in, or a
+              // schools-only release. The card used to promise a download for all
+              // three, and only Cambridge keeps that promise.
+              const access = boardPaperAccess(p);
+              const accessNote = paperAccessNote(access);
               return (
               <Card key={p.id} className="hover:shadow-md transition-shadow group">
                 <CardHeader className="pb-2">
@@ -644,7 +652,7 @@ export default function PastPapers() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-xs text-muted-foreground">
-                    {paperLabel(p.paper_number)} · Free to read on the {boardName} site
+                    {paperLabel(p.paper_number)} · {accessNote ?? `Free to read on the ${boardName} site`}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -656,7 +664,7 @@ export default function PastPapers() {
                             rel="noopener noreferrer"
                             title={`Open ${p.title} on the board's own site`}
                           >
-                            Get the paper <ExternalLink className="h-3.5 w-3.5" />
+                            {paperLinkLabel(access)} <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         </Button>
                       )}

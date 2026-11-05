@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import {
+  boardPaperAccess,
+  officialPaperPage,
+  paperAccessNote,
+  paperLinkLabel,
+  type BoardLinkablePaper,
+} from "./pastPaperFiles";
+
+const cambridge = (subject: string, level: string): BoardLinkablePaper => ({
+  title: "Cambridge IGCSE Physics 0625 — Paper 1: Multiple Choice (0625/12)",
+  subject_slug: subject,
+  level,
+});
+
+const edexcel: BoardLinkablePaper = {
+  title: "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
+  subject_slug: "mathematics",
+  level: "AS",
+};
+
+const oxfordaqa: BoardLinkablePaper = {
+  title: "OxfordAQA International GCSE Biology 9201 — Paper 1",
+  subject_slug: "biology-oxfordaqa",
+  level: "IGCSE",
+  source_url: "https://www.oxfordaqa.com/qualification/international-gcse-biology-9201/",
+};
+
+describe("officialPaperPage", () => {
+  it("sends Cambridge rows to the qualification's past-papers page", () => {
+    expect(officialPaperPage(cambridge("physics", "OL"))).toBe(
+      "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
+    );
+  });
+
+  it("sends Edexcel rows to Pearson's past-paper search, not course materials", () => {
+    const page = officialPaperPage(edexcel);
+    expect(page).toContain("past-papers.html");
+    // The course-materials page renders no paper links at all (measured in a
+    // browser), so a card pointing there looked working and was not.
+    expect(page).not.toContain("coursematerials");
+    expect(page).toContain("Qualification-Subject=Mathematics%20(2018)");
+  });
+
+  it("keeps an official board URL as the fallback", () => {
+    expect(officialPaperPage(oxfordaqa)).toBe(
+      "https://www.oxfordaqa.com/qualification/international-gcse-biology-9201/",
+    );
+  });
+
+  it("never links a third-party mirror", () => {
+    const mirrored = { ...cambridge("history", "OL"), source_url: "https://pmt.physicsandmathstutor.com/download/x.pdf" };
+    // No board page for that combination and no official URL to fall back on, so
+    // the card is honest and has no outbound link instead of pointing at a mirror.
+    expect(officialPaperPage(mirrored)).toBeNull();
+  });
+});
+
+describe("paper access copy", () => {
+  it("promises a paper only where the board publishes one openly", () => {
+    expect(boardPaperAccess(cambridge("physics", "OL"))).toBe("open");
+    expect(paperLinkLabel("open")).toBe("Get the paper");
+    expect(paperAccessNote("open")).toBeNull();
+  });
+
+  it("says sign-in for Pearson and schools-only for OxfordAQA", () => {
+    expect(boardPaperAccess(edexcel)).toBe("sign-in");
+    expect(paperLinkLabel("sign-in")).toBe("Past papers on Pearson");
+    expect(paperAccessNote("sign-in")).toMatch(/sign in/i);
+
+    expect(boardPaperAccess(oxfordaqa)).toBe("schools");
+    expect(paperLinkLabel("schools")).toBe("Past papers on OxfordAQA");
+    expect(paperAccessNote("schools")).toMatch(/specimen/i);
+  });
+});

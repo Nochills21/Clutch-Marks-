@@ -265,14 +265,17 @@ const BOARD_PAPER_PAGES: Record<string, string> = {
   "chemistry/OL/cambridge": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/past-papers/",
   "english-first-language-cambridge/IGCSE/cambridge": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
   // Pearson Edexcel IAL — the qualification's course-materials page.
-  "mathematics/AS/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
-  "mathematics/A2/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
-  "physics/AS/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
-  "physics/A2/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
-  "biology/AS/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
-  "biology/A2/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
-  "chemistry/AS/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
-  "chemistry/A2/edexcel": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
+  // Pearson IAL — its past-paper **search**, not the course-materials page.
+  // Measured in a real browser: the course-materials page renders zero paper
+  // links, while this page is the library students actually download from.
+  "mathematics/AS/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Mathematics%20(2018)",
+  "mathematics/A2/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Mathematics%20(2018)",
+  "physics/AS/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Physics%20(2018)",
+  "physics/A2/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Physics%20(2018)",
+  "biology/AS/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Biology%20(2018)",
+  "biology/A2/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Biology%20(2018)",
+  "chemistry/AS/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Chemistry%20(2018)",
+  "chemistry/A2/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Chemistry%20(2018)",
   // OxfordAQA — the qualification page itself.
   "english-as-a-second-language-oxford/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
   // The five International GCSE qualifications. Each URL was opened and
@@ -323,6 +326,38 @@ export function officialPaperPage(paper: BoardLinkablePaper): string | null {
   const mapped = BOARD_PAPER_PAGES[key];
   if (mapped) return mapped;
   return isOfficialBoardUrl(paper.source_url) ? (paper.source_url as string) : null;
+}
+
+/**
+ * What a student actually gets at the destination.
+ *
+ * Only Cambridge publishes every paper openly. Pearson's papers sit behind its
+ * past-paper search — free, but recent sessions need a centre login — and
+ * OxfordAQA releases past papers to schools, with only specimen papers public.
+ * The archive's cards said "Get the paper" for all three, which promised a
+ * download those two boards do not give; the label and note now match reality.
+ */
+export type PaperAccess = "open" | "sign-in" | "schools";
+
+export function boardPaperAccess(paper: BoardLinkablePaper): PaperAccess {
+  const board = archiveBoard(paper);
+  if (board === "Cambridge International") return "open";
+  if (board === "Pearson Edexcel") return "sign-in";
+  return "schools";
+}
+
+/** A one-line expectation, or null when the paper opens with no account. */
+export function paperAccessNote(access: PaperAccess): string | null {
+  if (access === "open") return null;
+  if (access === "sign-in") return "Free for students — Pearson asks you to sign in for the most recent sittings";
+  return "OxfordAQA releases past papers to schools; its specimen papers are public";
+}
+
+/** Button text: a promise only where the board keeps it. */
+export function paperLinkLabel(access: PaperAccess): string {
+  if (access === "open") return "Get the paper";
+  if (access === "sign-in") return "Past papers on Pearson";
+  return "Past papers on OxfordAQA";
 }
 
 /** Human name for the exam board behind a source URL. */

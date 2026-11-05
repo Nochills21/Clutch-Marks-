@@ -28,7 +28,14 @@ import { topicHead } from "@/lib/topicSeo";
 import { Archive, ArrowRight, ExternalLink, Wand2, BookOpen, Play } from "lucide-react";
 import { PaperDesk } from "@/components/PaperDesk";
 import { MarkPaperDialog } from "@/components/MarkPaperDialog";
-import { archivePaperGroup, officialPaperPage, sortSessions } from "@/lib/pastPaperFiles";
+import {
+  archivePaperGroup,
+  boardPaperAccess,
+  officialPaperPage,
+  paperAccessNote,
+  paperLinkLabel,
+  sortSessions,
+} from "@/lib/pastPaperFiles";
 import { relatedTopicPapers } from "@/lib/topicPapers";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { SubjectGate } from "@/components/SubjectGate";
@@ -362,6 +369,12 @@ export default function TopicPapers() {
                 subject_slug: subjectMeta.slug,
                 level: subjectLevel.level,
               });
+              const access = boardPaperAccess({
+                ...paper,
+                subject_slug: subjectMeta.slug,
+                level: subjectLevel.level,
+              });
+              const accessNote = paperAccessNote(access);
               return (
                 <div className="space-y-3">
                   <div>
@@ -382,7 +395,7 @@ export default function TopicPapers() {
                           rel="noopener noreferrer"
                           title={`Open ${paper.title} on the board's own site`}
                         >
-                          Get the paper <ExternalLink className="h-3.5 w-3.5" />
+                          {paperLinkLabel(access)} <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       </Button>
                     )}
@@ -396,6 +409,9 @@ export default function TopicPapers() {
                       <Wand2 className="h-3.5 w-3.5" /> Submit for marking
                     </Button>
                   </div>
+                  {accessNote && (
+                    <p className="text-[11px] text-muted-foreground">{accessNote}</p>
+                  )}
                   <div className="space-y-1.5 border-t pt-3">
                     <p className="text-[11px] md:text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
                       Bridge into the topic
