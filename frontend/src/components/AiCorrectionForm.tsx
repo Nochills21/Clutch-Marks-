@@ -19,6 +19,7 @@ import { Loader2, Sparkles, Wand2, AlertCircle, CheckCircle, XCircle, Lock } fro
 import { callPaperCorrector, CorrectedPaper, CorrectedPaperInput, AiCorrectionOutput, isPlanRequiredError } from "@/lib/ai";
 import DOMPurify from "dompurify";
 import { inlineMarkdownToHtml } from "@/lib/objectiveTeach";
+import { sanitizeErrorMessage } from "@/lib/net";
 
 interface AiCorrectionFormProps {
   subjectLevelId?: string;
@@ -69,7 +70,7 @@ export function AiCorrectionForm({
       if (isPlanRequiredError(e)) {
         setPlanBlocked(true);
       } else {
-        setError(e?.message ?? "Correction failed — try again.");
+        setError(sanitizeErrorMessage(e, "Correction failed — try again."));
         toast({ title: "Correction failed", description: e?.message ?? "Please try again.", variant: "destructive" });
       }
     } finally {

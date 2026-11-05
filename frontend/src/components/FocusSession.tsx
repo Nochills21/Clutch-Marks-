@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { sanitizeErrorMessage } from "@/lib/net";
 import { Coffee, Pause, Play, Timer } from "lucide-react";
 import {
   SESSION_CHOICES,
@@ -62,7 +63,7 @@ export function FocusSession({ activeSession, suggestedMinutes, animations, onCh
     try {
       onChanged(await fn());
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong — nothing was lost.");
+      setError(sanitizeErrorMessage(e, "Something went wrong — nothing was lost."));
     } finally {
       setBusy(false);
     }

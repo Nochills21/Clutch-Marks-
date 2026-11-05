@@ -18,6 +18,7 @@
 //    result at all.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { sanitizeErrorMessage } from "@/lib/net";
 import {
   Archive, BarChart3, BookOpen, Brain, FileText, GraduationCap, Layers,
   LayoutDashboard, Library, Loader2, Play, RotateCcw, Search,
@@ -252,7 +253,7 @@ export function SearchPalette() {
       );
       setTopics(built);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Search could not load the topic list.");
+      setError(sanitizeErrorMessage(e, "Search could not load the topic list."));
     } finally {
       setLoading(false);
     }

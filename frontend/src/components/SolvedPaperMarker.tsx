@@ -16,6 +16,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { usePlanAccess } from "@/hooks/useSubscription";
+import { sanitizeErrorMessage } from "@/lib/net";
 import { useToast } from "@/hooks/useToast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -367,7 +368,7 @@ export function SolvedPaperMarker({
         void removeAnswerScripts(uploadedNow).catch(() => undefined);
         setQueued((prev) => prev.map((q) => ({ ...q, uploaded: undefined })));
       }
-      const message = e instanceof Error ? e.message : "Marking failed — please try again.";
+      const message = sanitizeErrorMessage(e, "Marking failed — please try again.");
       setError(message);
       setStage("idle");
       toast({ title: "Couldn't mark this paper", description: message, variant: "destructive" });

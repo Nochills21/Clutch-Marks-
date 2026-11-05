@@ -260,6 +260,24 @@ describe("sanitizeErrorMessage", () => {
     expect(sanitizeErrorMessage("JWT expired")).toBe("Please try again.");
   });
 
+  it("drops the constraint and column shapes PostgREST actually returns", () => {
+    expect(
+      sanitizeErrorMessage('null value in column "title" of relation "lessons" violates not-null constraint'),
+    ).toBe("Please try again.");
+    expect(sanitizeErrorMessage("column lessons.foo does not exist")).toBe("Please try again.");
+    expect(sanitizeErrorMessage("JSON object requested, multiple (or no) rows returned")).toBe(
+      "Please try again.",
+    );
+    // PGRST202, the shape a missing or un-exposed RPC comes back as.
+    expect(
+      sanitizeErrorMessage("Could not find the function public.set_my_username(_username) in the schema cache"),
+    ).toBe("Please try again.");
+    // 22P02 from a malformed id in a URL.
+    expect(sanitizeErrorMessage('invalid input syntax for type uuid: "undefined"')).toBe(
+      "Please try again.",
+    );
+  });
+
   it("leaves copy written for students alone", () => {
     expect(sanitizeErrorMessage("That username is already taken.")).toBe(
       "That username is already taken.",

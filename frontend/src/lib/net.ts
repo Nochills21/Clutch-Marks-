@@ -107,7 +107,7 @@ export function sanitizeErrorMessage(value: unknown, fallback = "Please try agai
   if (/^[\[{].*[\]}]$/.test(raw)) return fallback;
   // Internal vocabulary: PostgREST codes, constraints, SQL, RLS, auth plumbing.
   if (
-    /PGRST\d{3}|duplicate key value|violates (foreign key|unique|check) constraint|invalid input syntax|row-level security|permission denied for (table|schema|function)|schema cache|relation ".*" does not exist|JWT (expired|invalid)|invalid claim/i.test(
+    /PGRST\d{3}|duplicate key value|violates .{0,60}constraint|invalid input syntax|row-level security|permission denied for (table|schema|function|column)|schema cache|(column|relation|function|table|operator|type) .{0,80}does not exist|JSON object requested|JWT (expired|invalid)|invalid claim|unsupported media type/i.test(
       raw,
     )
   ) {

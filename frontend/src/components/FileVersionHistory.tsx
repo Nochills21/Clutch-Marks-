@@ -18,6 +18,7 @@ import {
 } from "@/lib/contentFiles";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/useToast";
+import { sanitizeErrorMessage } from "@/lib/net";
 import { format } from "date-fns";
 
 /**
@@ -55,7 +56,7 @@ export function FileVersionHistory({ entityType, entityId, label = "Versions", o
 
     listVersions(entityType, entityId)
       .then((v) => { if (!cancelled) setVersions(v); })
-      .catch((e) => { if (!cancelled) setError(e?.message ?? "Could not load version history"); })
+      .catch((e) => { if (!cancelled) setError(sanitizeErrorMessage(e, "Could not load version history")); })
       .finally(() => { if (!cancelled) setLoading(false); });
 
     return () => { cancelled = true; };

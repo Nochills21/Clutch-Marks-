@@ -11,6 +11,7 @@
 import { AlertCircle, RotateCcw } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { sanitizeErrorMessage } from "@/lib/net";
 
 export function QueryError({
   message,
@@ -27,7 +28,7 @@ export function QueryError({
       <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
         <p className="flex items-center gap-2 text-sm text-destructive">
           <AlertCircle className="h-4 w-4 shrink-0" />
-          {message}
+          {sanitizeErrorMessage(message)}
         </p>
         <Button
           size="sm"

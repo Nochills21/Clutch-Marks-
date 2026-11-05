@@ -10,6 +10,7 @@
 // all — not from `site.ts`, which builds strings from the subject catalogue.
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { SUPPORT_EMAIL, supportMailto } from "@/lib/support";
+import { sanitizeErrorMessage } from "@/lib/net";
 
 interface Props {
   children: ReactNode;
@@ -87,8 +88,7 @@ export class AppErrorBoundary extends Component<Props, State> {
             <summary className="cursor-pointer text-xs text-muted-foreground">
               Technical details
             </summary>
-            <pre className="mt-2 max-h-48 overflow-auto rounded-md bg-muted p-3 text-left text-[12px] md:text-[11px] leading-relaxed text-muted-foreground">
-              {error.name}: {error.message}
+            <pre className="mt-2 max-h-48 overflow-auto rounded-md bg-muted p-3 text-left text-[12px] md:text-[11px] leading-relaxed text-muted-foreground">              {error.name}: {sanitizeErrorMessage(error, "detail withheld — see the browser console")}
             </pre>
           </details>
         </div>

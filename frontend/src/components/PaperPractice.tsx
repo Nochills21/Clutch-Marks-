@@ -14,6 +14,7 @@ import { callPaperCorrector, isPlanRequiredError, type AiCorrectionOutput } from
 import { usePlanAccess } from "@/components/PreviewLimit";
 import { Link } from "react-router-dom";
 import { indicativeGradeLabel } from "@/lib/gradeBoundaries";
+import { sanitizeErrorMessage } from "@/lib/net";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -171,7 +172,7 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
         setPlanBlocked(true);
         setStep("setup");
       } else {
-        setError(e?.message ?? "Correction failed — try again.");
+        setError(sanitizeErrorMessage(e, "Correction failed — try again."));
         setStep("running");
       }
     }
