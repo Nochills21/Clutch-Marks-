@@ -26,6 +26,21 @@ One file, `backups/db/<timestamp>.cmbackup.enc`:
 | encryption | AES-256-GCM, key derived from `BACKUP_PASSPHRASE` with scrypt (N=16384, r=8, p=1) |
 
 Measured on 2026-10-30: **50,883 rows across 57 tables → 22.5 MB encrypted**, 150 s.
+Re-measured on 2026-11-05, after the question-bank and account growth: **67,129 rows across
+60 tables → 29.7 MB encrypted, 529 s**. The dump is single-threaded per table over the
+Management API, so budget ~9 minutes — a 5-minute shell timeout kills it mid-run and leaves no
+file, which looks exactly like "nothing happened".
+
+### The nightly stopped after 2026-11-01 — what it looked like
+
+The Windows task `ClutchMarks nightly backup` reported `Last Run Time 2026-11-04 18:57` with
+`Last Result -2147020576` (`0x800710E0` → Win32 `4320`, *"The operator or administrator has
+refused the request"*) and wrote nothing to `backups/nightly.log` — the run was refused before
+the script started, so there was no log header to show it. The action was the `.cmd` itself
+(`<Command>…\backups\nightly.cmd</Command>`, no arguments); it is now
+`cmd.exe /c "…\backups\nightly.cmd"`, which Task Scheduler accepts. Symptom to watch for in
+future: **a missing `==== <date> ====` header in `nightly.log` means the task never started**, as
+opposed to a header followed by an error, which means it started and failed.
 
 ### Accounts are in the bundle (since 2026-10-30) — with three caveats
 
