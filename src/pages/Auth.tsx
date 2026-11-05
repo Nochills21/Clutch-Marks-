@@ -430,7 +430,7 @@ export default function Auth() {
                       callback — a domain the student has no reason to trust at the
                       moment they are handing over an account. */}
                   <div ref={googleSlotRef} className="flex w-full justify-center" />
-                  {googleFallback && (
+                  {googleFallback ? (
                     <Button
                       type="button"
                       variant="outline"
@@ -441,6 +441,19 @@ export default function Auth() {
                       <GoogleMark />
                       {socialLoading ? "Opening Google…" : "Continue with Google"}
                     </Button>
+                  ) : (
+                    // Google's button is a cross-origin iframe we cannot read. If the origin is
+                    // missing from the OAuth client's Authorized JavaScript origins, Google shows
+                    // *its own* error inside that frame and tells us nothing — so the redirect
+                    // flow stays one click away instead of leaving a dead button.
+                    <button
+                      type="button"
+                      onClick={handleGoogle}
+                      disabled={socialLoading || loading}
+                      className="text-[12px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-60"
+                    >
+                      {socialLoading ? "Opening Google…" : "Google button not working? Try the basic sign-in page"}
+                    </button>
                   )}
                   <div className="flex items-center gap-3" aria-hidden="true">
                     <span className="h-px flex-1 bg-border" />
