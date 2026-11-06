@@ -11,8 +11,10 @@ file. They were seeded by
 `.freebuff/seed-past-papers-bio-chem-eng.cjs`, whose series lists are sized so
 every subject-level has at least as many rows as topics. Every row is filed
 under a topic of its own subject-level (see
-`.freebuff/link-past-paper-topics.sql`), so a topic filter returns that topic's
-papers. It holds one file reference per slot: a path inside the
+`.freebuff/link-past-paper-topics.sql`). The archive's topic filter uses the same
+`relatedTopicPapers` helper as the per-topic page, so it returns every sitting of
+the topic's unit/paper group rather than only the rows tagged to that exact
+topic. It holds one file reference per slot: a path inside the
 private `past-papers` bucket (`papers/…` / `mark-schemes/…`, UUID filenames),
 attached either by an admin through the Past Papers Bank or by the bulk ingest
 that downloaded the sourced PDFs (see below).
@@ -159,6 +161,25 @@ and the AI marker's server-side grounding, both service-role).
 The refusal lives in `supabase/functions/serve-material` — the tree that ships —
 and not in the older `backend/` copy, so redeploying from `backend/` would drop
 it. Check for the `board_link_only` response after any redeploy of that function.
+
+## OxfordAQA International A-level: papers are filed by unit
+
+The three OxfordAQA International A-level qualifications are modular: every
+paper examines one unit, and every topic belongs to exactly one of them.
+`frontend/src/lib/ialPaperUnits.ts` holds that map — Biology 9610 Units 1–4 →
+AS Paper 1, AS Paper 2, A-level Paper 1, A-level Paper 2; Mathematics 9660 P1 /
+PSM1 / P2 / S2 / M2 → AS Paper 1, AS Paper 2, A-level Paper 1, A-level Paper 2
+(Option A), (Option B); Physics 9630 by content paper. Both the per-topic page and the archive's topic
+filter read the paper from the topic, not from whichever rows happen to be
+tagged to it, so a Unit 2 topic lists Unit 2 sittings and a Maths S2 topic never
+shows an M2 paper. That also works for a topic with no row of its own.
+
+Rows are filed under a topic of their own unit by
+`.freebuff/group-ial-papers-by-unit.cjs` (idempotent, dry-run by default), and
+`.freebuff/seed-ial-papers.cjs` files new sittings the same way. The two maps
+(`ialPaperUnits.ts` and `.freebuff/lib/ial-units.cjs`) must change together.
+A-level Paper 3 is synoptic/practical and examines the whole level, so it stays
+in the archive but is not the paper a topic page shows.
 
 ## Browsing & filtering the archive
 

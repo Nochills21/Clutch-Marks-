@@ -50,4 +50,37 @@ describe("relatedTopicPapers", () => {
     const { papers: rel } = relatedTopicPapers("t-mech", papers, papers);
     expect(rel.map((p) => p.id)).toEqual(["m1"]);
   });
+
+  it("uses the topic's unit paper when the qualification maps units (IAL)", () => {
+    const papers = [
+      row("bio-p1", "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms", "Paper 1", "t-unit1"),
+      row("bio-p1b", "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms", "Paper 1", "t-other"),
+      row("bio-p2", "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease", "Paper 2", "t-unit2"),
+    ];
+    const { papers: rel, groups, filtered } = relatedTopicPapers("t-unit2", papers, papers, "Paper 2");
+    expect(filtered).toBe(true);
+    expect(groups).toEqual(["Paper 2"]);
+    expect(rel.map((p) => p.id)).toEqual(["bio-p2"]);
+  });
+
+  it("lists every sitting of a unit when the topic itself has no tagged rows", () => {
+    const papers = [
+      row("bio-p1a", "OxfordAQA International A-level Biology 9610 — Paper 1", "Paper 1", "t-other"),
+      row("bio-p1b", "OxfordAQA International A-level Biology 9610 — Paper 1", "Paper 1", "t-another"),
+      row("bio-p2", "OxfordAQA International A-level Biology 9610 — Paper 2", "Paper 2", "t-unit2"),
+    ];
+    const { papers: rel, groups, filtered } = relatedTopicPapers("t-unit1", [], papers, "Paper 1");
+    expect(filtered).toBe(true);
+    expect(groups).toEqual(["Paper 1"]);
+    expect(rel.map((p) => p.id).sort()).toEqual(["bio-p1a", "bio-p1b"]);
+  });
+
+  it("falls back to the tagged rows when the unit paper has no rows", () => {
+    const papers = [
+      row("p1a", "Maths 0580 — Paper 1: Core (0580/12)", "Paper 1 (12)", "t-paper1"),
+      row("p2a", "Maths 0580 — Paper 2: Extended (0580/22)", "Paper 2 (22)", "t-paper2"),
+    ];
+    const { papers: rel } = relatedTopicPapers("t-paper1", papers, papers, "Paper 9");
+    expect(rel.map((p) => p.id)).toEqual(["p1a"]);
+  });
 });

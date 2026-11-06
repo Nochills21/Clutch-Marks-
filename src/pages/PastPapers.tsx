@@ -36,6 +36,8 @@ import {
 } from "@/lib/pastPaperFiles";
 import { levelLabel } from "@/lib/levels";
 import { filterPapersBySearch } from "@/lib/pastPaperSearch";
+import { relatedTopicPapers } from "@/lib/topicPapers";
+import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
 import { Highlight } from "@/components/Highlight";
 import { Loader2, FileText, Search, ExternalLink, Clock, Trophy, Wand2 } from "lucide-react";
 import { SolvedPaperMarker } from "@/components/SolvedPaperMarker";
@@ -239,6 +241,27 @@ export default function PastPapers() {
     return m;
   }, [subjectLevels]);
 
+  // The topic's own qualification and level, so an OxfordAQA IAL topic can be
+  // resolved to the unit paper that examines it — the same mapping the topic
+  // page uses (`@/lib/ialPaperUnits`).
+  const subjectLevelMeta = useMemo(() => {
+    const m = new Map<string, { slug: string | null; level: string | null }>();
+    (subjectLevels ?? []).forEach((row) => {
+      m.set(row.id, { slug: row.subjects?.slug ?? null, level: row.level ?? null });
+    });
+    return m;
+  }, [subjectLevels]);
+
+  const unitPaperByTopic = useMemo(() => {
+    const m = new Map<string, string>();
+    (topics ?? []).forEach((t) => {
+      const level = subjectLevelMeta.get(t.subject_level_id);
+      const unit = ialPaperUnitForTopic(level?.slug, level?.level, t.slug);
+      if (unit) m.set(t.id, unit.paperNumber);
+    });
+    return m;
+  }, [topics, subjectLevelMeta]);
+
   const scopedPapers = useMemo(
     () => filterPapersForSubjects(papers ?? [], {
       isAdmin,
@@ -272,6 +295,20 @@ export default function PastPapers() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [scopedPapers, subjectNameBySlug]);
 
+  // A topic is a real choice when its own row is filed under it, or — for a
+  // unit-mapped qualification — its unit paper has rows. The exact-tag test
+  // alone hid every topic whose unit was filed under a neighbouring topic, even
+  // though its topic page lists that unit's papers.
+  const levelPaperKeys = useMemo(() => {
+    const set = new Set<string>();
+    (scopedPapers ?? []).forEach((p) => {
+      if (!p.topic_id || !p.paper_number) return;
+      const sl = topicToSl.get(p.topic_id);
+      if (sl) set.add(`${sl}::${p.paper_number}`);
+    });
+    return set;
+  }, [scopedPapers, topicToSl]);
+
   // Only topics that actually hold papers, so the picker is a short list of real
   // choices rather than every topic in the catalogue.
   const topicOptions = useMemo(() => {
@@ -289,7 +326,11 @@ export default function PastPapers() {
     // with no banner to explain it. Offer only the levels that filter covers.
     const levelCodes = LEVEL_FILTERS.find((f) => f.label === levelFilter)?.codes ?? null;
     const list = (topics ?? [])
-      .filter((t) => withPapers.has(t.id))
+      .filter((t) => {
+        if (withPapers.has(t.id)) return true;
+        const unit = unitPaperByTopic.get(t.id);
+        return !!unit && !!t.subject_level_id && levelPaperKeys.has(`${t.subject_level_id}::${unit}`);
+      })
       .filter((t) => subjectFilter === "all" || slugByLevel.get(t.subject_level_id) === subjectFilter)
       .filter((t) => {
         const code = codeByLevel.get(t.subject_level_id);
@@ -307,7 +348,7 @@ export default function PastPapers() {
         name: (repeats.get(t.name) ?? 0) > 1 ? `${t.name} (${levelLabel(t.code)})` : t.name,
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [scopedPapers, topics, subjectLevels, subjectFilter, levelFilter]);
+  }, [scopedPapers, topics, subjectLevels, subjectFilter, levelFilter, unitPaperByTopic, levelPaperKeys]);
 
   // Filter options come from the whole subject-scoped archive, not the free
   // slice, so a student can see (and reach) every board / paper / session on
@@ -337,14 +378,24 @@ export default function PastPapers() {
   // Subject and topic first: they are the student's own words ("Physics", "Forces
   // and Motion"), so everything downstream — board, paper, session and the year
   // chips — reflects the slice they asked for instead of the whole archive.
-  const topicScoped = useMemo(
-    () => (scopedPapers ?? []).filter((p) => {
-      if (subjectFilter !== "all" && (p.subject_slug ?? "").toLowerCase() !== subjectFilter) return false;
-      if (topicFilter !== "all" && p.topic_id !== topicFilter) return false;
-      return true;
-    }),
-    [scopedPapers, subjectFilter, topicFilter],
-  );
+  const topicScoped = useMemo(() => {
+    const base = (scopedPapers ?? []).filter(
+      (p) => subjectFilter === "all" || (p.subject_slug ?? "").toLowerCase() === subjectFilter,
+    );
+    if (topicFilter === "all") return base;
+    const selected = (topics ?? []).find((t) => t.id === topicFilter);
+    if (!selected) return [];
+    // Match the topic page rather than the archive's old row tags: take the
+    // topic's own rows and every row in its qualification's unit paper (IAL),
+    // then let the shared helper decide. For subjects without a unit map it
+    // expands to the paper groups the topic is filed under, exactly as the
+    // topic page does.
+    const own = base.filter((p) => p.topic_id === topicFilter);
+    const level = base.filter(
+      (p) => p.topic_id && topicToSl.get(p.topic_id) === selected.subject_level_id,
+    );
+    return relatedTopicPapers(topicFilter, own, level, unitPaperByTopic.get(topicFilter) ?? null).papers;
+  }, [scopedPapers, subjectFilter, topicFilter, topics, topicToSl, unitPaperByTopic]);
 
   // Most archive rows are filed by subject and level but carry no topic, so a
   // topic link from a topic page could land on an empty archive. Widening to the

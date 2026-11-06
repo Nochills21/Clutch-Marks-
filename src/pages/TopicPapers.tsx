@@ -37,6 +37,7 @@ import {
   sortSessions,
 } from "@/lib/pastPaperFiles";
 import { relatedTopicPapers } from "@/lib/topicPapers";
+import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { SubjectGate } from "@/components/SubjectGate";
 import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSubjects";
@@ -70,6 +71,10 @@ export default function TopicPapers() {
   const [topicTitle, setTopicTitle] = useState<string | null>(null);
   const topicSlug = slugifyTopicName(topic ?? "");
   const [topicId, setTopicId] = useState<string | null>(null);
+  // The paper this topic is examined in, for qualifications grouped by unit
+  // (OxfordAQA IAL). Null everywhere else, where the rows' own paper groups
+  // remain the source of truth.
+  const [unitPaperNumber, setUnitPaperNumber] = useState<string | null>(null);
   const [papers, setPapers] = useState<TopicPaper[]>([]);
   const [levelPapers, setLevelPapers] = useState<TopicPaper[]>([]);
   const [groupFilter, setGroupFilter] = useState("all");
@@ -90,8 +95,8 @@ export default function TopicPapers() {
   // mechanics papers, and so on for every paper of every subject and level.
   // Topics with no tagged papers of their own fall back to the whole level.
   const related = useMemo(
-    () => relatedTopicPapers(topicId ?? "", papers, levelPapers.length > 0 ? levelPapers : papers),
-    [topicId, papers, levelPapers],
+    () => relatedTopicPapers(topicId ?? "", papers, levelPapers.length > 0 ? levelPapers : papers, unitPaperNumber),
+    [topicId, papers, levelPapers, unitPaperNumber],
   );
   // Newest first, then by the board's own session order. `relatedTopicPapers`
   // concatenates the topic's own rows with the level's, so the list arrived in
@@ -165,6 +170,7 @@ export default function TopicPapers() {
         }
         setTopicTitle(topicRow.name);
         setTopicId(topicRow.id);
+        setUnitPaperNumber(ialPaperUnitForTopic(subjectRow.slug, levelRow.level, topicRow.slug)?.paperNumber ?? null);
         setGroupFilter("all");
 
         if (active && topicRow) {
