@@ -135,6 +135,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "0117291e-2156-4fa5-af0f-0c1d5c6da990",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:01.158707+00",
+  "updated_at": "2026-11-06 10:32:01.158707+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "0120761a-d92d-40b9-a4cf-dd2710f09c27",
   "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
   "year": 2024,
@@ -163,6 +178,36 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
   "subject_slug": "english-first-language-cambridge",
   "level": "IGCSE"
+ },
+ {
+  "id": "0165a9bd-b841-4844-9018-d4af1617aa8f",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:21.198564+00",
+  "updated_at": "2026-11-06 10:19:21.198564+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
+  "id": "018f3616-33a7-46c8-8e46-49e69a968405",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "4d98301c-df5b-4e73-a9d9-44d458467d94",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:53.54964+00",
+  "updated_at": "2026-11-06 10:31:53.54964+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "019e13a1-78bb-486d-8d82-e47c50bfe9d0",
@@ -735,6 +780,21 @@
   "level": "AS"
  },
  {
+  "id": "0857a869-7620-4a85-a6a6-49f3a45290be",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "0a09dfe9-f07b-4b8d-a8ef-643ef9f0dec2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:09.535898+00",
+  "updated_at": "2026-11-06 10:19:09.535898+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "08677cb7-0fb0-4b45-bb16-fffa30670af9",
   "title": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)",
   "year": 2025,
@@ -883,6 +943,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-2/International/QP/March%202023%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "0a422f4a-c1e9-4b9d-a1e2-d31a1d7910a6",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:34.433238+00",
+  "updated_at": "2026-11-06 10:19:34.433238+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
  },
  {
   "id": "0a4894dd-f019-49f3-bbfd-24f9d2a1295f",
@@ -1093,6 +1168,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
   "subject_slug": "computer-science",
   "level": "OL"
+ },
+ {
+  "id": "0c3989fc-18e2-4b92-924d-15b58b57f7f3",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "40c45da5-d7b0-40e0-9174-2ae13931fc75",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:52.54533+00",
+  "updated_at": "2026-11-06 10:31:52.54533+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "0c98801b-53b7-4ed8-a11a-f853178fbf16",
@@ -1362,6 +1452,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/March%202021%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "0f19b35e-ea6e-43b8-ac3e-3e9f4d9db8e1",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:38.756939+00",
+  "updated_at": "2026-11-06 10:19:38.756939+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
   "level": "AS"
  },
  {
@@ -1635,6 +1740,21 @@
   "level": "OL"
  },
  {
+  "id": "1179527a-1122-48e5-b035-8bbe0f28de78",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:30.990629+00",
+  "updated_at": "2026-11-06 10:19:30.990629+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "11a4b73e-d7c5-4e86-95c8-c019e6651ce6",
   "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
   "year": 2020,
@@ -1753,6 +1873,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-2/International/QP/November%202017%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "130b8e70-e9cc-4fc3-bf88-ed24daeb6b7d",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:18.493932+00",
+  "updated_at": "2026-11-06 10:19:18.493932+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
  },
  {
   "id": "13742112-565d-4add-bd06-1e75ab1d5f43",
@@ -1902,6 +2037,21 @@
   "updated_at": "2026-10-31 20:05:13.448647+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-1/QP/June%202025%20(v1)%20QP.pdf",
   "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "149483dc-04a5-41ae-be51-9c28c75c8826",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:34.801488+00",
+  "updated_at": "2026-11-06 10:19:34.801488+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
   "level": "AS"
  },
  {
@@ -2130,6 +2280,21 @@
   "level": "OL"
  },
  {
+  "id": "170c67de-d4cc-48fa-9432-74e439bafd54",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "0b809531-c8fc-41ee-bed7-62407acb52c4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:05.973953+00",
+  "updated_at": "2026-11-06 10:19:05.973953+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
   "id": "172ea1dc-853d-4a8f-8bed-222ee28b2e3a",
   "title": "Edexcel IAL Biology — Unit 2: Cells, Development, Biodiversity and Conservation (WBI12/01)",
   "year": 2024,
@@ -2203,6 +2368,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-2/QP/March%202022%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "17b6cf57-eefc-4307-ab34-3c4b7f34f750",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "fe718777-5109-452a-8075-5dead76a6c91",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:24.597384+00",
+  "updated_at": "2026-11-06 10:20:24.597384+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "17c9967a-5444-444e-81f3-27dc15119f3e",
@@ -2308,6 +2488,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "195d75c1-3d5c-4710-890f-61e8cba70da3",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "2bf4a3e3-8648-451c-84cb-5fd228e26c5d",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:53.254396+00",
+  "updated_at": "2026-11-06 10:31:53.254396+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "1971483e-ca5e-4098-b7a7-6714af33dd59",
@@ -2728,6 +2923,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-physics-9203/",
   "subject_slug": "physics-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "1c919288-b6cb-4e32-b1be-8e2d650ac1ed",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:20.501156+00",
+  "updated_at": "2026-11-06 10:19:20.501156+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
  },
  {
   "id": "1cb2af9f-4e7f-457c-9c49-8d0941dd49dd",
@@ -3270,6 +3480,21 @@
   "level": "AS"
  },
  {
+  "id": "212f93d5-cc9d-49db-a3d9-6a1d9316d189",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:22.743661+00",
+  "updated_at": "2026-11-06 10:19:22.743661+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "215232c9-0f4a-4f15-a7ab-da12bab3eb94",
   "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
   "year": 2024,
@@ -3283,6 +3508,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/2018-spec/Unit-6/QP/October%202024%20(IAL)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "21950b4c-6561-43a9-9212-62f8e5d7f7c5",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:20.145455+00",
+  "updated_at": "2026-11-06 10:19:20.145455+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
  },
  {
   "id": "220456f7-bf1a-443f-ac89-d16bbe5256ea",
@@ -3420,6 +3660,21 @@
   "level": "A2"
  },
  {
+  "id": "232219b2-827a-43d0-83ac-d065de3898b1",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "cee08c19-0c9b-4daf-8687-04793e86e5cf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:12.826669+00",
+  "updated_at": "2026-11-06 10:20:12.826669+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "23c824df-7e72-44d2-bd5b-eaee32095476",
   "title": "OxfordAQA International GCSE Physics 9203 — Paper 1",
   "year": 2019,
@@ -3448,6 +3703,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "23e74330-b08e-4fff-aab1-71d119d1ed34",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "e942d7de-2f21-4923-be77-970b7497a59f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:35.681158+00",
+  "updated_at": "2026-11-06 10:19:35.681158+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
  },
  {
   "id": "24136f88-4582-464e-8170-6a99f33a2b21",
@@ -3675,6 +3945,36 @@
   "level": "AS"
  },
  {
+  "id": "2754ff5a-b0f1-4d75-9963-cfe4c6909e5b",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "6a3cf0ba-6863-4ea6-bef4-e7c0326aa7a5",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:02.899676+00",
+  "updated_at": "2026-11-06 10:32:02.899676+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
+  "id": "2766c3ce-b4b6-47f5-ab6b-2a09b1b7f722",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:59.926375+00",
+  "updated_at": "2026-11-06 10:31:59.926375+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "2782ec71-361b-4801-8033-9cfd8d6733c7",
   "title": "Edexcel IAL Chemistry — Unit 5: Transition Metals, Arene Chemistry and Nitrogen Compounds (WCH15/01)",
   "year": 2026,
@@ -3702,6 +4002,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/March%202020%20(v2)%20QP.pdf",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "27927ff9-abee-4bd9-ac82-b9076575beb4",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2020,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "7d013904-2f28-4800-8c2c-7a23885a56bb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:57.813137+00",
+  "updated_at": "2026-11-06 10:31:57.813137+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "A2"
  },
  {
@@ -3795,6 +4110,21 @@
   "level": "OL"
  },
  {
+  "id": "289e881d-16c8-4aca-a731-1d6acdd326d6",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:01.862388+00",
+  "updated_at": "2026-11-06 10:32:01.862388+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "28bbc682-6ab9-49ce-a17a-24ff54fee8a6",
   "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
   "year": 2018,
@@ -3808,6 +4138,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/Paper-P1/QP/November%202018%20(v1)%20QP%20-%20P1.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "28f38894-80a4-4114-b125-7ed3769b79b8",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:16.126728+00",
+  "updated_at": "2026-11-06 10:19:16.126728+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "29142369-ae53-4c27-9e3d-d07602dc218c",
@@ -3930,6 +4275,21 @@
   "level": "AS"
  },
  {
+  "id": "2aaf8ef3-5b66-4374-9fee-f375d2de2b34",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "d274bd8b-4c4e-4976-9e17-4b570c0a1631",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:09.655752+00",
+  "updated_at": "2026-11-06 10:20:09.655752+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "2ac788f0-dd8c-491c-a8ea-221cda69ab37",
   "title": "Cambridge International A Level Physics 9702 — Paper 5",
   "year": 2019,
@@ -4017,6 +4377,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/Paper-P3/QP/March%202017%20QP%20-%20P3.pdf",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "2bfd2728-bc97-4097-9078-3315e24824e6",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "553d3a83-1ae6-4883-9181-842eba00e658",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:55.74538+00",
+  "updated_at": "2026-11-06 10:31:55.74538+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "A2"
  },
  {
@@ -4320,6 +4695,21 @@
   "level": "AS"
  },
  {
+  "id": "30443af7-abf2-48e7-af23-8f1ff772c447",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:29.401085+00",
+  "updated_at": "2026-11-06 10:19:29.401085+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "3064cb9e-26f9-44b0-8004-4ce0d9b3a3e3",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2025,
@@ -4483,6 +4873,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/9-1/QP/June%202023%20(9-1)%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "31d5743c-69b8-45d9-aed6-d834573172bd",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:38.141614+00",
+  "updated_at": "2026-11-06 10:19:38.141614+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
  },
  {
   "id": "31ea73dc-6c67-4901-82c9-ae19fb3bdbd2",
@@ -4665,6 +5070,21 @@
   "level": "OL"
  },
  {
+  "id": "338f4f24-a516-4e8b-986a-8a4a952ed5ee",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:30.670451+00",
+  "updated_at": "2026-11-06 10:19:30.670451+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "33dab419-6ddd-4a9e-8f12-a3bc4cd160da",
   "title": "Edexcel IAL Biology — Unit 4: Energy, Environment, Microbiology and Immunity (WBI14/01)",
   "year": 2024,
@@ -4770,6 +5190,21 @@
   "level": "A2"
  },
  {
+  "id": "352184d3-6828-48b8-9386-11c9628f198d",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:17.874037+00",
+  "updated_at": "2026-11-06 10:19:17.874037+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "36109363-12af-4615-a5e9-381019a8c491",
   "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
   "year": 2020,
@@ -4798,6 +5233,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/October%202022%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "36384194-b696-46b3-a39e-9a51b2c9cb39",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:40.222254+00",
+  "updated_at": "2026-11-06 10:19:40.222254+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
+  "id": "3656f827-1e84-4730-9964-915500e563fc",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:59.242526+00",
+  "updated_at": "2026-11-06 10:31:59.242526+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "3671cb3b-f4b1-4adb-82f4-047f5cb943d0",
@@ -4890,6 +5355,36 @@
   "level": "OL"
  },
  {
+  "id": "372e6e0d-8122-409f-aeb0-d861b5c3ab19",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "0bf0081b-3b6b-470d-86d8-5908acde31a7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:36.776981+00",
+  "updated_at": "2026-11-06 10:19:36.776981+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
+  "id": "3736574e-9f19-49ce-8f44-f25ac265ca2a",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "e1c539aa-21e2-4dc4-86b8-18df470636f6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:40.600073+00",
+  "updated_at": "2026-11-06 10:19:40.600073+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "377fce18-d614-4b49-9f80-f931fb8b31db",
   "title": "Edexcel IAL Chemistry — Unit 3: Practical Skills in Chemistry I (WCH13/01)",
   "year": 2025,
@@ -4948,6 +5443,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "37eb2ee9-c5b9-4f69-b220-e5fd283947eb",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "8979d094-7614-4975-af24-ac5af93146aa",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:04.738211+00",
+  "updated_at": "2026-11-06 10:32:04.738211+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "383d4e1f-4910-4486-979b-f8362ebc3f77",
@@ -5175,6 +5685,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "39f1daf9-3891-4d18-88fb-c9615fed1582",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:39.428172+00",
+  "updated_at": "2026-11-06 10:19:39.428172+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "3a1243ed-e9c5-4a19-8299-1b14e4bdd986",
   "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3",
   "year": 2023,
@@ -5203,6 +5728,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-chemistry-9202/",
   "subject_slug": "chemistry-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "3a7d4dae-5ce2-4496-ac68-3201389d73fa",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "60c5a869-5b69-42ef-b0ef-f4cbb5bf4787",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:11.212857+00",
+  "updated_at": "2026-11-06 10:20:11.212857+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "3a807540-f01f-4106-be33-fb64c9a251a5",
@@ -5670,6 +6210,21 @@
   "level": "A2"
  },
  {
+  "id": "3e85173a-4346-49bb-a3cd-23c06754954e",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "b58c5b8d-9bd3-4a0a-9982-80d75663faef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:21.407771+00",
+  "updated_at": "2026-11-06 10:20:21.407771+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "3e99e80a-b95e-45e5-901a-db2fedfd99fd",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics",
   "year": 2024,
@@ -5712,6 +6267,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "3ecb0455-51ef-4257-81ab-5bb33de2e6cd",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:27.216888+00",
+  "updated_at": "2026-11-06 10:19:27.216888+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -5835,6 +6405,21 @@
   "level": "AS"
  },
  {
+  "id": "41a644bb-a569-40fe-8dcd-65bd086a7eb9",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:56.826705+00",
+  "updated_at": "2026-11-06 10:31:56.826705+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "41d412cb-aa98-4053-8b5f-4505346a3786",
   "title": "Edexcel IAL Biology — Unit 1: Molecules, Diet, Transport and Health (WBI11/01)",
   "year": 2025,
@@ -5877,6 +6462,21 @@
   "updated_at": "2026-10-07 15:12:35.012508+00",
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
   "subject_slug": "computer-science",
+  "level": "AS"
+ },
+ {
+  "id": "427e2604-3a04-4075-801f-0d82dc0e8e33",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "ae86ceed-dc49-49d4-b0dd-681ab27d5232",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:07.372424+00",
+  "updated_at": "2026-11-06 10:19:07.372424+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -5953,6 +6553,36 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/",
   "subject_slug": "chemistry",
   "level": "OL"
+ },
+ {
+  "id": "448485f6-1cef-42df-ba6b-e2c2950d576d",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "23861578-dacc-4654-992b-b7ae20456cf5",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:12.125391+00",
+  "updated_at": "2026-11-06 10:19:12.125391+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "44bbb6dd-44b9-49c9-a422-f68ef08f7431",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "5a794d73-bb24-4ab6-8253-c501c67d5733",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:03.354812+00",
+  "updated_at": "2026-11-06 10:20:03.354812+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "44bbe815-dc13-4e5f-b6b0-129549f0298e",
@@ -6270,6 +6900,21 @@
   "level": "A2"
  },
  {
+  "id": "488901e5-5ac1-4218-9f03-5e2c266f1a90",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2020,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:57.519395+00",
+  "updated_at": "2026-11-06 10:31:57.519395+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "48940d84-006b-4993-bdd4-c7dc2fa2f0f9",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
   "year": 2022,
@@ -6525,6 +7170,21 @@
   "level": "A2"
  },
  {
+  "id": "4a03020a-a8df-4042-a12a-81278e97fbcc",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:33.342467+00",
+  "updated_at": "2026-11-06 10:19:33.342467+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "4a560d19-44ca-4e02-ae13-d0fe3c8f84ef",
   "title": "Cambridge International AS Level Physics 9702 — Paper 2",
   "year": 2024,
@@ -6568,6 +7228,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "4b14c9c1-1d53-4f06-85b4-095caae45da9",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2020,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:53.835817+00",
+  "updated_at": "2026-11-06 10:31:53.835817+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "4b5b6799-51f1-435e-9833-c8de70fbe1ed",
@@ -6687,6 +7362,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "4c266af6-ea1a-4ea0-8fa1-84ef8ccb654e",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:23.38583+00",
+  "updated_at": "2026-11-06 10:19:23.38583+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -6867,6 +7557,21 @@
   "updated_at": "2026-09-30 05:35:33.346797+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "4ea53404-4068-4e3e-8693-d624bbef28dc",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "91b7a610-f198-410e-b388-1104f58715e4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:05.012437+00",
+  "updated_at": "2026-11-06 10:19:05.012437+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -7065,6 +7770,21 @@
   "level": "A2"
  },
  {
+  "id": "4f9fa679-5537-4225-aeca-e9e7269f6245",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:26.641558+00",
+  "updated_at": "2026-11-06 10:20:26.641558+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "4fd117cd-5f11-43d6-8862-f2640d93ee54",
   "title": "Cambridge IGCSE English First Language 0500 — Paper 1 (12)",
   "year": 2018,
@@ -7078,6 +7798,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/",
   "subject_slug": "english-first-language-cambridge",
   "level": "IGCSE"
+ },
+ {
+  "id": "4fd3b75e-2258-4032-a5ac-95ff1fdc3cc7",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:02.78276+00",
+  "updated_at": "2026-11-06 10:19:02.78276+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "503827c1-d5e8-4aa7-8513-445c6fbb6c10",
@@ -7258,6 +7993,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "5207d11e-d51e-4c0b-a596-b09e0be41681",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:03.260251+00",
+  "updated_at": "2026-11-06 10:32:03.260251+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
  },
  {
   "id": "521e58b8-638e-4f0e-9dd0-03858fc5466f",
@@ -7470,6 +8220,21 @@
   "level": "A2"
  },
  {
+  "id": "54e8d606-0936-4e0e-8718-85282436b8fe",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "240b6c60-1585-4461-afa9-1d9e09a772de",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:37.521725+00",
+  "updated_at": "2026-11-06 10:19:37.521725+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "550f7a61-793a-4478-b7aa-053a5015adf4",
   "title": "Cambridge IGCSE Physics 0625 — Paper 4: Theory Extended (0625/42)",
   "year": 2018,
@@ -7635,6 +8400,21 @@
   "level": "OL"
  },
  {
+  "id": "5610c233-257e-44a8-b441-0ca292896919",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "5ea58643-2840-422c-ba80-fc7ec00a5876",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:37.846019+00",
+  "updated_at": "2026-11-06 10:19:37.846019+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "565b58f2-459d-4038-9531-8dd302357a3e",
   "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
   "year": 2020,
@@ -7677,6 +8457,21 @@
   "updated_at": "2026-10-25 11:38:56.537899+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
+  "level": "A2"
+ },
+ {
+  "id": "573f6950-8be2-41f4-b23d-6cf74a78cf20",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:30.314933+00",
+  "updated_at": "2026-11-06 10:19:30.314933+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -7903,6 +8698,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
   "subject_slug": "english-as-a-second-language-oxford",
   "level": "IGCSE"
+ },
+ {
+  "id": "5977b8b8-a0aa-433c-a8d4-d0b4ca6339b5",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "61c35ae8-cf16-43b2-b89a-cd6b7aaa0b43",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:03.431127+00",
+  "updated_at": "2026-11-06 10:19:03.431127+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "597da2b7-b5ca-4259-84e8-1eca7eef5c8d",
@@ -8280,6 +9090,21 @@
   "level": "OL"
  },
  {
+  "id": "5d3a3c30-ce69-4617-94fb-3fa02f6270ed",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:33.029644+00",
+  "updated_at": "2026-11-06 10:19:33.029644+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "5d403326-634c-4594-8f85-29576edcda86",
   "title": "Edexcel IAL Physics — Unit 3: Practical Skills in Physics I (WPH13/01)",
   "year": 2018,
@@ -8353,6 +9178,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Statistics/S1/QP/June%202025%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "5ea81217-9bed-46e1-ab0b-d40aeefb7ce8",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "a0c49ed9-6228-4d0f-972f-39b3512fe615",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:01.507169+00",
+  "updated_at": "2026-11-06 10:20:01.507169+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "5ecd49fa-b574-49fb-ba8a-8f5892ff8c94",
@@ -8505,6 +9345,21 @@
   "level": "AS"
  },
  {
+  "id": "5fd10442-625a-44ba-ac1e-86736319bd9e",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "f035b486-16e9-4cac-be37-6ef604182aa4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:39.094317+00",
+  "updated_at": "2026-11-06 10:19:39.094317+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "60026b91-2c63-46ee-b62d-3cb8cbe9f3ae",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics",
   "year": 2020,
@@ -8608,6 +9463,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "60bb27c1-4754-4a3c-aac7-556786e91b65",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:01.557953+00",
+  "updated_at": "2026-11-06 10:32:01.557953+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
  },
  {
   "id": "60e0c4de-2579-4f03-8c6e-4da99e4619d9",
@@ -9045,6 +9915,36 @@
   "level": "A2"
  },
  {
+  "id": "6646ce59-c8fd-4871-ac47-00480ca2e838",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:08.812725+00",
+  "updated_at": "2026-11-06 10:19:08.812725+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "66a6aaa1-e11d-4673-9658-cfbd6e13b824",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:05.095386+00",
+  "updated_at": "2026-11-06 10:32:05.095386+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "66a9e4f6-5132-4bcf-a00f-19fde68d7cfd",
   "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
   "year": 2018,
@@ -9087,6 +9987,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/Specimen%202020%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "674c928f-f7ef-44c1-a20b-b3e508eff84c",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:37.103399+00",
+  "updated_at": "2026-11-06 10:19:37.103399+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
   "level": "AS"
  },
  {
@@ -9240,6 +10155,21 @@
   "level": "A2"
  },
  {
+  "id": "6a4d5d9d-9958-417c-b8be-792bfd6549c4",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:22.94948+00",
+  "updated_at": "2026-11-06 10:20:22.94948+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "6ae8067b-660e-4c93-86ec-32aae5d9837b",
   "title": "Cambridge International A Level Physics 9702 — Paper 5",
   "year": 2019,
@@ -9388,6 +10318,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-3/9-1/QP/June%202025%20(9-1)%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "6c081f29-79ef-4338-89ce-8725701402c6",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:15.481472+00",
+  "updated_at": "2026-11-06 10:19:15.481472+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "6c12d8c1-cd2b-4fbd-94ce-15b6343a46bb",
@@ -9540,6 +10485,21 @@
   "level": "AS"
  },
  {
+  "id": "6d93d31e-2682-405a-a56c-573cf9db7ca8",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "790b7ddb-9e91-4c0f-aa5a-d4bf692e9d0b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:12.731455+00",
+  "updated_at": "2026-11-06 10:19:12.731455+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "6da5c751-8b3a-4287-861a-a1ff1bdc49ba",
   "title": "Cambridge International AS Level Physics 9702 — Paper 1",
   "year": 2023,
@@ -9688,6 +10648,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
   "subject_slug": "mathematics-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "6ea3dfde-101a-40e2-afea-8ddf1eea140d",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "2b13a089-f76f-4c35-8d52-aa3971a85103",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:17.910968+00",
+  "updated_at": "2026-11-06 10:20:17.910968+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "6ea72abd-44f1-4ace-85a6-ec6593613e9e",
@@ -9868,6 +10843,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
   "subject_slug": "computer-science-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "707e0713-1a7a-47a1-a7c0-aafe6107adef",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "4264b66e-f116-4c8b-919c-0b3958ec41fc",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:03.739795+00",
+  "updated_at": "2026-11-06 10:19:03.739795+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "7096ed15-93a5-41ff-a880-38501d542a92",
@@ -10185,6 +11175,21 @@
   "level": "OL"
  },
  {
+  "id": "72f96b90-fcdb-4d2a-adc7-bb60916d2b9b",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:31.957494+00",
+  "updated_at": "2026-11-06 10:19:31.957494+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "73253949-0ff1-4120-bd1f-a3f1252a27e5",
   "title": "Cambridge IGCSE Physics 0625 — Paper 6: Alternative to Practical (0625/62)",
   "year": 2020,
@@ -10212,6 +11217,21 @@
   "updated_at": "2026-10-31 20:05:13.448647+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
+  "level": "AS"
+ },
+ {
+  "id": "7392d112-b1a8-4013-acfc-27c9589194c5",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:04.029628+00",
+  "updated_at": "2026-11-06 10:19:04.029628+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -10303,6 +11323,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "A2"
+ },
+ {
+  "id": "7458e1b4-21ec-41cf-bdb6-28a3a1a3d0f1",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "61c35ae8-cf16-43b2-b89a-cd6b7aaa0b43",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:54.837125+00",
+  "updated_at": "2026-11-06 10:31:54.837125+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "747ca464-a767-4dbb-bf4c-23faae0e4f13",
@@ -10740,6 +11775,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "788bffcd-5046-4d1d-aa2d-b08540c95c6a",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:05.719183+00",
+  "updated_at": "2026-11-06 10:32:05.719183+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "7892f542-1a0c-4cc3-bb62-a3fae86f30cb",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2016,
@@ -10845,6 +11895,36 @@
   "level": "AS"
  },
  {
+  "id": "7a06d934-b60b-48cd-a57e-abc33f99df4f",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:21.498699+00",
+  "updated_at": "2026-11-06 10:19:21.498699+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
+  "id": "7a566f1d-6372-48b1-a4d9-5ea09438a216",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:03.580366+00",
+  "updated_at": "2026-11-06 10:32:03.580366+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "7a72354d-c25d-4904-b52a-cfd0d98f9d13",
   "title": "Cambridge International AS Level Physics 9702 — Paper 2",
   "year": 2023,
@@ -10920,6 +12000,21 @@
   "level": "OL"
  },
  {
+  "id": "7bc18524-ba4a-4f50-b9cd-db1b4e033f59",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:07.073953+00",
+  "updated_at": "2026-11-06 10:19:07.073953+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
   "id": "7bd20f7d-0a25-4741-9b32-18660d9dba63",
   "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4",
   "year": 2018,
@@ -10947,6 +12042,21 @@
   "updated_at": "2026-10-31 20:05:13.448647+00",
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
   "subject_slug": "computer-science",
+  "level": "AS"
+ },
+ {
+  "id": "7c1d7e92-075d-4578-9a3a-6040ffd8901c",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "83a2753e-0ad2-4296-8a33-ea2e0b85037f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:05.676658+00",
+  "updated_at": "2026-11-06 10:19:05.676658+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -11355,6 +12465,21 @@
   "level": "AS"
  },
  {
+  "id": "809dfb04-b108-41ed-b569-f0025439330c",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "479737f1-8be4-459f-ab6a-dc0fff5f0786",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:06.289903+00",
+  "updated_at": "2026-11-06 10:19:06.289903+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
   "id": "80c55917-567e-49ff-8c22-f8d556e29892",
   "title": "Edexcel IAL Physics — Unit 5: Thermodynamics, Radiation, Oscillations (WPH15/01)",
   "year": 2025,
@@ -11382,6 +12507,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/C34/QP/October%202018%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "80de9260-6062-430f-bdea-3609ea7c62b5",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:29.700951+00",
+  "updated_at": "2026-11-06 10:19:29.700951+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -11608,6 +12748,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
   "subject_slug": "computer-science",
   "level": "OL"
+ },
+ {
+  "id": "82a17339-0e42-405b-bb78-db04ce7e7842",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "7d013904-2f28-4800-8c2c-7a23885a56bb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:13.362309+00",
+  "updated_at": "2026-11-06 10:19:13.362309+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "82cc1410-cd1a-46a4-813d-cfdc30744769",
@@ -11925,6 +13080,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "874f4e2d-9203-46ed-840a-2509491a8b11",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:09.17039+00",
+  "updated_at": "2026-11-06 10:19:09.17039+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "877275aa-abcd-4d8d-999c-c4e3dfd815b8",
   "title": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)",
   "year": 2024,
@@ -12015,6 +13185,21 @@
   "level": "OL"
  },
  {
+  "id": "88119479-e8bd-4137-9c19-f558eb07b889",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "6d49c5c7-a98b-4a93-8c18-aefbf5006753",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:36.087741+00",
+  "updated_at": "2026-11-06 10:19:36.087741+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "8843b3da-1439-48db-afc6-eaa269e288a5",
   "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1C",
   "year": 2019,
@@ -12103,6 +13288,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "89988cb0-7d5f-43a0-99ba-6244a2ff9290",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "74f4f6be-2e9e-4bcc-b3c9-c9a2b50f0a8e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:17.179695+00",
+  "updated_at": "2026-11-06 10:19:17.179695+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "89a176a4-8149-4fed-8c48-6a9238a3ba6d",
@@ -12270,6 +13470,21 @@
   "level": "AS"
  },
  {
+  "id": "8ad25008-d0a9-4c6b-a0a2-3c72e96d618e",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:22.444646+00",
+  "updated_at": "2026-11-06 10:19:22.444646+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "8ae8b303-5cde-4b65-b09e-3d309879db42",
   "title": "Edexcel IAL Physics — Unit 2: Waves and Electricity (WPH12/01)",
   "year": 2022,
@@ -12283,6 +13498,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "8af6b865-027b-4a63-aabb-140a5e267afe",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:10.910843+00",
+  "updated_at": "2026-11-06 10:19:10.910843+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "8b2a3811-5057-4d2f-b905-56de6a3e794d",
@@ -12480,6 +13710,21 @@
   "level": "OL"
  },
  {
+  "id": "8d066f30-b6ba-42ca-b322-0e901814e874",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:19.461125+00",
+  "updated_at": "2026-11-06 10:19:19.461125+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "8d112123-5c8e-4c28-9bc8-11d7542021b0",
   "title": "Edexcel IAL Maths — Statistics S2 (WST02/01)",
   "year": 2025,
@@ -12538,6 +13783,36 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-physics-9203/",
   "subject_slug": "physics-oxfordaqa",
   "level": "IGCSE"
+ },
+ {
+  "id": "8d513098-a71c-4019-94fe-9f35ec51653b",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "fe718777-5109-452a-8075-5dead76a6c91",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:39.792826+00",
+  "updated_at": "2026-11-06 10:19:39.792826+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
+  "id": "8dc4067c-babe-4a1f-b40d-888fa13fedc1",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "bb2b9146-d21a-494c-921c-4a558e57186a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:56.046116+00",
+  "updated_at": "2026-11-06 10:31:56.046116+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "8dc53acc-11a5-4c38-a398-1f4e053fe11d",
@@ -13065,6 +14340,36 @@
   "level": "AS"
  },
  {
+  "id": "93623a15-fe0b-48dd-905f-9e3db774549d",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "23861578-dacc-4654-992b-b7ae20456cf5",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:56.425307+00",
+  "updated_at": "2026-11-06 10:31:56.425307+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "938789ca-a4a7-4988-b932-b5aaed5bee9f",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:08.36216+00",
+  "updated_at": "2026-11-06 10:19:08.36216+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "94310478-d723-4fb6-a3cf-ffddbd38370d",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 2: Algorithms, Programming and Logic (0478/22)",
   "year": 2024,
@@ -13168,6 +14473,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "951ffdcc-5b0d-4327-a7ca-e2da25b9268f",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:33.685232+00",
+  "updated_at": "2026-11-06 10:19:33.685232+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
  },
  {
   "id": "9521e02b-ab7d-4cc4-9751-5a2fe588c808",
@@ -13485,6 +14805,36 @@
   "level": "OL"
  },
  {
+  "id": "9835065a-c8a1-4d02-849b-b62695bff537",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:41.390252+00",
+  "updated_at": "2026-11-06 10:19:41.390252+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
+  "id": "9860be86-f4c7-40a4-94b3-1f2e98275c1e",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "bb2b9146-d21a-494c-921c-4a558e57186a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:11.819024+00",
+  "updated_at": "2026-11-06 10:19:11.819024+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "98748fc0-2c0e-4ac4-afd4-9c2fae011e59",
   "title": "Cambridge IGCSE Physics 0625 — Paper 2: Multiple Choice Extended (0625/22)",
   "year": 2020,
@@ -13635,6 +14985,21 @@
   "level": "AS"
  },
  {
+  "id": "9a08388c-a087-4231-9d9d-c7ebe5f0196e",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:28.448307+00",
+  "updated_at": "2026-11-06 10:19:28.448307+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "9a9bc4ac-79e9-4886-8d66-5bd8818c0b58",
   "title": "Cambridge IGCSE Maths 0580 — Paper 2: Extended (0580/22)",
   "year": 2021,
@@ -13740,6 +15105,21 @@
   "level": "AS"
  },
  {
+  "id": "9b971bb0-b1a1-4466-9ab1-838eb3865dea",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:23.07351+00",
+  "updated_at": "2026-11-06 10:19:23.07351+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "9bc4b678-6444-48bf-b991-0ff9f20c40a0",
   "title": "Cambridge International AS Level Physics 9702 — Paper 1",
   "year": 2025,
@@ -13797,6 +15177,21 @@
   "updated_at": "2026-10-25 09:39:11.235236+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "9c4e4031-9350-43ac-991b-fbe40374c4ef",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:29.99448+00",
+  "updated_at": "2026-11-06 10:19:29.99448+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -14010,6 +15405,21 @@
   "level": "OL"
  },
  {
+  "id": "9f10dbfe-4ee4-44e6-bdaf-f8212812da07",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "8979d094-7614-4975-af24-ac5af93146aa",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:41.049243+00",
+  "updated_at": "2026-11-06 10:19:41.049243+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "9f14667c-a643-4dd9-9564-c5ae8c6bf03a",
   "title": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 3: Listening",
   "year": 2025,
@@ -14023,6 +15433,21 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
   "subject_slug": "english-as-a-second-language-oxford",
   "level": "IGCSE"
+ },
+ {
+  "id": "9f48975a-24a9-4356-9a06-7b84ea3dd6b5",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "553d3a83-1ae6-4883-9181-842eba00e658",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:11.305563+00",
+  "updated_at": "2026-11-06 10:19:11.305563+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "9f561757-044e-41d5-8f8b-7e9bf234170a",
@@ -14100,6 +15525,21 @@
   "level": "AS"
  },
  {
+  "id": "a08600b2-5eb6-4a0b-ac45-e3e54b2d5c7c",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "790b7ddb-9e91-4c0f-aa5a-d4bf692e9d0b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:57.222609+00",
+  "updated_at": "2026-11-06 10:31:57.222609+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "a089b40c-4770-45a7-b39c-83c8af8ceb93",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2016,
@@ -14128,6 +15568,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
   "level": "A2"
+ },
+ {
+  "id": "a0b370bd-3845-4c7b-80f2-22257116b494",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:33.970396+00",
+  "updated_at": "2026-11-06 10:19:33.970396+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
  },
  {
   "id": "a0bd322e-da69-42e9-90f5-8b6794e211b6",
@@ -14205,6 +15660,21 @@
   "level": "OL"
  },
  {
+  "id": "a1023156-9847-4ce5-8323-b9282aaae2d5",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:21.779676+00",
+  "updated_at": "2026-11-06 10:19:21.779676+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "a10b4e17-633a-4db1-8595-84e39c75c17b",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2017,
@@ -14265,6 +15735,21 @@
   "level": "AS"
  },
  {
+  "id": "a14767b8-ba76-487b-8a8b-2f9d5d29096b",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:08.003902+00",
+  "updated_at": "2026-11-06 10:19:08.003902+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
   "id": "a1b96c76-a80a-4013-8d98-b8767e0e0b1f",
   "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
   "year": 2025,
@@ -14322,6 +15807,21 @@
   "updated_at": "2026-10-07 15:14:58.742894+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "a2127ffe-c940-4d34-96bd-ff799d5f9a25",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:41.986883+00",
+  "updated_at": "2026-11-06 10:19:41.986883+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
   "level": "A2"
  },
  {
@@ -14430,6 +15930,21 @@
   "level": "AS"
  },
  {
+  "id": "a390932f-a955-4fea-8487-bbdd32dc3c5a",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:27.55219+00",
+  "updated_at": "2026-11-06 10:19:27.55219+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "a3a4420e-2bc9-4922-abd4-7edfc4a79c5c",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2017,
@@ -14533,6 +16048,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-3/QP/November%202022%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "a4cef940-70e9-4895-8b98-0e51943cae4e",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "ecffcbc2-903b-4d94-b049-faa37d5fca59",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:14.507946+00",
+  "updated_at": "2026-11-06 10:20:14.507946+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "a4f12b32-70a1-46a8-be7c-e2412ce8c784",
@@ -14805,6 +16335,51 @@
   "level": "A2"
  },
  {
+  "id": "a8a5d9cf-3358-47eb-bb05-68d720b8fb14",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:12.435096+00",
+  "updated_at": "2026-11-06 10:19:12.435096+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "a9184b34-c7bb-47a0-beff-49d77aa7b958",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option A): Unit S2",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option A)",
+  "topic_id": "bf7b67d9-fd87-4e75-9db8-475a4ac11816",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:19.596895+00",
+  "updated_at": "2026-11-06 10:20:19.596895+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
+  "id": "a9688807-6bca-44fa-82aa-c7a647433cbb",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:27.84045+00",
+  "updated_at": "2026-11-06 10:19:27.84045+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "a9980cb3-2191-4fdb-96af-3bc158e6cd09",
   "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
   "year": 2022,
@@ -14923,6 +16498,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-1/QP/March%202021%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "aa783660-244f-4bee-9e70-5912ec4a2f80",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "0a09dfe9-f07b-4b8d-a8ef-643ef9f0dec2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:16.453007+00",
+  "updated_at": "2026-11-06 10:19:16.453007+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "aa8aeea7-4b29-4cd3-860f-6c93bfecadae",
@@ -15075,6 +16665,21 @@
   "level": "AS"
  },
  {
+  "id": "abdcc434-f49f-475d-bdbe-102bc7ab3cc6",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:31.33974+00",
+  "updated_at": "2026-11-06 10:19:31.33974+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "abf8ce48-1acf-4222-9953-2e336bbe7014",
   "title": "Edexcel IAL Physics — Unit 5: Thermodynamics, Radiation, Oscillations (WPH15/01)",
   "year": 2024,
@@ -15117,6 +16722,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-2/QP/June%202018%20(v1)%20QP.pdf",
   "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "ad07d5de-c16a-4d15-82f4-f59994ed1f18",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "b5050701-df30-41b1-85b4-c077336ec527",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:52.970449+00",
+  "updated_at": "2026-11-06 10:31:52.970449+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -15450,6 +17070,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "b1ff4458-f6dc-429f-aada-7bab870ea458",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "1abfa1ab-7632-44d2-9e2e-7c1e04e25317",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:38.46281+00",
+  "updated_at": "2026-11-06 10:19:38.46281+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "b24cf8f3-ce38-4255-91fc-b096ddd05a01",
   "title": "Cambridge International AS Level Physics 9702 — Paper 3",
   "year": 2021,
@@ -15600,6 +17235,21 @@
   "level": "OL"
  },
  {
+  "id": "b33d8aac-fd8c-4b22-9e07-664c764faa18",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:20.852274+00",
+  "updated_at": "2026-11-06 10:19:20.852274+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "b36dc349-6124-420d-a526-0baa824eea84",
   "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
   "year": 2023,
@@ -15673,6 +17323,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "b41bda15-a3ee-4ad7-9823-9f4807f22e0b",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:16.794684+00",
+  "updated_at": "2026-11-06 10:19:16.794684+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "b459f238-7e06-4010-a319-105d45537019",
@@ -15780,6 +17445,21 @@
   "level": "AS"
  },
  {
+  "id": "b60164fe-cc76-42a9-bfea-d7db5c2b9dc5",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:35.361848+00",
+  "updated_at": "2026-11-06 10:19:35.361848+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "b6447f23-481f-4efc-833a-596f39205abf",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
   "year": 2023,
@@ -15882,6 +17562,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "b71be0fa-3073-4839-84bf-a136b879a958",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:14.271446+00",
+  "updated_at": "2026-11-06 10:19:14.271446+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "A2"
  },
  {
@@ -16155,6 +17850,21 @@
   "level": "AS"
  },
  {
+  "id": "b926424c-f2ea-4f59-931e-4d55786204fc",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "b963cbab-1e8f-4742-b1ca-a604e9f42582",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:05.437902+00",
+  "updated_at": "2026-11-06 10:32:05.437902+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "b92e42d2-f8ec-475c-89af-7b158e27d754",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
   "year": 2025,
@@ -16395,6 +18105,21 @@
   "level": "AS"
  },
  {
+  "id": "bb55bc63-781d-4b64-80d2-06a43ee708ed",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:28.152033+00",
+  "updated_at": "2026-11-06 10:19:28.152033+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "bbcae981-ae3c-4703-8d78-35d7d58e76c1",
   "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
   "year": 2020,
@@ -16438,6 +18163,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/GCSE/Past-Papers/CAIE/Paper-1/QP/June%202018%20(v1)%20QP.pdf",
   "subject_slug": "computer-science",
   "level": "OL"
+ },
+ {
+  "id": "bc78e042-8a25-4fd9-a575-a066191c298a",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:13.645619+00",
+  "updated_at": "2026-11-06 10:19:13.645619+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "bd33d771-bb61-4ca5-9c75-3f3dc16dc6c3",
@@ -16710,6 +18450,21 @@
   "level": "AS"
  },
  {
+  "id": "bfa1a9cc-2082-4c3a-b97e-d89004593573",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:00.211043+00",
+  "updated_at": "2026-11-06 10:32:00.211043+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "bfce48d8-da64-408e-ae1d-15f4123a2dcf",
   "title": "Cambridge International A Level Physics 9702 — Paper 4",
   "year": 2021,
@@ -16827,6 +18582,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/Paper-S1/QP/November%202018%20(v1)%20QP%20-%20S1.pdf",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "c06b0e78-2a0e-4943-aa89-ba78381fa7c4",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:32.351894+00",
+  "updated_at": "2026-11-06 10:19:32.351894+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -17112,6 +18882,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/Unit-6/January%202017%20(IAL)%20QP%20-%20Unit%206%20Edexcel%20Physics%20A-level.pdf",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "c3a7834b-ec2c-4998-a4fa-6326ddc8ac23",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:14.576668+00",
+  "updated_at": "2026-11-06 10:19:14.576668+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "A2"
  },
  {
@@ -17625,6 +19410,51 @@
   "level": "A2"
  },
  {
+  "id": "ca1c28b3-b3fd-4fa9-92a0-0fa57bcb28c1",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2020,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "de471938-e394-4993-a556-636b219d90f0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:58.178622+00",
+  "updated_at": "2026-11-06 10:31:58.178622+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "ca41b321-472a-4187-8d48-fa3553ea9ff3",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "72b40675-c9b6-4b33-9a42-3a5e4d7bf623",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:04.352795+00",
+  "updated_at": "2026-11-06 10:19:04.352795+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
+  "id": "ca4e1eaf-a67d-46e1-8044-abfd80ba1727",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:26.850845+00",
+  "updated_at": "2026-11-06 10:19:26.850845+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "ca4ef8a2-496f-440a-9a04-502708344370",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 4",
   "year": 2021,
@@ -17653,6 +19483,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/Edexcel-IAL/Pure/C12/QP/January%202017%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "ca9f553d-d314-4aef-85d3-46ac7fe8af3d",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "142edce8-6f28-4c4b-a0cb-a36ec7979ad7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:05.816428+00",
+  "updated_at": "2026-11-06 10:20:05.816428+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
+  "id": "caa5813c-d80a-4bbe-b67a-af0ad6b27d25",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:55.398192+00",
+  "updated_at": "2026-11-06 10:31:55.398192+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "cab0fd00-aebd-4c0f-b49b-57f7c9378e52",
@@ -17893,6 +19753,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-2/International/QP/June%202018%20(v1)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "cd350383-c473-43a9-8387-43200eb2a614",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "cfbce246-b7a9-44d5-8b17-a02a51908f69",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:06.689679+00",
+  "updated_at": "2026-11-06 10:19:06.689679+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "cd3e6f89-46da-4905-9281-794603de1f21",
@@ -18180,6 +20055,21 @@
   "level": "OL"
  },
  {
+  "id": "cfd7b3df-242f-4f69-99fa-34f32846e297",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "128ec2c3-400d-41b5-b087-6b6f0da0b13f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:04.720888+00",
+  "updated_at": "2026-11-06 10:19:04.720888+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
   "id": "d006f6e8-f636-4fc0-8a54-3559229faa8e",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 3",
   "year": 2023,
@@ -18237,6 +20127,51 @@
   "updated_at": "2026-10-31 20:05:13.448647+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
+  "level": "AS"
+ },
+ {
+  "id": "d06eac75-ff10-4959-8ba9-1debfca1047d",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:22.077737+00",
+  "updated_at": "2026-11-06 10:19:22.077737+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
+  "id": "d06f3e0e-f335-4e70-beb4-ed5fc4d5db70",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:09.899152+00",
+  "updated_at": "2026-11-06 10:19:09.899152+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "d0889774-8d44-44f5-a5ae-95170ce65de2",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:03.959576+00",
+  "updated_at": "2026-11-06 10:32:03.959576+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
   "level": "AS"
  },
  {
@@ -18795,6 +20730,36 @@
   "level": "A2"
  },
  {
+  "id": "d53e2d45-9ee2-47ca-99ad-a3426d2f5325",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "3e7d3c8d-2331-4ccd-8550-9a2ebc146eae",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:16.192928+00",
+  "updated_at": "2026-11-06 10:20:16.192928+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
+  "id": "d599b265-0c46-4522-a6d1-542b0c2278cd",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "c0f9eaa1-8b56-4551-a689-10d00f5d9f91",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:35.082434+00",
+  "updated_at": "2026-11-06 10:19:35.082434+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
+ },
+ {
   "id": "d59d3128-10fc-4647-a9e6-67cb9c67fa9a",
   "title": "Cambridge International AS Level Computer Science 9618 — Paper 1",
   "year": 2021,
@@ -18943,6 +20908,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-1/International/QP/November%202017%20(v1)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "d8243a50-5825-4f23-9177-30753c9f9c13",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Electricity, Waves and Particles",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:00.500244+00",
+  "updated_at": "2026-11-06 10:32:00.500244+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
  },
  {
   "id": "d8544718-d58e-4713-8006-05ac11183125",
@@ -19380,6 +21360,21 @@
   "level": "IGCSE"
  },
  {
+  "id": "dcc0e920-d32f-4c5a-8d9d-5ffab50c55f5",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "2c6782fc-8284-439b-add7-aebcf11086dd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:58.588568+00",
+  "updated_at": "2026-11-06 10:31:58.588568+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "dd6e78f1-08d4-4960-9e3b-d052f5a5e710",
   "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
   "year": 2024,
@@ -19438,6 +21433,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "de685b7a-e082-444a-ab52-6b62d1ba2408",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:15.803142+00",
+  "updated_at": "2026-11-06 10:19:15.803142+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "de876b5c-47c3-4b6b-a97d-3a4be7e548d3",
@@ -19590,6 +21600,21 @@
   "level": "A2"
  },
  {
+  "id": "dfd7213d-796a-47f9-b228-84f2e7397538",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "4f83f419-29d8-409a-8e9e-5e319cee5272",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:05.313224+00",
+  "updated_at": "2026-11-06 10:19:05.313224+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
+ },
+ {
   "id": "dfd93820-21c0-4187-ae87-05ad02d459df",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2025,
@@ -19618,6 +21643,21 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
   "subject_slug": "physics",
   "level": "AS"
+ },
+ {
+  "id": "e03f23cd-4488-4416-ab94-797208cc63d1",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:28.796894+00",
+  "updated_at": "2026-11-06 10:19:28.796894+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
  },
  {
   "id": "e092edc1-42b0-424e-bd4e-5996fba8e1dd",
@@ -19738,6 +21778,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL"
+ },
+ {
+  "id": "e11b5080-c858-432c-9a16-4da6e0beb4e3",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:54.457095+00",
+  "updated_at": "2026-11-06 10:31:54.457095+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "AS"
  },
  {
   "id": "e13cdf00-2b96-47fd-8aa6-c94b699895f4",
@@ -19890,6 +21945,21 @@
   "level": "A2"
  },
  {
+  "id": "e2d2980e-bd5f-4cf1-9ff2-768b172bc864",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:05.996224+00",
+  "updated_at": "2026-11-06 10:32:05.996224+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "e2f491d5-827e-45f5-9039-88c473108c21",
   "title": "Cambridge IGCSE Computer Science 0478 — Paper 1: Computer Systems (0478/12)",
   "year": 2015,
@@ -19947,6 +22017,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-2/QP/March%202025%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "e37c91f7-a166-4cfd-9b9b-0c1cd6233afc",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: The Diversity of Living Organisms",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "0451d33f-4956-43d3-9c16-4ecc7cfadf26",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:07.682131+00",
+  "updated_at": "2026-11-06 10:19:07.682131+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -20025,6 +22110,21 @@
   "level": "OL"
  },
  {
+  "id": "e4facf04-1e98-47f5-97d0-5ba298bea218",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2 (Option B): Unit M2",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 2 (Option B)",
+  "topic_id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:59.951806+00",
+  "updated_at": "2026-11-06 10:19:59.951806+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "e5295dbe-a735-4656-aedb-e4af76286e8e",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 3",
   "year": 2018,
@@ -20037,6 +22137,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Computer-Science/A-level/Past-Papers/CAIE/Paper-3/June%202018%20(v1)%20QP%20-%20Paper%203%20CAIE%20Computer%20Science%20A-level.pdf",
   "subject_slug": "computer-science",
+  "level": "A2"
+ },
+ {
+  "id": "e5ae6b24-c296-4ef4-8b74-b5bb0ac90005",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:02.554231+00",
+  "updated_at": "2026-11-06 10:32:02.554231+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -20172,6 +22287,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-2/QP/Specimen%202022%20QP.pdf",
   "subject_slug": "physics",
+  "level": "AS"
+ },
+ {
+  "id": "e75e4e7b-3cd0-4c68-bfcd-f8031553be1f",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:18.196656+00",
+  "updated_at": "2026-11-06 10:19:18.196656+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "AS"
  },
  {
@@ -20400,6 +22530,21 @@
   "level": "OL"
  },
  {
+  "id": "e9e3be70-6b82-44ab-aee3-cca131ca1131",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:02.189971+00",
+  "updated_at": "2026-11-06 10:32:02.189971+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "e9fa06d0-81f9-45d3-becf-9e1f9eedc1ee",
   "title": "Edexcel IAL Biology — Unit 6: Practical Biology and Investigative Skills (WBI16/01)",
   "year": 2024,
@@ -20532,6 +22677,21 @@
   "updated_at": "2026-10-03 06:24:35.88017+00",
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html",
   "subject_slug": "mathematics",
+  "level": "AS"
+ },
+ {
+  "id": "eb161a00-8944-441c-902d-a1eda0b494f4",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Biological Systems and Disease",
+  "year": 2020,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "9be38f1a-66b2-463d-9bcb-9b06dfa9ab76",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:54.153023+00",
+  "updated_at": "2026-11-06 10:31:54.153023+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
   "level": "AS"
  },
  {
@@ -20805,6 +22965,36 @@
   "level": "OL"
  },
  {
+  "id": "edf6ac2a-7cdb-4353-bfb2-b1f4252a8ba6",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:19.828919+00",
+  "updated_at": "2026-11-06 10:19:19.828919+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
+  "id": "ee02e432-5a04-408f-a7d4-ab54969fcc7c",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 3",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:31.607652+00",
+  "updated_at": "2026-11-06 10:19:31.607652+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
+ },
+ {
   "id": "ee80dcd8-00e3-4241-8297-566aa159c6ba",
   "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
   "year": 2019,
@@ -21000,6 +23190,21 @@
   "level": "AS"
  },
  {
+  "id": "f1259481-b690-4d37-8be3-9b79909cd2ba",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "b963cbab-1e8f-4742-b1ca-a604e9f42582",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:41.685663+00",
+  "updated_at": "2026-11-06 10:19:41.685663+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "f130d60a-1079-424e-870c-f04c900d1190",
   "title": "Cambridge International A Level Physics 9702 — Paper 4",
   "year": 2021,
@@ -21012,6 +23217,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/CAIE/Paper-4/QP/November%202021%20(v1)%20QP.pdf",
   "subject_slug": "physics",
+  "level": "A2"
+ },
+ {
+  "id": "f18f9884-a28b-4ac5-aaa0-ff4efc3c607c",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 3: Physics in Practice",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:32.656669+00",
+  "updated_at": "2026-11-06 10:19:32.656669+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -21028,6 +23248,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/A-level/Past-Papers/Edexcel-IAL/2018-spec/Unit-6/QP/October%202020%20(IAL)%20QP.pdf",
   "subject_slug": "physics",
   "level": "A2"
+ },
+ {
+  "id": "f1f36eec-63b7-41f3-972a-c0c53d86fa28",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:36.443783+00",
+  "updated_at": "2026-11-06 10:19:36.443783+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "AS"
  },
  {
   "id": "f1f928a8-a418-46df-988e-2f6b8f3388f8",
@@ -21058,6 +23293,36 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Physics/GCSE/Past-Papers/CIE/Paper-4/International/QP/March%202022%20(v2)%20QP.pdf",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "f22da804-203d-4e67-99be-f09cdfbcdb9f",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 3",
+  "topic_id": "74f4f6be-2e9e-4bcc-b3c9-c9a2b50f0a8e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:10.502111+00",
+  "updated_at": "2026-11-06 10:19:10.502111+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
+  "id": "f22f6bde-f1fc-44ba-82e3-2d774b8792b5",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:29.095686+00",
+  "updated_at": "2026-11-06 10:19:29.095686+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "A2"
  },
  {
   "id": "f29f3dd9-def5-4bf7-b0be-5b170c504206",
@@ -21105,6 +23370,21 @@
   "level": "A2"
  },
  {
+  "id": "f339b841-c1cf-438d-900e-80c39fcdf178",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:59.597368+00",
+  "updated_at": "2026-11-06 10:31:59.597368+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "f3c025e1-d51c-4a53-843b-b3dccb58adab",
   "title": "Edexcel IAL Maths — Pure Mathematics P1 (WMA11/01)",
   "year": 2024,
@@ -21132,6 +23412,21 @@
   "updated_at": "2026-10-25 07:00:33.057877+00",
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/Papers/CIE/CAIE/Pure-3/QP/March%202020%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
+  "level": "A2"
+ },
+ {
+  "id": "f3f37fd2-51aa-4bcf-bd87-1ac73b8ca58a",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Fields and Their Consequences",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:00.804209+00",
+  "updated_at": "2026-11-06 10:32:00.804209+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
   "level": "A2"
  },
  {
@@ -21375,6 +23670,21 @@
   "level": "AS"
  },
  {
+  "id": "f60dcfb1-c747-46f6-889e-cdd8061e8852",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:20:07.997731+00",
+  "updated_at": "2026-11-06 10:20:07.997731+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
+ },
+ {
   "id": "f61833b0-691e-4cf0-8a8d-6bf288f440ed",
   "title": "Cambridge IGCSE Biology 0610 — Paper 4 (0610/42)",
   "year": 2023,
@@ -21495,6 +23805,21 @@
   "level": "OL"
  },
  {
+  "id": "f6ca9453-c862-48ef-aa34-c0bab9ef2ec7",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2026,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:17.477712+00",
+  "updated_at": "2026-11-06 10:19:17.477712+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
+ },
+ {
   "id": "f6d03a76-7a40-4f2a-8ae3-43f2d4ee462b",
   "title": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)",
   "year": 2025,
@@ -21508,6 +23833,21 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL"
+ },
+ {
+  "id": "f6fdee9d-75c2-4f1f-b73c-ea2f0e37ba8b",
+  "title": "OxfordAQA International A-level Physics 9630 — Paper 1: Mechanics, Materials and Atoms",
+  "year": 2025,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:18.996292+00",
+  "updated_at": "2026-11-06 10:19:18.996292+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/",
+  "subject_slug": "physics-ial",
+  "level": "AS"
  },
  {
   "id": "f719af8c-023c-4545-aa0a-773ac33117ec",
@@ -21690,6 +24030,21 @@
   "level": "A2"
  },
  {
+  "id": "f94f2bfa-5c77-4f5e-b002-3f172d61884b",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "2c6782fc-8284-439b-add7-aebcf11086dd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:13.928213+00",
+  "updated_at": "2026-11-06 10:19:13.928213+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "f96f3d5e-5a00-4e32-81e2-27486989e108",
   "title": "Cambridge IGCSE First Language English 0500 — Paper 1: Reading (0500/12)",
   "year": 2025,
@@ -21733,6 +24088,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/GCSE/Past-Papers/CIE/Paper-2/International/QP/March%202023%20(v2)%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "OL"
+ },
+ {
+  "id": "fa42c24a-ef99-4287-96b8-6e9df7179af8",
+  "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P2",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "e1c539aa-21e2-4dc4-86b8-18df470636f6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:32:04.409593+00",
+  "updated_at": "2026-11-06 10:32:04.409593+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
+  "subject_slug": "mathematics-ial",
+  "level": "A2"
  },
  {
   "id": "fa90b333-4cf7-4a94-a13c-84358811e46e",
@@ -21810,6 +24180,21 @@
   "level": "AS"
  },
  {
+  "id": "fb72ae8f-4e18-4fa5-aabd-4c4c14edb82b",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 2: Control",
+  "year": 2019,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:31:58.943749+00",
+  "updated_at": "2026-11-06 10:31:58.943749+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
+ },
+ {
   "id": "fb773aa4-1342-44f9-bdb8-d23ead4881d9",
   "title": "Cambridge International A Level Physics 9702 — Paper 5",
   "year": 2024,
@@ -21853,6 +24238,21 @@
   "source_url": "https://pmt.physicsandmathstutor.com/download/Maths/A-level/S1/Papers-Edexcel/QP/June%202017%20QP.pdf",
   "subject_slug": "mathematics",
   "level": "AS"
+ },
+ {
+  "id": "fbebcfa8-8b43-4dca-8326-9edadecdddd6",
+  "title": "OxfordAQA International A-level Biology 9610 — Paper 1: Populations and Genes",
+  "year": 2024,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-06 10:19:13.068906+00",
+  "updated_at": "2026-11-06 10:19:13.068906+00",
+  "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/",
+  "subject_slug": "biology-ial",
+  "level": "A2"
  },
  {
   "id": "fcd70729-4582-450e-9e51-3c7207e60e05",

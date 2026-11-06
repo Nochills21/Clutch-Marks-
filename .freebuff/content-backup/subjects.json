@@ -31,9 +31,9 @@
   "icon": "BookOpen",
   "color": "primary",
   "sort_order": 26,
-  "is_active": false,
+  "is_active": true,
   "created_at": "2026-11-02 13:42:11.821264+00",
-  "updated_at": "2026-11-02 13:42:11.821264+00"
+  "updated_at": "2026-11-06 10:24:48.18807+00"
  },
  {
   "id": "3e9fe43e-ccce-4e41-8b4f-b600d370f0b6",
