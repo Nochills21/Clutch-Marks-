@@ -79,6 +79,30 @@
     --gold-deep: 32 80% 30%;
     --gold-tint: 42 90% 96%;
 
+    /* --- skin axis (classic | studio) ---
+       `--font-display` is the one lever that changes the typographic voice
+       between skins: classic is a serif in sentence case, studio is a grotesque
+       forced to uppercase. Weight, tracking and transform are tokens too, so a
+       heading utility never has to branch on the skin's name. */
+    --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --font-display-weight: 600;
+    --font-display-tracking: -0.02em;
+    --font-display-transform: none;
+
+    /* Band surfaces. `--paper` is a light band in BOTH modes on purpose: the
+       studio skin alternates ink and paper down a long page. */
+    --canvas: 40 33% 99%;
+    --paper: 48 40% 97.5%;
+    --ink: 240 10% 9%;
+    --signal: 0 68% 45%;
+    --headline-accent: 43 95% 52%;
+
+    /* Motion contract (DESIGN.md): transform/opacity only, three durations. */
+    --dur-1: 160ms;
+    --dur-2: 240ms;
+    --dur-3: 320ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
     /* Legacy aliases — all gold now. */
     --neon-blue: 40 92% 38%;
     --neon-purple: 35 85% 44%;
@@ -177,6 +201,14 @@
     --gold-deep: 34 70% 42%;
     --gold-tint: 42 60% 12%;
 
+    /* Classic dark keeps its ink canvas; the paper band stays light so the
+       alternating rhythm is available in this skin too, if a page uses it. */
+    --canvas: 240 8% 4.5%;
+    --paper: 48 30% 96%;
+    --ink: 240 10% 9%;
+    --signal: 0 72% 58%;
+    --headline-accent: 43 92% 55%;
+
     --neon-blue: 43 92% 55%;
     --neon-purple: 36 85% 58%;
     --neon-cyan: 45 96% 66%;
@@ -251,7 +283,7 @@
 
   /* Display serif for headings: the single biggest signal of "premium" here. */
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    font-family: var(--font-display);
     font-variation-settings: 'SOFT' 0, 'WONK' 0;
     @apply tracking-tight;
   }
@@ -315,7 +347,7 @@
   /* ---------- typography ---------- */
 
   .font-display {
-    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    font-family: var(--font-display);
   }
 
   .font-mono {
@@ -330,8 +362,8 @@
   }
 
   .display-xl {
-    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
     letter-spacing: -0.03em;
     line-height: 1.02;
   }
@@ -900,9 +932,10 @@
 
   .cm-m-title {
     margin: 0.6rem 0 0;
-    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    text-transform: var(--font-display-transform);
     line-height: 1.08;
     font-size: clamp(1.75rem, 1.25rem + 2.5vw, 2.75rem);
     color: hsl(var(--m-ink));
@@ -1180,6 +1213,139 @@
     --hairline: hsla(0, 0%, 100%, 0.07);
     --hairline-strong: hsla(0, 0%, 100%, 0.13);
   }
+
+  /* ---------- skin utilities (plan A1/A5/A7) ---------- */
+
+  /* Band surfaces: the alternating canvas/paper rhythm. In classic both resolve
+     to the app's own background, so a band is a no-op there and a page never
+     has to branch on the skin. */
+  .band {
+    background: hsl(var(--canvas));
+    color: hsl(var(--foreground));
+  }
+
+  .band-paper {
+    background: hsl(var(--paper));
+    color: hsl(var(--ink));
+  }
+
+  /* On a paper band the muted tokens belong to the band's ink, not the page's —
+     otherwise a light band inside a dark skin gets washed-out grey text. */
+  .band-paper .text-muted-foreground,
+  .band-paper .lede {
+    color: hsl(var(--ink) / 0.66);
+  }
+
+  /* The hero/statement heading. `--font-display-transform` is `none` in classic
+     and `uppercase` in studio, so one class is correct in both skins. */
+  .display-hero {
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    text-transform: var(--font-display-transform);
+    line-height: 0.98;
+    font-size: clamp(2.35rem, 6.4vw, 4.75rem);
+    text-wrap: balance;
+  }
+
+  .display-section {
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    text-transform: var(--font-display-transform);
+    line-height: 1.04;
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    text-wrap: balance;
+  }
+
+  /* One accent word per headline, never a gradient. */
+  .headline-accent {
+    color: hsl(var(--headline-accent));
+  }
+
+  /* Hairline rule — the studio skin's replacement for a card border. */
+  .rule {
+    height: 1px;
+    border: 0;
+    background: hsl(var(--hairline-strong));
+  }
+
+  /* Uppercase tracked label with the three-bar mark beside it. */
+  .eyebrow-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: hsl(var(--headline-accent));
+  }
+
+  /* Infinite marquee. Duplicate the children once: the animation translates
+     exactly half the track, so the loop has no visible seam. */
+  .marquee {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    animation: cm-marquee 42s linear infinite;
+  }
+
+  .marquee:hover,
+  .marquee:focus-within {
+    animation-play-state: paused;
+  }
+
+  @keyframes cm-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Horizontal rail. Scroll-snap is the cheap 120 fps carousel: no JS, no
+     inertia to reimplement, and a trackpad already does the gesture. */
+  .rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > * {
+    flex: 0 0 min(21rem, 82vw);
+    scroll-snap-align: start;
+  }
+
+  /* Entrance reveal. The hidden state is a separate class so the final state is
+     what renders without JS: `useReveal` adds `reveal-armed` only when an
+     IntersectionObserver exists, then `is-in` on entry. */
+  .reveal-armed {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+  }
+
+  .reveal-armed.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-armed {
+      opacity: 1;
+      transform: none;
+    }
+
+    .marquee {
+      animation: none;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1193,5 +1359,252 @@
   /* Smooth scrolling is motion: someone who asked for less should jump. */
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ============================================================================
+   STUDIO SKIN — `html[data-skin="studio"]`
+
+   A second design, not a palette swap. Two things make it read differently from
+   classic at a glance: the display face is a tightened grotesque forced to
+   uppercase, and the page alternates ink and paper bands instead of sitting on
+   one canvas.
+
+   Both `.cm-study` scopes are listed beside their html selector. `.cm-study`
+   re-points the colour tokens locally so study pages are self-contained, and a
+   local declaration always beats an inherited one — without these companions a
+   note reader would keep gold while the rest of the app turned cobalt.
+
+   Specificity note: `[data-skin="studio"].dark` (0,2,0) must outrank both
+   `[data-skin="studio"]` and `.dark` alone, and it does. Do not collapse these
+   into one block or the dark skin will silently win the light mode.
+   ========================================================================== */
+@layer base {
+  [data-skin="studio"],
+  [data-skin="studio"] .cm-study {
+    --background: 45 17% 95%;
+    --foreground: 213 29% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 29% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 29% 9%;
+
+    /* Cobalt deep enough for AA on paper; #4F8CFF is the dark-mode value, where
+       the canvas carries the contrast instead. */
+    --primary: 219 100% 47%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 219 100% 62%;
+
+    --secondary: 45 12% 92%;
+    --secondary-foreground: 213 22% 16%;
+
+    --muted: 45 12% 92%;
+    --muted-foreground: 215 14% 40%;
+
+    --accent: 219 100% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 10% 86%;
+    --input: 45 10% 84%;
+    --ring: 219 100% 47%;
+
+    /* The `--gold-*` names are load-bearing across ~32 components. Re-pointing
+       them here makes every existing gold surface follow the skin with no
+       rename pass; new code should read `--accent`. */
+    --gold: 219 100% 47%;
+    --gold-bright: 219 100% 62%;
+    --gold-soft: 213 90% 70%;
+    --gold-deep: 219 80% 36%;
+    --gold-tint: 219 80% 95%;
+
+    --neon-blue: 219 100% 47%;
+    --neon-purple: 262 70% 55%;
+    --neon-cyan: 190 90% 45%;
+    --neon-red: 0 84% 48%;
+
+    /* The navigation stays ink in both modes: it is the one dark anchor a paper
+       page gets, and it is what makes the skin recognisable on light. */
+    --sidebar-background: 213 29% 7%;
+    --sidebar-foreground: 210 16% 86%;
+    --sidebar-primary: 219 100% 62%;
+    --sidebar-primary-foreground: 213 29% 7%;
+    --sidebar-accent: 213 24% 14%;
+    --sidebar-accent-foreground: 210 16% 94%;
+    --sidebar-border: 213 18% 16%;
+    --sidebar-ring: 219 100% 62%;
+
+    --success: 158 55% 32%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 88% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    --canvas: 45 17% 95%;
+    --paper: 45 20% 97%;
+    --ink: 213 29% 8%;
+    --signal: 0 100% 58%;
+    --headline-accent: 0 100% 58%;
+
+    --font-display: 'Clash Display', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display-weight: 700;
+    --font-display-tracking: -0.035em;
+    --font-display-transform: uppercase;
+
+    --hairline: hsla(213, 29%, 8%, 0.1);
+    --hairline-strong: hsla(213, 29%, 8%, 0.18);
+    --sheen: linear-gradient(180deg, hsla(0, 0%, 100%, 0.9), hsla(0, 0%, 100%, 0.5));
+
+    --gradient-hero: linear-gradient(135deg, hsl(219 100% 62%), hsl(262 70% 58%));
+    --gradient-card: linear-gradient(135deg, hsla(219, 100%, 47%, 0.06), hsla(262, 70%, 55%, 0.03));
+    --gradient-gold-rule: linear-gradient(90deg, transparent, hsl(219 100% 47% / 0.5), transparent);
+
+    --chart-1: 219 100% 47%;
+    --chart-2: 262 70% 55%;
+    --chart-3: 190 90% 40%;
+    --chart-4: 158 55% 34%;
+    --chart-5: 0 84% 52%;
+
+    --m-wash: 45 20% 97%;
+    --m-card: 0 0% 100%;
+    --m-ink: 213 29% 9%;
+    --m-subtle: 215 14% 38%;
+    --m-eyebrow: 219 100% 40%;
+    --m-rule: 45 10% 86%;
+    --m-chip: 219 80% 94%;
+  }
+
+  [data-skin="studio"].dark,
+  [data-skin="studio"].dark .cm-study {
+    --background: 213 29% 6%;
+    --foreground: 210 16% 93%;
+
+    --card: 213 26% 9%;
+    --card-foreground: 210 16% 93%;
+    --popover: 213 28% 8%;
+    --popover-foreground: 210 16% 93%;
+
+    --primary: 219 100% 65%;
+    --primary-foreground: 213 29% 7%;
+    --primary-glow: 219 100% 74%;
+
+    --secondary: 213 20% 13%;
+    --secondary-foreground: 210 14% 88%;
+
+    --muted: 213 20% 13%;
+    --muted-foreground: 215 12% 65%;
+
+    --accent: 219 100% 65%;
+    --accent-foreground: 213 29% 7%;
+
+    --destructive: 0 90% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 18% 17%;
+    --input: 213 18% 20%;
+    --ring: 219 100% 65%;
+
+    --gold: 219 100% 65%;
+    --gold-bright: 219 100% 76%;
+    --gold-soft: 213 90% 74%;
+    --gold-deep: 219 80% 48%;
+    --gold-tint: 219 60% 14%;
+
+    --neon-blue: 219 100% 65%;
+    --neon-purple: 262 80% 70%;
+    --neon-cyan: 190 90% 60%;
+    --neon-red: 0 90% 62%;
+
+    --sidebar-background: 213 30% 5%;
+    --sidebar-foreground: 210 14% 80%;
+    --sidebar-primary: 219 100% 65%;
+    --sidebar-primary-foreground: 213 30% 5%;
+    --sidebar-accent: 213 22% 11%;
+    --sidebar-accent-foreground: 210 16% 95%;
+    --sidebar-border: 213 18% 14%;
+    --sidebar-ring: 219 100% 65%;
+
+    --success: 158 58% 48%;
+    --success-foreground: 213 29% 7%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 213 29% 7%;
+
+    --canvas: 213 29% 6%;
+    --paper: 45 17% 95%;
+    --ink: 213 29% 6%;
+    --signal: 0 100% 61%;
+    --headline-accent: 0 100% 61%;
+
+    --hairline: hsla(0, 0%, 100%, 0.09);
+    --hairline-strong: hsla(0, 0%, 100%, 0.17);
+    --sheen: linear-gradient(180deg, hsla(0, 0%, 100%, 0.06), hsla(0, 0%, 100%, 0));
+
+    --gradient-hero: linear-gradient(135deg, hsl(219 100% 74%), hsl(262 80% 70%));
+    --gradient-card: linear-gradient(135deg, hsla(219, 100%, 65%, 0.08), hsla(262, 80%, 70%, 0.03));
+    --gradient-gold-rule: linear-gradient(90deg, transparent, hsl(219 100% 65% / 0.5), transparent);
+
+    --chart-1: 219 100% 65%;
+    --chart-2: 262 80% 70%;
+    --chart-3: 190 90% 60%;
+    --chart-4: 158 58% 48%;
+    --chart-5: 0 90% 64%;
+
+    --m-wash: 213 28% 7%;
+    --m-card: 213 26% 9%;
+    --m-ink: 210 16% 93%;
+    --m-subtle: 215 12% 66%;
+    --m-eyebrow: 219 100% 72%;
+    --m-rule: 213 18% 17%;
+    --m-chip: 219 60% 14%;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Recomposed shells.
+
+   Unlayered on purpose: these rules sit after Tailwind's layers, so a shell
+   class always wins over a utility of the same property. They are namespaced
+   (.cm-m-band, .section-num, .admin-shell) and add no new colour token, which
+   is what keeps them correct in all four skin × mode states without repeating
+   a palette that already exists twice.
+   ------------------------------------------------------------------------- */
+
+/* The study header's band. Rules, not a background: --canvas is light in
+   classic light and near-black in studio dark, so a filled band would have to
+   be re-specified per state; a hairline above and below reads as a band in
+   every one of them and cannot produce an unreadable surface. */
+.cm-m-band {
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  padding-block: 1.25rem;
+}
+
+/* Section numerals: the reference's 01–06 rhythm, in the eyebrow's voice. */
+.section-num {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.75;
+}
+
+/* The console's page titles follow the skin's display face, and the console
+   gets a rail on the left at desktop widths. Every admin page already renders
+   an h1, so this reaches all 22 without touching one of them. */
+.admin-shell h1 {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
+  text-transform: var(--font-display-transform);
+}
+
+@media (min-width: 768px) {
+  .admin-shell {
+    border-left: 1px solid hsl(var(--border));
+    padding-left: 1.5rem;
   }
 }

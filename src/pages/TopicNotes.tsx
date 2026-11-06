@@ -341,7 +341,7 @@ export default function TopicNotes() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2"><FileText className="h-5 w-5 text-primary" /> Revision Notes & Study Materials</CardTitle>
+          <CardTitle className="text-lg flex items-center gap-2"><span className="section-num">01</span><FileText className="h-5 w-5 text-primary" /> Revision Notes & Study Materials</CardTitle>
           <CardDescription>Downloadable notes and materials for {topicTitle}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
@@ -471,7 +471,7 @@ export default function TopicNotes() {
           they were on was lost on the way. */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Study this topic</CardTitle>
+          <CardTitle className="text-lg flex items-center gap-2"><span className="section-num">02</span> Study this topic</CardTitle>
           <CardDescription>Cards, questions and papers for {topicTitle}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-2">
@@ -519,7 +519,7 @@ export default function TopicNotes() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" /> Lessons</CardTitle>
+          <CardTitle className="text-lg flex items-center gap-2"><span className="section-num">03</span><BookOpen className="h-5 w-5 text-primary" /> Lessons</CardTitle>
           <CardDescription>Structured lessons for {topicTitle}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
@@ -603,7 +603,7 @@ export default function TopicNotes() {
 
       <Card className="min-w-0">
         <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2"><Play className="h-5 w-5 text-primary" /> Topic Questions</CardTitle>
+          <CardTitle className="text-lg flex items-center gap-2"><span className="section-num">04</span><Play className="h-5 w-5 text-primary" /> Topic Questions</CardTitle>
           <CardDescription>Exam-style questions for {topicTitle}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">

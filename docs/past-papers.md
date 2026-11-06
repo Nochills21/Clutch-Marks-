@@ -1,6 +1,6 @@
 # Past papers: how files get attached
 
-The archive (`past_papers`, 1,381 rows) covers all six subjects: Mathematics,
+The archive (`past_papers`, 1,631 rows) covers all six subjects: Mathematics,
 Physics and Computer Science at OL / AS / A2 with files attached, and Biology
 (0610), Chemistry (0620), both English qualifications (Cambridge 0500, OxfordAQA
 9280) and Edexcel IAL Biology / Chemistry (WBI11-16, WCH11-16) as metadata rows
@@ -180,6 +180,25 @@ Rows are filed under a topic of their own unit by
 (`ialPaperUnits.ts` and `.freebuff/lib/ial-units.cjs`) must change together.
 A-level Paper 3 is synoptic/practical and examines the whole level, so it stays
 in the archive but is not the paper a topic page shows.
+
+Run the read-only `node .freebuff/audit-paper-units.cjs` after any paper import
+or re-filing. It checks every row's qualification/level, enforces the exact
+OxfordAQA paper map (Paper 3 exempt), and enforces the exact Edexcel IAL map in
+`.freebuff/lib/paper-units.cjs`: Biology, Chemistry and Physics topics map to
+their content unit(s), and Maths topics map to their named module(s) (P1/P2/M1/
+S1/P3/S2 in this archive). Units 3/6 and OxfordAQA Paper 3 are practical or
+synoptic and are exempt. Physics topics that genuinely span units list every
+valid unit — circular motion/SHM, nuclear/particle and nuclear decay, and
+circular motion/gravitational fields.
+
+Linear Cambridge and OxfordAQA IGCSE qualifications have no unit map: a topic
+can legitimately appear in more than one paper, so the audit checks their
+qualification/level only rather than inventing a single paper.
+
+The map is shared with `node .freebuff/group-edexcel-papers-by-unit.cjs`, which
+dry-runs by default and writes its rollback plan to
+`.freebuff/edexcel-refile-plan.json` before `--apply` writes anything. The
+2026-11-06 pass re-filed 175 Edexcel rows; the audit and self-test both pass.
 
 ## Browsing & filtering the archive
 

@@ -53,6 +53,15 @@
          mono face loads when a mark or timer actually renders. -->
     <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Appearance, before first paint. This must be a same-origin file rather
+         than an inline snippet: the CSP sends `script-src 'self'` and
+         `script-src-attr 'none'`, so an inline script is blocked and every load
+         would flash the default skin before localStorage could be read. It is a
+         classic (non-module) script, so it runs synchronously where it sits.
+         Keep it tiny and dependency-free — it is in the critical path. -->
+    <script src="/theme-boot.js"></script>
+
     <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)" />
 

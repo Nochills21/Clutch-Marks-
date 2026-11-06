@@ -33,6 +33,7 @@ import { format } from "date-fns";
 // Enrolled here, required for /admin: the console asks for the code the same way
 // the login form does, and the database refuses admin work without it.
 import { TwoFactorSettings } from "@/components/TwoFactor";
+import { AppearancePanel } from "@/components/AppearancePanel";
 import { AtSign, Check, CreditCard, Loader2, Lock, Mail, KeyRound, UserRound } from "lucide-react";
 
 type ProfileRow = {
@@ -412,6 +413,8 @@ export default function Settings() {
           </div>
         </CardContent>
       </Card>
+
+      <AppearancePanel />
 
       <BillingCard />
 

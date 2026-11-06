@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SEOHead } from "@/components/SEOHead";
 import { BrandLockup } from "@/components/BrandMark";
+import { BrandBars } from "@/components/BrandBars";
 import { SITE } from "@/lib/site";
 import { PUBLISHED_SUBJECTS } from "@/lib/subjectCatalogue";
 import {
@@ -169,17 +170,22 @@ export default function Index() {
 
       <main>
         {/* ---------- hero ---------- */}
-        <section className="relative overflow-hidden bloom">
-          <div className="container relative px-4 pt-20 pb-16 text-center lg:pt-28 lg:pb-24">
-            <p className="eyebrow mb-6">
+        <section className="band relative overflow-hidden bloom">
+          <div className="container relative px-4 pt-20 pb-16 lg:pt-28 lg:pb-24">
+            <p className="eyebrow-bar mb-6">
+              <BrandBars className="h-2.5 w-auto" />
               IGCSE &middot; AS &middot; A Level — Cambridge, Edexcel &amp; Oxford
             </p>
 
-            <h1 className="display-xl mx-auto max-w-4xl text-[2.75rem] sm:text-6xl lg:text-[4.5rem]">
-              Revise smarter. <span className="gradient-text">Score higher.</span>
+            {/* `display-hero` reads both skins: Fraunces in sentence case for
+                classic, a tightened uppercase grotesque for studio. The accent
+                span is gold in classic and signal red in studio, which is the
+                one place the reference's red word appears. */}
+            <h1 className="display-hero max-w-4xl">
+              Revise smarter. <span className="headline-accent">Score higher.</span>
             </h1>
 
-            <p className="lede mx-auto mt-7 text-center">
+            <p className="lede mt-7">
               Revision material for every topic, exam-style topic questions marked instantly, a
               full past-paper archive, flashcards that resurface what you forget, AI marking of
               your solved scripts against the official mark schemes, and a study planner built
@@ -188,7 +194,7 @@ export default function Index() {
               in one place.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="sheen gap-2 h-12 px-7 text-[15px]">
                 <Link to="/auth">
                   Start revising — IGCSE, AS and A2 <ArrowRight className="h-4 w-4" />

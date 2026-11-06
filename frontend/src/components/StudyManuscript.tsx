@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import DOMPurify from "dompurify";
 import { cn } from "@/lib/utils";
+import { BrandBars } from "@/components/BrandBars";
 import { MathText, maskMath, unmaskMath } from "@/lib/mathText";
 
 /* ------------------------------------------------------------------ */
@@ -30,7 +31,7 @@ export function ManuscriptHead({
   actions?: ReactNode;
 }) {
   return (
-    <div className="cm-manuscript">
+    <div className="cm-manuscript cm-m-band">
       {/* Stacked below `md`, side by side above it. With a single wrapping row,
           the button group's intrinsic width won the space and the title — which
           can shrink to its longest word — collapsed into a one-word column
@@ -41,7 +42,7 @@ export function ManuscriptHead({
           the measure to a 245 px button group. */}
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0 md:flex-1">
-          <p className="cm-m-eyebrow">{eyebrow}</p>
+          <p className="cm-m-eyebrow eyebrow-bar"><BrandBars />{eyebrow}</p>
           <h1 className="cm-m-title">{title}</h1>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2 md:shrink-0">{actions}</div>}

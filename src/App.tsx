@@ -13,6 +13,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/lib/auth";
+import { SkinProvider } from "@/components/SkinProvider";
 import { isTransientError } from "@/lib/net";
 import { PublicShell } from "@/components/PublicShell";
 import { AdminRoute } from "@/components/AdminRoute";
@@ -183,6 +184,10 @@ function RouteFallback() {
 // accident.
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+    {/* The skin axis is independent of next-themes: that library owns
+        `html.class` (light/dark), this one owns `html[data-skin]`. Mounted above
+        the router so the Appearance panel and every page read one source. */}
+    <SkinProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Sonner />
@@ -306,6 +311,7 @@ const App = () => (
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
+    </SkinProvider>
   </ThemeProvider>
 );
 

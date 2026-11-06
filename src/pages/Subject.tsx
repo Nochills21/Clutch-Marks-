@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SEOHead } from "@/components/SEOHead";
 import { BookmarkButton } from "@/components/BookmarkButton";
+import { BrandBars } from "@/components/BrandBars";
 import { subjectIcon, subjectAccent, LEVEL_LABELS, type SubjectLevelCode } from "@/lib/subjects";
 import { levelHead } from "@/lib/levelSeo";
 import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
@@ -348,13 +349,14 @@ export default function Subject() {
           — so the crawler's head and the browser's head cannot disagree. */}
       <SEOHead {...levelHead({ subjectSlug: slug, subjectName: subject.name, level })} />
 
-      <div className={`glass-card p-6 flex flex-wrap items-center gap-4 ${accent.border}`}>
+      <div className={`cm-m-band p-6 flex flex-wrap items-center gap-4 ${accent.border}`}>
         <div className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${accent.border} ${accent.bg} ${accent.text}`}>
           <Icon className="h-7 w-7" />
         </div>
         <div className="flex-1 min-w-[200px]">
+          <p className="cm-m-eyebrow eyebrow-bar"><BrandBars />{LEVEL_LABELS[levelCode]} · Subject hub</p>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight">{subject.name}</h1>
+            <h1 className="cm-m-title">{subject.name}</h1>
             <Badge variant="secondary">{LEVEL_LABELS[levelCode]}</Badge>
           </div>
           <p className="text-sm text-muted-foreground">

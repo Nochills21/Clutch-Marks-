@@ -35,5 +35,9 @@ export function AdminRoute() {
       </Suspense>
     );
   }
-  return <Outlet />;
+  return (
+    <div data-shell="admin" className="admin-shell">
+      <Outlet />
+    </div>
+  );
 }
