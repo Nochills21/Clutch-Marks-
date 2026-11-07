@@ -1,0 +1,28 @@
+{
+  "name": "clutch-marks-sanitized-test",
+  "version": "1.0.0",
+  "description": "Sanitized (fake-data) build of the Clutch Marks revision platform, deployed for external security testing",
+  "main": "index.ts",
+  "scripts": {
+    "deploy": "deploy-sites"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {},
+  "sites": {
+    "name": "clutch-marks-sanitized-test",
+    "envs": {
+      "production": {
+        "redirects": [
+          {
+            "source": "/*",
+            "destination": "/index.html"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "base": "http://localhost:4173",
+  "skins": [
+    "classic",
+    "studio"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "widths": [
+    390,
+    1440
+  ],
+  "shots": 40,
+  "overflows": [],
+  "failures": []
+}

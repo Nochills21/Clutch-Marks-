@@ -1,0 +1,20 @@
+/*
+ * Native-shell-only styles (injected by prepare-www.cjs into mobile/www).
+ *
+ * Deliberately tiny: layout, colours and safe areas are the app's own concern.
+ * The WebView is inset natively by Capacitor's SystemBars plugin
+ * (insetsHandling: "native"), so no padding is applied here.
+ */
+
+html.native-app {
+  /* No rubber-band overscroll of a page that cannot scroll further, and no
+     grey tap flash over links — both read as "broken browser", not "app". */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.native-app body {
+  /* Android reports 100vh including the inset area on some WebView versions;
+     dvh tracks the visible viewport, which keeps full-height layouts correct. */
+  min-height: 100dvh;
+}
