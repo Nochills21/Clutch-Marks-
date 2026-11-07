@@ -58,7 +58,10 @@ export function BrandLockup({
   return (
     <div className={cn("flex items-center gap-3 min-w-0", className)}>
       <BrandMark size={size} />
-      <div className="min-w-0">
+      {/* shrink-0: the word is nowrap, so letting flex compress this box made the
+          text overflow it instead — measured in the public header at 412 px, the
+          105 px wordmark was given 65 px and painted over the logo and "Log in". */}
+      <div className="min-w-0 shrink-0">
         <p className="font-display text-[17px] font-semibold leading-none tracking-tight text-foreground whitespace-nowrap">
           Clutch Marks
         </p>

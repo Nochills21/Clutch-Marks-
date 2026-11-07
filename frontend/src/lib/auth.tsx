@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, Re
 import { useLocation } from "react-router-dom";
 import { retrySupabase } from "@/lib/net";
 import { shouldBootstrapAuth } from "@/lib/authBootstrap";
+import { clearSessionReplaced, markSessionReplaced } from "@/lib/sessionNotice";
 import type { AssuranceLevel } from "@/lib/mfa";
 import type { User, Session } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
@@ -211,6 +212,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
+          // A successful sign-in makes the "signed out on this tab" note obsolete.
+          clearSessionReplaced();
           // Deferred: awaiting a query inside the auth callback can deadlock the
           // GoTrue client while it still holds its lock.
           //
@@ -257,6 +260,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
+          clearSessionReplaced();
           fetchRole(session.user.id);
           void refreshAssurance();
         }
@@ -273,6 +277,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       subscription.unsubscribe();
     };
   }, [client, fetchRole, refreshAssurance]);
+
+  // One live session per account.
+  //
+  // Claiming makes this tab the account's live session and revokes the previous
+  // one. The reverse direction is checked on focus: if the account's live session
+  // has moved to another device, this tab signs out locally rather than
+  // continuing with a token the server no longer counts. Everything here is
+  // best-effort — a failed claim must not stop anyone using the app.
+  useEffect(() => {
+    if (!client || !session?.user) return;
+    let active = true;
+
+    const claim = () => {
+      // rpc() returns a thenable builder, not a Promise: it has no .catch().
+      client.rpc("claim_live_session").then(undefined, (error) => {
+        console.warn("auth: could not claim the live session", error);
+      });
+    };
+
+    const check = async () => {
+      if (document.visibilityState !== "visible") return;
+      const { data, error } = await client.rpc("my_session_state");
+      if (!active || error) return;
+      const state = data as { live?: boolean } | null;
+      if (state?.live === false) {
+        console.warn("auth: this tab was replaced by a newer sign-in");
+        markSessionReplaced();
+        // Local scope only: the other tab owns the server-side session now.
+        await client.auth.signOut({ scope: "local" }).catch(() => {});
+        return;
+      }
+      claim();
+    };
+
+    claim();
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [client, session?.user?.id, session?.access_token]);
 
   // Kill preview mode whenever the signed-in user changes or signs out.
   useEffect(() => {

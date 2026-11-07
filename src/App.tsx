@@ -14,6 +14,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/lib/auth";
 import { SkinProvider } from "@/components/SkinProvider";
+import { SessionReplacedNotice } from "@/components/SessionReplacedNotice";
 import { isTransientError } from "@/lib/net";
 import { PublicShell } from "@/components/PublicShell";
 import { AdminRoute } from "@/components/AdminRoute";
@@ -181,9 +182,18 @@ function RouteFallback() {
 // Dark-luxe is the designed default; the light paper theme stays available via
 // the toggle. `enableSystem` is off so first paint matches the brand instead of
 // the visitor's OS setting, which used to hand most people the light theme by
-// accident.
+// accident. Vibrant is the third mode: one class, dark heart, plus the
+// compilation colours distributed in src/index.css.
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+  <ThemeProvider
+    attribute="class"
+    defaultTheme="dark"
+    enableSystem={false}
+    // next-themes removes only the listed classes when the theme changes, so
+    // `vibrant` must be listed or it would survive a switch back to light.
+    themes={["light", "dark", "vibrant"]}
+    disableTransitionOnChange
+  >
     {/* The skin axis is independent of next-themes: that library owns
         `html.class` (light/dark), this one owns `html[data-skin]`. Mounted above
         the router so the Appearance panel and every page read one source. */}
@@ -204,6 +214,8 @@ const App = () => (
             <Maintenance />
           ) : (
             <AuthProvider>
+              {/* Explains the signed-out tab when a newer sign-in replaced it. */}
+              <SessionReplacedNotice />
               <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/" element={<Index />} />

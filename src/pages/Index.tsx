@@ -151,12 +151,18 @@ export default function Index() {
 
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
         <div className="container flex h-16 items-center justify-between gap-3 px-4">
-          <Link to="/" className="min-w-0">
+          {/* shrink-0 on the link, not only inside BrandLockup: the link kept
+              `min-w-0`, so the header squeezed it to 113 px while its nowrap
+              wordmark painted 105 px from 64 to 169 — past the link's own box. */}
+          <Link to="/" className="min-w-0 shrink-0">
             <BrandLockup size={36} subtitle="Study platform" />
           </Link>
           <div className="flex items-center gap-1.5 shrink-0">
             <ThemeToggle />
-            <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+            {/* Same destination as "Start revising"; on a 360–412 px header
+                both plus the toggle needed ~448 px, which is what squeezed the
+                wordmark. It returns from `sm` up. */}
+            <Button asChild variant="ghost" size="sm" className="hidden text-muted-foreground hover:text-foreground sm:inline-flex">
               <Link to="/auth">Log in</Link>
             </Button>
             <Button asChild size="sm" className="sheen gap-1.5">

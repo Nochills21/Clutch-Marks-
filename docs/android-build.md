@@ -100,7 +100,16 @@ resolved from `mobile/android/app/`).
 
 ## Known limits
 
-- **Google sign-in uses the redirect handshake, not the web GIS button.** Google
+- **Google sign-in uses the redirect handshake, not the web GIS button.** The
+  end-to-end phone check has its own runbook and harness:
+  [docs/android-google-signin.md](android-google-signin.md) and
+  `node mobile/scripts/verify-google-signin.cjs`. It needs a maintenance-off
+  APK and a phone; only `https://clutchmarks.study` is an authorised JavaScript
+  origin, so a local host cannot stand in for it. The hook that finishes the
+  return is installed by `installNativeAuthBridge()` in `src/main.tsx` — without
+  that call the deep link is delivered and silently ignored. `build-apk.cjs`
+  greps the built entry chunk for that call's boot marker and refuses to package
+  the APK without it. Google
   refuses OAuth in an embedded WebView, so inside the app the button opens the
   provider URL in Chrome; GoTrue returns to
   `study.clutchmarks.app://auth-callback?code=…`, the manifest's VIEW filter
@@ -109,7 +118,8 @@ resolved from `mobile/android/app/`).
   are easy to lose:
     1. `study.clutchmarks.app://auth-callback` in Supabase → Authentication → URL
        Configuration → Redirect URLs (`node .freebuff/add-native-auth-redirect.cjs`
-       adds it, preserving existing entries).
+       adds it, preserving existing entries). The harness above checks the
+       installed app, not this list — run the dry-run script too.
     2. the `<data android:scheme=… android:host=…>` filter in
        `android/app/src/main/AndroidManifest.xml`.
   Email/username + password sign-in is unaffected either way.
