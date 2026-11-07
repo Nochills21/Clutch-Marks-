@@ -15,7 +15,7 @@
 // flipping the constant back and forth.
 
 /** Master switch. `true` = site shows the maintenance page only. */
-export const MAINTENANCE_MODE = true;
+export const MAINTENANCE_MODE = false;
 
 const BYPASS_PARAM = "maintenance";
 
