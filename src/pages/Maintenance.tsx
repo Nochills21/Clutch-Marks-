@@ -1,14 +1,16 @@
 // Site-wide maintenance page.
 //
 // Rendered INSTEAD of the application while MAINTENANCE_MODE is on (see
-// src/lib/maintenance.tsx). The database is being moved to Cloudflare and DNS is
-// being re-pointed, so every route answers with this page and nothing else in the
-// app mounts: no session restore, no Supabase queries, no study content.
+// src/lib/maintenance.tsx). Clutch Marks is down briefly while backend problems
+// are fixed and the experience is improved, so every route answers with this
+// page and nothing else in the app mounts: no session restore, no Supabase
+// queries, no study content.
 //
-// Robot handling: this is a short, human-facing outage (under an hour), not a
-// decommissioning. The page is deliberately NOT noindex — the site is already
-// indexed with 700+ real pages, and a temporary page that tells crawlers to drop
-// those URLs would cost rankings long after the maintenance window closed.
+// Robot handling: this is a short, human-facing outage (under a couple of
+// hours), not a decommissioning. The page is deliberately NOT noindex — the
+// site is already indexed with 700+ real pages, and a temporary page that tells
+// crawlers to drop those URLs would cost rankings long after the maintenance
+// window closed.
 
 import { useLocation } from "react-router-dom";
 import { SEOHead } from "@/components/SEOHead";
@@ -27,7 +29,7 @@ const Maintenance = () => {
     <>
       <SEOHead
         title="Under maintenance — Clutch Marks"
-        description="Clutch Marks is being upgraded. We're moving our database and DNS to Cloudflare. The site will be back in less than an hour. Please check back shortly."
+        description="Clutch Marks is down briefly while we fix backend problems and improve the experience. The site will be back in 1 to 2 hours."
         path={requestedPath}
       />
       <div className="flex min-h-screen items-center justify-center bg-muted">
@@ -42,7 +44,7 @@ const Maintenance = () => {
 
           <h1 className="mb-3 text-3xl font-bold tracking-tight">Under maintenance</h1>
           <p className="mb-4 text-lg text-muted-foreground">
-            We&apos;re moving our database and DNS to Cloudflare. The site will be back in less than an hour.
+            Clutch Marks is down briefly while we fix backend problems and improve the experience. The site will be back in 1 to 2 hours.
           </p>
 
           {showRequestedPath && (
