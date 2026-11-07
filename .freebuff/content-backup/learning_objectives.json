@@ -90,6 +90,16 @@
   "updated_at": "2026-10-12 11:12:22.101405+00"
  },
  {
+  "id": "10e7ccd7-abae-4f6b-88ae-70bac4db72f2",
+  "topic_id": "8f5f82ea-a53d-45ad-afb8-87e365ba6342",
+  "code": "0580 6.4a",
+  "statement": "Use sine, cosine and tangent for angles between 90° and 180°, including the obtuse solution. (Extended only)",
+  "teach": "### What is being asked\nEvaluate or solve a trigonometric equation when the angle may be obtuse. The answer often has two solutions between 0° and 180°, and the obtuse one is the one students forget.\n\n### Method\n1. Use the symmetry rules: \\(\\sin(180° - \\theta) = \\sin \\theta\\), \\(\\cos(180° - \\theta) = -\\cos \\theta\\), \\(\\tan(180° - \\theta) = -\\tan \\theta\\).\n2. Read the signs by quadrant: sine is positive in both the first and second quadrants; cosine is negative in the second; tangent is negative in the second.\n3. To solve \\(\\sin x = k\\), find the acute solution \\(\\theta = \\sin^{-1} k\\), then add \\(180° - \\theta\\).\n4. To solve \\(\\cos x = k\\), the inverse gives the only solution between 0° and 180°.\n5. Check each solution in the original equation and against the diagram.\n\n### Worked example\n\\(\\sin 150° = \\sin(180° - 30°) = \\sin 30° = 1/2\\). \\(\\cos 120° = \\cos(180° - 60°) = -\\cos 60° = -1/2\\). Solve \\(\\sin x = 0.5\\) for \\(0° \\le x \\le 180°\\): the acute solution is 30°, and the obtuse one is \\(180° - 30° = 150°\\).\n\n### Traps\n- Dropping the obtuse solution: sin x = 0.5 has both 30° and 150° in the range.\n- Forgetting the negative sign for cosine: cos 120° is -1/2, not 1/2.\n- Applying the rule to tangent as if it were sine: tan is negative in the second quadrant.\n- Checking only one solution: substitute both back into the equation.\n\n### Timing\nTwo to three marks in about three minutes. Find the acute angle first, then use 180° minus it for the second solution.",
+  "sort_order": 1,
+  "created_at": "2026-11-07 10:40:41.651181+00",
+  "updated_at": "2026-11-07 10:40:41.651181+00"
+ },
+ {
   "id": "1304402d-39c6-4c21-a7df-780d80f7089e",
   "topic_id": "df5b0bf8-9064-466a-ae6f-9afe1aafea09",
   "code": "0580 9.1a",
@@ -200,6 +210,26 @@
   "updated_at": "2026-10-12 11:02:02.016218+00"
  },
  {
+  "id": "2833b1e9-0aa4-4c04-b13c-658dce716b6b",
+  "topic_id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "code": "0580 7.3a",
+  "statement": "Find the magnitude of a vector and the distance between two points. (Extended only)",
+  "teach": "### What is being asked\nFind the length of a vector, or the distance between two points, from its components. The answer is a positive number, usually in surd form or to a stated accuracy.\n\n### Method\n1. The magnitude of \\((x; y)\\) is \\(\\sqrt{x^2 + y^2}\\) — Pythagoras with the components as the two shorter sides.\n2. Square before adding: \\((-5)^2 = 25\\), not -25.\n3. The distance between A and B is the magnitude of AB, so subtract the coordinates first.\n4. Leave the answer as a simplified surd unless a decimal is asked for; do not round early.\n\n### Worked example\nThe magnitude of \\((6; 8)\\) is \\(\\sqrt{36 + 64} = \\sqrt{100} = 10\\). Check: a 6-8-10 triangle is a scaled 3-4-5 triangle.\n\nThe distance between \\(A(1, 2)\\) and \\(B(4, 6)\\) is the magnitude of \\(AB = (3; 4)\\), so \\(\\sqrt{9 + 16} = 5\\).\n\n### Traps\n- Adding before squaring: \\((3 + 4)^2\\) is not \\(3^2 + 4^2\\).\n- Losing the sign: a negative component still squares to a positive number.\n- Forgetting the square root, leaving the squared length.\n- Using the points instead of the vector between them.\n\n### Timing\nOne to two marks in about a minute. Subtract, square, add, root — write all four steps.",
+  "sort_order": 4,
+  "created_at": "2026-11-07 10:40:23.297235+00",
+  "updated_at": "2026-11-07 10:40:23.297235+00"
+ },
+ {
+  "id": "292ad9a8-0694-4249-98af-ae97bb7cc0c5",
+  "topic_id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "code": "0580 6.2b",
+  "statement": "Use inverse sine, cosine or tangent to find an angle in a right-angled triangle. (Extended only)",
+  "teach": "### What is being asked\nFind an angle from two known sides. The answer is an angle in degrees; the method is to choose the ratio and then use the inverse function.\n\n### Method\n1. Label the two known sides relative to the angle you want.\n2. Choose the ratio that uses those two sides: sin, cos or tan.\n3. Write the ratio as a fraction, for example \\(\\sin \\theta = 5 / 13\\).\n4. Apply the inverse: \\(\\theta = \\sin^{-1}(5/13)\\).\n5. Check the size: a small ratio gives a small angle, and the angles of a triangle add to 180°.\n\n### Worked example\nA right-angled triangle has opposite side 5 cm and hypotenuse 13 cm. Then \\(\\sin \\theta = 5/13\\), so \\(\\theta \\approx 22.6°\\). Check: the opposite side is much shorter than the hypotenuse, so the angle should be well below 45°.\n\nIf the opposite side is 7 cm and the adjacent side is 24 cm, then \\(\\tan \\theta = 7/24\\), so \\(\\theta \\approx 16.3°\\). Check: 7 is much smaller than 24, so the angle is small.\n\n### Traps\n- Using the ratio upside down: sin θ = opposite / hypotenuse, never hypotenuse / opposite.\n- Forgetting the inverse: \\(\\sin^{-1}\\) is not \\(1/\\sin\\); use the inverse function key.\n- Radian mode: the answer will look wrong if the calculator is not in degrees.\n- Rounding the ratio before inverting: keep enough digits until the final angle.\n\n### Timing\nTwo marks in about two minutes. One for the correct ratio, one for the angle to the required accuracy.",
+  "sort_order": 3,
+  "created_at": "2026-11-07 10:40:36.61772+00",
+  "updated_at": "2026-11-07 10:40:36.61772+00"
+ },
+ {
   "id": "2a721908-1976-41e5-b2d0-a9c573447e1d",
   "topic_id": "295188ea-695e-4f5b-b9d1-4eec5a9a3655",
   "code": "0580 1.8b",
@@ -218,6 +248,16 @@
   "sort_order": 4,
   "created_at": "2026-10-12 10:57:53.271766+00",
   "updated_at": "2026-10-12 10:57:53.271766+00"
+ },
+ {
+  "id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
+  "topic_id": "8f5f82ea-a53d-45ad-afb8-87e365ba6342",
+  "code": "0580 6.5b",
+  "statement": "Use the cosine rule to find a side or an angle when the sine rule cannot be used. (Extended only)",
+  "teach": "### What is being asked\nFind a side when two sides and the included angle are known, or an angle when all three sides are known. The angle must be between the two known sides for the side version.\n\n### Method\n1. Write the cosine rule: \\(a^2 = b^2 + c^2 - 2bc \\cos A\\), where A is the angle between b and c.\n2. Substitute the two sides and the included angle, then take the square root for the side.\n3. To find an angle, rearrange: \\(\\cos A = (b^2 + c^2 - a^2) / (2bc)\\).\n4. Use it for SAS (two sides and the included angle) or SSS (three sides); use the sine rule when you have a matching side and opposite angle.\n5. Check: the side opposite the largest angle is the longest side.\n\n### Worked example\nA triangle has \\(b = 7\\) cm, \\(c = 9\\) cm and \\(A = 60°\\). Then \\(a^2 = 49 + 81 - 2(7)(9)\\cos 60° = 130 - 63 = 67\\), so \\(a \\approx 8.19\\) cm. Check: A is 60°, so a should sit between 7 and 9 — and 8.19 does.\n\nTo find an angle with sides 5, 7 and 9: \\(\\cos A = (49 + 81 - 25)/(2 × 7 × 9) = 105/126 = 0.833\\), so \\(A \\approx 33.6°\\).\n\n### Traps\n- Using the wrong included angle: the angle must sit between the two sides in the formula.\n- Forgetting the minus sign: the rule subtracts twice the product times cosine.\n- Taking the square root too early: combine all three terms first.\n- Using the side version for an angle: rearrange for cos A instead of forcing the side form.\n\n### Timing\nThree marks in about three minutes. Write the formula with the angle between the named sides, then substitute.",
+  "sort_order": 3,
+  "created_at": "2026-11-07 10:40:41.651181+00",
+  "updated_at": "2026-11-07 10:40:41.651181+00"
  },
  {
   "id": "328590c9-f2ab-4ca7-86cc-09c511e3505b",
@@ -280,6 +320,16 @@
   "updated_at": "2026-10-12 10:49:38.485533+00"
  },
  {
+  "id": "36a36bf5-8b4e-4ebf-8369-92eba18b1418",
+  "topic_id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "code": "0580 7.4a",
+  "statement": "Use vectors to prove midpoint, collinearity and simple ratio results. (Extended only)",
+  "teach": "### What is being asked\nProve a geometric fact with vectors: a midpoint, three points on a line, or a division in a given ratio. The answer is an argument, so every step needs a vector statement and a reason.\n\n### Method\n1. Write position vectors for the points you know, usually a and b.\n2. A journey along a path is the sum of its vectors; the vector between two points is the later position vector minus the earlier one.\n3. Midpoint of AB: \\((a + b) / 2\\). It is the average of the two position vectors.\n4. Collinear points: show that two vectors along the same line are scalar multiples, and that they share a point. Same direction plus a shared point means one straight line.\n5. A ratio: if \\(AP = k AB\\), then P divides AB in the ratio k : (1 - k).\n\n### Worked example\nA has position vector a, B has b, and M is the midpoint of AB. Then \\(AM = (a + b)/2 - a = (b - a)/2\\), which is half of \\(AB = b - a\\). Since AM is a scalar multiple of AB and both pass through A, A, M and B are collinear — and M is halfway because the scalar is 1/2.\n\n### Traps\n- Proving parallel but not collinear: scalar multiples alone are not enough; the lines must share a point.\n- Subtracting in the wrong order: AB = b - a, never a - b.\n- Losing the fraction in a ratio: \\(AP = (2/5)AB\\) means the ratio is 2 : 3, not 2 : 5.\n- Skipping the reason: a vector equation without \"therefore collinear because ...\" loses the proof mark.\n\n### Timing\nThree to four marks in about four minutes. Write the two key vectors first, then compare them explicitly.",
+  "sort_order": 5,
+  "created_at": "2026-11-07 10:40:23.297235+00",
+  "updated_at": "2026-11-07 10:40:23.297235+00"
+ },
+ {
   "id": "3804da0d-5d9f-447d-aa1b-673f37f774af",
   "topic_id": "9d69ae0a-cb99-4780-88a1-42025848a024",
   "code": "0580 8.1a",
@@ -318,6 +368,16 @@
   "sort_order": 3,
   "created_at": "2026-10-12 11:12:19.650415+00",
   "updated_at": "2026-10-12 11:12:19.650415+00"
+ },
+ {
+  "id": "3c0017b0-e733-4f0b-8281-a5d4ae602994",
+  "topic_id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "code": "0580 6.6a",
+  "statement": "Solve multi-step problems by combining Pythagoras' theorem with trigonometry. (Extended only)",
+  "teach": "### What is being asked\nUse both Pythagoras and trigonometry in one problem, often in two dimensions or in a solid. The answer is a length or an angle that is not directly given, so the first step is to find a side that both parts need.\n\n### Method\n1. Draw the triangle that contains the unknown and mark the right angle.\n2. Find a shared side first, using Pythagoras if two sides are known.\n3. Use that side in a trigonometric ratio to get the required length or angle.\n4. In a cuboid, the space diagonal is \\(\\sqrt{l^2 + w^2 + h^2}\\); the angle between a diagonal and a face needs the face diagonal first.\n5. Keep exact values until the final step, and check the answer's size against the diagram.\n\n### Worked example\nA rectangle is 8 cm by 6 cm. Its diagonal is \\(\\sqrt{64 + 36} = 10\\) cm. The angle between the diagonal and the 8 cm side is \\(\\tan^{-1}(6/8) \\approx 36.9°\\). Check: the 6 cm side is shorter than the 8 cm side, so the angle opposite it is less than 45°.\n\nA cuboid measures 3 cm by 4 cm by 12 cm. Its space diagonal is \\(\\sqrt{9 + 16 + 144} = 13\\) cm.\n\n### Traps\n- Using the wrong triangle: the right angle must be in the triangle you solve.\n- Rounding the shared side too early: carry the exact value into the second stage.\n- Adding all three squares in a 2D problem: the space diagonal formula is only for a solid.\n- Taking the angle from the wrong side: label opposite and adjacent after the shared side is found.\n\n### Timing\nThree to four marks in about four minutes. Find the shared side first, then write the ratio that contains the unknown.",
+  "sort_order": 5,
+  "created_at": "2026-11-07 10:40:36.61772+00",
+  "updated_at": "2026-11-07 10:40:36.61772+00"
  },
  {
   "id": "3e2c17cd-f446-4180-bdd8-f2421bfd0847",
@@ -408,6 +468,16 @@
   "sort_order": 3,
   "created_at": "2026-10-09 17:00:02.796757+00",
   "updated_at": "2026-10-09 19:47:32.031756+00"
+ },
+ {
+  "id": "4feec347-cc51-42b3-8573-1294b7d3c94b",
+  "topic_id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "code": "0580 7.2a",
+  "statement": "Use column vectors, add and subtract vectors, and express paths as position vectors. (Extended only)",
+  "teach": "### What is being asked\nWork with vectors as columns of two numbers, combine them, and describe a journey from one point to another. The answer is a vector, not a length unless the question asks for magnitude.\n\n### Method\n1. Notation: \\((x; y)\\) means x right and y up. A vector has direction and size; it is not fixed to a starting point.\n2. Add and subtract component by component: \\((3; 2) + (-1; 4) = (2; 6)\\).\n3. Multiply by a scalar: \\(2(3; -1) = (6; -2)\\). A negative scalar reverses the direction.\n4. Position vectors: if A has position vector a and B has b, then the vector from A to B is \\(AB = b - a\\). The reverse journey is \\(BA = a - b = -AB\\).\n5. Parallel vectors are scalar multiples of each other; equal vectors have the same components.\n\n### Worked example\nA has position vector \\((1; 2)\\) and B has \\((4; -2)\\). Then \\(AB = (4 - 1; -2 - 2) = (3; -4)\\). Check: from A, move 3 right and 4 down to reach B. The reverse vector \\(BA = (-3; 4)\\) returns from B to A.\n\n### Traps\n- Subtracting the wrong way round: AB is b minus a, not a minus b.\n- Adding coordinates as if they were points: vectors combine component by component.\n- Forgetting the direction of a negative scalar: it reverses the arrow.\n- Treating a position vector as a point: the point is where the vector ends when drawn from the origin.\n\n### Timing\nTwo to three marks in about two minutes. Write the two points' position vectors first, then subtract.",
+  "sort_order": 3,
+  "created_at": "2026-11-07 10:40:23.297235+00",
+  "updated_at": "2026-11-07 10:40:23.297235+00"
  },
  {
   "id": "50cda4ce-52c1-4101-821d-a8d8b8baeafb",
@@ -508,6 +578,16 @@
   "sort_order": 2,
   "created_at": "2026-10-12 10:54:35.261503+00",
   "updated_at": "2026-10-12 10:54:35.261503+00"
+ },
+ {
+  "id": "66b069eb-965d-4015-aa2a-a9a6f5df1b99",
+  "topic_id": "8f5f82ea-a53d-45ad-afb8-87e365ba6342",
+  "code": "0580 6.5c",
+  "statement": "Find a triangle's area with Area = 1/2 ab sin C, and find a missing angle from the area. (Extended only)",
+  "teach": "### What is being asked\nFind an area from two sides and the included angle, or work backwards from an area to the angle. The formula uses the angle between the two named sides, not any angle of the triangle.\n\n### Method\n1. Write the formula: \\(Area = (1/2)ab \\sin C\\), where C is the angle between sides a and b.\n2. Substitute the two sides and the included angle, then evaluate.\n3. To find the angle, rearrange: \\(\\sin C = 2 × Area / (ab)\\).\n4. The inverse sine gives one angle; its supplement also has the same sine, so check which one the triangle can have.\n5. Compare with \\(1/2 × base × height\\) as a sanity check when the height is known.\n\n### Worked example\nA triangle has sides 8 cm and 5 cm with an included angle of 30°. Its area is \\(1/2 × 8 × 5 × \\sin 30° = 20 × 1/2 = 10\\) cm². Check: the same triangle with base 8 and height 2.5 has area 10 — the height is 5 sin 30°.\n\nWorking backwards: if the area is 12 cm² and the sides are 6 cm and 8 cm, then \\(\\sin C = 24 / 48 = 0.5\\), so C is 30° or 150°.\n\n### Traps\n- Using a non-included angle: the angle must be between the two sides you multiply.\n- Forgetting the half: the formula is 1/2 ab sin C, not ab sin C.\n- Dropping the obtuse solution: sin C = 0.5 gives 30° and 150°.\n- Mixing units: both sides and the area must be in the same unit system.\n\n### Timing\nTwo to three marks in about two minutes. Write the formula, substitute, then evaluate — the half is a mark of its own.",
+  "sort_order": 4,
+  "created_at": "2026-11-07 10:40:41.651181+00",
+  "updated_at": "2026-11-07 10:40:41.651181+00"
  },
  {
   "id": "66e5c0a6-520a-41ec-b593-d1e5de57850e",
@@ -700,6 +780,16 @@
   "updated_at": "2026-10-09 19:47:32.031756+00"
  },
  {
+  "id": "84f76b93-ad53-43c0-ad5b-e6edc0755a45",
+  "topic_id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "code": "0580 7.1a",
+  "statement": "Translate and reflect a shape, and describe a translation or reflection fully.",
+  "teach": "### What is being asked\nPerform a transformation on a shape, or name the transformation that maps one shape onto another. A description earns its marks only when it names the transformation and gives its defining detail: a column vector for a translation, a mirror line for a reflection.\n\n### Method\n1. Translation: add the column vector to every vertex. Three right and two down is \\((3; -2)\\) — right and up are positive, left and down negative.\n2. Reflection: use the given line as a mirror. The image is the same distance behind the line, the same size and shape, but facing the other way.\n3. Rules worth knowing: reflection in the x-axis sends \\((x, y)\\) to \\((x, -y)\\); in the y-axis to \\((-x, y)\\); in \\(y = x\\) to \\((y, x)\\); in \\(y = -x\\) to \\((-y, -x)\\).\n4. Describe fully: \"translation by \\((a; b)\\)\" or \"reflection in the line ...\". A single word is not a description.\n\n### Worked example\nTranslate \\(A(1, 4)\\) by \\((3; -2)\\): the image is \\((1 + 3, 4 - 2) = (4, 2)\\).\n\nReflect \\(B(2, 5)\\) in \\(y = x\\): swap the coordinates, so the image is \\((5, 2)\\).\n\n### Traps\n- Sign errors in the vector: \"3 left, 2 up\" is \\((-3; 2)\\), not \\((3; 2)\\).\n- Wrong mirror line: in \\(y = x\\) the coordinates swap; in the x-axis only y changes sign. Mixing these is the commonest lost mark.\n- Describing without the detail: \"it is a reflection\" earns nothing without the mirror line.\n- Reversing a translation: the vector is the movement from object to image.\n\n### Timing\nTwo to three marks in about two minutes. Write the transformation's name first, then its detail — they are separate marks.",
+  "sort_order": 1,
+  "created_at": "2026-11-07 10:40:23.297235+00",
+  "updated_at": "2026-11-07 10:40:23.297235+00"
+ },
+ {
   "id": "86d0e220-4e7e-4a87-9e2a-64d4897100b6",
   "topic_id": "59f8ecd0-7203-4de2-bd02-01f15a70529b",
   "code": "0478 9b",
@@ -768,6 +858,16 @@
   "sort_order": 2,
   "created_at": "2026-10-12 11:01:57.994314+00",
   "updated_at": "2026-10-12 11:01:57.994314+00"
+ },
+ {
+  "id": "8e7fc0ce-89fa-4982-b824-54fc5cca340e",
+  "topic_id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "code": "0580 6.2a",
+  "statement": "Use sine, cosine or tangent to find a missing side of a right-angled triangle. (Extended only)",
+  "teach": "### What is being asked\nFind a side using one angle and one other side. The answer is a length; the method is to choose the ratio that connects the angle, the known side and the unknown side.\n\n### Method\n1. Label the sides relative to the given angle: opposite is across from it, adjacent is next to it, hypotenuse is opposite the right angle.\n2. Choose the ratio: sin uses opposite and hypotenuse; cos uses adjacent and hypotenuse; tan uses opposite and adjacent.\n3. Write the equation, for example \\(\\sin 35° = x / 12\\).\n4. Solve for the unknown: multiply or divide, then evaluate with the calculator in degree mode.\n5. Check: the hypotenuse is the longest side, and a side opposite a small angle should be short.\n\n### Worked example\nA right-angled triangle has hypotenuse 12 cm and an angle of 35°. The opposite side is \\(12 \\sin 35° \\approx 6.88\\) cm. Check: 35° is less than 45°, so the opposite side is less than the adjacent side, and both are shorter than 12 cm.\n\nIf the adjacent side is 8 cm and the angle is 40°, the opposite side is \\(8 \\tan 40° \\approx 6.71\\) cm.\n\n### Traps\n- Using the wrong ratio: write O, A and H on the diagram before touching the calculator.\n- Using the angle in the wrong mode: the calculator must be in degrees, not radians.\n- Multiplying when you should divide: \\(\\cos 25° = 10 / h\\) gives \\(h = 10 / \\cos 25°\\), not \\(10 \\cos 25°\\).\n- Rounding too early: keep the full value until the final answer.\n\n### Timing\nTwo marks in about two minutes. One mark for the correct ratio, one for the evaluated side.",
+  "sort_order": 2,
+  "created_at": "2026-11-07 10:40:36.61772+00",
+  "updated_at": "2026-11-07 10:40:36.61772+00"
  },
  {
   "id": "9010b2a4-8f48-46b2-9118-f69498a6cd61",
@@ -1060,6 +1160,16 @@
   "updated_at": "2026-10-12 10:41:27.380286+00"
  },
  {
+  "id": "c02b0a27-03ba-4ad3-b742-f1a0ed8cab10",
+  "topic_id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "code": "0580 6.3a",
+  "statement": "Use exact values of sine, cosine and tangent for 0°, 30°, 45°, 60° and 90°. (Extended only)",
+  "teach": "### What is being asked\nGive a trigonometric value exactly, using surds and fractions, rather than a decimal from the calculator. The answer is usually part of a larger exact calculation.\n\n### Method\n1. Learn the two triangles: a 45-45-90 triangle has sides 1, 1, \\(\\sqrt{2}\\); a 30-60-90 triangle has sides 1, \\(\\sqrt{3}\\), 2.\n2. Read the values from them: \\(\\sin 30° = 1/2\\), \\(\\cos 30° = \\sqrt{3}/2\\), \\(\\tan 30° = 1/\\sqrt{3}\\).\n3. \\(\\sin 45° = \\cos 45° = 1/\\sqrt{2} = \\sqrt{2}/2\\), and \\(\\tan 45° = 1\\).\n4. \\(\\sin 60° = \\sqrt{3}/2\\), \\(\\cos 60° = 1/2\\), \\(\\tan 60° = \\sqrt{3}\\).\n5. At the boundaries: \\(\\sin 0° = 0\\), \\(\\cos 0° = 1\\), \\(\\sin 90° = 1\\), \\(\\cos 90° = 0\\), and tan is undefined at 90°.\n\n### Worked example\n\\(\\sin 30° = 1/2\\) from the 30-60-90 triangle: the side opposite 30° is 1 and the hypotenuse is 2. \\(\\cos 45° = 1/\\sqrt{2}\\), which is also written \\(\\sqrt{2}/2\\) after rationalising. \\(\\tan 60° = \\sqrt{3}\\) because the opposite side is \\(\\sqrt{3}\\) and the adjacent side is 1.\n\n### Traps\n- Using calculator decimals: 0.866... is not the exact value; the exact answer is \\(\\sqrt{3}/2\\).\n- Swapping sin and cos at 30° and 60°: sin 30° is 1/2; cos 30° is \\(\\sqrt{3}/2\\).\n- Mishandling the reciprocal: \\(\\tan 30° = 1/\\sqrt{3}\\), not \\(\\sqrt{3}\\).\n- Forgetting that tan 90° is undefined rather than zero.\n\n### Timing\nOne mark in under a minute. Sketch the relevant triangle if the value is not recalled.",
+  "sort_order": 4,
+  "created_at": "2026-11-07 10:40:36.61772+00",
+  "updated_at": "2026-11-07 10:40:36.61772+00"
+ },
+ {
   "id": "c1f326bc-b0b3-40d8-bc24-85b76d2db30e",
   "topic_id": "71c9573e-0ab6-40e9-89c7-9f5a68410548",
   "code": "0580 1.1c",
@@ -1190,6 +1300,16 @@
   "updated_at": "2026-10-12 10:11:15.225497+00"
  },
  {
+  "id": "d9a10d99-4029-42d3-8687-d4994a0fe90e",
+  "topic_id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "code": "0580 7.1b",
+  "statement": "Rotate and enlarge a shape about a point, and describe either transformation fully.",
+  "teach": "### What is being asked\nTurn a shape about a centre, or scale it from a centre, then describe the transformation with its angle, direction and centre, or its scale factor and centre.\n\n### Method\n1. Rotation: fix the centre, then turn every vertex by the angle. About the origin, 90° clockwise sends \\((x, y)\\) to \\((y, -x)\\); 90° anticlockwise sends it to \\((-y, x)\\); 180° sends it to \\((-x, -y)\\).\n2. Enlargement: from centre C, each image point is C plus the scale factor times the vector from C to the object point. A scale factor above 1 enlarges; between 0 and 1 reduces.\n3. A negative scale factor rotates the shape 180° as well as scaling it — the image lands on the opposite side of the centre.\n4. Describe fully: rotation needs angle, direction and centre; enlargement needs scale factor and centre.\n\n### Worked example\nRotate \\((2, 1)\\) 90° clockwise about the origin: \\((x, y)\\) becomes \\((y, -x)\\), so the image is \\((1, -2)\\).\n\nEnlarge \\((3, 2)\\) by scale factor 3 from centre \\((1, 1)\\). The vector from the centre is \\((2, 1)\\); three times that is \\((6, 3)\\); add the centre: \\((7, 4)\\).\n\n### Traps\n- Turning the wrong way: clockwise and anticlockwise differ unless the angle is 180°.\n- Ignoring the centre: rotating about \\((1, 1)\\) is not rotating about the origin.\n- Negative scale factors: the image is also rotated 180°, not merely reduced.\n- Confusing area and length: scale factor 3 multiplies lengths by 3 and areas by 9.\n\n### Timing\nTwo to three marks in about three minutes. Identify the centre first, then transform one vertex and check it.",
+  "sort_order": 2,
+  "created_at": "2026-11-07 10:40:23.297235+00",
+  "updated_at": "2026-11-07 10:40:23.297235+00"
+ },
+ {
   "id": "da529d93-8637-4516-8bb2-3b74f0a0705f",
   "topic_id": "0745f8f9-88a6-4f86-8476-dcaf63ce9d12",
   "code": "0580 1.11a",
@@ -1288,6 +1408,16 @@
   "sort_order": 1,
   "created_at": "2026-10-12 10:20:31.850994+00",
   "updated_at": "2026-10-12 10:20:31.850994+00"
+ },
+ {
+  "id": "e341fe8f-2347-4c27-9259-428c27753c65",
+  "topic_id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "code": "0580 6.1a",
+  "statement": "Use Pythagoras' theorem to find a missing side of a right-angled triangle.",
+  "teach": "### What is being asked\nFind a missing side of a right-angled triangle from the other two sides. The answer is a length in the question's units, and the hypotenuse is always the side opposite the right angle.\n\n### Method\n1. Identify the hypotenuse: the longest side, opposite the right angle.\n2. If the hypotenuse is missing, add the squares: \\(c^2 = a^2 + b^2\\).\n3. If a shorter side is missing, subtract: \\(a^2 = c^2 - b^2\\). Subtracting the wrong way gives a negative square and is the commonest error.\n4. Take the square root, and give the answer to the accuracy asked for.\n5. Check: the hypotenuse must be longer than either shorter side.\n\n### Worked example\nA right-angled triangle has shorter sides 6 cm and 8 cm. The hypotenuse is \\(\\sqrt{36 + 64} = \\sqrt{100} = 10\\) cm. Check: 10 is longer than both 6 and 8.\n\nA triangle has hypotenuse 13 cm and one shorter side 5 cm. The other side is \\(\\sqrt{169 - 25} = \\sqrt{144} = 12\\) cm. Check: 5, 12, 13 is a Pythagorean triple.\n\n### Traps\n- Adding when the hypotenuse is known: the known hypotenuse is the largest square, so the missing shorter side is the difference.\n- Using a non-hypotenuse as the hypotenuse: it must face the right angle.\n- Rounding before the square root: keep the square exact until the last step.\n- Forgetting units or giving a negative root: a length is positive.\n\n### Timing\nOne to two marks in about a minute. Write the equation with the squares first so the addition or subtraction is visible.",
+  "sort_order": 1,
+  "created_at": "2026-11-07 10:40:36.61772+00",
+  "updated_at": "2026-11-07 10:40:36.61772+00"
  },
  {
   "id": "e88130dd-acf6-45b3-8c45-25eddc61da00",
@@ -1448,6 +1578,16 @@
   "sort_order": 2,
   "created_at": "2026-10-12 11:09:34.99429+00",
   "updated_at": "2026-10-12 11:09:34.99429+00"
+ },
+ {
+  "id": "ff333c84-2eae-4eeb-a09c-d3d3edeec132",
+  "topic_id": "8f5f82ea-a53d-45ad-afb8-87e365ba6342",
+  "code": "0580 6.5a",
+  "statement": "Use the sine rule to find a side or an angle in a non-right-angled triangle. (Extended only)",
+  "teach": "### What is being asked\nFind a side or angle in a triangle with no right angle, using a side and the angle opposite it. The answer pairs each side with its opposite angle — never with an adjacent one.\n\n### Method\n1. Write the sine rule: \\(a / \\sin A = b / \\sin B = c / \\sin C\\).\n2. Match each side with the angle opposite it; label the triangle before substituting.\n3. To find a side: \\(b = a \\sin B / \\sin A\\).\n4. To find an angle: \\(\\sin B = b \\sin A / a\\), then invert.\n5. Use it when you know a side and its opposite angle; if you know two sides and the included angle, the cosine rule is the tool instead.\n\n### Worked example\nIn a triangle, \\(A = 40°\\), \\(B = 75°\\) and \\(a = 8\\) cm. Then \\(b = 8 \\sin 75° / \\sin 40° \\approx 12.0\\) cm. Check: B is larger than A, so b should be longer than a, and 12.0 > 8.\n\nTo find an angle: if \\(a = 7\\), \\(b = 9\\) and \\(A = 45°\\), then \\(\\sin B = 9 \\sin 45° / 7 \\approx 0.909\\), so \\(B \\approx 65.4°\\) (or its supplement 114.6°, if the diagram allows it).\n\n### Traps\n- Pairing a side with an adjacent angle: the rule uses the opposite angle only.\n- Forgetting the obtuse possibility: sin B = k can give B and 180° - B; the diagram decides.\n- Inverting too early: keep the ratio exact until the final step.\n- Using the sine rule with two sides and the included angle: that is the cosine rule's job.\n\n### Timing\nTwo to three marks in about three minutes. Label the opposite pairs first, then substitute.",
+  "sort_order": 2,
+  "created_at": "2026-11-07 10:40:41.651181+00",
+  "updated_at": "2026-11-07 10:40:41.651181+00"
  },
  {
   "id": "ffbd0b93-c971-4a7c-ad90-7a38f5cebafd",
