@@ -77,7 +77,9 @@ export function MasteryNextCard() {
               <span className="mr-1.5 font-mono text-xs text-muted-foreground">{next.code}</span>
               {next.statement}
             </p>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">{copy.detail}</p>
+            {/* A sentence, not a label: `truncate` cut it to "… tell you whe" on a
+                360 px phone. Two lines keep the card compact and the meaning whole. */}
+            <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{copy.detail}</p>
           </div>
         </div>
         <Button asChild size="sm" className="gap-1.5">

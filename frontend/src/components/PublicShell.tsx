@@ -38,7 +38,10 @@ export function PublicShell() {
               </>
             ) : (
               <>
-                <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+                {/* Same destination as "Start revising", and on a 360–412 px
+                    header the two of them squeezed the wordmark to 12 px, where
+                    the nowrap text overlapped the logo. Return from `sm` up. */}
+                <Button asChild variant="ghost" size="sm" className="hidden text-muted-foreground hover:text-foreground sm:inline-flex">
                   <Link to="/auth">Log in</Link>
                 </Button>
                 <Button asChild size="sm" className="sheen gap-1.5">

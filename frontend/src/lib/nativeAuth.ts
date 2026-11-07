@@ -38,6 +38,8 @@ declare global {
     __clutchmarksAuthRedirect?: (url: string) => void;
     /** Holds a redirect URL delivered before React installed the hook. */
     __cmNativeAuthUrl?: string;
+    /** Set by installNativeAuthBridge() when it is given a boot marker. */
+    __cmNativeAuthBridgeBoot?: string;
   }
 }
 
@@ -94,9 +96,15 @@ export async function completeNativeGoogleSignIn(url: string): Promise<string | 
 /**
  * Publishes the native hook. Called once from main.tsx so a cold start via the
  * deep link is handled too, not just a warm resume. Idempotent.
+ *
+ * `bootMarker` is compiled into the call site's bundle: a release build greps
+ * for it to prove the APK installs this bridge (see
+ * mobile/scripts/check-native-auth-boot.cjs). It has no other effect beyond
+ * letting a running shell report which boot path it took.
  */
-export function installNativeAuthBridge(): void {
+export function installNativeAuthBridge(bootMarker?: string): void {
   if (!isNativeApp()) return;
+  if (bootMarker) window.__cmNativeAuthBridgeBoot = bootMarker;
 
   window.__clutchmarksAuthRedirect = (url: string) => {
     void completeNativeGoogleSignIn(url).then((message) => {
