@@ -86,8 +86,22 @@ npm run deploy:cloudflare
 ```
 
 `wrangler` is run through `npx` so it is not another runtime dependency. Do not
-commit a Cloudflare token; the dashboard's Git integration can build the same
-command without one.
+commit a Cloudflare token; a Git-integrated project can build the same command
+without one, but the current `clutchmarks` project is Direct Upload.
+
+## Maintenance deploys
+
+`MAINTENANCE_MODE` in `frontend/src/lib/maintenance.tsx` is a build-time
+constant, so every maintenance toggle requires a new deployment. The current
+project is Direct Upload, has no Git source, and cannot be converted to Git
+integration; Pages deploy hooks therefore cannot build it. Use the Wrangler
+path for the current project. A deploy hook requires a new Git-connected project
+and is only useful once that project serves the domain. See
+[maintenance-deploy-hook.md](./maintenance-deploy-hook.md) for the complete
+workflow and rollback.
+
+The maintenance page is deliberately `index, follow`; do not change its robots
+policy as part of a routine toggle.
 
 ## Verification
 
@@ -115,12 +129,11 @@ Expected:
 
 ## Custom domain
 
-The Cloudflare zone for `clutchmarks.study` still has the nameserver cutover
-outstanding (see `docs/deploy-vercel-render.md`). Do not attach or cut over the
-domain as part of a code change. Once the zone is active, add the apex and `www`
-to the Pages project, set the Pages project's production domain, and update
-Supabase Auth's Site URL/redirect allow-list only after the Pages origin is
-serving the app.
+The `clutchmarks.study` zone is already active on Cloudflare nameservers; the
+apex and `www` are currently proxied to Vercel. Moving them to Pages is a
+record change, not a nameserver change. Follow the staged cutover and rollback
+runbook in [cloudflare-cutover.md](./cloudflare-cutover.md); do not attach or
+cut over the domain as part of a code change.
 
 ## Vercel target
 
