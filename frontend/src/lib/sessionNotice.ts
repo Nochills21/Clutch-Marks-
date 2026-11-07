@@ -1,10 +1,11 @@
-// The one-tab note that this session was replaced by a newer sign-in.
+// The note that this browser profile's session was replaced by a newer sign-in.
 //
 // `claim_live_session` deliberately revokes the older session when the account
-// signs in somewhere else, so this tab is signed out for a good reason. Without
-// a note that reads like a glitch; the flag lives in sessionStorage because the
-// event is per-tab, and it survives the redirect to /auth so the sign-in page
-// can explain itself.
+// signs in somewhere else, so every tab in this browser is signed out for a
+// good reason. The flag lives in localStorage rather than sessionStorage: the
+// tab that noticed the displacement must explain it to the other open tabs in
+// the same profile too. A `storage` listener wakes their mounted notices. The
+// flag survives the redirect to /auth so the sign-in page can explain itself.
 export const SESSION_REPLACED_KEY = "cm.session-replaced";
 
 export interface NoticeStorage {
@@ -18,7 +19,7 @@ const listeners = new Set<() => void>();
 function defaultStorage(): NoticeStorage | null {
   try {
     if (typeof window === "undefined") return null;
-    return window.sessionStorage;
+    return window.localStorage;
   } catch {
     // Safari private mode and hardened browsers throw on access, not on write.
     return null;
@@ -29,7 +30,20 @@ function emit(): void {
   for (const listener of listeners) listener();
 }
 
-/** Whether this tab was signed out by a newer sign-in. Never throws. */
+// `storage` fires in the other tabs of this origin, not in the one that wrote
+// the value, so the writing tab emits for itself in mark/clear below. This is
+// what makes the notice appear in both tabs without a reload.
+if (typeof window !== "undefined") {
+  try {
+    window.addEventListener("storage", (event) => {
+      if (event.key === SESSION_REPLACED_KEY || event.key === null) emit();
+    });
+  } catch {
+    // A refused listener costs the cross-tab copy, not the local notice.
+  }
+}
+
+/** Whether the profile was signed out by a newer sign-in. Never throws. */
 export function readSessionReplaced(storage: NoticeStorage | null = defaultStorage()): boolean {
   if (!storage) return false;
   try {
@@ -39,7 +53,7 @@ export function readSessionReplaced(storage: NoticeStorage | null = defaultStora
   }
 }
 
-/** Record the replaced session and wake the mounted notice. */
+/** Record the replaced session and wake every mounted notice. */
 export function markSessionReplaced(storage: NoticeStorage | null = defaultStorage()): void {
   if (storage) {
     try {

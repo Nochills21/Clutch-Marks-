@@ -42584,6 +42584,14 @@
   "created_at": "2026-10-24 09:40:16.826178+00"
  },
  {
+  "id": "b3860271-66f1-403a-848e-3ea4fc1adc78",
+  "set_id": "def8cf6a-5ba5-47ea-97c5-1b420bdf529a",
+  "front": "2. I don't know how to find the resistance.",
+  "back": "Use V = I * R or resistance = voltage / current\n\nMark lost: M1 — Uses V = IR or equivalent to find resistance",
+  "sort_order": 1000,
+  "created_at": "2026-11-07 10:31:22.033887+00"
+ },
+ {
   "id": "b386edd8-a3a2-4f92-b00e-b7333400ad8e",
   "set_id": "42b5774a-86db-4df8-b193-cd18168ff9fe",
   "front": "Whether the expansion is accelerating",
