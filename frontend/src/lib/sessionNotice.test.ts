@@ -23,7 +23,7 @@ function fakeStorage(seed: Record<string, string> = {}): NoticeStorage & { data:
 }
 
 describe("session replaced notice", () => {
-  it("pins the per-tab key", () => {
+  it("pins the profile-wide key", () => {
     expect(SESSION_REPLACED_KEY).toBe("cm.session-replaced");
   });
 

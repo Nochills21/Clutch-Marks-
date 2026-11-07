@@ -522,6 +522,24 @@
   "statement_id": "c944564a-4f16-43f6-bd71-3c82df45c2bc"
  },
  {
+  "id": "011b7e95-22ed-42dc-b539-bb39b72df5c8",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "What is the exact value of cos 150°?",
+  "options": [
+   "\\(\\sqrt{3}/2\\)",
+   "\\(-\\sqrt{3}/2\\)",
+   "\\(1/2\\)",
+   "\\(-1/2\\)"
+  ],
+  "correct_option": 1,
+  "explanation": "cos 150° = cos(180° - 30°) = -cos 30° = -√3/2. The positive version is cos 30°; 1/2 and -1/2 belong to angles of 60° or 120°.",
+  "sort_order": 102,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "10e7ccd7-abae-4f6b-88ae-70bac4db72f2",
+  "statement_id": null
+ },
+ {
   "id": "011ded75-da45-45bc-9a44-5ec91f7ea157",
   "quiz_id": "ff5df118-08b6-4cc7-a709-0e4e6aaf5935",
   "question_text": "SELECT ... WHERE id = 5 without UPDATE would:",
@@ -3724,6 +3742,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "c944564a-4f16-43f6-bd71-3c82df45c2bc"
+ },
+ {
+  "id": "081a1c6b-15e0-4b50-9b42-bfc5fc159e23",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A vertical mast is 12 m tall and a wire from its top to the ground is 15 m long. What angle does the wire make with the ground?",
+  "options": [
+   "53.1°",
+   "36.9°",
+   "51.3°",
+   "38.7°"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: sin θ = 12/15 [1]; θ = sin⁻¹(0.8) ≈ 53.1° [1]. 36.9° is the angle at the top; the other two come from using tan or cos with the wrong sides.",
+  "sort_order": 901,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "exam",
+  "objective_id": "292ad9a8-0694-4249-98af-ae97bb7cc0c5",
+  "statement_id": "76dcb39d-bbc9-40b4-9f9d-0988bb24aa6e"
  },
  {
   "id": "08268a77-31f2-4f4a-8cb7-3dc168a06f97",
@@ -7038,6 +7074,24 @@
   "statement_id": null
  },
  {
+  "id": "0f68bc96-c2a8-47ba-ab02-90f174f17ca9",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A right-angled triangle has hypotenuse 17 cm and one shorter side 8 cm. How long is the other shorter side?",
+  "options": [
+   "9 cm",
+   "15 cm",
+   "25 cm",
+   "12.5 cm"
+  ],
+  "correct_option": 1,
+  "explanation": "The missing side is the square root of 17² - 8² = 289 - 64 = 225, so 15 cm. 9 subtracts the sides instead of their squares; 25 adds them; 12.5 halves the hypotenuse.",
+  "sort_order": 102,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "e341fe8f-2347-4c27-9259-428c27753c65",
+  "statement_id": null
+ },
+ {
   "id": "0f718392-96a4-4248-9d61-a7376fc8f8db",
   "quiz_id": "9d4ea14f-20b7-496c-bac6-af4f8de6d6f3",
   "question_text": "A binary tree has root A, left child B, right child C. Give the preorder traversal.",
@@ -8730,6 +8784,24 @@
   "statement_id": "b8c209f1-58b7-4d9c-9e65-1a9d899dad67"
  },
  {
+  "id": "12e73f12-4347-41e6-bed3-5845ecc0f822",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A triangular field has sides 40 m and 30 m with an included angle of 150°. What is its area?",
+  "options": [
+   "300 m²",
+   "600 m²",
+   "519.6 m²",
+   "1200 m²"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: area = 1/2 × 40 × 30 × sin 150° [1]; sin 150° = 1/2, so the area is 600 × 1/2 = 300 m² [1]. 600 forgets the half; 519.6 uses sin 60°; 1200 uses the full product.",
+  "sort_order": 902,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "exam",
+  "objective_id": "66b069eb-965d-4015-aa2a-a9a6f5df1b99",
+  "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
+ },
+ {
   "id": "12f4b964-41d3-4b71-8570-3046c74ae8c2",
   "quiz_id": "5c0fd6d7-780f-442f-a303-172338598c89",
   "question_text": "A xerophyte has small, rolled leaves with hairs inside the roll. Explain how this reduces water loss.",
@@ -9862,6 +9934,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "b362c2d0-a018-4b56-a8d8-e15e4e743f9e"
+ },
+ {
+  "id": "1576838b-fd53-4bdb-98d2-4c53b7d9003b",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "What is the exact value of sin 135°?",
+  "options": [
+   "\\(-\\sqrt{2}/2\\)",
+   "\\(\\sqrt{2}/2\\)",
+   "\\(1/2\\)",
+   "\\(-1/2\\)"
+  ],
+  "correct_option": 1,
+  "explanation": "sin 135° = sin(180° - 45°) = sin 45° = √2/2. The negative version is cos 135°; 1/2 is sin 30° or sin 150°; -1/2 is cos 120°.",
+  "sort_order": 101,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "10e7ccd7-abae-4f6b-88ae-70bac4db72f2",
+  "statement_id": null
  },
  {
   "id": "158320c8-15b2-48db-b67b-03548fd0b2f0",
@@ -14814,6 +14904,24 @@
   "statement_id": null
  },
  {
+  "id": "1f852f3f-fb25-4aa5-8490-2a7ad39d4e72",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "A has position vector (1; 2) and B has (4; -2). What is vector AB?",
+  "options": [
+   "(5; 0)",
+   "(3; -4)",
+   "(-3; 4)",
+   "(4; -2)"
+  ],
+  "correct_option": 1,
+  "explanation": "AB = b - a = (4 - 1; -2 - 2) = (3; -4). (5; 0) adds the position vectors; (-3; 4) is BA; (4; -2) is just B's position vector.",
+  "sort_order": 301,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "4feec347-cc51-42b3-8573-1294b7d3c94b",
+  "statement_id": null
+ },
+ {
   "id": "1f9d0a08-fdca-4a4d-a0f8-090c7a07d1e0",
   "quiz_id": "8acd4459-cb89-430a-b93d-bce74c03a7e4",
   "question_text": "Acidified dichromate(VI) is reduced in a titration. What colour change is observed?",
@@ -16540,6 +16648,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "5f8a44e2-34fb-4d1e-a234-e8b42df7a89c"
+ },
+ {
+  "id": "238d1ae7-730f-469b-b033-bf4ec8e6288f",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "A shape is enlarged by scale factor -1 about the origin. Which single transformation is equivalent?",
+  "options": [
+   "A rotation of 180° about the origin",
+   "A reflection in the x-axis",
+   "A translation by (-1; -1)",
+   "An enlargement by scale factor 1"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: scale factor -1 sends (x, y) to (-x, -y) [1]; that is a half-turn about the origin [1]. A reflection changes only one sign; a translation does not scale; scale factor 1 leaves the shape where it is.",
+  "sort_order": 901,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "exam",
+  "objective_id": "d9a10d99-4029-42d3-8687-d4994a0fe90e",
+  "statement_id": "2dc19ed6-207f-46b1-bdaf-de86317140a7"
  },
  {
   "id": "238e979b-1c37-4213-a42c-b5c55602a887",
@@ -19278,6 +19404,24 @@
   "statement_id": "bdc8efe6-569a-4905-8a19-e56766c60c87"
  },
  {
+  "id": "29c9850d-9d92-44f4-b3e0-747cc1d22a65",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "Point (3, 2) is rotated 180° about the origin. What is its image?",
+  "options": [
+   "(-2, 3)",
+   "(-3, -2)",
+   "(3, -2)",
+   "(-3, 2)"
+  ],
+  "correct_option": 1,
+  "explanation": "A half-turn sends (x, y) to (-x, -y), so (3, 2) becomes (-3, -2). (-2, 3) is a 90° clockwise turn; (3, -2) reflects in the x-axis; (-3, 2) reflects in the y-axis.",
+  "sort_order": 201,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "d9a10d99-4029-42d3-8687-d4994a0fe90e",
+  "statement_id": null
+ },
+ {
   "id": "29ce08a1-ed51-462a-a309-b8c4e64fd3b5",
   "quiz_id": "69b41076-f271-4769-bd29-a1f3a0ac25fa",
   "question_text": "A 5 kg mass is raised 2 m. Take g = 9.81 m/s^2. What is the gain in potential energy?",
@@ -19926,6 +20070,24 @@
   "statement_id": "1a598692-efdb-4a60-bbbb-a297a9e6ac28"
  },
  {
+  "id": "2b5fab2a-19a6-4fe0-9c51-4e146ba0d0b1",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "What is the exact value of tan 45°?",
+  "options": [
+   "0",
+   "1",
+   "\\(\\sqrt{2}\\)",
+   "undefined"
+  ],
+  "correct_option": 1,
+  "explanation": "In the 45-45-90 triangle the two shorter sides are equal, so tan 45° = 1/1 = 1. 0 is tan 0°; √2 is the hypotenuse ratio; undefined is tan 90°.",
+  "sort_order": 402,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "c02b0a27-03ba-4ad3-b742-f1a0ed8cab10",
+  "statement_id": null
+ },
+ {
   "id": "2b6341ad-24d0-4474-b421-08246b6a9517",
   "quiz_id": "b2da38b9-9f0a-441e-a925-9dd931543a3b",
   "question_text": "Why is parallel transmission unreliable over long cables?",
@@ -20286,6 +20448,24 @@
   "statement_id": "84cca657-86e1-40f4-8ba7-a5791d010ed1"
  },
  {
+  "id": "2c4c7085-189f-4826-9a52-1f678fbd5ee1",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "In a right-angled triangle the side adjacent to a 40° angle is 8 cm. How long is the opposite side?",
+  "options": [
+   "6.71 cm",
+   "5.14 cm",
+   "9.53 cm",
+   "10.44 cm"
+  ],
+  "correct_option": 0,
+  "explanation": "tan 40° = opposite / 8, so opposite = 8 tan 40° ≈ 6.71 cm. 5.14 uses 8 sin 40°; 9.53 uses 8 / cos 40°; 10.44 uses 8 / tan 40°.",
+  "sort_order": 201,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "8e7fc0ce-89fa-4982-b824-54fc5cca340e",
+  "statement_id": null
+ },
+ {
   "id": "2c55e9db-0922-41e1-91fe-1397fff5108d",
   "quiz_id": "8b72f3a7-bcd9-44dd-afbc-1674f2dbdf38",
   "question_text": "Solve 2 tan squared x - 5 tan x + 2 = 0 for 0 <= x < 360 degrees.",
@@ -20301,6 +20481,24 @@
   "created_at": "2026-10-12 08:16:18.877979+00",
   "difficulty": "exam",
   "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "2c5bb331-a107-42ce-9ba3-a3f4d0d6800f",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A right-angled triangle has shorter sides 9 cm and 12 cm. How long is the hypotenuse?",
+  "options": [
+   "15 cm",
+   "21 cm",
+   "3 cm",
+   "225 cm"
+  ],
+  "correct_option": 0,
+  "explanation": "The hypotenuse is the square root of 9² + 12² = 81 + 144 = 225, so 15 cm. 21 adds the sides; 3 subtracts them; 225 is the squared length, not the length.",
+  "sort_order": 101,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "e341fe8f-2347-4c27-9259-428c27753c65",
   "statement_id": null
  },
  {
@@ -21168,6 +21366,24 @@
   "statement_id": "8d6e5cb1-fcea-4f28-a253-b496196ccc11"
  },
  {
+  "id": "2e4b7461-3874-4575-a87b-9a9b2e74569d",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "What is 2(3; -1) + (-1; 4)?",
+  "options": [
+   "(5; 2)",
+   "(5; 6)",
+   "(6; 3)",
+   "(4; 5)"
+  ],
+  "correct_option": 0,
+  "explanation": "First 2(3; -1) = (6; -2); then add (-1; 4) component by component: (5; 2). (5; 6) mishandles the negative; (6; 3) forgets the second vector; (4; 5) adds before multiplying.",
+  "sort_order": 302,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "4feec347-cc51-42b3-8573-1294b7d3c94b",
+  "statement_id": null
+ },
+ {
   "id": "2e5df73a-6d21-47c0-95de-a3e46dc52d82",
   "quiz_id": "171c3ab6-412e-4388-8f79-5659e95404e8",
   "question_text": "Which is the first stage of atherosclerosis?",
@@ -21832,6 +22048,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "348efa38-f55a-45e2-b808-78d94eb380b1"
+ },
+ {
+  "id": "2fe55948-197d-4844-a2fc-340492ea7a0a",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A right-angled triangle has adjacent side 6 cm and hypotenuse 12 cm. What is the angle between them?",
+  "options": [
+   "30°",
+   "60°",
+   "45°",
+   "26.6°"
+  ],
+  "correct_option": 1,
+  "explanation": "cos θ = 6/12 = 0.5, so θ = 60°. 30° is the other acute angle; 45° would need equal legs; 26.6° comes from a different ratio.",
+  "sort_order": 302,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "292ad9a8-0694-4249-98af-ae97bb7cc0c5",
+  "statement_id": null
  },
  {
   "id": "2fe71ad6-f935-43e1-9b01-a3b109d31d05",
@@ -25990,6 +26224,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "1fa67b73-0dc0-476f-a98b-087d306b33e2"
+ },
+ {
+  "id": "38780452-0748-47e6-8ab7-3936ac83a0c6",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A right-angled triangle has opposite side 7 cm and adjacent side 24 cm. What is the angle between the adjacent side and the hypotenuse?",
+  "options": [
+   "16.3°",
+   "17.0°",
+   "73.7°",
+   "74.1°"
+  ],
+  "correct_option": 0,
+  "explanation": "tan θ = 7/24, so θ = tan⁻¹(7/24) ≈ 16.3°. 73.7° finds the other acute angle; 17.0° uses sin instead of tan; 74.1° uses cos.",
+  "sort_order": 301,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "292ad9a8-0694-4249-98af-ae97bb7cc0c5",
+  "statement_id": null
  },
  {
   "id": "387e34d3-fd64-4c47-b453-b3949cf7b30a",
@@ -34938,6 +35190,24 @@
   "statement_id": "f55f67ca-79e4-4a72-affd-0611da44a5b5"
  },
  {
+  "id": "4968e6f6-af1d-4b5a-a89b-5e1069b68123",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "What is the exact value of sin 60°?",
+  "options": [
+   "1/2",
+   "\\(\\sqrt{3}/2\\)",
+   "\\(\\sqrt{2}/2\\)",
+   "\\(\\sqrt{3}\\)"
+  ],
+  "correct_option": 1,
+  "explanation": "In the 30-60-90 triangle the side opposite 60° is √3 and the hypotenuse is 2, so sin 60° = √3/2. 1/2 is sin 30°; √2/2 is sin 45°; √3 is tan 60°.",
+  "sort_order": 401,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "c02b0a27-03ba-4ad3-b742-f1a0ed8cab10",
+  "statement_id": null
+ },
+ {
   "id": "496cfeb6-5349-4491-8dd0-e797643f6017",
   "quiz_id": "e3d2d12c-ab82-46c0-b84f-6c376adaed43",
   "question_text": "Solve ln x = -1, giving x to 3 s.f.",
@@ -43146,6 +43416,24 @@
   "statement_id": null
  },
  {
+  "id": "5b0de239-292e-44c3-a948-8db2b9ea2973",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A triangle has b = 7 cm, c = 9 cm and included angle A = 60°. What is a, to 2 decimal places?",
+  "options": [
+   "8.19 cm",
+   "9.64 cm",
+   "11.40 cm",
+   "5.57 cm"
+  ],
+  "correct_option": 0,
+  "explanation": "a² = 7² + 9² - 2(7)(9)cos 60° = 49 + 81 - 63 = 67, so a ≈ 8.19 cm. 9.64 forgets the minus term; 11.40 adds the product; 5.57 subtracts too much.",
+  "sort_order": 301,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
+  "statement_id": null
+ },
+ {
   "id": "5b11312f-5b12-4ffe-ab9d-f09c58997224",
   "quiz_id": "3017727c-623f-4556-b260-2fa4481b0102",
   "question_text": "Two triangles have angles 40°, 70°, 70° and sides 6, 9, 9. Are they congruent or similar to a triangle with angles 40°, 70°, 70° and sides 4, 6, 6?",
@@ -45322,6 +45610,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "60e5a4b8-f5a2-4a25-8b33-86a01ad51eb6"
+ },
+ {
+  "id": "5f8e56b8-3b0b-4cbd-8df6-9bdca31877ad",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "In a triangle, A = 40°, B = 75° and a = 8 cm. What is b, to 1 decimal place?",
+  "options": [
+   "5.3 cm",
+   "12.0 cm",
+   "8.9 cm",
+   "10.4 cm"
+  ],
+  "correct_option": 1,
+  "explanation": "b = a sin B / sin A = 8 sin 75° / sin 40° ≈ 12.0 cm. 5.3 reverses the ratio; 8.9 uses sin 75° alone; 10.4 uses the wrong angle pair.",
+  "sort_order": 201,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "ff333c84-2eae-4eeb-a09c-d3d3edeec132",
+  "statement_id": null
  },
  {
   "id": "5fa17a01-c83c-4bb0-a8ae-45b02895b3b2",
@@ -48294,6 +48600,24 @@
   "statement_id": null
  },
  {
+  "id": "656b4df1-de94-43c5-b68c-1dabe8ab44bd",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A triangle has sides 7 cm and 10 cm with an included angle of 120°. What is the third side, to 1 decimal place?",
+  "options": [
+   "14.8 cm",
+   "8.9 cm",
+   "13.0 cm",
+   "17.0 cm"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: a² = 49 + 100 - 2(7)(10)cos 120° [1]; cos 120° = -1/2, so a² = 149 + 70 = 219 and a ≈ 14.8 cm [1]. 8.9 uses cos 60°; 13.0 forgets the double product; 17.0 adds the sides.",
+  "sort_order": 901,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "exam",
+  "objective_id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
+  "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
+ },
+ {
   "id": "658f9879-b722-46f2-95a0-a34882e4ad08",
   "quiz_id": "ade4bf18-13f0-4463-ab15-179aa3e964d3",
   "question_text": "What is the unit of energy?",
@@ -49464,6 +49788,24 @@
   "statement_id": "08e5181a-60d4-4c6a-8cf8-e16bfe49e59a"
  },
  {
+  "id": "6874f911-4712-41e4-ad8c-4c85e7777a30",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A cuboid measures 3 cm by 4 cm by 12 cm. How long is its space diagonal?",
+  "options": [
+   "13 cm",
+   "19 cm",
+   "12.5 cm",
+   "169 cm"
+  ],
+  "correct_option": 0,
+  "explanation": "The space diagonal is the square root of 3² + 4² + 12² = 9 + 16 + 144 = 169, so 13 cm. 19 adds the edges; 12.5 halves the sum; 169 is the squared diagonal.",
+  "sort_order": 501,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "3c0017b0-e733-4f0b-8281-a5d4ae602994",
+  "statement_id": null
+ },
+ {
   "id": "68765434-198a-45ad-b9ac-2e5ebb151588",
   "quiz_id": "0401f396-6f8e-403c-92d2-4ae5ea5ae95b",
   "question_text": "Divide x^3 - 2x^2 + x - 4 by (x - 2). What is the remainder?",
@@ -50217,6 +50559,24 @@
   "created_at": "2026-10-12 10:49:39.574339+00",
   "difficulty": "check",
   "objective_id": "1de21cdd-2a04-4455-a509-723ce684a3ab",
+  "statement_id": null
+ },
+ {
+  "id": "69951fe6-180b-4f33-9df8-15567e222790",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A triangle has sides 8 cm and 5 cm with an included angle of 30°. What is its area?",
+  "options": [
+   "20 cm²",
+   "10 cm²",
+   "17.3 cm²",
+   "40 cm²"
+  ],
+  "correct_option": 1,
+  "explanation": "Area = 1/2 × 8 × 5 × sin 30° = 20 × 1/2 = 10 cm². 20 forgets the half; 17.3 uses sin 60°; 40 uses the full product with sin 30° twice.",
+  "sort_order": 401,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "66b069eb-965d-4015-aa2a-a9a6f5df1b99",
   "statement_id": null
  },
  {
@@ -52486,6 +52846,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "b8373777-14d0-4235-9b0f-670befab0f43"
+ },
+ {
+  "id": "6e5088f9-6f99-4a3b-a656-c275c3aa35ce",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A triangle has sides 5 cm, 7 cm and 9 cm. What is the angle opposite the 9 cm side?",
+  "options": [
+   "33.6°",
+   "44.4°",
+   "95.7°",
+   "84.3°"
+  ],
+  "correct_option": 2,
+  "explanation": "cos A = (5² + 7² - 9²)/(2 × 5 × 7) = (25 + 49 - 81)/70 = -0.1, so A ≈ 95.7°. The negative cosine signals an obtuse angle; 84.3° is its supplement, and the others use the wrong sides.",
+  "sort_order": 302,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
+  "statement_id": null
  },
  {
   "id": "6e5df0d5-1b9e-43c2-8bd3-fc2d7ae1cafe",
@@ -65088,6 +65466,24 @@
   "statement_id": "f5630eda-e6dc-420b-b874-12cbb23c0d94"
  },
  {
+  "id": "87f5c807-a0c0-4729-a08e-be4905f1c736",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A rectangle is 8 cm by 6 cm. What is the angle between its diagonal and the 8 cm side?",
+  "options": [
+   "36.9°",
+   "53.1°",
+   "30°",
+   "45°"
+  ],
+  "correct_option": 0,
+  "explanation": "The diagonal is 10 cm; the angle has opposite 6 and adjacent 8, so tan θ = 6/8 and θ ≈ 36.9°. 53.1° is the angle with the 6 cm side; 30° and 45° do not match the 6-8-10 triangle.",
+  "sort_order": 502,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "3c0017b0-e733-4f0b-8281-a5d4ae602994",
+  "statement_id": null
+ },
+ {
   "id": "87fc4440-fb61-40dd-b238-274c23dc527f",
   "quiz_id": "540f0bef-c227-48ae-be5d-a0c028390eb4",
   "question_text": "A simple pendulum has length 1.0 m. Take g = 10 m/s^2. What is its period?",
@@ -71604,6 +72000,24 @@
   "statement_id": null
  },
  {
+  "id": "9756d3bc-6663-412b-a5df-5892af37950a",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "A has position vector a, B has b and C has (a + 2b)/3. Which statement is true?",
+  "options": [
+   "C is the midpoint of AB",
+   "C divides AB in the ratio 1 : 2",
+   "C is outside the line AB",
+   "C divides AB in the ratio 2 : 1"
+  ],
+  "correct_option": 1,
+  "explanation": "Marks as awarded: AC = (a + 2b)/3 - a = 2(b - a)/3 [1]; so AC = (2/3)AB and C divides AB in the ratio 1 : 2 [1]. The midpoint would be (a + b)/2; the point is on AB, not outside it; 2 : 1 would be one third of the way from A, not two thirds.",
+  "sort_order": 902,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "exam",
+  "objective_id": "36a36bf5-8b4e-4ebf-8369-92eba18b1418",
+  "statement_id": "05339368-b776-4e9b-89cf-8825c0fc4b17"
+ },
+ {
   "id": "9760e822-8900-4a91-9c56-2c2672189e25",
   "quiz_id": "5fd981fd-05a3-46df-971c-d2f76a626790",
   "question_text": "Why are car suspensions designed to be damped rather than undamped?",
@@ -76140,6 +76554,24 @@
   "statement_id": "f429bc92-59b2-4630-942f-b3d567d42828"
  },
  {
+  "id": "a1aa8264-e4db-496c-ab6d-a599b7f7a28b",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A ship sails 12 km on a bearing of 040° and then 9 km on a bearing of 130°. How far is it from its starting point?",
+  "options": [
+   "15 km",
+   "21 km",
+   "7.9 km",
+   "10.8 km"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: the angle between the two legs is 90° [1]; distance = √(12² + 9²) = 15 km [1]. 21 adds the legs; 7.9 subtracts them; 10.8 uses the wrong included angle.",
+  "sort_order": 900,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "exam",
+  "objective_id": "ff333c84-2eae-4eeb-a09c-d3d3edeec132",
+  "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
+ },
+ {
   "id": "a1b5a866-65a7-4ea3-b9f4-a3958e9dd304",
   "quiz_id": "acc21dda-f910-44de-a80b-d51e28698ccd",
   "question_text": "Which application best suits UDP rather than TCP, and why?",
@@ -77361,6 +77793,24 @@
   "created_at": "2026-10-24 09:45:46.959566+00",
   "difficulty": "exam",
   "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "a44947a1-8f79-44b7-97e3-beeade693dd2",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "Point A(1, 4) is translated by \\((3; -2)\\). What is its image?",
+  "options": [
+   "(4, 6)",
+   "(2, 4)",
+   "(4, 2)",
+   "(-2, 6)"
+  ],
+  "correct_option": 2,
+  "explanation": "Add the vector to both coordinates: (1 + 3, 4 - 2) = (4, 2). (4, 6) adds 2 instead of subtracting it; (2, 4) moves the wrong way; (-2, 6) subtracts 3 and adds 2.",
+  "sort_order": 101,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "84f76b93-ad53-43c0-ad5b-e6edc0755a45",
   "statement_id": null
  },
  {
@@ -80818,6 +81268,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "e4146fb0-5124-4e30-8f1d-a87466baf158"
+ },
+ {
+  "id": "ac89ed33-6bd5-4b8d-be8f-b4b7fe173176",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "Describe the single transformation that maps (3, 1) to (-3, 1).",
+  "options": [
+   "Reflection in the y-axis",
+   "Reflection in the x-axis",
+   "Translation by (-6; 0)",
+   "Rotation of 180° about the origin"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: the y-coordinate is unchanged while x changes sign [1]; reflection in the y-axis [1]. Reflection in the x-axis would change the y-coordinate; a translation would not leave the y-coordinate fixed at 1 if it moved 6 left; a 180° turn would also change y to -1.",
+  "sort_order": 900,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "exam",
+  "objective_id": "84f76b93-ad53-43c0-ad5b-e6edc0755a45",
+  "statement_id": "2dc19ed6-207f-46b1-bdaf-de86317140a7"
  },
  {
   "id": "ac8a6c2b-b2f1-40be-9f0a-fe34a4cab4ea",
@@ -87696,6 +88164,24 @@
   "statement_id": null
  },
  {
+  "id": "bb4969f7-cd41-4c56-8f95-51661863a866",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "What is the distance between A(1, 2) and B(4, 6)?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "correct_option": 2,
+  "explanation": "AB = (3; 4), so the distance is the square root of 9 + 16 = 25, which is 5. 3 and 4 are the component differences, not the distance; 7 adds them.",
+  "sort_order": 402,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "2833b1e9-0aa4-4c04-b13c-658dce716b6b",
+  "statement_id": null
+ },
+ {
   "id": "bb51c36d-2628-4975-b798-fa1b84c01625",
   "quiz_id": "a7f0fc7a-8dc3-4ee8-a192-88d2c971b46d",
   "question_text": "Factorise x^2 - 7x + 12.",
@@ -88486,6 +88972,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "867ce6e9-2bef-439c-9e88-01ac25300e15"
+ },
+ {
+  "id": "bcbd6690-2228-40fa-b7b0-12909f0ae785",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "Point (2, 3) is enlarged by scale factor 2 from centre (1, 1). What is its image?",
+  "options": [
+   "(3, 5)",
+   "(4, 6)",
+   "(5, 7)",
+   "(2, 4)"
+  ],
+  "correct_option": 0,
+  "explanation": "The vector from the centre is (1, 2); doubling gives (2, 4); adding the centre gives (3, 5). (4, 6) doubles the coordinates instead of the distance from the centre; (5, 7) adds the centre before doubling; (2, 4) forgets the centre.",
+  "sort_order": 202,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "d9a10d99-4029-42d3-8687-d4994a0fe90e",
+  "statement_id": null
  },
  {
   "id": "bcbe8678-fd49-4cad-b27a-42009ef84aa7",
@@ -91204,6 +91708,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "21f13b57-0573-4cb7-a676-38667b5b8a02"
+ },
+ {
+  "id": "c35d33f3-aa53-42cb-be55-895654ae4f3d",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "AB = (2; 4) and AC = (3; 6). What does this prove about A, B and C?",
+  "options": [
+   "They form a right angle at A",
+   "They are collinear",
+   "AB and AC are equal in length",
+   "They form an equilateral triangle"
+  ],
+  "correct_option": 1,
+  "explanation": "AC = 1.5 × AB, so the two vectors are parallel and share the point A; three points on one line through A are collinear. Equal length would need equal vectors; nothing here gives a right angle.",
+  "sort_order": 502,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "36a36bf5-8b4e-4ebf-8369-92eba18b1418",
+  "statement_id": null
  },
  {
   "id": "c3676428-189a-4fe5-b335-67343e31ca24",
@@ -96570,6 +97092,24 @@
   "statement_id": "9c31c1b0-e9d8-4c0e-a46f-73055fb544d0"
  },
  {
+  "id": "cf493402-5cfd-48d9-881e-13174895124a",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "Point B(2, 5) is reflected in the line y = x. What is its image?",
+  "options": [
+   "(5, 2)",
+   "(2, -5)",
+   "(-2, 5)",
+   "(-5, -2)"
+  ],
+  "correct_option": 0,
+  "explanation": "Reflection in y = x swaps the coordinates, so (2, 5) maps to (5, 2). (2, -5) reflects in the x-axis; (-2, 5) in the y-axis; (-5, -2) in y = -x.",
+  "sort_order": 102,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "84f76b93-ad53-43c0-ad5b-e6edc0755a45",
+  "statement_id": null
+ },
+ {
   "id": "cf58b8a6-eeec-4e80-bdfa-9bf40381a82f",
   "quiz_id": "efebcf26-2df3-444b-8520-b385a030c4f0",
   "question_text": "What is the total charge of the combination up, up, down?",
@@ -96658,6 +97198,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "5e429e4c-4d7d-4dc7-b328-c0b0f18dea96"
+ },
+ {
+  "id": "cf6f04e7-5536-4f99-87be-184f35d674db",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "What is the magnitude of the vector (5; -12)?",
+  "options": [
+   "7",
+   "13",
+   "17",
+   "169"
+  ],
+  "correct_option": 1,
+  "explanation": "The magnitude is the square root of 5² + (-12)² = 25 + 144 = 169, so 13. 7 subtracts instead of adding the squares; 17 adds 5 and 12; 169 is the squared length.",
+  "sort_order": 401,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "2833b1e9-0aa4-4c04-b13c-658dce716b6b",
+  "statement_id": null
  },
  {
   "id": "cf75df1e-04c1-4b62-8734-28641bdf2254",
@@ -97522,6 +98080,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "2cbf521f-3560-4a45-b2cf-c8ed5e68f0a6"
+ },
+ {
+  "id": "d136a491-5784-44c8-82bb-0718781d0e6c",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "In a right-angled triangle the side adjacent to a 25° angle is 10 cm. How long is the hypotenuse?",
+  "options": [
+   "4.23 cm",
+   "11.03 cm",
+   "9.06 cm",
+   "23.66 cm"
+  ],
+  "correct_option": 1,
+  "explanation": "cos 25° = 10 / h, so h = 10 / cos 25° ≈ 11.03 cm. 4.23 multiplies by cos instead of dividing; 9.06 uses sin; 23.66 uses tan.",
+  "sort_order": 202,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "check",
+  "objective_id": "8e7fc0ce-89fa-4982-b824-54fc5cca340e",
+  "statement_id": null
  },
  {
   "id": "d137576a-26f6-4813-b69f-322d0f36327d",
@@ -98908,6 +99484,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "138a6a14-8327-47d0-85eb-717cbead9d6f"
+ },
+ {
+  "id": "d46b0b00-b590-4044-b3ef-ef02b5b7dd99",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A 5 m ladder leans against a vertical wall with its foot 3 m from the wall. How far up the wall does it reach?",
+  "options": [
+   "4 m",
+   "5.8 m",
+   "2 m",
+   "8 m"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: the ladder is the hypotenuse, so the height is √(5² - 3²) [1]; √16 = 4 m [1]. 5.8 adds the squares; 2 subtracts the lengths; 8 adds the lengths.",
+  "sort_order": 900,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "exam",
+  "objective_id": "e341fe8f-2347-4c27-9259-428c27753c65",
+  "statement_id": "33584833-368d-47fe-9688-e4e1913896c1"
  },
  {
   "id": "d4833241-87ac-42a5-a85a-6412d1709ef1",
@@ -109422,6 +110016,24 @@
   "statement_id": "2532ce4e-3a14-4ebf-bd14-f23407d0f423"
  },
  {
+  "id": "e90d4c09-a49a-4027-ad67-14725081ecc1",
+  "quiz_id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "question_text": "A triangle has two sides of length 6 cm with an included angle of 60°. What is the exact area?",
+  "options": [
+   "\\(9\\sqrt{3}\\) cm²",
+   "\\(18\\sqrt{3}\\) cm²",
+   "18 cm²",
+   "\\(9\\) cm²"
+  ],
+  "correct_option": 0,
+  "explanation": "Marks as awarded: area = 1/2 × 6 × 6 × sin 60° [1]; sin 60° = √3/2, so the area is 18 × √3/2 = 9√3 cm² [1]. 18√3 forgets the half; 18 treats sin 60° as 1; 9 drops the surd.",
+  "sort_order": 902,
+  "created_at": "2026-11-07 10:40:38.903265+00",
+  "difficulty": "exam",
+  "objective_id": "c02b0a27-03ba-4ad3-b742-f1a0ed8cab10",
+  "statement_id": "7407716d-1fa6-4d10-ab75-00cc3f2b06b7"
+ },
+ {
   "id": "e90e668a-1e25-4bf7-8926-08ca37643cbf",
   "quiz_id": "fbdd17ec-cf8a-49cd-9aea-b0ebc2b31672",
   "question_text": "Which structure suits a breadth-first search frontier?",
@@ -114444,6 +115056,24 @@
   "statement_id": "7fe7d055-d0c1-4a7c-abf3-0c52d0769593"
  },
  {
+  "id": "f3527653-6abe-406a-b270-e1a1d832f2d7",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "A triangle has sides 6 cm and 8 cm and area 12 cm². What could the included angle be?",
+  "options": [
+   "30° only",
+   "150° only",
+   "30° or 150°",
+   "60° only"
+  ],
+  "correct_option": 2,
+  "explanation": "12 = 1/2 × 6 × 8 × sin C, so sin C = 0.5; both 30° and 150° have sine 0.5, and both can be an included angle. The single-angle options miss the supplement; 60° would give sin C = √3/2.",
+  "sort_order": 402,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "66b069eb-965d-4015-aa2a-a9a6f5df1b99",
+  "statement_id": null
+ },
+ {
   "id": "f3574328-ff25-49db-a43c-083505e41a1e",
   "quiz_id": "870aabde-fdda-4f16-86c0-380ed464b343",
   "question_text": "What is the denary value of the binary number 1011?",
@@ -115810,6 +116440,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
+ },
+ {
+  "id": "f6924e6b-778f-4c11-912a-a17076aad6ab",
+  "quiz_id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "question_text": "A has position vector a and B has b. What is the position vector of the midpoint of AB?",
+  "options": [
+   "(a + b) / 2",
+   "b - a",
+   "a - b",
+   "2(a + b)"
+  ],
+  "correct_option": 0,
+  "explanation": "The midpoint is the average of the two position vectors, (a + b)/2. b - a and a - b are the vectors between the points; 2(a + b) doubles instead of halving.",
+  "sort_order": 501,
+  "created_at": "2026-11-07 10:40:30.065693+00",
+  "difficulty": "check",
+  "objective_id": "36a36bf5-8b4e-4ebf-8369-92eba18b1418",
+  "statement_id": null
  },
  {
   "id": "f6941c44-dbf7-4c5b-ae92-5e1b4f296788",
@@ -119500,6 +120148,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "f2bf3f97-9612-4f76-b80e-3601bcdddef4"
+ },
+ {
+  "id": "fef5b4e2-e313-4426-8279-987983076513",
+  "quiz_id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "question_text": "In a triangle, a = 7 cm, b = 9 cm and A = 45°. What is the acute value of B?",
+  "options": [
+   "35.4°",
+   "54.6°",
+   "65.4°",
+   "24.6°"
+  ],
+  "correct_option": 2,
+  "explanation": "sin B = b sin A / a = 9 sin 45° / 7 ≈ 0.909, so B ≈ 65.4°. 114.6° is the obtuse supplement, not the acute value; 54.6° and 35.4° come from other ratios.",
+  "sort_order": 202,
+  "created_at": "2026-11-07 10:40:43.735991+00",
+  "difficulty": "check",
+  "objective_id": "ff333c84-2eae-4eeb-a09c-d3d3edeec132",
+  "statement_id": null
  },
  {
   "id": "fef62993-baa2-4edf-8435-7e3d85c82738",

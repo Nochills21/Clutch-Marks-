@@ -742,6 +742,20 @@
   "correction_file_url": null
  },
  {
+  "id": "1a881a5c-5142-4800-8ad9-b93f482ece4c",
+  "topic_id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "title": "Checkpoints — Right-Angled Trigonometry",
+  "description": "Short checks, one set per objective in this topic. Answer one wrongly and the objective it belongs to is the thing to revisit — not the whole topic.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-07 10:40:38.454677+00",
+  "updated_at": "2026-11-07 10:40:38.454677+00",
+  "exam_type": "quiz",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "1b272975-6334-46e4-93b6-b6f263c4c2bc",
   "topic_id": "5a794d73-bb24-4ab6-8253-c501c67d5733",
   "title": "Numerical Integration — Topic Questions",
@@ -4956,6 +4970,20 @@
   "correction_file_url": null
  },
  {
+  "id": "b7a88f19-7b34-46fb-a45e-165e503b2bb9",
+  "topic_id": "8f5f82ea-a53d-45ad-afb8-87e365ba6342",
+  "title": "Checkpoints — Sine and Cosine Rules",
+  "description": "Short checks, one set per objective in this topic. Answer one wrongly and the objective it belongs to is the thing to revisit — not the whole topic.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-07 10:40:42.999557+00",
+  "updated_at": "2026-11-07 10:40:42.999557+00",
+  "exam_type": "quiz",
+  "is_ai_generated": false,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
   "id": "b7ac7164-c19e-4a0b-a985-b77d0a74f1a1",
   "topic_id": "64c96e0b-85d6-4d6e-b9a4-6d1b01f1b16e",
   "title": "The Periodic Table — Topic Questions",
@@ -5218,6 +5246,20 @@
   "updated_at": "2026-10-12 11:42:44.515413+00",
   "exam_type": "ai_bank",
   "is_ai_generated": true,
+  "exam_file_url": null,
+  "correction_file_url": null
+ },
+ {
+  "id": "c3603950-785e-46de-9825-b4d9ed0a8438",
+  "topic_id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "title": "Checkpoints — Transformations and Vectors",
+  "description": "Short checks, one set per objective in this topic. Answer one wrongly and the objective it belongs to is the thing to revisit — not the whole topic.",
+  "time_limit_minutes": null,
+  "is_published": true,
+  "created_at": "2026-11-07 10:40:28.201007+00",
+  "updated_at": "2026-11-07 10:40:28.201007+00",
+  "exam_type": "quiz",
+  "is_ai_generated": false,
   "exam_file_url": null,
   "correction_file_url": null
  },

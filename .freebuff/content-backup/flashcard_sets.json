@@ -2456,6 +2456,14 @@
   "updated_at": "2026-11-05 09:45:13.2211+00"
  },
  {
+  "id": "def8cf6a-5ba5-47ea-97c5-1b420bdf529a",
+  "topic_id": "3cbd0390-fca7-434d-aa02-241ce0947848",
+  "title": "Marking misses: Electricity & Circuits",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-07 10:31:21.538831+00",
+  "updated_at": "2026-11-07 10:31:21.538831+00"
+ },
+ {
   "id": "df079636-eed6-4be8-8672-71547e03da2c",
   "topic_id": "80ad7ff2-2c9e-4cd8-8273-1143fdd7f970",
   "title": "Organisms and their Environment — Key Terms & Definitions",
