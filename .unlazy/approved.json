@@ -1,0 +1,492 @@
+{
+  "d084a1f5830c3aa0": {
+    "approvedAt": "2026-11-07T08:05:15.553Z",
+    "gate": "G1",
+    "check": "node .unlazy/selftest/pass.cjs",
+    "expect": "selftest: pass marker",
+    "cwd": null
+  },
+  "591cf7b33dd7055d": {
+    "approvedAt": "2026-11-07T08:05:16.254Z",
+    "gate": "G1",
+    "check": "node .unlazy/selftest/fail.cjs",
+    "expect": "selftest: fail marker",
+    "cwd": null
+  },
+  "83da116cb427b3ad": {
+    "approvedAt": "2026-11-07T08:05:16.919Z",
+    "gate": "G1",
+    "check": "node .unlazy/selftest/silent.cjs",
+    "expect": "selftest: pass marker",
+    "cwd": null
+  },
+  "b4a811943e1ecf46": {
+    "approvedAt": "2026-11-07T08:17:08.646Z",
+    "gate": "G1",
+    "check": "node .freebuff/apply-sql-file.cjs supabase/migrations/20261107100000_one_live_session.sql",
+    "expect": "dry run clean",
+    "cwd": null
+  },
+  "e80f77f2274bcca1": {
+    "approvedAt": "2026-11-07T08:17:08.650Z",
+    "gate": "G2",
+    "check": "node .freebuff/apply-sql-file.cjs supabase/migrations/20261107110000_stripe_idempotency_grace.sql",
+    "expect": "dry run clean",
+    "cwd": null
+  },
+  "d2ee0606980e95f7": {
+    "approvedAt": "2026-11-07T08:17:08.650Z",
+    "gate": "G3",
+    "check": "node .freebuff/apply-sql-file.cjs supabase/migrations/20261107120000_xp_ledger_replay_proof.sql",
+    "expect": "dry run clean",
+    "cwd": null
+  },
+  "28b85dc667e3ecc3": {
+    "approvedAt": "2026-11-07T08:17:08.651Z",
+    "gate": "G4",
+    "check": "node .freebuff/probe-live-session.cjs",
+    "expect": "live session probe passed",
+    "cwd": null
+  },
+  "887a41c709be09d8": {
+    "approvedAt": "2026-11-07T08:17:08.651Z",
+    "gate": "G5",
+    "check": "node .freebuff/probe-stripe-idempotency.cjs",
+    "expect": "stripe idempotency probe passed",
+    "cwd": null
+  },
+  "474192752ab03d67": {
+    "approvedAt": "2026-11-07T08:17:08.651Z",
+    "gate": "G6",
+    "check": "node .freebuff/probe-subscription-grace.cjs",
+    "expect": "subscription grace probe passed",
+    "cwd": null
+  },
+  "159bd6d1800b31a4": {
+    "approvedAt": "2026-11-07T08:17:08.651Z",
+    "gate": "G7",
+    "check": "node .freebuff/probe-xp-replay.cjs",
+    "expect": "xp replay probe passed",
+    "cwd": null
+  },
+  "be1a3bf8ecd3e7f1": {
+    "approvedAt": "2026-11-07T08:17:08.651Z",
+    "gate": "G8",
+    "check": "node .freebuff/gates.cjs --lint GATES.md",
+    "expect": "lint: clean",
+    "cwd": null
+  },
+  "a22a560a81f91127": {
+    "approvedAt": "2026-11-07T08:17:08.651Z",
+    "gate": "G9",
+    "check": "npm run build",
+    "expect": "prerender-seo: verified",
+    "cwd": null
+  },
+  "9a6b6cc585a55306": {
+    "approvedAt": "2026-11-07T08:35:11.868Z",
+    "gate": "G1",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json",
+    "expect": "exit 0",
+    "cwd": null
+  },
+  "b8f1ee8731f51942": {
+    "approvedAt": "2026-11-07T08:35:11.873Z",
+    "gate": "G2",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/progressCharts.test.ts",
+    "expect": "progressCharts.test.ts",
+    "cwd": null
+  },
+  "420bad322987c58c": {
+    "approvedAt": "2026-11-07T08:35:11.873Z",
+    "gate": "G3",
+    "check": "npm run build",
+    "expect": "prerender-seo: verified",
+    "cwd": null
+  },
+  "e0ba1815571060bb": {
+    "approvedAt": "2026-11-07T08:36:36.160Z",
+    "gate": "G1",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node -e \"console.log('tsc: no type errors')\"",
+    "expect": "tsc: no type errors",
+    "cwd": null
+  },
+  "6f80ffc0751f52d1": {
+    "approvedAt": "2026-11-07T08:43:29.620Z",
+    "gate": "G1",
+    "check": "node .freebuff/probe-css-linked.cjs",
+    "expect": "css split probe passed",
+    "cwd": null
+  },
+  "83fddc96e34456fe": {
+    "approvedAt": "2026-11-07T08:43:29.626Z",
+    "gate": "G2",
+    "check": "npm run build",
+    "expect": "prerender-seo: verified",
+    "cwd": null
+  },
+  "c9a5d69af150ccef": {
+    "approvedAt": "2026-11-07T08:43:29.626Z",
+    "gate": "G3",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.node.json && node -e \"console.log('typecheck: clean')\"",
+    "expect": "typecheck: clean",
+    "cwd": null
+  },
+  "3a173cfa9f5fa4e4": {
+    "approvedAt": "2026-11-07T09:07:48.582Z",
+    "gate": "G1",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/lazyPdfExport.test.ts && node -e \"console.log('pdf-export: on demand only')\"",
+    "expect": "pdf-export: on demand only",
+    "cwd": null
+  },
+  "4dd2677cd063bb8f": {
+    "approvedAt": "2026-11-07T09:07:48.587Z",
+    "gate": "G2",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.node.json && node -e \"console.log('typecheck: clean')\"",
+    "expect": "typecheck: clean",
+    "cwd": null
+  },
+  "c9d694bf53626be5": {
+    "approvedAt": "2026-11-07T09:07:48.587Z",
+    "gate": "G3",
+    "check": "npm run build && node .freebuff/probe-pdf-lazy.cjs",
+    "expect": "pdf-lazy: probe passed",
+    "cwd": null
+  },
+  "9cd6345ba5f232a7": {
+    "approvedAt": "2026-11-07T09:07:48.587Z",
+    "gate": "G4",
+    "check": "node node_modules/vitest/vitest.mjs run && node -e \"console.log('unit suite: green')\"",
+    "expect": "unit suite: green",
+    "cwd": null
+  },
+  "0025e0d9375d2c64": {
+    "approvedAt": "2026-11-07T09:08:43.948Z",
+    "gate": "G1",
+    "check": "node mobile/scripts/verify-android.cjs toolchain",
+    "expect": "android-toolchain: jdk 21 + sdk 36 ready",
+    "cwd": null
+  },
+  "9695a9d387e2d1ef": {
+    "approvedAt": "2026-11-07T09:08:43.952Z",
+    "gate": "G2",
+    "check": "node mobile/scripts/test-native-bridge.cjs",
+    "expect": "native-bridge: 21/21 checks passed",
+    "cwd": null
+  },
+  "892f14289d86da22": {
+    "approvedAt": "2026-11-07T09:08:43.952Z",
+    "gate": "G3",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node -e \"console.log('typecheck: clean')\"",
+    "expect": "typecheck: clean",
+    "cwd": null
+  },
+  "ebe7e32d048d64f7": {
+    "approvedAt": "2026-11-07T09:08:43.952Z",
+    "gate": "G4",
+    "check": "node mobile/scripts/build-apk.cjs debug",
+    "expect": "build-apk: debug APK ready",
+    "cwd": null
+  },
+  "a9fd02a72cd2c8d0": {
+    "approvedAt": "2026-11-07T09:08:43.952Z",
+    "gate": "G5",
+    "check": "node mobile/scripts/verify-android.cjs identity debug",
+    "expect": "apk-identity: ok",
+    "cwd": null
+  },
+  "fe113c1cb0ded24d": {
+    "approvedAt": "2026-11-07T09:08:43.952Z",
+    "gate": "G6",
+    "check": "node mobile/scripts/verify-android.cjs assets debug",
+    "expect": "apk-assets: ok",
+    "cwd": null
+  },
+  "103e075d55fe3810": {
+    "approvedAt": "2026-11-07T09:08:43.952Z",
+    "gate": "G7",
+    "check": "node mobile/scripts/build-apk.cjs release && node mobile/scripts/verify-android.cjs signature release",
+    "expect": "apk-signature: verified",
+    "cwd": null
+  },
+  "a11a8730e234ca22": {
+    "approvedAt": "2026-11-07T09:19:23.125Z",
+    "gate": "G1",
+    "check": "node .freebuff/probe-appearance.cjs",
+    "expect": "appearance: schema probe passed",
+    "cwd": null
+  },
+  "1998cd93923ecf63": {
+    "approvedAt": "2026-11-07T09:19:23.131Z",
+    "gate": "G3",
+    "check": "node node_modules/vitest/vitest.mjs run && node -e \"console.log('unit suite: green')\"",
+    "expect": "unit suite: green",
+    "cwd": null
+  },
+  "b3424d3382f266d8": {
+    "approvedAt": "2026-11-07T09:19:23.131Z",
+    "gate": "G4",
+    "check": "npm run build",
+    "expect": "prerender-seo: verified",
+    "cwd": null
+  },
+  "9a3b9b7bcdaf7005": {
+    "approvedAt": "2026-11-07T09:28:22.264Z",
+    "gate": "G1",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.node.json && node -e \"console.log('typecheck: clean')\"",
+    "expect": "typecheck: clean",
+    "cwd": null
+  },
+  "f196bdbf696dc6fb": {
+    "approvedAt": "2026-11-07T09:28:22.270Z",
+    "gate": "G2",
+    "check": "node node_modules/vitest/vitest.mjs run && node -e \"console.log('unit suite: green')\"",
+    "expect": "unit suite: green",
+    "cwd": null
+  },
+  "054d64ae1d76aad9": {
+    "approvedAt": "2026-11-07T09:45:21.937Z",
+    "gate": "G4",
+    "check": "node .freebuff/probe-mastery-charts.cjs",
+    "expect": "mastery charts: six mounted, ad-hoc displays removed",
+    "cwd": null
+  },
+  "9867df8142fc3cb1": {
+    "approvedAt": "2026-11-07T09:46:35.400Z",
+    "gate": "EM1",
+    "check": "node .freebuff/apply-sql-file.cjs supabase/migrations/20261107140000_ai_explain_action.sql && node -e \"console.log('migration dry run: clean')\"",
+    "expect": "migration dry run: clean",
+    "cwd": null
+  },
+  "f1db80150f44db3e": {
+    "approvedAt": "2026-11-07T09:46:35.406Z",
+    "gate": "EM2",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/explainPrompt.test.ts && node -e \"console.log('explain prompt: green')\"",
+    "expect": "explain prompt: green",
+    "cwd": null
+  },
+  "0837b6257113d39b": {
+    "approvedAt": "2026-11-07T09:46:35.407Z",
+    "gate": "EM3",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node -e \"console.log('typecheck: clean')\"",
+    "expect": "typecheck: clean",
+    "cwd": null
+  },
+  "20118a9dfe077209": {
+    "approvedAt": "2026-11-07T09:46:35.407Z",
+    "gate": "EM4",
+    "check": "node .freebuff/probe-ai-explain.cjs",
+    "expect": "ai-explain: probe passed",
+    "cwd": null
+  },
+  "142bd60d1c7fd0ca": {
+    "approvedAt": "2026-11-07T09:46:35.407Z",
+    "gate": "EM5",
+    "check": "node .freebuff/check-explain-wiring.cjs",
+    "expect": "explain wiring: ok",
+    "cwd": null
+  },
+  "27a2cbcbc09bcf8a": {
+    "approvedAt": "2026-11-07T09:53:54.164Z",
+    "gate": "G9",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/nativeAuthUrl.test.ts",
+    "expect": "Test Files  1 passed",
+    "cwd": null
+  },
+  "dc1d7e098107cfaa": {
+    "approvedAt": "2026-11-07T09:53:54.169Z",
+    "gate": "G10",
+    "check": "node mobile/scripts/verify-android.cjs deeplink debug",
+    "expect": "apk-deeplink: ok",
+    "cwd": null
+  },
+  "93f6a6fd8ecfc53c": {
+    "approvedAt": "2026-11-07T10:07:45.093Z",
+    "gate": "G9",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/nativeAuthUrl.test.ts",
+    "expect": "7 passed (7)",
+    "cwd": null
+  },
+  "57691a64aef1863d": {
+    "approvedAt": "2026-11-07T10:11:51.996Z",
+    "gate": "G9",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/nativeAuthUrl.test.ts",
+    "expect": "7 passed",
+    "cwd": null
+  },
+  "7bfc264356d8241e": {
+    "approvedAt": "2026-11-07T10:16:39.455Z",
+    "gate": "G4",
+    "check": "node .freebuff/probe-statement-mastery.cjs",
+    "expect": "statement mastery: RPC live, scoped, anon refused",
+    "cwd": null
+  },
+  "f89b4af360cca741": {
+    "approvedAt": "2026-11-07T10:16:39.466Z",
+    "gate": "G5",
+    "check": "node .freebuff/probe-progress-statement-heatmap.cjs",
+    "expect": "progress heatmap: statements wired, topic cells gone",
+    "cwd": null
+  },
+  "e345b19ee1403b37": {
+    "approvedAt": "2026-11-07T10:35:52.433Z",
+    "gate": "G1",
+    "check": "node .freebuff/gate-objectives.cjs transformations-and-vectors",
+    "expect": "GATE PASSED",
+    "cwd": null
+  },
+  "8cf9d4034037cb87": {
+    "approvedAt": "2026-11-07T10:35:52.439Z",
+    "gate": "G2",
+    "check": "node .freebuff/gate-objectives.cjs trigonometry-right-angled-triangles",
+    "expect": "GATE PASSED",
+    "cwd": null
+  },
+  "78682f5776dcc603": {
+    "approvedAt": "2026-11-07T10:35:52.439Z",
+    "gate": "G3",
+    "check": "node .freebuff/gate-objectives.cjs trigonometry-sine-and-cosine-rules",
+    "expect": "GATE PASSED",
+    "cwd": null
+  },
+  "8eda479b16417de2": {
+    "approvedAt": "2026-11-07T10:35:52.439Z",
+    "gate": "G4",
+    "check": "node .freebuff/probe-objective-seed-extension.cjs",
+    "expect": "objective seed extension: 20/20 topics, 14 new objectives sound",
+    "cwd": null
+  },
+  "32ad8975f5e230c1": {
+    "approvedAt": "2026-11-07T10:35:52.440Z",
+    "gate": "G5",
+    "check": "node .freebuff/probe-chart-objective-mastery.cjs",
+    "expect": "chart objective mastery: 14+ objectives mastered, working and untouched across 10+ topics",
+    "cwd": null
+  },
+  "5aef140bb6c64832": {
+    "approvedAt": "2026-11-07T10:46:45.924Z",
+    "gate": "G5",
+    "check": "node .freebuff/probe-chart-objective-mastery.cjs",
+    "expect": "chart objective mastery: 10+ mastered, 5+ working, 15+ attempted across 10+ topics",
+    "cwd": null
+  },
+  "d68dce6b14142610": {
+    "approvedAt": "2026-11-07T10:54:27.165Z",
+    "gate": "G5",
+    "check": "node .freebuff/probe-chart-objective-mastery.cjs",
+    "expect": "chart objective mastery: 31/31 topics with a mastered objective, 7+ working, 30+ attempted",
+    "cwd": null
+  },
+  "8e23c55162b6214e": {
+    "approvedAt": "2026-11-07T11:17:47.107Z",
+    "gate": "G1",
+    "check": "node .freebuff/check-note-math-graph.cjs",
+    "expect": "note math graph: NoteView has no static mathText/objectiveTeach/StudyManuscript edge",
+    "cwd": null
+  },
+  "a584a0f5c53ade8a": {
+    "approvedAt": "2026-11-07T11:17:47.111Z",
+    "gate": "G2",
+    "check": "node .freebuff/probe-note-katex-network.cjs",
+    "expect": "note katex network: text-only shed, math still typeset",
+    "cwd": null
+  },
+  "1a128e5282e30a8a": {
+    "approvedAt": "2026-11-07T11:17:47.111Z",
+    "gate": "G3",
+    "check": "npm run test -- frontend/src/lib/mathLazy.test.ts frontend/src/lib/mathText.test.tsx frontend/src/lib/objectiveTeach.test.ts",
+    "expect": "Test Files  3 passed",
+    "cwd": null
+  },
+  "be244f78c1b00abb": {
+    "approvedAt": "2026-11-07T11:17:47.111Z",
+    "gate": "G4",
+    "check": "npm run typecheck && npm run build",
+    "expect": "built in",
+    "cwd": null
+  },
+  "532c21f42ae4b4d0": {
+    "approvedAt": "2026-11-07T11:19:12.509Z",
+    "gate": "G3",
+    "check": "node node_modules/vitest/vitest.mjs run frontend/src/lib/mathLazy.test.ts frontend/src/lib/mathText.test.tsx frontend/src/lib/objectiveTeach.test.ts",
+    "expect": "Test Files  3 passed",
+    "cwd": null
+  },
+  "88512d6645042e14": {
+    "approvedAt": "2026-11-07T11:19:12.512Z",
+    "gate": "G4",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.node.json && npm run build",
+    "expect": "built in",
+    "cwd": null
+  },
+  "b5e9b9de9acacbb5": {
+    "approvedAt": "2026-11-07T11:21:15.782Z",
+    "gate": "G3",
+    "check": "node node_modules/vitest/vitest.mjs run --no-color frontend/src/lib/mathLazy.test.ts frontend/src/lib/mathText.test.tsx frontend/src/lib/objectiveTeach.test.ts",
+    "expect": "Test Files  3 passed",
+    "cwd": null
+  },
+  "18c16fdce0fbf76e": {
+    "approvedAt": "2026-11-07T11:38:25.927Z",
+    "gate": "G1",
+    "check": "node .freebuff/check-study-lookup.cjs",
+    "expect": "study lookup: one subjects query, no page-level level/topic lookups",
+    "cwd": null
+  },
+  "a23760f0c89cc5fb": {
+    "approvedAt": "2026-11-07T11:38:25.933Z",
+    "gate": "G2",
+    "check": "node node_modules/vitest/vitest.mjs run --no-color frontend/src/lib/studyRoute.test.ts",
+    "expect": "6 passed",
+    "cwd": null
+  },
+  "39bf92deecb80804": {
+    "approvedAt": "2026-11-07T11:38:25.933Z",
+    "gate": "G3",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.node.json && npm run build",
+    "expect": "built in",
+    "cwd": null
+  },
+  "665ffd541e7dfe26": {
+    "approvedAt": "2026-11-07T11:38:25.933Z",
+    "gate": "G4",
+    "check": "node .freebuff/probe-study-route-network.cjs",
+    "expect": "study route network: one subjects query per page, no separate level/topic reads",
+    "cwd": null
+  },
+  "9cac0124e18e3aad": {
+    "approvedAt": "2026-11-07T11:51:05.657Z",
+    "gate": "G1",
+    "check": "node scripts/prepare-cloudflare-pages.cjs --check",
+    "expect": "cloudflare pages: config matches vercel.json",
+    "cwd": null
+  },
+  "a2c8a2503a1b2f4d": {
+    "approvedAt": "2026-11-07T11:51:05.662Z",
+    "gate": "G2",
+    "check": "node node_modules/vitest/vitest.mjs run --no-color frontend/src/lib/cloudflarePages.test.ts",
+    "expect": "cloudflare pages worker",
+    "cwd": null
+  },
+  "7581af4709d3e02e": {
+    "approvedAt": "2026-11-07T11:51:05.662Z",
+    "gate": "G3",
+    "check": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.node.json && npm run build:cloudflare",
+    "expect": "cloudflare pages: config matches vercel.json",
+    "cwd": null
+  },
+  "7e953340b2c9842a": {
+    "approvedAt": "2026-11-07T11:51:05.662Z",
+    "gate": "G4",
+    "check": "node scripts/probe-cloudflare-pages.cjs",
+    "expect": "cloudflare pages: asset-first fallback, redirects and headers verified",
+    "cwd": null
+  },
+  "f409003685f783a9": {
+    "approvedAt": "2026-11-07T11:57:30.726Z",
+    "gate": "G2",
+    "check": "node node_modules/vitest/vitest.mjs run --no-color frontend/src/lib/cloudflarePages.test.ts",
+    "expect": "Test Files  1 passed",
+    "cwd": null
+  }
+}

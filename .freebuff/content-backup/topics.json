@@ -1,0 +1,3222 @@
+[
+ {
+  "id": "01cdd9c9-33cd-4890-a20a-bf4492a1727c",
+  "name": "Algebra",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "algebra"
+ },
+ {
+  "id": "0206e311-d1ae-486b-b36f-00ab2dd007ce",
+  "name": "Entropy and Energetics",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "entropy-and-energetics"
+ },
+ {
+  "id": "02bd056b-1248-42ac-afec-ed66f164f6bd",
+  "name": "Logic Gates & Boolean Logic",
+  "description": "Logic Gates & Boolean Logic — IGCSE Computer Science",
+  "sort_order": 9,
+  "created_at": "2026-09-18 14:13:09.461461+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "logic-gates-boolean-logic"
+ },
+ {
+  "id": "03510ba9-e8c6-4770-868b-2978e2f4ba0a",
+  "name": "Formulae, Equations and Amount of Substance",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "formulae-equations-and-amount-of-substance"
+ },
+ {
+  "id": "039033f5-a544-456a-928d-b9e8e29026b9",
+  "name": "Descriptive Writing",
+  "description": "Descriptive Writing — Cambridge IGCSE English First Language",
+  "sort_order": 4,
+  "created_at": "2026-10-17 10:32:47.378792+00",
+  "updated_at": "2026-10-17 10:32:47.378792+00",
+  "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
+  "slug": "descriptive-writing"
+ },
+ {
+  "id": "0451d33f-4956-43d3-9c16-4ecc7cfadf26",
+  "name": "AS Biology (OxfordAQA International A-level): HIV AS AN EXAMPLE OF A HUMAN DISEASE CAUSED BY A",
+  "description": null,
+  "sort_order": 15,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-4"
+ },
+ {
+  "id": "049a241b-af94-4f3f-ab03-d55260b5fe3b",
+  "name": "Generating and distributing electricity and household use",
+  "description": "Electricity and magnetism are linked; this has important technological consequences. In this topic magnetism and electricity are studied in the context of their uses in using current to cause motion and vice versa and in changing the voltages of an ac supply. In so doing the big ideas of field forces and energy transfer are also used.",
+  "sort_order": 6,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "generating-and-distributing-electricity-and-household-use"
+ },
+ {
+  "id": "0745f8f9-88a6-4f86-8476-dcaf63ce9d12",
+  "name": "Number — Ratio, Rate and Proportion",
+  "description": "Ratio notation, simplifying ratios, sharing in a given ratio, direct and inverse proportion.",
+  "sort_order": 3,
+  "created_at": "2026-08-22 13:58:32.281675+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "number-ratio-rate-and-proportion"
+ },
+ {
+  "id": "07d35570-cc99-4834-99e4-95e58c01b586",
+  "name": "A2 Biology (OxfordAQA International A-level): RESPIRATION",
+  "description": null,
+  "sort_order": 25,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-3"
+ },
+ {
+  "id": "07ed58e0-8fc0-4827-a2fb-d8a78810885f",
+  "name": "Waves",
+  "description": "Waves, both transverse and longitudinal, carry energy from a source and can be detected by a receiver. This topic explores the use of the wave model to explore the behaviour of waves and its application to contexts such as information communication,",
+  "sort_order": 3,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "waves"
+ },
+ {
+  "id": "096d6365-d239-4c38-b8f0-a338a550d6be",
+  "name": "Organic Chemistry: Arenes",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "organic-arenes"
+ },
+ {
+  "id": "0a09dfe9-f07b-4b8d-a8ef-643ef9f0dec2",
+  "name": "A2 Biology (OxfordAQA International A-level): ENERGY TRANSFER THROUGH ECOSYSTEMS",
+  "description": null,
+  "sort_order": 26,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-4"
+ },
+ {
+  "id": "0a0f911e-7056-47a9-ac2b-6882707c60cf",
+  "name": "Mensuration — Bearings and Loci",
+  "description": "Three-figure bearings, drawing and interpreting loci, and construction using compasses.",
+  "sort_order": 14,
+  "created_at": "2026-08-22 14:11:28.323032+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "mensuration-bearings-and-loci"
+ },
+ {
+  "id": "0b809531-c8fc-41ee-bed7-62407acb52c4",
+  "name": "AS Biology (OxfordAQA International A-level): SPECIES AND TAXONOMY",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-10"
+ },
+ {
+  "id": "0bea2707-6672-4f20-8be1-a847f759f0ca",
+  "name": "Algebra — Equations",
+  "description": "Solving linear equations, simultaneous equations (substitution and elimination), and quadratic equations.",
+  "sort_order": 7,
+  "created_at": "2026-08-22 14:07:00.140027+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "algebra-equations"
+ },
+ {
+  "id": "0bf0081b-3b6b-470d-86d8-5908acde31a7",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Coordinate Geometry of Circles",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-1"
+ },
+ {
+  "id": "0d11163c-722c-4bf4-a55f-59fd10dddd41",
+  "name": "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Probability Distributions",
+  "description": null,
+  "sort_order": 30,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-4-1"
+ },
+ {
+  "id": "0d13c88b-1c48-4bbd-9a2f-07a991960694",
+  "name": "Analysing Language Choices",
+  "description": "Analysing Language Choices — Cambridge IGCSE English First Language",
+  "sort_order": 2,
+  "created_at": "2026-10-17 10:32:44.130426+00",
+  "updated_at": "2026-10-17 10:32:44.130426+00",
+  "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
+  "slug": "analysing-language-choices"
+ },
+ {
+  "id": "0d304099-312f-4f88-8a91-09ff16f5c605",
+  "name": "Continuous Random Variables",
+  "description": "Probability density functions, probabilities as areas, and E(X), Var(X) for continuous variables.",
+  "sort_order": 15,
+  "created_at": "2026-09-21 17:57:07.271528+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "continuous-random-variables"
+ },
+ {
+  "id": "0e2644d5-6bac-44f0-8478-5bd9f5b9ecdd",
+  "name": "A2 Physics (OxfordAQA International A-level): Electric fields",
+  "description": null,
+  "sort_order": 13,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-2-1"
+ },
+ {
+  "id": "0f410d9a-5f7a-4f91-86f1-26b3d387ec37",
+  "name": "Geometry and measures",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "geometry-and-measures"
+ },
+ {
+  "id": "0f4bcc9a-e4a0-4c6a-ae8d-2354b6190d2e",
+  "name": "Transformations and Vectors",
+  "description": "Reflections, rotations, translations, enlargements. Vector notation, addition, subtraction, and geometric problems.",
+  "sort_order": 15,
+  "created_at": "2026-08-22 14:11:33.635664+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "transformations-and-vectors"
+ },
+ {
+  "id": "0f94b365-6cc6-4b12-916b-bd0921151db6",
+  "name": "Biological Molecules",
+  "description": "Biological Molecules (Cambridge IGCSE)",
+  "sort_order": 4,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "biological-molecules"
+ },
+ {
+  "id": "100672b8-3595-494b-8960-653ddde1b444",
+  "name": "Human Influences on Ecosystems",
+  "description": "Human Influences on Ecosystems (Cambridge IGCSE)",
+  "sort_order": 20,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "human-influences-on-ecosystems"
+ },
+ {
+  "id": "10de5ecf-fb90-45c3-a301-0562eb466a1c",
+  "name": "Mensuration — Area and Volume",
+  "description": "Area of triangles, rectangles, circles, sectors, composite shapes. Volume of prisms, cylinders, spheres, cones.",
+  "sort_order": 13,
+  "created_at": "2026-08-22 14:11:22.09688+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "mensuration-area-and-volume"
+ },
+ {
+  "id": "128ec2c3-400d-41b5-b087-6b6f0da0b13f",
+  "name": "AS Biology (OxfordAQA International A-level): LIVING ORGANISMS VARY",
+  "description": "Intraspecific variation is variation between members of a species. Interspecific variation is variation between In investigations of intraspecific variation, the need for random sampling and the importance of chance in contributing to the difference between samples. The importance of appropriate sample size in ensuring that data are representative. The concept of normal distribution about a mean. Understanding of mean and standard deviation as measures of variation within a sample. Students will not be required to calculate standard deviation in questions on Similarities and differences betwee",
+  "sort_order": 6,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-6"
+ },
+ {
+  "id": "1323a228-279d-4364-a21f-b07cff9db871",
+  "name": "Web Technologies and Security",
+  "description": "Web Technologies and Security — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 7,
+  "created_at": "2026-09-20 18:43:06.890851+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "web-technologies-and-security"
+ },
+ {
+  "id": "13f60c5e-232b-43a2-b2d1-92c181f204a0",
+  "name": "Cell Structure, Reproduction and Development",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
+  "slug": "cell-structure-reproduction-and-development"
+ },
+ {
+  "id": "142edce8-6f28-4c4b-a0cb-a36ec7979ad7",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Vectors",
+  "description": null,
+  "sort_order": 29,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-12"
+ },
+ {
+  "id": "14ea77ff-1fff-4eb6-96ae-6499d086bd9f",
+  "name": "Listening Strategies",
+  "description": "OxfordAQA International GCSE ESL Paper 3: monologues and dialogues, key-detail extraction and speaker attitude.",
+  "sort_order": 8,
+  "created_at": "2026-10-23 20:19:02.821335+00",
+  "updated_at": "2026-10-23 20:19:02.821335+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "listening-strategies"
+ },
+ {
+  "id": "15a26a2d-cb1f-4059-810f-1698500fe548",
+  "name": "Kinematics",
+  "description": "Kinematics — Cambridge International AS Level Physics (9702)",
+  "sort_order": 1,
+  "created_at": "2026-09-20 18:41:52.16148+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "kinematics"
+ },
+ {
+  "id": "16bdef5e-f234-4bc1-a036-52816e2bfe44",
+  "name": "Nuclear Physics",
+  "description": "Nuclear Physics - IGCSE Physics",
+  "sort_order": 9,
+  "created_at": "2026-09-14 18:41:43.236298+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "nuclear-physics"
+ },
+ {
+  "id": "173c5405-6729-40ad-9f97-7bc228e9b856",
+  "name": "Number — Sets",
+  "description": "Set notation, Venn diagrams, intersection, union, complement, subsets, and the number system.",
+  "sort_order": 5,
+  "created_at": "2026-08-22 13:58:44.364679+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "number-sets"
+ },
+ {
+  "id": "1837cee6-60d1-43f5-a16a-821e0cedaad2",
+  "name": "Persuasive and Argumentative Writing",
+  "description": "Persuasive and Argumentative Writing — Cambridge IGCSE English First Language",
+  "sort_order": 6,
+  "created_at": "2026-10-17 10:32:49.975102+00",
+  "updated_at": "2026-10-17 10:32:49.975102+00",
+  "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
+  "slug": "persuasive-and-argumentative-writing"
+ },
+ {
+  "id": "18e17d6b-0380-4047-bd29-8da387589e7c",
+  "name": "AS Physics (OxfordAQA International A-level): Practical electric circuits",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-2-2"
+ },
+ {
+  "id": "1abfa1ab-7632-44d2-9e2e-7c1e04e25317",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Mechanics Foundations",
+  "description": null,
+  "sort_order": 14,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-6"
+ },
+ {
+  "id": "1b6d51a7-a379-4b4a-9d3b-b461c1cf291a",
+  "name": "Oscillations",
+  "description": "Oscillations and Waves II — Cambridge International A Level Physics (9702)",
+  "sort_order": 7,
+  "created_at": "2026-09-20 18:42:30.624634+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "oscillations-and-waves-ii"
+ },
+ {
+  "id": "1bbf7be5-7375-4f3e-8500-db95db468002",
+  "name": "AS Physics (OxfordAQA International A-level): Waves",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-4-1"
+ },
+ {
+  "id": "1bdc4fd6-0627-40d3-a8e4-bbe5827c51e0",
+  "name": "Ethics and Ownership",
+  "description": "Ethics and AI — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 9,
+  "created_at": "2026-09-20 18:42:56.00896+00",
+  "updated_at": "2026-10-21 07:39:31.356574+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "ethics-and-ai"
+ },
+ {
+  "id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
+  "name": "Computer systems",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "computer-systems"
+ },
+ {
+  "id": "1db268f3-7071-4515-8d9f-311291cfca94",
+  "name": "Transition Metals and their Chemistry",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "transition-metals-and-their-chemistry"
+ },
+ {
+  "id": "1dfa0760-ed46-4583-8c47-eee9643b3dae",
+  "name": "AS Physics (OxfordAQA International A-level): Materials",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-3-1"
+ },
+ {
+  "id": "1e8d181f-831e-4c71-a019-f9acca61ba6c",
+  "name": "Organic Chemistry",
+  "description": "Organic Chemistry (Cambridge IGCSE)",
+  "sort_order": 11,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "organic-chemistry"
+ },
+ {
+  "id": "1fb446d5-10eb-407d-9d60-e5ca030eeb1c",
+  "name": "Trigonometry: Radian Measure",
+  "description": "Circular Measure — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 4,
+  "created_at": "2026-09-20 17:50:39.292786+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "circular-measure"
+ },
+ {
+  "id": "2232b534-eded-4d6f-8ca5-54ad3a4a7ba4",
+  "name": "Simulation, Sensors and Real Data",
+  "description": "Simulation, Sensors and Real Data — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 5,
+  "created_at": "2026-09-20 18:43:04.308315+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "simulation-sensors-and-real-data"
+ },
+ {
+  "id": "22663ac7-9e0c-49ca-8225-76616bce8aa1",
+  "name": "Characteristics and Classification of Living Organisms",
+  "description": "Characteristics and Classification of Living Organisms (Cambridge IGCSE)",
+  "sort_order": 1,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "characteristics-and-classification-of-living-organisms"
+ },
+ {
+  "id": "23861578-dacc-4654-992b-b7ae20456cf5",
+  "name": "A2 Biology (OxfordAQA International A-level): RECEPTORS",
+  "description": null,
+  "sort_order": 32,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-2"
+ },
+ {
+  "id": "240b6c60-1585-4461-afa9-1d9e09a772de",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Exponentials and Logarithms",
+  "description": null,
+  "sort_order": 11,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-3"
+ },
+ {
+  "id": "26473ecc-28e3-439a-9b19-a50032d1eef7",
+  "name": "Coordinate Geometry",
+  "description": "Coordinate Geometry — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 3,
+  "created_at": "2026-09-20 17:50:37.656453+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "coordinate-geometry"
+ },
+ {
+  "id": "287b832d-04c8-4157-b017-05dc30c42306",
+  "name": "Algorithms",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "algorithms"
+ },
+ {
+  "id": "295188ea-695e-4f5b-b9d1-4eec5a9a3655",
+  "name": "Number — Indices and Standard Form",
+  "description": "Laws of indices (powers), zero and negative indices, fractional indices, and standard form calculations.",
+  "sort_order": 4,
+  "created_at": "2026-08-22 13:58:38.785362+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "number-indices-and-standard-form"
+ },
+ {
+  "id": "2acb13dc-c778-456a-b52d-d64b4c50ff56",
+  "name": "Human Nutrition",
+  "description": "Human Nutrition (Cambridge IGCSE)",
+  "sort_order": 7,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "human-nutrition"
+ },
+ {
+  "id": "2b13a089-f76f-4c35-8d52-aa3971a85103",
+  "name": "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Forces and Newton's Laws",
+  "description": null,
+  "sort_order": 36,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-5-3"
+ },
+ {
+  "id": "2b466f1b-04cf-4937-a711-efe8672838ff",
+  "name": "Plant Structure and Function, Biodiversity and Conservation",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
+  "slug": "plant-structure-biodiversity-and-conservation"
+ },
+ {
+  "id": "2bf4a3e3-8648-451c-84cb-5fd228e26c5d",
+  "name": "AS Biology (OxfordAQA International A-level): MASS TRANSPORT SYSTEMS IN PLANTS",
+  "description": null,
+  "sort_order": 19,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-8"
+ },
+ {
+  "id": "2c6782fc-8284-439b-add7-aebcf11086dd",
+  "name": "A2 Biology (OxfordAQA International A-level): CONTROL OF HEART RATE",
+  "description": "Myogenic stimulation of the heart and transmission of a subsequent wave of electrical activity. Roles of sinoatrial node (SAN), atrioventricular node (AVN) and Purkinje tissue in the bundle of His. The roles of chemoreceptors and pressure receptors, the autonomic nervous system and effectors in controlling heart rate.",
+  "sort_order": 38,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-8"
+ },
+ {
+  "id": "2cc3151b-4959-48f0-b1ca-f710457cbc2d",
+  "name": "Metals",
+  "description": "Metals (Cambridge IGCSE)",
+  "sort_order": 9,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "metals"
+ },
+ {
+  "id": "2d9b1b0f-d6c9-4302-bfeb-90457717f777",
+  "name": "A2 Physics (OxfordAQA International A-level): Nuclear energy",
+  "description": null,
+  "sort_order": 17,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-4-1"
+ },
+ {
+  "id": "2e24998f-13bf-4bd7-815c-0c822640fa94",
+  "name": "Number — Fractions, Decimals and Percentages",
+  "description": "Converting between fractions, decimals and percentages. Adding, subtracting, multiplying and dividing fractions. Percentage increase/decrease.",
+  "sort_order": 2,
+  "created_at": "2026-08-22 13:58:27.066276+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "number-fractions-decimals-and-percentages"
+ },
+ {
+  "id": "2fe2ebc8-65e4-40b6-a3a9-16f44fc24550",
+  "name": "Relational databases and structured query language (SQL)",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "relational-databases-and-structured-query-language-sql"
+ },
+ {
+  "id": "30dedac0-e0c9-4738-9468-20feda3f3080",
+  "name": "Computer networks",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "computer-networks"
+ },
+ {
+  "id": "33144da3-195d-4c11-b5f8-a1c05eec5286",
+  "name": "Electric Fields",
+  "description": "Electric Fields and Capacitance — Cambridge International A Level Physics (9702)",
+  "sort_order": 3,
+  "created_at": "2026-09-20 18:42:16.626143+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "electric-fields-and-capacitance"
+ },
+ {
+  "id": "333739b9-8c29-4b03-b1c0-ec9767823dfd",
+  "name": "Waves",
+  "description": "Waves — Cambridge International AS Level Physics (9702)",
+  "sort_order": 6,
+  "created_at": "2026-09-20 18:42:01.466487+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "waves"
+ },
+ {
+  "id": "33c4669d-3ed3-4432-9bb5-8e96aa3beb01",
+  "name": "Vectors",
+  "description": "Vectors — Cambridge International A Level Mathematics (9709) Pure Mathematics 2 & 3",
+  "sort_order": 6,
+  "created_at": "2026-09-20 17:50:56.264849+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "vectors"
+ },
+ {
+  "id": "346acb48-363d-495f-bf45-5170082e4abb",
+  "name": "Networks and the Internet",
+  "description": "Networks and the Internet — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 6,
+  "created_at": "2026-09-20 18:43:05.593125+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "networks-and-the-internet"
+ },
+ {
+  "id": "34c0d0f1-9536-4a5e-b120-fb820be09963",
+  "name": "Earth & Space",
+  "description": "Earth & Space - IGCSE Physics",
+  "sort_order": 10,
+  "created_at": "2026-09-14 18:41:44.258803+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "earth-space"
+ },
+ {
+  "id": "34cac24b-22ca-439b-a12c-599dfbf6e832",
+  "name": "Reading for Main Ideas and Detail",
+  "description": "Reading for Main Ideas and Detail — Oxford IGCSE English as a Second Language",
+  "sort_order": 4,
+  "created_at": "2026-10-17 10:32:56.778668+00",
+  "updated_at": "2026-10-17 10:32:56.778668+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "reading-for-main-ideas-and-detail"
+ },
+ {
+  "id": "35378b08-5638-4278-84b4-def6b1041f0a",
+  "name": "Algorithms & Programming",
+  "description": "Algorithms & Programming — IGCSE Computer Science",
+  "sort_order": 2,
+  "created_at": "2026-09-18 14:12:54.711122+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "algorithms-programming"
+ },
+ {
+  "id": "35b1da75-be47-4c45-8751-9a70ae75875a",
+  "name": "Thermal Physics",
+  "description": "Thermal Physics - IGCSE Physics",
+  "sort_order": 5,
+  "created_at": "2026-09-14 18:41:39.044995+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "thermal-physics"
+ },
+ {
+  "id": "35b30d0e-22a5-4f73-967d-4f3840576dc7",
+  "name": "A2 Biology (OxfordAQA International A-level): NUTRIENT CYCLES",
+  "description": null,
+  "sort_order": 27,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-5"
+ },
+ {
+  "id": "35f68612-7b75-4b25-be1a-76da65c19f92",
+  "name": "Geometry — Congruence and Similarity",
+  "description": "Conditions for congruence (SSS, SAS, ASA, RHS), similar triangles, and scale factors.",
+  "sort_order": 12,
+  "created_at": "2026-08-22 14:11:16.349069+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "geometry-congruence-and-similarity"
+ },
+ {
+  "id": "3688b9a5-187f-429d-b812-7b76fc6010ad",
+  "name": "Dynamics",
+  "description": "Dynamics — Cambridge International AS Level Physics (9702)",
+  "sort_order": 2,
+  "created_at": "2026-09-20 18:41:53.725258+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "dynamics"
+ },
+ {
+  "id": "372710b0-fcac-4f55-af62-67b9bec5940c",
+  "name": "Data Structures",
+  "description": "Data Structures — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 6,
+  "created_at": "2026-09-20 18:42:50.223922+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "data-structures"
+ },
+ {
+  "id": "39682f0d-d101-4e70-8f91-05961d6c2a80",
+  "name": "Waves & Sound",
+  "description": "Waves & Sound - IGCSE Physics",
+  "sort_order": 6,
+  "created_at": "2026-09-14 18:41:40.163096+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "waves-sound"
+ },
+ {
+  "id": "3aef5c79-5146-499d-b4ce-b7118005ffe7",
+  "name": "Hardware & Architecture",
+  "description": "Hardware & Architecture — IGCSE Computer Science",
+  "sort_order": 3,
+  "created_at": "2026-09-18 14:12:56.574118+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "hardware-architecture"
+ },
+ {
+  "id": "3bad18f7-9041-4bd4-a193-e0da6c10b770",
+  "name": "Processor Fundamentals",
+  "description": "Processor Fundamentals — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 4,
+  "created_at": "2026-09-20 18:42:46.913303+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "processor-fundamentals"
+ },
+ {
+  "id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
+  "name": "A2 Biology (OxfordAQA International A-level): ALLELE FREQUENCIES IN POPULATIONS",
+  "description": null,
+  "sort_order": 29,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-7"
+ },
+ {
+  "id": "3cbd0390-fca7-434d-aa02-241ce0947848",
+  "name": "Electricity & Circuits",
+  "description": "Electricity & Circuits - IGCSE Physics",
+  "sort_order": 7,
+  "created_at": "2026-09-14 18:41:40.994891+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "electricity-circuits"
+ },
+ {
+  "id": "3e08bf8f-4227-40a9-b6af-783b81e8b31f",
+  "name": "The Normal Distribution",
+  "description": "The normal model N(μ, σ²), standardising, and using the normal approximation to the binomial.",
+  "sort_order": 16,
+  "created_at": "2026-09-20 17:50:57.717213+00",
+  "updated_at": "2026-10-21 07:40:21.857819+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "the-normal-distribution"
+ },
+ {
+  "id": "3e7d3c8d-2331-4ccd-8550-9a2ebc146eae",
+  "name": "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Kinematics",
+  "description": null,
+  "sort_order": 35,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-5-2"
+ },
+ {
+  "id": "3f3c0154-5946-4d1c-ac42-12749a11f41e",
+  "name": "Coordination, Response and Gene Technology",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "94178b69-9872-4e61-b32b-60a71b953e81",
+  "slug": "coordination-response-and-gene-technology"
+ },
+ {
+  "id": "40c45da5-d7b0-40e0-9174-2ae13931fc75",
+  "name": "AS Biology (OxfordAQA International A-level): THE CIRCULATION OF BLOOD AND THE STRUCTURE OF THE",
+  "description": null,
+  "sort_order": 17,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-6"
+ },
+ {
+  "id": "4149e92f-7b66-43ee-af8a-cab08f65524a",
+  "name": "Trigonometry",
+  "description": "Trigonometry — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 5,
+  "created_at": "2026-09-20 17:50:40.906712+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "trigonometry"
+ },
+ {
+  "id": "4264b66e-f116-4c8b-919c-0b3958ec41fc",
+  "name": "AS Biology (OxfordAQA International A-level): BIOCHEMICAL REACTIONS IN CELLS ARE CONTROLLED BY",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-3"
+ },
+ {
+  "id": "42d2469d-7137-42f7-a50f-45f769f6a426",
+  "name": "Programming",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "programming"
+ },
+ {
+  "id": "43ca4b50-83b4-4542-a818-4db33ac901fb",
+  "name": "Word Formation: Prefixes and Suffixes",
+  "description": "Word Formation: Prefixes and Suffixes — Oxford IGCSE English as a Second Language",
+  "sort_order": 5,
+  "created_at": "2026-10-17 10:32:59.06278+00",
+  "updated_at": "2026-10-17 10:32:59.06278+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "word-formation-prefixes-and-suffixes"
+ },
+ {
+  "id": "459d6a6f-4159-4536-b41d-f28aa3979c55",
+  "name": "Electricity and magnetism",
+  "description": "Electricity is convenient because it is easily transmitted over distances and can be easily transferred in a range of different ways. By controlling the flow of current and understanding the factors that affect this flow it can be used to make a range of applications work. Electricity is also a good context for considering how energy is transferred. Magnetism provides a connection with forces through the study of fields and the way it can produce and be produced by electricity.",
+  "sort_order": 5,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "electricity-and-magnetism"
+ },
+ {
+  "id": "46485f71-55f2-4888-9462-d12d7a3833a2",
+  "name": "Work, Energy and Power",
+  "description": "Work, Energy and Power — Cambridge International AS Level Physics (9702)",
+  "sort_order": 4,
+  "created_at": "2026-09-20 18:41:58.258294+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "work-energy-and-power"
+ },
+ {
+  "id": "46504379-8215-4510-9f2f-ef14806b7c70",
+  "name": "Structure, Bonding and the Properties of Matter",
+  "description": "This section examines how atoms interact to form chemical bonds and how these bonds determine the properties and uses of",
+  "sort_order": 2,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "structure-bonding-and-the-properties-of-matter"
+ },
+ {
+  "id": "479737f1-8be4-459f-ab6a-dc0fff5f0786",
+  "name": "AS Biology (OxfordAQA International A-level): BIODIVERSITY WITHIN A COMMUNITY",
+  "description": null,
+  "sort_order": 11,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-11"
+ },
+ {
+  "id": "48dbd3d0-501b-46ce-9192-a075be9cb460",
+  "name": "Cyber security",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "cyber-security"
+ },
+ {
+  "id": "49127785-ac5d-47b2-8b43-341067363044",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Kinematics",
+  "description": null,
+  "sort_order": 15,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-7"
+ },
+ {
+  "id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
+  "name": "Exponentials and Logarithms",
+  "description": null,
+  "sort_order": 22,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "exponentials-and-logarithms"
+ },
+ {
+  "id": "4a093751-70de-4b7b-a451-94efe48c280c",
+  "name": "Geometry — Angles and Polygons",
+  "description": "Angles on a line, at a point, in triangles, quadrilaterals, and polygons. Parallel line angles.",
+  "sort_order": 11,
+  "created_at": "2026-08-22 14:11:10.484725+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "geometry-angles-and-polygons"
+ },
+ {
+  "id": "4a4ae03f-b502-41f7-8136-209e2a811174",
+  "name": "Complex Numbers",
+  "description": "Complex Numbers — Cambridge International A Level Mathematics (9709) Pure Mathematics 2 & 3",
+  "sort_order": 5,
+  "created_at": "2026-09-20 17:50:54.983351+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "complex-numbers"
+ },
+ {
+  "id": "4b882cb4-6e6e-4f2a-82e8-4e004eaf5af8",
+  "name": "Speaking Skills",
+  "description": "OxfordAQA International GCSE ESL Paper 4: photo-card discussion, general conversation and the spoken assessment criteria.",
+  "sort_order": 9,
+  "created_at": "2026-10-23 20:19:02.821335+00",
+  "updated_at": "2026-10-23 20:19:02.821335+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "speaking-skills"
+ },
+ {
+  "id": "4bbf548c-f900-449c-9631-bc4b638d623d",
+  "name": "Organic Chemistry: Halogenoalkanes, Alcohols and Spectra",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "organic-halogenoalkanes-alcohols-and-spectra"
+ },
+ {
+  "id": "4be1bf79-d264-44d6-84e3-4a5db1319923",
+  "name": "Binomial Distribution",
+  "description": "Bernoulli trials, the binomial model B(n, p), expectation and variance, and modelling decisions.",
+  "sort_order": 12,
+  "created_at": "2026-09-21 17:57:03.253611+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "binomial-distribution"
+ },
+ {
+  "id": "4c782793-d5fc-4e1f-8696-69c53dedb9ed",
+  "name": "Programming Concepts",
+  "description": "Programming Concepts — IGCSE Computer Science",
+  "sort_order": 7,
+  "created_at": "2026-09-18 14:13:04.861562+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "programming-concepts"
+ },
+ {
+  "id": "4cde8094-6c1b-4fb9-9b92-38d6670887ca",
+  "name": "Atomic Structure and the Periodic Table",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "atomic-structure-and-the-periodic-table"
+ },
+ {
+  "id": "4d5e8a2e-064d-4810-b841-ec0d67dd0b13",
+  "name": "AS Physics (OxfordAQA International A-level): Work, energy and power",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-1-2"
+ },
+ {
+  "id": "4d916da8-2ce0-46a4-9af9-bc20b007cc91",
+  "name": "Measurement & Units",
+  "description": "Measurement & Units - IGCSE Physics",
+  "sort_order": 1,
+  "created_at": "2026-09-14 18:41:33.527609+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "measurement-units"
+ },
+ {
+  "id": "4d98301c-df5b-4e73-a9d9-44d458467d94",
+  "name": "AS Biology (OxfordAQA International A-level): THE ROLE OF APHIDS IN SPREADING PLANT VIRUSES",
+  "description": null,
+  "sort_order": 20,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-9"
+ },
+ {
+  "id": "4ee8687b-e42e-46e9-98e0-3e84db785f2a",
+  "name": "Membranes, Proteins, DNA and Gene Expression",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
+  "slug": "membranes-proteins-dna-and-gene-expression"
+ },
+ {
+  "id": "4f83f419-29d8-409a-8e9e-5e319cee5272",
+  "name": "AS Biology (OxfordAQA International A-level): PROTEIN SYNTHESIS",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-8"
+ },
+ {
+  "id": "4fbcf844-f1cc-41c3-a81d-e4dba7ad964b",
+  "name": "Energy, Work & Power",
+  "description": "Energy, Work & Power - IGCSE Physics",
+  "sort_order": 3,
+  "created_at": "2026-09-14 18:41:36.80422+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "energy-work-power"
+ },
+ {
+  "id": "50490955-308d-4170-b70a-697d18aaec9f",
+  "name": "Forces & Motion",
+  "description": "Forces & Motion - IGCSE Physics",
+  "sort_order": 2,
+  "created_at": "2026-09-14 18:41:35.053925+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "forces-motion"
+ },
+ {
+  "id": "51150c0c-c3dd-4edd-b870-5eba0ce9ffd0",
+  "name": "Permutations and Combinations",
+  "description": "Counting arrangements and selections: permutations, combinations, restricted arrangements and grouped items.",
+  "sort_order": 7,
+  "created_at": "2026-09-20 17:50:59.444613+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "permutations-and-combinations"
+ },
+ {
+  "id": "52889198-3121-4be7-8cd7-e3bd37e97430",
+  "name": "Thermodynamics",
+  "description": "Thermal Physics — Cambridge International A Level Physics (9702)",
+  "sort_order": 2,
+  "created_at": "2026-09-20 18:42:15.158174+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "thermal-physics"
+ },
+ {
+  "id": "52c399a1-e52c-446a-a7e4-31be0ca35a87",
+  "name": "Kinetics",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "kinetics"
+ },
+ {
+  "id": "52d5c1d0-d6ba-4ae6-9dbd-ece542b7f34c",
+  "name": "Numerical Measures of Central Tendency",
+  "description": "Mean, median and mode for raw and grouped data; effect of data changes; coding.",
+  "sort_order": 12,
+  "created_at": "2026-09-21 17:56:55.890817+00",
+  "updated_at": "2026-10-21 07:40:21.857819+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "numerical-measures-of-central-tendency"
+ },
+ {
+  "id": "532f32af-de30-4ad5-a9be-33e0d552a831",
+  "name": "Hardware and Logic Gates",
+  "description": "Hardware and Logic Gates — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 3,
+  "created_at": "2026-09-20 18:42:45.532179+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "hardware-and-logic-gates"
+ },
+ {
+  "id": "538b1800-92e1-45ad-a25b-79062e9874d3",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Trigonometry",
+  "description": null,
+  "sort_order": 23,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-6"
+ },
+ {
+  "id": "553d3a83-1ae6-4883-9181-842eba00e658",
+  "name": "A2 Biology (OxfordAQA International A-level): EVOLUTION MAY LEAD TO SPECIATION",
+  "description": null,
+  "sort_order": 30,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-8"
+ },
+ {
+  "id": "5544b2b0-b23f-43e5-baf3-080a6f3c5411",
+  "name": "Transport in Plants",
+  "description": "Transport in Plants (Cambridge IGCSE)",
+  "sort_order": 8,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "transport-in-plants"
+ },
+ {
+  "id": "556e6354-35aa-440b-8633-8c68f7fe36c6",
+  "name": "Drugs",
+  "description": "Drugs (Cambridge IGCSE)",
+  "sort_order": 15,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "drugs"
+ },
+ {
+  "id": "557df8f5-af3a-4af1-a92e-78b41e90ca27",
+  "name": "Molecules, Transport and Health",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
+  "slug": "molecules-transport-and-health"
+ },
+ {
+  "id": "558c0ed3-c706-4895-84e9-154faf514514",
+  "name": "Particle model of matter",
+  "description": "All material in the Universe is made of very small particles. The properties of all materials, living and non-living can be understood in terms of the motion, separation and interactions of these constituent particles.",
+  "sort_order": 4,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "particle-model-of-matter"
+ },
+ {
+  "id": "580136d1-5758-460e-8f79-7a04e39b9899",
+  "name": "Programming Paradigms and Low-Level",
+  "description": "Programming Paradigms and Low-Level — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 3,
+  "created_at": "2026-09-20 18:43:01.267088+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "programming-paradigms-and-low-level"
+ },
+ {
+  "id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
+  "name": "Algebra and Functions: Quadratics",
+  "description": "Quadratics — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 1,
+  "created_at": "2026-09-20 17:50:34.504941+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "quadratics"
+ },
+ {
+  "id": "590fde94-26ee-4a63-a87b-1f2bcc3d00a4",
+  "name": "Quantitative Chemistry",
+  "description": "Conservation of mass is a key concept in chemistry and this is developed during this section. This is then used to develop a quantitative approach to chemical reactions, leading to many opportunities to develop experimental skills through practical",
+  "sort_order": 6,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "quantitative-chemistry"
+ },
+ {
+  "id": "59ca94d7-c3b6-482d-a171-197699f10ec8",
+  "name": "Further Mechanics",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "further-mechanics"
+ },
+ {
+  "id": "59f8ecd0-7203-4de2-bd02-01f15a70529b",
+  "name": "Database Systems",
+  "description": "Database Systems — IGCSE Computer Science",
+  "sort_order": 6,
+  "created_at": "2026-09-18 14:13:03.397126+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "database-systems"
+ },
+ {
+  "id": "5a794d73-bb24-4ab6-8253-c501c67d5733",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Numerical Integration",
+  "description": null,
+  "sort_order": 28,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-11"
+ },
+ {
+  "id": "5adbea4d-ca06-48c6-808b-ebf4588c2bed",
+  "name": "Algebra — Simplifying and Expanding",
+  "description": "Simplifying algebraic expressions, collecting like terms, expanding brackets, and factorising.",
+  "sort_order": 6,
+  "created_at": "2026-08-22 14:06:54.000461+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "algebra-simplifying-and-expanding"
+ },
+ {
+  "id": "5af9c8f9-6633-46e4-ad23-793c8ff0c5bc",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Integration and Differential Equations",
+  "description": null,
+  "sort_order": 26,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-9"
+ },
+ {
+  "id": "5b7a1a5b-74d3-4fae-8da5-7b977a3b1f3c",
+  "name": "Trends within the Periodic Table",
+  "description": "This section looks to both describe and explain trends within the periodic table along with more detailed knowledge and",
+  "sort_order": 7,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "trends-within-the-periodic-table"
+ },
+ {
+  "id": "5bc5494a-d0a1-4621-8a90-ee4ba8f94fed",
+  "name": "Inheritance",
+  "description": "Inheritance (Cambridge IGCSE)",
+  "sort_order": 17,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "inheritance"
+ },
+ {
+  "id": "5c676555-0574-4e0e-a3c9-ee162f8f019b",
+  "name": "Variation and Selection",
+  "description": "Variation and Selection (Cambridge IGCSE)",
+  "sort_order": 18,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "variation-and-selection"
+ },
+ {
+  "id": "5d30f26d-f817-472f-9536-e126caf5fdf3",
+  "name": "Data representation",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "data-representation"
+ },
+ {
+  "id": "5ddc6faa-51ff-4097-83ba-8cb135557028",
+  "name": "Nuclear physics",
+  "description": "The particle model is developed further in this topic. When the nucleus of an unstable atom breaks apart or the nuclei of atoms fuse together, this topic explores what might happen. Energy far greater than any reaction between atoms is released. This provides ways of actually or potentially generating power and explains processes at the centre of stars.",
+  "sort_order": 7,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "nuclear-physics"
+ },
+ {
+  "id": "5e850452-1f48-409b-a7d1-9a032abedd8d",
+  "name": "Intermolecular Forces",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "intermolecular-forces"
+ },
+ {
+  "id": "5ea58643-2840-422c-ba80-fc7ec00a5876",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Probability",
+  "description": null,
+  "sort_order": 12,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-4"
+ },
+ {
+  "id": "5fa07820-06cf-4f42-85a4-74f5a3da9bde",
+  "name": "Integration",
+  "description": "Integration — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 8,
+  "created_at": "2026-09-20 17:50:47.141979+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "integration"
+ },
+ {
+  "id": "6044bcfe-5786-4e41-9dff-477fe70e4a1f",
+  "name": "Biotechnology and Genetic Modification",
+  "description": "Biotechnology and Genetic Modification (Cambridge IGCSE)",
+  "sort_order": 21,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "biotechnology-and-genetic-modification"
+ },
+ {
+  "id": "60c5a869-5b69-42ef-b0ef-f4cbb5bf4787",
+  "name": "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Hypothesis Testing",
+  "description": null,
+  "sort_order": 32,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-4-3"
+ },
+ {
+  "id": "6111cf0b-63cc-4804-a218-1b16e82da4f3",
+  "name": "Trigonometry — Right-Angled Triangles",
+  "description": "Using sine, cosine and tangent to find missing sides and angles in right-angled triangles. 3D trigonometry.",
+  "sort_order": 16,
+  "created_at": "2026-08-22 14:15:47.331439+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "trigonometry-right-angled-triangles"
+ },
+ {
+  "id": "61884cee-8b39-43f1-a7db-dde38e429534",
+  "name": "States of Matter",
+  "description": "States of Matter (Cambridge IGCSE)",
+  "sort_order": 1,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "states-of-matter"
+ },
+ {
+  "id": "61c35ae8-cf16-43b2-b89a-cd6b7aaa0b43",
+  "name": "AS Biology (OxfordAQA International A-level): CELLS AND CELL STRUCTURE",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-2"
+ },
+ {
+  "id": "61d4dffc-a519-437b-9b59-705633b7fd76",
+  "name": "Chemical Energetics",
+  "description": "Chemical Energetics (Cambridge IGCSE)",
+  "sort_order": 5,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "chemical-energetics"
+ },
+ {
+  "id": "62210c38-aeda-4e3d-a6ec-bf161d9060e8",
+  "name": "Organic Synthesis",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "organic-synthesis"
+ },
+ {
+  "id": "628446d9-f59a-4542-a298-a0cd8234fc25",
+  "name": "Hypothesis Testing",
+  "description": "Null and alternative hypotheses, test statistics, significance levels and one/two-tailed tests.",
+  "sort_order": 17,
+  "created_at": "2026-09-21 17:57:13.133957+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "hypothesis-testing"
+ },
+ {
+  "id": "64c96e0b-85d6-4d6e-b9a4-6d1b01f1b16e",
+  "name": "The Periodic Table",
+  "description": "The Periodic Table (Cambridge IGCSE)",
+  "sort_order": 8,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "the-periodic-table"
+ },
+ {
+  "id": "65c11360-ec39-4f07-a8aa-5f457914a650",
+  "name": "A2 Biology (OxfordAQA International A-level): CONTROL SYSTEMS IN PLANTS",
+  "description": null,
+  "sort_order": 35,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-5"
+ },
+ {
+  "id": "665c19bf-c511-4ea6-beaa-50ea10c39207",
+  "name": "Excretion in Humans",
+  "description": "Excretion in Humans (Cambridge IGCSE)",
+  "sort_order": 13,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "excretion-in-humans"
+ },
+ {
+  "id": "682bb9d1-316c-46cd-8392-4ab87682a2ed",
+  "name": "Plant Nutrition",
+  "description": "Plant Nutrition (Cambridge IGCSE)",
+  "sort_order": 6,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "plant-nutrition"
+ },
+ {
+  "id": "68a0c8be-5eba-4a82-a948-a4baef78c57d",
+  "name": "Astrophysics and Cosmology",
+  "description": "Astronomy and Cosmology — Cambridge International A Level Physics (9702)",
+  "sort_order": 8,
+  "created_at": "2026-09-20 18:42:32.140479+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "astronomy-and-cosmology"
+ },
+ {
+  "id": "6a0960d6-4cdd-4eb9-b326-635e26fb0b1c",
+  "name": "Acids, Bases and Salts",
+  "description": "Acids, Bases and Salts (Cambridge IGCSE)",
+  "sort_order": 7,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "acids-bases-and-salts"
+ },
+ {
+  "id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
+  "name": "AS Physics (OxfordAQA International A-level): Quantum phenomena",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-4-2"
+ },
+ {
+  "id": "6a3cf0ba-6863-4ea6-bef4-e7c0326aa7a5",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Momentum and Impulse",
+  "description": null,
+  "sort_order": 17,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-9"
+ },
+ {
+  "id": "6cd4f043-8c0b-4131-a1db-ace0a9543974",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Trigonometry",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-2"
+ },
+ {
+  "id": "6d1c8b2b-45f7-46bc-a46b-df7c5ba1b065",
+  "name": "Chemical Equilibria",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "chemical-equilibria"
+ },
+ {
+  "id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
+  "name": "Physical Quantities and Measurement",
+  "description": "SI units, measurement, errors and uncertainties, scalars and vectors — 9702 AS (1.1–1.4).",
+  "sort_order": 10,
+  "created_at": "2026-10-21 09:39:09.684988+00",
+  "updated_at": "2026-10-21 09:39:09.684988+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "physical-quantities-and-measurement"
+ },
+ {
+  "id": "6d49c5c7-a98b-4a93-8c18-aefbf5006753",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Numerical Methods",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-7"
+ },
+ {
+  "id": "6e260447-834e-4b86-858f-deb6d0cd3d9d",
+  "name": "Organisation of the Organism",
+  "description": "Organisation of the Organism (Cambridge IGCSE)",
+  "sort_order": 2,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "organisation-of-the-organism"
+ },
+ {
+  "id": "6fad4983-f0cf-47b7-8bb1-f02724d77800",
+  "name": "Transport in Animals",
+  "description": "Transport in Animals (Cambridge IGCSE)",
+  "sort_order": 9,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "transport-in-animals"
+ },
+ {
+  "id": "707ec3c7-7efb-4793-ae95-de061ba8ff42",
+  "name": "Energetics",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "energetics"
+ },
+ {
+  "id": "713ef970-4ddd-4ed7-a1b7-e68c5fe5ffa9",
+  "name": "Proof",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "proof"
+ },
+ {
+  "id": "715fe208-43e9-4c24-987d-b0512b6b83e1",
+  "name": "Bonding and Structure",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "bonding-and-structure"
+ },
+ {
+  "id": "71c9573e-0ab6-40e9-89c7-9f5a68410548",
+  "name": "Number — Arithmetic and Place Value",
+  "description": "Whole number operations, ordering, rounding, significant figures, estimation, and the four operations with integers.",
+  "sort_order": 1,
+  "created_at": "2026-08-22 13:58:21.303012+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "number-arithmetic-and-place-value"
+ },
+ {
+  "id": "72b40675-c9b6-4b33-9a42-3a5e4d7bf623",
+  "name": "AS Biology (OxfordAQA International A-level): GAS EXCHANGE AND THE TRANSPORT OF OXYGEN IN LIVING",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-5"
+ },
+ {
+  "id": "74f4f6be-2e9e-4bcc-b3c9-c9a2b50f0a8e",
+  "name": "A2 Biology (OxfordAQA International A-level): INHERITANCE",
+  "description": null,
+  "sort_order": 28,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-6"
+ },
+ {
+  "id": "75280445-775a-4c4d-a9d2-36f8e6b0f1e4",
+  "name": "A2 Physics (OxfordAQA International A-level): Particle physics",
+  "description": null,
+  "sort_order": 16,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-3-2"
+ },
+ {
+  "id": "75610651-1ff5-4a6d-b629-76b2596814cb",
+  "name": "Statistics (S1)",
+  "description": null,
+  "sort_order": 11,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "statistics-s1"
+ },
+ {
+  "id": "75802cf8-7e72-4638-a539-71b81c3e6dc8",
+  "name": "AS Physics (OxfordAQA International A-level): Electric circuits",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-2-1"
+ },
+ {
+  "id": "76009be1-cc64-4122-9b06-77ed8f586688",
+  "name": "Electrochemistry",
+  "description": "Electrochemistry (Cambridge IGCSE)",
+  "sort_order": 4,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "electrochemistry"
+ },
+ {
+  "id": "76639184-3968-4dca-92f4-c5b52f558d8e",
+  "name": "Databases and Data Definition",
+  "description": "Databases and Data Definition — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 4,
+  "created_at": "2026-09-20 18:43:02.886338+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "databases-and-data-definition"
+ },
+ {
+  "id": "786d1694-9f44-4f8f-98d9-5ec1ce06f2ba",
+  "name": "Ethics, Security & Impact",
+  "description": "Ethics, Security & Impact — IGCSE Computer Science",
+  "sort_order": 8,
+  "created_at": "2026-09-18 14:13:07.269162+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "ethics-security-impact"
+ },
+ {
+  "id": "790b7ddb-9e91-4c0f-aa5a-d4bf692e9d0b",
+  "name": "A2 Biology (OxfordAQA International A-level): SKELETAL MUSCLES AS EFFECTORS",
+  "description": null,
+  "sort_order": 34,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-4"
+ },
+ {
+  "id": "7b80c6e6-d761-4ea0-bd86-14f4f39f5b5d",
+  "name": "Atomic Structure and the Periodic Table",
+  "description": "Atoms are the building blocks of all materials and knowledge of atomic structure and the periodic table are fundamental to the learning associated with all the following sections.",
+  "sort_order": 1,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "atomic-structure-and-the-periodic-table"
+ },
+ {
+  "id": "7b9f688a-f185-40e3-9582-998d4fadc07f",
+  "name": "Acid-base Equilibria",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "acid-base-equilibria"
+ },
+ {
+  "id": "7c02291a-b2f0-48e9-998f-24b0c2d673e2",
+  "name": "Medical Physics",
+  "description": "Production and use of ultrasound, X-rays and PET scanning — 9702 A Level medical physics option (24.1–24.3).",
+  "sort_order": 11,
+  "created_at": "2026-10-21 09:39:09.684988+00",
+  "updated_at": "2026-10-21 09:39:09.684988+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "medical-physics"
+ },
+ {
+  "id": "7c873d96-9533-4f88-a111-45cfb1e95e4e",
+  "name": "Reproduction",
+  "description": "Reproduction (Cambridge IGCSE)",
+  "sort_order": 16,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "reproduction"
+ },
+ {
+  "id": "7d013904-2f28-4800-8c2c-7a23885a56bb",
+  "name": "A2 Biology (OxfordAQA International A-level): HOMEOSTASIS AND NEGATIVE FEEDBACK",
+  "description": null,
+  "sort_order": 36,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-6"
+ },
+ {
+  "id": "7d8a2fc3-f6ee-4441-95ca-5c4f4bc3d3b3",
+  "name": "A2 Physics (OxfordAQA International A-level): Motion in a circle",
+  "description": null,
+  "sort_order": 11,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-1-1"
+ },
+ {
+  "id": "7e5607f4-c80d-4502-a980-8013ead56da6",
+  "name": "Exponentials and Logarithms",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "exponentials-and-logarithms"
+ },
+ {
+  "id": "7ea1e393-fa84-4b4d-8673-86465d48e9c4",
+  "name": "Trigonometry",
+  "description": "Further Trigonometry — Cambridge International A Level Mathematics (9709) Pure Mathematics 2 & 3",
+  "sort_order": 2,
+  "created_at": "2026-09-20 17:50:50.417183+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "further-trigonometry"
+ },
+ {
+  "id": "7fd2d772-2eed-4509-b4eb-fed6be6f1bac",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Algebra and Expressions",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-1"
+ },
+ {
+  "id": "7fe4c5d8-01be-4ac1-89c1-b9386b9b5f7f",
+  "name": "A2 Physics (OxfordAQA International A-level): Nuclear physics",
+  "description": null,
+  "sort_order": 15,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-3-1"
+ },
+ {
+  "id": "80ad7ff2-2c9e-4cd8-8273-1143fdd7f970",
+  "name": "Organisms and their Environment",
+  "description": "Organisms and their Environment (Cambridge IGCSE)",
+  "sort_order": 19,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "organisms-and-their-environment"
+ },
+ {
+  "id": "81b4a741-373d-404f-b5e2-91a31fb1a1aa",
+  "name": "Inheritance",
+  "description": "Genetic information in a cell is held in the chemical DNA. Genes determine the development and structure of organisms. In asexual reproduction all the genes in the offspring come from one parent. In sexual reproduction half of the genes come from",
+  "sort_order": 5,
+  "created_at": "2026-10-30 19:08:19.066404+00",
+  "updated_at": "2026-10-30 19:08:19.066404+00",
+  "subject_level_id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
+  "slug": "inheritance"
+ },
+ {
+  "id": "81b99d95-e6ff-49ab-9810-3e27edf1ede2",
+  "name": "Respiration",
+  "description": "Respiration (Cambridge IGCSE)",
+  "sort_order": 12,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "respiration"
+ },
+ {
+  "id": "81ecc571-f908-4a48-ad91-06046fa1b34a",
+  "name": "Organic Chemistry",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "organic-chemistry"
+ },
+ {
+  "id": "82b432a2-ffe7-40cd-8c9b-4b047bda8de8",
+  "name": "Enzymes",
+  "description": "Enzymes (Cambridge IGCSE)",
+  "sort_order": 5,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "enzyme"
+ },
+ {
+  "id": "82db5ae5-3b07-437c-98f0-7f33b8ec71e2",
+  "name": "AS Physics (OxfordAQA International A-level): Materials",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-1-3"
+ },
+ {
+  "id": "8300c19d-75f8-4cf3-9ee2-53a0b0cbe5da",
+  "name": "Algebra — Inequalities",
+  "description": "Solving linear inequalities, representing on number lines, and combined inequalities.",
+  "sort_order": 8,
+  "created_at": "2026-08-22 14:07:05.875978+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "algebra-inequalities"
+ },
+ {
+  "id": "83a2753e-0ad2-4296-8a33-ea2e0b85037f",
+  "name": "AS Biology (OxfordAQA International A-level): GENETIC DIVERSITY MAY ARISE BY MEIOSIS",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-9"
+ },
+ {
+  "id": "84ddf7e9-d4cd-41f6-878b-938dc1a098ca",
+  "name": "Coordinate Geometry",
+  "description": null,
+  "sort_order": 21,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "coordinate-geometry"
+ },
+ {
+  "id": "8555df55-a969-4f6d-8d97-ffa8f8279fe7",
+  "name": "Diseases and Immunity",
+  "description": "Diseases and Immunity (Cambridge IGCSE)",
+  "sort_order": 10,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "diseases-and-immunity"
+ },
+ {
+  "id": "87cf1ec5-bd34-4f37-9a40-a18f51d9b64b",
+  "name": "Stoichiometry",
+  "description": "Stoichiometry (Cambridge IGCSE)",
+  "sort_order": 3,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "stoichiometry"
+ },
+ {
+  "id": "8979d094-7614-4975-af24-ac5af93146aa",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Coordinate Geometry (Parametric Equations)",
+  "description": null,
+  "sort_order": 22,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-5"
+ },
+ {
+  "id": "8b9545f6-944a-46c4-948c-245a1b9dbd02",
+  "name": "Articles and Determiners",
+  "description": "Articles and Determiners — Oxford IGCSE English as a Second Language",
+  "sort_order": 2,
+  "created_at": "2026-10-17 10:32:54.339795+00",
+  "updated_at": "2026-10-17 10:32:54.339795+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "articles-and-determiners"
+ },
+ {
+  "id": "8cc72da3-1873-4551-a43a-efbb4b1a474a",
+  "name": "Introduction to Kinetics and Equilibria",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "introduction-to-kinetics-and-equilibria"
+ },
+ {
+  "id": "8d008059-63b7-44c4-94e6-2c0a35559487",
+  "name": "Chemical Reactions",
+  "description": "Chemical Reactions (Cambridge IGCSE)",
+  "sort_order": 6,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "chemical-reactions"
+ },
+ {
+  "id": "8d0d8de0-b21c-442e-b67f-da1c97070f4e",
+  "name": "Experimental Techniques and Chemical Analysis",
+  "description": "Experimental Techniques and Chemical Analysis (Cambridge IGCSE)",
+  "sort_order": 12,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "experimental-techniques-and-chemical-analysis"
+ },
+ {
+  "id": "8eef118f-639b-44a5-b503-80241e2bb58e",
+  "name": "Quantum Physics",
+  "description": "Quantum Physics — Cambridge International A Level Physics (9702)",
+  "sort_order": 9,
+  "created_at": "2026-09-20 18:42:20.07172+00",
+  "updated_at": "2026-10-21 07:39:31.356574+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "quantum-physics"
+ },
+ {
+  "id": "8f047157-72ab-4d72-b70f-1d4bd73ab5de",
+  "name": "A2 Biology (OxfordAQA International A-level): REGULATION OF TRANSCRIPTION AND TRANSLATION",
+  "description": null,
+  "sort_order": 39,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-9"
+ },
+ {
+  "id": "8f594323-a3fc-48d1-9d85-9a623aaeb0dc",
+  "name": "Algebra — Graphs",
+  "description": "Plotting linear graphs, finding gradients and intercepts, interpreting real-life graphs.",
+  "sort_order": 10,
+  "created_at": "2026-08-22 14:07:20.529232+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "algebra-graphs"
+ },
+ {
+  "id": "8f5f82ea-a53d-45ad-afb8-87e365ba6342",
+  "name": "Trigonometry — Sine and Cosine Rules",
+  "description": "Sine rule, cosine rule, and the area of a triangle formula ½ab sin C for non-right-angled triangles.",
+  "sort_order": 17,
+  "created_at": "2026-08-22 14:15:52.764012+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "trigonometry-sine-and-cosine-rules"
+ },
+ {
+  "id": "8fb378b7-7c2d-4899-a050-4d9120fc7d28",
+  "name": "Respiration, Muscles and the Internal Environment",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "94178b69-9872-4e61-b32b-60a71b953e81",
+  "slug": "respiration-muscles-and-internal-environment"
+ },
+ {
+  "id": "90dafb5f-a72e-400e-ba6f-27981acaf6c3",
+  "name": "Proof",
+  "description": null,
+  "sort_order": 19,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "proof"
+ },
+ {
+  "id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
+  "name": "AS Biology (OxfordAQA International A-level): TRANSPORT INTO AND OUT OF CELLS",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-4"
+ },
+ {
+  "id": "91b7a610-f198-410e-b388-1104f58715e4",
+  "name": "AS Biology (OxfordAQA International A-level): DNA, GENES AND CHROMOSOMES",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-7"
+ },
+ {
+  "id": "91eac2dd-1acc-4ec2-8800-90ce2d4cc43e",
+  "name": "Forces and Equilibrium",
+  "description": "Forces and Equilibrium — Cambridge International AS Level Physics (9702)",
+  "sort_order": 3,
+  "created_at": "2026-09-20 18:41:56.292634+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "forces-and-equilibrium"
+ },
+ {
+  "id": "927ba4a9-fc3e-4b8c-b660-8578a41b0dd7",
+  "name": "Formal Writing: Register and Linking Words",
+  "description": "Formal Writing: Register and Linking Words — Oxford IGCSE English as a Second Language",
+  "sort_order": 6,
+  "created_at": "2026-10-17 10:33:00.218938+00",
+  "updated_at": "2026-10-17 10:33:00.218938+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "formal-writing-register-and-linking-words"
+ },
+ {
+  "id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
+  "name": "AS Biology (OxfordAQA International A-level): DIGESTION AND ABSORPTION",
+  "description": null,
+  "sort_order": 13,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-2"
+ },
+ {
+  "id": "93a7766f-acbf-4ea1-8bd7-ac865d15e305",
+  "name": "Coordination and Response",
+  "description": "Coordination and Response (Cambridge IGCSE)",
+  "sort_order": 14,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "coordination-and-response"
+ },
+ {
+  "id": "93bc7494-0b7b-4f70-b7c1-06c4637435f0",
+  "name": "Ecology",
+  "description": "Materials including carbon and water are continually recycled by the living world, being released through respiration of animals, plants and decomposing microorganisms and taken up by plants in photosynthesis. All species live in ecosystems composed of complex communities of animals and plants dependent on each other and that are adapted to particular",
+  "sort_order": 3,
+  "created_at": "2026-10-30 19:08:19.066404+00",
+  "updated_at": "2026-10-30 19:08:19.066404+00",
+  "subject_level_id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
+  "slug": "ecology"
+ },
+ {
+  "id": "94dafd0c-5508-4cb6-a34b-518ff03e78f4",
+  "name": "Writing Tasks and Themes",
+  "description": "OxfordAQA International GCSE ESL Paper 1: the four writing tasks, the three themes, register and band criteria.",
+  "sort_order": 7,
+  "created_at": "2026-10-23 20:19:02.821335+00",
+  "updated_at": "2026-10-23 20:19:02.821335+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "writing-tasks-and-themes"
+ },
+ {
+  "id": "95591ce6-a270-4b09-b12e-bd4ec21ca1a0",
+  "name": "Information Representation",
+  "description": "Information Representation — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 1,
+  "created_at": "2026-09-20 18:42:36.43701+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "information-representation"
+ },
+ {
+  "id": "958b2c29-3f0b-4852-b000-5b9d3b457708",
+  "name": "Acids, Bases and Salts",
+  "description": "This section looks in greater detail at the properties and applications of acids and bases.",
+  "sort_order": 5,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "acids-bases-and-salts"
+ },
+ {
+  "id": "965f1ced-091e-4f23-8f27-57fdb3db0b24",
+  "name": "Computational Thinking and Problem-Solving",
+  "description": "Computational Thinking and Problem-Solving — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 8,
+  "created_at": "2026-09-20 18:43:08.327181+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "computational-thinking-and-problem-solving"
+ },
+ {
+  "id": "98baf7fe-92b2-4fe5-aad9-80ff57fa0f74",
+  "name": "Redox Equilibria",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "redox-equilibria"
+ },
+ {
+  "id": "98dfbd94-3f76-4fa5-8e2e-c72c0c9a154a",
+  "name": "Magnetic Fields",
+  "description": "Magnetic Fields and Electromagnetism — Cambridge International A Level Physics (9702)",
+  "sort_order": 4,
+  "created_at": "2026-09-20 18:42:18.63371+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "magnetic-fields-and-electromagnetism"
+ },
+ {
+  "id": "9908c457-cf7d-4bb2-9eb7-36280e9a360d",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Differentiation",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-5"
+ },
+ {
+  "id": "9a277064-37cf-40c5-a484-34372e2f058b",
+  "name": "Probability Distributions",
+  "description": "Discrete random variables: expectation, variance, E(aX+b), and combining independent variables.",
+  "sort_order": 15,
+  "created_at": "2026-09-21 17:57:01.30703+00",
+  "updated_at": "2026-10-21 07:40:21.857819+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "probability-distributions"
+ },
+ {
+  "id": "9b5eb0a4-aa5e-48cb-9dda-3af34851da61",
+  "name": "Poisson Distribution",
+  "description": "Counting rare random events per unit interval: the Poisson model, its mean and variance.",
+  "sort_order": 14,
+  "created_at": "2026-09-21 17:57:05.254889+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "poisson-distribution"
+ },
+ {
+  "id": "9b93afe3-7e8d-4b1b-9240-bac354fc159c",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Sequences, Series and Binomial Expansion",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-8"
+ },
+ {
+  "id": "9be38f1a-66b2-463d-9bcb-9b06dfa9ab76",
+  "name": "AS Biology (OxfordAQA International A-level): MUTATION AND CANCER",
+  "description": null,
+  "sort_order": 22,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-11"
+ },
+ {
+  "id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
+  "name": "Nuclear and Particle Physics",
+  "description": "Nuclear Physics — Cambridge International A Level Physics (9702)",
+  "sort_order": 6,
+  "created_at": "2026-09-20 18:42:28.75806+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "nuclear-physics"
+ },
+ {
+  "id": "9cc8a08c-1858-49b0-a80b-745a8dd4535b",
+  "name": "Magnetism & Electromagnetism",
+  "description": "Magnetism & Electromagnetism - IGCSE Physics",
+  "sort_order": 8,
+  "created_at": "2026-09-14 18:41:42.200257+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "magnetism-electromagnetism"
+ },
+ {
+  "id": "9d69ae0a-cb99-4780-88a1-42025848a024",
+  "name": "Statistics — Probability",
+  "description": "Basic probability, combined events, tree diagrams, AND/OR rules, and conditional probability.",
+  "sort_order": 19,
+  "created_at": "2026-08-22 14:16:07.958372+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "statistics-probability"
+ },
+ {
+  "id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
+  "name": "The Rate and Extent of Chemical Change",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "the-rate-and-extent-of-chemical-change"
+ },
+ {
+  "id": "a0b52a05-fbc8-4c2d-8adb-2525fa781341",
+  "name": "Reading for Information and Inference",
+  "description": "Reading for Information and Inference — Cambridge IGCSE English First Language",
+  "sort_order": 1,
+  "created_at": "2026-10-17 10:32:42.867736+00",
+  "updated_at": "2026-10-17 10:32:42.867736+00",
+  "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
+  "slug": "reading-for-information-and-inference"
+ },
+ {
+  "id": "a0c49ed9-6228-4d0f-972f-39b3512fe615",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Numerical Methods",
+  "description": null,
+  "sort_order": 27,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-10"
+ },
+ {
+  "id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Functions and Graphs",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-3"
+ },
+ {
+  "id": "a7535729-1c9c-49c5-abda-e473e6ea64fb",
+  "name": "Number",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "number"
+ },
+ {
+  "id": "a771b518-48d0-4c6a-bef3-dc8db61653cb",
+  "name": "Microbiology, Immunity and Forensics",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "94178b69-9872-4e61-b32b-60a71b953e81",
+  "slug": "microbiology-immunity-and-forensics"
+ },
+ {
+  "id": "a7777cab-478a-471d-8bd8-475dca83ab0e",
+  "name": "Data Representation",
+  "description": "Data Representation — IGCSE Computer Science",
+  "sort_order": 1,
+  "created_at": "2026-09-18 14:12:52.685061+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "data-representation"
+ },
+ {
+  "id": "a7b8da87-1a3e-4082-8293-658374b38642",
+  "name": "Organic Nitrogen Compounds: Amines, Amides, Amino Acids and Proteins",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "organic-nitrogen-compounds"
+ },
+ {
+  "id": "aaf10859-fd35-43b2-9c10-581ee9ddb33c",
+  "name": "Gas Exchange in Humans",
+  "description": "Gas Exchange in Humans (Cambridge IGCSE)",
+  "sort_order": 11,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "gas-exchange-in-humans"
+ },
+ {
+  "id": "abeb9a4a-93ac-4df3-863c-86b3fe838f76",
+  "name": "Motion in a Circle and Gravity",
+  "description": "Motion in a Circle and Gravity — Cambridge International AS Level Physics (9702)",
+  "sort_order": 10,
+  "created_at": "2026-09-20 18:42:11.30139+00",
+  "updated_at": "2026-10-21 07:39:31.356574+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "motion-in-a-circle-and-gravity"
+ },
+ {
+  "id": "ac5a1e54-a1a7-4f8d-9f5b-37ad8ba87e87",
+  "name": "Energy",
+  "description": "This topic starts with the principles of energy transfer and then explores it in various contexts, such as heating. It considers the idea of energy as a useful accounting tool that allows us to do calculations to find out for example how long sources will last or whether some events can happen. Energy is never destroyed but may end up so dissipated that it is of little use.",
+  "sort_order": 2,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "energy"
+ },
+ {
+  "id": "ad5bc1b3-2a42-4821-90dc-3aee2ef25285",
+  "name": "Organisation",
+  "description": "All organisms are constituted of one or more cells. Multicellular organisms have cells that are differentiated according to their function. All the basic functions of life are the result of what happens inside the cells which make up an organism. Growth is the",
+  "sort_order": 1,
+  "created_at": "2026-10-30 19:08:19.066404+00",
+  "updated_at": "2026-10-30 19:08:19.066404+00",
+  "subject_level_id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
+  "slug": "organisation"
+ },
+ {
+  "id": "ae86ceed-dc49-49d4-b0dd-681ab27d5232",
+  "name": "AS Biology (OxfordAQA International A-level): CHOLERA",
+  "description": null,
+  "sort_order": 14,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-3"
+ },
+ {
+  "id": "ae90cac1-2832-4627-86f3-9b53192ca288",
+  "name": "Robotics & AI",
+  "description": "Robotics & AI — IGCSE Computer Science",
+  "sort_order": 11,
+  "created_at": "2026-09-18 14:13:15.461368+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "robotics-ai"
+ },
+ {
+  "id": "af004def-0a18-4adb-890c-b0a7fcb9d4af",
+  "name": "Atoms, Elements and Compounds",
+  "description": "Atoms, Elements and Compounds (Cambridge IGCSE)",
+  "sort_order": 2,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "atoms-elements-and-compounds"
+ },
+ {
+  "id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Differentiation",
+  "description": null,
+  "sort_order": 25,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-8"
+ },
+ {
+  "id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
+  "name": "A2 Biology (OxfordAQA International A-level): PHOTOSYNTHESIS",
+  "description": "Life depends on the continuous transfer of energy. Photosynthesis is the main route by which energy enters",
+  "sort_order": 24,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-2"
+ },
+ {
+  "id": "b5050701-df30-41b1-85b4-c077336ec527",
+  "name": "AS Biology (OxfordAQA International A-level): HEART DISEASE MAY BE ASSOCIATED WITH SPECIFIC RISK",
+  "description": null,
+  "sort_order": 18,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-7"
+ },
+ {
+  "id": "b58c5b8d-9bd3-4a0a-9982-80d75663faef",
+  "name": "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Work, Energy and Circular Motion",
+  "description": null,
+  "sort_order": 38,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-5-5"
+ },
+ {
+  "id": "b5b6148e-1bce-44ed-9d40-13b7f0bc30ad",
+  "name": "Chemistry of the Environment",
+  "description": "Chemistry of the Environment (Cambridge IGCSE)",
+  "sort_order": 10,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
+  "slug": "chemistry-of-the-environment"
+ },
+ {
+  "id": "b5ce7a38-98cf-46ba-8e83-758e98c7b7bb",
+  "name": "Narrative Writing",
+  "description": "Narrative Writing — Cambridge IGCSE English First Language",
+  "sort_order": 5,
+  "created_at": "2026-10-17 10:32:48.815733+00",
+  "updated_at": "2026-10-17 10:32:48.815733+00",
+  "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
+  "slug": "narrative-writing"
+ },
+ {
+  "id": "b777d569-655f-4776-95fd-ef3be62361e9",
+  "name": "Measures of Variation and Standard Deviation",
+  "description": "Range, interquartile range, variance and standard deviation for raw and grouped data.",
+  "sort_order": 13,
+  "created_at": "2026-09-21 17:56:58.418623+00",
+  "updated_at": "2026-10-21 07:40:21.857819+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "measures-of-variation-and-standard-deviation"
+ },
+ {
+  "id": "b7daf14f-974d-4ad7-a848-07dd64176630",
+  "name": "Differentiation",
+  "description": "Differentiation II — Cambridge International A Level Mathematics (9709) Pure Mathematics 2 & 3",
+  "sort_order": 3,
+  "created_at": "2026-09-20 17:50:51.823709+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "differentiation-ii"
+ },
+ {
+  "id": "b963cbab-1e8f-4742-b1ca-a604e9f42582",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Exponentials and Logarithms",
+  "description": null,
+  "sort_order": 24,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-7"
+ },
+ {
+  "id": "b9c00307-b10e-4727-aa8c-d43940fa0448",
+  "name": "Prepositions and Collocations",
+  "description": "Prepositions and Collocations — Oxford IGCSE English as a Second Language",
+  "sort_order": 3,
+  "created_at": "2026-10-17 10:32:55.508977+00",
+  "updated_at": "2026-10-17 10:32:55.508977+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "prepositions-and-collocations"
+ },
+ {
+  "id": "baa2f4b9-e4de-4c14-a6ec-9ad2a7a2ced8",
+  "name": "Sequences and Series",
+  "description": null,
+  "sort_order": 20,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "sequences-and-series"
+ },
+ {
+  "id": "bb2b9146-d21a-494c-921c-4a558e57186a",
+  "name": "A2 Biology (OxfordAQA International A-level): CONTROL SYSTEMS INVOLVE STIMULUS AND RESPONSE",
+  "description": "A simple reflex arc involving three neurones. The importance of simple reflexes in avoiding damage to the body. Taxes and kineses as simple responses that can maintain an organism in a favourable environment, increasing its chance of survival.",
+  "sort_order": 31,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-1"
+ },
+ {
+  "id": "bb600e06-32eb-473e-ac3e-6e1bd64cb01e",
+  "name": "Pressure & Density",
+  "description": "Pressure & Density - IGCSE Physics",
+  "sort_order": 4,
+  "created_at": "2026-09-14 18:41:37.816759+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
+  "slug": "pressure-density"
+ },
+ {
+  "id": "bda09a23-8664-4a0e-8f4e-65b21e740fca",
+  "name": "AS Biology (OxfordAQA International A-level): BIOLOGICAL MOLECULES",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-1-1"
+ },
+ {
+  "id": "be041537-e876-4d99-a3be-52f32b22bb92",
+  "name": "Space physics",
+  "description": "Space physics uses ideas about forces and motion, energy transfer, atomic structure and fields to develop explanations about the start and end of the universe and about how the Earth receives energy from the Sun. Space was one of the first challenges that civilisation tried to explain in its attempts to account for day, season, year and the appearance of the night sky and remains one of the most challenging due to its scale and complexity.",
+  "sort_order": 8,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "space-physics"
+ },
+ {
+  "id": "bebaa1ac-0640-4b08-8f4e-425b352daaa7",
+  "name": "Sampling and Estimation",
+  "description": "Unbiased estimators, the sample mean distribution, the central limit theorem and confidence ideas.",
+  "sort_order": 16,
+  "created_at": "2026-09-21 17:57:10.239027+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "sampling-and-estimation"
+ },
+ {
+  "id": "bf7b67d9-fd87-4e75-9db8-475a4ac11816",
+  "name": "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Moments and Rigid Bodies",
+  "description": null,
+  "sort_order": 37,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-5-4"
+ },
+ {
+  "id": "c00c11ce-1dcc-43c9-8d5a-2683f2149492",
+  "name": "Alkenes",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "alkenes"
+ },
+ {
+  "id": "c0e8ae16-6b00-42bd-b3ec-ab2b5f6bb23f",
+  "name": "AS Physics (OxfordAQA International A-level): Medical physics — X-rays and imaging",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-1-4"
+ },
+ {
+  "id": "c0f9eaa1-8b56-4551-a689-10d00f5d9f91",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Coordinate Geometry",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-4"
+ },
+ {
+  "id": "c2c5db34-d333-4417-851e-4ef3121f0b35",
+  "name": "Artificial Intelligence",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-10-21 07:39:31.356574+00",
+  "updated_at": "2026-10-21 07:39:31.356574+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "artificial-intelligence"
+ },
+ {
+  "id": "c734d063-1522-483b-8e98-2a760aa45833",
+  "name": "Chemical Analysis",
+  "description": "This section focuses on developing practical skills in chemistry which identify substances, and reinforces the idea of a pure substance as consisting of one substance only.",
+  "sort_order": 4,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "chemical-analysis"
+ },
+ {
+  "id": "c942f899-c1ce-4092-81ae-04cbe97b6ef8",
+  "name": "Web page design",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-01 04:13:48.780575+00",
+  "updated_at": "2026-11-01 04:13:48.780575+00",
+  "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
+  "slug": "web-page-design"
+ },
+ {
+  "id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
+  "name": "AS Physics (OxfordAQA International A-level): Medical physics — X-rays, ultrasound and imaging",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-3-2"
+ },
+ {
+  "id": "c9ef7795-8dea-45f0-8be6-2e998ff3f58f",
+  "name": "A2 Biology (OxfordAQA International A-level): THE EFFECT OF BIOTIC AND ABIOTIC FACTORS ON",
+  "description": null,
+  "sort_order": 23,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-3-1"
+ },
+ {
+  "id": "cbe0be6a-c20d-4465-81a0-af1b97ca68f2",
+  "name": "Organisms' interaction with the environment",
+  "description": "Changes in environmental conditions can result in responses from an organism which protect the organism from harm and support maintenance of the species. Such responses may impact the internal stability of the organism or promote certain",
+  "sort_order": 4,
+  "created_at": "2026-10-30 19:08:19.066404+00",
+  "updated_at": "2026-10-30 19:08:19.066404+00",
+  "subject_level_id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
+  "slug": "organisms-interaction-with-the-environment"
+ },
+ {
+  "id": "cd2ded77-54dc-4b5f-8f4f-a066f9b40184",
+  "name": "Algebra and Functions",
+  "description": "Further Algebra — Cambridge International A Level Mathematics (9709) Pure Mathematics 2 & 3",
+  "sort_order": 1,
+  "created_at": "2026-09-20 17:50:49.023975+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "further-algebra"
+ },
+ {
+  "id": "cd7deaf4-1e3a-42af-9f1d-19aa44a2bb36",
+  "name": "Differentiation",
+  "description": "Differentiation — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 7,
+  "created_at": "2026-09-20 17:50:45.491307+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "differentiation"
+ },
+ {
+  "id": "ce670b3a-a111-4f36-bf7e-7dc86ce1ff0b",
+  "name": "Scatter Diagrams and Correlation",
+  "description": "Plotting scatter diagrams, lines of best fit, positive/negative/no correlation.",
+  "sort_order": 20,
+  "created_at": "2026-08-22 14:16:13.7741+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "scatter-diagrams-and-correlation"
+ },
+ {
+  "id": "ced121cb-433c-4a2a-bc15-d33098a610eb",
+  "name": "Programming and Algorithms",
+  "description": "Programming and Algorithms — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 7,
+  "created_at": "2026-09-20 18:42:51.655167+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "programming-and-algorithms"
+ },
+ {
+  "id": "cee08c19-0c9b-4daf-8687-04793e86e5cf",
+  "name": "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Further Hypothesis Testing",
+  "description": null,
+  "sort_order": 33,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-4-4"
+ },
+ {
+  "id": "cfbce246-b7a9-44d5-8b17-a02a51908f69",
+  "name": "AS Biology (OxfordAQA International A-level): E CAUSES OF DISEASE: PATHOGENS, LIFESTYLE AND GENES",
+  "description": null,
+  "sort_order": 12,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-1"
+ },
+ {
+  "id": "d14bb65d-dfa8-43de-af2f-425cdd9e7774",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Equations and Inequalities",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-2"
+ },
+ {
+  "id": "d151b2ce-23ed-4570-a15f-a5e50d92884c",
+  "name": "Energy Flow, Ecosystems and the Environment",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "94178b69-9872-4e61-b32b-60a71b953e81",
+  "slug": "energy-flow-ecosystems-and-environment"
+ },
+ {
+  "id": "d2429c9a-82ec-4a86-8bdc-a119666cecef",
+  "name": "Algebra and Functions: Functions",
+  "description": "Functions — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 2,
+  "created_at": "2026-09-20 17:50:36.170005+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "functions"
+ },
+ {
+  "id": "d274bd8b-4c4e-4976-9e17-4b570c0a1631",
+  "name": "A2 Mathematics (OxfordAQA International A-level): S2 Statistics — Statistical Estimation",
+  "description": null,
+  "sort_order": 31,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-4-2"
+ },
+ {
+  "id": "d39ed54e-1d60-4f30-a7a7-2da8a04558fa",
+  "name": "Numerical Methods",
+  "description": null,
+  "sort_order": 23,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "numerical-methods"
+ },
+ {
+  "id": "d45a3e48-6391-4f8d-a2ea-63b8e8545591",
+  "name": "Chemical Changes",
+  "description": "The group of materials known as metals are explored in more detail, including how atoms are rearranged to form new",
+  "sort_order": 3,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "chemical-changes"
+ },
+ {
+  "id": "d52fc891-6965-47d1-9f6b-6997066cb5df",
+  "name": "Tenses in Context",
+  "description": "Tenses in Context — Oxford IGCSE English as a Second Language",
+  "sort_order": 1,
+  "created_at": "2026-10-17 10:32:52.930885+00",
+  "updated_at": "2026-10-17 10:32:52.930885+00",
+  "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
+  "slug": "tenses-in-context"
+ },
+ {
+  "id": "d5e94211-9e09-4ccf-8086-47c044ed468a",
+  "name": "Electric Circuits",
+  "description": "Electricity: D.C. Circuits — Cambridge International AS Level Physics (9702)",
+  "sort_order": 8,
+  "created_at": "2026-09-20 18:42:05.493558+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "electricity-d-c-circuits"
+ },
+ {
+  "id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Algebra and Expressions",
+  "description": null,
+  "sort_order": 20,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-3"
+ },
+ {
+  "id": "d6c1020a-24ea-4820-b974-1126d494e3ab",
+  "name": "Materials",
+  "description": "Materials: Deformation — Cambridge International AS Level Physics (9702)",
+  "sort_order": 5,
+  "created_at": "2026-09-20 18:41:59.991266+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "materials-deformation"
+ },
+ {
+  "id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
+  "name": "A2 Biology (OxfordAQA International A-level): NERVE IMPULSES AND SYNAPTIC TRANSMISSION",
+  "description": null,
+  "sort_order": 33,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-3"
+ },
+ {
+  "id": "d731e71c-1bcb-47b4-8837-644b3fd97e29",
+  "name": "Abstract Data Types",
+  "description": "Abstract Data Types — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 2,
+  "created_at": "2026-09-20 18:42:59.397982+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "abstract-data-types"
+ },
+ {
+  "id": "d97eed92-d609-4e1a-92c1-ac8c5dbc0e1a",
+  "name": "Algebra — Sequences and Functions",
+  "description": "Linear sequences, finding nth term, pattern recognition, and simple functions.",
+  "sort_order": 9,
+  "created_at": "2026-08-22 14:07:11.733348+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "algebra-sequences-and-functions"
+ },
+ {
+  "id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
+  "name": "AS Biology (OxfordAQA International A-level): THE DEFENSIVE FUNCTIONS OF MAMMALIAN BLOOD",
+  "description": null,
+  "sort_order": 16,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-5"
+ },
+ {
+  "id": "ddcbaa2e-8b99-469a-8d20-dcc2a29bff43",
+  "name": "Bioenergetics",
+  "description": "Food provides materials and energy for organisms to carry out the basic functions of life and to grow. Some plants and bacteria are able to use energy from the Sun to generate complex food molecules. Animals obtain energy by breaking down complex food molecules and are ultimately dependent on green plants for energy.",
+  "sort_order": 2,
+  "created_at": "2026-10-30 19:08:19.066404+00",
+  "updated_at": "2026-10-30 19:08:19.066404+00",
+  "subject_level_id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
+  "slug": "bioenergetics"
+ },
+ {
+  "id": "de471938-e394-4993-a556-636b219d90f0",
+  "name": "A2 Biology (OxfordAQA International A-level): HORMONES AND THE CONTROL OF BLOOD GLUCOSE",
+  "description": null,
+  "sort_order": 37,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-7"
+ },
+ {
+  "id": "dee533c8-388e-453f-836c-e22b73a58bbc",
+  "name": "Differential Equations",
+  "description": "Form and solve first-order differential equations from context and from dy/dx — 9709 Pure Mathematics 3 (3.8).",
+  "sort_order": 24,
+  "created_at": "2026-10-21 09:39:09.684988+00",
+  "updated_at": "2026-10-21 09:39:09.684988+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "differential-equations"
+ },
+ {
+  "id": "df5b0bf8-9064-466a-ae6f-9afe1aafea09",
+  "name": "Statistics — Data Handling",
+  "description": "Collecting and representing data. Frequency tables, bar charts, histograms, pie charts, cumulative frequency, and box plots.",
+  "sort_order": 18,
+  "created_at": "2026-08-22 14:16:01.636442+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
+  "slug": "statistics-data-handling"
+ },
+ {
+  "id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Probability Distributions",
+  "description": null,
+  "sort_order": 13,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-5"
+ },
+ {
+  "id": "e1c539aa-21e2-4dc4-86b8-18df470636f6",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Sequences, Series and Binomial Expansion",
+  "description": null,
+  "sort_order": 21,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-4"
+ },
+ {
+  "id": "e1e9eead-fb8c-402e-9894-ec34fa6a8e79",
+  "name": "Web Technologies",
+  "description": "Web Technologies — IGCSE Computer Science",
+  "sort_order": 10,
+  "created_at": "2026-09-18 14:13:13.262699+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "web-technologies"
+ },
+ {
+  "id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
+  "name": "AS Physics (OxfordAQA International A-level): Kinematics",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
+  "slug": "4-1-1"
+ },
+ {
+  "id": "e5911649-9405-4067-bf10-830dffb2f212",
+  "name": "Movement into and out of Cells",
+  "description": "Movement into and out of Cells (Cambridge IGCSE)",
+  "sort_order": 3,
+  "created_at": "2026-10-21 05:43:57.755532+00",
+  "updated_at": "2026-10-21 05:43:57.755532+00",
+  "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
+  "slug": "movement-into-and-out-of-cells"
+ },
+ {
+  "id": "e8237701-4e22-468e-a25f-6bd96b5f22e1",
+  "name": "Circular Motion and SHM",
+  "description": "Circular Motion and SHM — Cambridge International A Level Physics (9702)",
+  "sort_order": 1,
+  "created_at": "2026-09-20 18:42:13.565963+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "slug": "circular-motion-and-shm"
+ },
+ {
+  "id": "e942d7de-2f21-4923-be77-970b7497a59f",
+  "name": "AS Mathematics (OxfordAQA International A-level): P1 Pure Maths — Integration",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-1-6"
+ },
+ {
+  "id": "e9dec227-2cfd-42e4-b6d3-2264af291aef",
+  "name": "A2 Physics (OxfordAQA International A-level): Simple harmonic motion",
+  "description": null,
+  "sort_order": 12,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-1-2"
+ },
+ {
+  "id": "ebe3caea-37e6-47ae-ba8e-1a5cb713196b",
+  "name": "Sequences and Series",
+  "description": "Sequences and Series — Cambridge International A Level Mathematics (9709) Pure Mathematics 1",
+  "sort_order": 6,
+  "created_at": "2026-09-20 17:50:43.080291+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "sequences-and-series"
+ },
+ {
+  "id": "ec102c32-7550-40e8-91ec-985ec72ff83c",
+  "name": "Data Types and File Organisation",
+  "description": "Data Types and File Organisation — Cambridge International A Level Computer Science (9618)",
+  "sort_order": 1,
+  "created_at": "2026-09-20 18:42:57.855497+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
+  "slug": "data-types-and-file-organisation"
+ },
+ {
+  "id": "ecb0d454-2166-4969-ad80-57fdeed4a953",
+  "name": "Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
+  "slug": "organic-carbonyls-carboxylic-acids-and-chirality"
+ },
+ {
+  "id": "ecffcbc2-903b-4d94-b049-faa37d5fca59",
+  "name": "A2 Mathematics (OxfordAQA International A-level): M2 Mechanics — Mechanics Foundations",
+  "description": null,
+  "sort_order": 34,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-5-1"
+ },
+ {
+  "id": "ed6c6121-ec7d-4d03-8a0b-90a72e0e3492",
+  "name": "Energy Changes",
+  "description": "This section highlights that chemical reactions involve changes which require energy to make them happen. This is a fundamental concept that links to key ideas in biology and physics. The section also involves developing mathematical skills",
+  "sort_order": 9,
+  "created_at": "2026-10-30 12:38:15.353967+00",
+  "updated_at": "2026-10-30 12:38:15.353967+00",
+  "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
+  "slug": "energy-changes"
+ },
+ {
+  "id": "ee479e5f-ac19-4cfd-a777-4a9624343af7",
+  "name": "Binomial Expansion",
+  "description": null,
+  "sort_order": 18,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "binomial-expansion"
+ },
+ {
+  "id": "ef569055-35ca-414b-b7bc-e7211c868d3d",
+  "name": "Superposition",
+  "description": "Superposition — Cambridge International AS Level Physics (9702)",
+  "sort_order": 7,
+  "created_at": "2026-09-20 18:42:03.179807+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
+  "slug": "superposition"
+ },
+ {
+  "id": "f035b486-16e9-4cac-be37-6ef604182aa4",
+  "name": "AS Mathematics (OxfordAQA International A-level): PSM1 Pure, Statistics and Mechanics — Forces and Newton's Laws",
+  "description": null,
+  "sort_order": 16,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
+  "slug": "3-2-8"
+ },
+ {
+  "id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
+  "name": "AS Biology (OxfordAQA International A-level): CELLS DIVIDE BY BINARY FISSION AND MITOSIS",
+  "description": null,
+  "sort_order": 21,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
+  "slug": "3-2-10"
+ },
+ {
+  "id": "f0822aab-d5fc-4e23-8b07-b1e6a7824348",
+  "name": "Mechanics (M1)",
+  "description": null,
+  "sort_order": 17,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-21 07:40:21.857819+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "mechanics-m1"
+ },
+ {
+  "id": "f08508a7-5ca2-4527-97d4-cd63ac22309e",
+  "name": "Probability",
+  "description": "Probability rules, Venn diagrams, tree diagrams, conditional probability and independence.",
+  "sort_order": 14,
+  "created_at": "2026-09-21 17:56:52.852832+00",
+  "updated_at": "2026-10-21 07:40:21.857819+00",
+  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
+  "slug": "probability"
+ },
+ {
+  "id": "f0bd23ea-3593-4a9c-a1a3-9a080043db6e",
+  "name": "System Software and Security",
+  "description": "System Software and Security — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 5,
+  "created_at": "2026-09-20 18:42:48.469276+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "system-software-and-security"
+ },
+ {
+  "id": "f1b2a357-bf31-42e4-bd85-5d0dc790bb69",
+  "name": "Integration",
+  "description": "Integration II — Cambridge International A Level Mathematics (9709) Pure Mathematics 2 & 3",
+  "sort_order": 4,
+  "created_at": "2026-09-20 17:50:53.155809+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "slug": "integration-ii"
+ },
+ {
+  "id": "f27c0795-ba3a-4d16-87ad-e3f7643fe961",
+  "name": "Forces and their effects",
+  "description": "This topic explores the interactions (forces) between objects that can change their shape or the way they are moving. Mathematical relationships and models can describe and predict the resultant motion of an object. Applications illustrate how forces can be used to achieve certain outcomes and avoid others.",
+  "sort_order": 1,
+  "created_at": "2026-10-30 19:08:20.174536+00",
+  "updated_at": "2026-10-30 19:08:20.174536+00",
+  "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
+  "slug": "forces-and-their-effects"
+ },
+ {
+  "id": "f349b89f-57b4-461a-b10f-66ca9fbab4ae",
+  "name": "Operating Systems",
+  "description": "Operating Systems — IGCSE Computer Science",
+  "sort_order": 5,
+  "created_at": "2026-09-18 14:13:01.685541+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "operating-systems"
+ },
+ {
+  "id": "f52cc259-2b6e-4aca-818b-56556bf68950",
+  "name": "Databases",
+  "description": "Databases — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 8,
+  "created_at": "2026-09-20 18:42:53.258279+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "databases"
+ },
+ {
+  "id": "f5ce9e1c-9c8f-46d2-95bd-ac9687b6ea07",
+  "name": "Communication and Networking",
+  "description": "Communication and Networking — Cambridge International AS Level Computer Science (9618)",
+  "sort_order": 2,
+  "created_at": "2026-09-20 18:42:40.475421+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
+  "slug": "communication-and-networking"
+ },
+ {
+  "id": "f77dc80c-eb16-4cfe-9819-c5ace7fd3080",
+  "name": "Networking & Communication",
+  "description": "Networking & Communication — IGCSE Computer Science",
+  "sort_order": 4,
+  "created_at": "2026-09-18 14:12:59.261157+00",
+  "updated_at": "2026-09-29 18:45:57.046967+00",
+  "subject_level_id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
+  "slug": "networking-communication"
+ },
+ {
+  "id": "f8345964-6350-4a08-9b00-d25a5cb01723",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Functions and Graphs",
+  "description": null,
+  "sort_order": 18,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-1"
+ },
+ {
+  "id": "fa365fb5-a2eb-4767-905b-4afc5dbd8de4",
+  "name": "Introductory Organic Chemistry and Alkanes",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "introductory-organic-chemistry-and-alkanes"
+ },
+ {
+  "id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
+  "name": "A2 Physics (OxfordAQA International A-level): Magnetic fields",
+  "description": null,
+  "sort_order": 14,
+  "created_at": "2026-11-03 06:12:38.063587+00",
+  "updated_at": "2026-11-03 07:14:19.312029+00",
+  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
+  "slug": "5-2-2"
+ },
+ {
+  "id": "fd93b421-eb46-414b-992a-21ccb119aeae",
+  "name": "Summary Writing",
+  "description": "Summary Writing — Cambridge IGCSE English First Language",
+  "sort_order": 3,
+  "created_at": "2026-10-17 10:32:46.222911+00",
+  "updated_at": "2026-10-17 10:32:46.222911+00",
+  "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
+  "slug": "summary-writing"
+ },
+ {
+  "id": "fe05dd3d-3a35-43f1-948e-acfdc3907205",
+  "name": "Statistics and probability",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-01 04:13:47.252875+00",
+  "updated_at": "2026-11-01 04:13:47.252875+00",
+  "subject_level_id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
+  "slug": "statistics-and-probability"
+ },
+ {
+  "id": "fe718777-5109-452a-8075-5dead76a6c91",
+  "name": "A2 Mathematics (OxfordAQA International A-level): P2 Pure Maths — Equations and Inequalities",
+  "description": null,
+  "sort_order": 19,
+  "created_at": "2026-11-03 07:45:14.331762+00",
+  "updated_at": "2026-11-03 07:45:14.331762+00",
+  "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
+  "slug": "3-3-2"
+ },
+ {
+  "id": "fef757a2-daef-44fc-983d-4c0ce8c6e3b9",
+  "name": "Redox Chemistry and Groups 1, 2 and 7",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-10-18 05:27:55.845031+00",
+  "updated_at": "2026-10-18 05:27:55.845031+00",
+  "subject_level_id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
+  "slug": "redox-chemistry-and-groups-1-2-and-7"
+ },
+ {
+  "id": "ff758c45-308a-4705-8a98-520be34cad6f",
+  "name": "A2 Biology (OxfordAQA International A-level): RECOMBINANT DNA TECHNOLOGY",
+  "description": null,
+  "sort_order": 40,
+  "created_at": "2026-11-02 13:42:11.821264+00",
+  "updated_at": "2026-11-02 13:42:11.821264+00",
+  "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
+  "slug": "3-4-10"
+ },
+ {
+  "id": "ffa3e11b-4bb3-4efd-a201-c4fbec877cad",
+  "name": "Variation and evolution",
+  "description": "All life today is directly descended from a universal common ancestor that was a simple single-celled organism. Over countless generations changes resulted from natural diversity within a species which makes possible the selection of those individuals best suited to survive under certain conditions. Species not able to respond sufficiently to changes in their environment are at",
+  "sort_order": 6,
+  "created_at": "2026-10-30 19:08:19.066404+00",
+  "updated_at": "2026-10-30 19:08:19.066404+00",
+  "subject_level_id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
+  "slug": "variation-and-evolution"
+ }
+]

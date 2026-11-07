@@ -1,0 +1,284 @@
+# Past papers: how files get attached
+
+The archive (`past_papers`, 1,631 rows) covers all six subjects: Mathematics,
+Physics and Computer Science at OL / AS / A2 with files attached, and Biology
+(0610), Chemistry (0620), both English qualifications (Cambridge 0500, OxfordAQA
+9280) and Edexcel IAL Biology / Chemistry (WBI11-16, WCH11-16) as metadata rows
+that carry the board's `source_url` but no PDF — the `past-papers` bucket holds
+nothing for those codes. Those rows carry only the board's `source_url`, which is
+now what every row uses — adding a row has never been a claim that we host the
+file. They were seeded by
+`.freebuff/seed-past-papers-bio-chem-eng.cjs`, whose series lists are sized so
+every subject-level has at least as many rows as topics. Every row is filed
+under a topic of its own subject-level (see
+`.freebuff/link-past-paper-topics.sql`). The archive's topic filter uses the same
+`relatedTopicPapers` helper as the per-topic page, so it returns every sitting of
+the topic's unit/paper group rather than only the rows tagged to that exact
+topic. It holds one file reference per slot: a path inside the
+private `past-papers` bucket (`papers/…` / `mark-schemes/…`, UUID filenames),
+attached either by an admin through the Past Papers Bank or by the bulk ingest
+that downloaded the sourced PDFs (see below).
+
+## Papers are linked, never served
+
+**The archive does not distribute board papers, and that is a legal position
+rather than a paywall.** Reading a past paper is free to everyone, signed in or
+not, and every card — on `/past-papers` and on each per-topic papers page —
+links to the **board's own page** for that qualification: Cambridge
+International's `/past-papers/` page, Pearson Edexcel's course-materials page,
+or the OxfordAQA qualification page. `officialPaperPage` in
+`frontend/src/lib/pastPaperFiles.ts` owns that mapping (keyed
+`subject/LEVEL/board`, because Physics AS is Cambridge 9702 for some rows and
+Edexcel IAL for others). It only ever returns a board domain — a row's
+`source_url` is used solely when it is already official, so a third-party mirror
+can never be linked.
+
+Two consequences, both deliberate:
+
+- There is **no view and no download button**, and no watermarking path for a
+  paper. `paper_url` / `mark_scheme_url` stay in the table because admin tooling
+  and the AI marker's grounding read them, but `serve-material` now **refuses the
+  `past-papers` bucket to anyone who is not an admin** (`403 board_link_only`),
+  so the copies in storage are admin-only even if a button were re-added.
+- The **plan gate sits entirely on the AI marker** ("Submit for marking"), which
+  is our own work. `serve-external-paper` is no longer called by the app.
+
+Don't reintroduce a hosted copy of a board paper: not into the bucket, not into
+a `study_materials` row, and not as a link to a mirror. If a card needs a paper,
+it points at the board.
+
+## Which rows have a stored file
+
+`20261002120000_past_papers_pmt_urls.sql` fills question-paper URLs on 330 rows
+and mark-scheme URLs on 331 (every URL HEAD-checked to return `application/pdf`).
+`20261002121000_past_papers_specimens.sql` adds 43 specimen rows.
+`20261003120000_past_papers_ingest_external.sql` then downloads every source URL
+(331 question papers + 332 mark schemes, deduplicated), uploads it to the private
+bucket, and repoints the rows at the storage path — after it runs, no row carries
+a public URL. The remaining rows (2020 June sittings were cancelled; 2025 Oct/Nov
+is not published yet, and some 2019/2020 Edexcel sittings are not carried by the
+source) keep only `source_url`. All three migrations match on exact values, so
+re-running them is safe.
+
+## Keeping links healthy (recurring job)
+
+Links rot: a bucket object can be deleted out of band and an external URL can
+start 404ing, and the only previous signal was a student clicking into an error.
+The **`past-papers-harvest`** edge function runs on a pg_cron schedule (Mondays
+06:00 UTC via pg_net, guarded by the `HARVEST_SECRET` shared secret) and does
+two things each run:
+
+1. **Re-verifies** every link the archive uses — bucket objects via a storage
+   existence check, external URLs via `HEAD` — and upserts the result into
+   `public.past_paper_link_checks`, one row per `(slot, url)`. Dead links are
+   then a single query:
+
+   ```sql
+   select * from public.past_paper_link_checks where not ok order by checked_at desc;
+   ```
+
+2. **Re-harvests** the PhysicsAndMathsTutor index pages and flags any sitting
+   *newer* than the newest one the archive already sources for that subject
+   code (`0625`, `0580`, `0478`, `9618`, the Edexcel IAL WPH/WMA/WME/WST units).
+   Those land as `slot = 'candidate'` rows, so a newly published session is
+   visible before an admin adds the row. Older unsourced years are a curation
+   choice and deliberately stay out of the list.
+
+Each run also writes one `past_paper_link_check` summary row to the admin audit
+trail (counts plus up to 20 dead links), so health shows up next to the other
+system activity without opening the table. As of the last run PMT offers nothing
+past June 2025, so there are no candidates from 2026 yet — candidates are the
+forward-looking signal for when the source publishes.
+
+**Candidates are never written into `past_papers` automatically.** A public URL
+in `paper_url` would bypass the watermark/entitlement gate, so sourcing stays a
+deliberate ingest — this job only observes and reports.
+
+### Reviewing the findings
+
+Both kinds of finding are triaged from **Admin → Past Papers Bank → “Needs
+review”**, which lists the pending candidates and any unresolved dead links.
+Decisions go through admin-only RPCs that audit-log the choice:
+
+| Action | RPC | Effect |
+| --- | --- | --- |
+| Approve a new sitting | `approve_paper_candidate` | Creates a **hidden draft** `past_papers` row (no topic/level, `source_url` = the found URL, title from code + filename) and marks the check `approved`. Students never see untagged rows, so nothing unwatermarked is exposed — the admin then attaches the real file and tags it. |
+| Dismiss a candidate | `dismiss_paper_candidate` | Marks the check `dismissed` without touching the archive. The job's upsert never writes `review_status`, so it does not reappear. |
+| Resolve a dead link | `resolve_paper_link` | Marks the check `resolved`, clearing it from the queue after the file/link is fixed. If the link later comes back healthy the job records `ok = true` and it drops out anyway. |
+
+`past_paper_link_checks.review_status` (`pending` / `approved` / `dismissed` /
+`resolved`) is the queue state. The “Needs review” list is the union of
+`slot = 'candidate' AND review_status = 'pending'` (new sittings) and
+`ok = false AND slot <> 'candidate' AND review_status <> 'resolved'` (dead links).
+
+## Attaching files
+
+Admin → **Past Papers Bank**. The **Archive health** panel shows coverage at a
+glance — how many rows have a question paper, how many have a mark scheme, and
+how many links the recurring check has found dead (with the last-checked time) —
+and the header repeats the counts inline. Two tools sit alongside:
+
+- **Needs a file (N)** — toggles the table down to the rows still missing a PDF,
+  which is the worklist to chip away at.
+- **Bulk attach** — pick a folder of PDFs straight from the board's site and the
+  filenames are matched to rows automatically.
+
+Single rows can also be given a question paper and/or mark scheme through the
+edit dialog (Add Paper / pencil icon).
+
+## Filename conventions the matcher understands
+
+`frontend/src/lib/pastPaperFiles.ts` parses both sides — the board code and paper
+number baked into the row title (`… (0580/22)`) and the filename — then requires
+code **and** paper number to agree before a row is offered.
+
+| Board | Example | Meaning |
+| --- | --- | --- |
+| Cambridge | `0580_s24_qp_22.pdf` | 0580, May/June 2024, question paper 22 |
+| Cambridge | `0478_w23_ms_12.pdf` | 0478, Oct/Nov 2023, mark scheme 12 |
+| Edexcel IAL | `WMA12_01_que_20240118.pdf` | WMA12, paper 01, January 2024 sitting |
+| Edexcel IAL | `WMA12_01_msc_20240307.pdf` | same paper, mark scheme |
+
+`qp`/`que`/`question` → question paper; `ms`/`msc`/`msd`/`rms` → mark scheme.
+
+The archive keeps one row per year and session, so a filename with no year token
+(`0580_qp_22.pdf`) cannot be placed on its own: those files are listed as
+"need a paper picked" with a dropdown of the candidate rows, and nothing is
+uploaded until the admin chooses. Unmatched files are reported by name and
+skipped — the tool never guesses.
+
+## What happens to an attached file
+
+Both slots upload to the private `past-papers` bucket (`papers/…` and
+`mark-schemes/…`, UUID filenames) and the row keeps only the storage path — as do
+the bulk-ingested sourced papers. **No student route reads these any more** — see
+"Papers are linked, never served" above. `serve-material` answers
+`403 board_link_only` for the `past-papers` bucket unless the caller is an
+approved admin, and the storage read policy stays `auth.uid() is not null`, so the
+only remaining reader is admin tooling (the row's Paper / MS badge in the console
+and the AI marker's server-side grounding, both service-role).
+
+The refusal lives in `supabase/functions/serve-material` — the tree that ships —
+and not in the older `backend/` copy, so redeploying from `backend/` would drop
+it. Check for the `board_link_only` response after any redeploy of that function.
+
+## OxfordAQA International A-level: papers are filed by unit
+
+The three OxfordAQA International A-level qualifications are modular: every
+paper examines one unit, and every topic belongs to exactly one of them.
+`frontend/src/lib/ialPaperUnits.ts` holds that map — Biology 9610 Units 1–4 →
+AS Paper 1, AS Paper 2, A-level Paper 1, A-level Paper 2; Mathematics 9660 P1 /
+PSM1 / P2 / S2 / M2 → AS Paper 1, AS Paper 2, A-level Paper 1, A-level Paper 2
+(Option A), (Option B); Physics 9630 by content paper. Both the per-topic page and the archive's topic
+filter read the paper from the topic, not from whichever rows happen to be
+tagged to it, so a Unit 2 topic lists Unit 2 sittings and a Maths S2 topic never
+shows an M2 paper. That also works for a topic with no row of its own.
+
+Rows are filed under a topic of their own unit by
+`.freebuff/group-ial-papers-by-unit.cjs` (idempotent, dry-run by default), and
+`.freebuff/seed-ial-papers.cjs` files new sittings the same way. The two maps
+(`ialPaperUnits.ts` and `.freebuff/lib/ial-units.cjs`) must change together.
+A-level Paper 3 is synoptic/practical and examines the whole level, so it stays
+in the archive but is not the paper a topic page shows.
+
+Run the read-only `node .freebuff/audit-paper-units.cjs` after any paper import
+or re-filing. It checks every row's qualification/level, enforces the exact
+OxfordAQA paper map (Paper 3 exempt), and enforces the exact Edexcel IAL map in
+`.freebuff/lib/paper-units.cjs`: Biology, Chemistry and Physics topics map to
+their content unit(s), and Maths topics map to their named module(s) (P1/P2/M1/
+S1/P3/S2 in this archive). Units 3/6 and OxfordAQA Paper 3 are practical or
+synoptic and are exempt. Physics topics that genuinely span units list every
+valid unit — circular motion/SHM, nuclear/particle and nuclear decay, and
+circular motion/gravitational fields.
+
+Linear Cambridge and OxfordAQA IGCSE qualifications have no unit map: a topic
+can legitimately appear in more than one paper, so the audit checks their
+qualification/level only rather than inventing a single paper.
+
+The map is shared with `node .freebuff/group-edexcel-papers-by-unit.cjs`, which
+dry-runs by default and writes its rollback plan to
+`.freebuff/edexcel-refile-plan.json` before `--apply` writes anything. The
+2026-11-06 pass re-filed 175 Edexcel rows; the audit and self-test both pass.
+
+## Browsing & filtering the archive
+
+The **Past Papers** list filters on level, board, paper and session, plus a
+year-chip row and a free-text search. The board and paper labels are derived from
+the row (see `archiveBoard` / `archivePaperGroup` in
+`frontend/src/lib/pastPaperFiles.ts`): most titles lead with the board
+("Cambridge IGCSE …", "Edexcel IAL …"), the 9600-series AS/A Level rows fall
+back to the source host, and the paper name is the text after the title's em dash
+with the board code stripped — "Paper 1: Core (0580/12)" collapses to "Paper 1",
+while named Edexcel modules stay whole ("Mechanics M1", "Pure Mathematics P1").
+The session list always carries the full board calendar including `Specimen`, so
+the sample papers are reachable.
+
+All filters — **search included** — run over the whole subject-scoped archive,
+and **there is no preview slice**: reading papers is free, so every matching row
+is shown to every reader, signed in or not. (The list used to be cut to
+`FREE_PREVIEW_LIMIT` rows; that was removed with the move to board links. The
+`usePreviewSliceWithLimit` hook still governs notes and quizzes.)
+
+Every card's primary action is **Get the paper**, a plain external link to the
+board's page for that qualification — nothing is fetched from our storage, and,
+because the link is a board page rather than a file, it works for a signed-out
+visitor too.
+
+## Timed practice on a paper
+
+Every card in the **Past Papers** list has a **Practise** button that opens a
+paper-scoped sitting:
+
+- **Exam timer** — pick 15/30/45/60/90 minutes; the countdown reads a wall-clock
+  deadline (so a backgrounded tab does not drift) and shows “Time’s up” when it
+  expires, while still letting the student submit.
+- **AI correction against that paper** — the student writes/pastes their answers
+  and submits; the flow reuses the existing `callPaperCorrector` and passes a
+  `paperRef` (title, session, year, paper number) so marking is anchored to that
+  specific paper. The worker is `ai-correction` (see `docs/deploy.md` — it must be
+  deployed, with a provider key, for marking to work).
+- **Saved score** — the attempt is written to `past_paper_attempts` (score,
+  total, percentage, duration, and the per-question payload). RLS lets a student
+  read only their own attempts; admins can read all. Each card then shows the
+  best percentage and number of sittings.
+- **XP + streak** — saving goes through `record_paper_attempt()` (SECURITY
+  DEFINER), which inserts the row and pays 20 XP via `award_xp()` with tool
+  `paper` (150 XP/day cap, ref = the attempt id so each sitting pays once), then
+  keeps the streak alive with `touch_streak()`. This is the same machinery
+  quizzes, practice, lessons and flashcards use — `award_xp`/`touch_streak` are
+  revoked from clients, so the client can never mint XP directly.
+
+## Replacing or removing a file
+
+Re-uploading through the edit dialog replaces the path (the old object is left in
+storage; remove it with the Storage API if the file was wrong). To take a file
+back out, clear the slot in the edit dialog.
+
+## The calendar, completed 2026-10-31
+
+Every row is a board link, never a hosted file, and the archive now covers the
+sittings each unit's board actually runs through **May/June 2026**: **1,381
+rows, 0 with no board link, 0 with no topic**, and no duplicate
+`(title, year, session)`.
+
+What was missing was calendar, not coverage: every topic already held a paper.
+
+- **CAIE Mathematics, Physics and Computer Science (OL/AS/A2)** stopped at 2025.
+  They gained 2026 May/June, plus 2026 Feb/Mar where the unit already models
+  the February series (CAIE runs one for IGCSE in India).
+- **Edexcel IAL Biology and Chemistry** carried May/June and Oct/Nov but no
+  January series, although their Maths and Physics siblings model it as
+  Feb/Mar. Their May/June component set is now filed into Feb/Mar for 2024,
+  2025 and 2026 — the years those subjects already cover.
+- **18 specimen rows** had no `source_url` at all, so their card had no board
+  link. Each now borrows a sibling row's official qualification page for the
+  same subject, level and board; no URL was typed from memory.
+
+Nothing was invented: the pass clones the component set a unit already models
+from its newest sitting of the same session, keeps that component's own
+`paper_number`, `source_url` and `topic_id`, and is guarded on
+`(title, year, session)`, so re-running it adds nothing.
+`.freebuff/seed-past-papers-calendar.cjs` generates the SQL and
+`apply-sql-file.cjs` applies it after a rollback dry run. No `paper_url` was
+written: the archive still points at the board, and `serve-material` keeps
+refusing the bucket to non-admins.

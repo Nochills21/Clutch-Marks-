@@ -1,0 +1,40 @@
+{
+ "dumped_at": "2026-11-06T15:37:20.358Z",
+ "project_ref": "zzliiazovezhxbmfeqco",
+ "tables": [
+  "subjects",
+  "subject_levels",
+  "topics",
+  "lessons",
+  "questions",
+  "quizzes",
+  "study_materials",
+  "past_papers",
+  "flashcard_sets",
+  "flashcards",
+  "announcements",
+  "content_revisions",
+  "content_file_versions",
+  "syllabus_statements",
+  "learning_objectives",
+  "plans"
+ ],
+ "row_counts": {
+  "subjects": 15,
+  "subject_levels": 28,
+  "topics": 322,
+  "lessons": 322,
+  "questions": 6664,
+  "quizzes": 460,
+  "study_materials": 589,
+  "past_papers": 1631,
+  "flashcard_sets": 345,
+  "flashcards": 7480,
+  "announcements": 2,
+  "content_revisions": 1939,
+  "content_file_versions": 0,
+  "syllabus_statements": 1280,
+  "learning_objectives": 146,
+  "plans": 4
+ }
+}

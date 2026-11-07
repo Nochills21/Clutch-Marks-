@@ -1,0 +1,324 @@
+// Reader page for a single study material. Notes are stored as HTML, so they
+// must render as a page (with the same manuscript design as the topic and
+// lesson notes), not as a file download or a dialog.
+import { useEffect, useState } from "react";
+import { useParams, Link, useSearchParams } from "react-router-dom";
+import DOMPurify from "dompurify";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { SEOHead } from "@/components/SEOHead";
+import { PreviewBanner } from "@/components/PreviewBanner";
+import { WatermarkOverlay } from "@/components/WatermarkOverlay";
+import { ManuscriptHead, ManuscriptSection } from "@/components/StudyManuscript";
+import { buildCramSheet, describeCramSheet } from "@/lib/cramSheet";
+import { StudyLoadError } from "@/components/StudyLoadError";
+import { useLoadFailure } from "@/hooks/useLoadFailure";
+import { useToast } from "@/hooks/useToast";
+import { useAuth } from "@/lib/auth";
+import { exportLessonToPdf } from "@/lib/pdfExport";
+import { LEVEL_LABELS } from "@/lib/subjects";
+import { materialContentToHtml } from "@/lib/objectiveTeach";
+import { applyMathHtml } from "@/lib/mathText";
+import { topicNotesPath, topicSlugOf } from "@/lib/topicUrls";
+import { fetchOpenableNoteIdsForLevel, isLockedNote } from "@/lib/noteAccess";
+import { fetchNoteBodies } from "@/lib/contentBodies";
+import { usePlanAccess } from "@/hooks/useSubscription";
+import { useTeacherScope } from "@/hooks/useTeacherScope";
+import { ArrowLeft, BookOpen, Download, Lock, Sparkles, Timer } from "lucide-react";
+
+interface MaterialPage {
+  id: string;
+  title: string;
+  content: string | null;
+  topics: {
+    id: string;
+    name: string;
+    slug: string | null;
+    subject_levels: {
+      id: string;
+      level: string;
+      subjects: { name: string; slug: string } | null;
+    } | null;
+  } | null;
+}
+
+export default function NoteView() {
+  const { materialId } = useParams();
+  const { failure, report, clear } = useLoadFailure("this note");
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [material, setMaterial] = useState<MaterialPage | null>(null);
+  const [loading, setLoading] = useState(true);
+  // Bumped by the error card's Try again: the reader reloads this note in place
+  // rather than reloading the whole document.
+  const [reloadKey, setReloadKey] = useState(0);
+  // One note per subject-level is free; this page is also reachable by direct
+  // URL, so the lock has to be decided here too or a shared link sidesteps the
+  // subject hub. `null` means "not resolved" and locks nothing.
+  const { hasPaid } = usePlanAccess();
+  const teacher = useTeacherScope();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setMode = (mode: "learn" | "cram") => {
+    const next = new URLSearchParams(searchParams);
+    if (mode === "cram") next.set("mode", "cram");
+    else next.delete("mode");
+    // `replace`: flipping between the two views is not a navigation step the
+    // back button should have to walk through.
+    setSearchParams(next, { replace: true });
+  };
+  const [openableNotes, setOpenableNotes] = useState<Set<string> | null>(null);
+  // `openableNotes === null` means both "not asked" and "nothing is locked", so
+  // the page needs its own flag to know the lock decision has landed.
+  const [lockResolved, setLockResolved] = useState(false);
+
+  useEffect(() => {
+    if (!materialId) return;
+    let cancelled = false;
+    const load = async () => {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from("study_materials")
+        .select("id, title, topics(id, name, slug, subject_levels(id, level, subjects(name, slug)))")
+        .eq("id", materialId)
+        .maybeSingle();
+      // The body is not a readable column any more (`20261103130000`); it comes
+      // from the entitlement-checked reader, which answers with no row when this
+      // caller may not have it — a locked note, not a failed request.
+      const body = data ? (await fetchNoteBodies([materialId])).get(materialId) ?? null : null;
+      if (cancelled) return;
+      // A retry that succeeds must clear the old failure, or the card would sit
+      // there over a note that is now loaded.
+      if (error) report(error);
+      else clear();
+      setMaterial(data ? { ...(data as unknown as MaterialPage), content: body } : null);
+      setLoading(false);
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [materialId, report, clear, reloadKey]);
+
+  // A teacher of this note's subject owns every note in it; `/notes/:id` is a
+  // shareable URL, so it must apply the same rule as the hub rather than trust
+  // that the reader arrived from an unlocked page.
+  const teacherUnlocksLevel = teacher.coversLevel(material?.topics?.subject_levels?.id);
+  useEffect(() => {
+    const levelId = material?.topics?.subject_levels?.id;
+    if (hasPaid || teacherUnlocksLevel || !levelId) { setOpenableNotes(null); setLockResolved(true); return; }
+    let cancelled = false;
+    fetchOpenableNoteIdsForLevel(levelId, false).then((ids) => {
+      if (cancelled) return;
+      setOpenableNotes(ids);
+      setLockResolved(true);
+    });
+    return () => { cancelled = true; };
+  }, [hasPaid, teacherUnlocksLevel, material?.id, material?.topics?.subject_levels?.id]);
+
+  const unavailableCard = (
+    <div className="space-y-4">
+      <SEOHead title="Notes — Clutch Marks" description="Revision notes on Clutch Marks." path={`/notes/${materialId}`} />
+      <StudyLoadError
+        failure={failure}
+        loadTitle="Couldn't load this note"
+        missingTitle="Note not found"
+        missingDetail="This note is no longer available."
+        onRetry={() => setReloadKey((k) => k + 1)}
+        backTo="/notes"
+        backLabel="Back to Notes"
+      />
+    </div>
+  );
+
+  // A locked note's body is refused by the server, so "no body" cannot be read as
+  // "no note": wait for the lock decision and let it answer, or a paid note would
+  // report itself missing.
+  if (loading || (material && !material.content && !lockResolved)) {
+    return <div className="space-y-3"><Skeleton className="h-10 w-48" /><Skeleton className="h-40 rounded-xl" /></div>;
+  }
+
+  // A failed request and a missing row are different answers, and this page is
+  // reachable by a shared link, so both go through the card the topic pages use:
+  // it tells a dropped connection apart from a note that is not there, and keeps
+  // the same two ways out.
+  if (failure || !material) {
+    return unavailableCard;
+  }
+
+  const topic = material.topics;
+  const subject = topic?.subject_levels?.subjects ?? null;
+  const level = topic?.subject_levels?.level ?? "";
+  const levelLabel = level ? (LEVEL_LABELS[level as "OL"] ?? level) : "";
+  const topicHref = topic && subject && level ? topicNotesPath(subject.slug, level, topicSlugOf(topic)) : null;
+
+  // A free account reads one note per subject-level. Reaching a locked note by
+  // direct URL lands here, so the page offers the upgrade rather than the body
+  // the listing page refused to open.
+  if (isLockedNote(material.id, openableNotes)) {
+    return (
+      <div className="cm-study space-y-5">
+        <SEOHead
+          title={`${material.title} — Notes | Clutch Marks`}
+          description={`Revision notes on ${topic?.name ?? "this topic"} for Cambridge IGCSE and A Level study.`}
+          path={`/notes/${material.id}`}
+        />
+        <Button variant="ghost" asChild className="gap-2">
+          <Link to="/notes"><ArrowLeft className="h-4 w-4" /> Back to Notes</Link>
+        </Button>
+        <ManuscriptHead
+          eyebrow={subject ? `${subject.name}${levelLabel ? ` · ${levelLabel}` : ""}` : "Notes"}
+          title={material.title}
+          lede={topic?.name ? `Topic · ${topic.name}` : null}
+        />
+        <Card className="neon-border border-dashed">
+          <CardContent className="flex flex-col items-center py-12 text-center">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
+              <Lock className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="mb-1 font-semibold">This note is part of the full plan</h3>
+            <p className="mb-5 max-w-md text-sm text-muted-foreground">
+              A free account reads one note in each subject and level — {subject?.name ?? "this subject"}{" "}
+              {levelLabel} has its free note open elsewhere. The full plan unlocks every note, summary,
+              quiz and past paper.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
+                <Link to="/pricing"><Sparkles className="h-4 w-4" /> Unlock all notes</Link>
+              </Button>
+              {topicHref && (
+                <Button asChild size="sm" variant="outline" className="gap-2">
+                  <Link to={topicHref}>Back to this topic</Link>
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  // The row exists and the reader is entitled to it, but it carries no body at
+  // all — a note that is genuinely empty is still not a note to read.
+  if (!material.content) return unavailableCard;
+
+  // Sanitise first, then typeset: the notes store maths as `\( ... \)` in the
+  // same corpus the questions use, and KaTeX's output is generated locally from
+  // that TeX, so it must not be run through the sanitizer.
+  const html = applyMathHtml(DOMPurify.sanitize(materialContentToHtml(material.content)));
+
+  // The five-minute pass is *selected from* this same note, never written: see
+  // `lib/cramSheet`. A note with nothing extractable has no toggle at all.
+  const cram = buildCramSheet(material.content ?? "");
+  const cramHtml = cram ? applyMathHtml(DOMPurify.sanitize(cram.html)) : "";
+  const cramMode = searchParams.get("mode") === "cram" && Boolean(cram);
+
+  // Same branded PDF as a lesson: the export stamps the account watermark on
+  // every page, so a downloaded copy always names who took it.
+  const saveNotePdf = async () => {
+    try {
+      await exportLessonToPdf(
+        {
+          title: material.title,
+          content: materialContentToHtml(material.content ?? ""),
+          subject: subject?.name ?? null,
+          level: levelLabel || null,
+        },
+        { owner: user?.email ?? user?.id ?? null },
+      );
+      toast({ title: "Saved", description: "Your PDF is downloading." });
+    } catch (e) {
+      toast({
+        title: "Couldn't build the PDF",
+        description: e instanceof Error ? e.message : "Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+    <div className="cm-study space-y-5">
+      <PreviewBanner />
+      <WatermarkOverlay />
+      <SEOHead
+        title={`${material.title} — Notes | Clutch Marks`}
+        description={`Revision notes on ${topic?.name ?? "this topic"} for Cambridge IGCSE and A Level study.`}
+        path={`/notes/${material.id}`}
+      />
+
+      <Button variant="ghost" asChild className="gap-2">
+        <Link to="/notes"><ArrowLeft className="h-4 w-4" /> Back to Notes</Link>
+      </Button>
+
+      <ManuscriptHead
+        eyebrow={subject ? `${subject.name}${levelLabel ? ` · ${levelLabel}` : ""}` : "Notes"}
+        title={material.title}
+        lede={topic?.name ? `Topic · ${topic.name}` : null}
+        actions={
+          <>
+            {topicHref && (
+              <Button variant="outline" asChild className="gap-2">
+                <Link to={topicHref}>Open topic</Link>
+              </Button>
+            )}
+            {cram && (
+              <div className="flex items-center gap-1 rounded-lg border border-border/60 p-0.5" role="group" aria-label="How to read this note">
+                <Button
+                  size="sm"
+                  variant={cramMode ? "ghost" : "secondary"}
+                  className="h-7 gap-1.5 px-2 text-xs"
+                  aria-pressed={!cramMode}
+                  onClick={() => setMode("learn")}
+                >
+                  <BookOpen className="h-3.5 w-3.5" /> Learn
+                </Button>
+                <Button
+                  size="sm"
+                  variant={cramMode ? "secondary" : "ghost"}
+                  className="h-7 gap-1.5 px-2 text-xs"
+                  aria-pressed={cramMode}
+                  onClick={() => setMode("cram")}
+                >
+                  <Timer className="h-3.5 w-3.5" /> Cram 5 min
+                </Button>
+              </div>
+            )}
+            <Button variant="outline" className="gap-2" onClick={saveNotePdf}>
+              <Download className="h-4 w-4" /> Save as PDF
+            </Button>
+          </>
+        }
+      />
+
+      {cramMode && cram ? (
+        <ManuscriptSection
+          eyebrow="Cram sheet · five minutes"
+          title={cram ? describeCramSheet(cram) : undefined}
+        >
+          {/* Note bodies are stored as HTML and render on a student's page, so
+              they go through DOMPurify like every other content surface. This
+              one used to inject the string raw — a stored script in a note
+              pasted from elsewhere would have run with the reader's session. */}
+          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(cramHtml) }} />
+          <p className="mt-6 text-sm text-muted-foreground">
+            Selected from the note's own equations, definitions and section headings — nothing here
+            is written separately, so it cannot disagree with the full note.{" "}
+            <button
+              type="button"
+              className="underline underline-offset-2 hover:text-foreground"
+              onClick={() => setMode("learn")}
+            >
+              Read the full note
+            </button>{" "}
+            for the explanations, worked examples and figures.
+          </p>
+        </ManuscriptSection>
+      ) : (
+        <ManuscriptSection eyebrow="Notes">
+          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
+        </ManuscriptSection>
+      )}
+    </div>
+  );
+}

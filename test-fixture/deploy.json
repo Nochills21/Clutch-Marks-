@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "type": "workers",
+  "compatibilityDate": "2024-11-01",
+  "workers": [
+    {
+      "name": "spa",
+      "main": "index.ts",
+      "compatibilityDate": "2024-11-01"
+    }
+  ],
+  "assets": {
+    "directory": "dist-sanitized"
+  }
+}

@@ -1,0 +1,56 @@
+// OxfordAQA International A-Level Mathematics (9660) — A2, P2 Pure Maths.
+// Topic 3.3.9 "Integration and Differential Equations" — 40 cards.
+module.exports = {
+  subject: "mathematics-ial",
+  level: "A2",
+  specCode: "9660",
+  topicSlug: "3-3-9",
+  setTitle: "Integration and Differential Equations — Key Terms & Definitions",
+  cards: [
+    { t: "3.3.9.1", f: "Integral of e to the 2x", b: "Half of e to the 2x plus a constant." },
+    { t: "3.3.9.1", f: "Integral of 1/x", b: "ln x plus a constant, for positive x." },
+    { t: "3.3.9.1", f: "Integral of cos 2x", b: "Half of sin 2x plus a constant." },
+    { t: "3.3.9.1", f: "Integral of sin 2x", b: "Minus half of cos 2x plus a constant." },
+    { t: "3.3.9.1", f: "Integral of the sum of two terms", b: "Integrate each term separately and add the constant once." },
+    { t: "3.3.9.1", f: "Why the constant is needed", b: "Every antiderivative differs by a constant, so all of them must be represented." },
+    { t: "3.3.9.1", f: "Integral of e to the x plus 1/x", b: "e to the x plus ln x plus a constant." },
+
+    { t: "3.3.9.2", f: "What dx becomes under a substitution", b: "It becomes du divided by the derivative of the substituted expression." },
+    { t: "3.3.9.2", f: "Integral of 2x(x squared + 1) cubed", b: "(x squared + 1) to the power 4 over 4 plus a constant." },
+    { t: "3.3.9.2", f: "Integral of (3x + 1) to the power 5", b: "(3x + 1) to the power 6 divided by 18 plus a constant." },
+    { t: "3.3.9.2", f: "Integral of x e to the x squared", b: "Half of e to the x squared plus a constant." },
+    { t: "3.3.9.2", f: "When substitution is the natural choice", b: "When one part of the integrand is the derivative of another part." },
+    { t: "3.3.9.2", f: "What to do with the limits in a definite integral", b: "Convert them to the new variable, or substitute back before evaluating." },
+    { t: "3.3.9.2", f: "Common slip with substitutions", b: "Leaving dx in place instead of replacing it in terms of du." },
+
+    { t: "3.3.9.3", f: "The integration by parts formula", b: "The integral of u dv equals uv minus the integral of v du." },
+    { t: "3.3.9.3", f: "Choosing u in integration by parts", b: "Pick the factor that simplifies when differentiated." },
+    { t: "3.3.9.3", f: "Integral of x e to the x", b: "(x minus 1) times e to the x plus a constant." },
+    { t: "3.3.9.3", f: "Integral of ln x", b: "x ln x minus x plus a constant." },
+    { t: "3.3.9.3", f: "Integral of x ln x", b: "Half of x squared ln x minus x squared over 4 plus a constant." },
+    { t: "3.3.9.3", f: "Why parts suits a logarithm", b: "Differentiating the logarithm removes it, leaving a simpler integral." },
+    { t: "3.3.9.3", f: "What parts is built from", b: "The product rule rearranged into an integration statement." },
+
+    { t: "3.3.9.4", f: "First step for a rational function with linear factors", b: "Split it into partial fractions." },
+    { t: "3.3.9.4", f: "What a partial fraction integrates to", b: "A constant multiplying the logarithm of its denominator." },
+    { t: "3.3.9.4", f: "Integral of 1 over (x + 1)(x + 2)", b: "ln(x + 1) minus ln(x + 2) plus a constant." },
+    { t: "3.3.9.4", f: "Integral of (5x + 1) over (x - 1)(x + 2)", b: "2 ln(x - 1) plus 3 ln(x + 2) plus a constant." },
+    { t: "3.3.9.4", f: "Integral of 1 over (x squared - 1)", b: "Half of the logarithm of (x - 1) over (x + 1)." },
+    { t: "3.3.9.4", f: "What to do with an improper rational function", b: "Divide first, then split the remaining proper fraction." },
+    { t: "3.3.9.4", f: "Why the fraction must be proper", b: "Partial fractions assume the numerator has lower degree than the denominator." },
+
+    { t: "3.3.9.5", f: "How a separable equation is solved", b: "Separate the variables and integrate both sides." },
+    { t: "3.3.9.5", f: "What fixes the constant of integration", b: "A given initial condition." },
+    { t: "3.3.9.5", f: "Solution of dy/dx equal to 2xy with y = 1 at x = 0", b: "y equals e to the x squared." },
+    { t: "3.3.9.5", f: "Solution of dy/dx equal to y/x with y = 2 at x = 1", b: "y equals 2x, since the constant works out to be ln 2." },
+    { t: "3.3.9.5", f: "What the solution of a differential equation is", b: "A function relating the variables, not a single number." },
+    { t: "3.3.9.5", f: "Why separate before integrating", b: "Each side then contains only one variable, so it can be integrated directly." },
+
+    { t: "3.3.9.6", f: "Volume of revolution about the x-axis", b: "Pi times the integral of y squared with respect to x." },
+    { t: "3.3.9.6", f: "Why y is squared", b: "Each slice is a disc whose radius is y, and a disc's area is pi r squared." },
+    { t: "3.3.9.6", f: "Volume for y = x from 0 to 2 about the x-axis", b: "Eight pi over three." },
+    { t: "3.3.9.6", f: "Volume for y = root x from 0 to 4", b: "Eight pi, from integrating x between 0 and 4." },
+    { t: "3.3.9.6", f: "Volume for y = 1/x from 1 to 2", b: "Pi over two, from integrating x to the minus 2 between the limits." },
+    { t: "3.3.9.6", f: "What limits mean in a volume of revolution", b: "They are the x values between which the curve is rotated." },
+  ],
+};
