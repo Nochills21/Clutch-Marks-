@@ -150,7 +150,12 @@
     --m-chip: 42 90% 94%;
   }
 
-  .dark {
+  /* Vibrant is a third mode, not a palette swap: next-themes puts `vibrant` on
+     <html>, and the dark heart must arrive with it. Every `dark:` utility answers
+     to both classes (tailwind.config.ts), so this grouped selector is the one
+     place the base ink palette is defined. */
+  .dark,
+  .vibrant {
     /* --- surfaces: deep ink, never pure black (pure black kills depth) --- */
     --background: 240 8% 4.5%;
     --foreground: 40 18% 95%;
@@ -249,6 +254,20 @@
     --m-eyebrow: 42 65% 68%;
     --m-rule: 40 10% 17%;
     --m-chip: 42 50% 13%;
+  }
+
+  /* The compilation colours. Vibrant arrives on the dark palette above, so only
+     the tokens that make it a different theme are re-pointed here: the legacy
+     neon aliases (about thirty older components still use them), the hero
+     gradient and the chart scale. Primary actions stay gold. */
+  .vibrant {
+    --neon-blue: 217 88% 66%;
+    --neon-purple: 350 85% 62%;
+    --neon-cyan: 160 55% 55%;
+    --gradient-hero: linear-gradient(135deg, hsl(45 96% 66%), hsl(350 85% 62%) 35%, hsl(217 88% 66%) 68%, hsl(160 55% 55%));
+    --chart-2: 217 88% 66%;
+    --chart-3: 160 55% 55%;
+    --chart-5: 350 85% 62%;
   }
 }
 
@@ -1183,11 +1202,13 @@
      dark mode. This block must list every variable `.cm-study` sets above —
      without it, the ivory values win (components layer beats base layer) and
      study pages flash white inside a dark shell. */
-  /* Study surfaces follow the app theme toggle (next-themes sets `.dark` on
-     <html>). Every study page and note reader is a `.cm-study` scope, so this
-     one dark companion is the only dark palette for them: no per-surface
-     light lock, which would leave notes white while the toggle reads dark. */
-  .dark .cm-study {
+  /* Study surfaces follow the app theme toggle (next-themes sets `.dark` — or
+     `.vibrant` — on <html>). Every study page and note reader is a `.cm-study`
+     scope, so this one dark companion is the only dark palette for them: no
+     per-surface light lock, which would leave notes white while the toggle
+     reads dark. */
+  .dark .cm-study,
+  .vibrant .cm-study {
     --background: 240 8% 4.5%;
     --foreground: 40 18% 95%;
     --card: 240 7% 7%;
@@ -1377,7 +1398,10 @@
 
    Specificity note: `[data-skin="studio"].dark` (0,2,0) must outrank both
    `[data-skin="studio"]` and `.dark` alone, and it does. Do not collapse these
-   into one block or the dark skin will silently win the light mode.
+   into one block or the dark skin will silently win the light mode. Vibrant is
+   listed beside dark because it is a dark heart: without it, the studio paper
+   tokens (declared later than `.vibrant`) would win and vibrant would render
+   light paper in the studio skin.
    ========================================================================== */
 @layer base {
   [data-skin="studio"],
@@ -1477,7 +1501,9 @@
   }
 
   [data-skin="studio"].dark,
-  [data-skin="studio"].dark .cm-study {
+  [data-skin="studio"].dark .cm-study,
+  [data-skin="studio"].vibrant,
+  [data-skin="studio"].vibrant .cm-study {
     --background: 213 29% 6%;
     --foreground: 210 16% 93%;
 
@@ -1607,4 +1633,86 @@
     border-left: 1px solid hsl(var(--border));
     padding-left: 1.5rem;
   }
+}
+
+/* ============================================================================
+   VIBRANT MODE — `html.vibrant`
+
+   Vibrant used to redistribute only the legacy --neon-* aliases, the hero
+   gradient and the chart scale, so every page that did not happen to use one
+   of those looked exactly like Dark. This layer gives the shared chrome the
+   compilation palette: a spectrum sidebar indicator and rule, a tinted card
+   surface, a spectrum top edge on shared surfaces and a spectrum progress bar.
+
+   It is deliberately unlayered so it wins over the utility classes it refines
+   (and over the studio skin's layered tokens), and it adds no animation, so
+   reduced motion is unaffected. Primary actions and reading surfaces stay gold
+   on purpose.
+   ========================================================================== */
+
+.vibrant {
+  --v-gold: 45 96% 66%;
+  --v-red: 350 85% 62%;
+  --v-blue: 217 88% 66%;
+  --v-green: 160 55% 55%;
+  --v-spectrum: linear-gradient(90deg, hsl(var(--v-gold)), hsl(var(--v-red)) 32%, hsl(var(--v-blue)) 66%, hsl(var(--v-green)));
+  --v-spectrum-soft: linear-gradient(90deg, transparent, hsl(var(--v-gold) / 0.62), hsl(var(--v-red) / 0.56) 32%, hsl(var(--v-blue) / 0.56) 66%, hsl(var(--v-green) / 0.53), transparent);
+  --v-card-tint: linear-gradient(155deg, hsl(var(--v-red) / 0.063), transparent 38%, transparent 64%, hsl(var(--v-blue) / 0.058) 84%, hsl(var(--v-green) / 0.05));
+  /* Unlayered and last, so the mode's identity survives the studio skin's
+     layered palette too. */
+  --gradient-hero: linear-gradient(135deg, hsl(45 96% 66%), hsl(350 85% 62%) 35%, hsl(217 88% 66%) 68%, hsl(160 55% 55%));
+}
+
+/* Sidebar: a colour wash down the rail. The shadcn container is the same node
+   on desktop and in the mobile sheet, so both are covered. */
+.vibrant [data-sidebar="sidebar"] {
+  background-image: linear-gradient(180deg, hsl(var(--v-blue) / 0.085), transparent 32%, transparent 68%, hsl(var(--v-green) / 0.065));
+}
+
+/* Active nav row: a tint down the row, no layout change. shadcn's menu button
+   marks the current page with `data-active="true"` (there is no aria-current
+   hook), and it already has `overflow-hidden rounded-md`, so the tint is clipped
+   to the row's own shape. */
+.vibrant [data-sidebar="menu-button"][data-active="true"] {
+  background-image: linear-gradient(90deg, hsl(var(--v-red) / 0.1), transparent 55%, hsl(var(--v-blue) / 0.06));
+}
+
+/* Section rules become the compilation spectrum. */
+.vibrant .rule-gold {
+  background: var(--v-spectrum-soft);
+}
+
+/* Shared card vocabulary: a colour tint everywhere, plus the spectrum top edge
+   on the composites that already draw one. */
+.vibrant .bg-card {
+  background-image: var(--v-card-tint);
+}
+
+.vibrant .surface,
+.vibrant .surface-raised,
+.vibrant .stat-card,
+.vibrant .glass-card {
+  background-image: linear-gradient(90deg, hsl(var(--v-gold) / 0.6), hsl(var(--v-red) / 0.5) 30%, hsl(var(--v-blue) / 0.5) 65%, hsl(var(--v-green) / 0.5)), var(--v-card-tint);
+  background-size: 100% 1px, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.vibrant .stat-card::before {
+  background: var(--v-spectrum-soft);
+}
+
+/* Progress meters follow the compilation scale (Radix Progress renders the
+   indicator as the root's first child). */
+.vibrant [role="progressbar"] > div {
+  background-image: var(--v-spectrum);
+}
+
+/* The homepage bloom becomes a four-colour bloom, so the landing page reads as
+   the brightest instance of the same system rather than an exception. */
+.vibrant .bloom {
+  background:
+    radial-gradient(55% 45% at 18% 0%, hsl(var(--v-red) / 0.13), transparent 70%),
+    radial-gradient(50% 42% at 52% 4%, hsl(var(--v-gold) / 0.13), transparent 70%),
+    radial-gradient(55% 45% at 88% 8%, hsl(var(--v-blue) / 0.12), transparent 70%),
+    radial-gradient(45% 40% at 60% 100%, hsl(var(--v-green) / 0.08), transparent 70%);
 }

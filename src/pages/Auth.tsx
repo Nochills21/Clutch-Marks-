@@ -31,6 +31,8 @@ import { USERNAME_MAX, USERNAME_RE, USERNAME_RULES, normalizeUsername } from "@/
 import { buildSignupConsent } from "@/lib/legal";
 import { fetchEnabledProviders, signInWithGoogle, signInWithGoogleCredential, NO_PROVIDERS } from "@/lib/oauthProviders";
 import { mountGoogleButton } from "@/lib/googleIdentity";
+import { NATIVE_AUTH_ERROR_KEY, isNativeApp, startNativeGoogleSignIn } from "@/lib/nativeAuth";
+import { sanitizeErrorMessage } from "@/lib/net";
 // The password step is not the last step for an account with a second factor:
 // GoTrue hands back an AAL1 session and the admin console (and every admin write)
 // stays shut until a code is verified here.
@@ -76,6 +78,10 @@ export default function Auth() {
   // takes over and uses the redirect flow, which still works.
   const googleSlotRef = useRef<HTMLDivElement>(null);
   const [googleFallback, setGoogleFallback] = useState(false);
+  // Inside the APK, GIS cannot run (Google refuses OAuth in a WebView), so the
+  // button starts the redirect handshake in Chrome instead. The hook that
+  // finishes it is installed in main.tsx by installNativeAuthBridge().
+  const nativeApp = isNativeApp();
   useEffect(() => {
     let cancelled = false;
     fetchEnabledProviders().then((p) => { if (!cancelled) setProviders(p); });
@@ -97,9 +103,26 @@ export default function Auth() {
     navigate(postLoginPath(searchParams.get("next")), { replace: true });
   };
 
+  // A failed native return lands back on /auth with the reason in sessionStorage.
+  useEffect(() => {
+    if (!nativeApp) return;
+    const message = window.sessionStorage.getItem(NATIVE_AUTH_ERROR_KEY);
+    if (!message) return;
+    // Kept briefly: a reload of /auth must not lose the reason, and the phone
+    // harness reads this key as evidence that the code reached GoTrue.
+    window.setTimeout(() => window.sessionStorage.removeItem(NATIVE_AUTH_ERROR_KEY), 20_000);
+    toast({
+      title: "Google sign-in failed",
+      description: sanitizeErrorMessage(message),
+      variant: "destructive",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nativeApp]);
+
   // Mounted once per provider state: initialize() is global to GIS, so re-running it on
   // every render would re-render the button while the student is using it.
   useEffect(() => {
+    if (nativeApp) return;
     const element = googleSlotRef.current;
     if (!providers.google || !element) return;
     let cancelled = false;
@@ -117,6 +140,22 @@ export default function Auth() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [providers.google]);
+
+  // The native handshake leaves the WebView for Chrome; success comes back as a
+  // deep link, so this only reports a failure to even start the flow.
+  const handleNativeGoogle = async () => {
+    if (socialLoading) return;
+    setSocialLoading(true);
+    const error = await startNativeGoogleSignIn();
+    if (error) {
+      setSocialLoading(false);
+      toast({
+        title: "Google sign-in unavailable",
+        description: sanitizeErrorMessage(error),
+        variant: "destructive",
+      });
+    }
+  };
 
   const handleGoogle = async () => {
     if (socialLoading) return;
@@ -424,6 +463,20 @@ export default function Auth() {
                   decision. Rendered only when the provider is configured. */}
               {providers.google && (
                 <div className="space-y-4 pt-4">
+                  {nativeApp && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-11 w-full gap-2.5 bg-secondary/40 text-sm font-medium"
+                      onClick={handleNativeGoogle}
+                      disabled={socialLoading || loading}
+                    >
+                      <GoogleMark />
+                      {socialLoading ? "Opening Google…" : "Continue with Google"}
+                    </Button>
+                  )}
+                  {!nativeApp && (
+                    <>
                   {/* Google renders this itself, inside an iframe served from
                       accounts.google.com, so the account chooser names clutchmarks.study.
                       The redirect flow it replaced named the project's supabase.co
@@ -454,6 +507,8 @@ export default function Auth() {
                     >
                       {socialLoading ? "Opening Google…" : "Google button not working? Try the basic sign-in page"}
                     </button>
+                  )}
+                    </>
                   )}
                   <div className="flex items-center gap-3" aria-hidden="true">
                     <span className="h-px flex-1 bg-border" />

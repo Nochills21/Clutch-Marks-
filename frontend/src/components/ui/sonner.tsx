@@ -8,7 +8,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      // Sonner only knows light/dark/system — vibrant is a dark theme.
+      theme={(theme === "vibrant" ? "dark" : theme) as ToasterProps["theme"]}
       className="toaster group"
       toastOptions={{
         classNames: {

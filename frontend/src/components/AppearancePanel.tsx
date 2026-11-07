@@ -9,9 +9,11 @@
 // Light/dark is deliberately not offered here: next-themes is configured with
 // `enableSystem={false}` and dark by default, and the header toggle already owns
 // it. Duplicating the control in two places is how the two get out of sync.
-import { Check, Palette } from "lucide-react";
+import { Check, Moon, Palette, Sparkles, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { MODES } from "@/lib/themeMode";
 import { useSkin } from "@/components/SkinProvider";
 import { SKINS, SKIN_INFO, type Skin } from "@/lib/skin";
 import { BrandBars } from "@/components/BrandBars";
@@ -96,8 +98,9 @@ function PreviewCard({
 
 export function AppearancePanel() {
   const { skin, setSkin } = useSkin();
-  const { resolvedTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const dark = resolvedTheme !== "light";
+  const mode = theme ?? resolvedTheme ?? "dark";
 
   return (
     <Card>
@@ -110,7 +113,29 @@ export function AppearancePanel() {
           this only changes the design.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-4">
+        <div>
+          <p className="mb-2 text-sm font-medium">Mode</p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Colour mode">
+            {MODES.map(({ id, label }) => {
+              const Icon = id === "light" ? Sun : id === "dark" ? Moon : Sparkles;
+              return (
+                <Button
+                  key={id}
+                  type="button"
+                  size="sm"
+                  role="radio"
+                  aria-checked={mode === id}
+                  variant={mode === id ? "default" : "outline"}
+                  onClick={() => setTheme(id)}
+                  className="gap-1.5"
+                >
+                  <Icon className="h-4 w-4" /> {label}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {SKINS.map((id) => (
             <PreviewCard
@@ -123,8 +148,8 @@ export function AppearancePanel() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground">
-          Saved on this device. Switch between light and dark with the button in the header; both
-          themes work with either design.
+          Saved on this device. Choose a mode here or cycle it with the header button; every
+          mode works with either design.
         </p>
       </CardContent>
     </Card>

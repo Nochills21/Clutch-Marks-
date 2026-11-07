@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
 import { describeConfigProblems, isConfigured } from "@/lib/env";
+import { installNativeAuthBridge } from "@/lib/nativeAuth";
 import "./index.css";
 
 /**
@@ -27,6 +28,14 @@ function ConfigError({ message }: { message: string }) {
 
 const container = document.getElementById("root")!;
 const root = createRoot(container);
+
+// The Android shell returns from Google through study.clutchmarks.app://auth-callback.
+// MainActivity calls window.__clutchmarksAuthRedirect (or leaves the URL on
+// __cmNativeAuthUrl for a cold start); publishing that hook here, before React
+// mounts, is what turns the deep link into an exchangeCodeForSession() call.
+// No-op on the web. The marker string is what mobile/scripts/check-native-auth-boot.cjs
+// looks for in the built entry chunk, so a bundle that loses this call cannot ship.
+installNativeAuthBridge("cm-native-auth-boot-v1");
 
 if (!isConfigured) {
   root.render(<ConfigError message={describeConfigProblems()} />);

@@ -1992,6 +1992,15 @@ export type Database = {
       }
     }
     Functions: {
+      // One live session per account (supabase/migrations/20261107100000_one_live_session.sql).
+      claim_live_session: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      my_session_state: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       // Self-service username change, under the signup rules
       // (supabase/migrations/20261022170000_self_service_username.sql).
       set_my_username: {
