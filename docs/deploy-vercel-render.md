@@ -1,5 +1,11 @@
 # Production deployment — Vercel (frontend) + Render (backend)
 
+> **DNS status correction (2026-11-07):** `clutchmarks.study` already delegates
+> to Cloudflare's nameservers and the apex/`www` are proxied to Vercel. The
+> nameserver-cutover section below is historical; the current Pages cutover and
+> rollback plan is [cloudflare-cutover.md](./cloudflare-cutover.md). No
+> nameserver move is required.
+
 Architecture of this app, and what each platform does:
 
 | Piece | Runs on | Notes |
