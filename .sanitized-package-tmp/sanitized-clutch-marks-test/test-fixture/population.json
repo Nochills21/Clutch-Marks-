@@ -1,0 +1,61 @@
+{
+  "password": "Test-only-Passw0rd!",
+  "accounts": [
+    {
+      "id": "9f9295de-8908-4028-8fb3-115ef679a0d0",
+      "email": "student00@igcse-platform.local",
+      "role": "admin",
+      "name": "Test Owner",
+      "approved": true
+    },
+    {
+      "id": "34a3fa33-e648-4b8b-8dea-baa4715335b0",
+      "email": "student01@igcse-platform.local",
+      "role": "teacher",
+      "name": "Test Teacher",
+      "approved": true
+    },
+    {
+      "id": "369ede0d-4f88-4f10-8f37-b45c4380ee01",
+      "email": "student02@igcse-platform.local",
+      "role": "teacher",
+      "name": "Test Teacher Two",
+      "approved": true
+    },
+    {
+      "id": "cca8b2c1-fffc-40b0-88b4-cdad55a25413",
+      "email": "student03@igcse-platform.local",
+      "role": "student",
+      "name": "Test Student One",
+      "approved": true
+    },
+    {
+      "id": "30ea91a8-8b5b-438f-8701-c8320328ac92",
+      "email": "student04@igcse-platform.local",
+      "role": "student",
+      "name": "Test Student Two",
+      "approved": true
+    },
+    {
+      "id": "66fa1f5a-a2b1-4c23-8cb1-4282e80a1b76",
+      "email": "student05@igcse-platform.local",
+      "role": "student",
+      "name": "Test Student Three",
+      "approved": true
+    },
+    {
+      "id": "f3665838-e9ff-4255-8e89-6cf6247955b1",
+      "email": "student06@igcse-platform.local",
+      "role": "parent",
+      "name": "Test Parent",
+      "approved": true
+    },
+    {
+      "id": "f739b3c1-df61-432c-8aee-86fd3fe68770",
+      "email": "student07@igcse-platform.local",
+      "role": "student",
+      "name": "Test Student Four",
+      "approved": true
+    }
+  ]
+}

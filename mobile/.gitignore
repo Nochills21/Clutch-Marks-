@@ -1,0 +1,27 @@
+# Capacitor package — kept separate from the root .gitignore so the Android
+# work never edits a file the rest of the repo's tooling also owns.
+node_modules/
+www/
+dist/
+artifacts/
+
+# Build toolchain installed by mobile/scripts (JDK 21 + Android SDK 36).
+.toolchain/
+
+# Android build output and machine-local paths.
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor.settings.gradle
+android/app/capacitor.build.gradle
+android/.idea/
+
+# Release signing material. Losing the keystore means Play cannot accept an
+# update under this package name; losing the password means losing the keystore.
+keystore/
+*.jks
+*.keystore

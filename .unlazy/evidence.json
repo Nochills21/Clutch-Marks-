@@ -1,0 +1,236 @@
+{
+  ".unlazy/selftest/good.gates.md#G1": {
+    "digest": "d084a1f5830c3aa0",
+    "at": "2026-11-07T08:05:15.972Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 23,
+    "ms": 187
+  },
+  ".unlazy/selftest/badexit.gates.md#G1": {
+    "digest": "591cf7b33dd7055d",
+    "at": "2026-11-07T08:05:16.700Z",
+    "ok": false,
+    "status": 3,
+    "matched": true,
+    "bytes": 23,
+    "ms": 225
+  },
+  ".unlazy/selftest/badmarker.gates.md#G1": {
+    "digest": "83da116cb427b3ad",
+    "at": "2026-11-07T08:05:17.348Z",
+    "ok": false,
+    "status": 0,
+    "matched": false,
+    "bytes": 16,
+    "ms": 189
+  },
+  "GATES.md#G1": {
+    "digest": "9cac0124e18e3aad",
+    "at": "2026-11-07T12:05:56.638Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 97,
+    "ms": 247
+  },
+  "GATES.md#G2": {
+    "digest": "f409003685f783a9",
+    "at": "2026-11-07T12:06:02.921Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 470,
+    "ms": 6274
+  },
+  "GATES.md#G3": {
+    "digest": "7581af4709d3e02e",
+    "at": "2026-11-07T12:08:02.100Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 35019,
+    "ms": 119174
+  },
+  "GATES.md#G4": {
+    "digest": "7e953340b2c9842a",
+    "at": "2026-11-07T12:08:15.430Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 412,
+    "ms": 13327
+  },
+  "GATES.md#G5": {
+    "digest": "d68dce6b14142610",
+    "at": "2026-11-07T10:56:12.379Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 896,
+    "ms": 3074
+  },
+  "GATES.md#G6": {
+    "digest": "474192752ab03d67",
+    "at": "2026-11-07T08:17:28.576Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 626,
+    "ms": 6301
+  },
+  "GATES.md#G7": {
+    "digest": "159bd6d1800b31a4",
+    "at": "2026-11-07T08:17:32.569Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 666,
+    "ms": 3991
+  },
+  "GATES.md#G8": {
+    "digest": "be1a3bf8ecd3e7f1",
+    "at": "2026-11-07T08:17:32.751Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 35,
+    "ms": 180
+  },
+  "GATES.md#G9": {
+    "digest": "a22a560a81f91127",
+    "at": "2026-11-07T08:18:09.774Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 34048,
+    "ms": 37020
+  },
+  "ANDROID-GATES.md#G1": {
+    "digest": "0025e0d9375d2c64",
+    "at": "2026-11-07T10:11:52.630Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 66,
+    "ms": 426
+  },
+  "ANDROID-GATES.md#G2": {
+    "digest": "9695a9d387e2d1ef",
+    "at": "2026-11-07T10:11:52.842Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 36,
+    "ms": 205
+  },
+  "ANDROID-GATES.md#G3": {
+    "digest": "892f14289d86da22",
+    "at": "2026-11-07T10:12:27.434Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 18,
+    "ms": 34589
+  },
+  "ANDROID-GATES.md#G4": {
+    "digest": "ebe7e32d048d64f7",
+    "at": "2026-11-07T10:13:36.955Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 13861,
+    "ms": 69518
+  },
+  "ANDROID-GATES.md#G5": {
+    "digest": "a9fd02a72cd2c8d0",
+    "at": "2026-11-07T10:13:37.318Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 106,
+    "ms": 361
+  },
+  "ANDROID-GATES.md#G6": {
+    "digest": "fe113c1cb0ded24d",
+    "at": "2026-11-07T10:13:37.544Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 87,
+    "ms": 224
+  },
+  "ANDROID-GATES.md#G7": {
+    "digest": "103e075d55fe3810",
+    "at": "2026-11-07T10:15:12.505Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 17421,
+    "ms": 94956
+  },
+  "GATES-explain-mark.md#EM1": {
+    "digest": "9867df8142fc3cb1",
+    "at": "2026-11-07T09:47:04.702Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 290,
+    "ms": 3384
+  },
+  "GATES-explain-mark.md#EM2": {
+    "digest": "f1db80150f44db3e",
+    "at": "2026-11-07T09:47:12.466Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 701,
+    "ms": 7754
+  },
+  "GATES-explain-mark.md#EM3": {
+    "digest": "0837b6257113d39b",
+    "at": "2026-11-07T09:47:48.023Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 18,
+    "ms": 35555
+  },
+  "GATES-explain-mark.md#EM4": {
+    "digest": "20118a9dfe077209",
+    "at": "2026-11-07T09:47:50.806Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 310,
+    "ms": 2781
+  },
+  "GATES-explain-mark.md#EM5": {
+    "digest": "142bd60d1c7fd0ca",
+    "at": "2026-11-07T09:47:51.010Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 20,
+    "ms": 202
+  },
+  "ANDROID-GATES.md#G9": {
+    "digest": "57691a64aef1863d",
+    "at": "2026-11-07T10:15:16.016Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 676,
+    "ms": 3508
+  },
+  "ANDROID-GATES.md#G10": {
+    "digest": "dc1d7e098107cfaa",
+    "at": "2026-11-07T10:15:16.369Z",
+    "ok": true,
+    "status": 0,
+    "matched": true,
+    "bytes": 83,
+    "ms": 351
+  }
+}
