@@ -1,0 +1,41 @@
+// OxfordAQA International A-Level Physics (9630) — AS, 4.1 Mechanics.
+// Topic 4.1.1 "Kinematics": 24 questions, 8 per tier across four statements.
+module.exports = {
+  subject: "physics-ial",
+  level: "AS",
+  topicSlug: "4-1-1",
+  title: "Kinematics — Topic Questions",
+  questions: [
+    // 4.1.1.1 Kinematics
+    { st: "4.1.1.1", d: "check", q: "Which quantity is defined as the rate of change of velocity?", o: ["Acceleration", "Speed", "Momentum", "Displacement"], c: 0, e: "Acceleration measures how quickly velocity changes, and it changes when the direction changes as well as the speed." },
+    { st: "4.1.1.1", d: "check", q: "On a velocity-time graph, what does the area between the line and the time axis represent?", o: ["Power","Displacement","Acceleration","Force"], c: 1, e: "Velocity multiplied by time gives displacement, so the area under the line is the displacement travelled." },
+    { st: "4.1.1.1", d: "drill", q: "A car accelerates from rest at 2 m/s squared for 5 s. What is its final speed?", o: ["7 m/s","25 m/s","10 m/s","2.5 m/s"], c: 2, e: "Using speed equals acceleration times time gives 2 multiplied by 5, which is 10 m/s." },
+    { st: "4.1.1.1", d: "drill", q: "A cyclist travels at a constant 4 m/s for 3 s. How far does she travel?", o: ["7 m","0.75 m","48 m","12 m"], c: 3, e: "At constant speed the distance is speed times time, so 4 multiplied by 3 gives 12 m." },
+    { st: "4.1.1.1", d: "exam", q: "A car slows from 20 m/s to 5 m/s in 3 s. What is its acceleration?", o: ["-5 m/s squared", "5 m/s squared", "-15 m/s squared", "-45 m/s squared"], c: 0, e: "The change in velocity is 5 minus 20, which is -15 m/s, and dividing by 3 s gives -5 m/s squared, so the car decelerates." },
+    { st: "4.1.1.1", d: "exam", q: "A ball is thrown upward at 8 m/s and decelerates at 2 m/s squared. How far does it travel in 3 s?", o: ["9 m","15 m","24 m","21 m"], c: 1, e: "Using s equals ut plus half a t squared gives 24 minus 9, which is 15 m." },
+
+    // 4.1.1.2 Ladder on a wall
+    { st: "4.1.1.2", d: "check", q: "A ladder rests in equilibrium against a smooth wall. What must be true of the forces on it?", o: ["The wall pushes the ladder along its surface","The weight acts at the top of the ladder","Both the resultant force and the resultant moment are zero","Only the resultant force is zero"], c: 2, e: "Equilibrium needs no net force and no net moment, which is why both conditions must be applied." },
+    { st: "4.1.1.2", d: "check", q: "Why does the reaction from a smooth wall on a ladder act horizontally?", o: ["Friction pushes the ladder upward","The ladder is effectively weightless","Gravity acts horizontally","A smooth surface can only push perpendicular to itself"], c: 3, e: "Without friction the contact force has no component along the wall, so it is normal to the wall surface." },
+    { st: "4.1.1.2", d: "drill", q: "A 5 m ladder leans with its foot 3 m from a smooth wall. How far up the wall does it reach?", o: ["4 m", "2 m", "3.5 m", "5.8 m"], c: 0, e: "The ladder is the hypotenuse, so the height is the square root of 25 minus 9, which is 4 m." },
+    { st: "4.1.1.2", d: "drill", q: "A 600 N ladder has its weight acting 1.5 m from the foot, and its top rests 4 m up a smooth wall. Taking moments about the foot, what is the wall's horizontal reaction?", o: ["1200 N","225 N","150 N","900 N"], c: 1, e: "The weight moment is 600 times 1.5, and dividing by the 4 m height gives 225 N." },
+    { st: "4.1.1.2", d: "exam", q: "For that ladder, what is the minimum coefficient of friction between the foot and the floor?", o: ["2.67","0.625","0.375","0.267"], c: 2, e: "The friction must equal the 225 N wall reaction while the normal force is 600 N, so the coefficient is 0.375." },
+    { st: "4.1.1.2", d: "exam", q: "A student climbs the ladder and stands partway up. Why do the wall reaction and the floor friction both increase?", o: ["The ladder becomes lighter as it is loaded","The wall becomes rougher under load","The centre of mass moves towards the wall","The extra weight acts further from the foot, so its moment about the foot is larger"], c: 3, e: "A larger moment about the foot needs a larger balancing moment from the wall, which the friction must then match." },
+
+    // 4.1.1.3 Falling objects
+    { st: "4.1.1.3", d: "check", q: "Ignoring air resistance, how do a heavy and a light object fall when released together?", o: ["They fall together with the same acceleration", "The heavier one accelerates faster", "The lighter one accelerates faster", "Both fall at constant speed"], c: 0, e: "In free fall the acceleration is g for every mass, because weight and inertia both scale with mass." },
+    { st: "4.1.1.3", d: "check", q: "What is true of an object moving at terminal velocity?", o: ["It is still accelerating at g","The drag equals its weight, so the resultant force is zero","The drag is greater than its weight","Its weight has become zero"], c: 1, e: "Once drag grows to match the weight the resultant force is zero, so the velocity stops changing." },
+    { st: "4.1.1.3", d: "drill", q: "A stone is dropped from rest from 20 m. Taking g as 9.8, how long does it take to land?", o: ["About 1.4 s","About 9.8 s","About 2.0 s","About 4.0 s"], c: 2, e: "Rearranging s equals half g t squared gives a time of about 2.02 s." },
+    { st: "4.1.1.3", d: "drill", q: "After falling freely from rest for 2 s, how fast is an object moving, taking g as 9.8?", o: ["9.8 m/s","4.9 m/s","39.2 m/s","19.6 m/s"], c: 3, e: "Speed equals g times time, so 9.8 multiplied by 2 gives 19.6 m/s." },
+    { st: "4.1.1.3", d: "exam", q: "A ball is dropped from 45 m and g is taken as 10. What are its time of fall and landing speed?", o: ["3 s and 30 m/s", "4.5 s and 45 m/s", "2 s and 20 m/s", "3 s and 45 m/s"], c: 0, e: "The time is the square root of 9, so 3 s, and the speed is 10 times 3, which is 30 m/s." },
+    { st: "4.1.1.3", d: "exam", q: "Why does a falling feather reach terminal velocity long before a stone does?", o: ["It accelerates faster than g","Its weight is small compared with the drag it experiences","Its weight is larger than the stone's","Air resistance does not act on the stone"], c: 1, e: "Drag depends on shape and speed rather than mass, so a light object reaches the balance point at a much lower speed." },
+
+    // 4.1.1.4 Newton's laws of motion
+    { st: "4.1.1.4", d: "check", q: "What does Newton's first law state?", o: ["Force equals mass times acceleration","Momentum is always conserved","A body stays at rest or moves at constant velocity unless a resultant force acts","Every force has an equal and opposite pair"], c: 2, e: "The first law defines inertia: without a resultant force the velocity cannot change." },
+    { st: "4.1.1.4", d: "check", q: "Which equation expresses Newton's second law for a body of constant mass?", o: ["Force equals mass times velocity","Force equals mass divided by acceleration","Force equals work divided by time","Resultant force equals mass times acceleration"], c: 3, e: "The resultant force sets the acceleration, in the same direction, in proportion to the mass." },
+    { st: "4.1.1.4", d: "drill", q: "What acceleration does a 10 N resultant force give a 2 kg mass?", o: ["5 m/s squared", "20 m/s squared", "0.2 m/s squared", "2 m/s squared"], c: 0, e: "Dividing the force by the mass gives 5 m/s squared." },
+    { st: "4.1.1.4", d: "drill", q: "What is the weight of a 5 kg mass, taking g as 9.8?", o: ["0.51 N","49 N","5 N","1.96 N"], c: 1, e: "Weight is mass times g, so 5 multiplied by 9.8 gives 49 N." },
+    { st: "4.1.1.4", d: "exam", q: "A 1500 kg car accelerates from rest to 20 m/s in 8 s. What average resultant force acts on it?", o: ["1500 N","187 N","3750 N","3000 N"], c: 2, e: "The acceleration is 2.5 m/s squared, and multiplying by 1500 kg gives 3750 N." },
+    { st: "4.1.1.4", d: "exam", q: "A rocket pushes hot gas backwards. Which statement describes the Newton's third law pair to that force?", o: ["The rocket's weight pushes the gas down","The gas pulls the rocket backwards","The rocket's thrust is larger than the force on the gas","The gas pushes the rocket forwards with an equal force"], c: 3, e: "The pair acts on two different bodies, with equal magnitude and opposite direction, which is what propels the rocket." },
+  ],
+};

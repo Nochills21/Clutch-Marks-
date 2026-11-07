@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "capacitor-app-creation": {
+      "source": "capawesome-team/skills",
+      "sourceType": "github",
+      "skillPath": "skills/capacitor-app-creation/SKILL.md",
+      "computedHash": "ff781cfc6b3547f63f86268419e9be2b30885acf824c67de140be119d87d0a3c"
+    },
+    "webapp-to-capacitor": {
+      "source": "cap-go/capgo-skills",
+      "sourceType": "github",
+      "skillPath": "skills/webapp-to-capacitor/SKILL.md",
+      "computedHash": "47ae1b2ec003c729785537d9ebee2a35ab193855271200a08c9cf00a16024fa2"
+    }
+  }
+}

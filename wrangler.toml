@@ -1,0 +1,8 @@
+name = "clutchmarks"
+compatibility_date = "2026-11-07"
+pages_build_output_dir = "./dist"
+
+# Cloudflare Pages target only. The Vercel build still uses `npm run build`;
+# Cloudflare must use `npm run build:cloudflare`, which emits dist/_worker.js
+# (advanced mode), dist/404.html and dist/_redirects after the Vite build.
+# See docs/cloudflare-pages.md.

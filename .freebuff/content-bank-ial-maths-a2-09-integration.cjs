@@ -1,0 +1,46 @@
+// OxfordAQA International A-Level Mathematics (9660) — A2, P2 Pure Maths.
+// Topic 3.3.9 "Integration and Differential Equations": 24 questions, 8 per tier,
+// four per statement.
+module.exports = {
+  subject: "mathematics-ial",
+  level: "A2",
+  topicSlug: "3-3-9",
+  title: "Integration and Differential Equations — Topic Questions",
+  questions: [
+    // 3.3.9.1 Integration of trigonometric, exponential and logarithmic functions
+    { st: "3.3.9.1", d: "check", q: "What is the integral of e to the power 2x with respect to x?", o: ["Half of e to the power 2x plus a constant", "2 e to the power 2x plus a constant", "e to the power 2x plus a constant", "2x e to the power 2x plus a constant"], c: 0, e: "Dividing by the inner coefficient of 2 reverses the chain rule that differentiation applied." },
+    { st: "3.3.9.1", d: "check", q: "What is the integral of 1/x with respect to x?", o: ["e to the x plus a constant","ln x plus a constant","x ln x plus a constant","minus 1 over x squared plus a constant"], c: 1, e: "The natural logarithm is the antiderivative of the reciprocal, valid for positive x." },
+    { st: "3.3.9.1", d: "drill", q: "What is the integral of cos 2x with respect to x?", o: ["Minus half of sin 2x plus a constant","2 sin 2x plus a constant","Half of sin 2x plus a constant","sin 2x plus a constant"], c: 2, e: "Integrating cosine gives sine, and the inner coefficient of 2 divides the result." },
+    { st: "3.3.9.1", d: "exam", q: "What is the integral of e to the power x plus 1/x with respect to x?", o: ["e to the x plus 1 over x squared plus a constant","x e to the x plus ln x plus a constant","e to the x minus ln x plus a constant","e to the x plus ln x plus a constant"], c: 3, e: "Each term is integrated separately, giving the exponential and the logarithm together." },
+
+    // 3.3.9.2 Integration by substitution
+    { st: "3.3.9.2", d: "check", q: "When substituting u = g(x) into an integral, what does dx become?", o: ["du divided by g'(x)", "du times g'(x)", "du alone", "g'(x) du"], c: 0, e: "Differentiating the substitution gives du equal to g'(x) dx, so dx must be replaced by du over that derivative." },
+    { st: "3.3.9.2", d: "drill", q: "Using u = x squared + 1, what is the integral of 2x(x squared + 1) cubed with respect to x?", o: ["(x squared + 1) to the power 3 divided by 3 plus a constant","(x squared + 1) to the power 4 divided by 4 plus a constant","(x squared + 1) to the power 4 plus a constant","2(x squared + 1) to the power 4 plus a constant"], c: 1, e: "The substitution makes the integrand u cubed du, and integrating gives u to the fourth over 4." },
+    { st: "3.3.9.2", d: "drill", q: "Using u = 3x + 1, what is the integral of (3x + 1) to the power 5 with respect to x?", o: ["3(3x + 1) to the power 6 plus a constant","(3x + 1) to the power 4 divided by 4 plus a constant","(3x + 1) to the power 6 divided by 18 plus a constant","(3x + 1) to the power 6 divided by 6 plus a constant"], c: 2, e: "The extra factor of one third from dx appears in the denominator alongside the 6." },
+    { st: "3.3.9.2", d: "exam", q: "What is the integral of x e to the power x squared with respect to x?", o: ["e to the power x squared plus a constant","2 e to the power x squared plus a constant","x e to the power x squared plus a constant","Half of e to the power x squared plus a constant"], c: 3, e: "Substituting u for x squared turns the integrand into half of e to the u du." },
+
+    // 3.3.9.3 Integration by parts
+    { st: "3.3.9.3", d: "check", q: "Which formula expresses integration by parts?", o: ["The integral of u dv equals uv minus the integral of v du", "The integral of u dv equals uv plus the integral of v du", "The integral of u dv equals u times v", "The integral of u dv equals du times dv"], c: 0, e: "It is the product rule rearranged, moving one of the two integrals to the other side." },
+    { st: "3.3.9.3", d: "drill", q: "What is the integral of x e to the power x with respect to x?", o: ["Half of x squared e to the power x plus a constant","(x - 1) e to the power x plus a constant","(x + 1) e to the power x plus a constant","x e to the power x plus a constant"], c: 1, e: "Taking u as x and dv as the exponential gives x e to the x minus e to the x, which factorises." },
+    { st: "3.3.9.3", d: "exam", q: "What is the integral of x ln x with respect to x?", o: ["x squared ln x minus x squared plus a constant","Half of x squared ln x minus x squared over 2 plus a constant","Half of x squared ln x minus x squared over 4 plus a constant","Half of x squared ln x plus a constant"], c: 2, e: "Taking u as ln x leaves v equal to x squared over 2, and the remaining integral is x over 2." },
+    { st: "3.3.9.3", d: "exam", q: "What is the integral of ln x with respect to x?", o: ["x ln x plus a constant","ln x squared plus a constant","x ln x minus x squared plus a constant","x ln x minus x plus a constant"], c: 3, e: "Writing the integrand as 1 times ln x and applying parts gives x ln x minus the integral of 1." },
+
+    // 3.3.9.4 Integration using partial fractions
+    { st: "3.3.9.4", d: "check", q: "What is the first step when integrating a rational function with distinct linear factors?", o: ["Split it into partial fractions", "Differentiate the denominator", "Complete the square", "Multiply the numerator by the denominator"], c: 0, e: "Each partial fraction then integrates to a logarithm, which the original fraction does not do directly." },
+    { st: "3.3.9.4", d: "drill", q: "What is the integral of 1 over ((x + 1)(x + 2)) with respect to x?", o: ["ln of the product plus a constant","ln(x + 1) minus ln(x + 2) plus a constant","ln(x + 1) plus ln(x + 2) plus a constant","1 over (x + 1)(x + 2) plus a constant"], c: 1, e: "The split is 1 over x plus 1 minus 1 over x plus 2, and each part integrates to a logarithm." },
+    { st: "3.3.9.4", d: "exam", q: "What is the integral of (5x + 1)/((x - 1)(x + 2)) with respect to x?", o: ["5 ln(x - 1) plus ln(x + 2) plus a constant","ln((x - 1)(x + 2)) plus a constant","2 ln(x - 1) plus 3 ln(x + 2) plus a constant","3 ln(x - 1) plus 2 ln(x + 2) plus a constant"], c: 2, e: "The decomposition has coefficients 2 and 3, and each becomes the multiplier of its logarithm." },
+    { st: "3.3.9.4", d: "exam", q: "What is the integral of 1 over (x squared - 1) with respect to x?", o: ["ln(x squared - 1) plus a constant","Half of ln((x + 1)/(x - 1)) plus a constant","arctan x plus a constant","Half of ln((x - 1)/(x + 1)) plus a constant"], c: 3, e: "Splitting into the two linear factors and combining the logarithms gives this compact form." },
+
+    // 3.3.9.5 Separable differential equations
+    { st: "3.3.9.5", d: "check", q: "How is a separable differential equation solved?", o: ["Collect the y terms with dy and the x terms with dx, then integrate both sides", "Differentiate both sides", "Multiply both sides by the derivative", "Substitute y equal to x"], c: 0, e: "Separation puts each variable on its own side so that both sides can be integrated independently." },
+    { st: "3.3.9.5", d: "check", q: "What fixes the constant of integration in a differential equation?", o: ["The value of the derivative at zero","An initial condition","The order of the equation","The units of the variables"], c: 1, e: "A particular solution needs one known pair of values, which determines the arbitrary constant." },
+    { st: "3.3.9.5", d: "drill", q: "Solve dy/dx = 2xy given that y = 1 when x = 0.", o: ["y = x squared plus 1","y = 2 e to the power x","y = e to the power x squared","y = e to the power 2x"], c: 2, e: "Separating gives the integral of 1/y equal to x squared, and the initial condition fixes the constant at zero." },
+    { st: "3.3.9.5", d: "exam", q: "Solve dy/dx = y/x given that y = 2 when x = 1.", o: ["y = x squared","y = 2x squared","y = x + 1","y = 2x"], c: 3, e: "Separating and integrating gives ln y equal to ln x plus a constant, and the initial condition makes the constant ln 2." },
+
+    // 3.3.9.6 Volumes of revolution
+    { st: "3.3.9.6", d: "check", q: "Which integral gives the volume of revolution of y = f(x) about the x-axis?", o: ["Pi times the integral of y squared dx", "The integral of y dx", "Pi times the integral of y dx", "Two pi times the integral of y dx"], c: 0, e: "Rotating a strip produces a disc of radius y, so the cross-sectional area is pi y squared." },
+    { st: "3.3.9.6", d: "drill", q: "What is the volume when y = x is rotated about the x-axis from x = 0 to x = 2?", o: ["8 pi","8 pi over 3","4 pi","2 pi"], c: 1, e: "The integral of x squared is x cubed over 3, and with the limits and the factor of pi that gives eight pi over three." },
+    { st: "3.3.9.6", d: "drill", q: "What is the volume when y = root x is rotated about the x-axis from x = 0 to x = 4?", o: ["16 pi","2 pi","8 pi","4 pi"], c: 2, e: "Squaring the square root leaves x, whose integral to 4 is 8, and the factor of pi completes it." },
+    { st: "3.3.9.6", d: "exam", q: "What is the volume when y = 1/x is rotated about the x-axis from x = 1 to x = 2?", o: ["Pi","2 pi","Pi over 4","Pi over 2"], c: 3, e: "The integral of x to the minus 2 is minus 1 over x, and evaluating between the limits gives one half." },
+  ],
+};
