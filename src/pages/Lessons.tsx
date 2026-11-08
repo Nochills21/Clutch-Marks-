@@ -10,7 +10,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Circle, BookOpen, ChevronRight, Download, FileText, Loader2, ClipboardList, Layers, Lock } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { exportLessonToPdf } from "@/lib/pdfExport";
 import { SEOHead } from "@/components/SEOHead";
 import { openSignedFile } from "@/lib/contentFiles";
 import { topicNotesPath, topicQuizPath, topicSlugOf } from "@/lib/topicUrls";
@@ -58,6 +57,7 @@ export default function Lessons() {
   // a blocked canvas) — awaited in a try/catch rather than fired into the void.
   const saveLessonPdf = async (lesson: Tables<"lessons">) => {
     try {
+      const { exportLessonToPdf } = await import("@/lib/pdfExport");
       await exportLessonToPdf(lesson, { owner: user?.email ?? user?.id ?? null });
       toast({ title: "Saved", description: "Your PDF is downloading." });
     } catch (e) {

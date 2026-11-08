@@ -38,7 +38,6 @@ import {
   type CorrectedPaper,
   type PaperRef,
 } from "@/lib/ai";
-import { exportMarkedPaperToPdf } from "@/lib/pdfExport";
 import { SITE } from "@/lib/site";
 import { supportMailto } from "@/lib/support";
 import DOMPurify from "dompurify";
@@ -379,6 +378,7 @@ export function SolvedPaperMarker({
     if (!result) return;
     setDownloading(true);
     try {
+      const { exportMarkedPaperToPdf } = await import("@/lib/pdfExport");
       await exportMarkedPaperToPdf(result, {
         title: title || "Marked past paper",
         studentName: (user?.user_metadata?.full_name as string | undefined) ?? null,

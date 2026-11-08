@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Layers, RotateCcw, ArrowLeft, CheckCircle2, Clock, Download, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { exportFlashcardsToPdf } from "@/lib/pdfExport";
 import { SEOHead } from "@/components/SEOHead";
 import { ManuscriptFlashcard, ManuscriptHead } from "@/components/StudyManuscript";
 import { usePlanAccess, FREE_PREVIEW_LIMIT, PreviewLimit } from "@/components/PreviewLimit";
@@ -409,6 +408,7 @@ export default function Flashcards() {
                         return;
                       }
                       try {
+                        const { exportFlashcardsToPdf } = await import("@/lib/pdfExport");
                         // Branded, watermarked export: the set title, every card,
                         // and the signed-in account burned into the frame.
                         await exportFlashcardsToPdf(s.title, cards, {

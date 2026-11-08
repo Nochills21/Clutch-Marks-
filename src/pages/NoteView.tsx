@@ -17,7 +17,6 @@ import { StudyLoadError } from "@/components/StudyLoadError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
 import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/lib/auth";
-import { exportLessonToPdf } from "@/lib/pdfExport";
 import { LEVEL_LABELS } from "@/lib/subjects";
 import { materialContentToHtml } from "@/lib/objectiveTeach";
 import { applyMathHtml } from "@/lib/mathText";
@@ -218,6 +217,7 @@ export default function NoteView() {
   // every page, so a downloaded copy always names who took it.
   const saveNotePdf = async () => {
     try {
+      const { exportLessonToPdf } = await import("@/lib/pdfExport");
       await exportLessonToPdf(
         {
           title: material.title,

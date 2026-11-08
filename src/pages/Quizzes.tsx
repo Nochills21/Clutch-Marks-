@@ -33,7 +33,7 @@ import { useMySubjects } from "@/hooks/useMySubjects";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SubjectGate } from "@/components/SubjectGate";
 import { QuizFinder } from "@/components/QuizFinder";
-import { exportQuizResultToPdf, gradeBand } from "@/lib/pdfExport";
+import { gradeBand } from "@/lib/gradeBand";
 import { formatSeconds, pacingSummary, toTimingRows, type PacingSummary, type QuestionTiming } from "@/lib/pacing";
 
 function LocalLabel({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -436,6 +436,7 @@ export default function Quizzes() {
     if (!activeQuiz) return;
     setExporting(true);
     try {
+      const { exportQuizResultToPdf } = await import("@/lib/pdfExport");
       await exportQuizResultToPdf({
         quizTitle: activeQuiz.title ?? "Quiz result",
         topicName: activeQuiz.topics?.name ?? null,

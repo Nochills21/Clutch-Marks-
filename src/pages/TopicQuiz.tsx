@@ -37,7 +37,7 @@ import { useMySubjects } from "@/hooks/useMySubjects";
 import { SubjectGate } from "@/components/SubjectGate";
 import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSubjects";
 import { StudyLoadError } from "@/components/StudyLoadError";
-import { exportQuizResultToPdf, gradeBand } from "@/lib/pdfExport";
+import { gradeBand } from "@/lib/gradeBand";
 import { ProvenanceBadges, QuestionSolution } from "@/components/QuestionSolution";
 import { boardLabel, isCurrentSyllabus, syllabusFilterCount } from "@/lib/questionProvenance";
 
@@ -381,6 +381,7 @@ export default function TopicQuiz() {
   const downloadResult = async () => {
     setExporting(true);
     try {
+      const { exportQuizResultToPdf } = await import("@/lib/pdfExport");
       await exportQuizResultToPdf({
         quizTitle: `${topicLabel} — topic questions`,
         topicName: topicLabel,
