@@ -23,7 +23,7 @@ const auth = read("src/pages/Auth.tsx");
 const dataRights = read("src/pages/DataRights.tsx");
 const appRoutes = read("src/App.tsx");
 const seoRoutes = read("frontend/src/lib/seoRoutes.ts");
-const consentMigration = read("supabase/migrations/20261008120000_pdpl_consent_export_and_requests.sql");
+const consentMigration = read("supabase/migrations/20261008120001_pdpl_consent_export_and_requests.sql");
 const retentionMigration = read("supabase/migrations/20261008130000_pdpl_retention_purge.sql");
 
 describe("the privacy notice says what the PDPL requires it to say", () => {

@@ -338,7 +338,7 @@ and the pipeline is specified to keep it that way.
 | A backtick in lesson text broke the seeder's parse — everything after it was lost | §3.2 rule 1; `.freebuff/fix-backticks*.cjs` |
 | Legacy seeds used a **1-based** `correct_option`, so every answer key was wrong | §4; [20261009120000](../supabase/migrations/20261009120000_repair_transformations_vector_questions.sql) |
 | Two-line bracket vector art collapsed on copy, leaving two identical options | §3.2 rule 3 |
-| U+FFFD from a bad encoding round-trip ("nul" → "null") | §3.2 rule 4; [20261008130000](../supabase/migrations/20261008130000_repair_fffd_encoding.sql) |
+| U+FFFD from a bad encoding round-trip ("nul" → "null") | §3.2 rule 4; [20261008130001](../supabase/migrations/20261008130001_repair_fffd_encoding.sql) |
 | `'note'` vs `'notes'` `material_type` aliases | §4 — the same aliasing risk applies to `exam-technique` |
 | An objective with no tagged questions is **never masterable**, and the state looked plausible | `objective_no_questions` in the gate (§7) |
 | `grade_quiz()` wrote only `quiz_attempts`, so answering a checkpoint quiz moved nothing | The `practice_attempts` write added in [20261009200000](../supabase/migrations/20261009200000_objective_mastery_loop.sql) |
