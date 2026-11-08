@@ -185,3 +185,8 @@ test-fixture/*.sql
 # Sanitized build output and the hand-off archive for security testers
 dist-sanitized/
 sanitized-site.zip
+
+# Imported agent-conversation exports. Two of these JSON files were swept into
+# history quoting live service keys; the directory was removed from every ref
+# on 2026-11-08. Whole directory: exports are dropped here wholesale.
+.cloud-attachments/
