@@ -17,6 +17,11 @@ ALTER TABLE public.email_suppressions ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.email_suppressions FROM anon, authenticated;
 
 -- Admin read access for the audit trail (matches admin users' JWT claims).
+-- This migration was applied directly to the live database before it was
+-- recorded in migration history. A branch reset replays every file, so drop the
+-- policy first rather than failing on the already-existing object.
+DROP POLICY IF EXISTS "admins_view_suppressions" ON public.email_suppressions;
+
 CREATE POLICY "admins_view_suppressions"
 ON public.email_suppressions FOR SELECT
 TO authenticated
