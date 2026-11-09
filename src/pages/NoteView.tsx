@@ -17,16 +17,16 @@ import { StudyLoadError } from "@/components/StudyLoadError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
 import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/lib/auth";
-import { exportLessonToPdf } from "@/lib/pdfExport";
 import { LEVEL_LABELS } from "@/lib/subjects";
 import { materialContentToHtml } from "@/lib/objectiveTeach";
 import { applyMathHtml } from "@/lib/mathText";
 import { topicNotesPath, topicSlugOf } from "@/lib/topicUrls";
 import { fetchOpenableNoteIdsForLevel, isLockedNote } from "@/lib/noteAccess";
 import { fetchNoteBodies } from "@/lib/contentBodies";
+import { nextNote, orderLevelNotes, type LevelNote } from "@/lib/noteNavigation";
 import { usePlanAccess } from "@/hooks/useSubscription";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
-import { ArrowLeft, BookOpen, Download, Lock, Sparkles, Timer } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, Download, Lock, Sparkles, Timer } from "lucide-react";
 
 interface MaterialPage {
   id: string;
@@ -72,6 +72,14 @@ export default function NoteView() {
   // `openableNotes === null` means both "not asked" and "nothing is locked", so
   // the page needs its own flag to know the lock decision has landed.
   const [lockResolved, setLockResolved] = useState(false);
+  // Every note in this subject level, in reading order: topic order first, then
+  // the order the topic page lists a topic's notes in. Half the topics hold a
+  // single material, so the reader continues into the next topic instead of
+  // dead-ending on the first "Next note".
+  const [levelNotes, setLevelNotes] = useState<LevelNote[]>([]);
+  // Per-account "Review later" flag, stored on this note's material_progress row.
+  const [reviewLater, setReviewLater] = useState(false);
+  const [reviewSaving, setReviewSaving] = useState(false);
 
   useEffect(() => {
     if (!materialId) return;
@@ -116,6 +124,43 @@ export default function NoteView() {
     });
     return () => { cancelled = true; };
   }, [hasPaid, teacherUnlocksLevel, material?.id, material?.topics?.subject_levels?.id]);
+
+  // The same note order the topic page shows (newest first, id tie-break), plus
+  // the topic's own sort_order so `orderLevelNotes` can group across topics.
+  const levelId = material?.topics?.subject_levels?.id ?? null;
+  useEffect(() => {
+    if (!levelId) { setLevelNotes([]); return; }
+    let cancelled = false;
+    supabase
+      .from("study_materials")
+      .select("id, title, topic_id, topics!inner(subject_level_id, sort_order)")
+      .eq("topics.subject_level_id", levelId)
+      .order("created_at", { ascending: false })
+      // Notes seeded in one statement share a timestamp; the id tie-break is
+      // what makes "next" stable (and it is the same tie-break noteAccess uses).
+      .order("id", { ascending: true })
+      .then(({ data }) => {
+        if (!cancelled) setLevelNotes((data ?? []) as unknown as LevelNote[]);
+      });
+    return () => { cancelled = true; };
+  }, [levelId]);
+
+  // The flag lives on the student's own material_progress row, so it follows the
+  // account and survives a reload on any device.
+  useEffect(() => {
+    if (!user || !materialId) { setReviewLater(false); return; }
+    let cancelled = false;
+    supabase
+      .from("material_progress")
+      .select("review_later")
+      .eq("user_id", user.id)
+      .eq("material_id", materialId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!cancelled) setReviewLater(Boolean(data?.review_later));
+      });
+    return () => { cancelled = true; };
+  }, [user, materialId]);
 
   const unavailableCard = (
     <div className="space-y-4">
@@ -213,11 +258,31 @@ export default function NoteView() {
   const cram = buildCramSheet(material.content ?? "");
   const cramHtml = cram ? applyMathHtml(DOMPurify.sanitize(cram.html)) : "";
   const cramMode = searchParams.get("mode") === "cram" && Boolean(cram);
+  const next = material ? nextNote(orderLevelNotes(levelNotes), material.id) : null;
 
   // Same branded PDF as a lesson: the export stamps the account watermark on
   // every page, so a downloaded copy always names who took it.
+  const toggleReviewLater = async () => {
+    if (!user || !material) return;
+    const nextValue = !reviewLater;
+    setReviewLater(nextValue);
+    setReviewSaving(true);
+    const { error } = await supabase.from("material_progress").upsert(
+      { user_id: user.id, material_id: material.id, review_later: nextValue },
+      { onConflict: "user_id,material_id" },
+    );
+    setReviewSaving(false);
+    if (error) {
+      setReviewLater(!nextValue);
+      toast({ title: "Could not save", description: "Please try again.", variant: "destructive" });
+      return;
+    }
+    toast({ title: nextValue ? "Saved for review later" : "Removed from review later" });
+  };
+
   const saveNotePdf = async () => {
     try {
+      const { exportLessonToPdf } = await import("@/lib/pdfExport");
       await exportLessonToPdf(
         {
           title: material.title,
@@ -317,6 +382,43 @@ export default function NoteView() {
       ) : (
         <ManuscriptSection eyebrow="Notes">
           <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
+          <div className="mt-8 flex flex-col gap-3 border-t border-border/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted-foreground">
+              {next ? (
+                <>Next: <span className="font-medium text-foreground">{next.title}</span></>
+              ) : (
+                "That is the last note in this subject."
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              {user ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-2"
+                  aria-pressed={reviewLater}
+                  disabled={reviewSaving}
+                  onClick={toggleReviewLater}
+                >
+                  <Bookmark className={`h-4 w-4 ${reviewLater ? "fill-current" : ""}`} />
+                  {reviewLater ? "Review later · saved" : "Review later"}
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm" className="gap-2" asChild>
+                  <Link to="/auth"><Bookmark className="h-4 w-4" /> Sign in to save for review</Link>
+                </Button>
+              )}
+              {next ? (
+                <Button size="sm" className="gap-2" asChild>
+                  <Link to={`/notes/${next.id}`} title={next.title}>Next note <ArrowRight className="h-4 w-4" /></Link>
+                </Button>
+              ) : topicHref ? (
+                <Button size="sm" variant="outline" className="gap-2" asChild>
+                  <Link to={topicHref}>Back to this topic</Link>
+                </Button>
+              ) : null}
+            </div>
+          </div>
         </ManuscriptSection>
       )}
     </div>
