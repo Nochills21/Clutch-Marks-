@@ -20,7 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { sanitizeErrorMessage } from "@/lib/net";
 import {
-  Archive, BarChart3, BookOpen, Brain, FileText, GraduationCap, Layers,
+  Archive, BarChart3, BookOpen, Brain, FileText, Layers,
   LayoutDashboard, Library, Loader2, Play, RotateCcw, Search,
   Settings as SettingsIcon, Target, type LucideIcon,
 } from "lucide-react";
@@ -102,8 +102,7 @@ const PAGE_ROUTES: PageRoute[] = [
   { label: "Quizzes", path: "/quizzes", keywords: "quiz test questions", icon: Brain },
   { label: "Practice", path: "/practice", keywords: "practice drill bank questions", icon: Target },
   { label: "Past papers", path: "/past-papers", keywords: "archive papers mark schemes", icon: Archive },
-  { label: "Mastery", path: "/mastery", keywords: "objectives reviews strengths", icon: GraduationCap, requiresAccount: true },
-  { label: "Progress", path: "/progress", keywords: "stats results", icon: BarChart3, requiresAccount: true },
+  { label: "Progress", path: "/progress", keywords: "stats results mastery objectives reviews strengths", icon: BarChart3, requiresAccount: true },
   { label: "Settings", path: "/settings", keywords: "account two factor username password", icon: SettingsIcon, requiresAccount: true },
 ];
 

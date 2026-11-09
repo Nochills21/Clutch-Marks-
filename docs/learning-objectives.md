@@ -170,7 +170,8 @@ stop seeing it.
 
 ### The surface
 
-`/mastery` ([src/pages/Mastery.tsx](../src/pages/Mastery.tsx), private/noindex,
+`/progress?tab=mastery`
+([frontend/src/components/MasteryPanel.tsx](../frontend/src/components/MasteryPanel.tsx), private/noindex,
 labelled and ordered by [frontend/src/lib/objectiveMastery.ts](../frontend/src/lib/objectiveMastery.ts)):
 the next-action card, what is due to resurface, and every objective grouped by
 topic with its state, its count and its due date. Running a check answers through

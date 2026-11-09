@@ -45,6 +45,7 @@ const REDIRECTS = [
   { source: "/review", destination: "/practice", permanent: true },
   { source: "/smart-revision", destination: "/practice", permanent: true },
   { source: "/subject-progress", destination: "/progress", permanent: true },
+  { source: "/mastery", destination: "/progress?tab=mastery", permanent: true },
   { source: "/admin/users", destination: "/admin/accounts", permanent: true },
   { source: "/admin/students", destination: "/admin/accounts", permanent: true },
   { source: "/admin/admins", destination: "/admin/accounts", permanent: true },
@@ -246,7 +247,12 @@ export default {
     const redirect = redirectFor(pathname);
     if (redirect) {
       const target = new URL(url);
-      target.pathname = redirect.destination;
+      // A destination may carry a query (`/progress?tab=mastery`). Setting
+      // `pathname` to the whole string would percent-encode the `?`, so split
+      // it; a destination without one keeps the request's own query string.
+      const [destinationPath, destinationQuery] = redirect.destination.split("?");
+      target.pathname = destinationPath;
+      if (destinationQuery !== undefined) target.search = `?${destinationQuery}`;
       return withHeaders(
         new Response(null, {
           status: redirect.permanent ? 301 : 302,
