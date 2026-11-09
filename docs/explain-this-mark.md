@@ -65,16 +65,15 @@ node .freebuff/apply-sql-file.cjs supabase/migrations/20261107140000_ai_explain_
 node .freebuff/probe-ai-explain.cjs
 ```
 
-## Handoff: regenerate `base.sql`
+## `base.sql`
 
-This change added the CHECK value and the index live, but **`supabase/base.sql`
-was not regenerated** because another task held uncommitted edits to it. Once
-both migrations have landed, run:
+Regenerated and smoke-tested on 2026-11-08. The snapshot now carries
+`ai_audit_log_action_check` **with** `mark_explanation` (and the index the
+migration added), so a restore no longer recreates the CHECK without the value
+— which would have made every explanation fail its audit insert. It also picked
+up `profiles.theme` / `profiles.skin` from `20261107130000`. To repeat after a
+schema change:
 
 ```
 "$BUN" .freebuff/golden-dump.cjs && node .freebuff/smoke-base.cjs
 ```
-
-Until then, a restore from the snapshot would recreate
-`ai_audit_log_action_check` **without** `mark_explanation`, and every
-explanation would fail its audit insert.

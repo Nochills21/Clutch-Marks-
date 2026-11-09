@@ -1,9 +1,8 @@
-// Maintenance mode switch — site is DOWN right now.
+// Maintenance mode switch — the release build is UP.
 //
-// Clutch Marks is under maintenance while the backend is being fixed and the
-// experience improved. While MAINTENANCE_MODE is true, App renders ONLY the
-// maintenance page: the router tree, AuthProvider (session restore), and every
-// Supabase query are skipped entirely. Nothing else mounts, so no route "works".
+// While MAINTENANCE_MODE is true, App renders ONLY the maintenance page: the
+// router tree, AuthProvider (session restore), and every Supabase query are
+// skipped entirely. Nothing else mounts, so no route "works".
 //
 // To bring the site back up: set MAINTENANCE_MODE to false and redeploy. That is
 // the only switch; there is deliberately no query-string/URL bypass, because an
@@ -14,8 +13,8 @@
 // real app, so the maintenance changes themselves can be verified without
 // flipping the constant back and forth.
 
-/** Master switch. `true` = site shows the maintenance page only. */
-export const MAINTENANCE_MODE = true;
+/** Master switch. `false` = the app runs; `true` = maintenance page only. */
+export const MAINTENANCE_MODE = false;
 
 const BYPASS_PARAM = "maintenance";
 

@@ -5,7 +5,12 @@ import App from "./App.tsx";
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
 import { describeConfigProblems, isConfigured } from "@/lib/env";
 import { installNativeAuthBridge } from "@/lib/nativeAuth";
+import * as nativeAuthBoot from "@/lib/nativeAuthBoot.json";
 import "./index.css";
+// The accent palettes must come after index.css: the built stylesheet flattens
+// Tailwind's layers, so source order is what lets a chosen accent outrank the
+// base mode and skin palettes. accent.test.ts pins this order.
+import "./accents.css";
 
 /**
  * Shown instead of the app when required build variables are missing. Without
@@ -33,9 +38,10 @@ const root = createRoot(container);
 // MainActivity calls window.__clutchmarksAuthRedirect (or leaves the URL on
 // __cmNativeAuthUrl for a cold start); publishing that hook here, before React
 // mounts, is what turns the deep link into an exchangeCodeForSession() call.
-// No-op on the web. The marker string is what mobile/scripts/check-native-auth-boot.cjs
-// looks for in the built entry chunk, so a bundle that loses this call cannot ship.
-installNativeAuthBridge("cm-native-auth-boot-v1");
+// No-op on the web. The marker lives in nativeAuthBoot.json, the same file
+// mobile/scripts/check-native-auth-boot.cjs reads, so the call site and the
+// build guard cannot drift; a bundle that loses this call cannot ship.
+installNativeAuthBridge(nativeAuthBoot.marker);
 
 if (!isConfigured) {
   root.render(<ConfigError message={describeConfigProblems()} />);
