@@ -5,7 +5,7 @@ import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
   Layers, Library, BookMarked, Archive, Sparkles, Database,
   Target, Eye, EyeOff, History, CreditCard, MessageSquareHeart, Trophy, MailX,
   ShieldCheck, Wand2, ShieldAlert, ListChecks, Gauge, PenLine, CalendarDays, LogIn, Scale, Terminal,
-  Settings as SettingsIcon,
+  Settings as SettingsIcon, Instagram, MessageCircle, Music2,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth, enterStudentPreview } from "@/lib/auth";
@@ -22,6 +22,7 @@ import { useEffect } from "react";
 import { BrandLockup } from "@/components/BrandMark";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SITE } from "@/lib/site";
+import { liveSocials } from "@/lib/socials";
 
 
 const studentLinkGroups = [
@@ -132,6 +133,15 @@ const adminLinks = [
 // difficulty and syllabus, with a specification-only filter and a layered
 // solution reveal on the topic quiz.
 const APP_VERSION = "1.5.0";
+
+// Brand glyphs for the footer links. lucide ships no TikTok or WhatsApp mark, so
+// those two borrow the nearest neutral shape; the aria-label carries the name,
+// and a channel with no href is not rendered at all (see lib/socials.ts).
+const SOCIAL_ICONS = {
+  instagram: Instagram,
+  whatsapp: MessageCircle,
+  tiktok: Music2,
+} as const;
 
 const parentLinks = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -302,6 +312,26 @@ export function AppSidebar() {
               Support
             </a>
         </div>
+        {liveSocials().length > 0 && (
+          <div className="flex items-center justify-center gap-1" data-testid="sidebar-socials">
+            {liveSocials().map((social) => {
+              const Icon = SOCIAL_ICONS[social.id];
+              return (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="rounded-md p-1.5 text-sidebar-foreground/35 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
+          </div>
+        )}
         <p className="pt-1 text-center text-[11px] md:text-[10px] tabular-nums text-sidebar-foreground/30">
           v{APP_VERSION}
         </p>
