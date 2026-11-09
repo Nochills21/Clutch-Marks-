@@ -19,6 +19,7 @@ const root = process.cwd();
 const read = (rel: string) => readFileSync(path.join(root, rel), "utf8");
 
 const legal = read("src/pages/Legal.tsx");
+const terms = read("frontend/src/lib/termsSections.tsx");
 const auth = read("src/pages/Auth.tsx");
 const dataRights = read("src/pages/DataRights.tsx");
 const appRoutes = read("src/App.tsx");
@@ -80,8 +81,11 @@ describe("the terms say who runs the service, and where", () => {
   it("names the company and its country of operation", () => {
     // The terms carry the operating statement a reader looks for when they want
     // to know who they are contracting with and under which country's law.
-    const terms = legal.slice(legal.indexOf("const termsSections"));
-    expect(terms).toContain("Clutch Marks LLC");
+    // The terms clauses moved to their own module so the privacy notice cannot
+    // be edited by accident; what must hold is that the page still renders them
+    // and that the company is still named from the one legal-name constant.
+    expect(legal).toContain("TERMS_SECTIONS");
+    expect(terms).toContain("SITE.legalName");
     expect(terms, "terms should say the service is operated from the United States").toMatch(
       /United States/,
     );

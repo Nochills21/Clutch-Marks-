@@ -466,7 +466,7 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/terms",
     title: "Terms of Service — Clutch Marks",
     description:
-      "The rules for using Clutch Marks — fair use, content ownership, and account policies in plain language."
+      "The terms for using Clutch Marks: content ownership, past papers and exam-board rights, acceptable use, payments, liability and takedown."
   },
   {
     path: "/data-rights",
