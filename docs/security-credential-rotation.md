@@ -14,7 +14,7 @@ Measured on 29 Oct 2026 against this checkout and `origin`.
 |---|---|---|
 | Supabase project token (`sbp_…`) | Chat transcript; plaintext in `.freebuff/get-keys.cjs` | **Live and powerful — revoke first.** Account-level: Management API read/write, `service_role` key retrieval, function deploys. |
 | Session file — email, password, access token, refresh token | `.freebuff-tmp/palette-session.json` on disk; committed in two commits on the local ref `refs/backups/daily` | Access token **expired 2026-10-24 20:11 UTC**. Refresh token and the password are the live risk. Never pushed to GitHub. |
-| Supabase anon JWT | Committed build artifacts (`production/clutchmarks-frontend.html`, `dist-single/…`) and the tracked `.env.production` — all present on `origin/main` | **Verified `role=anon`.** Public by design. No rotation needed; see Part 4. |
+| Supabase anon JWT | The tracked `.env.production`, and the *former* build artifacts (`production/clutchmarks-frontend.html`, `dist-single/…`) — no longer in any advertised branch's tree; 2026-11-08 they survive only in pre-rewrite history and the by-SHA object `4fc0e8a` | **Verified `role=anon`.** Public by design. No rotation needed; see Part 4. |
 
 Two facts that shape the plan:
 
@@ -22,8 +22,13 @@ Two facts that shape the plan:
   (`main`, two `vercel/…` branches) with no `refs/backups/*`. The session file is **not** on
   GitHub, so no force-push and no GitHub cache purge is required. That is unusual and lucky —
   do not rely on it next time.
-- The `production/` pair *is* on `origin/main` (latest remote commit: `Rebuild production pair
-  from latest main`), so the anon JWT is public on GitHub. Expected, and harmless.
+- The `production/` pair is **no longer committed**. `production/` and `dist-single/` are
+  gitignored build output, produced by `npm run build:single` and rebuilt by
+  `.github/workflows/build-production-pair.yml` on every push to `main`, which publishes the pair
+  as the `production-pair` workflow artifact. Measured 2026-11-08, both `vercel/…` heads carry
+  neither directory in their trees (6 and 5 commits of ancestry still did) and the remote's `main`
+  is the rewritten `52ab0fb`. The old copy survives in local archive refs and in
+  `4fc0e8a`, which GitHub still serves by SHA — see Part 5.
 
 Order matters: revoke the project token **before** touching git history, because the token is
 the more powerful of the two and history cleanup can wait. Production should stay paused until
@@ -175,22 +180,32 @@ push that ref" fails exactly once.
 
 ## Part 4 — The anon JWT in the build artifacts
 
+**Resolved 2026-11-08 — the pair is an artifact now.** `production/` and `dist-single/` are
+ignored, `npm run build:single` writes them locally, and CI attaches them to the build run as the
+`production-pair` artifact; nothing is committed, so a rebuild cannot re-add the key to a ref. The
+counts below are the 29 October measurement, kept as the record of what the scan found rather than
+as a description of `main` today.
+
 61 of the 64 findings from the full-history scan (`gitleaks git`) are the Supabase **anon** key,
-and I decoded the payload of each distinct copy to confirm it: every one carries `role=anon`,
-never `service_role`. They sit in `production/clutchmarks-frontend.html` (43),
+and I decoded the payload of each distinct copy to confirm it: every one **of these artifact
+findings** carries `role=anon`, never `service_role`. They sit in `production/clutchmarks-frontend.html` (43),
 `dist-single/assets/index-CiNaddSj.js` (6), the tracked `.env.production` (2, under
 `VITE_SUPABASE_PUBLISHABLE_KEY`, `role=anon ref=zzliiazovezhxbmfeqco`), a `vercel.json` from
 commit `3077807` that no longer contains it, and a handful of scratch `live-*.js` files. All of
-it is on `origin/main` or in its history.
+it was on `origin/main` on 29 October; on 2026-11-08 no advertised branch carries it, and what
+remains is the pre-rewrite object `4fc0e8a` (fetchable by SHA) plus local refs.
 
 **Do not rotate it.** That key is served to every visitor by design; RLS is what protects the
 data, and rotating it would break the deployed site without improving security.
 
 What to fix instead is the habit that commits build output:
 
-- Regenerate `production/` from source rather than editing or committing it by hand.
-- Prefer a local `dist/` build over a committed `production/` pair, or add the pair to
-  `.gitignore` and publish it as a deploy artifact only.
+- ~~Regenerate `production/` from source rather than editing or committing it by hand.~~ Done:
+  `npm run build:single` is the only producer and `production/` is ignored at `.gitignore:15`.
+- ~~Prefer a local `dist/` build … or add the pair to `.gitignore` and publish it as a deploy
+  artifact only.~~ Done: `dist-single/` is ignored at `.gitignore:160`, and
+  `.github/workflows/build-production-pair.yml` attaches the pair as the `production-pair`
+  artifact on every push to `main`.
 
 ---
 
@@ -229,8 +244,14 @@ git ls-remote origin                # expects only main + the two vercel heads
 node .freebuff/probe-security-hardening.cjs   # 17/17
 ```
 
-Step 4 should report only the anon-JWT-in-`production/` hits from Part 4. Any `sbp_…`, any
-`palette-session`, or any `sb_secret_…` is a failure — go back a step.
+Step 4 over local refs is no longer clean, and the reason is historical rather than new: a full
+`--all` scan on 2026-11-08 reports **69 findings over 37 commits** — 46 are JWTs, of which 43 are
+the public **anon** key and **3 are a legacy `service_role`** key, all three inside
+`.cloud-attachments/imported-conversation-6c40…json` at `4fc0e8a`. Legacy keys were disabled on
+2026-10-30, so none of them can authenticate; what still matters is any *live* `sbp_…` /
+`sb_secret_…`, and any new occurrence. Scan the advertised remote refs, not `--all`, when the
+question is whether anything live is still exposed, and treat a by-SHA fetch of `4fc0e8a` as the
+open item (see SECURITY-REVIEW.md M-4a).
 
 ---
 

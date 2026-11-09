@@ -180,7 +180,7 @@ export default function Auth() {
   const [signupEmail, setSignupEmail] = useState("");
   // PDPL: account creation is the moment consent is given, so the tick is part
   // of the form and its version is stored with the account (see
-  // supabase/migrations/20261008120000_pdpl_consent_export_and_requests.sql).
+  // supabase/migrations/20261008120001_pdpl_consent_export_and_requests.sql).
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [signupPassword, setSignupPassword] = useState("");
   const [signupUsername, setSignupUsername] = useState("");

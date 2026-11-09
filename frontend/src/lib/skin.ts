@@ -42,12 +42,12 @@ export const SKIN_INFO: Record<Skin, SkinInfo> = {
   classic: {
     id: "classic",
     name: "Classic",
-    blurb: "Black and gold. The edition Clutch Marks has always been.",
+    blurb: "Serif headings, warm paper and the original layout.",
   },
   studio: {
     id: "studio",
     name: "Studio",
-    blurb: "Ink and paper. Larger headings, cobalt highlights, more white space.",
+    blurb: "Uppercase display type, ink and paper bands, more white space.",
   },
 };
 

@@ -1,14 +1,17 @@
-// Appearance: the two skins, previewed live and applied instantly.
+// Appearance: three independent choices — mode, accent and design.
 //
 // The preview cards are not swatches. Each renders the same miniature screen
-// inside a container that carries its own `data-skin` and `.dark`, so the
-// tokens cascade from that container exactly as they do from <html>. A student
-// therefore chooses by reading, not by imagining what three squares mean — and
-// the preview cannot drift from the real thing, because it *is* the real thing.
+// inside a container that carries its own `data-skin`, `data-accent` and
+// `.dark`, so the tokens cascade from that container exactly as they do from
+// <html>. A student therefore chooses by reading, not by imagining what a
+// square means — and the preview cannot drift from the real thing, because it
+// *is* the real thing.
 //
-// Light/dark is deliberately not offered here: next-themes is configured with
-// `enableSystem={false}` and dark by default, and the header toggle already owns
-// it. Duplicating the control in two places is how the two get out of sync.
+// Mode stays next-themes' job; accent is `html[data-accent]` (src/accents.css);
+// design is `html[data-skin]` (SkinProvider). Keeping them separate is what
+// stops the cross-product of every mode × accent × design having to exist as an
+// enum somewhere.
+import { useState } from "react";
 import { Check, Moon, Palette, Sparkles, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { MODES } from "@/lib/themeMode";
 import { useSkin } from "@/components/SkinProvider";
 import { SKINS, SKIN_INFO, type Skin } from "@/lib/skin";
+import { ACCENTS, applyAccent, getStoredAccent, type AccentId } from "@/lib/accent";
 import { BrandBars } from "@/components/BrandBars";
 import { cn } from "@/lib/utils";
 
@@ -23,11 +27,13 @@ import { cn } from "@/lib/utils";
 
 function PreviewCard({
   skin,
+  accent,
   selected,
   onSelect,
   dark,
 }: {
   skin: Skin;
+  accent: AccentId;
   selected: boolean;
   onSelect: () => void;
   dark: boolean;
@@ -44,8 +50,8 @@ function PreviewCard({
         selected ? "border-primary" : "border-border hover:border-primary/40",
       )}
     >
-      {/* The preview container owns both axes, so the tokens resolve here. */}
-      <div data-skin={skin} className={cn("band", dark && "dark")}>
+      {/* The preview container owns all three axes, so the tokens resolve here. */}
+      <div data-skin={skin} data-accent={accent} className={cn("band", dark && "dark")}>
         <div className="space-y-2.5 p-4">
           <p className="eyebrow-bar text-[10px]">
             <BrandBars className="h-2.5 w-auto" />
@@ -99,8 +105,14 @@ function PreviewCard({
 export function AppearancePanel() {
   const { skin, setSkin } = useSkin();
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const [accent, setAccent] = useState<AccentId>(() => getStoredAccent());
   const dark = resolvedTheme !== "light";
   const mode = theme ?? resolvedTheme ?? "dark";
+
+  const pickAccent = (id: AccentId) => {
+    applyAccent(id);
+    setAccent(id);
+  };
 
   return (
     <Card>
@@ -109,8 +121,8 @@ export function AppearancePanel() {
           <Palette className="h-4 w-4 text-primary" /> Appearance
         </CardTitle>
         <CardDescription>
-          Choose how Clutch Marks looks. Your content, progress and plan are identical in both —
-          this only changes the design.
+          Choose a mode, an accent and a design. Your content, progress and plan are
+          identical — this only changes the look.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -136,20 +148,57 @@ export function AppearancePanel() {
             })}
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {SKINS.map((id) => (
-            <PreviewCard
-              key={id}
-              skin={id}
-              selected={skin === id}
-              onSelect={() => setSkin(id)}
-              dark={dark}
-            />
-          ))}
+        <div>
+          <p className="mb-2 text-sm font-medium">Accent</p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Accent colour">
+            {ACCENTS.map(({ id, label, swatch, blurb }) => {
+              const active = accent === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  title={blurb}
+                  onClick={() => pickAccent(id)}
+                  className={cn(
+                    "flex items-center gap-2 rounded-full border py-1.5 pl-2 pr-3 text-sm transition-colors",
+                    active
+                      ? "border-primary bg-primary/10 font-medium text-foreground"
+                      : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className="flex h-5 w-5 items-center justify-center rounded-full"
+                    style={{ backgroundColor: swatch }}
+                  >
+                    {active && <Check className="h-3 w-3 text-white" />}
+                  </span>
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-sm font-medium">Design</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {SKINS.map((id) => (
+              <PreviewCard
+                key={id}
+                skin={id}
+                accent={accent}
+                selected={skin === id}
+                onSelect={() => setSkin(id)}
+                dark={dark}
+              />
+            ))}
+          </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          Saved on this device. Choose a mode here or cycle it with the header button; every
-          mode works with either design.
+          Your mode and design follow your account; the accent is remembered on this device.
+          Every mode works with either design and every accent.
         </p>
       </CardContent>
     </Card>

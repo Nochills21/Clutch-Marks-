@@ -1,0 +1,4 @@
+{
+  "reason": "Empty on purpose. Four timestamp pairs predated the migration-history check: supabase_migrations.schema_migrations holds one row per version, so each pair was split by moving one file's timestamp onto the version the live project had already recorded (20261008120001, 20261008130001, 20261029120001, 20261107120001). Nothing is baselined now, so any two files sharing a timestamp fail the run. The mechanism stays because a deliberately split pair needs somewhere to live while its second version is recorded, and scripts/check-migrations.cjs fails both when a listed pair is edited and when a fixed pair's entry is left behind, so this file cannot rot into a permanent excuse.",
+  "versions": {}
+}
