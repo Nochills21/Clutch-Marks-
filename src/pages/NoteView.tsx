@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SEOHead } from "@/components/SEOHead";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { NoteProgressBar } from "@/components/NoteProgressBar";
 import { WatermarkOverlay } from "@/components/WatermarkOverlay";
 import { ManuscriptHead, ManuscriptSection } from "@/components/StudyManuscript";
 import { buildCramSheet, describeCramSheet } from "@/lib/cramSheet";
@@ -304,6 +305,7 @@ export default function NoteView() {
 
   return (
     <div className="cm-study space-y-5">
+      <NoteProgressBar />
       <PreviewBanner />
       <WatermarkOverlay />
       <SEOHead
