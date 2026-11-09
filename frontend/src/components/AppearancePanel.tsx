@@ -11,7 +11,7 @@
 // design is `html[data-skin]` (SkinProvider). Keeping them separate is what
 // stops the cross-product of every mode × accent × design having to exist as an
 // enum somewhere.
-import { useState } from "react";
+import { useAccent } from "@/components/AccentProvider";
 import { Check, Moon, Palette, Sparkles, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { MODES } from "@/lib/themeMode";
 import { useSkin } from "@/components/SkinProvider";
 import { SKINS, SKIN_INFO, type Skin } from "@/lib/skin";
-import { ACCENTS, applyAccent, getStoredAccent, type AccentId } from "@/lib/accent";
+import { ACCENTS, type AccentId } from "@/lib/accent";
 import { BrandBars } from "@/components/BrandBars";
 import { cn } from "@/lib/utils";
 
@@ -105,12 +105,12 @@ function PreviewCard({
 export function AppearancePanel() {
   const { skin, setSkin } = useSkin();
   const { theme, resolvedTheme, setTheme } = useTheme();
-  const [accent, setAccent] = useState<AccentId>(() => getStoredAccent());
+  const { accent, setAccent } = useAccent();
   const dark = resolvedTheme !== "light";
   const mode = theme ?? resolvedTheme ?? "dark";
 
   const pickAccent = (id: AccentId) => {
-    applyAccent(id);
+    // The provider applies and persists it; this is the one source of truth.
     setAccent(id);
   };
 
@@ -197,7 +197,7 @@ export function AppearancePanel() {
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          Your mode and design follow your account; the accent is remembered on this device.
+          Your mode, accent and design follow your account to every device you sign in on.
           Every mode works with either design and every accent.
         </p>
       </CardContent>
