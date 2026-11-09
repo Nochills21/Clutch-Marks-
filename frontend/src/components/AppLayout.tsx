@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { ContentProtection } from "@/components/ContentProtection";
 import { SearchPalette } from "@/components/SearchPalette";
+import { ChangelogDialog } from "@/components/ChangelogDialog";
 import { SubjectFilterNotice } from "@/components/SubjectFilterNotice";
 import { useDeviceType } from "@/hooks/useDevice";
 import { isPublicContentPath } from "@/lib/authBootstrap";
@@ -55,6 +56,9 @@ export function AppLayout() {
   return (
     <SidebarProvider defaultOpen={device === "laptop"}>
       <ContentProtection />
+      {/* Once per version, for signed-in readers only; the component itself
+          returns nothing when the notes are switched off or already seen. */}
+      <ChangelogDialog />
       <div className="flex min-h-screen w-full bg-background">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
