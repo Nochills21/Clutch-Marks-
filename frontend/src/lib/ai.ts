@@ -287,6 +287,51 @@ export async function callPaperCorrector(
   };
 }
 
+/** One lost mark, explained from the saved correction by the ai-explain worker. */
+export interface MarkExplanation {
+  what_went_wrong: string;
+  what_the_examiner_wanted: string;
+  do_this_next_time: string;
+}
+
+export interface ExplainMarkResult {
+  explanation: MarkExplanation;
+  cached: boolean;
+  model?: string;
+}
+
+/**
+ * Ask the ai-explain worker to explain one lost mark.
+ *
+ * The worker re-reads the saved correction; this call sends only references,
+ * never the marked text. A 403 plan refusal becomes PlanRequiredError, which
+ * the dialog renders as the upgrade card rather than a generic error.
+ */
+export async function explainMark(
+  auditRef: string,
+  questionIndex: number,
+  pointIndex: number,
+): Promise<ExplainMarkResult> {
+  const { data, error } = await supabase.functions.invoke("ai-explain", {
+    body: { auditRef, questionIndex, pointIndex },
+    ...aiRequest,
+  });
+  if (error || !data) {
+    const planMessage = await planRequiredFrom(error);
+    if (planMessage) throw new PlanRequiredError(planMessage);
+    const workerMessage = await workerErrorMessage(error);
+    throw new Error(
+      workerMessage ??
+        `Mark explanations are unavailable right now (ai-explain): ${error?.message ?? "no data"}`,
+    );
+  }
+  return {
+    explanation: data.explanation as MarkExplanation,
+    cached: Boolean(data.cached),
+    model: data.model,
+  };
+}
+
 // Shape for a single question (used by the client to build the array)
 export interface CorrectedPaperInput {
   question?: string;

@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-04T16:00:38.725Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-08T14:50:34.621Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -72,7 +72,7 @@ create table if not exists public."ai_audit_log" (
   "corrected_paper" jsonb,
   "cost_cents" numeric(10,0) default 0,
   "created_at" timestamp with time zone default now() not null,
-  constraint "ai_audit_log_action_check" CHECK (action = ANY (ARRAY['plan'::text, 'correction'::text, 'paper_correction'::text, 'quota_exhausted'::text])),
+  constraint "ai_audit_log_action_check" CHECK (action = ANY (ARRAY['plan'::text, 'correction'::text, 'paper_correction'::text, 'quota_exhausted'::text, 'mark_explanation'::text])),
   constraint "ai_audit_log_pkey" PRIMARY KEY (id)
 );
 create table if not exists public."ai_correction" (
@@ -275,7 +275,11 @@ create table if not exists public."profiles" (
   "updated_at" timestamp with time zone default now() not null,
   "username" text,
   "email" text,
+  "theme" text,
+  "skin" text,
   constraint "profiles_pkey" PRIMARY KEY (id),
+  constraint "profiles_skin_valid" CHECK (skin IS NULL OR (skin = ANY (ARRAY['classic'::text, 'studio'::text]))),
+  constraint "profiles_theme_valid" CHECK (theme IS NULL OR (theme = ANY (ARRAY['system'::text, 'light'::text, 'dark'::text]))),
   constraint "profiles_user_id_key" UNIQUE (user_id)
 );
 create table if not exists public."rate_limit_events" (
@@ -292,6 +296,14 @@ create table if not exists public."streaks" (
   "last_active" date,
   "updated_at" timestamp with time zone default now() not null,
   constraint "streaks_pkey" PRIMARY KEY (user_id)
+);
+create table if not exists public."stripe_events" (
+  "event_id" text not null,
+  "event_type" text not null,
+  "received_at" timestamp with time zone default now() not null,
+  "processed_at" timestamp with time zone,
+  "outcome" text,
+  constraint "stripe_events_pkey" PRIMARY KEY (event_id)
 );
 create table if not exists public."student_prefs" (
   "user_id" uuid not null,
@@ -382,6 +394,16 @@ create table if not exists public."user_roles" (
   "is_approved" boolean default false not null,
   constraint "user_roles_pkey" PRIMARY KEY (id),
   constraint "user_roles_user_id_role_key" UNIQUE (user_id, role)
+);
+create table if not exists public."user_sessions" (
+  "id" uuid default gen_random_uuid() not null,
+  "user_id" uuid not null,
+  "session_id" uuid not null,
+  "created_at" timestamp with time zone default now() not null,
+  "last_seen_at" timestamp with time zone default now() not null,
+  "revoked_at" timestamp with time zone,
+  "revoked_reason" text,
+  constraint "user_sessions_pkey" PRIMARY KEY (id)
 );
 create table if not exists public."weekly_reports" (
   "id" uuid default gen_random_uuid() not null,
@@ -762,6 +784,7 @@ create index if not exists admin_audit_log_entity_idx ON public.admin_audit_log 
 create index if not exists admin_audit_log_archive_actor_id_created_at_idx ON public.admin_audit_log_archive USING btree (actor_id, created_at DESC);
 create index if not exists admin_audit_log_archive_created_at_idx ON public.admin_audit_log_archive USING btree (created_at DESC);
 create index if not exists admin_audit_log_archive_entity_created_at_idx ON public.admin_audit_log_archive USING btree (entity, created_at DESC);
+create index if not exists ai_correction_audit_ref_idx ON public.ai_correction USING btree (audit_ref);
 create index if not exists ai_correction_user_created ON public.ai_correction USING btree (user_id, created_at DESC);
 create index if not exists announcement_reads_user_idx ON public.announcement_reads USING btree (user_id);
 create index if not exists idx_consent_records_user ON public.consent_records USING btree (user_id);
@@ -794,6 +817,7 @@ create index if not exists question_timings_user_quiz_idx ON public.question_tim
 create index if not exists idx_questions_objective ON public.questions USING btree (objective_id);
 create index if not exists idx_questions_statement ON public.questions USING btree (statement_id);
 create index if not exists rate_limit_events_lookup_idx ON public.rate_limit_events USING btree (bucket, subject, created_at DESC);
+create index if not exists stripe_events_received_idx ON public.stripe_events USING btree (received_at DESC);
 create index if not exists idx_student_subject_prefs_user ON public.student_subject_prefs USING btree (user_id);
 create UNIQUE index if not exists study_sessions_one_active ON public.study_sessions USING btree (user_id) WHERE (status = 'active'::text);
 create index if not exists study_sessions_user_time ON public.study_sessions USING btree (user_id, started_at DESC);
@@ -806,6 +830,9 @@ create index if not exists idx_syllabus_statements_topic ON public.syllabus_stat
 create index if not exists teacher_subjects_subject_id_idx ON public.teacher_subjects USING btree (subject_id);
 create index if not exists topics_subject_level_id_idx ON public.topics USING btree (subject_level_id);
 create UNIQUE index if not exists topics_subject_level_slug_key ON public.topics USING btree (subject_level_id, slug);
+create UNIQUE index if not exists user_sessions_one_live ON public.user_sessions USING btree (user_id) WHERE (revoked_at IS NULL);
+create UNIQUE index if not exists user_sessions_session_idx ON public.user_sessions USING btree (user_id, session_id);
+create index if not exists user_sessions_user_time ON public.user_sessions USING btree (user_id, last_seen_at DESC);
 create UNIQUE index if not exists xp_events_dedupe ON public.xp_events USING btree (user_id, tool, ref);
 create index if not exists xp_events_time ON public.xp_events USING btree (created_at DESC);
 create index if not exists xp_events_user_time ON public.xp_events USING btree (user_id, created_at DESC);
@@ -947,6 +974,8 @@ alter table public."topics" drop constraint if exists "topics_subject_level_id_f
 alter table public."topics" add constraint "topics_subject_level_id_fkey" FOREIGN KEY (subject_level_id) REFERENCES subject_levels(id) ON DELETE SET NULL;
 alter table public."user_roles" drop constraint if exists "user_roles_user_id_fkey";
 alter table public."user_roles" add constraint "user_roles_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+alter table public."user_sessions" drop constraint if exists "user_sessions_user_id_fkey";
+alter table public."user_sessions" add constraint "user_sessions_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."xp_daily" drop constraint if exists "xp_daily_user_id_fkey";
 alter table public."xp_daily" add constraint "xp_daily_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."xp_events" drop constraint if exists "xp_events_user_id_fkey";
@@ -1164,12 +1193,21 @@ begin
   if p_user_id is null or p_points is null or p_points <= 0 then
     return false;
   end if;
+  if p_tool is null or p_ref is null or length(btrim(p_ref)) = 0 then
+    return false;
+  end if;
   -- Admins never earn XP: they aren't students and it blocks self-farming.
   if exists (select 1 from public.user_roles r where r.user_id = p_user_id and r.role = 'admin') then
     return false;
   end if;
+  -- A displaced session earns nothing. A service-role caller (no auth.uid()) and
+  -- an unclaimed account are unaffected, so this cannot lock anyone out.
+  if auth.uid() is not null and p_user_id = auth.uid() and not public.is_live_session() then
+    return false;
+  end if;
 
-  -- 4a. Dedupe: identical (user, tool, ref) already paid → no-op.
+  -- Dedupe: identical (user, tool, ref) already paid → no-op. The unique index,
+  -- not a SELECT-then-INSERT, is what makes a simultaneous replay safe.
   insert into public.xp_events (user_id, tool, ref, points)
   values (p_user_id, p_tool, p_ref, p_points)
   on conflict (user_id, tool, ref) do nothing;
@@ -1178,7 +1216,7 @@ begin
     return false;
   end if;
 
-  -- 4b. Burst guard: too soon after the previous event.
+  -- Burst guard: too soon after the previous event of this tool.
   if p_min_gap_seconds > 0 then
     select max(created_at) into v_last_event from public.xp_events e
     where e.user_id = p_user_id and e.tool = p_tool and e.created_at < (select created_at from public.xp_events x where (x.user_id, x.tool, x.ref) = (p_user_id, p_tool, p_ref));
@@ -1188,7 +1226,7 @@ begin
     end if;
   end if;
 
-  -- 4c. Daily cap (points, not events — students can't game small awards).
+  -- Daily cap (points, not events — students can't game small awards).
   insert into public.xp_daily (user_id, day, tool, points) values (p_user_id, v_today, p_tool, 0)
   on conflict (user_id, day, tool) do nothing;
   select points into v_today_points from public.xp_daily
@@ -1313,6 +1351,71 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.claim_live_session()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_uid uuid := auth.uid();
+  v_session uuid := public.current_session_id();
+  v_replaced integer := 0;
+begin
+  if v_uid is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_signed_in');
+  end if;
+  if v_session is null then
+    -- A token without a session claim cannot be told apart from a token minted
+    -- before this feature existed; refuse rather than invent a session id.
+    return jsonb_build_object('ok', false, 'reason', 'no_session_claim');
+  end if;
+
+  -- Re-claiming the tab that is already live is a touch, not a replacement.
+  update public.user_sessions
+     set last_seen_at = now()
+   where user_id = v_uid and session_id = v_session and revoked_at is null;
+
+  if found then
+    return jsonb_build_object('ok', true, 'session_id', v_session, 'replaced', 0, 'already_live', true);
+  end if;
+
+  -- A revoked row for this same session id would collide with the
+  -- (user_id, session_id) index below; it carries no history worth keeping.
+  delete from public.user_sessions
+   where user_id = v_uid and session_id = v_session and revoked_at is not null;
+
+  update public.user_sessions
+     set revoked_at = now(), revoked_reason = 'replaced_by_new_sign_in'
+   where user_id = v_uid and revoked_at is null;
+  get diagnostics v_replaced = row_count;
+
+  begin
+    insert into public.user_sessions (user_id, session_id)
+    values (v_uid, v_session)
+    on conflict (user_id) where revoked_at is null
+    do update set session_id = excluded.session_id,
+                  created_at = now(),
+                  last_seen_at = now(),
+                  revoked_at = null,
+                  revoked_reason = null;
+  exception when unique_violation then
+    -- Two claims raced; the loser revokes and retries once. One row survives.
+    update public.user_sessions
+       set revoked_at = now(), revoked_reason = 'replaced_by_new_sign_in'
+     where user_id = v_uid and revoked_at is null and session_id <> v_session;
+    update public.user_sessions set last_seen_at = now()
+     where user_id = v_uid and session_id = v_session and revoked_at is null;
+    if not found then
+      insert into public.user_sessions (user_id, session_id)
+      values (v_uid, v_session);
+    end if;
+  end;
+
+  return jsonb_build_object('ok', true, 'session_id', v_session, 'replaced', v_replaced);
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.consume_rate_limit(_bucket text, _subject uuid, _limit integer, _window_seconds integer)
  RETURNS TABLE(allowed boolean, remaining integer, retry_after integer)
  LANGUAGE plpgsql
@@ -1430,6 +1533,14 @@ begin
      or btrim(m.title) ~* '^(here(''s| is)|sure|certainly|as an ai|model answer|draft|scratch|appendix|chapter [0-9]|answer:)'
    order by length(m.title) desc nulls first, s.slug, sl.level, t.slug;
 end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.current_session_id()
+ RETURNS uuid
+ LANGUAGE sql
+ STABLE
+AS $function$
+  select nullif(auth.jwt() ->> 'session_id', '')::uuid
 $function$;
 
 CREATE OR REPLACE FUNCTION public.dismiss_paper_candidate(p_check_id uuid)
@@ -2152,7 +2263,6 @@ CREATE OR REPLACE FUNCTION public.has_active_plan(_user_id uuid)
  SET search_path TO 'public'
 AS $function$
   select
-    -- Admins own the content and must be able to exercise the marker they ship.
     exists (
       select 1 from public.user_roles
        where user_id = _user_id
@@ -2162,10 +2272,16 @@ AS $function$
     or exists (
       select 1 from public.subscriptions
        where user_id = _user_id
-         -- 'trialing' grants the same access as 'active': the trial is the
-         -- product, not a preview of it.
-         and status in ('active', 'trialing')
-         and (ends_at is null or ends_at > now())
+         and (
+           -- Access as normal, plus a short overrun so a webhook that arrives a
+           -- few hours late cannot lock a paying student out mid-evening.
+           (status in ('active', 'trialing')
+             and (ends_at is null or ends_at > now() - interval '3 days'))
+           -- A failed renewal Stripe is still retrying. Capped, so a card that
+           -- never recovers does eventually end the plan.
+           or (status = 'past_due'
+             and coalesce(ends_at, updated_at) > now() - interval '3 days')
+         )
     );
 $function$;
 
@@ -2178,8 +2294,12 @@ AS $function$
   select exists (
     select 1 from public.subscriptions
     where user_id = p_user_id
-      and status in ('active', 'trialing')
-      and coalesce(ends_at, 'infinity') > now()
+      and (
+        (status in ('active', 'trialing')
+          and (ends_at is null or ends_at > now() - interval '3 days'))
+        or (status = 'past_due'
+          and coalesce(ends_at, updated_at) > now() - interval '3 days')
+      )
   );
 $function$;
 
@@ -2235,6 +2355,29 @@ AS $function$
     SELECT 1 FROM public.parent_student_links
     WHERE parent_id = _parent_auth_id AND student_id = _student_auth_id
   )
+$function$;
+
+CREATE OR REPLACE FUNCTION public.is_live_session()
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select case
+    when auth.uid() is null then true
+    when public.current_session_id() is null then true
+    else
+      not exists (
+        select 1 from public.user_sessions s
+         where s.user_id = auth.uid() and s.revoked_at is null
+      )
+      or exists (
+        select 1 from public.user_sessions s
+         where s.user_id = auth.uid()
+           and s.revoked_at is null
+           and s.session_id = public.current_session_id()
+      )
+  end
 $function$;
 
 CREATE OR REPLACE FUNCTION public.lesson_bodies(_ids uuid[])
@@ -2501,6 +2644,79 @@ AS $function$
     left join public.objective_reviews r
       on r.objective_id = po.id and r.user_id = auth.uid()
    order by s.slug, sl.level, t.name, po.sort_order, po.code;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.my_session_state()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_uid uuid := auth.uid();
+  v_session uuid := public.current_session_id();
+  v_live uuid;
+begin
+  if v_uid is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_signed_in');
+  end if;
+
+  select s.session_id into v_live
+    from public.user_sessions s
+   where s.user_id = v_uid and s.revoked_at is null
+   limit 1;
+
+  if v_live is null then
+    return jsonb_build_object('ok', true, 'live', true, 'unclaimed', true);
+  end if;
+
+  if v_live = v_session then
+    update public.user_sessions set last_seen_at = now()
+     where user_id = v_uid and session_id = v_session and revoked_at is null;
+    return jsonb_build_object('ok', true, 'live', true);
+  end if;
+
+  return jsonb_build_object('ok', true, 'live', false, 'reason', 'displaced');
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.my_statement_mastery(_subject_level_ids uuid[] DEFAULT NULL::uuid[])
+ RETURNS TABLE(statement_id uuid, subject_level_id uuid, spec_code text, code text, title text, questions integer, attempted integer, correct integer, mastery numeric, last_attempt_at timestamp with time zone)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+  with per_statement as (
+    select ss.id,
+           ss.subject_level_id,
+           ss.spec_code,
+           ss.code,
+           ss.title,
+           ss.sort_order,
+           count(q.id)::int as questions,
+           count(pa.question_id)::int as attempted,
+           count(pa.question_id) filter (where coalesce(pa.last_correct, false))::int as correct,
+           max(pa.last_attempt_at) as last_attempt_at
+      from public.syllabus_statements ss
+      left join public.questions q on q.statement_id = ss.id
+      left join public.practice_attempts pa
+        on pa.question_id = q.id and pa.user_id = auth.uid()
+     where _subject_level_ids is null
+        or ss.subject_level_id = any(_subject_level_ids)
+     group by ss.id, ss.subject_level_id, ss.spec_code, ss.code, ss.title, ss.sort_order
+  )
+  select id,
+         subject_level_id,
+         spec_code,
+         code,
+         title,
+         questions,
+         attempted,
+         correct,
+         case when questions > 0 then correct::numeric / questions else 0 end as mastery,
+         last_attempt_at
+    from per_statement
+   order by spec_code, sort_order, code;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.my_study_prefs()
@@ -3938,6 +4154,35 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.xp_ledger_integrity()
+ RETURNS TABLE(user_id uuid, total_points bigint, events integer, duplicate_refs integer, orphan_daily_rows integer)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select
+    e.user_id,
+    coalesce(sum(e.points), 0)::bigint as total_points,
+    count(*)::integer as events,
+    (select count(*)::integer from (
+       select 1 from public.xp_events x
+        where x.user_id = e.user_id
+        group by x.user_id, x.tool, x.ref
+       having count(*) > 1
+     ) d) as duplicate_refs,
+    (select count(*)::integer from public.xp_daily y
+      where y.user_id = e.user_id
+        and y.points > 0
+        and not exists (
+          select 1 from public.xp_events x
+           where x.user_id = y.user_id
+             and x.tool = y.tool
+             and x.created_at::date = y.day
+        )) as orphan_daily_rows
+  from public.xp_events e
+  group by e.user_id;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.xp_on_flashcard_review()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -4083,13 +4328,13 @@ alter table public."email_suppressions" enable row level security;
 alter table public."admin_audit_log_archive" enable row level security;
 alter table public."study_materials" enable row level security;
 alter table public."admin_audit_log" enable row level security;
-alter table public."ai_audit_log" enable row level security;
 alter table public."syllabus_statements" enable row level security;
 alter table public."question_timings" enable row level security;
 alter table public."notifications" enable row level security;
 alter table public."bookmarks" enable row level security;
 alter table public."announcements" enable row level security;
 alter table public."user_roles" enable row level security;
+alter table public."ai_audit_log" enable row level security;
 alter table public."homework_submissions" enable row level security;
 alter table public."questions" enable row level security;
 alter table public."quiz_attempts" enable row level security;
@@ -4118,13 +4363,13 @@ alter table public."flashcard_sets" enable row level security;
 alter table public."practice_attempts" enable row level security;
 alter table public."content_feedback" enable row level security;
 alter table public."question_bookmarks" enable row level security;
+alter table public."profiles" enable row level security;
 alter table public."flashcards" enable row level security;
 alter table public."flashcard_progress" enable row level security;
 alter table public."content_file_versions" enable row level security;
 alter table public."content_revisions" enable row level security;
 alter table public."student_subject_prefs" enable row level security;
 alter table public."study_plans" enable row level security;
-alter table public."profiles" enable row level security;
 alter table public."mark_disputes" enable row level security;
 alter table public."past_paper_link_checks" enable row level security;
 alter table public."past_paper_attempts" enable row level security;
@@ -4134,7 +4379,9 @@ alter table public."consent_records" enable row level security;
 alter table public."blocked_signup_domains" enable row level security;
 alter table public."teacher_subjects" enable row level security;
 alter table public."data_requests" enable row level security;
+alter table public."user_sessions" enable row level security;
 alter table public."learning_objectives" enable row level security;
+alter table public."stripe_events" enable row level security;
 alter table public."rate_limit_events" enable row level security;
 
 drop policy if exists "Admin audit log read - approved admins only" on public."admin_audit_log";
@@ -4156,7 +4403,7 @@ create policy "Students can insert own AI corrections" on public."ai_correction"
    FROM user_roles
   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role) AND (user_roles.is_approved = true) AND is_aal2()))) OR (EXISTS ( SELECT 1
    FROM subscriptions
-  WHERE ((subscriptions.user_id = auth.uid()) AND (subscriptions.status = ANY (ARRAY['active'::text, 'trialing'::text])) AND ((subscriptions.ends_at IS NULL) OR (subscriptions.ends_at > now()))))))));
+  WHERE ((subscriptions.user_id = auth.uid()) AND (((subscriptions.status = ANY (ARRAY['active'::text, 'trialing'::text])) AND ((subscriptions.ends_at IS NULL) OR (subscriptions.ends_at > (now() - '3 days'::interval)))) OR ((subscriptions.status = 'past_due'::text) AND (COALESCE(subscriptions.ends_at, subscriptions.updated_at) > (now() - '3 days'::interval))))))))));
 drop policy if exists "Students can view own AI corrections" on public."ai_correction";
 create policy "Students can view own AI corrections" on public."ai_correction" for select to "authenticated" using ((user_id = auth.uid()));
 drop policy if exists "Users clear own announcement state" on public."announcement_reads";
@@ -4606,6 +4853,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."r
 grant SELECT on public."streaks" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."streaks" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."streaks" to service_role;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."stripe_events" to service_role;
 grant SELECT on public."student_prefs" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."student_prefs" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."student_prefs" to service_role;
@@ -4641,6 +4889,7 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."t
 grant SELECT on public."user_roles" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."user_roles" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."user_roles" to service_role;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."user_sessions" to service_role;
 grant SELECT on public."weekly_reports" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."weekly_reports" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."weekly_reports" to service_role;
@@ -4702,6 +4951,8 @@ comment on table public."content_revisions" is $dd$Version history for lessons a
 comment on table public."mark_disputes" is $dd$Phase 3.2 self-override claims: a student asserts a missed mark-scheme point was actually earned. Awarded in the marker panel immediately; reviewed here. Never rewrites ai_correction.$dd$;
 comment on table public."blocked_signup_domains" is $dd$Disposable signup domains refused by reject_blocked_signup_domain(). A speed bump, not a signup allowlist.$dd$;
 comment on table public."teacher_subjects" is $dd$One row per teacher account: the single subject it may open in full. Written only by manage-accounts (service role).$dd$;
+comment on table public."user_sessions" is $dd$One live session per account. Written only by claim_live_session(); read by is_live_session()/my_session_state(). Not a token revocation mechanism — see the migration header.$dd$;
 comment on table public."learning_objectives" is $dd$Per-topic syllabus objectives: the micro-lesson and the unit of mastery.$dd$;
+comment on table public."stripe_events" is $dd$Claimed Stripe event ids. A row with processed_at set was handled; a row without it is being retried, and the webhook deletes it on failure so Stripe's next attempt can run.$dd$;
 comment on table public."rate_limit_events" is $dd$Per-account counters behind consume_rate_limit(). Not a security boundary: it throttles abuse of expensive paths, and RLS plus parameterised queries remain the access control.$dd$;
 

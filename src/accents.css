@@ -1,0 +1,268 @@
+/* Learner-selectable accents — the second appearance axis.
+   ----------------------------------------------------------------------------
+   `data-accent` lives on <html> (written by public/theme-boot.js before first
+   paint, and by frontend/src/lib/accent.ts when the learner picks). Gold is the
+   default, but the attribute is still written for it: the design skins also set
+   these colour tokens, and an absent attribute would let Studio's cobalt win
+   over the chosen gold.
+
+   This file is imported after src/index.css in main.tsx. The built stylesheet
+   flattens Tailwind's layers, so a declaration here comes later in the cascade
+   than the base mode, skin and study palettes — which is what lets one accent
+   block recolour classic, studio, light, dark and vibrant without repeating the
+   cross-product. Do not move that import before index.css. The `.cm-study`
+   companions are needed because that scope re-points the same tokens locally;
+   without them a note reader would keep the skin's colour while the rest of the
+   app changed.
+
+   Manuscript (`--m-*`) tokens are deliberately exempt: long-form readers keep
+   their paper look in every accent. Vibrant's `--v-*` spectrum is also left
+   alone — it is the mode's identity; the accent still owns `--primary` and the
+   `--gold-*` scale inside it.
+   ========================================================================== */
+
+/* The rules and hairlines that are drawn from the accent use this gradient
+   token. Classic and dark already derive it from `--gold`, but Studio
+   hard-codes cobalt — one generic override keeps a crimson/emerald/royal
+   choice from leaving a blue rule behind in that design. */
+[data-accent],
+[data-accent] .cm-study {
+  --gradient-gold-rule: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.55), transparent);
+}
+
+.dark[data-accent],
+.dark[data-accent] .cm-study,
+.vibrant[data-accent],
+.vibrant[data-accent] .cm-study {
+  --gradient-gold-rule: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent);
+}
+
+/* ---------------------------------------------------------------- gold ---- */
+
+[data-accent="gold"],
+[data-accent="gold"] .cm-study {
+  --primary: 40 92% 38%;
+  --primary-foreground: 40 33% 99%;
+  --primary-glow: 43 92% 50%;
+  --accent: 40 92% 38%;
+  --accent-foreground: 40 33% 99%;
+  --ring: 40 92% 42%;
+  --sidebar-primary: 40 92% 38%;
+  --sidebar-primary-foreground: 40 33% 99%;
+  --sidebar-ring: 40 92% 42%;
+  --gold: 40 92% 38%;
+  --gold-bright: 43 95% 52%;
+  --gold-soft: 42 70% 60%;
+  --gold-deep: 32 80% 30%;
+  --gold-tint: 42 90% 96%;
+  --headline-accent: 43 95% 52%;
+  --neon-blue: 40 92% 38%;
+  --neon-purple: 35 85% 44%;
+  --neon-cyan: 43 95% 52%;
+  --gradient-hero: linear-gradient(135deg, hsl(40 92% 42%), hsl(35 88% 48%) 55%, hsl(28 88% 44%));
+  --gradient-card: linear-gradient(135deg, hsla(40, 92%, 38%, 0.05), hsla(35, 88%, 48%, 0.03));
+  --chart-1: 40 92% 42%;
+}
+
+.dark[data-accent="gold"],
+.dark[data-accent="gold"] .cm-study,
+.vibrant[data-accent="gold"],
+.vibrant[data-accent="gold"] .cm-study {
+  --primary: 43 92% 55%;
+  --primary-foreground: 240 10% 6%;
+  --primary-glow: 45 96% 66%;
+  --accent: 43 92% 55%;
+  --accent-foreground: 240 10% 6%;
+  --ring: 43 92% 55%;
+  --sidebar-primary: 43 92% 55%;
+  --sidebar-primary-foreground: 240 10% 6%;
+  --sidebar-ring: 43 92% 55%;
+  --gold: 43 92% 55%;
+  --gold-bright: 45 96% 66%;
+  --gold-soft: 42 60% 70%;
+  --gold-deep: 34 70% 42%;
+  --gold-tint: 42 60% 12%;
+  --headline-accent: 43 92% 55%;
+  --neon-blue: 43 92% 55%;
+  --neon-purple: 36 85% 58%;
+  --neon-cyan: 45 96% 66%;
+  --gradient-hero: linear-gradient(135deg, hsl(45 96% 66%), hsl(40 92% 55%) 55%, hsl(33 80% 48%));
+  --gradient-card: linear-gradient(135deg, hsla(43, 92%, 55%, 0.07), hsla(36, 85%, 58%, 0.03));
+  --chart-1: 43 92% 55%;
+}
+
+/* ------------------------------------------------------------- crimson ---- */
+
+[data-accent="crimson"],
+[data-accent="crimson"] .cm-study {
+  --primary: 350 78% 38%;
+  --primary-foreground: 40 33% 99%;
+  --primary-glow: 350 85% 50%;
+  --accent: 350 78% 38%;
+  --accent-foreground: 40 33% 99%;
+  --ring: 350 78% 42%;
+  --sidebar-primary: 350 78% 38%;
+  --sidebar-primary-foreground: 40 33% 99%;
+  --sidebar-ring: 350 78% 42%;
+  --gold: 350 78% 38%;
+  --gold-bright: 352 88% 52%;
+  --gold-soft: 350 65% 62%;
+  --gold-deep: 345 70% 30%;
+  --gold-tint: 350 80% 96%;
+  --headline-accent: 352 88% 52%;
+  --neon-blue: 350 78% 38%;
+  --neon-purple: 345 70% 44%;
+  --neon-cyan: 352 88% 52%;
+  --gradient-hero: linear-gradient(135deg, hsl(352 85% 45%), hsl(347 80% 42%) 55%, hsl(340 78% 38%));
+  --gradient-card: linear-gradient(135deg, hsla(350, 78%, 38%, 0.05), hsla(345, 70%, 44%, 0.03));
+  --chart-1: 350 78% 42%;
+}
+
+.dark[data-accent="crimson"],
+.dark[data-accent="crimson"] .cm-study,
+.vibrant[data-accent="crimson"],
+.vibrant[data-accent="crimson"] .cm-study {
+  --primary: 350 85% 62%;
+  --primary-foreground: 240 10% 6%;
+  --primary-glow: 352 90% 70%;
+  --accent: 350 85% 62%;
+  --accent-foreground: 240 10% 6%;
+  --ring: 350 85% 62%;
+  --sidebar-primary: 350 85% 62%;
+  --sidebar-primary-foreground: 240 10% 6%;
+  --sidebar-ring: 350 85% 62%;
+  --gold: 350 85% 62%;
+  --gold-bright: 352 90% 70%;
+  --gold-soft: 350 55% 72%;
+  --gold-deep: 346 60% 45%;
+  --gold-tint: 350 50% 13%;
+  --headline-accent: 352 90% 70%;
+  --neon-blue: 350 85% 62%;
+  --neon-purple: 345 75% 60%;
+  --neon-cyan: 352 90% 70%;
+  --gradient-hero: linear-gradient(135deg, hsl(352 90% 70%), hsl(350 85% 62%) 55%, hsl(344 72% 50%));
+  --gradient-card: linear-gradient(135deg, hsla(350, 85%, 62%, 0.07), hsla(345, 75%, 60%, 0.03));
+  --chart-1: 350 85% 62%;
+}
+
+/* ------------------------------------------------------------- emerald ---- */
+
+[data-accent="emerald"],
+[data-accent="emerald"] .cm-study {
+  --primary: 160 65% 30%;
+  --primary-foreground: 40 33% 99%;
+  --primary-glow: 160 60% 42%;
+  --accent: 160 65% 30%;
+  --accent-foreground: 40 33% 99%;
+  --ring: 160 65% 34%;
+  --sidebar-primary: 160 65% 30%;
+  --sidebar-primary-foreground: 40 33% 99%;
+  --sidebar-ring: 160 65% 34%;
+  --gold: 160 65% 30%;
+  --gold-bright: 160 60% 44%;
+  --gold-soft: 158 45% 55%;
+  --gold-deep: 158 60% 24%;
+  --gold-tint: 160 55% 94%;
+  --headline-accent: 160 60% 44%;
+  --neon-blue: 160 65% 30%;
+  --neon-purple: 155 55% 36%;
+  --neon-cyan: 160 60% 44%;
+  --gradient-hero: linear-gradient(135deg, hsl(160 60% 36%), hsl(158 58% 32%) 55%, hsl(155 60% 28%));
+  --gradient-card: linear-gradient(135deg, hsla(160, 65%, 30%, 0.05), hsla(155, 55%, 36%, 0.03));
+  --chart-1: 160 65% 34%;
+}
+
+.dark[data-accent="emerald"],
+.dark[data-accent="emerald"] .cm-study,
+.vibrant[data-accent="emerald"],
+.vibrant[data-accent="emerald"] .cm-study {
+  --primary: 160 55% 55%;
+  --primary-foreground: 240 10% 6%;
+  --primary-glow: 158 65% 65%;
+  --accent: 160 55% 55%;
+  --accent-foreground: 240 10% 6%;
+  --ring: 160 55% 55%;
+  --sidebar-primary: 160 55% 55%;
+  --sidebar-primary-foreground: 240 10% 6%;
+  --sidebar-ring: 160 55% 55%;
+  --gold: 160 55% 55%;
+  --gold-bright: 158 65% 65%;
+  --gold-soft: 158 45% 68%;
+  --gold-deep: 158 50% 40%;
+  --gold-tint: 160 45% 12%;
+  --headline-accent: 158 65% 65%;
+  --neon-blue: 160 55% 55%;
+  --neon-purple: 155 50% 55%;
+  --neon-cyan: 158 65% 65%;
+  --gradient-hero: linear-gradient(135deg, hsl(158 65% 65%), hsl(160 55% 55%) 55%, hsl(156 50% 45%));
+  --gradient-card: linear-gradient(135deg, hsla(160, 55%, 55%, 0.07), hsla(155, 50%, 55%, 0.03));
+  --chart-1: 160 55% 55%;
+}
+
+/* --------------------------------------------------------------- royal ---- */
+
+[data-accent="royal"],
+[data-accent="royal"] .cm-study {
+  --primary: 222 72% 44%;
+  --primary-foreground: 40 33% 99%;
+  --primary-glow: 222 80% 55%;
+  --accent: 222 72% 44%;
+  --accent-foreground: 40 33% 99%;
+  --ring: 222 72% 48%;
+  --sidebar-primary: 222 72% 44%;
+  --sidebar-primary-foreground: 40 33% 99%;
+  --sidebar-ring: 222 72% 48%;
+  --gold: 222 72% 44%;
+  --gold-bright: 222 82% 58%;
+  --gold-soft: 222 60% 68%;
+  --gold-deep: 222 65% 32%;
+  --gold-tint: 222 75% 95%;
+  --headline-accent: 222 82% 58%;
+  --neon-blue: 222 72% 44%;
+  --neon-purple: 225 65% 50%;
+  --neon-cyan: 222 82% 58%;
+  --gradient-hero: linear-gradient(135deg, hsl(222 80% 50%), hsl(222 72% 44%) 55%, hsl(225 70% 38%));
+  --gradient-card: linear-gradient(135deg, hsla(222, 72%, 44%, 0.05), hsla(225, 65%, 50%, 0.03));
+  --chart-1: 222 72% 48%;
+}
+
+.dark[data-accent="royal"],
+.dark[data-accent="royal"] .cm-study,
+.vibrant[data-accent="royal"],
+.vibrant[data-accent="royal"] .cm-study {
+  --primary: 217 88% 66%;
+  --primary-foreground: 240 10% 6%;
+  --primary-glow: 217 92% 74%;
+  --accent: 217 88% 66%;
+  --accent-foreground: 240 10% 6%;
+  --ring: 217 88% 66%;
+  --sidebar-primary: 217 88% 66%;
+  --sidebar-primary-foreground: 240 10% 6%;
+  --sidebar-ring: 217 88% 66%;
+  --gold: 217 88% 66%;
+  --gold-bright: 217 92% 74%;
+  --gold-soft: 217 60% 74%;
+  --gold-deep: 218 60% 48%;
+  --gold-tint: 217 55% 13%;
+  --headline-accent: 217 92% 74%;
+  --neon-blue: 217 88% 66%;
+  --neon-purple: 220 70% 62%;
+  --neon-cyan: 217 92% 74%;
+  --gradient-hero: linear-gradient(135deg, hsl(217 92% 74%), hsl(217 88% 66%) 55%, hsl(220 75% 55%));
+  --gradient-card: linear-gradient(135deg, hsla(217, 88%, 66%, 0.07), hsla(220, 70%, 62%, 0.03));
+  --chart-1: 217 88% 66%;
+}
+
+/* Vibrant keeps its compilation identity. This block is last and repeats the
+   attribute in the selector on purpose: `.vibrant[data-accent]` (0,2,0) ties the
+   accent blocks and wins on order, while plain `.vibrant` (0,1,0) would lose to
+   them. The accent still owns `--primary`, `--gold-*`, the sidebar and chart-1;
+   vibrant's legacy neon aliases and spectrum hero are the mode's own colour
+   distribution, not the learner's accent. */
+.vibrant[data-accent],
+.vibrant[data-accent] .cm-study {
+  --neon-blue: 217 88% 66%;
+  --neon-purple: 350 85% 62%;
+  --neon-cyan: 160 55% 55%;
+  --gradient-hero: linear-gradient(135deg, hsl(45 96% 66%), hsl(350 85% 62%) 35%, hsl(217 88% 66%) 68%, hsl(160 55% 55%));
+}

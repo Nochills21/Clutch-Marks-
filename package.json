@@ -14,6 +14,8 @@
     "build:dev": "vite build --mode development",
     "build:cloudflare": "npm run build && node scripts/prepare-cloudflare-pages.cjs",
     "check:css": "node scripts/check-css-classes.cjs",
+    "check:migrations": "node scripts/check-migrations.cjs",
+    "check:project-ref": "node scripts/check-project-ref.cjs",
     "build:single": "vite build --config vite.single.config.ts && node scripts/build-single-file.cjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
