@@ -86,7 +86,7 @@ export function ogImageUrl(meta: Pick<RouteMeta, "ogImage">): string {
 }
 
 /**
- * "Full access is $40/month, $20/month when billed quarterly ($60), …" — the
+ * "Full access is $10/month, $8.33/month when billed quarterly ($25), …" — the
  * one sentence the FAQ and the JSON-LD both use, assembled from `plans`.
  */
 function priceAnswer(): string {
