@@ -58,13 +58,16 @@ webhook is the only writer.
 
   | Plan | Amount | Recurs | Price id |
   |---|---|---|---|
-  | Monthly | $20.00 | every month | `price_1UVmz5Q3xk2ovSDMNtZxMoz6` |
-  | 3 Months | $45.00 | every 3 months | `price_1UVUmDQ3xk2ovSDMiGo3YCK9` |
-  | Annual | $100.00 | every year | `price_1UVmz6Q3xk2ovSDMjndzjLiV` |
+  | Monthly | $10.00 | every month | `price_1UZtWSQ3xk2ovSDMq6zDI7A0` |
+  | 3 Months | $25.00 | every 3 months | `price_1UZtWSQ3xk2ovSDMCK8uzoYD` |
+  | Annual | $85.00 | every year | `price_1UZtWSQ3xk2ovSDMDfp45CxS` |
 
-  The 2026-10-29 price change replaced the $30 monthly and $80 annual Prices
+  The 2026-11-09 reprice replaced the $20 / $45 / $100 Prices
+  (`price_1UVmz5Q3xk2ovSDMNtZxMoz6`, `price_1UVUmDQ3xk2ovSDMiGo3YCK9`,
+  `price_1UVmz6Q3xk2ovSDMjndzjLiV`) with the ids above; the old ones are archived.
+  The 2026-10-29 change before it replaced the $30 monthly and $80 annual Prices
   (`price_1UVUmDQ3xk2ovSDM0vaSML20`, `price_1UVUmDQ3xk2ovSDM80b8taAE`); those two
-  are archived and the new Prices are each product's default.
+  are archived as well.
 
   `billing` re-reads the Price before every Checkout and refuses to charge when
   its amount, currency or interval disagrees with `price_total`/`months`
@@ -72,13 +75,13 @@ webhook is the only writer.
   `plans`, create a new Stripe Price, update `stripe_price_id`.
 - **Adaptive Pricing: on** (account setting; `billing` sends no `adaptive_pricing`).
   Checkout presents the student's local currency — a Saudi visitor is shown the
-  $20 plan as **SAR 78.06**, i.e. the SAR peg (3.75/USD) plus Stripe's 2–4%
-  conversion fee, which the customer pays. Session `currency`/`amount_total`
+  monthly plan in SAR at the peg (3.75/USD) plus Stripe's 2–4% conversion fee,
+  which the customer pays. Session `currency`/`amount_total`
   remain USD, so a Stripe API read looks unchanged; only the hosted page shows
   the local amount. This is a deliberate trade for local payment methods
   (Klarna, Amazon Pay and Link need local presentment). Disabling it is
   `adaptive_pricing[enabled]=false` on the Checkout Session — verified to render
-  `$20.00` — and would have to be paired with copy that no longer promises
+  the USD amount — and would have to be paired with copy that no longer promises
   local-currency flexibility.
 - **Payment methods:** Stripe's dynamic set, configured in the Dashboard
   (Settings → Payments). The Checkout Session API now **rejects**
