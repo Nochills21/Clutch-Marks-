@@ -34,6 +34,7 @@ import { format } from "date-fns";
 // the login form does, and the database refuses admin work without it.
 import { TwoFactorSettings } from "@/components/TwoFactor";
 import { AppearancePanel } from "@/components/AppearancePanel";
+import { ChangelogSettings } from "@/components/ChangelogSettings";
 import { AtSign, Check, CreditCard, Loader2, Lock, Mail, KeyRound, UserRound } from "lucide-react";
 
 type ProfileRow = {
@@ -415,6 +416,8 @@ export default function Settings() {
       </Card>
 
       <AppearancePanel />
+
+      <ChangelogSettings />
 
       <BillingCard />
 

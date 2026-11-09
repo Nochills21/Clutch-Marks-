@@ -24,6 +24,7 @@ import { BrandLockup } from "@/components/BrandMark";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SITE } from "@/lib/site";
 import { liveSocials } from "@/lib/socials";
+import { APP_VERSION } from "@/lib/changelog";
 
 
 const studentLinkGroups = [
@@ -110,7 +111,8 @@ const adminLinks = [
 ];
 
 // App version shown in small writing at the bottom of the sidebar.
-// Keep in sync with package.json "version".
+// APP_VERSION comes from package.json through @/lib/changelog, the same value
+// the release notes use.
 // 1.2.0 — every archive paper is filed under a topic of its own level, so the
 // past-paper archive's subject/topic/level pickers (and a topic page's "Past
 // papers" link) return real papers instead of widening to the subject; plus the
@@ -132,8 +134,6 @@ const adminLinks = [
 // itself, and every question card now carries its board, specification point,
 // difficulty and syllabus, with a specification-only filter and a layered
 // solution reveal on the topic quiz.
-const APP_VERSION = "1.5.0";
-
 // Brand glyphs for the footer links. lucide ships no TikTok or WhatsApp mark, so
 // those two borrow the nearest neutral shape; the aria-label carries the name,
 // and a channel with no href is not rendered at all (see lib/socials.ts).
