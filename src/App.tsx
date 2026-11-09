@@ -14,6 +14,8 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/lib/auth";
 import { SkinProvider } from "@/components/SkinProvider";
+import { AccentProvider } from "@/components/AccentProvider";
+import { AppearanceSync } from "@/components/AppearanceSync";
 import { SessionReplacedNotice } from "@/components/SessionReplacedNotice";
 import { isTransientError } from "@/lib/net";
 import { PublicShell } from "@/components/PublicShell";
@@ -198,6 +200,7 @@ const App = () => (
         `html.class` (light/dark), this one owns `html[data-skin]`. Mounted above
         the router so the Appearance panel and every page read one source. */}
     <SkinProvider>
+    <AccentProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Sonner />
@@ -216,6 +219,10 @@ const App = () => (
             <AuthProvider>
               {/* Explains the signed-out tab when a newer sign-in replaced it. */}
               <SessionReplacedNotice />
+              {/* Reads the account's mode, skin and accent once the session
+                  exists, and writes them back when they change. Without this
+                  mount the preferences were saved per device only. */}
+              <AppearanceSync />
               <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
@@ -323,6 +330,7 @@ const App = () => (
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
+    </AccentProvider>
     </SkinProvider>
   </ThemeProvider>
 );
