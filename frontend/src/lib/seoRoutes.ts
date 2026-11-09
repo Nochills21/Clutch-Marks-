@@ -425,7 +425,7 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/progress",
     title: "Progress — Clutch Marks",
     description:
-      "Track per-subject aggregates and per-topic mastery in one colour-coded view of your strengths and weaknesses.",
+      "Track per-subject aggregates, per-topic mastery and your objective-level review loop in one colour-coded view of your strengths and weaknesses.",
     // Personal to the signed-in student: a crawler only ever sees the sign-in
     // redirect, so there is nothing here for the index to hold.
     noindex: true,
@@ -495,13 +495,6 @@ export const ROUTE_META: RouteMeta[] = [
       "Change your Clutch Marks username, and see the email you sign in with.",
     // Account-scoped: the page is the student's own identity, so there is
     // nothing here for an index to hold beyond the sign-in redirect.
-    noindex: true,
-  },
-  {
-    path: "/mastery",
-    title: "Mastery — Clutch Marks",
-    description:
-      "Your objective-level mastery: what you can already do, what you are getting wrong, and what is due to come back.",
     noindex: true,
   },
   {

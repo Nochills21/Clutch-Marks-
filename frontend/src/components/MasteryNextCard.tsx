@@ -1,6 +1,6 @@
 // Dashboard mastery card: the shortest path to the next mark.
 //
-// Reads the same two RPCs as /mastery — the weakest objective to do now and
+// Reads the same two RPCs as the Mastery tab of /progress — the weakest objective to do now and
 // how many reviews are overdue — and points at the loop page. Silent by
 // design: anonymous visitors, accounts with no objectives yet, and failed
 // reads all render nothing rather than a dead card.
@@ -83,7 +83,7 @@ export function MasteryNextCard() {
           </div>
         </div>
         <Button asChild size="sm" className="gap-1.5">
-          <Link to="/mastery">
+          <Link to="/progress?tab=mastery">
             {copy.cta} <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </Button>

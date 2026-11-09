@@ -1,6 +1,7 @@
-// Merged progress page: summary cards + subject aggregates + topic mastery grid.
+// Progress: one page, two URL-backed tabs — the subject/topic overview and the
+// objective-level mastery loop (formerly /mastery, which now redirects here).
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useMySubjects } from "@/hooks/useMySubjects";
@@ -10,7 +11,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SEOHead } from "@/components/SEOHead";
+import { MasteryPanel } from "@/components/MasteryPanel";
 import { SubjectGate } from "@/components/SubjectGate";
 import { QuestionTimeTrend } from "@/components/QuestionTimeTrend";
 import {
@@ -18,7 +21,7 @@ import {
 } from "@/lib/subjects";
 import {
   BookOpen, Brain, ClipboardList, Sparkles, FileText, Bookmark, AlertCircle,
-  ArrowRight, BarChart3, RotateCcw, Activity, TrendingUp, TrendingDown, Minus,
+  ArrowRight, BarChart3, RotateCcw, Activity, TrendingUp, TrendingDown, Minus, GraduationCap,
 } from "lucide-react";
 
 interface Row {
@@ -75,7 +78,7 @@ function bandLabel(pctVal: number, attempts: number) {
   return { label: "Needs work", icon: TrendingDown };
 }
 
-export default function ProgressPage() {
+function ProgressOverview() {
   const { user } = useAuth();
   const { pickedIds, loaded: prefsLoaded, isAdmin, needsSubjectPick } = useMySubjects();
   const [rows, setRows] = useState<Row[]>([]);
@@ -244,7 +247,6 @@ export default function ProgressPage() {
   if (needsSubjectPick) {
     return (
       <div className="space-y-6">
-        <SEOHead path="/progress" />
         <SubjectGate />
       </div>
     );
@@ -261,14 +263,12 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-6">
-      <SEOHead path="/progress" />
-
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <BarChart3 className="h-6 w-6 text-primary" /> Progress
-          </h1>
-          <p className="text-muted-foreground">Subject summaries, topic mastery, and where to focus next.</p>
+          <h2 className="text-lg font-semibold tracking-tight flex items-center gap-2">
+            <BarChart3 className="h-5 w-5 text-primary" /> Overview
+          </h2>
+          <p className="text-sm text-muted-foreground">Subject summaries and where to focus next.</p>
         </div>
         <div className="flex gap-2">
           <Select value={subjectFilter} onValueChange={setSubjectFilter}>
@@ -458,6 +458,56 @@ export default function ProgressPage() {
           })}
         </div>
       </section>
+    </div>
+  );
+}
+
+/**
+ * The page shell. The URL owns the tab (`?tab=mastery`), so /mastery can
+ * redirect here, a deep link survives a reload, and the sidebar carries one
+ * entry instead of two. Radix unmounts the inactive panel, so the overview's
+ * eight reads and the mastery RPCs do not run until their tab is open.
+ */
+export default function ProgressPage() {
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") === "mastery" ? "mastery" : "overview";
+
+  const changeTab = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === "mastery") next.set("tab", "mastery");
+    else next.delete("tab");
+    setParams(next, { replace: true });
+  };
+
+  return (
+    <div className="space-y-6">
+      <SEOHead path="/progress" />
+
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+          <BarChart3 className="h-6 w-6 text-primary" /> Progress
+        </h1>
+        <p className="text-muted-foreground">
+          Subject summaries, topic mastery, and the objective-level review loop in one place.
+        </p>
+      </div>
+
+      <Tabs value={tab} onValueChange={changeTab}>
+        <TabsList className="grid w-full max-w-xs grid-cols-2">
+          <TabsTrigger value="overview" className="gap-1.5">
+            <BarChart3 className="h-3.5 w-3.5" /> Overview
+          </TabsTrigger>
+          <TabsTrigger value="mastery" className="gap-1.5">
+            <GraduationCap className="h-3.5 w-3.5" /> Mastery
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="overview" className="mt-4">
+          <ProgressOverview />
+        </TabsContent>
+        <TabsContent value="mastery" className="mt-4">
+          <MasteryPanel />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
