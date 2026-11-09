@@ -796,6 +796,7 @@ export type Database = {
           created_at: string
           id: string
           material_id: string
+          review_later: boolean
           updated_at: string
           user_id: string
         }
@@ -805,6 +806,7 @@ export type Database = {
           created_at?: string
           id?: string
           material_id: string
+          review_later?: boolean
           updated_at?: string
           user_id: string
         }
@@ -814,6 +816,7 @@ export type Database = {
           created_at?: string
           id?: string
           material_id?: string
+          review_later?: boolean
           updated_at?: string
           user_id?: string
         }

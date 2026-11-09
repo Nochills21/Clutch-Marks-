@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-09T13:44:17.635Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-09T14:43:30.427Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -677,6 +677,7 @@ create table if not exists public."material_progress" (
   "completed_at" timestamp with time zone,
   "created_at" timestamp with time zone default now() not null,
   "updated_at" timestamp with time zone default now() not null,
+  "review_later" boolean default false not null,
   constraint "material_progress_pkey" PRIMARY KEY (id),
   constraint "material_progress_user_id_material_id_key" UNIQUE (user_id, material_id)
 );
@@ -4358,9 +4359,9 @@ alter table public."parent_link_invites" enable row level security;
 alter table public."login_lookup_throttle" enable row level security;
 alter table public."weekly_reports" enable row level security;
 alter table public."parent_student_links" enable row level security;
-alter table public."material_progress" enable row level security;
 alter table public."_seed_fixes" enable row level security;
 alter table public."past_papers" enable row level security;
+alter table public."material_progress" enable row level security;
 alter table public."flashcard_sets" enable row level security;
 alter table public."practice_attempts" enable row level security;
 alter table public."content_feedback" enable row level security;
