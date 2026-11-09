@@ -26,7 +26,14 @@ export const PRIVACY_CONTACT_EMAIL = SITE.supportEmail;
  * audit trail reads as a timeline; change them when the text changes.
  */
 export const PRIVACY_POLICY_VERSION = "2026-10-25.1";
-export const TERMS_VERSION = "2026-10-25.1";
+export const TERMS_VERSION = "2026-11-09.1";
+
+/**
+ * The terms page carries its own date. Rewriting the terms does not change the
+ * privacy notice, and a shared date would claim a change to the notice that
+ * never happened.
+ */
+export const TERMS_LAST_UPDATED = "9 November 2026";
 
 /** Human-readable date shown on the legal pages. */
 export const LEGAL_LAST_UPDATED = "25 October 2026";
