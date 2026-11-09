@@ -1,4 +1,6 @@
-// Mastery: the loop the objectives were built for.
+// Mastery panel: the loop the objectives were built for. It is the Mastery tab
+// of src/pages/ProgressPage.tsx, not a route of its own — /mastery redirects
+// there, so the two views share one page and one sidebar entry.
 //
 // Three things, in the order a student needs them:
 //   1. the weakest objective to do now — chosen by my_next_objective(), not by
@@ -22,7 +24,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SEOHead } from "@/components/SEOHead";
 import { QueryError } from "@/components/QueryError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
 import {
@@ -78,7 +79,7 @@ interface AnswerResult {
   corrected_mistake: boolean;
 }
 
-export default function Mastery() {
+export function MasteryPanel() {
   const { user } = useAuth();
   const [rows, setRows] = useState<ObjectiveMasteryRow[]>([]);
   const [next, setNext] = useState<NextObjectiveRow | null>(null);
@@ -152,17 +153,12 @@ export default function Mastery() {
 
   return (
     <div className="space-y-6">
-      {/* Copy comes from ROUTE_META (frontend/src/lib/seoRoutes.ts): a literal
-          route owns its head in exactly one place, and seoConsistency.test.ts
-          fails the build if a page repeats it. */}
-      <SEOHead path="/mastery" />
-
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <GraduationCap className="h-6 w-6 text-primary" /> Mastery
-          </h1>
-          <p className="text-muted-foreground">
+          <h2 className="text-lg font-semibold tracking-tight flex items-center gap-2">
+            <GraduationCap className="h-5 w-5 text-primary" /> Objective mastery
+          </h2>
+          <p className="text-sm text-muted-foreground">
             Mastery is per objective, not per topic — so a wrong answer points at the one thing to
             fix, and the checks come back on a widening schedule.
           </p>

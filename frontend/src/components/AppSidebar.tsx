@@ -1,7 +1,7 @@
 // Navigation: role-specific link sets (admin/student/parent) and the
 // student-preview toggle for admins. Calendar is handled by the study planner.
 import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
-  Megaphone, LogOut, Users, GraduationCap, FileCheck,
+  Megaphone, LogOut, Users, FileCheck,
   Layers, Library, BookMarked, Archive, Sparkles, Database,
   Target, Eye, EyeOff, History, CreditCard, MessageSquareHeart, Trophy, MailX,
   ShieldCheck, Wand2, ShieldAlert, ListChecks, Gauge, PenLine, CalendarDays, LogIn, Scale, Terminal,
@@ -51,11 +51,10 @@ const studentLinkGroups = [
   {
     title: "Progress",
     links: [
-      // Mastery is the objective-level review loop; Progress shows wider trends.
-      { title: "Mastery", url: "/mastery", icon: GraduationCap },
+      // One page for the broad picture and the objective-level review loop.
+      { title: "Progress", url: "/progress", icon: BarChart3 },
       { title: "Command words", url: "/command-words", icon: PenLine },
       { title: "Exam plan", url: "/exam-plan", icon: CalendarDays },
-      { title: "Progress", url: "/progress", icon: BarChart3 },
       { title: "Study Planner", url: "/study-planner", icon: Sparkles },
       { title: "Leaderboard", url: "/leaderboard", icon: Trophy },
     ],

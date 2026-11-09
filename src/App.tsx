@@ -118,9 +118,6 @@ const AdminSyllabusCoverage = lazy(() => import("./pages/admin/AdminSyllabusCove
 const AdminAiQuota = lazy(() => import("./pages/admin/AdminAiQuota"));
 // Phase 3.2: marks a student awarded themselves against the marker's checklist.
 const AdminMarkDisputes = lazy(() => import("./pages/admin/AdminMarkDisputes"));
-// The mastery loop: per-objective state, the weakest next action, and the checks
-// that are due to resurface. Personal, so it sits inside the approval gate.
-const Mastery = lazy(() => import("./pages/Mastery"));
 // Exam-technique surfaces: the command-word trainer, the exam-timetable plan and
 // the night-before brief. All account-scoped, so they live behind ApprovalGate
 // and are declared SPA-only (see spaRoutes.ts) rather than in ROUTE_META.
@@ -262,7 +259,8 @@ const App = () => (
                       <Route path="/study-planner" element={<StudyPlanner />} />
                       <Route path="/progress" element={<ProgressPage />} />
                       <Route path="/settings" element={<Settings />} />
-                      <Route path="/mastery" element={<Mastery />} />
+                      {/* One page now: Progress owns the overview and mastery tabs. */}
+                      <Route path="/mastery" element={<Navigate to="/progress?tab=mastery" replace />} />
                       <Route path="/command-words" element={<CommandWords />} />
                       <Route path="/exam-plan" element={<ExamPlan />} />
                       <Route path="/dashboard" element={<Dashboard />} />

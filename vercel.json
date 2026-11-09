@@ -38,6 +38,7 @@
     { "source": "/review", "destination": "/practice", "permanent": true },
     { "source": "/smart-revision", "destination": "/practice", "permanent": true },
     { "source": "/subject-progress", "destination": "/progress", "permanent": true },
+    { "source": "/mastery", "destination": "/progress?tab=mastery", "permanent": true },
     { "source": "/admin/users", "destination": "/admin/accounts", "permanent": true },
     { "source": "/admin/students", "destination": "/admin/accounts", "permanent": true },
     { "source": "/admin/admins", "destination": "/admin/accounts", "permanent": true }
