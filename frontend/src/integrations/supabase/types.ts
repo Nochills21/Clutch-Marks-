@@ -1248,6 +1248,7 @@ export type Database = {
           email: string | null
           full_name: string
           id: string
+          accent: string | null
           skin: string | null
           theme: string | null
           updated_at: string
@@ -1260,6 +1261,7 @@ export type Database = {
           email?: string | null
           full_name?: string
           id?: string
+          accent?: string | null
           skin?: string | null
           theme?: string | null
           updated_at?: string
@@ -1272,6 +1274,7 @@ export type Database = {
           email?: string | null
           full_name?: string
           id?: string
+          accent?: string | null
           skin?: string | null
           theme?: string | null
           updated_at?: string

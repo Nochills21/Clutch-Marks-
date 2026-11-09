@@ -10,9 +10,13 @@
 // student who picks System is asking the app to follow their OS appearance,
 // including when it changes at sunset.
 
-export type ThemePreference = "system" | "light" | "dark";
+export type ThemePreference = "system" | "light" | "dark" | "vibrant";
 
-export const THEMES = ["system", "light", "dark"] as const;
+// `vibrant` is a real mode the app ships (lib/themeMode.ts, ThemeToggle, the
+// `.vibrant` block in index.css). Leaving it out here was not a cosmetic gap:
+// `isThemePreference` gates what reaches the profile, so a Vibrant pick was
+// silently dropped on save and could never come back on another device.
+export const THEMES = ["system", "light", "dark", "vibrant"] as const;
 
 /** Brand default for someone who has never chosen. Matches ThemeProvider. */
 export const DEFAULT_THEME: ThemePreference = "dark";
@@ -42,8 +46,15 @@ export const THEME_INFO: Record<ThemePreference, ThemeInfo> = {
     name: "Dark",
     blurb: "The designed default: dark canvas, gold accents.",
   },
+  vibrant: {
+    id: "vibrant",
+    name: "Vibrant",
+    blurb: "A dark heart lit by all five of the specification colours.",
+  },
 };
 
 export function isThemePreference(value: unknown): value is ThemePreference {
-  return value === "system" || value === "light" || value === "dark";
+  return (
+    value === "system" || value === "light" || value === "dark" || value === "vibrant"
+  );
 }
