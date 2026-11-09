@@ -1450,16 +1450,17 @@
     --neon-cyan: 190 90% 45%;
     --neon-red: 0 84% 48%;
 
-    /* The navigation stays ink in both modes: it is the one dark anchor a paper
-       page gets, and it is what makes the skin recognisable on light. */
-    --sidebar-background: 213 29% 7%;
-    --sidebar-foreground: 210 16% 86%;
-    --sidebar-primary: 219 100% 62%;
-    --sidebar-primary-foreground: 213 29% 7%;
-    --sidebar-accent: 213 24% 14%;
-    --sidebar-accent-foreground: 210 16% 94%;
-    --sidebar-border: 213 18% 16%;
-    --sidebar-ring: 219 100% 62%;
+    /* The rail follows the mode like every other surface. It used to stay ink
+       in both modes as a "dark anchor", which meant switching to light changed
+       the page but not the one surface visible on every page. */
+    --sidebar-background: 45 20% 97%;
+    --sidebar-foreground: 213 22% 18%;
+    --sidebar-primary: 219 100% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 14% 92%;
+    --sidebar-accent-foreground: 213 29% 10%;
+    --sidebar-border: 45 10% 86%;
+    --sidebar-ring: 219 100% 47%;
 
     --success: 158 55% 32%;
     --success-foreground: 0 0% 100%;

@@ -10,6 +10,7 @@ import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
 import { NavLink } from "@/components/NavLink";
 import { useAuth, enterStudentPreview } from "@/lib/auth";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SidebarModeSwitch } from "@/components/SidebarModeSwitch";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarFooter, SidebarHeader,
@@ -260,6 +261,9 @@ export function AppSidebar() {
           )
         )}
         <Separator className="bg-sidebar-border/50" />
+        {/* The rail is the one surface on every page, so the explicit
+            light/dark/vibrant choice lives here as well as in the header. */}
+        <SidebarModeSwitch />
         <div className="flex items-center justify-between gap-2">
           <ThemeToggle variant="ghost" size="icon" />
           {/* Signed-out visitors reach this shell through the public study
