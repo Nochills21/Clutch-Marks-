@@ -57,7 +57,7 @@ function secretKey(): string {
 /** Minimal Stripe client: form-encoded, JSON out, errors as BillingError. */
 async function stripe(
   path: string,
-  init: { method?: string; form?: Record<string, string> } = {},
+  init: { method?: string; form?: Record<string, string>; idempotencyKey?: string } = {},
 ): Promise<Record<string, unknown>> {
   const method = init.method ?? (init.form ? "POST" : "GET");
   const body = init.form ? new URLSearchParams(init.form).toString() : undefined;
@@ -66,6 +66,7 @@ async function stripe(
     headers: {
       Authorization: `Bearer ${secretKey()}`,
       ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
+      ...(init.idempotencyKey ? { "Idempotency-Key": init.idempotencyKey } : {}),
     },
     body,
   });
@@ -326,7 +327,20 @@ Deno.serve(async (req) => {
     if (customerId) form.customer = customerId;
     else if (user.email) form.customer_email = user.email;
 
-    const session = await stripe("/checkout/sessions", { form });
+    // A double click, a retried request or two open tabs each passed the
+    // `already_subscribed` check above — it reads the database, and none of those
+    // three sessions exists yet at that point. Stripe then creates one
+    // subscription per completed Checkout, so the student can end up billed
+    // twice for the same plan. The idempotency key makes Stripe replay the first
+    // session for any repeat inside the window, which is the only place this can
+    // be fixed: the browser cannot be trusted to suppress its own second click.
+    // The window is deliberately coarse (10 minutes) — Stripe keeps a key for
+    // 24 hours, so a *later* legitimate attempt still gets a fresh session.
+    const bucket = Math.floor(Date.now() / 600_000);
+    const session = await stripe("/checkout/sessions", {
+      form,
+      idempotencyKey: `checkout:${user.id}:${plan.id}:${bucket}`,
+    });
     if (!session.url) {
       throw new BillingError(502, "stripe_error", "Stripe did not return a checkout URL.");
     }
