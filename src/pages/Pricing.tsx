@@ -278,10 +278,18 @@ export default function Pricing() {
         {PLANS.map(p => {
           const isCurrent = p.id === planId && LIVE_STATUSES.includes(status ?? "");
           const isBusy = starting === p.id;
+          const paidPlan = p.id === "free" ? null : planById(p.id);
+          // The note sits above the CTA so every action can share one baseline,
+          // whether the plan is free, trialing or already active.
+          const note = p.id === "free"
+            ? "No card required."
+            : !hasAccess && paidPlan
+              ? `Free for ${TRIAL_DAYS} days, then ${totalOf(paidPlan)} ${paidPlan.months === 1 ? "per month" : paidPlan.months === 12 ? "per year" : "per term"}`
+              : null;
           return (
-            <Card key={p.id} className={`relative neon-border ${p.highlight ? "border-primary/60 shadow-lg shadow-primary/10" : ""}`}>
+            <Card key={p.id} className={`relative neon-border flex flex-col ${p.highlight ? "border-primary/60 shadow-lg shadow-primary/10" : ""}`}>
               {p.highlight && (
-                <Badge className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground border-0">Most popular</Badge>
+                <Badge className="absolute -top-2.5 left-1/2 -translate-x-1/2 border-0 bg-primary text-primary-foreground">Most popular</Badge>
               )}
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">{p.name}</CardTitle>
@@ -291,48 +299,43 @@ export default function Pricing() {
                 </div>
                 <CardDescription className="text-xs">{p.blurb}</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <ul className="space-y-2 min-h-[120px]">
+              <CardContent className="flex flex-1 flex-col gap-4">
+                <ul className="flex-1 space-y-2">
                   {p.features.map(f => (
                     <li key={f} className="flex gap-2 text-xs">
-                      <Check className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                      <Check className="h-3.5 w-3.5 text-success shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
-                {p.id === "free" ? (
-                  <Button variant="outline" className="w-full" disabled>
-                    {hasAccess ? "Included in your plan" : "Your current plan"}
-                  </Button>
-                ) : isCurrent ? (
-                  <Button className="w-full" disabled>{isTrialing ? "Your free trial" : "Current plan"}</Button>
-                ) : canManageBilling ? (
-                  <Button variant="outline" className="w-full gap-2" onClick={openPortal} disabled={openingPortal}>
-                    <CreditCard className="h-4 w-4" /> Manage billing
-                  </Button>
-                ) : (
-                  <Button
-                    className="w-full bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground"
-                    disabled={authLoading || Boolean(starting)}
-                    onClick={() => startCheckout(p.id)}
-                  >
-                    {isBusy ? (
-                      <><Loader2 className="h-4 w-4 animate-spin mr-1.5" /> Opening Stripe…</>
-                    ) : (
-                      <>{lapsed ? "Subscribe again" : "Start free trial"} <ArrowRight className="h-3.5 w-3.5 ml-1" /></>
-                    )}
-                  </Button>
-                )}
-                {p.id !== "free" && !hasAccess && (() => {
-                  const plan = planById(p.id);
-                  if (!plan) return null;
-                  const term = plan.months === 1 ? "per month" : plan.months === 12 ? "per year" : "per term";
-                  return (
-                    <p className="text-center text-[12px] md:text-[11px] text-muted-foreground">
-                      Free for {TRIAL_DAYS} days, then {totalOf(plan)} {term}
-                    </p>
-                  );
-                })()}
+                <div className="mt-auto space-y-2">
+                  <p className="min-h-[2.25rem] text-center text-[11px] leading-snug text-muted-foreground">
+                    {note ?? "\u00A0"}
+                  </p>
+                  {p.id === "free" ? (
+                    <Button variant="outline" className="w-full" disabled>
+                      {hasAccess ? "Included in your plan" : "Your current plan"}
+                    </Button>
+                  ) : isCurrent ? (
+                    <Button className="w-full" disabled>{isTrialing ? "Your free trial" : "Current plan"}</Button>
+                  ) : canManageBilling ? (
+                    <Button variant="outline" className="w-full gap-2" onClick={openPortal} disabled={openingPortal}>
+                      <CreditCard className="h-4 w-4" /> Manage billing
+                    </Button>
+                  ) : (
+                    <Button
+                      className="w-full"
+                      disabled={authLoading || Boolean(starting)}
+                      onClick={() => startCheckout(p.id)}
+                    >
+                      {isBusy ? (
+                        <><Loader2 className="h-4 w-4 animate-spin mr-1.5" /> Opening Stripe…</>
+                      ) : (
+                        <>{lapsed ? "Subscribe again" : "Start free trial"} <ArrowRight className="h-3.5 w-3.5 ml-1" /></>
+                      )}
+                    </Button>
+                  )}
+                </div>
               </CardContent>
             </Card>
           );

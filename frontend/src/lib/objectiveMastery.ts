@@ -1,10 +1,10 @@
 // What the mastery loop's numbers mean, in one place.
 //
 // The rows come from public.my_objective_mastery() and public.my_next_objective()
-// (supabase/migrations/20261009200000_objective_mastery_loop.sql), recomputed on
-// every call from the student's own attempts. The schedule behind them is a
-// five-step ladder — 1, 3, 7, 16, 35 days — advanced by answers, never by the
-// client.
+// (supabase/migrations/20261009200000_objective_mastery_loop.sql and
+// 20261110130000_mastery_confidence_reads.sql), recomputed on every call from
+// the student's own objective_evidence. The schedule behind them is a five-step
+// ladder — 1, 3, 7, 16, 35 days — advanced by answers, never by the client.
 //
 // This module only decides how those rows are labelled, ordered, grouped and
 // phrased, so the page and any future surface agree about what "weakest" and
@@ -15,6 +15,20 @@
 // inside a helper cannot be.
 
 export type MasteryState = "not_started" | "working" | "mastered";
+
+/**
+ * Read-time confidence, derived from the append-only evidence.
+ *
+ *   none   — no evidence for this objective
+ *   low    — evidence exists, but not every check has been seen across days
+ *   medium — every check seen, on two separate days, with one spaced correct
+ *   high   — every check currently right, across 3+ days and 7+ days span, with
+ *            every check answered correctly after a 24h gap and a delayed check
+ *
+ * A confidence label is advice about how much to trust the mastery state, not a
+ * score, and it never advances the review ladder.
+ */
+export type MasteryConfidence = "none" | "low" | "medium" | "high";
 
 export interface ObjectiveMasteryRow {
   subject_slug: string;
@@ -36,6 +50,14 @@ export interface ObjectiveMasteryRow {
   due_at: string | null;
   overdue: boolean;
   last_reviewed_at: string | null;
+  evidence_count: number;
+  spaced_correct_checks: number;
+  days_with_evidence: number;
+  first_evidence_at: string | null;
+  last_evidence_at: string | null;
+  delayed_correct: number;
+  confidence: string;
+  confidence_rank: number;
 }
 
 export type NextAction = "review" | "practise" | "start";
@@ -57,6 +79,10 @@ export interface NextObjectiveRow {
   stage: number;
   due_at: string | null;
   overdue: boolean;
+  confidence: string;
+  confidence_rank: number;
+  evidence_count: number;
+  days_with_evidence: number;
 }
 
 export interface StateMeta {
@@ -93,6 +119,54 @@ const UNKNOWN_STATE: StateMeta = {
 
 export function stateMeta(state: string): StateMeta {
   return STATE_META[state as MasteryState] ?? UNKNOWN_STATE;
+}
+
+export interface ConfidenceMeta {
+  label: string;
+  /** What the label means, written for the student rather than for the model. */
+  blurb: string;
+  /** Badge classes, matching the rest of the app's tone vocabulary. */
+  tone: string;
+  /** Higher means more evidence. Used when ordering mastered objectives. */
+  rank: number;
+}
+
+export const CONFIDENCE_META: Record<MasteryConfidence, ConfidenceMeta> = {
+  none: {
+    label: "No evidence",
+    blurb: "No answers recorded yet, so there is nothing to be confident about.",
+    tone: "bg-muted text-muted-foreground",
+    rank: 0,
+  },
+  low: {
+    label: "Thin evidence",
+    blurb: "Some answers, but not enough days or spaced checks to call this held.",
+    tone: "bg-amber-500/10 text-amber-700",
+    rank: 1,
+  },
+  medium: {
+    label: "Repeated",
+    blurb: "Every check has been seen across at least two days, with one spaced correct answer.",
+    tone: "bg-sky-500/10 text-sky-700",
+    rank: 2,
+  },
+  high: {
+    label: "Retained",
+    blurb: "Every check is right across several days, including delayed and spaced answers.",
+    tone: "bg-emerald-500/10 text-emerald-700",
+    rank: 3,
+  },
+};
+
+const UNKNOWN_CONFIDENCE: ConfidenceMeta = {
+  label: "Unknown",
+  blurb: "This build has no copy for the confidence level the report returned.",
+  tone: "bg-muted text-muted-foreground",
+  rank: 0,
+};
+
+export function confidenceMeta(confidence: string): ConfidenceMeta {
+  return CONFIDENCE_META[confidence as MasteryConfidence] ?? UNKNOWN_CONFIDENCE;
 }
 
 /** Days between reviews, by ladder rung. Mirrors objective_review_interval(). */

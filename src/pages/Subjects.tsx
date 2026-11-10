@@ -119,19 +119,22 @@ export default function Subjects() {
             const href = `/study/${o.subjectSlug}/${o.level.toLowerCase()}`;
 
             const inner = (
-              <CardContent className="flex items-center gap-3 py-5">
+              <CardContent className="flex min-w-0 items-center gap-3 py-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
                   <Icon className="h-5 w-5 text-primary" />
                 </div>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="truncate font-medium">{o.subjectName}</p>
-                  <p className="text-xs text-muted-foreground">{o.levelLabel}</p>
+                  <p className="line-clamp-2 font-medium leading-snug">{o.subjectName}</p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <p className="text-xs text-muted-foreground">{o.levelLabel}</p>
+                    {isYours && (
+                      <Badge variant="secondary" className="shrink-0 text-[11px] md:text-[10px]">
+                        Yours
+                      </Badge>
+                    )}
+                  </div>
                 </div>
-                {isYours ? (
-                  <Badge variant="secondary" className="shrink-0 text-[11px] md:text-[10px]">
-                    Yours
-                  </Badge>
-                ) : isAdmin || !user ? null : (
+                {isYours ? null : isAdmin || !user ? null : (
                   <span className="flex shrink-0 items-center gap-1 text-xs text-primary">
                     {adding === o.id ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -149,7 +152,7 @@ export default function Subjects() {
 
             // Dimming means "on the plan but not picked yet" — it is meaningless
             // for a signed-out visitor, whose cards below are plain links.
-            const cardClass = `h-full transition-colors ${
+            const cardClass = `h-full w-full min-w-0 transition-colors ${
               isYours || isAdmin || !user ? "hover:border-primary/50" : "opacity-80 hover:opacity-100"
             }`;
 
@@ -157,14 +160,14 @@ export default function Subjects() {
             // straight away; a signed-in student without this subject has to
             // join it on the way through.
             return isAdmin || isYours || !user ? (
-              <Link key={o.id} to={href} className="group">
+              <Link key={o.id} to={href} className="group block w-full min-w-0">
                 <Card className={cardClass}>{inner}</Card>
               </Link>
             ) : (
               <button
                 key={o.id}
                 type="button"
-                className="group text-left"
+                className="group w-full min-w-0 text-left"
                 disabled={adding !== null}
                 onClick={() => openSubject(o.id, href)}
               >

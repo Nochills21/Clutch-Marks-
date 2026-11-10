@@ -139,21 +139,30 @@ Schema: [supabase/migrations/20261009200000_objective_mastery_loop.sql](../supab
 — applied live today, rolled into [supabase/base.sql](../supabase/base.sql).
 
 An objective that is answered once is not an objective that is held. The loop is
-three pieces:
+these read surfaces:
 
 | Piece | What it is |
 | --- | --- |
 | `public.objective_reviews` | The resurfacing schedule: one row per (student, objective) — `stage`, `reviews`, `lapses`, `last_correct`, `due_at`. **Read-only to students**: there is no insert or update policy, so the schedule cannot be rewritten by the client. A PATCH returns 204 and changes nothing; the probe asserts that. |
-| `public.my_objective_mastery()` | Per-objective state across every topic that has objectives: `checks`, `attempted`, `correct`, `state` (`not_started` / `working` / `mastered`), plus the schedule. Security invoker, no uid parameter. |
-| `public.my_next_objective()` | The single weakest thing to do next, as one row with an `action` of `review` / `practise` / `start`. Overdue reviews first (most overdue at the top), then the worst ratio, then never-started, then the least recently reviewed — so there is always an action rather than an empty panel. |
-| `public.objective_review_questions(_objective_id, _limit)` | The checks to resurface for one objective, **without `correct_option`**: the answer key stays on the server and `check_practice_answer()` reveals it only after the student commits. |
+| `public.my_objective_mastery()` | Per-objective state across every topic that has objectives: `checks`, `attempted`, `correct`, `state` (`not_started` / `working` / `mastered`), plus the schedule and the evidence metrics: `evidence_count`, `spaced_correct_checks`, `days_with_evidence`, `first_evidence_at`, `last_evidence_at`, `delayed_correct`, `confidence`, `confidence_rank`. Security invoker, no uid parameter. |
+| `public.my_next_objective()` | The single weakest thing to do next, as one row with an `action` of `review` / `practise` / `start`, plus `confidence`, `confidence_rank`, `evidence_count` and `days_with_evidence`. Overdue reviews first (most overdue at the top), then the worst ratio, then never-started, then the least recently reviewed — so there is always an action rather than an empty panel. Within mastered objectives, low confidence sorts before medium and high. |
+| `public.objective_review_questions(_objective_id, _limit)` | The checks to resurface for one objective, **without `correct_option`**, plus `evidence_count` and `last_evidence_at`. Only published quizzes are returned, and the answer key stays on the server: `check_practice_answer()` reveals it only after the student commits. |
+| `public.topic_objective_mastery(_topic_id)` | One topic's objectives, including `evidence_count`, `days_with_evidence`, `confidence` and `confidence_rank`. Security invoker, no uid parameter. |
+| `public.my_objective_evidence(_objective_id, _limit)` | The caller's own evidence rows for one objective — date, question text, difficulty, source, selected option, right/wrong, delayed and legacy flags. It never returns `correct_option`. |
 
 ### Where the evidence comes from
 
 `public.practice_attempts` — already the one row per (student, question) that
-practice mode writes. A trigger (`practice_attempts_objective_review`) folds every
-answer into the schedule, so the client never has to remember to do it and any
-future answer path is covered by construction.
+practice mode writes. Since `20261110120000`, `check_practice_answer()` and
+`grade_quiz()` call the server-only `record_objective_evidence()` writer
+explicitly; the old trigger is gone, and direct client writes to
+`practice_attempts` are refused. `public.objective_evidence` is the append-only
+ledger; `practice_attempts` remains the current-state projection.
+
+`20261110130000` adds the read layer: confidence is computed from evidence in
+`my_objective_evidence_stats()`, and only questions in published quizzes count.
+The four bands are `none`, `low`, `medium` and `high`; the rule lives in SQL, not
+in the frontend. State is unchanged — confidence never promotes or demotes it.
 
 `grade_quiz()` used to write only `quiz_attempts`, which meant a student answering
 a topic's checkpoint quiz moved their score and **nothing else**. It now writes
@@ -174,10 +183,16 @@ stop seeing it.
 ([frontend/src/components/MasteryPanel.tsx](../frontend/src/components/MasteryPanel.tsx), private/noindex,
 labelled and ordered by [frontend/src/lib/objectiveMastery.ts](../frontend/src/lib/objectiveMastery.ts)):
 the next-action card, what is due to resurface, and every objective grouped by
-topic with its state, its count and its due date. Running a check answers through
+topic with its state, confidence badge, its count and its due date. Running a check answers through
 `check_practice_answer()` — the same call practice mode makes — so answering on
 this page moves the same schedule as answering anywhere else, and the new due date
 is shown afterwards.
+
+The topic badge is **Retained**, not "Exam-ready": it needs every objective to be
+mastered *and* evidence-backed at medium or high confidence. Each objective's
+"Evidence behind this objective" drawer reads `my_objective_evidence()` on demand
+and shows the last answers without ever exposing the correct option. The topic
+notes page uses the same predicate.
 
 The panel also carries the teaching. Opening any objective's checks loads its
 `teach` block from `public.learning_objectives` — readable without a role, the same
@@ -211,6 +226,13 @@ PASS  another account sees their own empty state, not this one
 PASS  another account reads none of these schedule rows — 0 rows
 PASS  an anonymous caller cannot call my_objective_mastery() / my_next_objective() / objective_review_questions() — HTTP 401
 ```
+
+The evidence/read layer is covered separately by
+`node .freebuff/probe-objective-evidence-live.cjs` — **43 checks, all passing**:
+the appends, the legacy backfill, direct-write refusals, `my_objective_evidence`
+(including its lack of `correct_option`), evidence metadata on
+`objective_review_questions`, confidence fields on all four read RPCs, and an
+anonymous 401.
 
 Separately, all five teach blocks were rendered through that converter straight
 from the live table, read as an anonymous client (the same path the panel uses):

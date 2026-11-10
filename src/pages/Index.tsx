@@ -28,7 +28,7 @@ const SubjectPicker = lazy(() =>
 
 function SubjectPickerButton() {
   return (
-    <Button asChild variant="outline" size="sm" className="gap-2">
+    <Button asChild variant="outline" size="sm" className="h-11 gap-2">
       <Link to="/subjects">
         <Settings2 className="h-4 w-4" /> My subjects
       </Link>
@@ -109,34 +109,31 @@ const TOOLS = [
     index: "01",
     icon: FileText,
     title: "Revision material",
-    desc: "Syllabus-matched material for every topic, written tight enough to revise a topic in minutes rather than hours.",
+    desc: "Syllabus-matched notes and material for every topic.",
     accent: "text-primary",
-    tile: "from-primary/15 to-primary/[0.04]",
   },
   {
     index: "02",
     icon: Brain,
     title: "Exam-style questions",
-    desc: "Topic questions marked instantly, with worked answers and an explanation for every step you miss.",
+    desc: "Topic questions marked instantly, with every step worked.",
     accent: "text-[hsl(var(--gold-soft))]",
-    tile: "from-[hsl(var(--gold-soft)/0.15)] to-[hsl(var(--gold-soft)/0.03)]",
   },
   {
     index: "03",
     icon: Archive,
     title: "Past papers",
-    desc: "Past papers and mark schemes from 2015 to 2025, sorted by session and component, ready for timed practice.",
+    desc: "Past papers and mark schemes from 2015 to 2025.",
     accent: "text-[hsl(var(--gold-deep))]",
-    tile: "from-[hsl(var(--gold-deep)/0.2)] to-[hsl(var(--gold-deep)/0.04)]",
   },
 ];
 
 const PILLARS = [
-  { icon: FileText, text: "Revision material for every topic and level" },
-  { icon: Brain, text: "Instant marking with worked explanations" },
-  { icon: Archive, text: "Past papers and mark schemes in one archive" },
-  { icon: TrendingUp, text: "Progress tracking that targets weak topics" },
-  { icon: Target, text: "A planner built around your exam dates" },
+  { icon: FileText, text: "Notes for every topic and level" },
+  { icon: Brain, text: "Instant marking with worked steps" },
+  { icon: Archive, text: "Past papers and mark schemes" },
+  { icon: TrendingUp, text: "Progress that targets weak topics" },
+  { icon: Target, text: "A planner built around your exams" },
   { icon: BookOpen, text: "Flashcards that resurface what you forget" },
 ];
 
@@ -162,10 +159,10 @@ export default function Index() {
             {/* Same destination as "Start revising"; on a 360–412 px header
                 both plus the toggle needed ~448 px, which is what squeezed the
                 wordmark. It returns from `sm` up. */}
-            <Button asChild variant="ghost" size="sm" className="hidden text-muted-foreground hover:text-foreground sm:inline-flex">
+            <Button asChild variant="ghost" size="sm" className="hidden h-11 text-muted-foreground hover:text-foreground sm:inline-flex">
               <Link to="/auth">Log in</Link>
             </Button>
-            <Button asChild size="sm" className="sheen gap-1.5">
+            <Button asChild size="sm" className="sheen h-11 gap-1.5">
               <Link to="/auth">
                 Start revising <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -178,6 +175,8 @@ export default function Index() {
         {/* ---------- hero ---------- */}
         <section className="band relative overflow-hidden bloom">
           <div className="container relative px-4 pt-20 pb-16 lg:pt-28 lg:pb-24">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-16">
+              <div>
             <p className="eyebrow-bar mb-6">
               <BrandBars className="h-2.5 w-auto" />
               IGCSE &middot; AS &middot; A Level — Cambridge, Edexcel &amp; Oxford
@@ -217,7 +216,18 @@ export default function Index() {
             <p className="mt-5 text-[13px] text-muted-foreground">
               No card required &middot; Start with a free preview of every level
             </p>
-
+              </div>
+              <figure className="relative mx-auto w-full max-w-[660px] lg:max-w-none">
+                <img
+                  src="/hero/subject-hub.png"
+                  alt="The Clutch Marks Mathematics IGCSE subject hub with topic filters, progress and lesson rows"
+                  width={1000}
+                  height={500}
+                  loading="eager"
+                  className="w-full rounded-2xl border border-border/70 object-cover shadow-2xl"
+                />
+              </figure>
+            </div>
           </div>
         </section>
 
@@ -233,17 +243,17 @@ export default function Index() {
                 <p className="num mt-2 font-mono text-2xl font-semibold tracking-tight text-foreground">
                   {t.value}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">{t.detail}</p>
+                <p className="mt-1 text-[12px] text-muted-foreground">{t.detail}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* ---------- the three tools ---------- */}
-        <section className="container px-4 py-20 lg:py-24">
+        <section className="container px-4 py-24 lg:py-32">
           <div className="mb-12 max-w-2xl">
             <p className="eyebrow mb-3">The toolkit</p>
-            <h2 className="display-xl text-3xl lg:text-4xl">
+            <h2 className="display-xl text-balance text-3xl lg:text-[3.25rem]">
               Three instruments, one way of working.
             </h2>
             <hr className="rule-gold mt-6 w-24" />
@@ -252,9 +262,10 @@ export default function Index() {
           <div className="grid gap-5 lg:grid-cols-3">
             {TOOLS.map((t) => (
               <div key={t.title} className="group surface flex flex-col p-7 transition-colors hover:border-primary/30">
-                <div className="flex items-start justify-between">
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-gradient-to-br ${t.tile}`}>
-                    <t.icon className={`h-[22px] w-[22px] ${t.accent}`} />
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <t.icon className={`h-5 w-5 shrink-0 ${t.accent}`} />
+                    <h3 className="font-display text-xl font-semibold tracking-tight">{t.title}</h3>
                   </div>
                   {/* Full-strength muted: the /50 variant failed the WCAG
                       contrast audit (PageSpeed Accessibility). */}
@@ -262,8 +273,7 @@ export default function Index() {
                     {t.index}
                   </span>
                 </div>
-                <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">{t.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
               </div>
             ))}
           </div>
@@ -271,18 +281,17 @@ export default function Index() {
 
         {/* ---------- subject picker ---------- */}
         <section id="subjects" className="scroll-mt-20 border-t border-border/60 bg-card/30">
-          <div className="container px-4 py-20 lg:py-24">
+          <div className="container px-4 py-24 lg:py-32">
             <div className="mb-10 text-center">
               <p className="eyebrow mb-3">Where to begin</p>
-              <h2 className="display-xl text-3xl lg:text-4xl">Choose your subject</h2>
+              <h2 className="display-xl text-balance text-3xl lg:text-[3.25rem]">Choose your subject</h2>
               <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
-                Pick a subject and level to open its notes, topic questions, past papers and
-                practice sets.
+                Pick a subject and level to open its notes, questions, papers and practice.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <DeferredSubjectPicker />
-              <Button asChild variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+              <Button asChild variant="ghost" size="sm" className="h-11 gap-1 text-muted-foreground hover:text-foreground">
                 <Link to="/subjects">
                   Browse every subject and level <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -292,17 +301,17 @@ export default function Index() {
         </section>
 
         {/* ---------- what's inside ---------- */}
-        <section className="container px-4 py-20 lg:py-24">
+        <section className="container px-4 py-24 lg:py-32">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <div>
               <p className="eyebrow mb-3">Everything included</p>
-              <h2 className="display-xl text-3xl lg:text-4xl">
+              <h2 className="display-xl text-balance text-3xl lg:text-[3.25rem]">
                 Built for the whole exam season.
               </h2>
               <hr className="rule-gold mt-6 w-24" />
               <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                Every level gets the same treatment — notes, questions, papers and progress
-                tracking — so nothing is a dead end when you switch from learning to revising.
+                Notes, questions, papers and progress tracking, from the first lesson to the
+                final revision.
               </p>
             </div>
 
@@ -320,11 +329,11 @@ export default function Index() {
         </section>
 
         {/* ---------- closing call to action ---------- */}
-        <section className="container px-4 pb-24">
+        <section className="container px-4 py-24 lg:py-32">
           <div className="surface-raised relative overflow-hidden px-8 py-14 text-center lg:px-16">
             <div className="bloom pointer-events-none absolute inset-0" />
             <div className="relative">
-              <h2 className="display-xl mx-auto max-w-2xl text-3xl lg:text-4xl">
+              <h2 className="display-xl mx-auto max-w-2xl text-balance text-3xl lg:text-[3.25rem]">
                 Your next exam has a date. Start today.
               </h2>
               <p className="mx-auto mt-4 max-w-lg text-sm text-muted-foreground">

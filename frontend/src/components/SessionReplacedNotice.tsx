@@ -11,19 +11,20 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   clearSessionReplaced,
-  readSessionReplaced,
+  readSessionNotice,
   subscribeSessionReplaced,
 } from "@/lib/sessionNotice";
 
 export function SessionReplacedNotice() {
-  const replaced = useSyncExternalStore(
+  const notice = useSyncExternalStore(
     subscribeSessionReplaced,
-    readSessionReplaced,
-    // Prerendering has no sessionStorage and no replaced session.
-    () => false,
+    readSessionNotice,
+    // Prerendering has no sessionStorage and no ended session.
+    () => null,
   );
 
-  if (!replaced) return null;
+  if (!notice) return null;
+  const expired = notice === "expired";
 
   return (
     <div
@@ -33,10 +34,13 @@ export function SessionReplacedNotice() {
     >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-sm font-semibold">Signed out on this tab</p>
+          <p className="text-sm font-semibold">
+            {expired ? "Session ended" : "Signed out on this tab"}
+          </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Your account was signed in somewhere else, so this tab was signed out. Nothing you
-            worked on is lost. Sign in again here to carry on where you left off.
+            {expired
+              ? "Your session reached its inactivity or absolute time limit, so it was ended. Nothing you worked on is lost. Sign in again here to carry on where you left off."
+              : "Your account was signed in somewhere else, so this tab was signed out. Nothing you worked on is lost. Sign in again here to carry on where you left off."}
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             <Button asChild size="sm">

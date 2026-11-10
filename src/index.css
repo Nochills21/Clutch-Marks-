@@ -373,10 +373,11 @@
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
-  /* Small caps label used for section eyebrows across every surface. */
+  /* Small label above a section. Sentence case, not tracked capitals: the
+     words are quicker to read and the page stops looking auto-generated. */
   .eyebrow {
-    @apply text-[10.5px] font-semibold uppercase;
-    letter-spacing: 0.18em;
+    @apply text-[11px] font-semibold;
+    letter-spacing: 0.06em;
     color: hsl(var(--muted-foreground) / 1);
   }
 
@@ -942,10 +943,9 @@
   .cm-m-eyebrow {
     margin: 0;
     font-family: 'Inter', system-ui, sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     color: hsl(var(--m-eyebrow));
   }
 
@@ -1291,15 +1291,16 @@
     background: hsl(var(--hairline-strong));
   }
 
-  /* Uppercase tracked label with the three-bar mark beside it. */
+  /* Label with the three-bar mark beside it. The words are title case; only
+     the mark gives it the editorial signature. */
   .eyebrow-bar {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-transform: none;
     color: hsl(var(--headline-accent));
   }
 

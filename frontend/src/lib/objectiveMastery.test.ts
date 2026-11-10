@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
+  CONFIDENCE_META,
   checksLabel,
+  confidenceMeta,
   describeDue,
   dueObjectives,
   groupByTopic,
@@ -37,6 +39,14 @@ function row(over: Partial<ObjectiveMasteryRow> = {}): ObjectiveMasteryRow {
     due_at: daysFrom(2),
     overdue: false,
     last_reviewed_at: daysFrom(-1),
+    evidence_count: 3,
+    spaced_correct_checks: 1,
+    days_with_evidence: 2,
+    first_evidence_at: daysFrom(-4),
+    last_evidence_at: daysFrom(-1),
+    delayed_correct: 0,
+    confidence: "medium",
+    confidence_rank: 2,
     ...over,
   };
 }
@@ -204,6 +214,20 @@ describe("nextActionCopy", () => {
 
   it("treats an action this build does not know as a review", () => {
     expect(nextActionCopy(nextRow({ action: "something-new" }), NOW).action).toBe("review");
+  });
+});
+
+describe("confidenceMeta", () => {
+  it("labels the four confidence levels in student-facing language", () => {
+    expect(Object.keys(CONFIDENCE_META)).toEqual(["none", "low", "medium", "high"]);
+    expect(confidenceMeta("none").label).toBe("No evidence");
+    expect(confidenceMeta("low").label).toBe("Thin evidence");
+    expect(confidenceMeta("medium").label).toBe("Repeated");
+    expect(confidenceMeta("high").label).toBe("Retained");
+  });
+
+  it("does not let an unknown level read as evidence", () => {
+    expect(confidenceMeta("very-confident")).toMatchObject({ label: "Unknown", rank: 0 });
   });
 });
 

@@ -16,21 +16,55 @@ describe("bandForPercent", () => {
 });
 
 describe("topicMasterySummary", () => {
-  it("marks a fully-mastered topic exam-ready", () => {
-    const s = topicMasterySummary([{ state: "mastered" }, { state: "mastered" }]);
-    expect(s).toMatchObject({ total: 2, mastered: 2, percent: 100, band: "green", examReady: true, label: "Exam-ready" });
+  it("calls a fully-mastered, evidence-backed topic retained", () => {
+    const s = topicMasterySummary([
+      { state: "mastered", confidence: "medium" },
+      { state: "mastered", confidence: "high" },
+    ]);
+    expect(s).toMatchObject({
+      total: 2,
+      mastered: 2,
+      percent: 100,
+      band: "green",
+      retained: true,
+      label: "Retained",
+    });
   });
+
+  it("does not call mastered-on-thin-evidence retained", () => {
+    const s = topicMasterySummary([
+      { state: "mastered", confidence: "low" },
+      { state: "mastered", confidence: "medium" },
+    ]);
+    expect(s).toMatchObject({ mastered: 2, percent: 100, band: "green", retained: false, label: "Working on it" });
+  });
+
+  it("does not call mastery without confidence retained", () => {
+    const s = topicMasterySummary([{ state: "mastered" }]);
+    expect(s).toMatchObject({ retained: false, label: "Working on it" });
+  });
+
   it("reports working state with partial progress", () => {
     const s = topicMasterySummary([
-      { state: "mastered" },
-      { state: "working" },
-      { state: "not_started" },
-      { state: "not_started" },
+      { state: "mastered", confidence: "high" },
+      { state: "working", confidence: "low" },
+      { state: "not_started", confidence: "none" },
+      { state: "not_started", confidence: "none" },
     ]);
-    expect(s).toMatchObject({ total: 4, mastered: 1, working: 1, notStarted: 2, percent: 25, band: "amber", examReady: false, label: "Working on it" });
+    expect(s).toMatchObject({
+      total: 4,
+      mastered: 1,
+      working: 1,
+      notStarted: 2,
+      percent: 25,
+      band: "amber",
+      retained: false,
+      label: "Working on it",
+    });
   });
+
   it("handles an empty topic without claiming readiness", () => {
     const s = topicMasterySummary([]);
-    expect(s).toMatchObject({ total: 0, percent: 0, band: "red", examReady: false, label: "Not started" });
+    expect(s).toMatchObject({ total: 0, percent: 0, band: "red", retained: false, label: "Not started" });
   });
 });

@@ -48,11 +48,16 @@ export type PersonalWins = {
   subject_improvements: { subject: string; recent_pct: number; delta: number }[];
 };
 
-export type StartSessionResult = {
+export type FocusSessionState = {
   id: string;
   planned_minutes: number;
   started_at: string;
+  /** Active seconds accumulated before the current run. */
+  elapsed_seconds: number;
 };
+
+export type StartSessionResult = FocusSessionState;
+export type PausedSession = FocusSessionState;
 
 export type FinishSessionResult = {
   xp_earned: number;
@@ -84,6 +89,12 @@ export async function fetchPersonalWins(days = 7): Promise<PersonalWins | null> 
 export async function startFocusSession(minutes: SessionMinutes): Promise<StartSessionResult> {
   const { data, error } = await supabase.rpc("start_study_session", { _minutes: minutes });
   if (error || !data) throw error ?? new Error("Could not start the session");
+  return data as unknown as StartSessionResult;
+}
+
+export async function resumeFocusSession(sessionId: string): Promise<StartSessionResult> {
+  const { data, error } = await supabase.rpc("resume_study_session", { _session_id: sessionId });
+  if (error || !data) throw error ?? new Error("Could not resume the session");
   return data as unknown as StartSessionResult;
 }
 

@@ -33,8 +33,8 @@ import {
 import { toast } from "@/hooks/useToast";
 
 export function YourWeekCard() {
-  const { summary, loading, refresh } = useXP();
-  const { wins, refresh: refreshWins } = usePersonalWins(Boolean(summary?.encouragement_enabled));
+  const { summary, loading, refreshFocus } = useXP();
+  const { wins } = usePersonalWins(Boolean(summary?.encouragement_enabled));
   const [showSettings, setShowSettings] = useState(false);
   const [saving, setSaving] = useState(false);
   const [sessionNote, setSessionNote] = useState<string | null>(null);
@@ -52,8 +52,7 @@ export function YourWeekCard() {
     setSaving(true);
     try {
       await saveStudyPrefs(p);
-      await refresh();
-      await refreshWins();
+      await refreshFocus();
     } catch {
       toast({
         title: "Could not save that preference",
@@ -121,11 +120,11 @@ export function YourWeekCard() {
         <div className="rounded-xl border border-border/70 bg-secondary/30 p-4">
           <FocusSession
             activeSession={summary.today_active_session}
+            pausedSession={summary.paused_session}
             suggestedMinutes={summary.session_minutes}
             animations={summary.animations_enabled}
             onChanged={async (result) => {
-              await refresh();
-              await refreshWins();
+              await refreshFocus();
               if (result) {
                 setSessionNote(
                   result.today_goal_met

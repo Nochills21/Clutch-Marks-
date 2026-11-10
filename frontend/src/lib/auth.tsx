@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, Re
 import { useLocation } from "react-router-dom";
 import { retrySupabase } from "@/lib/net";
 import { shouldBootstrapAuth } from "@/lib/authBootstrap";
-import { clearSessionReplaced, markSessionReplaced } from "@/lib/sessionNotice";
+import { clearSessionReplaced, markSessionExpired, markSessionReplaced } from "@/lib/sessionNotice";
 import type { AssuranceLevel } from "@/lib/mfa";
 import type { User, Session } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
@@ -289,29 +289,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!client || !session?.user) return;
     let active = true;
 
-    const claim = () => {
+    const claim = async () => {
       // rpc() returns a thenable builder, not a Promise: it has no .catch().
-      client.rpc("claim_live_session").then(undefined, (error) => {
-        console.warn("auth: could not claim the live session", error);
-      });
+      const { data, error } = await client.rpc("claim_live_session");
+      if (!active || error) return;
+      const state = data as { ok?: boolean; live?: boolean; reason?: string } | null;
+      if (state?.reason === "inactivity_timeout" || state?.reason === "session_timebox") {
+        markSessionExpired();
+        await client.auth.signOut({ scope: "local" }).catch(() => {});
+      } else if (state?.reason === "displaced") {
+        markSessionReplaced();
+        await client.auth.signOut({ scope: "local" }).catch(() => {});
+      }
     };
 
     const check = async () => {
       if (document.visibilityState !== "visible") return;
       const { data, error } = await client.rpc("my_session_state");
       if (!active || error) return;
-      const state = data as { live?: boolean } | null;
+      const state = data as { live?: boolean; reason?: string } | null;
       if (state?.live === false) {
-        console.warn("auth: this tab was replaced by a newer sign-in");
-        markSessionReplaced();
+        if (state.reason === "inactivity_timeout" || state.reason === "session_timebox") {
+          console.warn("auth: this session reached its time limit");
+          markSessionExpired();
+        } else {
+          console.warn("auth: this tab was replaced by a newer sign-in");
+          markSessionReplaced();
+        }
         // Local scope only: the other tab owns the server-side session now.
         await client.auth.signOut({ scope: "local" }).catch(() => {});
         return;
       }
-      claim();
+      void claim();
     };
 
-    claim();
+    void claim();
     window.addEventListener("focus", check);
     document.addEventListener("visibilitychange", check);
     return () => {

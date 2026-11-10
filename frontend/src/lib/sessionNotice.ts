@@ -1,12 +1,15 @@
-// The note that this browser profile's session was replaced by a newer sign-in.
+// The note that this browser profile's session was replaced by a newer sign-in,
+// or ended by the session policy.
 //
-// `claim_live_session` deliberately revokes the older session when the account
-// signs in somewhere else, so every tab in this browser is signed out for a
-// good reason. The flag lives in localStorage rather than sessionStorage: the
-// tab that noticed the displacement must explain it to the other open tabs in
-// the same profile too. A `storage` listener wakes their mounted notices. The
-// flag survives the redirect to /auth so the sign-in page can explain itself.
+// `claim_live_session`/`my_session_state` deliberately revoke the older session
+// when the account signs in somewhere else or reaches the 14-day/30-day limit, so
+// every tab in this browser is signed out for a good reason. The flag lives in
+// localStorage rather than sessionStorage: the tab that noticed it must explain
+// it to the other open tabs in the same profile too. A `storage` listener wakes
+// their mounted notices. The flag survives the redirect to /auth so the sign-in
+// page can explain itself.
 export const SESSION_REPLACED_KEY = "cm.session-replaced";
+export type SessionNotice = "replaced" | "expired";
 
 export interface NoticeStorage {
   getItem(key: string): string | null;
@@ -43,14 +46,22 @@ if (typeof window !== "undefined") {
   }
 }
 
+/** Why the last session ended, or null when there is no notice. Never throws. */
+export function readSessionNotice(
+  storage: NoticeStorage | null = defaultStorage(),
+): SessionNotice | null {
+  if (!storage) return null;
+  try {
+    const value = storage.getItem(SESSION_REPLACED_KEY);
+    return value === "1" ? "replaced" : value === "expired" ? "expired" : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Whether the profile was signed out by a newer sign-in. Never throws. */
 export function readSessionReplaced(storage: NoticeStorage | null = defaultStorage()): boolean {
-  if (!storage) return false;
-  try {
-    return storage.getItem(SESSION_REPLACED_KEY) === "1";
-  } catch {
-    return false;
-  }
+  return readSessionNotice(storage) === "replaced";
 }
 
 /** Record the replaced session and wake every mounted notice. */
@@ -58,6 +69,18 @@ export function markSessionReplaced(storage: NoticeStorage | null = defaultStora
   if (storage) {
     try {
       storage.setItem(SESSION_REPLACED_KEY, "1");
+    } catch {
+      // A refused write costs the note, not the sign-out.
+    }
+  }
+  emit();
+}
+
+/** Record a policy expiry (14 days inactive or 30 days absolute). */
+export function markSessionExpired(storage: NoticeStorage | null = defaultStorage()): void {
+  if (storage) {
+    try {
+      storage.setItem(SESSION_REPLACED_KEY, "expired");
     } catch {
       // A refused write costs the note, not the sign-out.
     }
