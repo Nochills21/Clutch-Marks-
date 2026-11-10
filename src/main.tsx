@@ -34,6 +34,14 @@ function ConfigError({ message }: { message: string }) {
 const container = document.getElementById("root")!;
 const root = createRoot(container);
 
+// The prerendered study and hub bodies are written *after* #root (React clears
+// that element on mount, so they cannot live inside it). Removing them here —
+// before the first render, rather than in an effect — keeps the app's DOM free
+// of a second copy of the page without a flash of duplicated content or the
+// layout shift an effect would cause. A crawler that runs no JavaScript never
+// reaches this line and reads the copy as the page, which is the point of it.
+for (const block of document.querySelectorAll("[data-prerender-body]")) block.remove();
+
 // The Android shell returns from Google through study.clutchmarks.app://auth-callback.
 // MainActivity calls window.__clutchmarksAuthRedirect (or leaves the URL on
 // __cmNativeAuthUrl for a cold start); publishing that hook here, before React

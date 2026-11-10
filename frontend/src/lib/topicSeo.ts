@@ -21,6 +21,7 @@
  */
 import { SITE_NAME, SITE_URL, breadcrumbJsonLd } from "./seoRoutes";
 import { levelLabel } from "./levels";
+import { TOPIC_MANIFEST, type TopicManifestEntry } from "./topicManifest.generated";
 
 export type TopicPageKind = "notes" | "quiz" | "papers";
 
@@ -161,4 +162,102 @@ export function topicHead(
       ]),
     ],
   };
+}
+
+/**
+ * The body of a topic page, as static HTML for the prerendered document.
+ *
+ * Why this exists: measured 2026-11-10, every one of the 855 study pages shipped
+ * an empty `<div id="root">` — 0 characters of body text. The head was right
+ * (title, description, canonical, breadcrumbs), and Search Console showed the
+ * pages as "Submitted and indexed", but Google had to run JavaScript to find a
+ * single word, and what it then found was the sign-in wall over a locked note.
+ * A page with no text of its own has nothing to rank for.
+ *
+ * The text here is the topic's own: its description from the database, its
+ * syllabus statement titles, and honest resource counts. None of it is gated
+ * content — statement titles are public syllabus headings, and the counts are
+ * numbers — so publishing it cannot hand a paid note to a crawler.
+ *
+ * The block sits *after* `<div id="root">`, like the `/subjects` index, because
+ * React clears that element on mount. `src/main.tsx` removes it before the app
+ * renders, so a visitor never sees it and it costs no layout shift; a crawler
+ * that runs no JavaScript reads it as the page.
+ */
+export function topicBodyHtml(
+  input: TopicSeoInput,
+  kind: TopicPageKind,
+  content: Partial<Pick<TopicManifestEntry, "description" | "statements" | "materials" | "lessons" | "papers" | "questions">> = {},
+): string {
+  const copy = KIND_COPY[kind];
+  const label = levelLabel(input.level);
+  const course = topicCoursePath(input);
+
+  const statements = (content.statements ?? []).filter(Boolean);
+  const counts: string[] = [];
+  if (content.materials) counts.push(`${content.materials} revision ${content.materials === 1 ? "note" : "notes"}`);
+  if (content.lessons) counts.push(`${content.lessons} ${content.lessons === 1 ? "lesson" : "lessons"}`);
+  if (content.questions) counts.push(`${content.questions} exam-style ${content.questions === 1 ? "question" : "questions"}`);
+  if (content.papers) counts.push(`${content.papers} past ${content.papers === 1 ? "paper" : "papers"}`);
+
+  const intro =
+    content.description?.trim() ||
+    `${input.topicName} is a topic in ${input.subjectName} ${label}. This page collects the revision material, questions and past papers for it.`;
+
+  const siblings = TOPIC_MANIFEST.filter(
+    (topic) =>
+      topic.subjectSlug === input.subjectSlug &&
+      topic.level === input.level &&
+      topic.topicSlug !== input.topicSlug,
+  );
+
+  const link = (path: string, text: string) =>
+    `<li style="margin:0 0 .25rem"><a href="${escapeHtml(path)}" style="color:inherit">${escapeHtml(text)}</a></li>`;
+
+  const kindLinks = TOPIC_PAGE_KINDS.map((other) =>
+    other === kind
+      ? `<li style="margin:0 0 .25rem"><strong>${escapeHtml(KIND_COPY[other].trailLabel)}</strong> (this page)</li>`
+      : link(topicPath(input, other), KIND_COPY[other].trailLabel),
+  ).join("\n");
+
+  return `  <main data-prerender-body="study" id="prerender-study" style="max-width:44rem;margin:0 auto;padding:2.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#1b1b1b">
+    <nav aria-label="Breadcrumb" style="font-size:.85rem;opacity:.75;margin:0 0 1rem">
+      <a href="/subjects" style="color:inherit">Subjects</a> ›
+      <a href="${escapeHtml(course)}" style="color:inherit">${escapeHtml(`${input.subjectName} ${label}`)}</a> ›
+      <a href="${escapeHtml(topicPath(input, "notes"))}" style="color:inherit">${escapeHtml(input.topicName)}</a> ›
+      <span>${escapeHtml(copy.trailLabel)}</span>
+    </nav>
+    <h1 style="margin:0 0 .75rem;font-size:1.6rem;line-height:1.25">${escapeHtml(`${input.topicName} — ${copy.trailLabel}`)}</h1>
+    <p style="margin:0 0 1rem">${escapeHtml(intro)}</p>
+    ${counts.length ? `<p style="margin:0 0 1.5rem;opacity:.8">${escapeHtml(`${input.subjectName} ${label}: ${counts.join(", ")}.`)}</p>` : ""}
+    ${
+      statements.length
+        ? `<h2 style="font-size:1.1rem;margin:1.5rem 0 .5rem">What this topic covers</h2>
+    <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
+${statements.map((title) => `<li style="margin:0 0 .25rem">${escapeHtml(title)}</li>`).join("\n")}
+    </ul>`
+        : ""
+    }
+    <h2 style="font-size:1.1rem;margin:1.5rem 0 .5rem">Study this topic</h2>
+    <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
+${kindLinks}
+    </ul>
+    ${
+      siblings.length
+        ? `<h2 style="font-size:1.1rem;margin:1.5rem 0 .5rem">Other ${escapeHtml(`${input.subjectName} ${label}`)} topics</h2>
+    <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
+${siblings.map((topic) => link(topicPath(topic, "notes"), topic.topicName)).join("\n")}
+    </ul>`
+        : ""
+    }
+    <p style="margin:1.5rem 0 0;font-size:.9rem;opacity:.75"><a href="/pricing" style="color:inherit">See what a plan unlocks</a> — or start with the free material in every subject.</p>
+  </main>`;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

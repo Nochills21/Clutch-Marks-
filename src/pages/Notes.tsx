@@ -26,6 +26,8 @@ import { ContentEditor } from "@/components/admin/ContentEditor";
 import { usePlanAccess } from "@/components/PreviewLimit";
 import { isLockedNote, openableIdsAcrossLevels } from "@/lib/noteAccess";
 import { fetchNoteBodies } from "@/lib/contentBodies";
+import { ALL_PAPERS, filterNotesByPaper, paperCounts, paperOptions, papersForNotes } from "@/lib/paperFilter";
+import { PAPER_MANIFEST } from "@/lib/paperManifest.generated";
 
 export interface NoteRow {
   id: string;
@@ -194,6 +196,7 @@ export default function Notes() {
   const [subject, setSubject] = useState("all");
   const [level, setLevel] = useState("all");
   const [type, setType] = useState("all");
+  const [paper, setPaper] = useState(ALL_PAPERS);
   // Topic pages link here with ?topic=<id> so a student lands on that topic's
   // notes in one click; the chip below clears it back to the whole library.
   const [params, setParams] = useSearchParams();
@@ -294,6 +297,35 @@ export default function Notes() {
   }, [notes, q, subject, level, type, filtering, pickedIds, topicFilter, bodyMatches]);
   const topicFilterName = topicFilter ? notes.find((n) => n.topic_id === topicFilter)?.topic_name : null;
 
+  // ---- paper filter --------------------------------------------------------
+  // A paper label is level-specific — "Paper 1" is a different examination in
+  // Physics than in Maths — so the selector only appears when exactly one
+  // subject+level is in scope. Membership is derived from `past_papers`: a note
+  // belongs to a paper when its topic has one for it (see lib/paperFilter and
+  // the generated paperManifest). Nothing is tagged by hand.
+  const paperScope = useMemo(() => {
+    const ids = new Set(visible.map((n) => n.subject_level_id).filter(Boolean));
+    if (ids.size !== 1) return null;
+    const [only] = [...ids];
+    return PAPER_MANIFEST.find((entry) => entry.levelId === only) ?? null;
+  }, [visible]);
+  const countsByPaper = useMemo(() => paperCounts(visible, paperScope), [visible, paperScope]);
+  // The filter's inverse: which papers each row is examined in. Shown only on an
+  // unfiltered shelf — once a paper is selected every row carries the same label,
+  // which is noise, and the shelf is already narrowed to it.
+  const notePapers = useMemo(() => papersForNotes(visible, paperScope), [visible, paperScope]);
+  const showPaperTags = !!paperScope && paper === ALL_PAPERS;
+  // Changing subject or level can leave a paper selected that the new level does
+  // not examine; clearing it beats filtering by a paper that does not exist here
+  // (which would show an empty shelf with no explanation).
+  useEffect(() => {
+    if (paper !== ALL_PAPERS && !paperOptions(paperScope).includes(paper)) setPaper(ALL_PAPERS);
+  }, [paper, paperScope]);
+  const paperFiltered = useMemo(
+    () => filterNotesByPaper(visible, paperScope, paper),
+    [visible, paperScope, paper],
+  );
+
   // One note per subject-level is free. Computed from the whole library, not the
   // filtered view, so searching cannot change which note is the free one.
   const { hasPaid } = usePlanAccess();
@@ -309,18 +341,18 @@ export default function Notes() {
     [notes, hasPaid, teacherLevels],
   );
 
-  const completedCount = visible.filter((n) => done[n.id]).length;
+  const completedCount = paperFiltered.filter((n) => done[n.id]).length;
   // Subject → level → topic → title, so the library reads as a shelf of topics
   // rather than one alphabetical pile. Headers are drawn where the group changes.
   const ordered = useMemo(
-    () => [...visible].sort((a, b) =>
+    () => [...paperFiltered].sort((a, b) =>
       a.subject_name.localeCompare(b.subject_name) ||
       a.level.localeCompare(b.level) ||
       a.topic_name.localeCompare(b.topic_name) ||
       a.title.localeCompare(b.title)),
-    [visible],
+    [paperFiltered],
   );
-  const progressPct = visible.length ? Math.round((completedCount / visible.length) * 100) : 0;
+  const progressPct = paperFiltered.length ? Math.round((completedCount / paperFiltered.length) * 100) : 0;
 
   // Subject & level gate: students must pick at least one subject (and its
   // level) before any notes are shown. While preferences are still loading we
@@ -355,14 +387,16 @@ export default function Notes() {
         <p className="mt-3 text-sm text-muted-foreground">
           {loading
             ? "Loading notes…"
-            : visible.length === 0
-              ? "No notes in this view"
+            : paperFiltered.length === 0
+              ? paper === ALL_PAPERS
+                ? "No notes in this view"
+                : `No notes for ${paper} in this view`
               : // Study ticks are per-account: promising a progress figure to a
                 // visitor who has no account to record it against was a number
                 // that could never move.
                 !user
                 ? "Sign in to track which notes you've studied"
-                : `${completedCount} of ${visible.length} marked as studied — ${progressPct}% of this set`}
+                : `${completedCount} of ${paperFiltered.length} marked as studied — ${progressPct}% of this set`}
         </p>
         <hr className="rule-gold mt-6" />
       </header>
@@ -403,8 +437,31 @@ export default function Notes() {
             <SelectItem value="summary">Summaries</SelectItem>
           </SelectContent>
         </Select>
+        <Select value={paper} onValueChange={setPaper} disabled={!paperScope}>
+          <SelectTrigger
+            className="w-full sm:w-[170px]"
+            aria-label="Filter by exam paper"
+            title={paperScope ? `Filter by paper — ${paperScope.subjectName} ${paperScope.level}` : "Choose one subject and level to filter by paper"}
+          >
+            <SelectValue placeholder="Paper" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL_PAPERS}>All papers</SelectItem>
+            {paperOptions(paperScope).map((label) => (
+              <SelectItem key={label} value={label}>
+                {label}
+                {countsByPaper[label] ? ` · ${countsByPaper[label]}` : ""}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
+      {!paperScope && paper === ALL_PAPERS && visible.length > 0 && (
+        <p className="text-xs text-muted-foreground">
+          To filter notes by exam paper, choose a single subject and level above.
+        </p>
+      )}
       {topicFilter && (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-primary/25 bg-primary/5 px-4 py-2.5 text-sm">
           <span>Showing notes for <span className="font-medium">{topicFilterName ?? "this topic"}</span></span>
@@ -424,11 +481,15 @@ export default function Notes() {
       {/* ---------- entries ---------- */}
       {loading ? (
         <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-24 rounded-xl" />)}</div>
-      ) : visible.length === 0 ? (
+      ) : paperFiltered.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center py-14">
             <FileText className="h-9 w-9 text-muted-foreground/30 mb-3" />
-            <p className="text-sm text-muted-foreground">No notes match your search.</p>
+            <p className="text-sm text-muted-foreground">
+              {paper !== ALL_PAPERS
+                ? `No notes in ${paper} for this view — this level's notes sit on other papers.`
+                : "No notes match your search."}
+            </p>
           </CardContent>
         </Card>
       ) : (
@@ -504,6 +565,16 @@ export default function Notes() {
                         )}
                         {n.material_type === "summary" && (
                           <Badge variant="outline" className="text-[11px] md:text-[10px] capitalize">Summary</Badge>
+                        )}
+                        {/* Which paper examines this note's topic. Every row carries it
+                            on an unfiltered shelf, so "what do I revise for Paper 2?"
+                            is answerable without switching the filter on first. */}
+                        {showPaperTags && (
+                          <span data-paper-tags className="flex flex-wrap items-center gap-1">
+                            {(notePapers.get(n.id) ?? []).map((label) => (
+                              <Badge key={label} variant="secondary" className="text-[11px] md:text-[10px]">{label}</Badge>
+                            ))}
+                          </span>
                         )}
                         {/* Locked entries stay listed: a free account gets one note
                             per subject and level, and the rows it cannot open are
