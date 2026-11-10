@@ -63,7 +63,7 @@ export function AppLayout() {
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <header className="sticky top-0 z-30 flex h-14 items-center gap-2 sm:gap-3 border-b border-border/60 bg-background/75 backdrop-blur-xl px-3 sm:px-4 lg:px-8">
-            <SidebarTrigger />
+            <SidebarTrigger className="h-11 w-11 md:h-9 md:w-9" />
             <div className="flex-1" />
             {/* One way into any topic from any page. The component owns its own
                 ⌘K listener, so the palette exists even when this button is

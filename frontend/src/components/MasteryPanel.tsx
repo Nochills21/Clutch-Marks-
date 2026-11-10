@@ -10,9 +10,10 @@
 //   3. the whole picture per topic, so they can see what is left.
 //
 // Answers go through check_practice_answer(), the same call practice mode uses,
-// which is what advances the schedule server-side (a trigger on
-// practice_attempts). This page never writes the schedule itself — it cannot:
-// objective_reviews has no student write policy. See migration 20261009200000.
+// which calls the server-side evidence writer and advances the schedule. This
+// page never writes the schedule itself — it cannot: objective_reviews has no
+// student write policy. See migrations 20261009200000, 20261110120000 and
+// 20261110130000 (the confidence read layer and evidence drawer).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import DOMPurify from "dompurify";
@@ -28,6 +29,7 @@ import { QueryError } from "@/components/QueryError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
 import {
   checksLabel,
+  confidenceMeta,
   describeDue,
   dueObjectives,
   groupByTopic,
@@ -42,7 +44,7 @@ import { levelLabel } from "@/lib/levels";
 import { topicMasterySummary } from "@/lib/topicMastery";
 import { TopicMasteryRing } from "@/components/TopicMasteryRing";
 import {
-  ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, ListChecks, Play, RefreshCw, RotateCcw, X,
+  ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, History, ListChecks, Play, RefreshCw, RotateCcw, X,
 } from "lucide-react";
 
 /** "Mathematics · IGCSE" from a subject slug + level code. Mastery rows only
@@ -69,6 +71,18 @@ interface ReviewQuestion {
   difficulty: string;
   attempts_count: number;
   last_correct: boolean | null;
+}
+
+interface ObjectiveEvidenceRow {
+  question_id: string;
+  question_text: string;
+  difficulty: string | null;
+  source: string;
+  selected_option: number | null;
+  is_correct: boolean;
+  delayed: boolean;
+  legacy: boolean;
+  occurred_at: string;
 }
 
 interface AnswerResult {
@@ -233,6 +247,11 @@ export function MasteryPanel() {
                     <Play className="h-3.5 w-3.5" /> {copy.title}
                   </CardDescription>
                   <CardTitle className="text-base font-mono">{next.code}</CardTitle>
+                  <span
+                    className={`inline-flex w-fit rounded px-1.5 py-0.5 text-[11px] font-medium ${confidenceMeta(next.confidence).tone}`}
+                  >
+                    {confidenceMeta(next.confidence).label}
+                  </span>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <p className="text-sm font-medium">{next.statement}</p>
@@ -308,16 +327,16 @@ export function MasteryPanel() {
                       </CardTitle>
                     </div>
                     <div className="flex items-center gap-2">
-                      {summary.examReady ? (
+                      {summary.retained ? (
                         <Badge variant="secondary" className="gap-1 text-[12px] md:text-[11px] text-emerald-600">
-                          <CheckCircle2 className="h-3 w-3" /> Exam-ready
+                          <CheckCircle2 className="h-3 w-3" /> Retained
                         </Badge>
                       ) : (
                         <Badge variant="outline" className="text-[12px] md:text-[11px]">
                           {group.mastered} / {group.objectives.length} mastered
                         </Badge>
                       )}
-                      {!summary.examReady && weakest && (
+                      {!summary.retained && weakest && (
                         <Button size="sm" variant="outline" className="gap-1.5 text-xs" onClick={() => setActive(toRef(weakest))}>
                           <RefreshCw className="h-3 w-3" /> Strengthen
                         </Button>
@@ -329,6 +348,7 @@ export function MasteryPanel() {
                 <CardContent className="space-y-2">
                   {group.objectives.map((row) => {
                     const meta = stateMeta(row.state);
+                    const confidence = confidenceMeta(row.confidence);
                     return (
                       <div
                         key={row.objective_id}
@@ -342,6 +362,9 @@ export function MasteryPanel() {
                           <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                             <span className={`rounded px-1.5 py-0.5 text-[11px] md:text-[10px] font-medium ${meta.tone}`}>
                               {meta.label}
+                            </span>
+                            <span className={`rounded px-1.5 py-0.5 text-[11px] md:text-[10px] font-medium ${confidence.tone}`}>
+                              {confidence.label}
                             </span>
                             <span>{checksLabel(row)}</span>
                             <span>· {describeDue(row, now)}</span>
@@ -396,10 +419,19 @@ function ObjectiveReview({
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const { failure, report, clear } = useLoadFailure("this objective's checks");
+  const [evidence, setEvidence] = useState<ObjectiveEvidenceRow[]>([]);
+  const [evidenceOpen, setEvidenceOpen] = useState(false);
+  const [evidenceLoaded, setEvidenceLoaded] = useState(false);
+  const [evidenceLoading, setEvidenceLoading] = useState(false);
+  const [evidenceError, setEvidenceError] = useState<string | null>(null);
 
   const loadQuestions = useCallback(async () => {
     setLoading(true);
     clear();
+    setEvidence([]);
+    setEvidenceLoaded(false);
+    setEvidenceOpen(false);
+    setEvidenceError(null);
     // Both reads at once: the checks from the RPC (answer key withheld), the teach
     // block straight from public.learning_objectives, which is readable without a
     // role for the same reason the objectives are.
@@ -432,6 +464,34 @@ function ObjectiveReview({
     setLoading(false);
   }, [objective.objective_id, clear, report]);
 
+  // The evidence drawer is opt-in: the report is the summary, and a student who
+  // wants the receipts asks for them. It never loads an answer key — the RPC
+  // returns only the option that was chosen and whether it was right.
+  const loadEvidence = useCallback(async () => {
+    setEvidenceLoading(true);
+    setEvidenceError(null);
+    const { data, error } = await supabase.rpc("my_objective_evidence", {
+      _objective_id: objective.objective_id,
+      _limit: 12,
+    });
+    setEvidenceLoading(false);
+    if (error) {
+      setEvidenceError("Couldn't load this evidence right now.");
+      return;
+    }
+    setEvidence((data ?? []) as ObjectiveEvidenceRow[]);
+    setEvidenceLoaded(true);
+  }, [objective.objective_id]);
+
+  const toggleEvidence = () => {
+    if (evidenceOpen) {
+      setEvidenceOpen(false);
+      return;
+    }
+    setEvidenceOpen(true);
+    if (!evidenceLoaded && !evidenceLoading) void loadEvidence();
+  };
+
   useEffect(() => {
     loadQuestions();
   }, [loadQuestions]);
@@ -454,6 +514,10 @@ function ObjectiveReview({
     }
     const answer = data as unknown as AnswerResult;
     setResult(answer);
+    // The answer just appended evidence. If the drawer is open, refresh it; if
+    // it is closed, leave it unloaded so the next open reads the new row.
+    setEvidenceLoaded(false);
+    if (evidenceOpen) void loadEvidence();
     // A wrong answer is exactly the moment the method is worth re-reading, so the
     // teach block opens itself rather than waiting to be found.
     if (!answer.correct) setTeachOpen(true);
@@ -510,6 +574,65 @@ function ObjectiveReview({
                 className="cm-notes cm-m-inline border-t px-3 py-2 text-sm leading-relaxed [&_h3]:mt-3 [&_h3]:font-semibold [&_h3]:first:mt-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_p]:mt-1"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(teachToHtml(teach)) }}
               />
+            )}
+          </div>
+        )}
+
+        {!loading && !failure && (
+          <div className="rounded-lg border bg-muted/20">
+            <button
+              type="button"
+              onClick={toggleEvidence}
+              aria-expanded={evidenceOpen}
+              className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-medium text-muted-foreground"
+            >
+              <span className="flex items-center gap-1.5">
+                <History className="h-3.5 w-3.5" /> Evidence behind this objective
+              </span>
+              <span>{evidenceOpen ? "Hide" : "View"}</span>
+            </button>
+            {evidenceOpen && (
+              <div className="space-y-2 border-t px-3 py-2">
+                {evidenceLoading ? (
+                  <Skeleton className="h-14 rounded-lg" />
+                ) : evidenceError ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <span>{evidenceError}</span>
+                    <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={loadEvidence}>
+                      Try again
+                    </Button>
+                  </div>
+                ) : evidence.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    No published evidence yet. Answer one of the checks above and it will appear here.
+                  </p>
+                ) : (
+                  evidence.map((row) => (
+                    <div
+                      key={`${row.question_id}-${row.occurred_at}`}
+                      className="rounded-md border bg-background px-2.5 py-2"
+                    >
+                      <p className="line-clamp-2 text-xs">
+                        <MathText text={row.question_text} />
+                      </p>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-muted-foreground">
+                        <span>{new Date(row.occurred_at).toLocaleDateString()}</span>
+                        <span>· {row.source === "practice" ? "Practice" : "Quiz"}</span>
+                        {row.legacy && <span>· Imported snapshot</span>}
+                        {row.delayed && <span>· Delayed</span>}
+                        {row.selected_option === null ? (
+                          <span>· choice not stored</span>
+                        ) : (
+                          <span>· chose {String.fromCharCode(65 + row.selected_option)}</span>
+                        )}
+                        <span className={row.is_correct ? "font-medium text-emerald-600" : "font-medium text-destructive"}>
+                          {row.is_correct ? "Right" : "Wrong"}
+                        </span>
+                      </p>
+                    </div>
+                  ))
+                )}
+              </div>
             )}
           </div>
         )}

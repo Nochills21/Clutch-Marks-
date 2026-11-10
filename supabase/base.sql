@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-09T14:43:30.427Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-10T04:34:37.001Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -342,6 +342,8 @@ create table if not exists public."study_sessions" (
   "status" text default 'active'::text not null,
   "started_at" timestamp with time zone default now() not null,
   "ended_at" timestamp with time zone,
+  "elapsed_seconds" integer default 0 not null,
+  constraint "study_sessions_elapsed_seconds_check" CHECK (elapsed_seconds >= 0),
   constraint "study_sessions_pkey" PRIMARY KEY (id),
   constraint "study_sessions_planned_minutes_check" CHECK (planned_minutes = ANY (ARRAY[10, 20, 30])),
   constraint "study_sessions_status_check" CHECK (status = ANY (ARRAY['active'::text, 'completed'::text, 'set_aside'::text]))
@@ -758,6 +760,30 @@ create table if not exists public."quiz_attempts" (
   "correction_file_url" text,
   constraint "quiz_attempts_pkey" PRIMARY KEY (id)
 );
+create table if not exists public."objective_evidence" (
+  "id" uuid default gen_random_uuid() not null,
+  "user_id" uuid not null,
+  "objective_id" uuid not null,
+  "question_id" uuid not null,
+  "quiz_attempt_id" uuid,
+  "source" text not null,
+  "selected_option" integer,
+  "answered" boolean default true not null,
+  "is_correct" boolean not null,
+  "difficulty" text,
+  "first_attempt" boolean default false not null,
+  "delayed" boolean default false not null,
+  "days_since_due" integer default 0 not null,
+  "legacy" boolean default false not null,
+  "occurred_at" timestamp with time zone default now() not null,
+  "created_at" timestamp with time zone default now() not null,
+  constraint "objective_evidence_answered_check" CHECK (answered AND selected_option IS NOT NULL OR NOT answered AND selected_option IS NULL OR legacy AND answered AND selected_option IS NULL),
+  constraint "objective_evidence_days_since_due_check" CHECK (days_since_due >= 0),
+  constraint "objective_evidence_pkey" PRIMARY KEY (id),
+  constraint "objective_evidence_selected_option_check" CHECK (selected_option IS NULL OR selected_option >= 0),
+  constraint "objective_evidence_source_check" CHECK (source = ANY (ARRAY['practice'::text, 'quiz'::text])),
+  constraint "objective_evidence_unanswered_not_correct_check" CHECK (answered OR NOT is_correct)
+);
 create table if not exists public."question_bookmarks" (
   "id" uuid default gen_random_uuid() not null,
   "user_id" uuid not null,
@@ -802,6 +828,10 @@ create index if not exists idx_feedback_messages_thread ON public.feedback_messa
 create index if not exists idx_learning_objectives_topic ON public.learning_objectives USING btree (topic_id, sort_order);
 create UNIQUE index if not exists mark_disputes_once_per_point ON public.mark_disputes USING btree (user_id, audit_ref, md5(question), md5(point));
 create index if not exists mark_disputes_pending_idx ON public.mark_disputes USING btree (created_at DESC) WHERE (status = 'pending'::text);
+create index if not exists idx_objective_evidence_user_objective_time ON public.objective_evidence USING btree (user_id, objective_id, occurred_at DESC);
+create index if not exists idx_objective_evidence_user_question_time ON public.objective_evidence USING btree (user_id, question_id, occurred_at DESC);
+create index if not exists idx_objective_evidence_user_time ON public.objective_evidence USING btree (user_id, occurred_at DESC);
+create UNIQUE index if not exists objective_evidence_quiz_question_key ON public.objective_evidence USING btree (quiz_attempt_id, question_id) WHERE (quiz_attempt_id IS NOT NULL);
 create index if not exists idx_objective_reviews_due ON public.objective_reviews USING btree (user_id, due_at);
 create index if not exists past_paper_attempts_paper_idx ON public.past_paper_attempts USING btree (paper_id, created_at DESC);
 create index if not exists past_paper_attempts_user_idx ON public.past_paper_attempts USING btree (user_id, created_at DESC);
@@ -897,6 +927,14 @@ alter table public."material_progress" drop constraint if exists "material_progr
 alter table public."material_progress" add constraint "material_progress_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."notifications" drop constraint if exists "notifications_user_id_fkey";
 alter table public."notifications" add constraint "notifications_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+alter table public."objective_evidence" drop constraint if exists "objective_evidence_objective_id_fkey";
+alter table public."objective_evidence" add constraint "objective_evidence_objective_id_fkey" FOREIGN KEY (objective_id) REFERENCES learning_objectives(id) ON DELETE CASCADE;
+alter table public."objective_evidence" drop constraint if exists "objective_evidence_question_id_fkey";
+alter table public."objective_evidence" add constraint "objective_evidence_question_id_fkey" FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+alter table public."objective_evidence" drop constraint if exists "objective_evidence_quiz_attempt_id_fkey";
+alter table public."objective_evidence" add constraint "objective_evidence_quiz_attempt_id_fkey" FOREIGN KEY (quiz_attempt_id) REFERENCES quiz_attempts(id) ON DELETE SET NULL;
+alter table public."objective_evidence" drop constraint if exists "objective_evidence_user_id_fkey";
+alter table public."objective_evidence" add constraint "objective_evidence_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."objective_reviews" drop constraint if exists "objective_reviews_objective_id_fkey";
 alter table public."objective_reviews" add constraint "objective_reviews_objective_id_fkey" FOREIGN KEY (objective_id) REFERENCES learning_objectives(id) ON DELETE CASCADE;
 alter table public."objective_reviews" drop constraint if exists "objective_reviews_user_id_fkey";
@@ -1017,6 +1055,21 @@ begin
     where q.quiz_id = _quiz_id
     order by q.sort_order, q.created_at;
 end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.admin_reauth_valid(_user_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select exists (
+    select 1
+      from auth.users u
+     where u.id = _user_id
+       and u.last_sign_in_at is not null
+       and u.last_sign_in_at > now() - interval '24 hours'
+  )
 $function$;
 
 CREATE OR REPLACE FUNCTION public.ai_marker_quota_today()
@@ -1295,8 +1348,6 @@ declare
 begin
   if auth.uid() is null then raise exception 'Not authenticated'; end if;
 
-  -- One call answers one option, so the key is four calls away; the limit is
-  -- what stops that being four calls times every question in the bank.
   select * into _rl
     from public.consume_rate_limit('practice_check', auth.uid(), 200, 3600);
   if not _rl.allowed then
@@ -1329,6 +1380,14 @@ begin
         last_attempt_at = now();
 
   _first_try := _prev_correct is null;
+
+  -- The evidence row is written only for a real option, not a blank or negative
+  -- sentinel. The projection above still records the attempt for review.
+  if _selected is not null and _selected >= 0 then
+    perform public.record_objective_evidence(
+      auth.uid(), _question_id, _is_correct, 'practice', _selected, true, null, now()
+    );
+  end if;
 
   if _is_correct then
     if public.award_xp(auth.uid(), 'practice', _question_id::text, 10, 100) then
@@ -1364,6 +1423,9 @@ declare
   v_uid uuid := auth.uid();
   v_session uuid := public.current_session_id();
   v_replaced integer := 0;
+  v_sessions_deleted integer := 0;
+  v_live public.user_sessions;
+  v_blocked public.user_sessions;
 begin
   if v_uid is null then
     return jsonb_build_object('ok', false, 'reason', 'not_signed_in');
@@ -1374,17 +1436,68 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'no_session_claim');
   end if;
 
-  -- Re-claiming the tab that is already live is a touch, not a replacement.
-  update public.user_sessions
-     set last_seen_at = now()
-   where user_id = v_uid and session_id = v_session and revoked_at is null;
-
+  -- A session that already hit a hard limit stays dead. A displaced session is
+  -- dead too: letting it re-claim would let an old tab kick out the newer one.
+  select * into v_blocked
+    from public.user_sessions
+   where user_id = v_uid
+     and session_id = v_session
+     and revoked_at is not null
+     and revoked_reason in ('inactivity_timeout', 'session_timebox', 'replaced_by_new_sign_in')
+   limit 1;
   if found then
+    perform public.revoke_auth_sessions(v_uid, null, v_session);
+    if v_blocked.revoked_reason = 'replaced_by_new_sign_in' then
+      return jsonb_build_object('ok', false, 'live', false, 'reason', 'displaced');
+    end if;
+    return jsonb_build_object('ok', false, 'live', false, 'reason', v_blocked.revoked_reason);
+  end if;
+
+  -- The JWT can outlive the GoTrue session it names. If the session row is
+  -- gone, this token was displaced or signed out; it must never claim again.
+  if not exists (
+    select 1 from auth.sessions s
+     where s.id = v_session and s.user_id = v_uid
+  ) then
+    update public.user_sessions
+       set revoked_at = now(), revoked_reason = 'replaced_by_new_sign_in'
+     where user_id = v_uid and session_id = v_session and revoked_at is null;
+    return jsonb_build_object('ok', false, 'live', false, 'reason', 'displaced');
+  end if;
+
+  -- Re-claiming the tab that is already live is a touch, not a replacement, but
+  -- only while both clocks are still inside their limits. Check before touching
+  -- `last_seen_at`, otherwise every focus would renew an idle session forever.
+  select * into v_live
+    from public.user_sessions
+   where user_id = v_uid and revoked_at is null
+   for update;
+
+  if found and v_live.session_id = v_session then
+    if v_live.created_at <= now() - interval '30 days' then
+      update public.user_sessions
+         set revoked_at = now(), revoked_reason = 'session_timebox'
+       where id = v_live.id;
+      perform public.revoke_auth_sessions(v_uid, null, v_session);
+      return jsonb_build_object('ok', false, 'live', false, 'reason', 'session_timebox');
+    end if;
+    if v_live.last_seen_at <= now() - interval '14 days' then
+      update public.user_sessions
+         set revoked_at = now(), revoked_reason = 'inactivity_timeout'
+       where id = v_live.id;
+      perform public.revoke_auth_sessions(v_uid, null, v_session);
+      return jsonb_build_object('ok', false, 'live', false, 'reason', 'inactivity_timeout');
+    end if;
+    update public.user_sessions
+       set last_seen_at = now()
+     where id = v_live.id;
     return jsonb_build_object('ok', true, 'session_id', v_session, 'replaced', 0, 'already_live', true);
   end if;
 
   -- A revoked row for this same session id would collide with the
   -- (user_id, session_id) index below; it carries no history worth keeping.
+  -- Policy-expired and displaced rows were returned above, so this only removes
+  -- a row that was revoked for another reason.
   delete from public.user_sessions
    where user_id = v_uid and session_id = v_session and revoked_at is not null;
 
@@ -1415,7 +1528,16 @@ begin
     end if;
   end;
 
-  return jsonb_build_object('ok', true, 'session_id', v_session, 'replaced', v_replaced);
+  -- Keep the claiming session; every other GoTrue session on this account is
+  -- terminated, and its refresh tokens disappear through the FK cascade.
+  v_sessions_deleted := public.revoke_auth_sessions(v_uid, v_session, null);
+
+  return jsonb_build_object(
+    'ok', true,
+    'session_id', v_session,
+    'replaced', v_replaced,
+    'sessions_revoked', v_sessions_deleted
+  );
 end;
 $function$;
 
@@ -1715,13 +1837,33 @@ declare
 begin
   if _uid is null then raise exception 'Not authenticated'; end if;
 
+  perform public.set_aside_stale_study_sessions(_uid);
+
   select * into _row from public.study_sessions
    where id = _session_id and user_id = _uid;
   if not found then raise exception 'Session not found'; end if;
 
+  -- A row the sweep just set aside is not completed by a stale Finish click;
+  -- it stays resumable and earns no completion XP.
+  if _row.status <> 'active' then
+    _completed := false;
+  end if;
+
   update public.study_sessions
      set status = case when _completed then 'completed' else 'set_aside' end,
-         ended_at = now()
+         ended_at = now(),
+         elapsed_seconds = elapsed_seconds
+           + case
+               when status = 'active'
+                 then greatest(
+                   0,
+                   least(
+                     greatest(planned_minutes * 60 - elapsed_seconds, 0),
+                     floor(extract(epoch from (now() - started_at)))::integer
+                   )
+                 )
+               else 0
+             end
    where id = _session_id and user_id = _uid;
 
   if _completed and _row.status = 'active' then
@@ -2050,9 +2192,6 @@ declare
 begin
   if _user_id is null then raise exception 'Not authenticated'; end if;
 
-  -- Before the loop, so a refused call reads nothing. An admin keeps the ability
-  -- to grade a draft: the console's quiz preview is the only caller that needs
-  -- an unpublished quiz, and has_role is a membership test, not a plan test.
   select * into _rl
     from public.consume_rate_limit('quiz_grade', _user_id, 60, 3600);
   if not _rl.allowed then
@@ -2061,6 +2200,8 @@ begin
       using errcode = '53400';
   end if;
 
+  -- First pass: grade and build the response. The submission row is inserted
+  -- before any evidence so every quiz evidence row can point at it.
   for _q in
     select q.id, q.correct_option, q.explanation, q.options, q.objective_id
     from public.questions q
@@ -2076,21 +2217,6 @@ begin
       if public.award_xp(_user_id, 'quiz', _q.id::text, 20, 200) then
         _xp := _xp + 20;
       end if;
-    end if;
-    -- The review ledger: get_review_questions('incorrect'), the practice
-    -- summary and the mistake-fixed reward all read practice_attempts, so every
-    -- answered question records here — tagged or not. A blank (-1) records as
-    -- not-correct, because unanswered work belongs in the review queue too.
-    -- Mastery is a side effect only for tagged questions: the trigger forwards
-    -- the row to record_objective_evidence, which no-ops when objective_id is
-    -- null, so untagged rows move nothing on the ladder.
-    if _selected is not null then
-      insert into public.practice_attempts (user_id, question_id, last_correct, attempts_count, last_attempt_at)
-      values (_user_id, _q.id, (_selected = _q.correct_option), 1, now())
-      on conflict (user_id, question_id) do update
-        set last_correct = excluded.last_correct,
-            attempts_count = public.practice_attempts.attempts_count + 1,
-            last_attempt_at = now();
     end if;
     _results := _results || jsonb_build_object(
       'question_id', _q.id,
@@ -2113,6 +2239,35 @@ begin
     )
     returning id into _attempt_id;
     perform public.touch_streak(_user_id);
+
+    -- Second pass: write the review projection for every answered question, and
+    -- the mastery ledger only for answered questions in a published quiz. A
+    -- blank (-1) remains in practice_attempts but produces no evidence.
+    for _q in
+      select q.id, q.correct_option, q.objective_id
+      from public.questions q
+      join public.quizzes z on z.id = q.quiz_id
+      where q.quiz_id = _quiz_id
+        and (z.is_published = true or public.has_role(_user_id, 'admin'))
+      order by q.sort_order
+    loop
+      _selected := (_answers->>(_q.id::text))::integer;
+      if _selected is not null then
+        insert into public.practice_attempts (user_id, question_id, last_correct, attempts_count, last_attempt_at)
+        values (_user_id, _q.id, (_selected = _q.correct_option), 1, now())
+        on conflict (user_id, question_id) do update
+          set last_correct = excluded.last_correct,
+              attempts_count = public.practice_attempts.attempts_count + 1,
+              last_attempt_at = now();
+
+        if _selected >= 0 then
+          perform public.record_objective_evidence(
+            _user_id, _q.id, (_selected = _q.correct_option), 'quiz',
+            _selected, true, _attempt_id, now()
+          );
+        end if;
+      end if;
+    end loop;
   end if;
 
   return jsonb_build_object(
@@ -2345,7 +2500,9 @@ CREATE OR REPLACE FUNCTION public.is_admin(_user_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select public.has_role(_user_id, 'admin'::app_role) and public.is_aal2()
+  select public.has_role(_user_id, 'admin'::app_role)
+     and public.is_aal2()
+     and public.admin_reauth_valid(_user_id)
 $function$;
 
 CREATE OR REPLACE FUNCTION public.is_linked_parent(_parent_auth_id uuid, _student_auth_id uuid)
@@ -2370,15 +2527,31 @@ AS $function$
     when auth.uid() is null then true
     when public.current_session_id() is null then true
     else
-      not exists (
-        select 1 from public.user_sessions s
-         where s.user_id = auth.uid() and s.revoked_at is null
+      exists (
+        select 1 from auth.sessions s
+         where s.id = public.current_session_id()
+           and s.user_id = auth.uid()
       )
-      or exists (
+      and not exists (
         select 1 from public.user_sessions s
          where s.user_id = auth.uid()
-           and s.revoked_at is null
            and s.session_id = public.current_session_id()
+           and s.revoked_at is not null
+           and s.revoked_reason in ('inactivity_timeout', 'session_timebox')
+      )
+      and (
+        not exists (
+          select 1 from public.user_sessions s
+           where s.user_id = auth.uid() and s.revoked_at is null
+        )
+        or exists (
+          select 1 from public.user_sessions s
+           where s.user_id = auth.uid()
+             and s.revoked_at is null
+             and s.session_id = public.current_session_id()
+             and s.created_at > now() - interval '30 days'
+             and s.last_seen_at > now() - interval '14 days'
+        )
       )
   end
 $function$;
@@ -2571,7 +2744,7 @@ end;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.my_next_objective()
- RETURNS TABLE(action text, subject_slug text, level text, topic_id uuid, topic_slug text, topic_name text, objective_id uuid, code text, statement text, checks integer, attempted integer, correct integer, state text, stage integer, due_at timestamp with time zone, overdue boolean)
+ RETURNS TABLE(action text, subject_slug text, level text, topic_id uuid, topic_slug text, topic_name text, objective_id uuid, code text, statement text, checks integer, attempted integer, correct integer, state text, stage integer, due_at timestamp with time zone, overdue boolean, confidence text, confidence_rank integer, evidence_count integer, days_with_evidence integer)
  LANGUAGE sql
  STABLE
  SET search_path TO 'public'
@@ -2584,69 +2757,213 @@ AS $function$
          end as action,
          m.subject_slug, m.level, m.topic_id, m.topic_slug, m.topic_name,
          m.objective_id, m.code, m.statement,
-         m.checks, m.attempted, m.correct, m.state, m.stage, m.due_at, m.overdue
+         m.checks, m.attempted, m.correct, m.state, m.stage, m.due_at, m.overdue,
+         m.confidence, m.confidence_rank, m.evidence_count, m.days_with_evidence
     from public.my_objective_mastery() m
    where m.checks > 0
    order by (case when m.overdue then 0 else 1 end),
             (case when m.overdue then now() - m.due_at else interval '0' end) desc,
             (case m.state when 'working' then 0 when 'not_started' then 1 else 2 end),
+            (case when m.state = 'mastered' then m.confidence_rank else 0 end),
             (case when m.attempted > 0 then m.correct::numeric / greatest(m.checks, 1) else 1 end),
             m.last_reviewed_at asc nulls first,
             m.code
    limit 1;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.my_objective_mastery()
- RETURNS TABLE(subject_slug text, level text, topic_id uuid, topic_slug text, topic_name text, objective_id uuid, code text, statement text, sort_order integer, checks integer, attempted integer, correct integer, state text, stage integer, due_at timestamp with time zone, overdue boolean, last_reviewed_at timestamp with time zone)
+CREATE OR REPLACE FUNCTION public.my_objective_evidence(_objective_id uuid, _limit integer DEFAULT 20)
+ RETURNS TABLE(question_id uuid, question_text text, difficulty text, source text, selected_option integer, is_correct boolean, delayed boolean, legacy boolean, occurred_at timestamp with time zone)
  LANGUAGE sql
  STABLE
  SET search_path TO 'public'
 AS $function$
-  with per_objective as (
-    select o.id,
-           o.topic_id,
-           o.code,
-           o.statement,
-           o.sort_order,
-           (select count(*) from public.questions q where q.objective_id = o.id)::int as checks,
-           (select count(*)
-              from public.practice_attempts pa
-              join public.questions q on q.id = pa.question_id
-             where q.objective_id = o.id and pa.user_id = auth.uid())::int as attempted,
-           (select count(*)
-              from public.practice_attempts pa
-              join public.questions q on q.id = pa.question_id
-             where q.objective_id = o.id and pa.user_id = auth.uid() and pa.last_correct)::int as correct
+  select e.question_id,
+         q.question_text,
+         e.difficulty,
+         e.source,
+         e.selected_option,
+         e.is_correct,
+         e.delayed,
+         e.legacy,
+         e.occurred_at
+    from public.objective_evidence e
+    join public.questions q on q.id = e.question_id
+    join public.quizzes z on z.id = q.quiz_id
+   where e.user_id = auth.uid()
+     and e.objective_id = _objective_id
+     and z.is_published = true
+   order by e.occurred_at desc, e.id desc
+   limit greatest(1, least(50, coalesce(_limit, 20)));
+$function$;
+
+CREATE OR REPLACE FUNCTION public.my_objective_evidence_stats()
+ RETURNS TABLE(objective_id uuid, checks integer, evidence_count integer, seen integer, current_correct integer, days_with_evidence integer, span_days integer, spaced_correct_checks integer, delayed_correct integer, first_evidence_at timestamp with time zone, last_evidence_at timestamp with time zone, confidence text, confidence_rank integer)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+  with published_questions as (
+    select q.id as question_id, q.objective_id
+      from public.questions q
+      join public.quizzes z on z.id = q.quiz_id
+     where z.is_published = true
+       and q.objective_id is not null
+  ),
+  checks as (
+    select objective_id, count(*)::integer as checks
+      from published_questions
+     group by objective_id
+  ),
+  evidence as (
+    select e.id,
+           e.objective_id,
+           e.question_id,
+           e.is_correct,
+           e.legacy,
+           e.delayed,
+           e.occurred_at
+      from public.objective_evidence e
+      join published_questions p on p.question_id = e.question_id
+     where e.user_id = auth.uid()
+  ),
+  aggregate as (
+    select objective_id,
+           count(*)::integer as evidence_count,
+           count(distinct question_id)::integer as seen,
+           count(*) filter (
+             where not legacy and delayed and is_correct
+           )::integer as delayed_correct,
+           min(occurred_at) as first_evidence_at,
+           max(occurred_at) as last_evidence_at,
+           count(distinct ((occurred_at at time zone 'UTC')::date)) filter (
+             where not legacy
+           )::integer as days_with_evidence,
+           coalesce(
+             max((occurred_at at time zone 'UTC')::date) filter (where not legacy)
+             - min((occurred_at at time zone 'UTC')::date) filter (where not legacy),
+             0
+           )::integer as span_days
+      from evidence
+     group by objective_id
+  ),
+  latest as (
+    select distinct on (question_id)
+           question_id, objective_id, is_correct
+      from evidence
+     order by question_id, occurred_at desc, id desc
+  ),
+  current as (
+    select objective_id, count(*) filter (where is_correct)::integer as current_correct
+      from latest
+     group by objective_id
+  ),
+  spaced as (
+    select distinct e.objective_id, e.question_id
+      from evidence e
+      join evidence previous
+        on previous.question_id = e.question_id
+       and previous.occurred_at < e.occurred_at
+     where e.is_correct
+       and not e.legacy
+       and not previous.legacy
+       and e.occurred_at - previous.occurred_at >= interval '24 hours'
+  ),
+  spaced_counts as (
+    select objective_id, count(*)::integer as spaced_correct_checks
+      from spaced
+     group by objective_id
+  ),
+  metrics as (
+    select o.id as objective_id,
+           coalesce(c.checks, 0)::integer as checks,
+           coalesce(a.evidence_count, 0)::integer as evidence_count,
+           coalesce(a.seen, 0)::integer as seen,
+           coalesce(cur.current_correct, 0)::integer as current_correct,
+           coalesce(a.days_with_evidence, 0)::integer as days_with_evidence,
+           coalesce(a.span_days, 0)::integer as span_days,
+           coalesce(sc.spaced_correct_checks, 0)::integer as spaced_correct_checks,
+           coalesce(a.delayed_correct, 0)::integer as delayed_correct,
+           a.first_evidence_at,
+           a.last_evidence_at
       from public.learning_objectives o
+      left join checks c on c.objective_id = o.id
+      left join aggregate a on a.objective_id = o.id
+      left join current cur on cur.objective_id = o.id
+      left join spaced_counts sc on sc.objective_id = o.id
+  ),
+  bands as (
+    select m.*,
+           case
+             when m.evidence_count = 0 then 'none'
+             when m.seen = m.checks
+               and m.current_correct = m.checks
+               and m.days_with_evidence >= 3
+               and m.span_days >= 7
+               and m.spaced_correct_checks = m.checks
+               and m.delayed_correct >= 1 then 'high'
+             when m.seen = m.checks
+               and m.days_with_evidence >= 2
+               and m.spaced_correct_checks >= 1 then 'medium'
+             else 'low'
+           end as confidence
+      from metrics m
   )
+  select objective_id, checks, evidence_count, seen, current_correct,
+         days_with_evidence, span_days, spaced_correct_checks, delayed_correct,
+         first_evidence_at, last_evidence_at, confidence,
+         case confidence
+           when 'none' then 0
+           when 'low' then 1
+           when 'medium' then 2
+           else 3
+         end as confidence_rank
+    from bands;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.my_objective_mastery()
+ RETURNS TABLE(subject_slug text, level text, topic_id uuid, topic_slug text, topic_name text, objective_id uuid, code text, statement text, sort_order integer, checks integer, attempted integer, correct integer, state text, stage integer, due_at timestamp with time zone, overdue boolean, last_reviewed_at timestamp with time zone, evidence_count integer, spaced_correct_checks integer, days_with_evidence integer, first_evidence_at timestamp with time zone, last_evidence_at timestamp with time zone, delayed_correct integer, confidence text, confidence_rank integer)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
   select s.slug as subject_slug,
          sl.level::text as level,
          t.id as topic_id,
          t.slug as topic_slug,
          t.name as topic_name,
-         po.id as objective_id,
-         po.code,
-         po.statement,
-         po.sort_order,
-         po.checks,
-         po.attempted,
-         po.correct,
+         o.id as objective_id,
+         o.code,
+         o.statement,
+         o.sort_order,
+         coalesce(st.checks, 0),
+         coalesce(st.seen, 0),
+         coalesce(st.current_correct, 0),
          case
-           when po.attempted = 0 then 'not_started'
-           when po.checks > 0 and po.correct >= po.checks then 'mastered'
+           when coalesce(st.seen, 0) = 0 then 'not_started'
+           when coalesce(st.checks, 0) > 0
+             and coalesce(st.current_correct, 0) >= st.checks then 'mastered'
            else 'working'
-         end as state,
-         coalesce(r.stage, 0) as stage,
+         end,
+         coalesce(r.stage, 0),
          r.due_at,
-         (r.due_at is not null and r.due_at <= now()) as overdue,
-         r.last_reviewed_at
-    from per_objective po
-    join public.topics t on t.id = po.topic_id
+         (r.due_at is not null and r.due_at <= now()),
+         r.last_reviewed_at,
+         coalesce(st.evidence_count, 0),
+         coalesce(st.spaced_correct_checks, 0),
+         coalesce(st.days_with_evidence, 0),
+         st.first_evidence_at,
+         st.last_evidence_at,
+         coalesce(st.delayed_correct, 0),
+         coalesce(st.confidence, 'none'),
+         coalesce(st.confidence_rank, 0)
+    from public.learning_objectives o
+    join public.topics t on t.id = o.topic_id
     join public.subject_levels sl on sl.id = t.subject_level_id
     join public.subjects s on s.id = sl.subject_id
+    left join public.my_objective_evidence_stats() st on st.objective_id = o.id
     left join public.objective_reviews r
-      on r.objective_id = po.id and r.user_id = auth.uid()
-   order by s.slug, sl.level, t.name, po.sort_order, po.code;
+      on r.objective_id = o.id and r.user_id = auth.uid()
+   order by s.slug, sl.level, t.name, o.sort_order, o.code;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.my_session_state()
@@ -2658,28 +2975,74 @@ AS $function$
 declare
   v_uid uuid := auth.uid();
   v_session uuid := public.current_session_id();
-  v_live uuid;
+  v_live public.user_sessions;
+  v_blocked public.user_sessions;
 begin
   if v_uid is null then
     return jsonb_build_object('ok', false, 'reason', 'not_signed_in');
   end if;
+  if v_session is null then
+    return jsonb_build_object('ok', false, 'reason', 'no_session_claim');
+  end if;
 
-  select s.session_id into v_live
-    from public.user_sessions s
-   where s.user_id = v_uid and s.revoked_at is null
+  select * into v_blocked
+    from public.user_sessions
+   where user_id = v_uid
+     and session_id = v_session
+     and revoked_at is not null
+     and revoked_reason in ('inactivity_timeout', 'session_timebox')
+   limit 1;
+  if found then
+    perform public.revoke_auth_sessions(v_uid, null, v_session);
+    return jsonb_build_object('ok', true, 'live', false, 'reason', v_blocked.revoked_reason);
+  end if;
+
+  -- A signed-out or displaced JWT can still poll with its access token. If the
+  -- GoTrue session is gone, report the displacement and retire any stale row.
+  if not exists (
+    select 1 from auth.sessions s
+     where s.id = v_session and s.user_id = v_uid
+  ) then
+    update public.user_sessions
+       set revoked_at = now(), revoked_reason = 'replaced_by_new_sign_in'
+     where user_id = v_uid and session_id = v_session and revoked_at is null;
+    return jsonb_build_object('ok', true, 'live', false, 'reason', 'displaced');
+  end if;
+
+  select * into v_live
+    from public.user_sessions
+   where user_id = v_uid and revoked_at is null
    limit 1;
 
-  if v_live is null then
+  if not found then
     return jsonb_build_object('ok', true, 'live', true, 'unclaimed', true);
   end if;
 
-  if v_live = v_session then
-    update public.user_sessions set last_seen_at = now()
-     where user_id = v_uid and session_id = v_session and revoked_at is null;
-    return jsonb_build_object('ok', true, 'live', true);
+  if v_live.session_id <> v_session then
+    -- Keep the newer live session; terminate only this displaced tab's.
+    perform public.revoke_auth_sessions(v_uid, v_live.session_id, v_session);
+    return jsonb_build_object('ok', true, 'live', false, 'reason', 'displaced');
   end if;
 
-  return jsonb_build_object('ok', true, 'live', false, 'reason', 'displaced');
+  if v_live.created_at <= now() - interval '30 days' then
+    update public.user_sessions
+       set revoked_at = now(), revoked_reason = 'session_timebox'
+     where id = v_live.id;
+    perform public.revoke_auth_sessions(v_uid, null, v_session);
+    return jsonb_build_object('ok', true, 'live', false, 'reason', 'session_timebox');
+  end if;
+
+  if v_live.last_seen_at <= now() - interval '14 days' then
+    update public.user_sessions
+       set revoked_at = now(), revoked_reason = 'inactivity_timeout'
+     where id = v_live.id;
+    perform public.revoke_auth_sessions(v_uid, null, v_session);
+    return jsonb_build_object('ok', true, 'live', false, 'reason', 'inactivity_timeout');
+  end if;
+
+  update public.user_sessions set last_seen_at = now()
+   where id = v_live.id;
+  return jsonb_build_object('ok', true, 'live', true);
 end;
 $function$;
 
@@ -2827,18 +3190,71 @@ $function$;
 
 CREATE OR REPLACE FUNCTION public.my_xp_summary()
  RETURNS jsonb
- LANGUAGE sql
+ LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+begin
+  perform public.set_aside_stale_study_sessions(auth.uid());
+
+  return (
+    with me as (select auth.uid() as uid),
+  wk as (select date_trunc('week', current_date)::date as ws),
+  days as (
+    select distinct e.created_at::date as d
+    from public.xp_events e, me
+    where e.user_id = me.uid and e.created_at >= (select ws from wk)
+  ),
+  prefs as (select p.* from public.student_prefs p, me where p.user_id = me.uid)
   select jsonb_build_object(
-    'xp_all_time', coalesce((select sum(points) from xp_events where user_id = auth.uid()), 0),
-    'xp_today', coalesce((select sum(points) from xp_events where user_id = auth.uid() and created_at >= current_date), 0),
-    'xp_30d', coalesce((select sum(points) from xp_events where user_id = auth.uid() and created_at >= now() - interval '30 days'), 0),
-    'caps_used', (select jsonb_object_agg(tool, points) from xp_daily where user_id = auth.uid() and day = current_date),
-    'streak', coalesce((select current_streak from streaks where user_id = auth.uid()), 0),
-    'longest_streak', coalesce((select longest_streak from streaks where user_id = auth.uid()), 0)
+    'xp_all_time', coalesce((select sum(points) from public.xp_events where user_id = (select uid from me)), 0),
+    'xp_today', coalesce((select sum(points) from public.xp_events where user_id = (select uid from me) and created_at >= current_date), 0),
+    'xp_30d', coalesce((select sum(points) from public.xp_events where user_id = (select uid from me) and created_at >= now() - interval '30 days'), 0),
+    'caps_used', (select jsonb_object_agg(tool, points) from public.xp_daily where user_id = (select uid from me) and day = current_date),
+    -- Repurposed, and now non-punishing: days studied this week.
+    'streak', (select count(*) from days),
+    'longest_streak', coalesce((select longest_streak from public.streaks where user_id = (select uid from me)), 0),
+    'days_this_week', (select count(*) from days),
+    'week_days', coalesce((select jsonb_agg(distinct extract(isodow from d)) from days), '[]'::jsonb),
+    'weekly_goal_days', coalesce((select weekly_goal_days from prefs), 3),
+    'weekly_goal_met', (select count(*) from days) >= coalesce((select weekly_goal_days from prefs), 3),
+    'session_minutes', coalesce((select session_minutes from prefs), 20),
+    'leaderboard_visible', coalesce((select leaderboard_visible from prefs), true),
+    'reminders_enabled', coalesce((select reminders_enabled from prefs), true),
+    'animations_enabled', coalesce((select animations_enabled from prefs), true),
+    'encouragement_enabled', coalesce((select encouragement_enabled from prefs), true),
+    'today_goal_met', public.today_goal_met((select uid from me)),
+    'today_active_session', coalesce((
+      select jsonb_build_object(
+        'id', s.id,
+        'planned_minutes', s.planned_minutes,
+        'started_at', s.started_at,
+        'elapsed_seconds', s.elapsed_seconds
+      )
+      from public.study_sessions s, me
+      where s.user_id = me.uid and s.status = 'active'
+      limit 1
+    ), 'null'::jsonb),
+    'paused_session', coalesce((
+      select jsonb_build_object(
+        'id', s.id,
+        'planned_minutes', s.planned_minutes,
+        'started_at', s.started_at,
+        'elapsed_seconds', s.elapsed_seconds
+      )
+      from public.study_sessions s, me
+      where s.user_id = me.uid and s.status = 'set_aside'
+      order by s.ended_at desc nulls last
+      limit 1
+    ), 'null'::jsonb),
+    'sessions_this_week', (
+      select count(*) from public.study_sessions s, me
+      where s.user_id = me.uid and s.status = 'completed'
+        and s.started_at >= (select ws from wk)
+    )
+  )
   );
+end;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.note_bodies(_ids uuid[])
@@ -3047,29 +3463,53 @@ AS $function$
 $function$;
 
 CREATE OR REPLACE FUNCTION public.objective_review_questions(_objective_id uuid, _limit integer DEFAULT 5)
- RETURNS TABLE(question_id uuid, question_text text, options jsonb, difficulty text, sort_order integer, attempts_count integer, last_correct boolean, last_attempt_at timestamp with time zone, next_due_at timestamp with time zone, stage integer)
+ RETURNS TABLE(question_id uuid, question_text text, options jsonb, difficulty text, sort_order integer, attempts_count integer, last_correct boolean, last_attempt_at timestamp with time zone, next_due_at timestamp with time zone, stage integer, evidence_count integer, last_evidence_at timestamp with time zone)
  LANGUAGE sql
  STABLE
  SET search_path TO 'public'
 AS $function$
-  select q.id as question_id,
+  with published as (
+    select q.id,
+           q.question_text,
+           q.options,
+           q.difficulty,
+           q.sort_order,
+           q.objective_id
+      from public.questions q
+      join public.quizzes z on z.id = q.quiz_id
+     where q.objective_id = _objective_id
+       and z.is_published = true
+  ),
+  evidence as (
+    select e.question_id,
+           count(*)::integer as evidence_count,
+           max(e.occurred_at) as last_evidence_at,
+           (array_agg(e.is_correct order by e.occurred_at desc, e.id desc))[1] as is_correct
+      from public.objective_evidence e
+      join published p on p.id = e.question_id
+     where e.user_id = auth.uid()
+     group by e.question_id
+  )
+  select q.id,
          q.question_text,
          q.options,
          q.difficulty,
          q.sort_order,
-         coalesce(pa.attempts_count, 0) as attempts_count,
-         pa.last_correct,
+         coalesce(pa.attempts_count, 0),
+         coalesce(ev.is_correct, pa.last_correct),
          pa.last_attempt_at,
-         r.due_at as next_due_at,
-         coalesce(r.stage, 0) as stage
-    from public.questions q
+         r.due_at,
+         coalesce(r.stage, 0),
+         coalesce(ev.evidence_count, 0),
+         ev.last_evidence_at
+    from published q
     left join public.practice_attempts pa
       on pa.question_id = q.id and pa.user_id = auth.uid()
     left join public.objective_reviews r
       on r.objective_id = q.objective_id and r.user_id = auth.uid()
-   where q.objective_id = _objective_id
-   order by coalesce(pa.last_correct, false) asc,
-            pa.last_attempt_at asc nulls first,
+    left join evidence ev on ev.question_id = q.id
+   order by coalesce(ev.is_correct, pa.last_correct, false) asc,
+            ev.last_evidence_at asc nulls first,
             q.sort_order
    limit greatest(1, least(20, coalesce(_limit, 5)));
 $function$;
@@ -3247,7 +3687,7 @@ begin
 end;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.record_objective_evidence(_user_id uuid, _question_id uuid, _is_correct boolean)
+CREATE OR REPLACE FUNCTION public.record_objective_evidence(_user_id uuid, _question_id uuid, _is_correct boolean, _source text, _selected_option integer DEFAULT NULL::integer, _answered boolean DEFAULT true, _quiz_attempt_id uuid DEFAULT NULL::uuid, _occurred_at timestamp with time zone DEFAULT now())
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -3255,17 +3695,81 @@ CREATE OR REPLACE FUNCTION public.record_objective_evidence(_user_id uuid, _ques
 AS $function$
 declare
   _objective uuid;
+  _difficulty text;
+  _due_at timestamptz;
+  _delayed boolean := false;
+  _days_since_due integer := 0;
+  _first_attempt boolean := false;
+  _inserted integer := 0;
 begin
-  select q.objective_id into _objective
-    from public.questions q
-   where q.id = _question_id;
-
-  if _objective is null then
+  -- A blank is not evidence of a wrong answer. It still belongs in
+  -- practice_attempts for the review queue, but never in this ledger.
+  if not _answered then
     return;
   end if;
 
-  insert into public.objective_reviews as r
-    (user_id, objective_id, stage, reviews, lapses, last_correct, due_at)
+  -- Only a question in a published quiz can be mastery evidence. An admin's
+  -- draft preview still grades and writes the review projection, but cannot
+  -- create evidence for content a student cannot legitimately open.
+  select q.objective_id, q.difficulty
+    into _objective, _difficulty
+    from public.questions q
+    join public.quizzes z on z.id = q.quiz_id
+   where q.id = _question_id
+     and z.is_published = true;
+
+  if not found or _objective is null then
+    return;
+  end if;
+
+  -- Serialise this account's schedule update. Reading due_at under the same lock
+  -- makes the delayed flag describe the due date this answer was actually
+  -- answering against, not a value another answer replaced concurrently.
+  select r.due_at
+    into _due_at
+    from public.objective_reviews r
+   where r.user_id = _user_id
+     and r.objective_id = _objective
+   for update;
+
+  if _due_at is not null then
+    _delayed := _occurred_at >= _due_at;
+    _days_since_due := greatest(
+      0,
+      floor(extract(epoch from (_occurred_at - _due_at)) / 86400)::integer
+    );
+  end if;
+
+  select not exists (
+    select 1
+      from public.objective_evidence e
+     where e.user_id = _user_id
+       and e.question_id = _question_id
+  ) into _first_attempt;
+
+  insert into public.objective_evidence (
+    user_id, objective_id, question_id, quiz_attempt_id, source,
+    selected_option, answered, is_correct, difficulty,
+    first_attempt, delayed, days_since_due, occurred_at
+  )
+  values (
+    _user_id, _objective, _question_id, _quiz_attempt_id, _source,
+    _selected_option, true, _is_correct, _difficulty,
+    _first_attempt, _delayed, _days_since_due, _occurred_at
+  )
+  on conflict do nothing;
+
+  get diagnostics _inserted = row_count;
+  if _inserted = 0 then
+    return;
+  end if;
+
+  -- The 1/3/7/16/35 ladder is unchanged. The evidence row is what makes a later
+  -- confidence decision possible; it does not alter the scheduler here.
+  insert into public.objective_reviews as r (
+    user_id, objective_id, stage, reviews, lapses, last_correct,
+    last_reviewed_at, due_at
+  )
   values (
     _user_id,
     _objective,
@@ -3273,16 +3777,17 @@ begin
     1,
     case when _is_correct then 0 else 1 end,
     _is_correct,
-    now() + public.objective_review_interval(case when _is_correct then 1 else 0 end)
+    _occurred_at,
+    _occurred_at + public.objective_review_interval(case when _is_correct then 1 else 0 end)
   )
   on conflict (user_id, objective_id) do update
     set stage = case when _is_correct then least(5, r.stage + 1) else 0 end,
         reviews = r.reviews + 1,
         lapses = r.lapses + (case when _is_correct then 0 else 1 end),
         last_correct = excluded.last_correct,
-        last_reviewed_at = now(),
+        last_reviewed_at = excluded.last_reviewed_at,
         updated_at = now(),
-        due_at = now() + public.objective_review_interval(
+        due_at = excluded.last_reviewed_at + public.objective_review_interval(
           case when _is_correct then least(5, r.stage + 1) else 0 end
         );
 end;
@@ -3488,6 +3993,88 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.resume_study_session(_session_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  _uid uuid := auth.uid();
+  _row public.study_sessions;
+begin
+  if _uid is null then raise exception 'Not authenticated'; end if;
+
+  perform public.set_aside_stale_study_sessions(_uid);
+
+  select * into _row
+    from public.study_sessions
+   where id = _session_id and user_id = _uid
+   for update;
+  if not found then raise exception 'Session not found'; end if;
+  if _row.status <> 'set_aside' then
+    raise exception 'Only a paused session can be resumed';
+  end if;
+  if exists (
+    select 1 from public.study_sessions
+     where user_id = _uid and status = 'active'
+  ) then
+    raise exception 'Another focus session is already in progress';
+  end if;
+
+  update public.study_sessions
+     set status = 'active',
+         started_at = now(),
+         ended_at = null
+   where id = _session_id and user_id = _uid
+   returning * into _row;
+
+  return jsonb_build_object(
+    'id', _row.id,
+    'planned_minutes', _row.planned_minutes,
+    'started_at', _row.started_at,
+    'elapsed_seconds', _row.elapsed_seconds
+  );
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.revoke_auth_sessions(_uid uuid, _keep_session_id uuid DEFAULT NULL::uuid, _only_session_id uuid DEFAULT NULL::uuid)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  _deleted integer := 0;
+begin
+  if _uid is null then
+    return 0;
+  end if;
+
+  -- `base.sql` does not preserve function grants, so a restore recreates this
+  -- helper with Postgres's default PUBLIC EXECUTE. Keep the ownership check here
+  -- as well: a signed-in caller may only terminate its own sessions, and anon is
+  -- refused even when the grant is wrong. Service-role callers have no uid.
+  if coalesce(auth.role(), '') <> 'service_role'
+     and (auth.uid() is null or auth.uid() <> _uid) then
+    raise exception 'not authorized' using errcode = '42501';
+  end if;
+
+  -- `auth.refresh_tokens.session_id` and `auth.mfa_amr_claims.session_id` both
+  -- cascade from this table. Deleting the session is GoTrue's own sign-out
+  -- shape, and it avoids the refresh-token reuse interval entirely.
+  delete from auth.sessions s
+   where s.user_id = _uid
+     and case
+           when _only_session_id is not null then s.id = _only_session_id
+           else _keep_session_id is null or s.id is distinct from _keep_session_id
+         end;
+
+  get diagnostics _deleted = row_count;
+  return _deleted;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.rls_auto_enable()
  RETURNS event_trigger
  LANGUAGE plpgsql
@@ -3682,6 +4269,38 @@ BEGIN
 END;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.set_aside_stale_study_sessions(_uid uuid)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  _closed integer := 0;
+begin
+  if _uid is null then
+    return 0;
+  end if;
+
+  update public.study_sessions
+     set status = 'set_aside',
+         ended_at = now(),
+         elapsed_seconds = elapsed_seconds + greatest(
+           0,
+           least(
+             greatest(planned_minutes * 60 - elapsed_seconds, 0),
+             floor(extract(epoch from (now() - started_at)))::integer
+           )
+         )
+   where user_id = _uid
+     and status = 'active'
+     and started_at <= now() - interval '12 hours';
+
+  get diagnostics _closed = row_count;
+  return _closed;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.set_my_username(_username text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -3851,8 +4470,18 @@ begin
   if _uid is null then raise exception 'Not authenticated'; end if;
   if _minutes not in (10, 20, 30) then raise exception 'Choose a 10, 20 or 30 minute session'; end if;
 
+  perform public.set_aside_stale_study_sessions(_uid);
+
   update public.study_sessions
-     set status = 'set_aside', ended_at = now()
+     set status = 'set_aside',
+         ended_at = now(),
+         elapsed_seconds = elapsed_seconds + greatest(
+           0,
+           least(
+             greatest(planned_minutes * 60 - elapsed_seconds, 0),
+             floor(extract(epoch from (now() - started_at)))::integer
+           )
+         )
    where user_id = _uid and status = 'active';
 
   insert into public.study_sessions (user_id, planned_minutes)
@@ -3862,7 +4491,8 @@ begin
   return jsonb_build_object(
     'id', _row.id,
     'planned_minutes', _row.planned_minutes,
-    'started_at', _row.started_at
+    'started_at', _row.started_at,
+    'elapsed_seconds', _row.elapsed_seconds
   );
 end;
 $function$;
@@ -3953,47 +4583,30 @@ AS $function$
 $function$;
 
 CREATE OR REPLACE FUNCTION public.topic_objective_mastery(_topic_id uuid)
- RETURNS TABLE(objective_id uuid, code text, statement text, sort_order integer, checks integer, attempted integer, correct integer, state text)
+ RETURNS TABLE(objective_id uuid, code text, statement text, sort_order integer, checks integer, attempted integer, correct integer, state text, evidence_count integer, days_with_evidence integer, confidence text, confidence_rank integer)
  LANGUAGE sql
  STABLE
  SET search_path TO 'public'
 AS $function$
-  with checks as (
-    select q.objective_id,
-           count(*)::int as checks
-      from public.questions q
-      join public.quizzes z on z.id = q.quiz_id
-     where z.topic_id = _topic_id
-       and q.objective_id is not null
-     group by q.objective_id
-  ),
-  mine as (
-    select q.objective_id,
-           count(*)::int as attempted,
-           count(*) filter (where p.last_correct)::int as correct
-      from public.practice_attempts p
-      join public.questions q on q.id = p.question_id
-      join public.quizzes z on z.id = q.quiz_id
-     where z.topic_id = _topic_id
-       and p.user_id = auth.uid()
-       and q.objective_id is not null
-     group by q.objective_id
-  )
   select o.id,
          o.code,
          o.statement,
          o.sort_order,
-         coalesce(c.checks, 0),
-         coalesce(m.attempted, 0),
-         coalesce(m.correct, 0),
+         coalesce(s.checks, 0),
+         coalesce(s.seen, 0),
+         coalesce(s.current_correct, 0),
          case
-           when coalesce(m.attempted, 0) = 0 then 'not_started'
-           when coalesce(c.checks, 0) > 0 and coalesce(m.correct, 0) >= c.checks then 'mastered'
+           when coalesce(s.seen, 0) = 0 then 'not_started'
+           when coalesce(s.checks, 0) > 0
+             and coalesce(s.current_correct, 0) >= s.checks then 'mastered'
            else 'working'
-         end
+         end,
+         coalesce(s.evidence_count, 0),
+         coalesce(s.days_with_evidence, 0),
+         coalesce(s.confidence, 'none'),
+         coalesce(s.confidence_rank, 0)
     from public.learning_objectives o
-    left join checks c on c.objective_id = o.id
-    left join mine m on m.objective_id = o.id
+    left join public.my_objective_evidence_stats() s on s.objective_id = o.id
    where o.topic_id = _topic_id
    order by o.sort_order, o.code;
 $function$;
@@ -4053,18 +4666,6 @@ begin
     update public.streaks set current_streak = 1, last_active = current_date, updated_at = now()
       where user_id = p_user_id;
   end if;
-end;
-$function$;
-
-CREATE OR REPLACE FUNCTION public.trg_practice_attempt_objective()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-begin
-  perform public.record_objective_evidence(new.user_id, new.question_id, new.last_correct);
-  return null;
 end;
 $function$;
 
@@ -4282,8 +4883,6 @@ drop trigger if exists "audit_past_papers_changes" on public."past_papers";
 CREATE TRIGGER audit_past_papers_changes AFTER INSERT OR DELETE OR UPDATE ON past_papers FOR EACH ROW EXECUTE FUNCTION write_admin_audit_log();
 drop trigger if exists "set_past_papers_updated_at" on public."past_papers";
 CREATE TRIGGER set_past_papers_updated_at BEFORE UPDATE ON past_papers FOR EACH ROW EXECUTE FUNCTION moddatetime('updated_at');
-drop trigger if exists "practice_attempts_objective_review" on public."practice_attempts";
-CREATE TRIGGER practice_attempts_objective_review AFTER INSERT OR UPDATE OF last_correct ON practice_attempts FOR EACH ROW EXECUTE FUNCTION trg_practice_attempt_objective();
 drop trigger if exists "protect_profile_identity_fields" on public."profiles";
 CREATE TRIGGER protect_profile_identity_fields BEFORE UPDATE ON profiles FOR EACH ROW EXECUTE FUNCTION protect_profile_identity_fields();
 drop trigger if exists "update_profiles_updated_at" on public."profiles";
@@ -4386,6 +4985,7 @@ alter table public."user_sessions" enable row level security;
 alter table public."learning_objectives" enable row level security;
 alter table public."stripe_events" enable row level security;
 alter table public."rate_limit_events" enable row level security;
+alter table public."objective_evidence" enable row level security;
 
 drop policy if exists "Admin audit log read - approved admins only" on public."admin_audit_log";
 create policy "Admin audit log read - approved admins only" on public."admin_audit_log" for select using ((EXISTS ( SELECT 1
@@ -4545,6 +5145,10 @@ drop policy if exists "Users can update own notifications" on public."notificati
 create policy "Users can update own notifications" on public."notifications" for update to "authenticated" using ((user_id = auth.uid()));
 drop policy if exists "Users can view own notifications" on public."notifications";
 create policy "Users can view own notifications" on public."notifications" for select to "authenticated" using ((user_id = auth.uid()));
+drop policy if exists "Admins can view objective evidence" on public."objective_evidence";
+create policy "Admins can view objective evidence" on public."objective_evidence" for select to "authenticated" using (is_admin(auth.uid()));
+drop policy if exists "Students can view their own objective evidence" on public."objective_evidence";
+create policy "Students can view their own objective evidence" on public."objective_evidence" for select to "authenticated" using ((auth.uid() = user_id));
 drop policy if exists "Admins can manage review schedules" on public."objective_reviews";
 create policy "Admins can manage review schedules" on public."objective_reviews" for all to "authenticated" using (is_admin(auth.uid())) with check (is_admin(auth.uid()));
 drop policy if exists "Students can view their own review schedule" on public."objective_reviews";
@@ -4573,8 +5177,6 @@ drop policy if exists "Authenticated users can view past papers" on public."past
 create policy "Authenticated users can view past papers" on public."past_papers" for select using ((auth.uid() IS NOT NULL));
 drop policy if exists "Admins can view all practice_attempts" on public."practice_attempts";
 create policy "Admins can view all practice_attempts" on public."practice_attempts" for select to "authenticated" using (is_admin(auth.uid()));
-drop policy if exists "Users can insert own practice_attempts" on public."practice_attempts";
-create policy "Users can insert own practice_attempts" on public."practice_attempts" for insert to "authenticated" with check ((user_id = auth.uid()));
 drop policy if exists "Users can view own practice_attempts" on public."practice_attempts";
 create policy "Users can view own practice_attempts" on public."practice_attempts" for select to "authenticated" using ((user_id = auth.uid()));
 drop policy if exists "Admins can update all profiles" on public."profiles";
@@ -4815,6 +5417,8 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."m
 grant SELECT on public."notifications" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."notifications" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."notifications" to service_role;
+grant SELECT on public."objective_evidence" to authenticated;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."objective_evidence" to service_role;
 grant SELECT on public."objective_reviews" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."objective_reviews" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."objective_reviews" to service_role;
@@ -4834,7 +5438,7 @@ grant SELECT on public."plans" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."plans" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."plans" to service_role;
 grant SELECT on public."practice_attempts" to anon;
-grant DELETE, INSERT, SELECT, UPDATE on public."practice_attempts" to authenticated;
+grant SELECT on public."practice_attempts" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."practice_attempts" to service_role;
 grant SELECT on public."profiles" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."profiles" to authenticated;
@@ -4954,8 +5558,9 @@ comment on table public."content_revisions" is $dd$Version history for lessons a
 comment on table public."mark_disputes" is $dd$Phase 3.2 self-override claims: a student asserts a missed mark-scheme point was actually earned. Awarded in the marker panel immediately; reviewed here. Never rewrites ai_correction.$dd$;
 comment on table public."blocked_signup_domains" is $dd$Disposable signup domains refused by reject_blocked_signup_domain(). A speed bump, not a signup allowlist.$dd$;
 comment on table public."teacher_subjects" is $dd$One row per teacher account: the single subject it may open in full. Written only by manage-accounts (service role).$dd$;
-comment on table public."user_sessions" is $dd$One live session per account. Written only by claim_live_session(); read by is_live_session()/my_session_state(). Not a token revocation mechanism — see the migration header.$dd$;
+comment on table public."user_sessions" is $dd$One live session per account. claim_live_session()/my_session_state() terminate displaced or expired GoTrue sessions; see 20261109210000.$dd$;
 comment on table public."learning_objectives" is $dd$Per-topic syllabus objectives: the micro-lesson and the unit of mastery.$dd$;
 comment on table public."stripe_events" is $dd$Claimed Stripe event ids. A row with processed_at set was handled; a row without it is being retried, and the webhook deletes it on failure so Stripe's next attempt can run.$dd$;
 comment on table public."rate_limit_events" is $dd$Per-account counters behind consume_rate_limit(). Not a security boundary: it throttles abuse of expensive paths, and RLS plus parameterised queries remain the access control.$dd$;
+comment on table public."objective_evidence" is $dd$Append-only answers that support objective mastery. Server-written; one row per answered question.$dd$;
 

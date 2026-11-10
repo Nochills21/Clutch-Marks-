@@ -79,6 +79,14 @@ Deno.serve(async (req) => {
       return json({ error: "Two-factor authentication required", code: "mfa_required" }, 403);
     }
 
+    // The database's `is_admin` also expires 24 hours after sign-in; this
+    // service-role function must enforce the same rule because it bypasses RLS.
+    const ADMIN_REAUTH_MS = 24 * 60 * 60 * 1000;
+    const signedInAt = user.last_sign_in_at ? Date.parse(user.last_sign_in_at) : NaN;
+    if (!Number.isFinite(signedInAt) || Date.now() - signedInAt >= ADMIN_REAUTH_MS) {
+      return json({ error: "Admin session expired; sign in again", code: "reauth_required" }, 403);
+    }
+
     const body = await req.json().catch(() => ({}));
     const topicId: string | undefined = body?.topicId;
     const count = Math.min(25, Math.max(1, Number(body?.count) || 10));

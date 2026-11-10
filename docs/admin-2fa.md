@@ -35,8 +35,9 @@ verified a 6-digit TOTP code is **AAL2**, and only AAL2 passes the admin checks.
    setup QR.
 3. Scan it in an authenticator app (Google Authenticator, 1Password, Authy…) or
    type the key shown underneath, then enter the 6-digit code.
-4. The console opens. The session stays AAL2 for its lifetime; a new sign-in asks
-   for a code every time.
+4. The console opens. The session stays AAL2 for its lifetime, but admin authority
+   is still capped at 24 hours from sign-in; after that the console asks for a
+   fresh sign-in and a new code.
 
 Signup, student pages and practice are unchanged: an AAL1 admin still browses the
 site exactly as a student does. That is deliberate — it is what lets a locked-out
@@ -55,6 +56,36 @@ path to the console). Recovery is SQL, and only the owner can run it:
 Old sessions keep their `aal2` claim until their access token expires (30 minutes,
 `jwt_exp=1800`) or the refresh token is revoked, so a factor removed this way does
 not retroactively close a console tab that is already open.
+
+## Session limits and admin reauthentication
+
+The intended project-wide policy is **14 days of inactivity** and **30 days
+absolute**. The current Supabase plan rejects the managed settings with `402 —
+User sessions can only be configured on Pro Plans and up`, so the repository
+enforces the same limits against `public.user_sessions` instead:
+
+- `created_at` older than 30 days is an absolute expiry.
+- `last_seen_at` older than 14 days is an inactivity expiry.
+
+`claim_live_session()` refuses to renew an expired row, `my_session_state()`
+reports the reason, and the client signs out with an explanation. Both also
+delete the displaced or expired session's GoTrue `auth.sessions` row; its
+`auth.refresh_tokens` rows cascade away, so the refresh endpoint cannot rotate
+that session even if a client ignores the app. An already-issued access token
+remains valid against non-session RPCs until its own 30-minute expiry; the
+session-aware checks reject it. If the project moves to a plan with the managed
+setting, set `sessions_timebox = 720` and `sessions_inactivity_timeout = 336`
+(the Management API's values are in hours); the application guard remains the
+role-aware fallback.
+
+Admins have a shorter, role-specific policy on top of that: `public.is_admin()`
+requires a sign-in within the last **24 hours**, using `auth.users.last_sign_in_at`.
+A refresh token does not extend this window, and an AAL2 session does not bypass
+it. After 24 hours the `/admin` guard shows an **Admin session expired** card and
+the admin must sign out and sign in again with the password and authenticator code.
+The same check is in `is_admin`, so direct database calls and the service-role
+admin edge functions (`manage-accounts`, `generate-questions`) refuse a stale
+session even if a browser skips the UI.
 
 ## Verifying a change
 

@@ -22,7 +22,7 @@ const buttonVariants = cva(
         // the controls a student taps most. The desktop sizes return at md, so dense
         // admin tables do not get taller on a wide screen.
         default: "h-11 px-4 py-2 md:h-10",
-        sm: "h-10 rounded-md px-3 md:h-9",
+        sm: "h-11 rounded-md px-3 md:h-9",
         lg: "h-11 rounded-md px-8",
         icon: "h-11 w-11 md:h-10 md:w-10",
       },

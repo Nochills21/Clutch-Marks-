@@ -62,6 +62,14 @@ Deno.serve(async (req) => {
       return json({ error: "Two-factor authentication required", code: "mfa_required" }, 403);
     }
 
+    // Admin authority is also time-bounded. `getUser()` above validated the
+    // token and returned the server-side sign-in time; a refresh does not move it.
+    const ADMIN_REAUTH_MS = 24 * 60 * 60 * 1000;
+    const signedInAt = caller.last_sign_in_at ? Date.parse(caller.last_sign_in_at) : NaN;
+    if (!Number.isFinite(signedInAt) || Date.now() - signedInAt >= ADMIN_REAUTH_MS) {
+      return json({ error: "Admin session expired; sign in again", code: "reauth_required" }, 403);
+    }
+
     const { action, user_id, username, full_name, password, role, email: emailInput, subject_id } =
       await req.json();
 
