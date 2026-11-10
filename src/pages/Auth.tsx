@@ -396,7 +396,10 @@ export default function Auth() {
     }
   };
 
-  const inputClasses = "h-11 bg-secondary/50 border-border focus:border-primary/50 focus:ring-primary/20";
+  // `border-input`, not `border-border`: the decorative hairline is 1.4:1 against
+  // this translucent field surface, which sloplint 40 reports as an unreadable
+  // control edge. `--input` is the token that carries 3:1.
+  const inputClasses = "h-11 bg-secondary/50 border-input focus:border-primary/50 focus:ring-primary/20";
 
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 overflow-hidden geo-pattern">
@@ -503,9 +506,11 @@ export default function Auth() {
                       type="button"
                       onClick={handleGoogle}
                       disabled={socialLoading || loading}
-                      className="text-[12px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-60"
+                      className="whitespace-nowrap text-[12px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-60"
                     >
-                      {socialLoading ? "Opening Google…" : "Google button not working? Try the basic sign-in page"}
+                      {/* `whitespace-nowrap` + the shorter label: at 320 px the old
+                          string wrapped to two lines inside the fallback control. */}
+                      {socialLoading ? "Opening Google…" : "Google not working? Use basic sign-in"}
                     </button>
                   )}
                     </>

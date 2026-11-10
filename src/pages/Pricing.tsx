@@ -16,7 +16,7 @@ import { useAuth } from "@/lib/auth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { SEOHead } from "@/components/SEOHead";
 import { FAQ_ITEMS, PRICING_JSON_LD } from "@/lib/seoRoutes";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/useToast";
@@ -292,7 +292,10 @@ export default function Pricing() {
                 <Badge className="absolute -top-2.5 left-1/2 -translate-x-1/2 border-0 bg-primary text-primary-foreground">Most popular</Badge>
               )}
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">{p.name}</CardTitle>
+                {/* A real `h2`, not `CardTitle`'s `h3`: the page has one `h1` and
+                    the plan names are its first section level, so an `h3` here
+                    skipped a level (Lighthouse heading-order). */}
+                <h2 className="text-base font-semibold leading-none tracking-tight">{p.name}</h2>
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl font-bold">{p.price}</span>
                   <span className="text-xs text-muted-foreground">{p.per}</span>
@@ -344,7 +347,7 @@ export default function Pricing() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">How payment works</CardTitle>
+          <h2 className="text-lg font-semibold leading-none tracking-tight">How payment works</h2>
           <CardDescription>Secure checkout by Stripe — card or Apple Pay. {TRIAL_DAYS}-day free trial, cancel any time.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm text-muted-foreground">
@@ -377,7 +380,7 @@ export default function Pricing() {
           Google reads corresponds to content actually on the page. */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Frequently asked questions</CardTitle>
+          <h2 className="text-lg font-semibold leading-none tracking-tight">Frequently asked questions</h2>
           <CardDescription>Quick answers about plans, payment and access.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

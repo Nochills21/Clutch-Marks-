@@ -72,13 +72,18 @@ export function AppLayout() {
             <ThemeToggle />
             <NotificationCenter />
           </header>
+          {/* A max width on the routed content, not on `main`: past ~1400 px the
+              page otherwise ran edge to edge, which sloplint 44d read as content
+              starting 36 px from the edge of a 1920 px screen. */}
           <main className="flex-1 p-4 sm:p-5 md:p-7 lg:p-9">
+            <div className="mx-auto w-full max-w-[1400px]">
             {/* Says what the subject picker is hiding, and undoes it. */}
             <SubjectFilterNotice />
             {/* Keyed on pathname so the enter animation replays per navigation;
                 a query-string change alone keeps the page mounted. */}
             <div key={pathname} className="cm-page-in">
               <Outlet />
+            </div>
             </div>
           </main>
         </div>
