@@ -10,6 +10,8 @@ import { SEOHead } from "@/components/SEOHead";
 import { openProtectedFile } from "@/lib/contentFiles";
 import { toast } from "sonner";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { OfflineStrip } from "@/components/OfflineStrip";
+import { stackTablesIn } from "@/lib/stackTables";
 import { SITE_URL } from "@/lib/seoRoutes";
 import { WatermarkOverlay } from "@/components/WatermarkOverlay";
 import { useNoteProgress, downloadNote, type NoteRow } from "./Notes";
@@ -218,6 +220,7 @@ export default function LessonNotes() {
   return (
     <div className="cm-study space-y-5">
       <PreviewBanner />
+      <OfflineStrip userId={user?.id ?? null} />
       <WatermarkOverlay />
       <SEOHead
         title={`${lesson.title} — Notes | Clutch Marks`}
@@ -295,6 +298,9 @@ export default function LessonNotes() {
               not a student-facing XSS, but the lesson body is exactly the kind
               of value that gets pasted from elsewhere. */}
           <div
+            ref={(el) => {
+              if (el) stackTablesIn(el);
+            }}
             className="cm-notes"
             dangerouslySetInnerHTML={{
               __html: DOMPurify.sanitize(materialContentToHtml(lesson.content)),

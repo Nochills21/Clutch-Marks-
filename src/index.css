@@ -670,11 +670,14 @@
     font-size: 0.95rem;
   }
 
+  /* 11 px tracked caps was unreadable at arm's length on a phone and is the
+     machine-made label tell (Hallmark 67). Sentence case, 12 px, no tracking. */
   .prose-elegant th {
     text-align: left;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
     color: hsl(var(--muted-foreground) / 1);
     padding: 0.6em 0.75em;
     border-bottom: 1px solid hsl(var(--hairline-strong) / 1);
@@ -684,6 +687,120 @@
     padding: 0.6em 0.75em;
     border-bottom: 1px solid hsl(var(--hairline) / 1);
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   Phones: the reading scale, and tables that stop scrolling sideways.
+
+   Deliberately outside `@layer components`: these must beat the base
+   `.cm-notes` / `.prose-elegant` declarations without `!important`, and
+   unlayered CSS outranks every layer. The desktop reading column keeps its
+   17px / 1.78; only ≤430px gets the larger body.
+   ========================================================================== */
+@media (max-width: 430px) {
+  .cm-notes {
+    font-size: 1.125rem; /* 18px: the single biggest readability lever */
+    line-height: 1.72;
+  }
+
+  .cm-notes p {
+    margin: 1.05em 0;
+  }
+
+  /* 18.4px headings over 18px body had no hierarchy at all. */
+  .cm-notes h2,
+  .cm-notes h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .cm-notes pre {
+    font-size: 0.8125rem;
+  }
+
+  .cm-notes th {
+    font-size: 0.8125rem;
+  }
+
+  .cm-notes td {
+    font-size: 0.9375rem;
+  }
+
+  .cm-study figcaption,
+  .cm-notes figcaption {
+    font-size: 0.8125rem;
+  }
+
+  .cm-reader,
+  .prose-elegant {
+    max-width: none;
+    font-size: 1.125rem;
+    line-height: 1.72;
+  }
+
+  .prose-elegant > * + * {
+    margin-top: 1.05em;
+  }
+
+  /* Only tables `stackTablesIn()` has labelled stack. An unlabelled table keeps
+     its sideways scroll rather than turning into a column of bare values. */
+  .cm-notes table[data-stacked="true"],
+  .prose-elegant table[data-stacked="true"] {
+    display: block;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cm-notes table[data-stacked="true"] thead,
+  .prose-elegant table[data-stacked="true"] thead {
+    display: none;
+  }
+
+  .cm-notes table[data-stacked="true"] tbody,
+  .cm-notes table[data-stacked="true"] tr,
+  .cm-notes table[data-stacked="true"] td,
+  .prose-elegant table[data-stacked="true"] tbody,
+  .prose-elegant table[data-stacked="true"] tr,
+  .prose-elegant table[data-stacked="true"] td {
+    display: block;
+    width: auto;
+  }
+
+  .cm-notes table[data-stacked="true"] tr,
+  .prose-elegant table[data-stacked="true"] tr {
+    margin-bottom: 0.7rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.5rem;
+    background: hsl(var(--card));
+  }
+
+  .cm-notes table[data-stacked="true"] td,
+  .prose-elegant table[data-stacked="true"] td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+
+  .cm-notes table[data-stacked="true"] td[data-label]::before,
+  .prose-elegant table[data-stacked="true"] td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .cm-notes table[data-stacked="true"] td:first-child,
+  .prose-elegant table[data-stacked="true"] td:first-child {
+    font-weight: 600;
+    padding-bottom: 0.4rem;
+  }
+
+  .cm-notes table[data-stacked="true"] td:first-child[data-label]::before,
+  .prose-elegant table[data-stacked="true"] td:first-child[data-label]::before {
+    display: none;
   }
 }
 

@@ -152,7 +152,31 @@ const auditOut = `${audit.stdout ?? ""}${audit.stderr ?? ""}`;
 if (audit.error || /unknown command|not found|unrecognized/i.test(auditOut)) {
   skipped.push("dependency audit unavailable (this Bun has no `audit`) — run `npm audit` where a lockfile exists");
 } else if (audit.status !== 0) {
-  findings.push(`dependency audit reported advisories — review before the next deploy:\n${auditOut.trim().slice(0, 4000)}`);
+  // Two advisories are accepted, by id rather than by package or by "any
+  // moderate": both are dev/build-time only (eslint and tailwind's sucrase
+  // pull them; neither ships in the bundle) and both fixes need a cross-major
+  // bump that breaks `sucrase` and `typescript-eslint`. Measured 2026-11-10:
+  // `bun audit fix` reports "Fixed 0 of 2". A new advisory id still fails the
+  // run, so this cannot silently absorb the next one.
+  // Keys are upper-case because the extracted ids are upper-cased below; a
+  // mixed-case key here silently never matches (measured: the first version
+  // still failed the run).
+  const ACCEPTED_ADVISORIES = new Map([
+    ["GHSA-3G3M-2FJR-6PW4", "glob via tailwindcss > sucrase — build-time only"],
+    ["GHSA-G3HV-75WG-M249", "minimatch via eslint/typescript-eslint — build-time only"],
+  ]);
+  const ids = [...new Set(auditOut.match(/GHSA-[a-z0-9-]+/gi) ?? [])].map((id) => id.toUpperCase());
+  const unknown = ids.filter((id) => !ACCEPTED_ADVISORIES.has(id));
+  for (const id of ids.filter((i) => ACCEPTED_ADVISORIES.has(i))) {
+    accepted.push(`dependency advisory ${id} — ${ACCEPTED_ADVISORIES.get(id)}`);
+  }
+  if (ids.length === 0 || unknown.length > 0) {
+    findings.push(
+      `dependency audit reported ${unknown.length ? unknown.join(", ") : "advisories it could not name"} — review before the next deploy:\n${auditOut.trim().slice(0, 4000)}`,
+    );
+  } else {
+    console.log("dependencies: only accepted advisories");
+  }
 } else {
   console.log("dependencies: no advisories reported");
 }
