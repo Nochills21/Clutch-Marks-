@@ -49,7 +49,9 @@ export function SubjectPicker() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2" onClick={openDialog}>
+        {/* `md:h-11` overrides the `sm` size's `md:h-9`: this is the landing page's
+            marketing control and sloplint 39b measured it at 36 px. */}
+        <Button variant="outline" size="sm" className="h-11 md:h-11 gap-2" onClick={openDialog}>
           <Settings2 className="h-4 w-4" /> My subjects
         </Button>
       </DialogTrigger>

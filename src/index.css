@@ -52,7 +52,10 @@
     --destructive-foreground: 0 0% 100%;
 
     --border: 40 14% 88%;
-    --input: 40 14% 86%;
+    /* Control boundaries carry 3:1 against the field's own surface (sloplint 40
+       measured 1.43:1). Decorative hairlines stay in `--border`; only the edge
+       that tells you where a control begins is this strong. */
+    --input: 40 12% 58%;
     --ring: 40 92% 42%;
 
     --radius: 0.875rem;
@@ -183,7 +186,8 @@
     --destructive-foreground: 0 0% 100%;
 
     --border: 40 10% 17%;
-    --input: 40 10% 20%;
+    /* 3:1 against the ink canvas — see the light-theme note on --input. */
+    --input: 40 10% 38%;
     --ring: 43 92% 55%;
 
     --sidebar-background: 240 9% 3.5%;
@@ -706,7 +710,10 @@
     --accent: 40 92% 38%;
     --accent-foreground: 40 33% 99%;
     --border: 40 14% 88%;
-    --input: 40 14% 86%;
+    /* Control boundaries carry 3:1 against the field's own surface (sloplint 40
+       measured 1.43:1). Decorative hairlines stay in `--border`; only the edge
+       that tells you where a control begins is this strong. */
+    --input: 40 12% 58%;
     --ring: 40 92% 42%;
     --radius: 0.875rem;
     --gold: 40 92% 38%;
@@ -1224,7 +1231,8 @@
     --accent: 43 92% 55%;
     --accent-foreground: 240 10% 6%;
     --border: 40 10% 17%;
-    --input: 40 10% 20%;
+    /* 3:1 against the ink canvas — see the light-theme note on --input. */
+    --input: 40 10% 38%;
     --ring: 43 92% 55%;
     --gold: 43 92% 55%;
     --gold-soft: 42 60% 70%;
@@ -1434,7 +1442,7 @@
     --destructive-foreground: 0 0% 100%;
 
     --border: 45 10% 86%;
-    --input: 45 10% 84%;
+    --input: 45 8% 56%;
     --ring: 219 100% 47%;
 
     /* The `--gold-*` names are load-bearing across ~32 components. Re-pointing
@@ -1531,7 +1539,7 @@
     --destructive-foreground: 0 0% 100%;
 
     --border: 213 18% 17%;
-    --input: 213 18% 20%;
+    --input: 213 16% 40%;
     --ring: 219 100% 65%;
 
     --gold: 219 100% 65%;

@@ -28,7 +28,10 @@ const SubjectPicker = lazy(() =>
 
 function SubjectPickerButton() {
   return (
-    <Button asChild variant="outline" size="sm" className="h-11 gap-2">
+    // `md:h-11` as well as `h-11`: the `sm` size variant carries `md:h-9`, and a
+            // plain `h-11` override leaves that media query winning at desktop, which
+            // shipped a 36 px marketing control (sloplint 39b).
+    <Button asChild variant="outline" size="sm" className="h-11 md:h-11 gap-2">
       <Link to="/subjects">
         <Settings2 className="h-4 w-4" /> My subjects
       </Link>
@@ -159,7 +162,7 @@ export default function Index() {
             {/* Same destination as "Start revising"; on a 360–412 px header
                 both plus the toggle needed ~448 px, which is what squeezed the
                 wordmark. It returns from `sm` up. */}
-            <Button asChild variant="ghost" size="sm" className="hidden h-11 text-muted-foreground hover:text-foreground sm:inline-flex">
+            <Button asChild variant="ghost" size="sm" className="hidden h-11 md:h-11 text-muted-foreground hover:text-foreground sm:inline-flex">
               <Link to="/auth">Log in</Link>
             </Button>
             <Button asChild size="sm" className="sheen h-11 gap-1.5">
@@ -174,8 +177,11 @@ export default function Index() {
       <main>
         {/* ---------- hero ---------- */}
         <section className="band relative overflow-hidden bloom">
-          <div className="container relative px-4 pt-20 pb-16 lg:pt-28 lg:pb-24">
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-16">
+          {/* Full-height hero from `lg` up: the first screen is the promise and the
+              product, and the stats band starts below the fold instead of poking
+              into it (sloplint 58 counted the band's labels as hero copy). */}
+          <div className="container relative px-4 py-16 lg:flex lg:min-h-[calc(100vh-4rem)] lg:items-center lg:py-10">
+            <div className="grid w-full gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-16">
               <div>
             <p className="eyebrow-bar mb-6">
               <BrandBars className="h-2.5 w-auto" />
@@ -191,12 +197,9 @@ export default function Index() {
             </h1>
 
             <p className="lede mt-7">
-              Revision material for every topic, exam-style topic questions marked instantly, a
-              full past-paper archive, flashcards that resurface what you forget, AI marking of
-              your solved scripts against the official mark schemes, and a study planner built
-              around your exam dates — everything you need for Maths, Physics, Chemistry,
-              Biology, Computer Science and English,
-              in one place.
+              Notes for every topic, exam-style questions marked instantly, a full past-paper
+              archive, flashcards and AI marking — for Maths, Physics, Chemistry, Biology,
+              Computer Science and English.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -218,14 +221,22 @@ export default function Index() {
             </p>
               </div>
               <figure className="relative mx-auto w-full max-w-[660px] lg:max-w-none">
-                <img
-                  src="/hero/subject-hub.png"
-                  alt="The Clutch Marks Mathematics IGCSE subject hub with topic filters, progress and lesson rows"
-                  width={1000}
-                  height={500}
-                  loading="eager"
-                  className="w-full rounded-2xl border border-border/70 object-cover shadow-2xl"
-                />
+                {/* WebP first: 21 kB against the PNG's 51 kB, and this image is the
+                    page's LCP element on mobile. `fetchPriority` starts it early
+                    because the markup is hydrated rather than in the static HTML. */}
+                <picture>
+                  <source srcSet="/hero/subject-hub.webp" type="image/webp" />
+                  <img
+                    src="/hero/subject-hub.png"
+                    alt="The Clutch Marks Mathematics IGCSE subject hub with topic filters, progress and lesson rows"
+                    width={1000}
+                    height={470}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full rounded-2xl border border-border/70 object-cover shadow-2xl"
+                  />
+                </picture>
               </figure>
             </div>
           </div>
@@ -291,7 +302,7 @@ export default function Index() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <DeferredSubjectPicker />
-              <Button asChild variant="ghost" size="sm" className="h-11 gap-1 text-muted-foreground hover:text-foreground">
+              <Button asChild variant="ghost" size="sm" className="h-11 md:h-11 gap-1 text-muted-foreground hover:text-foreground">
                 <Link to="/subjects">
                   Browse every subject and level <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
