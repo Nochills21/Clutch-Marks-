@@ -5,12 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import {
-  DEFAULT_PREFS,
-  fetchPersonalWins,
-  type FocusSessionState,
-  type PersonalWins,
-} from "@/lib/gamification";
+import { DEFAULT_PREFS, type FocusSessionState, type PersonalWins } from "@/lib/gamification";
 
 export type XpSummary = {
   xp_all_time: number;
@@ -35,6 +30,11 @@ export type XpSummary = {
   today_active_session: FocusSessionState | null;
   paused_session: FocusSessionState | null;
   sessions_this_week: number;
+  /**
+   * Personal wins, computed by the same RPC so the dashboard needs one request.
+   * Null when the student turned encouragement off — the summary decides that,
+   * because it already reads the prefs, and skips the extra aggregates.  */
+  wins: PersonalWins | null;
 };
 
 export function useXP() {
@@ -61,31 +61,6 @@ export function useXP() {
   }, [refreshFocus]);
 
   return { summary, loading, refresh: refreshFocus, refreshFocus };
-}
-
-/**
- * Recent personal wins, used only for the occasional specific line of
- * encouragement on the dashboard. Loaded when encouragement is enabled; it is
- * deliberately not refreshed by focus-timer or preference updates. A failure is
- * silent because it is decoration, not data the page depends on.
- */
-export function usePersonalWins(enabled: boolean, days = 7) {
-  const { user, role } = useAuth();
-  const [wins, setWins] = useState<PersonalWins | null>(null);
-
-  const refresh = useCallback(async () => {
-    if (!enabled || !user || role === "admin") {
-      setWins(null);
-      return;
-    }
-    setWins(await fetchPersonalWins(days));
-  }, [enabled, user, role, days]);
-
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
-
-  return { wins, refresh };
 }
 
 export { DEFAULT_PREFS };
