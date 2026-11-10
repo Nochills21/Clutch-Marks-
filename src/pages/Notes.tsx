@@ -313,8 +313,12 @@ export default function Notes() {
   // The filter's inverse: which papers each row is examined in. Shown only on an
   // unfiltered shelf — once a paper is selected every row carries the same label,
   // which is noise, and the shelf is already narrowed to it.
-  const notePapers = useMemo(() => papersForNotes(visible, paperScope), [visible, paperScope]);
   const showPaperTags = !!paperScope && paper === ALL_PAPERS;
+  const notePapers = useMemo(
+    // Skipped while a paper is selected: every row would carry the same label.
+    () => (showPaperTags ? papersForNotes(visible, paperScope) : new Map<string, string[]>()),
+    [visible, paperScope, showPaperTags],
+  );
   // Changing subject or level can leave a paper selected that the new level does
   // not examine; clearing it beats filtering by a paper that does not exist here
   // (which would show an empty shelf with no explanation).

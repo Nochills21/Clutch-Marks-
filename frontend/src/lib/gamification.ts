@@ -79,13 +79,6 @@ export async function saveStudyPrefs(patch: Partial<StudyPrefs>): Promise<StudyP
   return { ...DEFAULT_PREFS, ...(data as unknown as Partial<StudyPrefs>) };
 }
 
-export async function fetchPersonalWins(days = 7): Promise<PersonalWins | null> {
-  const { data, error } = await supabase.rpc("my_wins", { _days: days });
-  // Encouragement is decorative: a failed read shows nothing rather than an error.
-  if (error || !data) return null;
-  return data as unknown as PersonalWins;
-}
-
 export async function startFocusSession(minutes: SessionMinutes): Promise<StartSessionResult> {
   const { data, error } = await supabase.rpc("start_study_session", { _minutes: minutes });
   if (error || !data) throw error ?? new Error("Could not start the session");
@@ -96,6 +89,25 @@ export async function resumeFocusSession(sessionId: string): Promise<StartSessio
   const { data, error } = await supabase.rpc("resume_study_session", { _session_id: sessionId });
   if (error || !data) throw error ?? new Error("Could not resume the session");
   return data as unknown as StartSessionResult;
+}
+
+/**
+ * "Still here." Moves the session's activity clock forward so the sweep retires
+ * it for idleness rather than for age.
+ *
+ * Swallows its own failure on purpose: a missed heartbeat changes nothing that
+ * the next real interaction — a pause, a finish, the dashboard refresh — will not
+ * repair, and surfacing it would put an error on a card the student did not act
+ * on.
+ */
+export async function heartbeatFocusSession(): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("heartbeat_study_session");
+    if (error) return false;
+    return Boolean((data as unknown as { ok?: boolean } | null)?.ok);
+  } catch {
+    return false;
+  }
 }
 
 export async function finishFocusSession(

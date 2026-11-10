@@ -1567,6 +1567,8 @@ export type Database = {
           elapsed_seconds: number
           ended_at: string | null
           id: string
+          /** Last sign of life; staleness is measured from here, not started_at. */
+          last_activity_at: string
           planned_minutes: number
           started_at: string
           status: string
@@ -1576,6 +1578,7 @@ export type Database = {
           elapsed_seconds?: number
           ended_at?: string | null
           id?: string
+          last_activity_at?: string
           planned_minutes: number
           started_at?: string
           status?: string
@@ -1585,6 +1588,7 @@ export type Database = {
           elapsed_seconds?: number
           ended_at?: string | null
           id?: string
+          last_activity_at?: string
           planned_minutes?: number
           started_at?: string
           status?: string
@@ -2361,6 +2365,12 @@ export type Database = {
         Returns: boolean
       }
       my_xp_summary: {
+        Args: Record<string, never>
+        Returns: Json
+      }
+      // "Still here." Moves the caller's active focus session activity clock
+      // forward; { ok: false } when there is no active session.
+      heartbeat_study_session: {
         Args: Record<string, never>
         Returns: Json
       }

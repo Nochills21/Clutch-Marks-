@@ -1,6 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { STALE_FOCUS_HOURS, activeMinutes, pausedLabel } from "./focusSession";
+import {
+  HEARTBEAT_MINUTES,
+  HEARTBEAT_MS,
+  STALE_FOCUS_HOURS,
+  activeMinutes,
+  pausedLabel,
+} from "./focusSession";
+
+const HEARTBEAT_MIGRATION = "supabase/migrations/20261110190000_focus_session_heartbeat.sql";
+const read = (file: string) => readFileSync(file, "utf8");
 
 const at = (iso: string) => Date.parse(iso);
 
@@ -10,11 +19,58 @@ describe("focus session pause/resume elapsed time", () => {
   });
 
   it("keeps the card copy in sync with the database cutoff", () => {
-    const migration = readFileSync(
-      "supabase/migrations/20261109200000_stale_focus_sessions.sql",
-      "utf8",
+    expect(read(HEARTBEAT_MIGRATION)).toContain(`interval '${STALE_FOCUS_HOURS} hours'`);
+  });
+
+  it("measures staleness from the last sign of life, not from started_at", () => {
+    // The whole point of the heartbeat: a session being worked in must not be
+    // retired because it began long ago. If this regex ever stops matching, the
+    // sweep went back to measuring age.
+    const migration = read(HEARTBEAT_MIGRATION);
+    const sweep = migration.slice(
+      migration.indexOf("create or replace function public.set_aside_stale_study_sessions"),
+      migration.indexOf("create or replace function public.start_study_session"),
     );
-    expect(migration).toContain(`interval '${STALE_FOCUS_HOURS} hours'`);
+    expect(sweep).toMatch(
+      new RegExp(`coalesce\\(last_activity_at, started_at\\)\\s*<=\\s*now\\(\\) - interval '${STALE_FOCUS_HOURS} hours'`),
+    );
+    expect(sweep).not.toMatch(/and started_at <= now\(\) - interval/);
+  });
+
+  it("moves the activity clock when a session starts and when it resumes", () => {
+    const migration = read(HEARTBEAT_MIGRATION);
+    const start = migration.slice(
+      migration.indexOf("function public.start_study_session"),
+      migration.indexOf("function public.resume_study_session"),
+    );
+    const resume = migration.slice(migration.indexOf("function public.resume_study_session"));
+    expect(start).toContain("last_activity_at");
+    expect(resume).toMatch(/set status = 'active',\s*started_at = now\(\),\s*last_activity_at = now\(\)/);
+  });
+
+  it("keeps the heartbeat signed-in only and limited to one's own active row", () => {
+    const migration = read(HEARTBEAT_MIGRATION);
+    const heartbeat = migration.slice(
+      migration.indexOf("function public.heartbeat_study_session"),
+      migration.indexOf("function public.set_aside_stale_study_sessions"),
+    );
+    expect(heartbeat).toContain("auth.uid()");
+    expect(heartbeat).toMatch(/where user_id = _uid\s*and status = 'active'/);
+    expect(migration).toContain(
+      "revoke all on function public.heartbeat_study_session() from public, anon",
+    );
+    expect(migration).toContain(
+      "grant execute on function public.heartbeat_study_session() to authenticated",
+    );
+  });
+
+  it("pings far more often than the window it protects", () => {
+    const windowMinutes = STALE_FOCUS_HOURS * 60;
+    expect(HEARTBEAT_MINUTES).toBeGreaterThan(0);
+    expect(HEARTBEAT_MS).toBe(HEARTBEAT_MINUTES * 60_000);
+    // At least 24 heartbeats fit in the window, so missing one is never enough
+    // to make a session look abandoned.
+    expect(windowMinutes / HEARTBEAT_MINUTES).toBeGreaterThanOrEqual(24);
   });
 
   it("keeps the paused total and adds only active time after resuming", () => {
