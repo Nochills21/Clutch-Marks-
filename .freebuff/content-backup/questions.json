@@ -1184,7 +1184,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "f3abef30-a103-4554-b017-43dacae86b7e",
   "statement_id": "9889cc49-3a0b-4f61-9ef1-98995b791e46"
  },
  {
@@ -1310,7 +1310,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "808446c8-c25f-4044-be27-d319b7cafdb9",
   "statement_id": "31d728bb-fd63-4ada-9953-ec47628c1324"
  },
  {
@@ -2120,7 +2120,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "c24681c9-1e62-4022-be17-3b888abe882d",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -2606,7 +2606,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a4d4b986-e674-411e-82bb-f360cb30459e",
   "statement_id": "191900a3-e010-4e24-a94f-3529ca35d03f"
  },
  {
@@ -3146,7 +3146,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:07:44.342853+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "eca316c8-b63f-40ec-841c-ff7da255b32e",
   "statement_id": "1aadb3b5-41d8-4e3c-a38b-20bba713ebcd"
  },
  {
@@ -3650,7 +3650,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5c352bcb-d4e1-4fd4-8632-d79ab531ea1b",
   "statement_id": "ed3cc4db-bf36-4289-b4fc-7d02227f9ec7"
  },
  {
@@ -4208,7 +4208,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a8cadf46-2325-4bad-b866-487621c19eea",
   "statement_id": "eb2d68a1-e33a-4154-a99a-bdfd986408ad"
  },
  {
@@ -4244,7 +4244,7 @@
   "sort_order": 3,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "ca1a4560-40f8-4ab9-af44-eee1a18c8661",
   "statement_id": "0e8cb2e4-164d-47ff-bbad-75c256b2b715"
  },
  {
@@ -4550,7 +4550,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -5090,7 +5090,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "777fbc79-b4b9-4e33-9b8a-ce956814b9dd",
   "statement_id": "68dee38f-9551-4a27-a4a9-e2d76eedeaff"
  },
  {
@@ -5324,7 +5324,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3447dd79-d903-4793-bc55-a175e2be6073",
   "statement_id": "4b80852f-6bbd-4e94-9688-1096f5767a2f"
  },
  {
@@ -6692,7 +6692,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:44.342853+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "9017a916-c1c3-46b6-85e9-aab1d8439039",
   "statement_id": "c53edd88-6d34-4602-9c0a-5e6908753d65"
  },
  {
@@ -8348,7 +8348,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "571392b4-61e7-4d4d-8e70-0fe4534ec815",
   "statement_id": "ebb31131-aef7-4992-8bc5-a48c987aa2b6"
  },
  {
@@ -9680,7 +9680,7 @@
   "sort_order": 8,
   "created_at": "2026-10-10 06:07:44.342853+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "eca316c8-b63f-40ec-841c-ff7da255b32e",
   "statement_id": "1aadb3b5-41d8-4e3c-a38b-20bba713ebcd"
  },
  {
@@ -10364,7 +10364,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "efe6ba21-5cac-4640-a470-98034327f2f1",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -12776,7 +12776,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "daf582a3-acba-446e-958d-8bf85fdd0c4a",
   "statement_id": "857ed8f1-5004-4794-8e95-0ba0010de541"
  },
  {
@@ -13802,7 +13802,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -14504,7 +14504,7 @@
   "sort_order": 15,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "2732262e-dc51-4b9c-971e-0a0bc67d1232",
   "statement_id": "a69026f3-655f-43f9-8e5d-657e3bde27e7"
  },
  {
@@ -16754,7 +16754,7 @@
   "sort_order": 9,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "27ea6426-2814-49d6-988a-bdd33b7e4bcc",
   "statement_id": "07c3b287-aa69-45df-a2f2-dfb968f72da7"
  },
  {
@@ -16952,7 +16952,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:29:22.096507+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
   "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
  },
  {
@@ -17366,7 +17366,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -17780,7 +17780,7 @@
   "sort_order": 10,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "42165967-7721-479d-b731-7cc238085e36",
   "statement_id": "ae2a6611-a7d7-4315-b507-b1a523c3bfe2"
  },
  {
@@ -18482,7 +18482,7 @@
   "sort_order": 7,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "dbe10939-3b5f-487c-955c-13f2759bd73c",
   "statement_id": "07c3b287-aa69-45df-a2f2-dfb968f72da7"
  },
  {
@@ -18752,7 +18752,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:07:40.924634+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "efe6ba21-5cac-4640-a470-98034327f2f1",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -18806,7 +18806,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f3abef30-a103-4554-b017-43dacae86b7e",
   "statement_id": "3c5f76f2-e20a-4f81-a364-4d0770b7ab3b"
  },
  {
@@ -19868,7 +19868,7 @@
   "sort_order": 9,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "bdde6117-e9a9-4ac3-9a89-7d4be83a08e9",
   "statement_id": "6ce70b86-00e1-471f-8c83-53458dd2671a"
  },
  {
@@ -20138,7 +20138,7 @@
   "sort_order": 15,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "523c9129-9197-44db-8589-06a4773e7b49",
   "statement_id": "edda58fe-f97a-49f4-a8bf-af9a5c03b393"
  },
  {
@@ -20264,7 +20264,7 @@
   "sort_order": 3,
   "created_at": "2026-10-10 06:07:26.36837+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "8bfb50b3-2a9d-4b5c-bbea-6ee42763f74e",
   "statement_id": "ff4bc6b8-f48b-4a9e-bb14-1efd9635c280"
  },
  {
@@ -20570,7 +20570,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "796605b2-41bf-4da6-b724-e6cce280e2de",
   "statement_id": "52f512a9-d2c5-423c-abfd-44c9e9f9746c"
  },
  {
@@ -20678,7 +20678,7 @@
   "sort_order": 100,
   "created_at": "2026-10-13 14:36:19.987761+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
   "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
  },
  {
@@ -20840,7 +20840,7 @@
   "sort_order": 13,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "f478b9c1-8669-4f8f-8d96-e415f50e5fd2",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -22334,7 +22334,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:42.61206+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "329a587c-e5e3-4e54-9c80-e1d2ad318568",
   "statement_id": "420d55a2-d546-44c8-837e-87c43299b6e1"
  },
  {
@@ -22352,7 +22352,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5a26c6df-3213-4965-8e1f-0e4ca77ed947",
   "statement_id": "d721dc88-719c-46d5-9769-4b3f19481d97"
  },
  {
@@ -22424,7 +22424,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:40.924634+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a5326028-dada-47b0-a5f8-0544b02f49ce",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -22532,7 +22532,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5a26c6df-3213-4965-8e1f-0e4ca77ed947",
   "statement_id": "3c5bb82e-08cd-418c-8d22-b16f07a7d02a"
  },
  {
@@ -22946,7 +22946,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "571392b4-61e7-4d4d-8e70-0fe4534ec815",
   "statement_id": "ebb31131-aef7-4992-8bc5-a48c987aa2b6"
  },
  {
@@ -23900,7 +23900,7 @@
   "sort_order": 14,
   "created_at": "2026-10-10 06:07:42.61206+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "329a587c-e5e3-4e54-9c80-e1d2ad318568",
   "statement_id": "420d55a2-d546-44c8-837e-87c43299b6e1"
  },
  {
@@ -24008,7 +24008,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3c0017b0-e733-4f0b-8281-a5d4ae602994",
   "statement_id": "d63c4b89-8c7d-46ff-a9d0-5bdb3c1b68a3"
  },
  {
@@ -24332,7 +24332,7 @@
   "sort_order": 0,
   "created_at": "2026-10-10 06:09:39.324477+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "d6b1a2bd-f073-4142-83c3-379e98d8763b",
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
@@ -24422,7 +24422,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -25088,7 +25088,7 @@
   "sort_order": 10,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "42155f59-b0ce-4273-a56f-9bf46241adba",
   "statement_id": "3c5f76f2-e20a-4f81-a364-4d0770b7ab3b"
  },
  {
@@ -26114,7 +26114,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3aec7f15-b03e-4580-a081-940d7cb83a36",
   "statement_id": "63257b09-e733-4e03-b61c-598c9a90d285"
  },
  {
@@ -26924,7 +26924,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "832dc844-18f5-4a77-924c-d45baafa3646",
   "statement_id": "597f9014-9e07-4fb3-8a01-e659f2a0bd56"
  },
  {
@@ -27086,7 +27086,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "7f4be4b4-e367-4fde-8a30-3e5c68406740",
   "statement_id": "2d03602e-a489-4cf9-8c06-6f992d3c4747"
  },
  {
@@ -27410,7 +27410,7 @@
   "sort_order": 10,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -27806,7 +27806,7 @@
   "sort_order": 6,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "f68e48f2-1d1a-49f2-b89b-843a8b6e1ea4",
   "statement_id": "ae2a6611-a7d7-4315-b507-b1a523c3bfe2"
  },
  {
@@ -29480,7 +29480,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:40.924634+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "a5326028-dada-47b0-a5f8-0544b02f49ce",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -30110,7 +30110,7 @@
   "sort_order": 11,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "b2c0e02d-506b-489d-88df-629b2590a0f2",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -30254,7 +30254,7 @@
   "sort_order": 8,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "86d0e220-4e7e-4a87-9e2a-64d4897100b6",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -30416,7 +30416,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "b01f5002-3320-4f89-80f6-0b49a542b0f4",
   "statement_id": "191900a3-e010-4e24-a94f-3529ca35d03f"
  },
  {
@@ -30524,7 +30524,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3447dd79-d903-4793-bc55-a175e2be6073",
   "statement_id": "4b80852f-6bbd-4e94-9688-1096f5767a2f"
  },
  {
@@ -32576,7 +32576,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "10a6e346-1c2a-404c-af3a-71e8eb28aec3",
   "statement_id": "dbd03bf0-93a1-4cd1-aab8-50f10abb5e63"
  },
  {
@@ -34268,7 +34268,7 @@
   "sort_order": 9,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "c24681c9-1e62-4022-be17-3b888abe882d",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -35276,7 +35276,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:29:22.096507+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "66b069eb-965d-4015-aa2a-a9a6f5df1b99",
   "statement_id": "af5fc25f-e4de-4a3d-ae60-24b90f96966c"
  },
  {
@@ -35438,7 +35438,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "b01f5002-3320-4f89-80f6-0b49a542b0f4",
   "statement_id": "191900a3-e010-4e24-a94f-3529ca35d03f"
  },
  {
@@ -35474,7 +35474,7 @@
   "sort_order": 14,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -38120,7 +38120,7 @@
   "sort_order": 203,
   "created_at": "2026-10-13 14:04:52.70696+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "c24681c9-1e62-4022-be17-3b888abe882d",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -38318,7 +38318,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f2ab4e95-a157-45b0-8bae-e51ccaa88204",
   "statement_id": "ce2ce20f-601d-4597-af2a-ad1f0cdd0686"
  },
  {
@@ -38516,7 +38516,7 @@
   "sort_order": 16,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "1352f222-500d-4bed-a47f-04efd7a27c5e",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -39452,7 +39452,7 @@
   "sort_order": 8,
   "created_at": "2026-10-10 06:07:40.924634+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a5326028-dada-47b0-a5f8-0544b02f49ce",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -39542,7 +39542,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "83cbcf38-342b-429a-ad9e-419b444126f1",
   "statement_id": "c43d5fe9-2d11-443e-94a4-07e87e13c443"
  },
  {
@@ -40622,7 +40622,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:40.924634+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "efe6ba21-5cac-4640-a470-98034327f2f1",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -41936,7 +41936,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "adecffa3-2825-480d-b95f-4057fd080f6a",
   "statement_id": "fbc326d5-29aa-47b3-ad26-9875688a77b7"
  },
  {
@@ -41972,7 +41972,7 @@
   "sort_order": 201,
   "created_at": "2026-10-13 14:04:52.70696+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "20d62314-69f9-497a-8bf4-b5b5fa52e6d6",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -42206,7 +42206,7 @@
   "sort_order": 9,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5d26fdfd-f87d-41ad-b2f1-9ed430de2f90",
   "statement_id": "ed3cc4db-bf36-4289-b4fc-7d02227f9ec7"
  },
  {
@@ -42908,7 +42908,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "520e8408-e7d0-411c-8428-755a96710a10",
   "statement_id": "ff4bc6b8-f48b-4a9e-bb14-1efd9635c280"
  },
  {
@@ -43682,7 +43682,7 @@
   "sort_order": 3,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "c24681c9-1e62-4022-be17-3b888abe882d",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -43916,7 +43916,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "328590c9-f2ab-4ca7-86cc-09c511e3505b",
   "statement_id": "b8c1670b-811d-49dd-9299-80514158abab"
  },
  {
@@ -44384,7 +44384,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:39.386986+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "e28c23ee-c183-4641-ad30-c8c458761aac",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -44528,7 +44528,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:09:39.324477+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "d6b1a2bd-f073-4142-83c3-379e98d8763b",
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
@@ -44600,7 +44600,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:09:39.324477+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "b4b55936-d44b-479b-bda7-053f85b74bc2",
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
@@ -45032,7 +45032,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "b0d2f043-ce6c-4562-b0f3-ca13e50245e9",
   "statement_id": "a69026f3-655f-43f9-8e5d-657e3bde27e7"
  },
  {
@@ -46004,7 +46004,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "9f12f489-1ac7-418e-8245-21cd15404c82",
   "statement_id": "91f7d7f3-ebbf-4006-b34f-e5b33a4f601a"
  },
  {
@@ -46310,7 +46310,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "c02b0a27-03ba-4ad3-b742-f1a0ed8cab10",
   "statement_id": "7407716d-1fa6-4d10-ab75-00cc3f2b06b7"
  },
  {
@@ -46454,7 +46454,7 @@
   "sort_order": 12,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "df96ca13-50c3-4361-9132-8e711f520d37",
   "statement_id": "2433737a-745c-4bf8-9603-d1a94a7602e4"
  },
  {
@@ -46526,7 +46526,7 @@
   "sort_order": 9,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "79e47454-c273-4cc2-9397-9655c4b8590a",
   "statement_id": "9889cc49-3a0b-4f61-9ef1-98995b791e46"
  },
  {
@@ -46706,7 +46706,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "ddcf1c30-71f9-4359-8fc8-7cf807deb3a0",
   "statement_id": "857ed8f1-5004-4794-8e95-0ba0010de541"
  },
  {
@@ -47084,7 +47084,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:39.386986+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "1352f222-500d-4bed-a47f-04efd7a27c5e",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -49604,7 +49604,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "0e791d62-0600-4b69-a1b1-9d9c14453279",
   "statement_id": "c944564a-4f16-43f6-bd71-3c82df45c2bc"
  },
  {
@@ -50324,7 +50324,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "00a33d2d-69d8-4028-83bc-e297d855f400",
   "statement_id": "2d03602e-a489-4cf9-8c06-6f992d3c4747"
  },
  {
@@ -50954,7 +50954,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "fe41755f-b7d5-4b23-a709-7e8c90fd5254",
   "statement_id": "1fb8071f-c77c-4a07-a79a-907036c51840"
  },
  {
@@ -51584,7 +51584,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "42155f59-b0ce-4273-a56f-9bf46241adba",
   "statement_id": "9889cc49-3a0b-4f61-9ef1-98995b791e46"
  },
  {
@@ -52106,7 +52106,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "45513edc-d2d9-4eb1-bfd7-e47ff626d0d9",
   "statement_id": "b77c6130-049b-4e05-aecb-ce375313c254"
  },
  {
@@ -52790,7 +52790,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -52970,7 +52970,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5eb4dc67-7973-4fee-bafa-258ad8c1dd25",
   "statement_id": "ebb31131-aef7-4992-8bc5-a48c987aa2b6"
  },
  {
@@ -53312,7 +53312,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "84f76b93-ad53-43c0-ad5b-e6edc0755a45",
   "statement_id": "2dc19ed6-207f-46b1-bdaf-de86317140a7"
  },
  {
@@ -53600,7 +53600,7 @@
   "sort_order": 11,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "f3abef30-a103-4554-b017-43dacae86b7e",
   "statement_id": "9889cc49-3a0b-4f61-9ef1-98995b791e46"
  },
  {
@@ -53978,7 +53978,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:26.36837+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "520e8408-e7d0-411c-8428-755a96710a10",
   "statement_id": "ff4bc6b8-f48b-4a9e-bb14-1efd9635c280"
  },
  {
@@ -54806,7 +54806,7 @@
   "sort_order": 13,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -54950,7 +54950,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "74695130-84b8-4acd-96ea-08e210cd68c4",
   "statement_id": "d0a7aaf8-ccad-4409-88e6-d00882b2f08b"
  },
  {
@@ -57416,7 +57416,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3bd62280-75da-4f16-bd5f-c9cfc363237e",
   "statement_id": "c9e1f170-416b-46d5-aa9a-a2dc50d5a62d"
  },
  {
@@ -58334,7 +58334,7 @@
   "sort_order": 100,
   "created_at": "2026-10-13 14:36:19.987761+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "8e7fc0ce-89fa-4982-b824-54fc5cca340e",
   "statement_id": "33584833-368d-47fe-9688-e4e1913896c1"
  },
  {
@@ -59450,7 +59450,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "292ad9a8-0694-4249-98af-ae97bb7cc0c5",
   "statement_id": "d63c4b89-8c7d-46ff-a9d0-5bdb3c1b68a3"
  },
  {
@@ -59612,7 +59612,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:42.61206+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "329a587c-e5e3-4e54-9c80-e1d2ad318568",
   "statement_id": "420d55a2-d546-44c8-837e-87c43299b6e1"
  },
  {
@@ -59936,7 +59936,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f11d2d20-9a89-470f-bc84-21d64a1ac43c",
   "statement_id": "f82259e7-b9b1-4895-b8a2-a791edb44e2d"
  },
  {
@@ -60314,7 +60314,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "9083d52d-f92a-43d5-ac4f-e956563b86e8",
   "statement_id": "2433737a-745c-4bf8-9603-d1a94a7602e4"
  },
  {
@@ -60350,7 +60350,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "44dea1d3-7a88-47d2-be25-a976efd03d5c",
   "statement_id": "3c5f76f2-e20a-4f81-a364-4d0770b7ab3b"
  },
  {
@@ -60764,7 +60764,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a7aa828f-9be9-4f57-bd31-0b5af0977937",
   "statement_id": "fa64b828-d544-4119-9d89-14e2b95367e1"
  },
  {
@@ -61016,7 +61016,7 @@
   "sort_order": 6,
   "created_at": "2026-10-10 06:07:39.386986+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "1352f222-500d-4bed-a47f-04efd7a27c5e",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -61520,7 +61520,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "7d1f7491-edf1-456d-966c-aff3fcec1603",
   "statement_id": "43490b99-9ea6-43f3-850a-7c828d29dc30"
  },
  {
@@ -62600,7 +62600,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "86d0e220-4e7e-4a87-9e2a-64d4897100b6",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -65516,7 +65516,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a4d4b986-e674-411e-82bb-f360cb30459e",
   "statement_id": "191900a3-e010-4e24-a94f-3529ca35d03f"
  },
  {
@@ -66074,7 +66074,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a4d4b986-e674-411e-82bb-f360cb30459e",
   "statement_id": "191900a3-e010-4e24-a94f-3529ca35d03f"
  },
  {
@@ -67154,7 +67154,7 @@
   "sort_order": 15,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -67910,7 +67910,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "bdde6117-e9a9-4ac3-9a89-7d4be83a08e9",
   "statement_id": "99fdebbd-43a3-4205-a2d0-31472b1559d7"
  },
  {
@@ -68756,7 +68756,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:44.342853+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "eca316c8-b63f-40ec-841c-ff7da255b32e",
   "statement_id": "1aadb3b5-41d8-4e3c-a38b-20bba713ebcd"
  },
  {
@@ -69116,7 +69116,7 @@
   "sort_order": 10,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -69854,7 +69854,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5eb4dc67-7973-4fee-bafa-258ad8c1dd25",
   "statement_id": "ebb31131-aef7-4992-8bc5-a48c987aa2b6"
  },
  {
@@ -71078,7 +71078,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -71456,7 +71456,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "dad06130-71a0-4677-ab10-aeeb0c1c0c11",
   "statement_id": "04ee8e5b-9651-4308-8159-e62c8869e2eb"
  },
  {
@@ -72158,7 +72158,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:27:25.074406+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "571392b4-61e7-4d4d-8e70-0fe4534ec815",
   "statement_id": "ebb31131-aef7-4992-8bc5-a48c987aa2b6"
  },
  {
@@ -72500,7 +72500,7 @@
   "sort_order": 100,
   "created_at": "2026-10-13 14:36:19.987761+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a6add0d4-f382-4dd9-bb3c-f6d136740342",
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
@@ -74228,7 +74228,7 @@
   "sort_order": 9,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "9010b2a4-8f48-46b2-9118-f69498a6cd61",
   "statement_id": "9324c6bb-8d1e-4537-a509-507f03ccd65e"
  },
  {
@@ -74786,7 +74786,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3a61a0cb-a70f-45e0-8d4b-a7d578b45f34",
   "statement_id": "ada3deb8-7725-4dbe-bdc5-1180c5d5a7f9"
  },
  {
@@ -74966,7 +74966,7 @@
   "sort_order": 8,
   "created_at": "2026-10-10 06:07:26.36837+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "00647358-2335-4405-b341-1a906901cc8e",
   "statement_id": "fcd97731-400b-43cf-a31f-a33f6dd21472"
  },
  {
@@ -76100,7 +76100,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "179e7694-bde1-4347-aa87-9afe0e786f6a",
   "statement_id": "fde0b8bb-1c9d-455c-87a6-9bfe99d37e51"
  },
  {
@@ -77216,7 +77216,7 @@
   "sort_order": 12,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -77468,7 +77468,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "d5402324-889e-4c76-a83d-bceaba3668da",
   "statement_id": "fbc326d5-29aa-47b3-ad26-9875688a77b7"
  },
  {
@@ -78152,7 +78152,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "6d3edf8b-ceaf-45b9-ab34-a1354041e2ea",
   "statement_id": "12bf65ff-6799-415c-b652-53602b130d71"
  },
  {
@@ -78638,7 +78638,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:39.386986+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "dd8eeb3b-f1fd-4282-b64b-104e19ae9f10",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -80240,7 +80240,7 @@
   "sort_order": 14,
   "created_at": "2026-10-10 06:07:39.386986+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "1352f222-500d-4bed-a47f-04efd7a27c5e",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -80780,7 +80780,7 @@
   "sort_order": 8,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "df96ca13-50c3-4361-9132-8e711f520d37",
   "statement_id": "2433737a-745c-4bf8-9603-d1a94a7602e4"
  },
  {
@@ -83390,7 +83390,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:44.342853+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "9017a916-c1c3-46b6-85e9-aab1d8439039",
   "statement_id": "c53edd88-6d34-4602-9c0a-5e6908753d65"
  },
  {
@@ -83678,7 +83678,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:29:22.096507+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "2ed87d19-be1a-4be3-b5a5-0a3aa1450aeb",
   "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
  },
  {
@@ -84056,7 +84056,7 @@
   "sort_order": 6,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "0125baa8-54c0-4618-be87-0050e87f8705",
   "statement_id": "2433737a-745c-4bf8-9603-d1a94a7602e4"
  },
  {
@@ -84542,7 +84542,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -84848,7 +84848,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:09:39.324477+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "b4b55936-d44b-479b-bda7-053f85b74bc2",
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
@@ -86792,7 +86792,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "9cb97744-f138-4258-8bab-33dae8d89097",
   "statement_id": "c53edd88-6d34-4602-9c0a-5e6908753d65"
  },
  {
@@ -87062,7 +87062,7 @@
   "sort_order": 13,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "24d84541-1b56-4f13-b1ca-c29abc89ca68",
   "statement_id": "a958d335-3cb6-44c9-bb71-59b19579eeaa"
  },
  {
@@ -87800,7 +87800,7 @@
   "sort_order": 200,
   "created_at": "2026-10-13 14:04:52.70696+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "1352f222-500d-4bed-a47f-04efd7a27c5e",
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
@@ -87944,7 +87944,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "328590c9-f2ab-4ca7-86cc-09c511e3505b",
   "statement_id": "b8c1670b-811d-49dd-9299-80514158abab"
  },
  {
@@ -88880,7 +88880,7 @@
   "sort_order": 9,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "b0d2f043-ce6c-4562-b0f3-ca13e50245e9",
   "statement_id": "a69026f3-655f-43f9-8e5d-657e3bde27e7"
  },
  {
@@ -89384,7 +89384,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "10a6e346-1c2a-404c-af3a-71e8eb28aec3",
   "statement_id": "dbd03bf0-93a1-4cd1-aab8-50f10abb5e63"
  },
  {
@@ -89726,7 +89726,7 @@
   "sort_order": 9,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "87429e19-8e63-4192-b014-9374289745e2",
   "statement_id": "ac38c91e-1819-435a-bb75-75d84817d98a"
  },
  {
@@ -90626,7 +90626,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -90662,7 +90662,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:07:26.36837+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "520e8408-e7d0-411c-8428-755a96710a10",
   "statement_id": "fcd97731-400b-43cf-a31f-a33f6dd21472"
  },
  {
@@ -91436,7 +91436,7 @@
   "sort_order": 202,
   "created_at": "2026-10-13 14:04:52.70696+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -92138,7 +92138,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "8e471203-85b3-4a49-9bb9-8066e6c53181",
   "statement_id": "9051ed2a-b60c-4ee9-bf44-78e11977672a"
  },
  {
@@ -92246,7 +92246,7 @@
   "sort_order": 16,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f68e48f2-1d1a-49f2-b89b-843a8b6e1ea4",
   "statement_id": "ae2a6611-a7d7-4315-b507-b1a523c3bfe2"
  },
  {
@@ -92498,7 +92498,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:44.342853+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "9017a916-c1c3-46b6-85e9-aab1d8439039",
   "statement_id": "c53edd88-6d34-4602-9c0a-5e6908753d65"
  },
  {
@@ -92678,7 +92678,7 @@
   "sort_order": 6,
   "created_at": "2026-10-10 06:09:39.324477+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a6add0d4-f382-4dd9-bb3c-f6d136740342",
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
@@ -92858,7 +92858,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:29:22.096507+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "ff333c84-2eae-4eeb-a09c-d3d3edeec132",
   "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
  },
  {
@@ -93182,7 +93182,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "2833b1e9-0aa4-4c04-b13c-658dce716b6b",
   "statement_id": "43af0726-dd70-41c6-846c-e2df8eeab7bb"
  },
  {
@@ -93650,7 +93650,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "dbe10939-3b5f-487c-955c-13f2759bd73c",
   "statement_id": "07c3b287-aa69-45df-a2f2-dfb968f72da7"
  },
  {
@@ -93956,7 +93956,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3bd62280-75da-4f16-bd5f-c9cfc363237e",
   "statement_id": "8907f67e-9b77-48fd-8d21-659d080d7500"
  },
  {
@@ -94226,7 +94226,7 @@
   "sort_order": 11,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "3339a3e8-430e-4a31-ad4d-9b53f2998e88",
   "statement_id": "0e8cb2e4-164d-47ff-bbad-75c256b2b715"
  },
  {
@@ -94802,7 +94802,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -96134,7 +96134,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f466d6b5-92a8-468a-92ff-855dfaca638c",
   "statement_id": "bfe5c373-2ab3-4887-a7b8-93025ef9f14f"
  },
  {
@@ -96422,7 +96422,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "4feec347-cc51-42b3-8573-1294b7d3c94b",
   "statement_id": "72a12ab0-14d1-4a48-a248-f143bd40fb0e"
  },
  {
@@ -97520,7 +97520,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "7f4be4b4-e367-4fde-8a30-3e5c68406740",
   "statement_id": "2d03602e-a489-4cf9-8c06-6f992d3c4747"
  },
  {
@@ -98438,7 +98438,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "fe41755f-b7d5-4b23-a709-7e8c90fd5254",
   "statement_id": "1fb8071f-c77c-4a07-a79a-907036c51840"
  },
  {
@@ -99338,7 +99338,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "9ee23f39-a226-4428-af87-c399ba99b1f8",
   "statement_id": "48e8ca0d-acd8-4f77-aa86-07fedb533734"
  },
  {
@@ -99410,7 +99410,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f466d6b5-92a8-468a-92ff-855dfaca638c",
   "statement_id": "bfe5c373-2ab3-4887-a7b8-93025ef9f14f"
  },
  {
@@ -99554,7 +99554,7 @@
   "sort_order": 6,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -99716,7 +99716,7 @@
   "sort_order": 8,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "50cda4ce-52c1-4101-821d-a8d8b8baeafb",
   "statement_id": "c13b8f97-672b-4bf5-b6e9-0b7df400bce7"
  },
  {
@@ -99986,7 +99986,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "86d0e220-4e7e-4a87-9e2a-64d4897100b6",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -100094,7 +100094,7 @@
   "sort_order": 16,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "20d62314-69f9-497a-8bf4-b5b5fa52e6d6",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -100976,7 +100976,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "292ad9a8-0694-4249-98af-ae97bb7cc0c5",
   "statement_id": "76dcb39d-bbc9-40b4-9f9d-0988bb24aa6e"
  },
  {
@@ -102560,7 +102560,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:37.561827+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "df96ca13-50c3-4361-9132-8e711f520d37",
   "statement_id": "2433737a-745c-4bf8-9603-d1a94a7602e4"
  },
  {
@@ -102794,7 +102794,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f11d2d20-9a89-470f-bc84-21d64a1ac43c",
   "statement_id": "f82259e7-b9b1-4895-b8a2-a791edb44e2d"
  },
  {
@@ -103496,7 +103496,7 @@
   "sort_order": 4,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -103568,7 +103568,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "da529d93-8637-4516-8bb2-3b74f0a0705f",
   "statement_id": "9d2cde29-bf9a-4eb0-a2be-4203cdfd2ba7"
  },
  {
@@ -104252,7 +104252,7 @@
   "sort_order": 16,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "e0e030a9-b396-4a64-941a-1157b9ae861c",
   "statement_id": "420d55a2-d546-44c8-837e-87c43299b6e1"
  },
  {
@@ -105620,7 +105620,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "796605b2-41bf-4da6-b724-e6cce280e2de",
   "statement_id": "d721dc88-719c-46d5-9769-4b3f19481d97"
  },
  {
@@ -106646,7 +106646,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:20:26.927979+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "ddcf1c30-71f9-4359-8fc8-7cf807deb3a0",
   "statement_id": "857ed8f1-5004-4794-8e95-0ba0010de541"
  },
  {
@@ -106700,7 +106700,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "71c138b2-ca69-4d60-b996-d153ceab0d28",
   "statement_id": "fb85c9b1-a44d-4ba5-a23d-0ec70f79a4fc"
  },
  {
@@ -106826,7 +106826,7 @@
   "sort_order": 2,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "f68e48f2-1d1a-49f2-b89b-843a8b6e1ea4",
   "statement_id": "ae2a6611-a7d7-4315-b507-b1a523c3bfe2"
  },
  {
@@ -107186,7 +107186,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "70c80307-2fd4-46f9-926a-6cf9966bde4f",
   "statement_id": "a5ee6859-b901-43af-a68f-c28557d4135b"
  },
  {
@@ -107816,7 +107816,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:33.794414+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "606c1acb-2457-4134-b322-18fc35afad6b",
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
  },
  {
@@ -108176,7 +108176,7 @@
   "sort_order": 13,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -108770,7 +108770,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "3e2c17cd-f446-4180-bdd8-f2421bfd0847",
   "statement_id": "02a67d31-e8a3-4668-940b-55bc0aa20b70"
  },
  {
@@ -109058,7 +109058,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "5c352bcb-d4e1-4fd4-8632-d79ab531ea1b",
   "statement_id": "ed3cc4db-bf36-4289-b4fc-7d02227f9ec7"
  },
  {
@@ -110066,7 +110066,7 @@
   "sort_order": 100,
   "created_at": "2026-10-13 14:36:19.987761+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "4feec347-cc51-42b3-8573-1294b7d3c94b",
   "statement_id": "72a12ab0-14d1-4a48-a248-f143bd40fb0e"
  },
  {
@@ -110426,7 +110426,7 @@
   "sort_order": 8,
   "created_at": "2026-10-12 07:26:08.246815+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "c21b2fcd-4b52-4226-ab82-2e7e938b2cb4",
   "statement_id": "d3a10912-2eba-4d74-a662-551c53d79097"
  },
  {
@@ -110696,7 +110696,7 @@
   "sort_order": 8,
   "created_at": "2026-10-10 06:07:28.31208+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "aa741bbc-3345-4a61-9df3-2d548f45328a",
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
@@ -111848,7 +111848,7 @@
   "sort_order": 12,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "44dea1d3-7a88-47d2-be25-a976efd03d5c",
   "statement_id": "3c5f76f2-e20a-4f81-a364-4d0770b7ab3b"
  },
  {
@@ -112442,7 +112442,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "7fefa0c6-591e-427e-a652-eeccda266715",
   "statement_id": "1aadb3b5-41d8-4e3c-a38b-20bba713ebcd"
  },
  {
@@ -112478,7 +112478,7 @@
   "sort_order": 14,
   "created_at": "2026-10-10 06:07:32.161106+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "42165967-7721-479d-b731-7cc238085e36",
   "statement_id": "ae2a6611-a7d7-4315-b507-b1a523c3bfe2"
  },
  {
@@ -112874,7 +112874,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "74695130-84b8-4acd-96ea-08e210cd68c4",
   "statement_id": "d0a7aaf8-ccad-4409-88e6-d00882b2f08b"
  },
  {
@@ -114044,7 +114044,7 @@
   "sort_order": 12,
   "created_at": "2026-10-12 07:25:29.654884+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "7f1864ea-1a46-419f-b93c-00f5bd8097cc",
   "statement_id": "a5e53b20-b28c-4188-8cc9-3efebb15241c"
  },
  {
@@ -114242,7 +114242,7 @@
   "sort_order": 9,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "a5326028-dada-47b0-a5f8-0544b02f49ce",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -114404,7 +114404,7 @@
   "sort_order": 11,
   "created_at": "2026-10-10 06:07:35.580903+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
  },
  {
@@ -114872,7 +114872,7 @@
   "sort_order": 6,
   "created_at": "2026-10-10 06:07:42.61206+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "329a587c-e5e3-4e54-9c80-e1d2ad318568",
   "statement_id": "420d55a2-d546-44c8-837e-87c43299b6e1"
  },
  {
@@ -117572,7 +117572,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "d9a10d99-4029-42d3-8687-d4994a0fe90e",
   "statement_id": "2dc19ed6-207f-46b1-bdaf-de86317140a7"
  },
  {
@@ -118040,7 +118040,7 @@
   "sort_order": 7,
   "created_at": "2026-10-10 06:07:40.924634+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "a5326028-dada-47b0-a5f8-0544b02f49ce",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
@@ -118130,7 +118130,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "e341fe8f-2347-4c27-9259-428c27753c65",
   "statement_id": "33584833-368d-47fe-9688-e4e1913896c1"
  },
  {
@@ -118382,7 +118382,7 @@
   "sort_order": 11,
   "created_at": "2026-10-12 07:24:54.116123+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "328590c9-f2ab-4ca7-86cc-09c511e3505b",
   "statement_id": "b8c1670b-811d-49dd-9299-80514158abab"
  },
  {
@@ -118526,7 +118526,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:29:22.096507+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "10e7ccd7-abae-4f6b-88ae-70bac4db72f2",
   "statement_id": "48aacf94-b819-4a50-a520-431b5e6d4568"
  },
  {
@@ -118652,7 +118652,7 @@
   "sort_order": 1,
   "created_at": "2026-10-10 06:07:26.36837+00",
   "difficulty": "drill",
-  "objective_id": null,
+  "objective_id": "9e21bf07-5505-49cc-99df-831c5a49775f",
   "statement_id": "2f141338-3b71-457e-8edb-764bb0038775"
  },
  {
@@ -118814,7 +118814,7 @@
   "sort_order": 9,
   "created_at": "2026-10-12 07:18:41.415786+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "7f4be4b4-e367-4fde-8a30-3e5c68406740",
   "statement_id": "2d03602e-a489-4cf9-8c06-6f992d3c4747"
  },
  {
@@ -118976,7 +118976,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:28:13.04097+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "895018fe-36ed-4be1-a8a5-5b93de7343cd",
   "statement_id": "2748700d-757a-4b3f-953f-97298ebe69a4"
  },
  {
@@ -119030,7 +119030,7 @@
   "sort_order": 10,
   "created_at": "2026-10-12 07:28:52.112168+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "84f76b93-ad53-43c0-ad5b-e6edc0755a45",
   "statement_id": "2dc19ed6-207f-46b1-bdaf-de86317140a7"
  },
  {
@@ -119354,7 +119354,7 @@
   "sort_order": 5,
   "created_at": "2026-10-10 06:07:30.555128+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "79e47454-c273-4cc2-9397-9655c4b8590a",
   "statement_id": "3c5f76f2-e20a-4f81-a364-4d0770b7ab3b"
  },
  {
@@ -119516,7 +119516,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:24:08.048542+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "fe41755f-b7d5-4b23-a709-7e8c90fd5254",
   "statement_id": "f205a906-2a53-49fc-8dca-710669f8007a"
  },
  {
@@ -120236,7 +120236,7 @@
   "sort_order": 14,
   "created_at": "2026-10-12 07:46:11.254732+00",
   "difficulty": "exam",
-  "objective_id": null,
+  "objective_id": "0125baa8-54c0-4618-be87-0050e87f8705",
   "statement_id": "2433737a-745c-4bf8-9603-d1a94a7602e4"
  },
  {

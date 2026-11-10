@@ -1560,10 +1560,11 @@ export type Database = {
         // the generated public schema, so naming it here would not typecheck.
         Relationships: []
       }
-      // Focus sessions (10/20/30 minutes). A student's own row; finished through
-      // start_study_session()/finish_study_session().
+      // Focus sessions (10/20/30 minutes). A student's own row; changed through
+      // start_study_session()/finish_study_session()/resume_study_session().
       study_sessions: {
         Row: {
+          elapsed_seconds: number
           ended_at: string | null
           id: string
           planned_minutes: number
@@ -1572,6 +1573,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          elapsed_seconds?: number
           ended_at?: string | null
           id?: string
           planned_minutes: number
@@ -1580,6 +1582,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          elapsed_seconds?: number
           ended_at?: string | null
           id?: string
           planned_minutes?: number
@@ -2121,6 +2124,10 @@ export type Database = {
           checks: number
           code: string
           correct: number
+          confidence: string
+          confidence_rank: number
+          days_with_evidence: number
+          evidence_count: number
           objective_id: string
           sort_order: number
           state: string
@@ -2151,6 +2158,14 @@ export type Database = {
           topic_id: string
           topic_name: string
           topic_slug: string
+          evidence_count: number
+          spaced_correct_checks: number
+          days_with_evidence: number
+          first_evidence_at: string | null
+          last_evidence_at: string | null
+          delayed_correct: number
+          confidence: string
+          confidence_rank: number
         }[]
       }
       my_next_objective: {
@@ -2172,6 +2187,10 @@ export type Database = {
           topic_id: string
           topic_name: string
           topic_slug: string
+          confidence: string
+          confidence_rank: number
+          evidence_count: number
+          days_with_evidence: number
         }[]
       }
       objective_review_questions: {
@@ -2187,6 +2206,25 @@ export type Database = {
           question_text: string
           sort_order: number
           stage: number
+          evidence_count: number
+          last_evidence_at: string | null
+        }[]
+      }
+      // The caller's own evidence rows for one objective. The RPC deliberately
+      // never returns correct_option; the UI only needs the choice that was made
+      // and whether it was right.
+      my_objective_evidence: {
+        Args: { _objective_id: string; _limit?: number }
+        Returns: {
+          question_id: string
+          question_text: string
+          difficulty: string | null
+          source: string
+          selected_option: number | null
+          is_correct: boolean
+          delayed: boolean
+          legacy: boolean
+          occurred_at: string
         }[]
       }
       browse_questions: {
@@ -2362,6 +2400,7 @@ export type Database = {
       }
       set_study_prefs: { Args: { _patch: Json }; Returns: Json }
       start_study_session: { Args: { _minutes?: number }; Returns: Json }
+      resume_study_session: { Args: { _session_id: string }; Returns: Json }
       finish_study_session: {
         Args: { _session_id: string; _completed?: boolean }
         Returns: Json

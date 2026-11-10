@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import {
   SESSION_REPLACED_KEY,
   clearSessionReplaced,
+  markSessionExpired,
   markSessionReplaced,
+  readSessionNotice,
   readSessionReplaced,
   subscribeSessionReplaced,
   type NoticeStorage,
@@ -32,14 +34,24 @@ describe("session replaced notice", () => {
     expect(readSessionReplaced(null)).toBe(false);
   });
 
-  it("marks and clears the flag", () => {
+  it("marks and clears the replacement flag", () => {
     const storage = fakeStorage();
     markSessionReplaced(storage);
     expect(storage.data[SESSION_REPLACED_KEY]).toBe("1");
     expect(readSessionReplaced(storage)).toBe(true);
+    expect(readSessionNotice(storage)).toBe("replaced");
 
     clearSessionReplaced(storage);
     expect(readSessionReplaced(storage)).toBe(false);
+    expect(readSessionNotice(storage)).toBe(null);
+  });
+
+  it("distinguishes a policy expiry from a replacement", () => {
+    const storage = fakeStorage();
+    markSessionExpired(storage);
+    expect(storage.data[SESSION_REPLACED_KEY]).toBe("expired");
+    expect(readSessionReplaced(storage)).toBe(false);
+    expect(readSessionNotice(storage)).toBe("expired");
   });
 
   it("notifies a subscribed notice so it appears without a reload", () => {

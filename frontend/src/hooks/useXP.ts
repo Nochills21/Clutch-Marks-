@@ -5,7 +5,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { DEFAULT_PREFS, fetchPersonalWins, type PersonalWins } from "@/lib/gamification";
+import {
+  DEFAULT_PREFS,
+  fetchPersonalWins,
+  type FocusSessionState,
+  type PersonalWins,
+} from "@/lib/gamification";
 
 export type XpSummary = {
   xp_all_time: number;
@@ -27,7 +32,8 @@ export type XpSummary = {
   animations_enabled: boolean;
   encouragement_enabled: boolean;
   today_goal_met: boolean;
-  today_active_session: { id: string; planned_minutes: number; started_at: string } | null;
+  today_active_session: FocusSessionState | null;
+  paused_session: FocusSessionState | null;
   sessions_this_week: number;
 };
 
@@ -36,7 +42,9 @@ export function useXP() {
   const [summary, setSummary] = useState<XpSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const refresh = useCallback(async () => {
+  // The timer and preference saves only need the focus/summary payload. Keep
+  // that one-call path named separately from the decorative personal-wins read.
+  const refreshFocus = useCallback(async () => {
     if (!user || role === "admin") {
       setSummary(null);
       setLoading(false);
@@ -49,16 +57,17 @@ export function useXP() {
 
   useEffect(() => {
     setLoading(true);
-    refresh();
-  }, [refresh]);
+    refreshFocus();
+  }, [refreshFocus]);
 
-  return { summary, loading, refresh };
+  return { summary, loading, refresh: refreshFocus, refreshFocus };
 }
 
 /**
  * Recent personal wins, used only for the occasional specific line of
- * encouragement on the dashboard. Loaded once and refreshed on demand; a
- * failure is silent because it is decoration, not data the page depends on.
+ * encouragement on the dashboard. Loaded when encouragement is enabled; it is
+ * deliberately not refreshed by focus-timer or preference updates. A failure is
+ * silent because it is decoration, not data the page depends on.
  */
 export function usePersonalWins(enabled: boolean, days = 7) {
   const { user, role } = useAuth();

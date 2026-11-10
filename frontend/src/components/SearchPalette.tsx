@@ -369,7 +369,7 @@ export function SearchPalette() {
         size="sm"
         onClick={() => setOpen(true)}
         aria-label={`Search topics, notes, questions and papers (${shortcutInDialog})`}
-        className="h-9 gap-2 px-2 text-muted-foreground sm:px-3"
+        className="h-11 w-11 justify-center gap-2 px-0 text-muted-foreground sm:h-9 sm:w-auto sm:px-3"
       >
         <Search className="h-4 w-4" />
         <span className="hidden text-xs sm:inline">Search</span>

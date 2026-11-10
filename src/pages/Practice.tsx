@@ -575,14 +575,14 @@ export default function Practice() {
   return (
     <div className="space-y-6">
       <SEOHead path="/practice" />
-      <div className="flex items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
             <Target className="h-6 w-6 text-primary" /> Practice
           </h1>
           <p className="text-muted-foreground">Every question in one place: browse by topic, revisit the ones you're less sure of, and fix mistakes.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
           <Button
             variant={mode === "bookmarked" ? "secondary" : "outline"}
             size="sm"

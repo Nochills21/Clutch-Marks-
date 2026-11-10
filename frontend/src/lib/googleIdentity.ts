@@ -126,6 +126,9 @@ export async function mountGoogleButton(
       type: "standard",
       theme: "outline",
       size: "large",
+      // GIS follows the browser locale otherwise, which rendered the button in
+      // Arabic inside an English page. The surrounding UI is English, so pin it.
+      locale: "en",
       text: "continue_with",
       shape: "rectangular",
       logo_alignment: "left",

@@ -18,27 +18,28 @@ import { Coffee, Pause, Play, Timer } from "lucide-react";
 import {
   SESSION_CHOICES,
   type FinishSessionResult,
+  type FocusSessionState,
+  type PausedSession,
   type SessionMinutes,
   finishFocusSession,
+  resumeFocusSession,
   startFocusSession,
 } from "@/lib/gamification";
-
-type ActiveSession = { id: string; planned_minutes: number; started_at: string };
+import { STALE_FOCUS_HOURS, activeMinutes, pausedLabel } from "@/lib/focusSession";
 
 interface Props {
-  activeSession: ActiveSession | null;
+  activeSession: FocusSessionState | null;
+  pausedSession: PausedSession | null;
   suggestedMinutes: number;
   animations: boolean;
   /** Called after any change so the dashboard can refresh its numbers. */
   onChanged: (result: FinishSessionResult | null) => void;
 }
 
-const minutesSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
-
-export function FocusSession({ activeSession, suggestedMinutes, animations, onChanged }: Props) {
+export function FocusSession({ activeSession, pausedSession, suggestedMinutes, animations, onChanged }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [elapsed, setElapsed] = useState(() => (activeSession ? minutesSince(activeSession.started_at) : 0));
+  const [elapsed, setElapsed] = useState(() => (activeSession ? activeMinutes(activeSession) : 0));
   const [chosen, setChosen] = useState<SessionMinutes>(() => {
     const n = [10, 20, 30].includes(suggestedMinutes) ? suggestedMinutes : 20;
     return n as SessionMinutes;
@@ -48,8 +49,8 @@ export function FocusSession({ activeSession, suggestedMinutes, animations, onCh
   // a source of pressure, and nothing here needs second precision.
   useEffect(() => {
     if (!activeSession) return;
-    setElapsed(minutesSince(activeSession.started_at));
-    const id = window.setInterval(() => setElapsed(minutesSince(activeSession.started_at)), 15_000);
+    setElapsed(activeMinutes(activeSession));
+    const id = window.setInterval(() => setElapsed(activeMinutes(activeSession)), 15_000);
     return () => window.clearInterval(id);
   }, [activeSession]);
 
@@ -81,12 +82,37 @@ export function FocusSession({ activeSession, suggestedMinutes, animations, onCh
     return null;
   });
 
+  const resume = () => {
+    if (!pausedSession) return;
+    return run(async () => {
+      await resumeFocusSession(pausedSession.id);
+      return null;
+    });
+  };
+
   if (!activeSession) {
     return (
       <div className="space-y-3">
+        {pausedSession && (
+          <div className="rounded-xl border border-primary/25 bg-primary/[0.05] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <p className="text-sm font-medium">Session set aside</p>
+                <p className="text-xs text-muted-foreground">
+                  {pausedSession.planned_minutes}-minute session · {pausedLabel(pausedSession.elapsed_seconds)}. Your progress is kept.
+                </p>
+              </div>
+              <Button size="sm" onClick={resume} disabled={busy} className="gap-1.5">
+                <Play className="h-3.5 w-3.5" />
+                Resume session
+              </Button>
+            </div>
+          </div>
+        )}
         <p className="text-sm text-muted-foreground">
-          Pick a length and start when you're ready. All three are worth the same — a shorter
-          session is a real session.
+          {pausedSession
+            ? "Or pick a fresh length — your paused session stays here."
+            : "Pick a length and start when you're ready. All three are worth the same — a shorter session is a real session."}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {SESSION_CHOICES.map((m) => (
@@ -152,7 +178,8 @@ export function FocusSession({ activeSession, suggestedMinutes, animations, onCh
         />
       </div>
       <p className="text-xs text-muted-foreground">
-        Pausing keeps this session — you can pick it up later, and nothing is lost.
+        Pausing keeps this session — you can pick it up later, and nothing is lost. A session left
+        running for {STALE_FOCUS_HOURS} hours is set aside automatically, with your progress kept.
       </p>
       {error && <p className="text-xs text-muted-foreground">{error}</p>}
     </div>

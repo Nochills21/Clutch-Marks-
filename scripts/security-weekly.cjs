@@ -19,10 +19,14 @@
 // fails on those every week is a check nobody reads, so anon matches are
 // reported as accepted and only a non-anon token fails the run.
 //
+// The two AWS values below are documented fake test canaries. They are accepted
+// by exact SHA-256 hash, so a new AWS key still fails even though these two do not.
+//
 // It exits 1 on a finding and 0 on a clean or purely-skipped run, so it can sit
 // in a scheduler (the nightly backup uses a Windows task; this can ride the same
 // one) without failing the machine every week because a tool is missing.
 const { spawnSync } = require("child_process");
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -43,12 +47,27 @@ const tokenRole = (secret) => {
   }
 };
 
+const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex");
+
+// Exact-value hashes of the two documented fake AWS test keys: the AWS
+// documentation example (`AKIA…MPLE`) and the explicit test-only key
+// (`AKIA…ONLY`). Do not replace these with a rule, prefix, file or path allowlist;
+// any other AWS access token must reach `privileged` and fail the scan.
+const AWS_TEST_KEY_SHA256 = new Set([
+  "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3",
+  "9ee0854d1cf4205b61157ca771e7ed254bb3693295bd117576dcb829ece0fe2d",
+]);
+
+const isFakeAwsTestKey = (hit) =>
+  hit.RuleID === "aws-access-token" &&
+  AWS_TEST_KEY_SHA256.has(sha256(String(hit.Secret ?? "")));
+
 // ── 1. secrets across history ────────────────────────────────────────────────
 // `gitleaks git --log-opts=--all` is the check recorded in AGENTS.md: the
 // working-tree scan the pre-commit hook does is blind to anything already in a
-// commit. The report is written unredacted only so the role claim can be read,
-// and is deleted in the same call — it never leaves this folder, which is
-// gitignored.
+// commit. The report is written unredacted only so the role claim and exact AWS
+// key hashes can be read, and is deleted in the same call — it never leaves
+// this folder, which is gitignored.
 const wroteReport = () => {
   try {
     return fs.existsSync(REPORT);
@@ -69,10 +88,13 @@ if (gitleaks.error) {
     const hits = JSON.parse(fs.readFileSync(REPORT, "utf8"));
     const privileged = [];
     const anonByFile = new Map();
+    const awsTestByFile = new Map();
     for (const hit of hits) {
       const role = tokenRole(hit.Secret ?? "");
       if (role === "anon") {
         anonByFile.set(hit.File, (anonByFile.get(hit.File) ?? 0) + 1);
+      } else if (isFakeAwsTestKey(hit)) {
+        awsTestByFile.set(hit.File, (awsTestByFile.get(hit.File) ?? 0) + 1);
       } else {
         privileged.push(`${hit.File} (rule ${hit.RuleID}, role ${role ?? "unknown"}, commit ${String(hit.Commit).slice(0, 7)})`);
       }
@@ -80,12 +102,17 @@ if (gitleaks.error) {
     for (const [file, n] of anonByFile) {
       accepted.push(`${n} anon-key match(es) in ${file} — legacy public key, disabled 2026-10-30`);
     }
+    for (const [file, n] of awsTestByFile) {
+      accepted.push(`${n} fake AWS test-key match(es) in ${file} — exact-value allowlist`);
+    }
+    const anonMatches = [...anonByFile.values()].reduce((sum, n) => sum + n, 0);
+    const awsMatches = [...awsTestByFile.values()].reduce((sum, n) => sum + n, 0);
     if (privileged.length) {
       findings.push(
         `gitleaks found ${privileged.length} non-anon secret(s) in history — rotate, then report:\n  ${privileged.slice(0, 10).join("\n  ")}`,
       );
     } else {
-      console.log(`secrets: history clean of privileged tokens (${hits.length} accepted anon match(es))`);
+      console.log(`secrets: history clean of privileged tokens (${anonMatches} accepted anon, ${awsMatches} accepted fake AWS test-key match(es))`);
     }
   } catch (e) {
     findings.push(`gitleaks report unreadable: ${e.message}`);
