@@ -75,8 +75,13 @@ that session even if a client ignores the app. An already-issued access token
 remains valid against non-session RPCs until its own 30-minute expiry; the
 session-aware checks reject it. If the project moves to a plan with the managed
 setting, set `sessions_timebox = 720` and `sessions_inactivity_timeout = 336`
-(the Management API's values are in hours); the application guard remains the
-role-aware fallback.
+(the Management API's values are in **hours**); `node .freebuff/apply-session-policy.cjs
+--apply` does exactly that and verifies GoTrue still answers health afterwards.
+Measured 2026-11-10: both settings are still `0` because the API answers `402`,
+and the organisation is `403 Forbidden` to this project-scoped token, so the plan
+upgrade has to happen in the dashboard. `docs/session-policy.md` has the detail,
+including the unit trap that can stop GoTrue booting. The application guard
+remains the role-aware fallback.
 
 Admins have a shorter, role-specific policy on top of that: `public.is_admin()`
 requires a sign-in within the last **24 hours**, using `auth.users.last_sign_in_at`.

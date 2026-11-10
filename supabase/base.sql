@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-10T07:08:56.369Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-10T09:37:34.908Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -3189,6 +3189,29 @@ AS $function$
 $function$;
 
 CREATE OR REPLACE FUNCTION public.my_xp_summary()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_summary jsonb;
+begin
+  v_summary := public.my_xp_summary_base();
+
+  -- `wins` is decoration, not data the page depends on, so it is only computed
+  -- for a student who asked to see encouragement lines.
+  if coalesce((v_summary ->> 'encouragement_enabled')::boolean, true) then
+    v_summary := v_summary || jsonb_build_object('wins', public.my_wins(7));
+  else
+    v_summary := v_summary || jsonb_build_object('wins', null);
+  end if;
+
+  return v_summary;
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.my_xp_summary_base()
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER

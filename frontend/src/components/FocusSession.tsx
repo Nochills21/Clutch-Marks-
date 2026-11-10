@@ -22,10 +22,11 @@ import {
   type PausedSession,
   type SessionMinutes,
   finishFocusSession,
+  heartbeatFocusSession,
   resumeFocusSession,
   startFocusSession,
 } from "@/lib/gamification";
-import { STALE_FOCUS_HOURS, activeMinutes, pausedLabel } from "@/lib/focusSession";
+import { HEARTBEAT_MS, STALE_FOCUS_HOURS, activeMinutes, pausedLabel } from "@/lib/focusSession";
 
 interface Props {
   activeSession: FocusSessionState | null;
@@ -53,6 +54,32 @@ export function FocusSession({ activeSession, pausedSession, suggestedMinutes, a
     const id = window.setInterval(() => setElapsed(activeMinutes(activeSession)), 15_000);
     return () => window.clearInterval(id);
   }, [activeSession]);
+
+  // "Still here", every few minutes, so the session is retired for idleness
+  // rather than for age. Only while the tab is visible: a background tab is the
+  // abandoned case the sweep exists for, and pinging from one would hide exactly
+  // the thing being measured. Keyed on the id, not the object, so a dashboard
+  // refresh does not restart the clock.
+  const heartbeatId = activeSession?.id;
+  useEffect(() => {
+    if (!heartbeatId) return;
+    let stopped = false;
+    const ping = () => {
+      if (stopped || document.visibilityState !== "visible") return;
+      void heartbeatFocusSession();
+    };
+    ping();
+    const id = window.setInterval(ping, HEARTBEAT_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") ping();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      stopped = true;
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [heartbeatId]);
 
   const planned = activeSession?.planned_minutes ?? chosen;
   const reached = activeSession ? elapsed >= planned : false;
@@ -179,7 +206,7 @@ export function FocusSession({ activeSession, pausedSession, suggestedMinutes, a
       </div>
       <p className="text-xs text-muted-foreground">
         Pausing keeps this session — you can pick it up later, and nothing is lost. A session left
-        running for {STALE_FOCUS_HOURS} hours is set aside automatically, with your progress kept.
+        untouched for {STALE_FOCUS_HOURS} hours is set aside automatically, with your progress kept.
       </p>
       {error && <p className="text-xs text-muted-foreground">{error}</p>}
     </div>

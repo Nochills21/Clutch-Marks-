@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Trophy, Sparkles, SlidersHorizontal, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { usePersonalWins, useXP } from "@/hooks/useXP";
+import { useXP } from "@/hooks/useXP";
 import { FocusSession } from "@/components/FocusSession";
 import {
   SESSION_CHOICES,
@@ -34,7 +34,6 @@ import { toast } from "@/hooks/useToast";
 
 export function YourWeekCard() {
   const { summary, loading, refreshFocus } = useXP();
-  const { wins } = usePersonalWins(Boolean(summary?.encouragement_enabled));
   const [showSettings, setShowSettings] = useState(false);
   const [saving, setSaving] = useState(false);
   const [sessionNote, setSessionNote] = useState<string | null>(null);
@@ -45,7 +44,9 @@ export function YourWeekCard() {
   const goal = summary.weekly_goal_days;
   const days = summary.days_this_week;
   const strip = weekStrip(summary.week_days ?? []);
-  const lines = summary.encouragement_enabled ? encouragementLines(wins) : [];
+  // `wins` arrives in the same payload as the rest of the summary (the RPC omits
+  // it when encouragement is off), so this card costs one request, not two.
+  const lines = summary.encouragement_enabled ? encouragementLines(summary.wins) : [];
   const recentWin = lines[0] ?? null;
 
   const patch = async (p: Partial<StudyPrefs>) => {

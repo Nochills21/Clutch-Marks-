@@ -5,6 +5,18 @@
  */
 export const STALE_FOCUS_HOURS = 12;
 
+/**
+ * How often an open focus session says "still here".
+ *
+ * The database retires a session after [STALE_FOCUS_HOURS] of *inactivity*, not
+does it measure from `started_at`, so this interval only has to be far below
+ * that cutoff: five minutes means a session someone is genuinely working in can
+ * never be mistaken for an abandoned one. Deliberately coarse — a per-second
+ * ping would be traffic for no extra truth.
+ */
+export const HEARTBEAT_MINUTES = 5;
+export const HEARTBEAT_MS = HEARTBEAT_MINUTES * 60_000;
+
 /** The clock fields the focus card needs from a session row. */
 export type FocusClock = {
   started_at: string;

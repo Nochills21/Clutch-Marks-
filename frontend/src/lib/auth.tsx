@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, Re
 import { useLocation } from "react-router-dom";
 import { retrySupabase } from "@/lib/net";
 import { shouldBootstrapAuth } from "@/lib/authBootstrap";
+import { SESSION_CHECK_MS, sessionLockFor, type SessionState } from "@/lib/sessionCheck";
 import { clearSessionReplaced, markSessionExpired, markSessionReplaced } from "@/lib/sessionNotice";
 import type { AssuranceLevel } from "@/lib/mfa";
 import type { User, Session } from "@supabase/supabase-js";
@@ -289,45 +290,62 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!client || !session?.user) return;
     let active = true;
 
+    // One decision point for every reason this tab must stop, so the deadline
+    // path, the displaced path and the periodic poll cannot drift apart.
+    const lock = async (state: SessionState, log: string) => {
+      const decision = sessionLockFor(state);
+      if (!decision.lock) return false;
+      console.warn(log);
+      if (decision.notice === "expired") markSessionExpired();
+      else markSessionReplaced();
+      // Local scope only: another device may own the server-side session now.
+      await client.auth.signOut({ scope: "local" }).catch(() => {});
+      // Stop this effect's own callers: a tick that lands between the sign-out
+      // and the re-render would query as an anonymous visitor and could replace
+      // the "expired" notice with a "replaced" one.
+      active = false;
+      return true;
+    };
+
     const claim = async () => {
       // rpc() returns a thenable builder, not a Promise: it has no .catch().
       const { data, error } = await client.rpc("claim_live_session");
       if (!active || error) return;
-      const state = data as { ok?: boolean; live?: boolean; reason?: string } | null;
-      if (state?.reason === "inactivity_timeout" || state?.reason === "session_timebox") {
-        markSessionExpired();
-        await client.auth.signOut({ scope: "local" }).catch(() => {});
-      } else if (state?.reason === "displaced") {
-        markSessionReplaced();
-        await client.auth.signOut({ scope: "local" }).catch(() => {});
-      }
+      await lock(data as SessionState, "auth: this session cannot continue");
     };
 
     const check = async () => {
       if (document.visibilityState !== "visible") return;
       const { data, error } = await client.rpc("my_session_state");
       if (!active || error) return;
-      const state = data as { live?: boolean; reason?: string } | null;
-      if (state?.live === false) {
-        if (state.reason === "inactivity_timeout" || state.reason === "session_timebox") {
-          console.warn("auth: this session reached its time limit");
-          markSessionExpired();
-        } else {
-          console.warn("auth: this tab was replaced by a newer sign-in");
-          markSessionReplaced();
-        }
-        // Local scope only: the other tab owns the server-side session now.
-        await client.auth.signOut({ scope: "local" }).catch(() => {});
-        return;
-      }
+      if (await lock(data as SessionState, "auth: this session reached its time limit")) return;
       void claim();
+    };
+
+    // The periodic backstop. Focus and visibility events only fire when someone
+    // returns to the tab, so a tab left open across the deadline never checked
+    // again and kept a token the server no longer counted. This poll reads the
+    // state and locks; it never claims, because claiming would move
+    // `last_seen_at` and let an untouched tab stay active forever.
+    const poll = async () => {
+      if (document.visibilityState !== "visible") return;
+      const { data, error } = await client.rpc("my_session_state");
+      if (!active || error) return;
+      await lock(
+        data as SessionState,
+        "auth: this session reached its limit while the tab stayed open",
+      );
     };
 
     void claim();
     window.addEventListener("focus", check);
     document.addEventListener("visibilitychange", check);
+    const timer = window.setInterval(() => {
+      void poll();
+    }, SESSION_CHECK_MS);
     return () => {
       active = false;
+      window.clearInterval(timer);
       window.removeEventListener("focus", check);
       document.removeEventListener("visibilitychange", check);
     };
