@@ -65,8 +65,10 @@ export function BrandLockup({
         <p className="font-display text-[17px] font-semibold leading-none tracking-tight text-foreground whitespace-nowrap">
           Clutch Marks
         </p>
+        {/* 11px, not 10.5: the lockup subtitle is functional text, and sloplint
+            flagged 10.5px as straining (gate 75). */}
         {subtitle && (
-          <p className="mt-1 hidden text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground sm:block whitespace-nowrap">
+          <p className="mt-1 hidden text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:block whitespace-nowrap">
             {subtitle}
           </p>
         )}
