@@ -7,6 +7,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { ContentProtection } from "@/components/ContentProtection";
+import { OfflineSync } from "@/components/OfflineSync";
 import { SearchPalette } from "@/components/SearchPalette";
 import { ChangelogDialog } from "@/components/ChangelogDialog";
 import { SubjectFilterNotice } from "@/components/SubjectFilterNotice";
@@ -56,6 +57,9 @@ export function AppLayout() {
   return (
     <SidebarProvider defaultOpen={device === "laptop"}>
       <ContentProtection />
+      {/* Sends flashcard reviews and practice attempts made offline. Renders
+          nothing; without it the outbox would only ever grow. */}
+      <OfflineSync />
       {/* Once per version, for signed-in readers only; the component itself
           returns nothing when the notes are switched off or already seen. */}
       <ChangelogDialog />

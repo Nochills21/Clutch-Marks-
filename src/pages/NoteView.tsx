@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SEOHead } from "@/components/SEOHead";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { OfflineStrip } from "@/components/OfflineStrip";
+import { stackTablesIn } from "@/lib/stackTables";
 import { NoteProgressBar } from "@/components/NoteProgressBar";
 import { WatermarkOverlay } from "@/components/WatermarkOverlay";
 import { ManuscriptHead, ManuscriptSection } from "@/components/StudyManuscript";
@@ -95,7 +97,18 @@ export default function NoteView() {
       // The body is not a readable column any more (`20261103130000`); it comes
       // from the entitlement-checked reader, which answers with no row when this
       // caller may not have it — a locked note, not a failed request.
-      const body = data ? (await fetchNoteBodies([materialId])).get(materialId) ?? null : null;
+      // Cache under the entitlement that produced this body, so a body read on a
+      // paid plan can be dropped when the plan ends. A teacher's level is its own
+      // scope for the same reason.
+      const levelIdOfMaterial = data?.topics?.subject_levels?.id ?? null;
+      const scope = hasPaid
+        ? "paid"
+        : levelIdOfMaterial && teacher.coversLevel(levelIdOfMaterial)
+          ? `teacher:${levelIdOfMaterial}`
+          : "free";
+      const body = data
+        ? (await fetchNoteBodies([materialId], { userId: user?.id ?? null, scope })).get(materialId) ?? null
+        : null;
       if (cancelled) return;
       // A retry that succeeds must clear the old failure, or the card would sit
       // there over a note that is now loaded.
@@ -303,10 +316,19 @@ export default function NoteView() {
     }
   };
 
+  // Labelling a note's table cells is what lets `index.css` stack a 5-column
+  // comparison into label/value pairs at phone widths instead of a sideways
+  // scroll. A callback ref re-runs on each render of new HTML, and is a no-op
+  // once every cell already carries its label.
+  const attachStacking = (el: HTMLDivElement | null) => {
+    if (el) stackTablesIn(el);
+  };
+
   return (
     <div className="cm-study space-y-5">
       <NoteProgressBar />
       <PreviewBanner />
+      <OfflineStrip userId={user?.id ?? null} />
       <WatermarkOverlay />
       <SEOHead
         title={`${material.title} — Notes | Clutch Marks`}
@@ -367,7 +389,11 @@ export default function NoteView() {
               they go through DOMPurify like every other content surface. This
               one used to inject the string raw — a stored script in a note
               pasted from elsewhere would have run with the reader's session. */}
-          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(cramHtml) }} />
+          <div
+            ref={attachStacking}
+            className="cm-notes"
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(cramHtml) }}
+          />
           <p className="mt-6 text-sm text-muted-foreground">
             Selected from the note's own equations, definitions and section headings — nothing here
             is written separately, so it cannot disagree with the full note.{" "}
@@ -383,7 +409,11 @@ export default function NoteView() {
         </ManuscriptSection>
       ) : (
         <ManuscriptSection eyebrow="Notes">
-          <div className="cm-notes" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
+          <div
+            ref={attachStacking}
+            className="cm-notes"
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }}
+          />
           <div className="mt-8 flex flex-col gap-3 border-t border-border/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               {next ? (
