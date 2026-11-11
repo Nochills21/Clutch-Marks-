@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-10T09:37:34.908Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-11T07:02:25.898Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -281,7 +281,7 @@ create table if not exists public."profiles" (
   constraint "profiles_accent_valid" CHECK (accent IS NULL OR (accent = ANY (ARRAY['gold'::text, 'crimson'::text, 'emerald'::text, 'royal'::text]))),
   constraint "profiles_pkey" PRIMARY KEY (id),
   constraint "profiles_skin_valid" CHECK (skin IS NULL OR (skin = ANY (ARRAY['classic'::text, 'studio'::text]))),
-  constraint "profiles_theme_valid" CHECK (theme IS NULL OR (theme = ANY (ARRAY['system'::text, 'light'::text, 'dark'::text, 'vibrant'::text]))),
+  constraint "profiles_theme_valid" CHECK (theme IS NULL OR (theme = ANY (ARRAY['system'::text, 'light'::text, 'dark'::text]))),
   constraint "profiles_user_id_key" UNIQUE (user_id)
 );
 create table if not exists public."rate_limit_events" (
