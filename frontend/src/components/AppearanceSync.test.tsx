@@ -1,6 +1,6 @@
 // The behaviour behind the wiring: pull the account's copy on sign-in, adopt it,
-// and write changes back — including vibrant, which the preference guard used to
-// reject, and the accent, which was device-only.
+// and write changes back — including the accent, which was device-only, and a
+// stored mode the app has since removed.
 //
 // The Supabase client and the auth session are mocked so this runs in jsdom; the
 // providers are real, because the sync's whole job is to drive *their* state and
@@ -72,26 +72,36 @@ describe("AppearanceSync", () => {
   afterEach(cleanup);
 
   it("adopts the account's mode, design and accent", async () => {
-    mocks.row = { theme: "vibrant", skin: "studio", accent: "royal" };
+    mocks.row = { theme: "light", skin: "studio", accent: "royal" };
 
     render(<Harness />);
 
-    await waitFor(() => expect(mocks.setTheme).toHaveBeenCalledWith("vibrant"));
+    await waitFor(() => expect(mocks.setTheme).toHaveBeenCalledWith("light"));
     await waitFor(() =>
       expect(document.documentElement.getAttribute("data-accent")).toBe("royal"),
     );
     expect(document.documentElement.getAttribute("data-skin")).toBe("studio");
   });
 
-  it("persists vibrant instead of silently discarding it", async () => {
-    // The old guard accepted only system | light | dark, so this exact choice
-    // produced a patch with no `theme` at all and never left the device.
+  it("never writes back a mode the app has removed", async () => {
+    // `vibrant` was a mode and is not one now. A device still holding it must not
+    // push it to the account (the database CHECK would accept it and the value
+    // would outlive the mode), while the other axes still sync.
     mocks.theme = "vibrant";
 
     render(<Harness />);
 
     await waitFor(() => expect(mocks.updates.length).toBeGreaterThan(0));
-    expect(mocks.updates.at(-1)).toMatchObject({ theme: "vibrant" });
+    expect(mocks.updates.at(-1)).not.toHaveProperty("theme");
+    expect(mocks.updates.at(-1)).toMatchObject({ accent: "gold" });
+  });
+
+  it("settles an account still holding vibrant onto dark", async () => {
+    mocks.row = { theme: "vibrant", skin: "classic", accent: "gold" };
+
+    render(<Harness />);
+
+    await waitFor(() => expect(mocks.setTheme).toHaveBeenCalledWith("dark"));
   });
 
   it("writes the accent even when it is the default", async () => {

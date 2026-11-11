@@ -398,6 +398,39 @@ formula audit then asked for Greek symbols rather than spelled names and a
 jumped straight to a result; both were fixed and both audits now report **0
 materials with findings** for Mathematics and Physics.
 
+## The rewrite campaign
+
+`node .freebuff/rewrite-notes.cjs` turns the authoring workflow above into a
+topic-by-topic campaign with a review artifact for every draft, and no path from
+a draft to a student-visible row without one.
+
+| Step | Command | Writes |
+| --- | --- | --- |
+| export | `--snapshot-sql` | nothing — prints the query that produces a snapshot |
+| plan | `--plan --rows <snapshot>` | `docs/notes-rewrite-plan.md`, `.freebuff/drafts/notes-plan.json`, weakest first |
+| draft | `--draft <slug> --body <file.html>` | `.freebuff/drafts/notes/<slug>.md` and `<slug>.draft.json`; nothing is written to Supabase |
+| apply | `--apply <slug>` (add `--apply` to commit) | `.freebuff-tmp/notes-<slug>.sql`, then `apply-sql-file.cjs` (dry run first) |
+
+"Improves" is measured, not asserted. The candidate must clear this gate **and**
+lose no axis against the body it replaces — reading text, `<h3>` sections,
+tables, list items, statement coverage — while its composite score rises. A body
+that grows by 3,000 characters while dropping two sections is refused: the
+campaign's premise is that nothing a student already had is taken away.
+`--self-test` proves each refusal (20 assertions), including that a below-bar
+body cannot be applied just because it grew.
+
+The artifact is what a reviewer reads: before/after metrics, the gate verdict,
+which sections were added or removed, then both bodies in full. `--apply`
+refuses a draft whose artifact no longer matches the draft file, and the UPDATE
+is pinned to the row id, `material_type = 'notes'` and the md5 of the body that
+was reviewed, so a row edited after review fails instead of being overwritten.
+
+Two blockers are recorded rather than worked around. `study_materials.content`
+cannot be read by a script in this repo — the Management API token answers
+`401 Invalid access token` and the column is revoked from `anon`/`authenticated`
+— hence the snapshot input; and `draft-content` is `service_role` only, so a
+model draft enters through `--body` like any other. Details in the script header.
+
 **The estate is 215 notes, 215 at the bar, and zero topics without notes.**
 Two things are deliberately not claimed by that number. Edexcel content is
 Biology and Chemistry at AS and A2 only — there is no Edexcel Physics, Maths,

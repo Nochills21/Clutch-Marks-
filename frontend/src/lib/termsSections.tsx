@@ -7,20 +7,26 @@
 // `LegalShell`.
 //
 // Two rules for editing:
-//   • The legal entity comes from `SITE.legalName`, never a second literal —
+//   • The legal entity comes from `SITE_LEGAL_NAME`, never a second literal —
 //     AGENTS.md makes that the one place the company is named.
 //   • Bump `TERMS_VERSION` in `lib/legal.ts` when the substance changes: signup
 //     consent records the version a reader accepted, so a silent edit would
 //     attribute new words to an old acceptance.
+// Namespace import, not just the type: the Vite config bundle transforms this
+// file's JSX with the classic runtime, so `React` has to be in scope there.
+import * as React from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { PRIVACY_CONTACT_EMAIL, PRIVACY_CONTACT_HREF } from "@/lib/legal";
-import { SITE } from "@/lib/site";
+import { PRIVACY_CONTACT_EMAIL, PRIVACY_CONTACT_HREF } from "./legal";
+import { SITE_LEGAL_NAME } from "./seoRoutes";
 
 export interface TermsSection {
   heading: string;
   body: ReactNode;
 }
+
+/** The terms page's own opening paragraph, shared with the prerendered body. */
+export const TERMS_INTRO = `Study honestly, keep your account to yourself, and don't share our materials outside the site — everything on Clutch Marks is watermarked and owned by ${SITE_LEGAL_NAME}. Break the rules and we may suspend your account.`;
 
 const support = (
   <a href={PRIVACY_CONTACT_HREF}>{PRIVACY_CONTACT_EMAIL}</a>
@@ -32,9 +38,9 @@ export const TERMS_SECTIONS: TermsSection[] = [
     body: (
       <>
         <p>
-          Clutch Marks is operated by <strong>{SITE.legalName}</strong> (“Clutch Marks”, “we”, “us”).
+          Clutch Marks is operated by <strong>{SITE_LEGAL_NAME}</strong> (“Clutch Marks”, “we”, “us”).
           These Terms of Service (the “Terms”) are a binding agreement between you and{" "}
-          {SITE.legalName} and govern your access to and use of this website, its lessons, notes,
+          {SITE_LEGAL_NAME} and govern your access to and use of this website, its lessons, notes,
           quizzes, flashcards, past-paper index, AI marking and every other feature we offer (the
           “Service”).
         </p>
@@ -95,7 +101,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     body: (
       <>
         <p>
-          Everything we make is owned by {SITE.legalName} or its licensors and is protected by
+          Everything we make is owned by {SITE_LEGAL_NAME} or its licensors and is protected by
           copyright, database and other intellectual-property laws. That includes the lesson notes,
           revision notes and summaries, command-word guides, worked examples, diagrams and
           illustrations, quizzes, question banks, answer explanations, flashcards, the way the
@@ -265,7 +271,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     body: (
       <>
         <p>
-          To the fullest extent the law allows, {SITE.legalName} is not liable for indirect,
+          To the fullest extent the law allows, {SITE_LEGAL_NAME} is not liable for indirect,
           incidental, special, consequential or punitive loss, or for loss of profit, revenue,
           goodwill, opportunity, data or marks, however it arises and whether or not we were told it
           might.
@@ -289,7 +295,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     body: (
       <>
         <p>
-          You agree to indemnify and hold {SITE.legalName}, its officers and its staff harmless from
+          You agree to indemnify and hold {SITE_LEGAL_NAME}, its officers and its staff harmless from
           any claim, loss, liability and cost (including reasonable legal fees) arising from your
           breach of these Terms, your misuse of the Service, or material you upload that infringes
           someone else's rights or breaks the law.
@@ -342,7 +348,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
       <>
         <p>
           These Terms are governed by the laws of the United States and of the state in which{" "}
-          {SITE.legalName} is organised, without regard to conflict-of-laws rules.
+          {SITE_LEGAL_NAME} is organised, without regard to conflict-of-laws rules.
         </p>
         <p>
           Before starting proceedings, write to {support} and give us 30 days to resolve the dispute.
@@ -390,7 +396,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
       <>
         <p>
           Questions about these Terms, a request, or a complaint: {support}. We are{" "}
-          {SITE.legalName}. For personal-data requests, the{" "}
+          {SITE_LEGAL_NAME}. For personal-data requests, the{" "}
           <Link to="/data-rights">data rights page</Link> is the fastest route.
         </p>
       </>

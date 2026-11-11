@@ -4,9 +4,7 @@ import * as RechartsPrimitive from "recharts";
 import { cn } from "@/lib/utils";
 
 // Format: { THEME_NAME: CSS_SELECTOR }
-// Vibrant is a dark mode of its own (`html.vibrant`), so the dark palette has to
-// match both classes or a themed chart would keep the light scale in vibrant.
-const THEMES = { light: "", dark: ":is(.dark, .vibrant)" } as const;
+const THEMES = { light: "", dark: ".dark" } as const;
 
 export type ChartConfig = {
   [k in string]: {

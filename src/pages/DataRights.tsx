@@ -27,6 +27,7 @@ import {
   PRIVACY_CONTACT_HREF,
   type DataRequestKind,
 } from "@/lib/legal";
+import { DATA_RIGHTS } from "@/lib/dataRightsCopy";
 import { Download, Loader2, LogIn, Scale, Send, Trash2, X } from "lucide-react";
 
 /** A row from public.data_requests that belongs to the signed-in reader. */
@@ -39,14 +40,7 @@ type DataRequestRow = {
   resolved_at: string | null;
 };
 
-const RIGHTS: { title: string; blurb: string }[] = [
-  { title: "To be told", blurb: "What we hold, why, who else handles it and for how long — that is the Privacy Policy." },
-  { title: "Access", blurb: "A copy of everything we hold about you. Download it below, immediately." },
-  { title: "Correction", blurb: "Put right anything inaccurate or incomplete — file a request and say what is wrong." },
-  { title: "Destruction", blurb: "Have your account and its data erased." },
-  { title: "Portability", blurb: "Take it with you in a machine-readable file (the same download)." },
-  { title: "Withdraw consent or object", blurb: "Unlink a parent, switch off analytics, or object to a use you did not expect." },
-];
+
 
 const STATUS_STYLE: Record<string, string> = {
   pending: "bg-amber-500/15 text-amber-600",
@@ -204,7 +198,7 @@ export default function DataRights() {
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-muted-foreground">
           <ul className="space-y-2">
-            {RIGHTS.map(r => (
+            {DATA_RIGHTS.map(r => (
               <li key={r.title}>
                 <span className="font-medium text-foreground">{r.title}</span> — {r.blurb}
               </li>

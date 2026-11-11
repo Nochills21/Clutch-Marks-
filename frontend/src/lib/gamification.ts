@@ -79,6 +79,21 @@ export async function saveStudyPrefs(patch: Partial<StudyPrefs>): Promise<StudyP
   return { ...DEFAULT_PREFS, ...(data as unknown as Partial<StudyPrefs>) };
 }
 
+/**
+ * The dashboard's one read.
+ *
+ * The summary RPC carries the XP totals, the weekly goal, the focus session and —
+ * when the student left encouragement on — the personal wins, which used to be a
+ * second request of its own. Both paths that refresh the dashboard (a focus-timer
+ * change and a preference save) go through this function, so there is exactly one
+ * place that can add or drop a request, and a test can assert the count.
+ */
+export async function fetchXpSummary<T = Record<string, unknown>>(): Promise<T | null> {
+  const { data, error } = await supabase.rpc("my_xp_summary");
+  if (error || !data) return null;
+  return data as T;
+}
+
 export async function startFocusSession(minutes: SessionMinutes): Promise<StartSessionResult> {
   const { data, error } = await supabase.rpc("start_study_session", { _minutes: minutes });
   if (error || !data) throw error ?? new Error("Could not start the session");

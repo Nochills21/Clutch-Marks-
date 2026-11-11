@@ -1,6 +1,6 @@
 // Learner-selectable accent — the second appearance axis.
 //
-// Mode (light/dark/vibrant) stays with next-themes; skin/design stays in
+// Mode (light/dark) stays with next-themes; skin/design stays in
 // `skin.ts`. This module owns `html[data-accent]`, which chooses the signature
 // colour inside whichever mode and design are active. The palettes live in
 // src/accents.css; every accent redefines the same token list, so switching is
@@ -17,7 +17,10 @@
 // follow the accent; long-form manuscript readers keep their own paper tokens
 // (`--m-*`) and stay paper-ink in every accent.
 
-export const ACCENT_IDS = ["gold", "crimson", "emerald", "royal"] as const;
+// `iris` is the desktop app's accent. It joins the same axis rather than
+// introducing a second theme system, so Appearance and the account sync keep
+// working unchanged.
+export const ACCENT_IDS = ["gold", "crimson", "emerald", "royal", "iris"] as const;
 
 export type AccentId = (typeof ACCENT_IDS)[number];
 
@@ -39,6 +42,7 @@ export const ACCENTS: ReadonlyArray<AccentInfo> = [
   { id: "crimson", label: "Crimson", swatch: "#D92645", blurb: "High-energy red" },
   { id: "emerald", label: "Emerald", swatch: "#1F9D63", blurb: "Calm green" },
   { id: "royal", label: "Royal", swatch: "#3B62D6", blurb: "Focused blue" },
+  { id: "iris", label: "Iris", swatch: "#7153EA", blurb: "Violet-indigo, the desktop default" },
 ];
 
 export function isAccentId(value: unknown): value is AccentId {

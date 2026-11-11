@@ -321,11 +321,16 @@ export interface BoardLinkablePaper extends ArchiveFilterablePaper {
  * the point of the change.
  */
 export function officialPaperPage(paper: BoardLinkablePaper): string | null {
+  const source = isOfficialBoardUrl(paper.source_url) ? (paper.source_url as string) : null;
+  // OxfordAQA's per-series resource page is deeper than the qualification
+  // page. Once a row has been linked to its own sitting, that link is the one
+  // that lists the papers for that sitting, so keep it.
+  if (source && /^https:\/\/www\.oxfordaqa\.com\/resources\//i.test(source)) return source;
   const board = BOARD_KEY[archiveBoard(paper)] ?? "cambridge";
   const key = `${String(paper.subject_slug ?? "").toLowerCase()}/${String(paper.level ?? "").toUpperCase()}/${board}`;
   const mapped = BOARD_PAPER_PAGES[key];
   if (mapped) return mapped;
-  return isOfficialBoardUrl(paper.source_url) ? (paper.source_url as string) : null;
+  return source;
 }
 
 /**

@@ -23,6 +23,7 @@ import { Trophy, Sparkles, SlidersHorizontal, CalendarCheck } from "lucide-react
 import { cn } from "@/lib/utils";
 import { useXP } from "@/hooks/useXP";
 import { FocusSession } from "@/components/FocusSession";
+import { pausedSessionIsCurrent } from "@/lib/focusSession";
 import {
   SESSION_CHOICES,
   encouragementLines,
@@ -43,6 +44,10 @@ export function YourWeekCard() {
 
   const goal = summary.weekly_goal_days;
   const days = summary.days_this_week;
+  const pausedSession =
+    summary.paused_session && pausedSessionIsCurrent(summary.paused_session)
+      ? summary.paused_session
+      : null;
   const strip = weekStrip(summary.week_days ?? []);
   // `wins` arrives in the same payload as the rest of the summary (the RPC omits
   // it when encouragement is off), so this card costs one request, not two.
@@ -121,7 +126,7 @@ export function YourWeekCard() {
         <div className="rounded-xl border border-border/70 bg-secondary/30 p-4">
           <FocusSession
             activeSession={summary.today_active_session}
-            pausedSession={summary.paused_session}
+            pausedSession={pausedSession}
             suggestedMinutes={summary.session_minutes}
             animations={summary.animations_enabled}
             onChanged={async (result) => {

@@ -74,7 +74,7 @@ describe("Email configuration changes", () => {
     expect(legalContent).toContain("PRIVACY_CONTACT_EMAIL");
 
     const shared = read("/frontend/src/lib/legal.ts");
-    expect(shared).toContain("SITE.supportEmail");
+    expect(shared).toContain("SUPPORT_EMAIL");
 
     const rightsContent = read("/src/pages/DataRights.tsx");
     expect(rightsContent).toMatch(/PRIVACY_CONTACT_(EMAIL|HREF)/);

@@ -58,12 +58,12 @@ function sidebarBlock(selectorMatch: (selector: string) => boolean): Block {
   return block;
 }
 
-const isDarkSelector = (selector: string) => /\.dark|\.vibrant/.test(selector);
+const isDarkSelector = (selector: string) => /\.dark/.test(selector);
 
 describe("sidebar palette", () => {
   it("keeps classic as a paper rail in light and an ink rail in dark", () => {
-    // The base blocks are `:root` and the grouped `.dark, .vibrant`; the skin
-    // blocks are addressed separately below.
+    // The base blocks are `:root` and `.dark`; the skin blocks are addressed
+    // separately below.
     const light = sidebarBlock((s) => /(^|,)\s*:root\s*(,|$)/.test(s) && !isDarkSelector(s));
     const dark = sidebarBlock(
       (s) => !s.includes("[data-skin") && /(^|,)\s*\.dark\s*(,|$)/.test(s),

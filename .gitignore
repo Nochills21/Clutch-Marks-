@@ -183,6 +183,11 @@ test-fixture/*.sql
 dist-sanitized/
 sanitized-site.zip
 
+# Search Console snapshots (scripts/search-console-snapshot.cjs). Machine-local
+# measurement, re-taken every run; the daily workflow uploads them as an artifact
+# instead of committing a file per day.
+/seo/search-console/
+
 # Imported agent-conversation exports. Two of these JSON files were swept into
 # history quoting live service keys; the directory was removed from every ref
 # on 2026-11-08. Whole directory: exports are dropped here wholesale.
@@ -190,3 +195,9 @@ sanitized-site.zip
 .unlazy/
 .unlazy-hook-state.json
 .claude/settings.local.json
+
+# Desktop (Electron) build output — never tracked
+desktop/release/
+desktop/.verify.json
+desktop/.offline-*.json
+desktop/.probe.json

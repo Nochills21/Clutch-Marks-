@@ -6,12 +6,47 @@ import {
   STALE_FOCUS_HOURS,
   activeMinutes,
   pausedLabel,
+  pausedSessionIsCurrent,
 } from "./focusSession";
 
 const HEARTBEAT_MIGRATION = "supabase/migrations/20261110190000_focus_session_heartbeat.sql";
 const read = (file: string) => readFileSync(file, "utf8");
 
 const at = (iso: string) => Date.parse(iso);
+
+describe("paused sessions offered by the summary", () => {
+  const now = at("2026-11-11T12:00:00.000Z");
+
+  it("keeps a recently paused session resumable", () => {
+    expect(
+      pausedSessionIsCurrent(
+        { started_at: "2026-11-11T10:00:00.000Z", elapsed_seconds: 10 * 60 },
+        now,
+      ),
+    ).toBe(true);
+  });
+
+  it("drops a session set aside before the sweep window", () => {
+    // The row the dock was offering: paused on 9 November, surfaced again two
+    // days later because the summary picks the newest set-aside row by age.
+    expect(
+      pausedSessionIsCurrent(
+        { started_at: "2026-11-09T15:36:41.000Z", elapsed_seconds: 198 },
+        now,
+      ),
+    ).toBe(false);
+    expect(
+      pausedSessionIsCurrent(
+        { started_at: "2026-11-10T23:59:00.000Z", elapsed_seconds: 0 },
+        now,
+      ),
+    ).toBe(false);
+  });
+
+  it("treats a missing timestamp as not current", () => {
+    expect(pausedSessionIsCurrent({ started_at: "not-a-date", elapsed_seconds: 0 }, now)).toBe(false);
+  });
+});
 
 describe("focus session pause/resume elapsed time", () => {
   it("sets a forgotten session aside after a generous 12-hour window", () => {

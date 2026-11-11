@@ -39,6 +39,22 @@ export function activeMinutes(session: FocusClock, now = Date.now()): number {
   return Math.max(0, Math.floor((banked + currentRun) / 60));
 }
 
+/**
+ * A paused session is resumable, but not indefinitely. The summary returns the
+ * newest `set_aside` row whatever its age, so without this a session paused on
+ * an earlier day reappears as if it were current and can be resumed for
+ * today's XP. Measure from when it was set aside (start + banked seconds),
+ * using the same window the database applies to forgotten active sessions.
+ */
+export function pausedSessionIsCurrent(session: FocusClock, now = Date.now()): boolean {
+  const startedAt = new Date(session.started_at).getTime();
+  if (!Number.isFinite(startedAt)) return false;
+  const banked = Number.isFinite(session.elapsed_seconds)
+    ? Math.max(0, session.elapsed_seconds as number)
+    : 0;
+  return now - (startedAt + banked * 1000) < STALE_FOCUS_HOURS * 3_600_000;
+}
+
 /** The paused card's non-punishing description of the banked total. */
 export function pausedLabel(seconds: number): string {
   if (seconds < 60) return "less than a minute done";

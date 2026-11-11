@@ -18,7 +18,7 @@ export function PublicShell() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
+      <header data-exam-chrome className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
         <div className="container flex h-16 items-center justify-between gap-3 px-4">
           <Link to="/" className="min-w-0">
             <BrandLockup size={36} subtitle="Study platform" />

@@ -1,6 +1,6 @@
 // App root: theme + query + auth providers, every route (student, admin, topic pages),
 // and query-string-preserving redirects from merged legacy routes.
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, type ReactNode } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 // The app carries two feedback channels: `useToast()` (the shadcn/radix store
 // behind almost every toast call) and sonner, which two pages import directly.
@@ -15,6 +15,8 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/lib/auth";
 import { SkinProvider } from "@/components/SkinProvider";
 import { AccentProvider } from "@/components/AccentProvider";
+import { UIProvider } from "@/components/UIProvider";
+import { useUI } from "@/components/UIProvider";
 import { AppearanceSync } from "@/components/AppearanceSync";
 import { SessionReplacedNotice } from "@/components/SessionReplacedNotice";
 import { isTransientError } from "@/lib/net";
@@ -22,11 +24,14 @@ import { PublicShell } from "@/components/PublicShell";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ApprovalGate } from "@/components/ApprovalGate";
 import { isMaintenanceActive } from "@/lib/maintenance";
-// The landing page stays eager: it is the most visited entry point and the one
-// that decides whether a first-time visitor bounces, so it must not wait on a
-// second network round trip for its own chunk.
-import Index from "./pages/Index";
+import { isDesktopShell } from "@/lib/desktopShell";
+// Exam Desk is the default front door and stays eager: it is the most visited
+// entry point and must not wait on a second network round trip for its chunk.
+// The previous home is fetched only when its interface is actually selected.
+import IndexExamDesk from "./pages/IndexExamDesk";
 import Maintenance from "./pages/Maintenance";
+
+const IndexClassic = lazy(() => import("./pages/Index"));
 
 // Everything else is fetched on demand. Previously every page was imported
 // statically, so all ~40 routes — including every admin screen and the
@@ -90,6 +95,9 @@ const AdminFlashcards = lazy(() => import("./pages/admin/AdminFlashcards"));
 const AdminQuestionBank = lazy(() => import("./pages/admin/AdminQuestionBank"));
 const Flashcards = lazy(() => import("./pages/Flashcards"));
 const PastPapers = lazy(() => import("./pages/PastPapers"));
+// One permanent page per paper. Public, so a shared paper link opens without
+// signing in and a crawler finds the paper's own title and board link.
+const PastPaper = lazy(() => import("./pages/PastPaper"));
 // The pseudocode lab: a browser-side interpreter for the boards' own pseudocode.
 // Public and client-only, so it sits with the study pages rather than behind the
 // approval gate — a signed-out visitor can use it, and it makes no network call.
@@ -130,6 +138,25 @@ const ExamPlan = lazy(() => import("./pages/ExamPlan"));
 const DataRights = lazy(() => import("./pages/DataRights"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+// The desktop chrome is only mounted inside the Electron window. `lazy` alone
+// would still fetch its chunk on the web, so `Frame` renders it only when the
+// preload bridge exists: a browser visitor downloads neither the rail nor the
+// dock.
+const DesktopFrame = lazy(() =>
+  import("@/components/DesktopShell").then((m) => ({ default: m.DesktopFrame })),
+);
+
+function Frame({ children }: { children: ReactNode }) {
+  return isDesktopShell() ? <DesktopFrame>{children}</DesktopFrame> : <>{children}</>;
+}
+
+// The home page is the one route whose component changes with the interface.
+// Everything else keeps its component and is re-skinned by html[data-ui].
+function HomeRoute() {
+  const { version } = useUI();
+  return version === "exam" ? <IndexExamDesk /> : <IndexClassic />;
+}
 
 // Defaults matter here: a bare `new QueryClient()` refetches on every window
 // focus and every remount, which on a slow connection meant a burst of requests
@@ -181,16 +208,15 @@ function RouteFallback() {
 // Dark-luxe is the designed default; the light paper theme stays available via
 // the toggle. `enableSystem` is off so first paint matches the brand instead of
 // the visitor's OS setting, which used to hand most people the light theme by
-// accident. Vibrant is the third mode: one class, dark heart, plus the
-// compilation colours distributed in src/index.css.
+// accident.
 const App = () => (
   <ThemeProvider
     attribute="class"
     defaultTheme="dark"
     enableSystem={false}
-    // next-themes removes only the listed classes when the theme changes, so
-    // `vibrant` must be listed or it would survive a switch back to light.
-    themes={["light", "dark", "vibrant"]}
+    // next-themes removes only the listed classes when the theme changes, so a
+    // mode this app no longer offers is scrubbed from storage by theme-boot.js.
+    themes={["light", "dark"]}
     disableTransitionOnChange
   >
     {/* The skin axis is independent of next-themes: that library owns
@@ -198,6 +224,7 @@ const App = () => (
         the router so the Appearance panel and every page read one source. */}
     <SkinProvider>
     <AccentProvider>
+    <UIProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Sonner />
@@ -221,8 +248,9 @@ const App = () => (
                   mount the preferences were saved per device only. */}
               <AppearanceSync />
               <Suspense fallback={<RouteFallback />}>
+                <Frame>
                 <Routes>
-                  <Route path="/" element={<Index />} />
+                  <Route path="/" element={<HomeRoute />} />
                   <Route path="/auth" element={<Auth />} />
                   {/* Where Google (and any future social provider) comes back with
                       its session. Must stay outside AppLayout: there is no signed-in
@@ -291,6 +319,7 @@ const App = () => (
                     <Route path="/notes/:materialId" element={<NoteView />} />
                     <Route path="/quizzes" element={<Quizzes />} />
                     <Route path="/past-papers" element={<PastPapers />} />
+                    <Route path="/past-papers/:paperId" element={<PastPaper />} />
                     <Route path="/pseudocode" element={<Pseudocode />} />
 
                     <Route element={<AdminRoute />}>
@@ -322,12 +351,14 @@ const App = () => (
                   </Route>
                   <Route path="*" element={<NotFound />} />
                 </Routes>
+                </Frame>
               </Suspense>
             </AuthProvider>
           )}
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
+    </UIProvider>
     </AccentProvider>
     </SkinProvider>
   </ThemeProvider>

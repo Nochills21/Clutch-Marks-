@@ -1,0 +1,65 @@
+/* Desktop shell tokens.
+   ----------------------------------------------------------------------------
+   The Windows chrome (title bar, rail, dock) is themed from here. Tokens live on
+   `:root` rather than under `html[data-shell="desktop"]` on purpose: the shell
+   attribute is written by React in a layout effect, and a token that only exists
+   after that would paint the first frame transparent. Only the layout rules
+   below are scoped to the attribute.
+
+   Glass is a treatment, not a texture: the translucent layer sits under chrome
+   only. Body copy and the note reader keep their opaque surfaces, so reading
+   contrast never depends on what is behind the window.
+   ========================================================================== */
+
+:root {
+  --iris: 252 78% 62%;
+  --iris-deep: 252 65% 48%;
+  --desk-bar: 40 24% 97%;
+  --desk-bar-edge: 40 12% 86%;
+  --desk-raised: 0 0% 100%;
+  --desk-glass: 40 30% 99% / 0.82;
+  --desk-shadow: 0 1px 2px hsl(240 10% 10% / 0.06), 0 8px 24px hsl(240 10% 10% / 0.08);
+  --desk-rail-width: 3.5rem;
+  --desk-titlebar-height: 2.5rem;
+  --desk-dock-height: 4rem;
+}
+
+.dark {
+  --desk-bar: 240 8% 7%;
+  --desk-bar-edge: 240 8% 16%;
+  --desk-raised: 240 7% 10.5%;
+  --desk-glass: 240 8% 6% / 0.82;
+  --desk-shadow: 0 1px 2px hsl(0 0% 0% / 0.5), 0 10px 30px hsl(0 0% 0% / 0.45);
+}
+
+/* The rail, dock and title bar never scroll away from the page they frame. */
+html[data-shell="desktop"] {
+  overflow: hidden;
+}
+
+html[data-shell="desktop"] body {
+  overflow: hidden;
+}
+
+/* The one scroll container is the routed page, which keeps the chrome fixed and
+   keeps the app's own scroll restoration working. */
+html[data-shell="desktop"] #root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+html[data-shell="desktop"] .desk-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+}
+
+/* Motion contract: transform/opacity only, and every transition disappears when
+   the reader asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-shell="desktop"] * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}

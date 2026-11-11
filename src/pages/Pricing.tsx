@@ -21,8 +21,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/useToast";
 import { planById, money, billedLabel, savingsVsMonthly, totalOf } from "@/lib/plans";
+import { PLAN_FEATURES } from "@/lib/pricingCopy";
 import { billingFailure, billingFailureTitle, checkoutUrl, portalUrl } from "@/lib/billing";
 import { TRIAL_DAYS } from "@/lib/legal";
+import { activePromotion, promotionEndLabel, promotionOffer } from "@/lib/promotion";
 import { Check, Sparkles, Loader2, Clock, CreditCard, ShieldCheck, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 
@@ -36,14 +38,7 @@ const annualPlan = planById("annual");
 const quarterlySave = quarterlyPlan ? savingsVsMonthly(quarterlyPlan) : null;
 const annualSave = annualPlan ? savingsVsMonthly(annualPlan) : null;
 
-const UNLOCKED_FEATURES = [
-  "Everything unlocked",
-  "All levels: IGCSE, AS Level & A2 Level",
-  "Every lesson, note, quiz & past paper",
-  "AI marking of your handwritten scripts",
-  "AI study planner",
-  "Flashcards & smart revision",
-];
+
 
 const PLANS = [
   {
@@ -63,7 +58,7 @@ const PLANS = [
         price: money(monthlyPlan.priceMonthly),
         per: billedLabel(monthlyPlan),
         blurb: "Full access, month to month.",
-        features: UNLOCKED_FEATURES,
+        features: PLAN_FEATURES,
         highlight: false,
       }]
     : []),
@@ -115,6 +110,9 @@ export default function Pricing() {
   const navigate = useNavigate();
 
   const [starting, setStarting] = useState<string | null>(null);
+  // Rendered only while the code is redeemable; Stripe refuses it at the same
+  // instant, so the page and the checkout cannot disagree for long.
+  const promotion = activePromotion();
   const [openingPortal, setOpeningPortal] = useState(false);
   // The URL is cleaned after the first handling, which re-runs the effect; this
   // keeps the second run from handling the same outcome twice.
@@ -209,7 +207,7 @@ export default function Pricing() {
         path="/pricing"
         jsonLd={PRICING_JSON_LD}
       />
-      <div className="text-center space-y-3">
+      <div className="exam-pricing-head space-y-3">
         <Badge variant="secondary" className="gap-1.5"><Sparkles className="h-3 w-3" /> {TRIAL_DAYS}-day free trial</Badge>
         <h1 className="text-3xl font-bold tracking-tight">Pick your plan</h1>
         <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -217,6 +215,21 @@ export default function Pricing() {
           start; your first payment is taken when the trial ends. Cancel any time.
         </p>
       </div>
+
+      {!hasPaid && promotion && (
+        <Card className="border-primary/40 bg-primary/5">
+          <CardContent className="flex items-start gap-3 p-4 text-sm">
+            <Sparkles className="h-5 w-5 shrink-0 text-primary mt-0.5" />
+            <div>
+              <p className="font-medium">Limited time: {promotionOffer(promotion)}</p>
+              <p className="text-muted-foreground">
+                Use code <span className="font-mono font-medium text-foreground">{promotion.code}</span> at checkout.
+                Ends {promotionEndLabel(promotion)}.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {hasPaid && (
         <Card className={isPastDue ? "border-amber-500/40 bg-amber-500/5" : "border-primary/40 bg-primary/5"}>
@@ -274,7 +287,7 @@ export default function Pricing() {
         </Card>
       )}
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div className="exam-plan-grid grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {PLANS.map(p => {
           const isCurrent = p.id === planId && LIVE_STATUSES.includes(status ?? "");
           const isBusy = starting === p.id;
@@ -287,7 +300,7 @@ export default function Pricing() {
               ? `Free for ${TRIAL_DAYS} days, then ${totalOf(paidPlan)} ${paidPlan.months === 1 ? "per month" : paidPlan.months === 12 ? "per year" : "per term"}`
               : null;
           return (
-            <Card key={p.id} className={`relative neon-border flex flex-col ${p.highlight ? "border-primary/60 shadow-lg shadow-primary/10" : ""}`}>
+            <Card key={p.id} className={`exam-plan-card relative neon-border flex flex-col ${p.highlight ? "border-primary/60 shadow-lg shadow-primary/10" : ""}`}>
               {p.highlight && (
                 <Badge className="absolute -top-2.5 left-1/2 -translate-x-1/2 border-0 bg-primary text-primary-foreground">Most popular</Badge>
               )}
