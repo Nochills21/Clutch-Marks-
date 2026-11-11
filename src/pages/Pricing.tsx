@@ -43,11 +43,11 @@ const annualSave = annualPlan ? savingsVsMonthly(annualPlan) : null;
 const PLANS = [
   {
     id: "free",
-    name: "Preview",
+    name: "Free",
     price: "$0",
     per: "forever",
-    blurb: "A taste of everything — see if Clutch Marks works for you.",
-    features: ["A preview of every level (IGCSE, AS Level & A2 Level)", "Sample lessons & notes in each subject", "Progress tracking", "Upgrade any time for full access"],
+    blurb: "Past papers and a look around every level.",
+    features: ["Past papers and mark schemes", "Browse every subject and level (IGCSE, AS Level & A2 Level)", "Progress tracking", "Upgrade any time for full access"],
     cta: null as string | null,
     highlight: false,
   },

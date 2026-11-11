@@ -50,16 +50,17 @@ interface MaterialPage {
 export default function NoteView() {
   const { materialId } = useParams();
   const { failure, report, clear } = useLoadFailure("this note");
-  const { user } = useAuth();
+  const { user, role } = useAuth();
+  const isAdmin = role === "admin";
   const { toast } = useToast();
   const [material, setMaterial] = useState<MaterialPage | null>(null);
   const [loading, setLoading] = useState(true);
   // Bumped by the error card's Try again: the reader reloads this note in place
   // rather than reloading the whole document.
   const [reloadKey, setReloadKey] = useState(0);
-  // One note per subject-level is free; this page is also reachable by direct
-  // URL, so the lock has to be decided here too or a shared link sidesteps the
-  // subject hub. `null` means "not resolved" and locks nothing.
+  // Notes are part of the paid plan; this page is also reachable by direct URL,
+  // so the lock has to be decided here too. `null` means "not resolved" and
+  // locks nothing.
   const { hasPaid } = usePlanAccess();
   const teacher = useTeacherScope();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -101,7 +102,7 @@ export default function NoteView() {
       // paid plan can be dropped when the plan ends. A teacher's level is its own
       // scope for the same reason.
       const levelIdOfMaterial = data?.topics?.subject_levels?.id ?? null;
-      const scope = hasPaid
+      const scope = hasPaid || isAdmin
         ? "paid"
         : levelIdOfMaterial && teacher.coversLevel(levelIdOfMaterial)
           ? `teacher:${levelIdOfMaterial}`
@@ -129,7 +130,7 @@ export default function NoteView() {
   const teacherUnlocksLevel = teacher.coversLevel(material?.topics?.subject_levels?.id);
   useEffect(() => {
     const levelId = material?.topics?.subject_levels?.id;
-    if (hasPaid || teacherUnlocksLevel || !levelId) { setOpenableNotes(null); setLockResolved(true); return; }
+    if (hasPaid || isAdmin || teacherUnlocksLevel || !levelId) { setOpenableNotes(null); setLockResolved(true); return; }
     let cancelled = false;
     fetchOpenableNoteIdsForLevel(levelId, false).then((ids) => {
       if (cancelled) return;
@@ -137,7 +138,7 @@ export default function NoteView() {
       setLockResolved(true);
     });
     return () => { cancelled = true; };
-  }, [hasPaid, teacherUnlocksLevel, material?.id, material?.topics?.subject_levels?.id]);
+  }, [hasPaid, isAdmin, teacherUnlocksLevel, material?.id, material?.topics?.subject_levels?.id]);
 
   // The same note order the topic page shows (newest first, id tie-break), plus
   // the topic's own sort_order so `orderLevelNotes` can group across topics.
@@ -212,9 +213,8 @@ export default function NoteView() {
   const levelLabel = level ? (LEVEL_LABELS[level as "OL"] ?? level) : "";
   const topicHref = topic && subject && level ? topicNotesPath(subject.slug, level, topicSlugOf(topic)) : null;
 
-  // A free account reads one note per subject-level. Reaching a locked note by
-  // direct URL lands here, so the page offers the upgrade rather than the body
-  // the listing page refused to open.
+  // Reaching a locked note by direct URL lands here, so the page offers the
+  // upgrade rather than the body the listing page refused to open.
   if (isLockedNote(material.id, openableNotes)) {
     return (
       <div className="cm-study space-y-5">
@@ -238,9 +238,9 @@ export default function NoteView() {
             </div>
             <h3 className="mb-1 font-semibold">This note is part of the full plan</h3>
             <p className="mb-5 max-w-md text-sm text-muted-foreground">
-              A free account reads one note in each subject and level — {subject?.name ?? "this subject"}{" "}
-              {levelLabel} has its free note open elsewhere. The full plan unlocks every note, summary,
-              quiz and past paper.
+              Notes are part of the full plan. Unlock every note and summary for{" "}
+              {subject?.name ?? "this subject"}{levelLabel ? ` · ${levelLabel}` : ""} — plus
+              lessons, quizzes and flashcards.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">

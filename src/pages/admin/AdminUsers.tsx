@@ -252,7 +252,7 @@ export default function AdminUsers() {
           .update({ status: "cancelled", updated_at: new Date().toISOString() })
           .eq("id", sub.id);
         if (error) throw error;
-        toast({ title: "Paid access revoked", description: `${row.full_name} is back on the free preview.` });
+        toast({ title: "Paid access revoked", description: `${row.full_name} is back on the free plan.` });
       } else {
         const { error } = await supabase.from("subscriptions").insert({
           user_id: row.user_id,

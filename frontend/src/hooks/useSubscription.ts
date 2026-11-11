@@ -1,7 +1,8 @@
 // Subscription state for the signed-in user. Admins always have full access.
-// Free plan = a small preview of EVERY level (not the whole of IGCSE); paid unlocks
-// everything. Free previews are enforced client-side on non-premium content
-// surfaces (Subject page lists) and server-side by RLS on premium tables.
+// Free readers get the past-paper archive, not a slice of notes, lessons,
+// quizzes or flashcards; paid unlocks the study desk. The content lists are
+// still readable so the locked rows can advertise the plan, while the bodies are
+// enforced server-side.
 //
 // The rules themselves live in `lib/subscriptionState.ts`: this hook only loads
 // the rows and hands them over, so "can this account open the portal?" has one
@@ -17,8 +18,8 @@ import {
   type SubscriptionState,
 } from "@/lib/subscriptionState";
 
-/** How many items per list a free (non-paying) user may open, per subject-level. */
-export const FREE_PREVIEW_LIMIT = 2;
+/** How many paid content items a free user may open. Past papers are separate. */
+export const FREE_PREVIEW_LIMIT = 0;
 
 export type PlanState = SubscriptionState & {
   loading: boolean;
@@ -111,9 +112,8 @@ export function useSubscription(): PlanState {
  * Access rules:
  *  - admins: everything.
  *  - paid: everything.
- *  - free: can browse every level, but a list shows only the first
- *    FREE_PREVIEW_LIMIT items per subject-level; the rest shows the upgrade
- *    prompt (see PreviewLimit / PlanGate components).
+ *  - free: can browse every level and read past papers, but paid content lists
+ *    show no items; the upgrade prompt carries the rest (see PreviewLimit).
  */
 export function usePlanAccess() {
   const { role } = useAuth();
@@ -123,9 +123,9 @@ export function usePlanAccess() {
     loading,
     /** Whether the given level ("ol" | "as" | "a2") is fully viewable. */
     canAccessLevel: (_level: string) => fullAccess,
-    /** Whether a list at any level should show only the free preview slice. */
+    /** Whether a paid content list should show the upgrade card instead. */
     isPreview: !fullAccess,
-    /** How many items of a list the current user may see. */
+    /** How many paid content items of a list the current user may see. */
     previewLimit: fullAccess ? Number.MAX_SAFE_INTEGER : FREE_PREVIEW_LIMIT,
     hasPaid,
   };

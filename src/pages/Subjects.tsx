@@ -125,7 +125,7 @@ export default function Subjects() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={exam ? "exam-subject-grid" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
           {cards.map((card) => {
             const Icon = subjectIcon(card.label);
             const fallback = defaultLevel(card);
