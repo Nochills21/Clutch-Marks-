@@ -58,8 +58,8 @@ export function SubjectGate() {
           <BrandMark size={64} className="mx-auto" />
           <CardTitle className="text-xl">Pick your subjects to personalise this page</CardTitle>
           <CardDescription className="text-sm">
-            This content is open to everyone, but signing in and picking your subjects hides
-            the rest and focuses lessons, quizzes and past papers on what you study.
+            This page is public, but signing in and picking your subjects hides the rest
+            and focuses lessons, quizzes and past papers on what you study.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

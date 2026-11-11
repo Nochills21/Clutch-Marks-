@@ -219,16 +219,16 @@ export default function Index() {
                   Start revising — IGCSE, AS and A2 <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              {/* A real route, not an in-page anchor: notes, topic questions and
-                  past papers are readable without an account, and the anchor only
-                  led to the subject picker, which needs one. */}
+              {/* A real route, not an in-page anchor: past papers are readable
+                  without an account, and the anchor only led to the subject
+                  picker, which needs one. */}
               <Button asChild size="lg" variant="outline" className="h-12 px-6 text-[15px]">
                 <Link to="/subjects">Browse subjects</Link>
               </Button>
             </div>
 
             <p className="mt-5 text-[13px] text-muted-foreground">
-              No card required &middot; Start with a free preview of every level
+              No card required &middot; Past papers are free — browse every level
             </p>
               </div>
               <figure className="relative mx-auto w-full max-w-[660px] lg:max-w-none">

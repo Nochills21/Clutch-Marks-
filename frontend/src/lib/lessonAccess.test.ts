@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  FREE_LESSON_PREVIEW_LIMIT,
   courseOrder,
   isLockedLesson,
   openableLessonIds,
@@ -8,8 +9,7 @@ import {
 } from "./lessonAccess";
 
 // Every lesson in the live estate carries `sort_order = 1` (it orders lessons
-// *within* a topic), which is why the topic's own order has to decide the free
-// pick. These fixtures reproduce that.
+// *within* a topic), so the topic's own order still decides the course order.
 const topicRank = new Map([
   ["topic-late", 0],
   ["topic-early", 1],
@@ -31,8 +31,6 @@ describe("rankTopics", () => {
     expect([...rank.entries()].sort((x, y) => x[1] - y[1]).map(([id]) => id)).toEqual(["t1", "t2", "t3"]);
   });
 
-  // Two topics sharing a sort_order must not resolve differently per surface,
-  // or the hub and the index would hand out different free lessons.
   it("breaks a tie by id, so the order is stable", () => {
     const a = rankTopics([{ id: "z", sort_order: 1 }, { id: "a", sort_order: 1 }]);
     const b = rankTopics([{ id: "a", sort_order: 1 }, { id: "z", sort_order: 1 }]);
@@ -64,20 +62,13 @@ describe("courseOrder", () => {
 });
 
 describe("openableLessonIds", () => {
-  it("opens exactly one lesson per level on the free plan — the course's first", () => {
-    const open = openableLessonIds(lessons, false, topicRank);
-    expect([...open]).toEqual(["a"]);
+  it("has no free lesson preview", () => {
+    expect(FREE_LESSON_PREVIEW_LIMIT).toBe(0);
+    expect(openableLessonIds(lessons, false, topicRank).size).toBe(0);
   });
 
-  it("opens everything for a paid account or an admin", () => {
+  it("opens everything for a paid account, an admin or a teacher's level", () => {
     expect([...openableLessonIds(lessons, true, topicRank)].sort()).toEqual(["a", "b", "c"]);
-  });
-
-  // Guards the rule the two surfaces share: the pick must come from the course
-  // order, not from the id tie-break, or a free reader gets a lesson from the
-  // middle of the course.
-  it("does not pick by id", () => {
-    expect(openableLessonIds([...lessons].reverse(), false, topicRank).has("a")).toBe(true);
   });
 });
 
@@ -86,9 +77,13 @@ describe("isLockedLesson", () => {
     expect(isLockedLesson("b", null)).toBe(false);
   });
 
-  it("locks the rows outside the free pick", () => {
+  it("locks every row on the free plan", () => {
     const open = openableLessonIds(lessons, false, topicRank);
-    expect(isLockedLesson("a", open)).toBe(false);
+    expect(isLockedLesson("a", open)).toBe(true);
     expect(isLockedLesson("b", open)).toBe(true);
+  });
+
+  it("opens a row included in the access set", () => {
+    expect(isLockedLesson("a", new Set(["a"]))).toBe(false);
   });
 });

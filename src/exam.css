@@ -380,6 +380,17 @@
   border-right: 1px solid hsl(var(--sidebar-border));
 }
 
+/* The sidebar is always the dark ink rail, including in light mode, so the
+   global foreground and muted colours would otherwise paint the brand and the
+   account state almost invisibly on it. */
+[data-ui="exam"] [data-sidebar="sidebar"] .text-foreground {
+  color: hsl(var(--sidebar-foreground));
+}
+
+[data-ui="exam"] [data-sidebar="sidebar"] .text-muted-foreground {
+  color: hsl(var(--sidebar-foreground) / 0.6);
+}
+
 [data-ui="exam"] [data-sidebar="menu-button"][data-active="true"] {
   border-left: 2px solid hsl(var(--sidebar-primary));
   border-radius: 0;
@@ -450,7 +461,7 @@
   padding: 1.2rem 0.75rem 1.2rem 2.5rem;
 }
 
-[data-ui="exam"] .exam-subject-card .h-11 {
+[data-ui="exam"] .exam-subject-card .h-11.w-11 {
   width: 2rem;
   height: 2rem;
   border: 0;
@@ -458,7 +469,7 @@
   background: transparent;
 }
 
-[data-ui="exam"] .exam-subject-card .h-11 svg {
+[data-ui="exam"] .exam-subject-card .h-11.w-11 svg {
   width: 1.15rem;
   height: 1.15rem;
   color: hsl(var(--signal));
@@ -1644,6 +1655,34 @@
 
   [data-ui="exam"] .exam-topbar-inner {
     min-height: 4rem;
+    gap: 0.4rem;
+  }
+
+  [data-ui="exam"] .exam-topbar a > div {
+    gap: 0.55rem;
+  }
+
+  [data-ui="exam"] .exam-topbar picture img {
+    width: 30px;
+    height: 30px;
+  }
+
+  [data-ui="exam"] .exam-topbar .font-display {
+    font-size: 15px;
+  }
+
+  [data-ui="exam"] .exam-topbar-actions {
+    gap: 0.15rem;
+  }
+
+  [data-ui="exam"] .exam-topbar .exam-action {
+    padding-inline: 0.55rem;
+    font-size: 0.75rem;
+  }
+
+  [data-ui="exam"] .exam-topbar .exam-action svg {
+    width: 0.75rem;
+    height: 0.75rem;
   }
 
   [data-ui="exam"] .exam-hero {
@@ -1697,5 +1736,166 @@
 
   [data-ui="exam"] .exam-reveal svg {
     transition: none;
+  }
+}
+
+/* ------------------------------------------------ public header, phones --- */
+
+[data-ui="exam"] .exam-public-header-inner {
+  min-height: 4rem;
+  gap: 0.5rem;
+}
+
+[data-ui="exam"] .exam-public-brand > div {
+  gap: 0.55rem;
+}
+
+[data-ui="exam"] .exam-public-brand picture img {
+  width: 30px;
+  height: 30px;
+}
+
+[data-ui="exam"] .exam-public-brand .font-display {
+  font-size: 15px;
+}
+
+[data-ui="exam"] .exam-public-actions {
+  gap: 0.15rem;
+}
+
+[data-ui="exam"] .exam-public-header .exam-public-start {
+  gap: 0.35rem;
+  padding-inline: 0.55rem;
+  font-size: 0.75rem;
+}
+
+[data-ui="exam"] .exam-public-header .exam-public-start svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.exam-public-start-short {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  [data-ui="exam"] .exam-public-header .exam-public-start-long {
+    display: none;
+  }
+
+  [data-ui="exam"] .exam-public-header .exam-public-start-short {
+    display: inline;
+  }
+
+  [data-ui="exam"] .exam-public-header .exam-public-account-label {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------- subject hub --- */
+
+[data-ui="exam"] .cm-m-eyebrow.eyebrow-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-ui="exam"] .cm-m-eyebrow.eyebrow-bar svg {
+  width: 1rem;
+  height: 0.9rem;
+  flex: none;
+}
+
+[data-ui="exam"] .exam-subject-hub .exam-hub-figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+
+[data-ui="exam"] .exam-subject-hub .exam-hub-figures > div {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-ui="exam"] .exam-subject-hub .exam-hub-figures > div + div {
+  border-left: 1px solid hsl(var(--border));
+}
+
+[data-ui="exam"] .exam-subject-hub .exam-hub-figures > div > div {
+  gap: 0.65rem;
+  padding: 1rem 1.25rem;
+}
+
+[data-ui="exam"] .exam-subject-hub .exam-hub-figures svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  [data-ui="exam"] .exam-subject-hub .cm-m-band {
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.25rem;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 2px;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-mark svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-copy {
+    flex: 1 1 calc(100% - 3.6rem);
+    min-width: 0;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-title-row {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .cm-m-title {
+    font-size: clamp(1.75rem, 7vw, 2rem);
+    line-height: 1.08;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-actions {
+    width: 100%;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-actions > a {
+    flex: 1 1 0;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-figures > div > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.85rem 0.7rem;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-value {
+    font-size: 1.15rem;
+  }
+
+  [data-ui="exam"] .exam-subject-hub .exam-hub-label {
+    margin-top: 0;
+    font-size: 0.62rem;
+    line-height: 1.25;
   }
 }

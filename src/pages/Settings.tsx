@@ -125,9 +125,9 @@ function BillingCard() {
   } else if (hasPaid && plan) {
     summary = `Renews${onDate || " automatically"} at ${totalOf(plan)} ${term}. Cancel any time before then.`;
   } else if (lapsed || hasEnded) {
-    summary = `Your subscription ended${renews ? ` on ${renews}` : ""} — you're back on the free preview. Subscribe again to get full access back.`;
+    summary = `Your subscription ended${renews ? ` on ${renews}` : ""} — you're back on the free plan. Subscribe again to get full access back.`;
   } else {
-    summary = `You're on the free preview. The ${TRIAL_DAYS}-day trial unlocks every subject and level.`;
+    summary = `You're on the free plan. The ${TRIAL_DAYS}-day trial unlocks every subject and level.`;
   }
 
   return (

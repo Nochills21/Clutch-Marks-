@@ -9,8 +9,8 @@ import { Lock, Sparkles } from "lucide-react";
 export function PreviewBanner() {
   const { isPreview, loading } = usePlanAccess();
   // A teacher is on the free tier and is not on the free preview: their subject
-  // is fully open. Promoting "one note per subject" over that is simply wrong,
-  // and TeacherScopeNotice already says what the account covers.
+  // is fully open. Promoting the free plan over that is simply wrong, and
+  // TeacherScopeNotice already says what the account covers.
   const teacher = useTeacherScope();
   if (loading || !isPreview || teacher.isTeacher) return null;
 
@@ -23,7 +23,7 @@ export function PreviewBanner() {
           </div>
           <p className="text-sm text-gold-soft">
             <Sparkles className="h-3.5 w-3.5 mr-1.5" />
-            Free plan: one note in every subject and level, previews of the rest. Unlock everything with a paid plan.
+            Free plan: past papers. Notes, lessons, quizzes and flashcards need a paid plan.
           </p>
         </div>
       </div>
