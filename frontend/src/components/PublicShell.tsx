@@ -18,22 +18,24 @@ export function PublicShell() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header data-exam-chrome className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
-        <div className="container flex h-16 items-center justify-between gap-3 px-4">
-          <Link to="/" className="min-w-0">
+      <header data-exam-chrome className="exam-public-header sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
+        <div className="exam-public-header-inner container flex h-16 items-center justify-between gap-3 px-4">
+          <Link to="/" className="exam-public-brand min-w-0 shrink-0">
             <BrandLockup size={36} subtitle="Study platform" />
           </Link>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="exam-public-actions flex items-center gap-1.5 shrink-0">
             <ThemeToggle />
             {loading ? null : user ? (
               <>
                 <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-                  <Link to="/dashboard" className="gap-1.5">
-                    <LayoutDashboard className="h-3.5 w-3.5" /> Dashboard
+                  <Link to="/dashboard" className="gap-1.5" aria-label="Dashboard">
+                    <LayoutDashboard className="h-3.5 w-3.5" />
+                    <span className="exam-public-account-label">Dashboard</span>
                   </Link>
                 </Button>
-                <Button variant="ghost" size="sm" onClick={signOut} className="gap-1.5 text-muted-foreground hover:text-foreground">
-                  <LogOut className="h-3.5 w-3.5" /> Sign out
+                <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sign out" className="gap-1.5 text-muted-foreground hover:text-foreground">
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span className="exam-public-account-label">Sign out</span>
                 </Button>
               </>
             ) : (
@@ -45,8 +47,10 @@ export function PublicShell() {
                   <Link to="/auth">Log in</Link>
                 </Button>
                 <Button asChild size="sm" className="sheen gap-1.5">
-                  <Link to="/auth">
-                    Start revising <ArrowRight className="h-3.5 w-3.5" />
+                  <Link to="/auth" className="exam-public-start">
+                    <span className="exam-public-start-long">Start revising</span>
+                    <span className="exam-public-start-short">Start</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </Button>
               </>

@@ -1,27 +1,19 @@
-// What a free account may open, lessons edition.
+// Lessons are paid content.
 //
-// Same rule as notes (`noteAccess.ts`), applied to the other half of a subject
-// level: **one lesson per subject-level** is readable, every other lesson stays
-// in the list with a lock on it. The hub used to slice the lesson list to the
-// free preview and collapse the remainder into a "+ 17 more lessons" card, so a
-// student could not see what the plan actually contained — the notes were
-// advertised row by row while the lessons were only a number.
+// A free reader sees the course list, with a lock on every lesson, but no body.
+// The only free study resource is the past-paper archive. The list stays full
+// because the locked rows are what show a student the plan's contents; folding
+// them into a "+ 17 more lessons" card hid the product.
 //
-// The free lesson is the **first lesson of the first topic**, because a lesson
-// list is a course: the honest sample is where the course starts. Ordering by
-// the lesson's own `sort_order` alone is not enough — every lesson in the estate
-// carries `sort_order = 1` (it orders lessons *within* a topic), so that alone
-// left the pick to an id tie-break and handed out an arbitrary lesson halfway
-// down the page. The topic's `sort_order` is what puts a level's first topic
-// first, so it has to be part of the comparison; pass `topicRank` when you have
-// it. Resolve the pick here so every surface that lists lessons (the subject hub
-// and the `/lessons` index) hands out the same one — which is why the ranking
-// lives here too, rather than being re-derived per page.
+// Paid accounts, admins and a teacher covering the level get every lesson. The
+// ranking helpers remain here because the hub and the `/lessons` index order
+// courses the same way.
 //
-// This is a sales gate, not a security boundary, exactly like the note rule.
+// This is a sales gate in the interface; `lesson_bodies()` in SQL enforces the
+// same rule on the body.
 
 /** Lessons a free account may open in each subject-level. */
-export const FREE_LESSON_PREVIEW_LIMIT = 1;
+export const FREE_LESSON_PREVIEW_LIMIT = 0;
 
 export interface LessonRef {
   id: string;
@@ -80,19 +72,17 @@ export function courseOrder<T extends LessonRef>(lessons: T[], topicRank?: Map<s
 
 /**
  * The lesson ids a reader may open, given every lesson in one subject-level.
- * A paid account (and an admin, which `hasPaid` also reports) gets them all.
+ * Paid accounts get them all; a free reader gets none.
  */
 export function openableLessonIds<T extends LessonRef>(
   levelLessons: T[],
   hasPaid: boolean,
   topicRank?: Map<string, number>,
 ): Set<string> {
-  if (hasPaid) return new Set(levelLessons.map((lesson) => lesson.id));
-  return new Set(
-    courseOrder(levelLessons, topicRank)
-      .slice(0, FREE_LESSON_PREVIEW_LIMIT)
-      .map((lesson) => lesson.id),
-  );
+  if (!hasPaid) return new Set();
+  // Keep the course-order helper exercised by callers that still need it; the
+  // result is every lesson because the reader has full access.
+  return new Set(courseOrder(levelLessons, topicRank).map((lesson) => lesson.id));
 }
 
 /**

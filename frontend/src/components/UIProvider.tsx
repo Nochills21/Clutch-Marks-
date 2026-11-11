@@ -39,11 +39,14 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [version, setVersionState] = useState<UIVersion>(() => readStoredUI());
 
   // The boot script normally did this already; this keeps the provider honest
-  // when it is mounted outside that page (tests, the desktop shell) and writes
-  // the initial choice through on first mount.
+  // when it is mounted outside that page (tests, the desktop shell).
+  //
+  // Deliberately no write on mount: `?ui=classic` is a per-load escape hatch,
+  // and persisting the value the provider just read from the query would turn
+  // that link into a permanent preference change. Only an explicit choice in
+  // Appearance writes.
   useEffect(() => {
     applyUI(version);
-    writeStoredUI(version);
   }, [version]);
 
   const setVersion = useCallback((next: UIVersion) => {

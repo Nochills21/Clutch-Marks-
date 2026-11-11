@@ -59,9 +59,10 @@ export function PreviewLimit({
           + {hiddenCount} more {what} included in the full plan
         </h3>
         <p className="text-sm text-muted-foreground max-w-md mb-5">
-          You're seeing a preview. The full plan unlocks everything — every note,
-          quiz, past paper and practice set — from {cheapest?.label ?? "the paid plan"}/month on the{" "}
-          {cheapest?.plan.name.toLowerCase() ?? "annual"} plan.
+          The full plan unlocks every note, lesson, quiz and flashcard set — from{" "}
+          {cheapest?.label ?? "the paid plan"}/month on the{" "}
+          {cheapest?.plan.name.toLowerCase() ?? "annual"} plan. Past papers are
+          free.
         </p>
         <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
           <Link to="/pricing"><Sparkles className="h-4 w-4" /> View plans</Link>

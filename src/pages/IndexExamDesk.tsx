@@ -64,7 +64,7 @@ const TOOLS = [
     index: "01",
     icon: BookOpen,
     title: "Read the topic",
-    body: "Syllabus-matched notes that stop where the specification stops. One note per subject and level is free.",
+    body: "Syllabus-matched notes that stop where the specification stops. Part of the full plan.",
     link: "Open the notes library",
     to: "/notes",
     wide: true,
@@ -205,8 +205,8 @@ export default function IndexExamDesk() {
               </Button>
             </div>
             <p className="exam-fineprint">
-              <span>Free preview</span> One note in every subject and level. No
-              card required.
+              <span>Past papers free</span> Notes, lessons and quizzes are part of
+              the full plan. No card required to browse.
             </p>
           </div>
           <MarkSchemeQuestion />

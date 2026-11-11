@@ -41,7 +41,7 @@ export interface NoteRow {
   subject_id: string;
   subject_level_id: string;
   level: string;
-  /** Only used to pick each level's one free note; see `lib/noteAccess`. */
+  /** Used to order notes; see `lib/noteAccess`. */
   created_at?: string | null;
 }
 
@@ -330,8 +330,8 @@ export default function Notes() {
     [visible, paperScope, paper],
   );
 
-  // One note per subject-level is free. Computed from the whole library, not the
-  // filtered view, so searching cannot change which note is the free one.
+  // Notes are paid content. Computed from the whole library, not the filtered
+  // view, so the lock set cannot change with a search.
   const { hasPaid } = usePlanAccess();
   // A teacher reads all of one subject and none of the rest, so the grant is
   // handed to the same per-level picker a free account uses.
@@ -341,8 +341,8 @@ export default function Notes() {
     [teacher.scope],
   );
   const openableNotes = useMemo(
-    () => openableIdsAcrossLevels(notes, hasPaid, teacherLevels),
-    [notes, hasPaid, teacherLevels],
+    () => openableIdsAcrossLevels(notes, hasPaid || isAdminRole, teacherLevels),
+    [notes, hasPaid, isAdminRole, teacherLevels],
   );
 
   const completedCount = paperFiltered.filter((n) => done[n.id]).length;
@@ -580,9 +580,8 @@ export default function Notes() {
                             ))}
                           </span>
                         )}
-                        {/* Locked entries stay listed: a free account gets one note
-                            per subject and level, and the rows it cannot open are
-                            what the plan is selling. */}
+                        {/* Locked entries stay listed: the rows a free account
+                            cannot open are what the plan is selling. */}
                         {locked && (
                           <Badge variant="outline" className="gap-1 border-dashed text-[11px] md:text-[10px] text-muted-foreground">
                             <Lock className="h-3 w-3" /> Full plan
@@ -603,7 +602,7 @@ export default function Notes() {
                       )}
                       {locked ? (
                         <Button size="sm" variant="outline" className="gap-1" asChild>
-                          <Link to="/pricing" title="One note in this subject and level is free — unlock the rest">
+                          <Link to="/pricing" title="Notes are part of the full plan — unlock the library">
                             <Lock className="h-3.5 w-3.5" /> Unlock
                           </Link>
                         </Button>
