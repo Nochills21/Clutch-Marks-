@@ -60,9 +60,28 @@ export type SubscriptionState = {
 const isActive = (status: string) => (ACTIVE_SUB_STATUSES as readonly string[]).includes(status);
 const isEnded = (status: string) => (ENDED_SUB_STATUSES as readonly string[]).includes(status);
 
+/**
+ * The same three days `has_active_plan()` allows (migration `20261107110000`).
+ *
+ * This module used to require `ends_at > now`, while the database allowed a
+ * three-day overrun — so a student whose renewal failed was entitled to every
+ * paid surface and was shown the upgrade wall at the same time. A late webhook
+ * produced the same split. The window is one constant here and one interval
+ * literal in SQL; both are searched for by `3 days`.
+ */
+export const GRACE_DAYS = 3;
+const GRACE_MS = GRACE_DAYS * 24 * 60 * 60 * 1000;
+
 /** `ends_at` is optional in Stripe's model; no date means "runs until told otherwise". */
 const unexpired = (row: SubscriptionRow, now: number) =>
-  !row.ends_at || Date.parse(row.ends_at) > now;
+  !row.ends_at || Date.parse(row.ends_at) > now - GRACE_MS;
+
+/**
+ * Rows that grant access: a live plan, or a failed renewal Stripe is still
+ * retrying (`past_due`), both inside the same grace window as the database.
+ */
+const grantsAccess = (row: SubscriptionRow, now: number) =>
+  (isActive(row.status) || row.status === "past_due") && unexpired(row, now);
 
 /**
  * Derive everything the billing UI reads. `rows` must be newest first, as
@@ -72,7 +91,7 @@ export function deriveSubscriptionState(
   rows: SubscriptionRow[],
   now: number = Date.now(),
 ): SubscriptionState {
-  const live = rows.find((row) => isActive(row.status) && unexpired(row, now)) ?? null;
+  const live = rows.find((row) => grantsAccess(row, now)) ?? null;
   const row = live ?? rows[0] ?? null;
 
   // A row that once had access and no longer does — including one still marked

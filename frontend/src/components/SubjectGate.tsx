@@ -11,12 +11,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/useToast";
 import { useAuth } from "@/lib/auth";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { useSubjectLevelOptions } from "@/hooks/useSubjectLevelOptions";
+import { SubjectLevelChooser } from "@/components/SubjectLevelChooser";
 import { BookOpen, Loader2, LogIn, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
@@ -29,6 +28,16 @@ export function SubjectGate() {
   const [saving, setSaving] = useState(false);
 
   const { data: options = [], isLoading } = useSubjectLevelOptions();
+
+  const selectAll = () => setPicked(new Set(options.map((o) => o.id)));
+
+  const toggle = (id: string) =>
+    setPicked((p) => {
+      const next = new Set(p);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   // Nothing to pick when the subject list is still loading — render the same
   // screen; the caller already waits on its own loading state before showing us.
@@ -54,23 +63,17 @@ export function SubjectGate() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="w-full max-h-[320px] overflow-y-auto space-y-2 pr-1">
-            {options.map((o) => (
-              <label key={o.id} className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-accent/50 text-left">
-                <Checkbox
-                  checked={picked.has(o.id)}
-                  onCheckedChange={() => setPicked(p => { const next = new Set(p); if (next.has(o.id)) next.delete(o.id); else next.add(o.id); return next; })}
-                  id={`anon-gate-${o.id}`}
-                />
-                <Label htmlFor={`anon-gate-${o.id}`} className="text-sm font-normal cursor-pointer flex-1">{o.label}</Label>
-              </label>
-            ))}
-          </div>
+          <SubjectLevelChooser
+            options={options}
+            selected={picked}
+            onToggle={toggle}
+            className="max-h-[320px] overflow-y-auto pr-1"
+          />
           <div className="flex flex-col sm:flex-row gap-2">
             <Button asChild className="gap-2">
               <Link to="/auth"><LogIn className="h-4 w-4" /> Sign in to personalise</Link>
             </Button>
-            <Button onClick={() => setPicked(new Set(options.map((o) => o.id)))} className="gap-2">
+            <Button onClick={selectAll} className="gap-2">
               Pick for now<ArrowRight className="h-4 w-4" />
             </Button>
           </div>
@@ -81,16 +84,6 @@ export function SubjectGate() {
 
   // Picking a subset here hides every other subject everywhere, which is easy
   // to do by accident on first run. Offer the escape hatch up front.
-  const selectAll = () => setPicked(new Set(options.map((o) => o.id)));
-
-  const toggle = (id: string) =>
-    setPicked(p => {
-      const next = new Set(p);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
   const confirm = async () => {
     if (picked.size === 0) return;
     setSaving(true);
@@ -122,18 +115,12 @@ export function SubjectGate() {
                 Select all subjects
               </Button>
             </div>
-            <div className="w-full max-h-[320px] overflow-y-auto space-y-2 mb-6 pr-1">
-              {options.map(o => (
-                <label key={o.id} className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-accent/50 text-left">
-                  <Checkbox
-                    checked={picked.has(o.id)}
-                    onCheckedChange={() => toggle(o.id)}
-                    id={`gate-${o.id}`}
-                  />
-                  <Label htmlFor={`gate-${o.id}`} className="text-sm font-normal cursor-pointer flex-1">{o.label}</Label>
-                </label>
-              ))}
-            </div>
+            <SubjectLevelChooser
+              options={options}
+              selected={picked}
+              onToggle={toggle}
+              className="mb-6 max-h-[320px] w-full overflow-y-auto pr-1"
+            />
             <Button onClick={confirm} disabled={saving || picked.size === 0} size="lg" className="gap-2 w-full sm:w-auto">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <BookOpen className="h-4 w-4" />}
               {picked.size === 0 ? "Select at least one subject" : `Start with ${picked.size} subject${picked.size > 1 ? "s" : ""}`}

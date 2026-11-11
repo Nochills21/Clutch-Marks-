@@ -15,7 +15,7 @@ Each subject has one hub page per level it is taught at, and each hub lists its 
 - [IGCSE Computer Science](/study/computer-science/ol), [AS Computer Science](/study/computer-science/as), [A2 Computer Science](/study/computer-science/a2)
 - [IGCSE English First Language](/study/english-first-language-cambridge/igcse), [IGCSE English as a Second Language](/study/english-as-a-second-language-oxford/igcse)
 - OxfordAQA International GCSE: [Biology 9201](/study/biology-oxfordaqa/igcse), [Chemistry 9202](/study/chemistry-oxfordaqa/igcse), [Physics 9203](/study/physics-oxfordaqa/igcse), [Maths 9260](/study/mathematics-oxfordaqa/igcse), [Computer Science 9210](/study/computer-science-oxfordaqa/igcse)
-- OxfordAQA International A-Level: [AS Maths 9660](/study/mathematics-ial/as), [A2 Maths 9660](/study/mathematics-ial/a2), [AS Physics 9630](/study/physics-ial/as), [A2 Physics 9630](/study/physics-ial/a2), [AS Biology 9620](/study/biology-ial/as), [A2 Biology 9620](/study/biology-ial/a2)
+- OxfordAQA International A-Level: [AS Maths 9660](/study/mathematics-ial/as), [A2 Maths 9660](/study/mathematics-ial/a2), [AS Physics 9630](/study/physics-ial/as), [A2 Physics 9630](/study/physics-ial/a2), [AS Biology 9610](/study/biology-ial/as), [A2 Biology 9610](/study/biology-ial/a2), [AS Chemistry 9620](/study/chemistry-ial/as), [A2 Chemistry 9620](/study/chemistry-ial/a2)
 
 ## Pages
 

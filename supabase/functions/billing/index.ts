@@ -311,6 +311,10 @@ Deno.serve(async (req) => {
       // ("always"), so a card is on file when the trial converts — otherwise the
       // conversion would fail for everyone who did not add one.
       "subscription_data[trial_period_days]": String(TRIAL_DAYS),
+      // Promotion codes are entered on Stripe's page and validated there; the
+      // browser never sends a discount amount, and a code whose window has
+      // closed is refused by Stripe even if the marketing copy is stale.
+      allow_promotion_codes: "true",
       "subscription_data[metadata][user_id]": user.id,
       "subscription_data[metadata][plan_id]": plan.id,
       "metadata[user_id]": user.id,

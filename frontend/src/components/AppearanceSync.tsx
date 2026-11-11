@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/lib/auth";
 import { useSkin } from "@/components/SkinProvider";
-import { isThemePreference, type ThemePreference } from "@/lib/appearance";
+import { coerceThemePreference, isThemePreference, type ThemePreference } from "@/lib/appearance";
 import { isSkin, type Skin } from "@/lib/skin";
 import { isAccentId, type AccentId } from "@/lib/accent";
 import { useAccent } from "@/components/AccentProvider";
@@ -59,7 +59,13 @@ export function AppearanceSync() {
         return;
       }
 
-      if (data && isThemePreference(data.theme)) setTheme(data.theme);
+      if (data) {
+        // Coerced, not merely validated: a profile stored while the app offered
+        // a mode that has since been removed comes back as the nearest mode it
+        // still renders, and the write effect below settles the row.
+        const saved = coerceThemePreference(data.theme);
+        if (saved) setTheme(saved);
+      }
       if (data && isSkin(data.skin)) setSkin(data.skin);
       if (data && isAccentId(data.accent)) setAccent(data.accent);
       // Unblocks the write effect below, even when nothing was applied: the

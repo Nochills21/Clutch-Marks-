@@ -20,11 +20,15 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/useToast";
+import { isDesktopShell } from "@/lib/desktopShell";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SEOHead } from "@/components/SEOHead";
 import { postLoginPath } from "@/lib/returnTo";
 import { captureAttribution, getAttribution, trackSignup } from "@/lib/analytics";
 import { PASSWORD_RULES_TEXT, validatePassword, isBreachedPassword } from "@/lib/passwordPolicy";
+// One submit at a time, and never a silent one: the 1-second timestamp throttle
+// this replaced discarded a retry without a request or a message.
+import { createLoginAttemptGate } from "@/lib/loginAttempt";
 // Usernames are login handles, so their shape is shared with account settings
 // and the database: one definition in @/lib/username, not three copies.
 import { USERNAME_MAX, USERNAME_RE, USERNAME_RULES, normalizeUsername } from "@/lib/username";
@@ -57,7 +61,9 @@ function GoogleMark() {
 
 export default function Auth() {
   const [loading, setLoading] = useState(false);
-  const lastAttemptRef = useRef(0);
+  // Held across renders: a submit is ignored only while another is still
+  // unanswered, so a retry after an error is never swallowed.
+  const attempt = useRef(createLoginAttemptGate()).current;
   const { toast } = useToast();
   const navigate = useNavigate();
   // Set by AppLayout when it bounces a signed-out visitor here; sanitised on
@@ -122,7 +128,7 @@ export default function Auth() {
   // Mounted once per provider state: initialize() is global to GIS, so re-running it on
   // every render would re-render the button while the student is using it.
   useEffect(() => {
-    if (nativeApp) return;
+    if (nativeApp || isDesktopShell()) return;
     const element = googleSlotRef.current;
     if (!providers.google || !element) return;
     let cancelled = false;
@@ -217,11 +223,7 @@ export default function Auth() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loading) return;
-    // Light client-side throttle to discourage rapid-fire attempts
-    const now = Date.now();
-    if (now - lastAttemptRef.current < 1000) return;
-    lastAttemptRef.current = now;
+    if (loading || !attempt.enter()) return;
 
     setLoading(true);
     try {
@@ -269,6 +271,10 @@ export default function Auth() {
       }
     } catch {
       toast({ title: "Login failed", description: GENERIC_LOGIN_ERROR, variant: "destructive" });
+    } finally {
+      // Released on every path — including the MFA hand-off above, which returns
+      // from inside the try.
+      attempt.exit();
     }
     setLoading(false);
   };
@@ -402,13 +408,13 @@ export default function Auth() {
   const inputClasses = "h-11 bg-secondary/50 border-input focus:border-primary/50 focus:ring-primary/20";
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4 overflow-hidden geo-pattern">
+    <div className="exam-auth relative flex min-h-screen items-center justify-center overflow-hidden px-4 geo-pattern">
       <SEOHead path="/auth" />
       {/* Ambient neon glows */}
       <div className="absolute inset-0 -z-10 bg-background">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[800px] h-[800px] rounded-full bg-primary/[0.08] blur-[120px]" />
-        <div className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(var(--neon-purple))]/[0.06] blur-[100px]" />
-        <div className="absolute top-1/2 left-0 -translate-x-1/3 w-[400px] h-[400px] rounded-full bg-[hsl(var(--neon-cyan))]/[0.04] blur-[80px]" />
+        <div data-exam-orb className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[800px] h-[800px] rounded-full bg-primary/[0.08] blur-[120px]" />
+        <div data-exam-orb className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(var(--neon-purple))]/[0.06] blur-[100px]" />
+        <div data-exam-orb className="absolute top-1/2 left-0 -translate-x-1/3 w-[400px] h-[400px] rounded-full bg-[hsl(var(--neon-cyan))]/[0.04] blur-[80px]" />
       </div>
 
       <div className="absolute top-0 left-0 right-0 flex items-center justify-between p-4 lg:p-6">
@@ -425,7 +431,7 @@ export default function Auth() {
           <p className="mt-2 text-muted-foreground">Sign in to continue your studies</p>
         </div>
 
-        <Card className="neon-border bg-card/80 backdrop-blur-xl shadow-2xl">
+        <Card className="exam-cover neon-border bg-card/80 backdrop-blur-xl shadow-2xl">
           {awaitingConfirmation ? (
             <CardContent className="space-y-5 p-7 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
@@ -464,7 +470,7 @@ export default function Auth() {
               {/* One button for both tabs: Google is a sign-in *and* a sign-up,
                   and asking the student which they meant first is a needless
                   decision. Rendered only when the provider is configured. */}
-              {providers.google && (
+              {providers.google && !isDesktopShell() && (
                 <div className="space-y-4 pt-4">
                   {nativeApp && (
                     <Button

@@ -5,6 +5,7 @@ import {
   THEMES,
   THEME_INFO,
   THEME_STORAGE_KEY,
+  coerceThemePreference,
   isThemePreference,
 } from "./appearance";
 
@@ -16,12 +17,8 @@ describe("appearance preference", () => {
     expect(THEME_STORAGE_KEY).toBe("theme");
   });
 
-  // Vibrant is a shipped mode (lib/themeMode.ts, ThemeToggle, `.vibrant` in
-  // index.css). It was missing from this list, and because isThemePreference
-  // gates what is written to the profile, a Vibrant pick was silently dropped
-  // and never followed the student to another device.
   it("offers every mode the app can actually render", () => {
-    expect([...THEMES]).toEqual(["system", "light", "dark", "vibrant"]);
+    expect([...THEMES]).toEqual(["system", "light", "dark"]);
     // MODES is the panel's three concrete choices; THEMES is the stored
     // vocabulary, which also carries `system` (a real choice an older build
     // could store, and which the boot script still honours). The invariant is
@@ -45,10 +42,19 @@ describe("appearance preference", () => {
     expect(isThemePreference("system")).toBe(true);
     expect(isThemePreference("light")).toBe(true);
     expect(isThemePreference("dark")).toBe(true);
-    expect(isThemePreference("vibrant")).toBe(true);
     expect(isThemePreference("DARK")).toBe(false);
     expect(isThemePreference("")).toBe(false);
     expect(isThemePreference(null)).toBe(false);
     expect(isThemePreference(undefined)).toBe(false);
+  });
+
+  it("brings a profile saved with the removed vibrant mode back as dark", () => {
+    // The value is still allowed by the database CHECK, so old rows exist; they
+    // must land on a mode the app renders, and the sync then rewrites the row.
+    expect(coerceThemePreference("vibrant")).toBe("dark");
+    expect(coerceThemePreference("light")).toBe("light");
+    expect(coerceThemePreference("system")).toBe("system");
+    expect(coerceThemePreference("sepia")).toBeNull();
+    expect(coerceThemePreference(null)).toBeNull();
   });
 });

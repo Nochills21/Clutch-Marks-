@@ -49,7 +49,7 @@ export interface NoteRow {
 export const LIBRARY_TYPES = ["notes", "summary"] as const;
 
 // A ceiling so the library cannot silently grow into an unbounded query.
-const LIBRARY_LIMIT = 500;
+const LIBRARY_LIMIT = 1000;
 
 /**
  * The library's shelf. Scoped server-side to the student's picked levels, and

@@ -11,6 +11,13 @@ import "./index.css";
 // Tailwind's layers, so source order is what lets a chosen accent outrank the
 // base mode and skin palettes. accent.test.ts pins this order.
 import "./accents.css";
+// Desktop chrome tokens. Imported last so the shell can read the accent values
+// the palettes above just set; its layout rules key off html[data-shell].
+import "./desktop.css";
+// Exam Desk is the last appearance layer: it re-points the base, skin and accent
+// tokens at the paper palette, then sharpens the shared primitives. It must come
+// after accents.css or a chosen accent's gold would repaint the action colour.
+import "./exam.css";
 
 /**
  * Shown instead of the app when required build variables are missing. Without

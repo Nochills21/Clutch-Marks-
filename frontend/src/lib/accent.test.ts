@@ -32,8 +32,8 @@ function memoryStorage(seed: Record<string, string> = {}): AccentStorage & {
 }
 
 describe("accent ids", () => {
-  it("offers gold, crimson, emerald and royal, in that order", () => {
-    expect([...ACCENT_IDS]).toEqual(["gold", "crimson", "emerald", "royal"]);
+  it("offers gold, crimson, emerald, royal and iris, in that order", () => {
+    expect([...ACCENT_IDS]).toEqual(["gold", "crimson", "emerald", "royal", "iris"]);
   });
 
   it("keeps gold as the default", () => {
@@ -49,7 +49,7 @@ describe("accent ids", () => {
     }
   });
 
-  it("accepts the four accents and rejects junk, case variants and retired values", () => {
+  it("accepts every accent and rejects junk, case variants and retired values", () => {
     for (const id of ACCENT_IDS) expect(isAccentId(id)).toBe(true);
     for (const junk of ["vibrant", "", "Gold", "GOLD", "red", "gold ", " ultraviolet", null, undefined, 42]) {
       expect(isAccentId(junk)).toBe(false);

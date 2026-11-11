@@ -331,7 +331,7 @@ export const ROUTE_META: RouteMeta[] = [
     // by subject, level, board, session and topic and sends the reader to the
     // board for the file itself.
     description:
-      "Free past papers and mark schemes by subject, level, board, session and topic — each linked to the exam board's own page, with AI marking of your written script.",
+      "Free past papers and mark schemes by subject, level, board, session and topic — every paper has its own page linking to the exam board's official copy, with AI marking of your written script.",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",

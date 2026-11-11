@@ -1,4 +1,4 @@
-// Appearance: three independent choices — mode, accent and design.
+// Appearance: the two choices that live only here — accent and design.
 //
 // The preview cards are not swatches. Each renders the same miniature screen
 // inside a container that carries its own `data-skin`, `data-accent` and
@@ -7,18 +7,21 @@
 // square means — and the preview cannot drift from the real thing, because it
 // *is* the real thing.
 //
-// Mode stays next-themes' job; accent is `html[data-accent]` (src/accents.css);
-// design is `html[data-skin]` (SkinProvider). Keeping them separate is what
-// stops the cross-product of every mode × accent × design having to exist as an
-// enum somewhere.
+// Mode is deliberately not here. Light and dark are one control, the switch in
+// the top bar, which is present on this page too; a second set of buttons drove
+// the same next-themes state from a different place and asked the student to
+// keep two surfaces in agreement. The panel says where the switch is instead.
+// Accent is `html[data-accent]` (src/accents.css); design is `html[data-skin]`
+// (SkinProvider). Keeping the axes separate is what stops the cross-product of
+// every mode × accent × design having to exist as an enum somewhere.
 import { useAccent } from "@/components/AccentProvider";
-import { Check, Moon, Palette, Sparkles, Sun } from "lucide-react";
+import { Check, Palette } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { MODES } from "@/lib/themeMode";
 import { useSkin } from "@/components/SkinProvider";
 import { SKINS, SKIN_INFO, type Skin } from "@/lib/skin";
+import { useUI } from "@/components/UIProvider";
+import { UI_INFO, UI_VERSIONS } from "@/lib/uiVersion";
 import { ACCENTS, type AccentId } from "@/lib/accent";
 import { BrandBars } from "@/components/BrandBars";
 import { cn } from "@/lib/utils";
@@ -104,10 +107,12 @@ function PreviewCard({
 
 export function AppearancePanel() {
   const { skin, setSkin } = useSkin();
-  const { theme, resolvedTheme, setTheme } = useTheme();
+  const { version, setVersion } = useUI();
+  // The mode itself is the header toggle's job; the preview cards only need to
+  // know which canvas to draw on.
+  const { resolvedTheme } = useTheme();
   const { accent, setAccent } = useAccent();
   const dark = resolvedTheme !== "light";
-  const mode = theme ?? resolvedTheme ?? "dark";
 
   const pickAccent = (id: AccentId) => {
     // The provider applies and persists it; this is the one source of truth.
@@ -121,29 +126,41 @@ export function AppearancePanel() {
           <Palette className="h-4 w-4 text-primary" /> Appearance
         </CardTitle>
         <CardDescription>
-          Choose a mode, an accent and a design. Your content, progress and plan are
-          identical — this only changes the look.
+          Choose an interface, an accent and a design. Your content, progress and plan are
+          identical — this only changes the look. Light and dark are in the switch at the top right.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        <p className="text-xs text-muted-foreground">
+          Looking for light or dark? That is the sun/moon switch at the top right, on
+          every page.
+        </p>
         <div>
-          <p className="mb-2 text-sm font-medium">Mode</p>
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Colour mode">
-            {MODES.map(({ id, label }) => {
-              const Icon = id === "light" ? Sun : id === "dark" ? Moon : Sparkles;
+          <p className="mb-2 text-sm font-medium">Interface</p>
+          <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Interface">
+            {UI_VERSIONS.map((id) => {
+              const info = UI_INFO[id];
+              const active = version === id;
               return (
-                <Button
+                <button
                   key={id}
                   type="button"
-                  size="sm"
                   role="radio"
-                  aria-checked={mode === id}
-                  variant={mode === id ? "default" : "outline"}
-                  onClick={() => setTheme(id)}
-                  className="gap-1.5"
+                  aria-checked={active}
+                  onClick={() => setVersion(id)}
+                  className={cn(
+                    "rounded-xl border p-3 text-left transition-colors",
+                    active
+                      ? "border-primary bg-primary/[0.06]"
+                      : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                  )}
                 >
-                  <Icon className="h-4 w-4" /> {label}
-                </Button>
+                  <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    {info.name}
+                    {active && <Check className="h-3.5 w-3.5 text-primary" aria-hidden />}
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed">{info.blurb}</span>
+                </button>
               );
             })}
           </div>
@@ -197,8 +214,9 @@ export function AppearancePanel() {
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          Your mode, accent and design follow your account to every device you sign in on.
-          Every mode works with either design and every accent.
+          Your accent and design follow your account to every device you sign in on.
+          Every design works with every accent, in light and in dark. The interface choice is
+          remembered on this device.
         </p>
       </CardContent>
     </Card>

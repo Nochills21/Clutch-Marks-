@@ -3,9 +3,13 @@
 // the DB. `streak` is now "days studied this week" — it can never reset to zero
 // and miss a day, which is why nothing here is phrased as a loss.
 import { useCallback, useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { DEFAULT_PREFS, type FocusSessionState, type PersonalWins } from "@/lib/gamification";
+import {
+  DEFAULT_PREFS,
+  fetchXpSummary,
+  type FocusSessionState,
+  type PersonalWins,
+} from "@/lib/gamification";
 
 export type XpSummary = {
   xp_all_time: number;
@@ -50,8 +54,10 @@ export function useXP() {
       setLoading(false);
       return;
     }
-    const { data, error } = await supabase.rpc("my_xp_summary");
-    if (!error && data) setSummary(data as unknown as XpSummary);
+    // One request. The wins are part of this payload, so the card never fires a
+    // second RPC of its own.
+    const data = await fetchXpSummary<XpSummary>();
+    if (data) setSummary(data);
     setLoading(false);
   }, [user, role]);
 
