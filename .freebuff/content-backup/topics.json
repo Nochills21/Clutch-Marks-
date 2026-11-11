@@ -70,6 +70,16 @@
   "slug": "generating-and-distributing-electricity-and-household-use"
  },
  {
+  "id": "056944ef-0fb3-44f8-972a-3088acf4fbf7",
+  "name": "3.2.2 Group 2, the alkaline earth metals",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-2-2"
+ },
+ {
   "id": "0745f8f9-88a6-4f86-8476-dcaf63ce9d12",
   "name": "Number — Ratio, Rate and Proportion",
   "description": "Ratio notation, simplifying ratios, sharing in a given ratio, direct and inverse proportion.",
@@ -310,6 +320,16 @@
   "slug": "kinematics"
  },
  {
+  "id": "15a3950a-0a79-4114-b23a-5a6524676030",
+  "name": "3.1.2 Amount of substance",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-2"
+ },
+ {
   "id": "16bdef5e-f234-4bc1-a036-52816e2bfe44",
   "name": "Nuclear Physics",
   "description": "Nuclear Physics - IGCSE Physics",
@@ -440,6 +460,26 @@
   "slug": "circular-measure"
  },
  {
+  "id": "20d64be5-43a9-4dd4-95c3-d57c2fdc4962",
+  "name": "3.2.6 Reactions of ions in aqueous solution",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-2-6"
+ },
+ {
+  "id": "21bd9b21-4e84-4064-b31c-3895ba536f4c",
+  "name": "3.2.5 Transition metals",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-2-5"
+ },
+ {
   "id": "2232b534-eded-4d6f-8ca5-54ad3a4a7ba4",
   "name": "Simulation, Sensors and Real Data",
   "description": "Simulation, Sensors and Real Data — Cambridge International A Level Computer Science (9618)",
@@ -548,6 +588,16 @@
   "updated_at": "2026-11-02 13:42:11.821264+00",
   "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
   "slug": "3-2-8"
+ },
+ {
+  "id": "2c43b670-7330-4aee-a76a-db4ce27e96f2",
+  "name": "3.3.9 Carboxylic acids and derivatives",
+  "description": null,
+  "sort_order": 11,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-9"
  },
  {
   "id": "2c6782fc-8284-439b-add7-aebcf11086dd",
@@ -740,6 +790,16 @@
   "slug": "waves-sound"
  },
  {
+  "id": "3a62c208-ef7d-4900-a8c5-2e9d6b9562f6",
+  "name": "3.3.15 Nuclear magnetic resonance spectroscopy",
+  "description": null,
+  "sort_order": 17,
+  "created_at": "2026-11-11 11:18:21.576638+00",
+  "updated_at": "2026-11-11 11:18:21.576638+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-15"
+ },
+ {
   "id": "3aef5c79-5146-499d-b4ce-b7118005ffe7",
   "name": "Hardware & Architecture",
   "description": "Hardware & Architecture — IGCSE Computer Science",
@@ -758,6 +818,16 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
   "slug": "processor-fundamentals"
+ },
+ {
+  "id": "3c26c6c7-4ee3-47da-be9a-ab9ecffaaec7",
+  "name": "3.1.4 Energetics",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-4"
  },
  {
   "id": "3c30a9a9-bb02-4fdb-9459-efcd2095d370",
@@ -830,6 +900,16 @@
   "slug": "trigonometry"
  },
  {
+  "id": "421d5614-397c-4247-a3a3-6ae3a5b9c1e5",
+  "name": "3.3.8 Aldehydes and ketones",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-8"
+ },
+ {
   "id": "4264b66e-f116-4c8b-919c-0b3958ec41fc",
   "name": "AS Biology (OxfordAQA International A-level): BIOCHEMICAL REACTIONS IN CELLS ARE CONTROLLED BY",
   "description": null,
@@ -860,6 +940,16 @@
   "slug": "word-formation-prefixes-and-suffixes"
  },
  {
+  "id": "4588fb6e-33d4-408d-bc27-1bbafdb1d7a7",
+  "name": "3.1.11 Rate equations",
+  "description": null,
+  "sort_order": 4,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-1-11"
+ },
+ {
   "id": "459d6a6f-4159-4536-b41d-f28aa3979c55",
   "name": "Electricity and magnetism",
   "description": "Electricity is convenient because it is easily transmitted over distances and can be easily transferred in a range of different ways. By controlling the flow of current and understanding the factors that affect this flow it can be used to make a range of applications work. Electricity is also a good context for considering how energy is transferred. Magnetism provides a connection with forces through the study of fields and the way it can produce and be produced by electricity.",
@@ -888,6 +978,16 @@
   "updated_at": "2026-10-30 12:38:15.353967+00",
   "subject_level_id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
   "slug": "structure-bonding-and-the-properties-of-matter"
+ },
+ {
+  "id": "46749045-75dd-4cd3-b520-ca4946138e86",
+  "name": "3.3.5 Alcohols",
+  "description": null,
+  "sort_order": 15,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-3-5"
  },
  {
   "id": "479737f1-8be4-459f-ab6a-dc0fff5f0786",
@@ -928,6 +1028,16 @@
   "updated_at": "2026-10-18 05:27:55.845031+00",
   "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
   "slug": "exponentials-and-logarithms"
+ },
+ {
+  "id": "49d03bf6-8e3a-4ae6-9714-d10a235900a6",
+  "name": "3.3.14 Organic synthesis",
+  "description": null,
+  "sort_order": 16,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-14"
  },
  {
   "id": "4a093751-70de-4b7b-a451-94efe48c280c",
@@ -1080,6 +1190,16 @@
   "slug": "permutations-and-combinations"
  },
  {
+  "id": "5195151c-7e4a-4f63-a513-72bfa9bbc3d5",
+  "name": "3.3.3 Halogenoalkanes",
+  "description": null,
+  "sort_order": 13,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-3-3"
+ },
+ {
   "id": "52889198-3121-4be7-8cd7-e3bd37e97430",
   "name": "Thermodynamics",
   "description": "Thermal Physics — Cambridge International A Level Physics (9702)",
@@ -1128,6 +1248,16 @@
   "updated_at": "2026-11-03 07:45:14.331762+00",
   "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
   "slug": "3-3-6"
+ },
+ {
+  "id": "54319f62-8ebc-4f07-8663-582115f0da10",
+  "name": "3.3.11 Amines",
+  "description": null,
+  "sort_order": 13,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-11"
  },
  {
   "id": "553d3a83-1ae6-4883-9181-842eba00e658",
@@ -1300,6 +1430,16 @@
   "slug": "data-representation"
  },
  {
+  "id": "5dbe4212-79a3-4ed5-90c9-eafd7a93af57",
+  "name": "3.1.6 Kinetics",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-6"
+ },
+ {
   "id": "5ddc6faa-51ff-4097-83ba-8cb135557028",
   "name": "Nuclear physics",
   "description": "The particle model is developed further in this topic. When the nucleus of an unstable atom breaks apart or the nuclei of atoms fuse together, this topic explores what might happen. Energy far greater than any reaction between atoms is released. This provides ways of actually or potentially generating power and explains processes at the centre of stars.",
@@ -1328,6 +1468,16 @@
   "updated_at": "2026-11-03 07:45:14.331762+00",
   "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
   "slug": "3-2-4"
+ },
+ {
+  "id": "5f57c482-4488-4d5f-9b5f-b93dae932dd5",
+  "name": "3.3.7 Optical isomerism",
+  "description": null,
+  "sort_order": 9,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-7"
  },
  {
   "id": "5fa07820-06cf-4f42-85a4-74f5a3da9bde",
@@ -1548,6 +1698,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
   "slug": "organisation-of-the-organism"
+ },
+ {
+  "id": "6e611bd4-8de2-44d2-8990-e193b3a1856d",
+  "name": "3.1.5 Oxidation, reduction and redox equations",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-5"
  },
  {
   "id": "6fad4983-f0cf-47b7-8bb1-f02724d77800",
@@ -1910,6 +2070,16 @@
   "slug": "3-3-5"
  },
  {
+  "id": "8b43e484-881b-4fdd-8135-225e05fb82dd",
+  "name": "3.3.2 Alkanes",
+  "description": null,
+  "sort_order": 12,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-3-2"
+ },
+ {
   "id": "8b9545f6-944a-46c4-948c-245a1b9dbd02",
   "name": "Articles and Determiners",
   "description": "Articles and Determiners — Oxford IGCSE English as a Second Language",
@@ -2080,6 +2250,16 @@
   "slug": "ecology"
  },
  {
+  "id": "94867d6e-8967-4c1f-bc67-df2af140104a",
+  "name": "3.1.3 Bonding",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-3"
+ },
+ {
   "id": "94dafd0c-5508-4cb6-a34b-518ff03e78f4",
   "name": "Writing Tasks and Themes",
   "description": "OxfordAQA International GCSE ESL Paper 1: the four writing tasks, the three themes, register and band criteria.",
@@ -2150,6 +2330,16 @@
   "slug": "3-1-5"
  },
  {
+  "id": "9a062e28-f015-4d78-a768-606eadecd1a3",
+  "name": "3.1.9 Electrode potentials and electrochemical cells",
+  "description": null,
+  "sort_order": 2,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-1-9"
+ },
+ {
   "id": "9a277064-37cf-40c5-a484-34372e2f058b",
   "name": "Probability Distributions",
   "description": "Discrete random variables: expectation, variance, E(aX+b), and combining independent variables.",
@@ -2218,6 +2408,16 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
   "slug": "statistics-probability"
+ },
+ {
+  "id": "9e86f56b-9502-4e96-85ee-7b15c14b9260",
+  "name": "3.3.16 Chromatography",
+  "description": null,
+  "sort_order": 18,
+  "created_at": "2026-11-11 11:18:21.576638+00",
+  "updated_at": "2026-11-11 11:18:21.576638+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-16"
  },
  {
   "id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
@@ -2368,6 +2568,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
   "slug": "atoms-elements-and-compounds"
+ },
+ {
+  "id": "afde4093-e352-425a-ad1a-3cf7ec5ba8b2",
+  "name": "3.2.1 Periodicity",
+  "description": null,
+  "sort_order": 8,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-2-1"
  },
  {
   "id": "b36a5347-8707-490a-bb5b-762573ae9d3a",
@@ -2570,6 +2780,16 @@
   "slug": "3-1-4"
  },
  {
+  "id": "c208c9e9-b6f5-4e94-acfa-ba0a9c810e7d",
+  "name": "3.2.4 Properties of Period 3 elements and their oxides and chlorides",
+  "description": null,
+  "sort_order": 6,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-2-4"
+ },
+ {
   "id": "c2c5db34-d333-4417-851e-4ef3121f0b35",
   "name": "Artificial Intelligence",
   "description": null,
@@ -2618,6 +2838,16 @@
   "updated_at": "2026-11-02 13:42:11.821264+00",
   "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
   "slug": "3-3-1"
+ },
+ {
+  "id": "cbc95030-54bb-4d7a-98ea-7b24e81bd4fd",
+  "name": "3.3.13 Amino acids and proteins",
+  "description": null,
+  "sort_order": 15,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-13"
  },
  {
   "id": "cbe0be6a-c20d-4465-81a0-af1b97ca68f2",
@@ -2810,6 +3040,26 @@
   "slug": "abstract-data-types"
  },
  {
+  "id": "d7b0e6ba-a4f0-4fde-9843-10455aa3386e",
+  "name": "3.2.3 Group 7(17), the halogens",
+  "description": null,
+  "sort_order": 10,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-2-3"
+ },
+ {
+  "id": "d97cbb22-5288-4136-bc74-fe7d57e3a867",
+  "name": "3.1.7 Chemical equilibria, Le Chatelier's principle and Kc",
+  "description": null,
+  "sort_order": 7,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-7"
+ },
+ {
   "id": "d97eed92-d609-4e1a-92c1-ac8c5dbc0e1a",
   "name": "Algebra — Sequences and Functions",
   "description": "Linear sequences, finding nth term, pattern recognition, and simple functions.",
@@ -2818,6 +3068,16 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
   "slug": "algebra-sequences-and-functions"
+ },
+ {
+  "id": "db213292-a961-4107-aad3-41351072f2fd",
+  "name": "3.1.8 Thermodynamics",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-1-8"
  },
  {
   "id": "db96e9c8-0d20-4b97-a63a-df4c1a654b6c",
@@ -2900,6 +3160,26 @@
   "slug": "web-technologies"
  },
  {
+  "id": "e3142e42-dc87-4c0d-b7d0-e695030d6e2b",
+  "name": "3.3.6 Organic analysis",
+  "description": null,
+  "sort_order": 16,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-3-6"
+ },
+ {
+  "id": "e4d88675-d59a-4dd2-acb2-6f303472b868",
+  "name": "3.1.12 Equilibrium constant Kp for homogeneous systems",
+  "description": null,
+  "sort_order": 5,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-1-12"
+ },
+ {
   "id": "e4fb6aec-56fd-4813-bcc7-961915dc73c8",
   "name": "AS Physics (OxfordAQA International A-level): Kinematics",
   "description": null,
@@ -2948,6 +3228,16 @@
   "updated_at": "2026-11-03 07:14:19.312029+00",
   "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
   "slug": "5-1-2"
+ },
+ {
+  "id": "ea0f66d6-6a7b-44e6-b861-c99a50c5f02a",
+  "name": "3.3.10 Aromatic chemistry",
+  "description": null,
+  "sort_order": 12,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-10"
  },
  {
   "id": "ebe3caea-37e6-47ae-ba8e-1a5cb713196b",
@@ -3010,6 +3300,16 @@
   "slug": "binomial-expansion"
  },
  {
+  "id": "ee980a4b-c928-4b37-b2cd-29f855905ce5",
+  "name": "3.3.12 Polymers",
+  "description": null,
+  "sort_order": 14,
+  "created_at": "2026-11-11 11:18:21.233432+00",
+  "updated_at": "2026-11-11 11:18:21.233432+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-3-12"
+ },
+ {
   "id": "ef569055-35ca-414b-b7bc-e7211c868d3d",
   "name": "Superposition",
   "description": "Superposition — Cambridge International AS Level Physics (9702)",
@@ -3028,6 +3328,16 @@
   "updated_at": "2026-11-03 07:45:14.331762+00",
   "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
   "slug": "3-2-8"
+ },
+ {
+  "id": "f040abbc-2f2e-49c9-a3c7-81c068445f6a",
+  "name": "3.3.1 Introduction to organic chemistry",
+  "description": null,
+  "sort_order": 11,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-3-1"
  },
  {
   "id": "f05d792a-2144-4661-94c8-cf6cc380c85f",
@@ -3088,6 +3398,16 @@
   "updated_at": "2026-10-30 19:08:20.174536+00",
   "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
   "slug": "forces-and-their-effects"
+ },
+ {
+  "id": "f2b175d0-d7a3-4d0f-98bb-443d9cef1ef9",
+  "name": "3.1.1 Atomic structure",
+  "description": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 11:18:20.041918+00",
+  "updated_at": "2026-11-11 11:18:20.041918+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-1-1"
  },
  {
   "id": "f349b89f-57b4-461a-b10f-66ca9fbab4ae",
@@ -3158,6 +3478,26 @@
   "updated_at": "2026-11-03 07:14:19.312029+00",
   "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
   "slug": "5-2-2"
+ },
+ {
+  "id": "fc1a97f8-3b2c-4767-aa6c-c2ea1e2f8695",
+  "name": "3.1.10 Acids and bases",
+  "description": null,
+  "sort_order": 3,
+  "created_at": "2026-11-11 11:18:20.792254+00",
+  "updated_at": "2026-11-11 11:18:20.792254+00",
+  "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "slug": "3-1-10"
+ },
+ {
+  "id": "fcd9f318-2b5d-4671-8df2-1f47abda4c78",
+  "name": "3.3.4 Alkenes",
+  "description": null,
+  "sort_order": 14,
+  "created_at": "2026-11-11 11:18:20.428517+00",
+  "updated_at": "2026-11-11 11:18:20.428517+00",
+  "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
+  "slug": "3-3-4"
  },
  {
   "id": "fd93b421-eb46-414b-992a-21ccb119aeae",

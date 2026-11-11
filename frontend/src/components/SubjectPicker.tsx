@@ -4,13 +4,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/useToast";
 import { Settings2, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { useSubjectLevelOptions } from "@/hooks/useSubjectLevelOptions";
+import { SubjectLevelChooser } from "@/components/SubjectLevelChooser";
 
 export function SubjectPicker() {
   const { toast } = useToast();
@@ -49,8 +49,8 @@ export function SubjectPicker() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        {/* `md:h-11` overrides the `sm` size's `md:h-9`: this is the landing page's
-            marketing control and sloplint 39b measured it at 36 px. */}
+        {/* `md:h-11` overrides the `sm` size's `md:h-9`: this is the marketing
+            control and sloplint 39b measured it at 36 px. */}
         <Button variant="outline" size="sm" className="h-11 md:h-11 gap-2" onClick={openDialog}>
           <Settings2 className="h-4 w-4" /> My subjects
         </Button>
@@ -60,7 +60,7 @@ export function SubjectPicker() {
           <DialogTitle>Choose your subjects</DialogTitle>
           <DialogDescription>
             {user
-              ? "Pick the subjects (and levels) you study. Everything else is hidden across Lessons, Practice, Past Papers, Quizzes and Notes. At least one is required — nothing is ever deleted, and you can show all of them again at any time."
+              ? "Pick each subject and the level you study. Cambridge and OxfordAQA stay separate inside the card. Everything else is hidden across Lessons, Practice, Past Papers, Quizzes and Notes. At least one is required — nothing is ever deleted, and you can show all of them again at any time."
               : // Ticks made here cannot be carried through the sign-in redirect,
                 // so the copy must not imply they are kept.
                 "Saving your subjects needs an account. Sign in to choose them — they're then remembered on your profile and can be changed at any time."}
@@ -86,13 +86,12 @@ export function SubjectPicker() {
             Clear
           </Button>
         </div>
-        <div className="max-h-[300px] overflow-y-auto space-y-2 pr-1">
-          {options.map(o => (
-            <label key={o.id} className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-accent/50">
-              <Checkbox checked={draft.includes(o.id)} onCheckedChange={() => toggle(o.id)} />
-              <span className="text-sm">{o.label}</span>
-            </label>
-          ))}
+        <div className="max-h-[360px] overflow-y-auto pr-1">
+          <SubjectLevelChooser
+            options={options}
+            selected={new Set(draft)}
+            onToggle={toggle}
+          />
         </div>
         <DialogFooter className="sm:justify-between">
           <p className="text-xs text-muted-foreground">

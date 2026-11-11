@@ -3,13 +3,16 @@
 // glows, and content grounded in real counts from the platform.
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SEOHead } from "@/components/SEOHead";
 import { BrandLockup } from "@/components/BrandMark";
 import { BrandBars } from "@/components/BrandBars";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { PUBLISHED_SUBJECTS } from "@/lib/subjectCatalogue";
+import { POPULAR_TOPICS } from "@/lib/popularTopics";
 import {
   BookOpen, Brain, Archive, ArrowRight, Check,
   FileText, Settings2, Target, TrendingUp,
@@ -141,8 +144,16 @@ const PILLARS = [
 ];
 
 export default function Index() {
+  // The front door has one design: Studio. The account's Classic design still
+  // applies everywhere inside the product, but a marketing page that changed
+  // typography and layout with a signed-out visitor's saved preference did not
+  // look like one brand. `dark` is repeated on this scope because Studio's dark
+  // palette is selected by the pair, not by inherited `html.class` alone.
+  const { resolvedTheme } = useTheme();
+  const dark = resolvedTheme !== "light";
+
   return (
-    <div className="min-h-screen bg-background">
+    <div data-skin="studio" className={cn("min-h-screen bg-background", dark && "dark")}>
       {/* Title, description and JSON-LD come from ROUTE_META["/"] — the same
           source the prerenderer writes into the static HTML. Duplicating them
           here is how the homepage ended up with one title for crawlers that run
@@ -308,6 +319,47 @@ export default function Index() {
                 </Link>
               </Button>
             </div>
+          </div>
+        </section>
+
+        {/* ---------- popular topics ---------- */}
+        {/* The prerendered homepage carries the same list as plain anchors (see
+            popularTopics.ts), which is how a crawler that runs no JavaScript
+            finds the study pages. This section gives a visitor the same links:
+            main.tsx removes the static copy before the first render, so without
+            it the front door would point at topic pages only through /subjects. */}
+        <section className="border-t border-border/60 bg-card/30">
+          <div className="container px-4 py-24 lg:py-32">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow mb-3">Most studied</p>
+                <h2 className="display-xl text-balance text-3xl lg:text-[3.25rem]">Popular topics</h2>
+              </div>
+              <Link
+                to="/subjects"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Every subject and level <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+              {POPULAR_TOPICS.map((topic) => (
+                <li key={topic.path}>
+                  <Link
+                    to={topic.path}
+                    className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3 transition-colors hover:text-primary"
+                  >
+                    <span className="text-sm font-medium leading-snug text-foreground">
+                      {topic.topicName}
+                    </span>
+                    <span className="shrink-0 text-right text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                      {topic.subjectName} {topic.levelLabel}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

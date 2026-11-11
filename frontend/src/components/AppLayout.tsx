@@ -13,6 +13,7 @@ import { ChangelogDialog } from "@/components/ChangelogDialog";
 import { SubjectFilterNotice } from "@/components/SubjectFilterNotice";
 import { useDeviceType } from "@/hooks/useDevice";
 import { isPublicContentPath } from "@/lib/authBootstrap";
+import { isDesktopShell } from "@/lib/desktopShell";
 
 // Routes that must render without an account live in one list, shared with the
 // rule that decides whether auth boots at all (`authBootstrap.ts`). Their content
@@ -54,6 +55,27 @@ export function AppLayout() {
 
   if (!user && !isPublicContent) return <Navigate to={signInHref} replace />;
 
+  // In the desktop window the chrome lives above the router (DesktopShell), so
+  // this shell keeps only the guards and the page surface. Rendering the
+  // sidebar and top bar here as well would put two navigations on screen.
+  if (isDesktopShell()) {
+    return (
+      <>
+        <ContentProtection />
+        <OfflineSync />
+        <ChangelogDialog />
+        <main className="p-4 sm:p-5 md:p-7 lg:p-9">
+          <div className="mx-auto w-full max-w-[1400px]">
+            <SubjectFilterNotice />
+            <div key={pathname} className="cm-page-in">
+              <Outlet />
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
   return (
     <SidebarProvider defaultOpen={device === "laptop"}>
       <ContentProtection />
@@ -66,7 +88,7 @@ export function AppLayout() {
       <div className="flex min-h-screen w-full bg-background">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-2 sm:gap-3 border-b border-border/60 bg-background/75 backdrop-blur-xl px-3 sm:px-4 lg:px-8">
+          <header data-exam-chrome className="sticky top-0 z-30 flex h-14 items-center gap-2 sm:gap-3 border-b border-border/60 bg-background/75 backdrop-blur-xl px-3 sm:px-4 lg:px-8">
             <SidebarTrigger className="h-11 w-11 md:h-9 md:w-9" />
             <div className="flex-1" />
             {/* One way into any topic from any page. The component owns its own

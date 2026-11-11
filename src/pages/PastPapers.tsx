@@ -5,12 +5,16 @@
 // mirror or distribute board papers — that is a copyright decision, not a
 // paywall — so there is deliberately no view or download button here. What is
 // paid is the AI marker ("Submit for marking"), which is our own work.
+//
+// Nothing here filters by the student's picked subjects. The archive is a
+// catalogue, not a personal dashboard: anonymous, free, student, teacher, parent
+// and admin visitors all see every row. Each card also links to the paper's own
+// permanent page (`/past-papers/:id`) so individual papers can be found and
+// shared without hunting through the filters.
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { useMySubjects } from "@/hooks/useMySubjects";
-import { SubjectGate } from "@/components/SubjectGate";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PaperPractice, type PracticePaper } from "@/components/PaperPractice";
 import { SEOHead } from "@/components/SEOHead";
@@ -32,7 +36,6 @@ import {
   sortSessions,
   SESSION_ORDER,
   filterArchivePapers,
-  filterPapersForSubjects,
 } from "@/lib/pastPaperFiles";
 import { levelLabel } from "@/lib/levels";
 import { filterPapersBySearch } from "@/lib/pastPaperSearch";
@@ -122,7 +125,6 @@ const paperLabel = (n: string | null) => (!n ? "—" : /^(paper|unit)\b/i.test(n
 export default function PastPapers() {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const { pickedIds, loaded: prefsLoaded, isAdmin, needsSubjectPick } = useMySubjects();
   const { data: subjectLevels } = useQuery({
     queryKey: ["archive_subject_levels"],
     queryFn: async () => {
@@ -232,15 +234,6 @@ export default function PastPapers() {
     return m;
   }, [topics]);
 
-  const subjectLevelByCode = useMemo(() => {
-    const m = new Map<string, string>();
-    (subjectLevels ?? []).forEach((row) => {
-      const slug = row.subjects?.slug;
-      if (slug && row.level) m.set(`${slug.toLowerCase()}/${String(row.level).toUpperCase()}`, row.id);
-    });
-    return m;
-  }, [subjectLevels]);
-
   // The topic's own qualification and level, so an OxfordAQA IAL topic can be
   // resolved to the unit paper that examines it — the same mapping the topic
   // page uses (`@/lib/ialPaperUnits`).
@@ -262,17 +255,10 @@ export default function PastPapers() {
     return m;
   }, [topics, subjectLevelMeta]);
 
-  const scopedPapers = useMemo(
-    () => filterPapersForSubjects(papers ?? [], {
-      isAdmin,
-      loaded: prefsLoaded,
-      signedIn: !!user,
-      pickedSubjectLevels: pickedIds,
-      topicSubjectLevels: topicToSl,
-      subjectLevelByCode,
-    }),
-    [papers, isAdmin, prefsLoaded, user, pickedIds, topicToSl, subjectLevelByCode],
-  );
+  // The whole archive, for every visitor. Reading past papers is not a paid
+  // feature and not a subject-picker feature; the filters below are a way to
+  // narrow the catalogue, not a gate on what may be shown.
+  const scopedPapers = useMemo(() => papers ?? [], [papers]);
 
   // Subject names come from the subject_levels query rather than being
   // title-cased from the slug, so "english-first-language-cambridge" reads as the
@@ -350,9 +336,9 @@ export default function PastPapers() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [scopedPapers, topics, subjectLevels, subjectFilter, levelFilter, unitPaperByTopic, levelPaperKeys]);
 
-  // Filter options come from the whole subject-scoped archive, not the free
-  // slice, so a student can see (and reach) every board / paper / session on
-  // offer. Sessions always include the full board calendar, `Specimen` included.
+  // Filter options come from the whole archive, so a student can see (and reach)
+  // every board / paper / session on offer. Sessions always include the full
+  // board calendar, `Specimen` included.
   const boardOptions = useMemo(() => {
     const set = new Set<string>();
     (scopedPapers ?? []).forEach((p) => set.add(archiveBoard(p)));
@@ -456,22 +442,6 @@ export default function PastPapers() {
   const groupedPapers = years
     .map((y) => ({ year: y, papers: filteredPapers.filter((p) => p.year === y) }))
     .filter((g) => g.papers.length > 0);
-
-  if (!isAdmin && !prefsLoaded) {
-    return (
-      <div className="flex justify-center py-24">
-        <div className="h-8 w-8 rounded-full border-primary/30 border animate-spin" />
-      </div>
-    );
-  }
-  if (needsSubjectPick) {
-    return (
-      <div className="space-y-6">
-        <SEOHead path="/past-papers" />
-        <SubjectGate />
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8">
@@ -674,7 +644,13 @@ export default function PastPapers() {
                 <CardHeader className="pb-2">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <CardTitle className="text-base group-hover:text-primary transition-colors">
-                      <Highlight text={p.title} query={search} />
+                      <Link
+                        to={`/past-papers/${p.id}`}
+                        className="hover:underline focus-visible:underline"
+                        title={`Open the page for ${p.title}`}
+                      >
+                        <Highlight text={p.title} query={search} />
+                      </Link>
                     </CardTitle>
                   </div>
                   {/* CardDescription renders a <p>, and the level Badge renders a

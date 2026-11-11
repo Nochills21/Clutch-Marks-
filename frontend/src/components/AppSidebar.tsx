@@ -9,8 +9,6 @@ import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth, enterStudentPreview } from "@/lib/auth";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { SidebarModeSwitch } from "@/components/SidebarModeSwitch";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarFooter, SidebarHeader,
@@ -27,7 +25,9 @@ import { liveSocials } from "@/lib/socials";
 import { APP_VERSION } from "@/lib/changelog";
 
 
-const studentLinkGroups = [
+// Exported for the desktop rail: one source of destinations means the rail, its
+// All-pages panel and this sidebar cannot drift apart.
+export const studentLinkGroups = [
   {
     title: "Get started",
     links: [
@@ -71,7 +71,7 @@ const studentLinkGroups = [
   },
 ];
 
-const adminLinks = [
+export const adminLinks = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   // Build and publish curriculum first, then review the student/account work.
   { title: "Subjects", url: "/admin/subjects", icon: Library },
@@ -143,7 +143,7 @@ const SOCIAL_ICONS = {
   tiktok: Music2,
 } as const;
 
-const parentLinks = [
+export const parentLinks = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Child Progress", url: "/progress", icon: BarChart3 },
   { title: "Settings", url: "/settings", icon: SettingsIcon },
@@ -260,11 +260,7 @@ export function AppSidebar() {
           )
         )}
         <Separator className="bg-sidebar-border/50" />
-        {/* The rail is the one surface on every page, so the explicit
-            light/dark/vibrant choice lives here as well as in the header. */}
-        <SidebarModeSwitch />
-        <div className="flex items-center justify-between gap-2">
-          <ThemeToggle variant="ghost" size="icon" />
+        <div className="flex items-center justify-end gap-2">
           {/* Signed-out visitors reach this shell through the public study
               pages, where an unconditional "Sign Out" offered to sign out of
               nothing and there was no way in. */}

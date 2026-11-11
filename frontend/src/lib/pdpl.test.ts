@@ -18,7 +18,8 @@ import { describe, it, expect } from "vitest";
 const root = process.cwd();
 const read = (rel: string) => readFileSync(path.join(root, rel), "utf8");
 
-const legal = read("src/pages/Legal.tsx");
+const legalPage = read("src/pages/Legal.tsx");
+const legal = read("frontend/src/lib/privacySections.tsx");
 const terms = read("frontend/src/lib/termsSections.tsx");
 const auth = read("src/pages/Auth.tsx");
 const dataRights = read("src/pages/DataRights.tsx");
@@ -66,7 +67,9 @@ describe("the privacy notice says what the PDPL requires it to say", () => {
   });
 
   it("takes its contact address and version from the shared constants, not a literal", () => {
-    expect(legal).toMatch(/from "@\/lib\/legal"/);
+    expect(legal).toMatch(/from "\.\/legal"/);
+    // …and the page still renders the document it sits in.
+    expect(legalPage).toContain("PRIVACY_SECTIONS");
     for (const constant of ["PRIVACY_CONTACT_EMAIL", "PRIVACY_POLICY_VERSION"]) {
       expect(legal, `notice should use ${constant}`).toContain(constant);
     }
@@ -84,8 +87,8 @@ describe("the terms say who runs the service, and where", () => {
     // The terms clauses moved to their own module so the privacy notice cannot
     // be edited by accident; what must hold is that the page still renders them
     // and that the company is still named from the one legal-name constant.
-    expect(legal).toContain("TERMS_SECTIONS");
-    expect(terms).toContain("SITE.legalName");
+    expect(legalPage).toContain("TERMS_SECTIONS");
+    expect(terms).toContain("SITE_LEGAL_NAME");
     expect(terms, "terms should say the service is operated from the United States").toMatch(
       /United States/,
     );

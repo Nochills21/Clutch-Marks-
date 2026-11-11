@@ -41,13 +41,13 @@ describe("terms of service", () => {
   });
 
   it("is the text the terms page actually renders", () => {
-    expect(page).toContain('import { TERMS_SECTIONS } from "@/lib/termsSections";');
+    expect(page).toMatch(/import \{[^}]*TERMS_SECTIONS[^}]*\} from "@\/lib\/termsSections";/);
     expect(page).toContain("const termsSections: Section[] = TERMS_SECTIONS;");
     expect(page).toMatch(/path="\/terms"[\s\S]{0,200}version=\{TERMS_VERSION\}/);
   });
 
   it("names the owner from the one legal-name constant, not a second literal", () => {
-    expect(sections).toContain("SITE.legalName");
+    expect(sections).toContain("SITE_LEGAL_NAME");
     expect(sections).not.toMatch(/Clutch Marks LLC/);
   });
 

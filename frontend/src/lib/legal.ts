@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SUPPORT_EMAIL } from "./support";
 
 /**
  * The privacy/terms documents, reduced to the few values code depends on.
@@ -19,7 +19,7 @@ import { SITE } from "@/lib/site";
  * identity rather than repeated, so the notice, the rights page, the app shell
  * and the emails cannot drift to different inboxes.
  */
-export const PRIVACY_CONTACT_EMAIL = SITE.supportEmail;
+export const PRIVACY_CONTACT_EMAIL = SUPPORT_EMAIL;
 
 /**
  * Document versions, stored verbatim with each acceptance. Date-shaped so the

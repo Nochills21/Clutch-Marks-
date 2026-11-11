@@ -48,6 +48,11 @@ describe("officialPaperPage", () => {
     );
   });
 
+  it("keeps a row's own OxfordAQA series page", () => {
+    const series = "https://www.oxfordaqa.com/resources/may-june-2026-past-papers-mark-schemes-and-examiners-reports-8/";
+    expect(officialPaperPage({ ...oxfordaqa, source_url: series })).toBe(series);
+  });
+
   it("never links a third-party mirror", () => {
     const mirrored = { ...cambridge("history", "OL"), source_url: "https://pmt.physicsandmathstutor.com/download/x.pdf" };
     // No board page for that combination and no official URL to fall back on, so

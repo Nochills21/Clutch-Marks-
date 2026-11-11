@@ -15,7 +15,7 @@ import { describe, expect, it } from "vitest";
 import { TOPIC_MANIFEST } from "./topicManifest.generated";
 import { TOPIC_PAGE_KINDS, topicBodyHtml, topicHead } from "./topicSeo";
 import { LEVEL_MANIFEST, levelBodyHtml, levelPath } from "./levelSeo";
-import { STATIC_BODY_PATHS, staticBodyHtml } from "./staticPageBodies";
+import { COLLECTION_BODY_PATHS, STATIC_BODY_PATHS, staticBodyHtml } from "./staticPageBodies";
 
 const textOf = (html: string) =>
   html
@@ -137,8 +137,8 @@ describe("subject+level hub bodies", () => {
   it("gives every collection page text and a link to every hub", () => {
     // Measured 2026-11-10: the homepage, /lessons, /notes, /quizzes and
     // /past-papers all shipped an empty body despite being indexable.
-    expect(STATIC_BODY_PATHS).toContain("/");
-    const broken = STATIC_BODY_PATHS.flatMap((path) => {
+    expect(COLLECTION_BODY_PATHS).toContain("/");
+    const broken = COLLECTION_BODY_PATHS.flatMap((path) => {
       const html = staticBodyHtml(path);
       const text = textOf(html);
       const links = linksOf(html);
@@ -154,7 +154,7 @@ describe("subject+level hub bodies", () => {
   });
 
   it("returns no body for a path it has no copy for", () => {
-    expect(staticBodyHtml("/terms")).toBe("");
+    expect(staticBodyHtml("/settings")).toBe("");
     expect(staticBodyHtml("/notes/abc")).toBe("");
   });
 

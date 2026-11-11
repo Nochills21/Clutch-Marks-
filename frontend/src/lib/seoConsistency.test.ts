@@ -25,6 +25,8 @@ import { LEVELS, levelLabel } from "./levels";
 import { TOPIC_MANIFEST } from "./topicManifest.generated";
 import { TOPIC_PAGE_KINDS, topicDisplayName, topicHead } from "./topicSeo";
 import { LEVEL_MANIFEST, levelHead, levelPath } from "./levelSeo";
+import { PAST_PAPER_PAGE_MANIFEST } from "./pastPaperPageManifest.generated";
+import { paperHead } from "./paperSeo";
 import { STATIC_HUB_INDEX_ID, SUBJECT_HUB_GROUPS, subjectHubIndexHtml } from "./subjectHubs";
 
 const root = process.cwd();
@@ -53,6 +55,9 @@ const topicPaths = () =>
 
 /** Every subject+level hub page, derived from the same manifest. */
 const levelPaths = () => LEVEL_MANIFEST.map((level) => levelPath(level));
+
+/** Every permanent paper page. */
+const paperPaths = () => PAST_PAPER_PAGE_MANIFEST.map((paper) => paperHead(paper).path);
 
 describe("the SPA shell", () => {
   it("does not claim a canonical for every route it is served for", () => {
@@ -353,7 +358,22 @@ describe("study pages", () => {
     }
   });
 
-  it("lists every study page in the shipped sitemap, and nothing else", () => {
+  it("gives every paper a unique permanent page and a LearningResource head", () => {
+    const paths = paperPaths();
+    expect(new Set(paths).size, "two papers share a page path").toBe(paths.length);
+
+    for (const paper of PAST_PAPER_PAGE_MANIFEST) {
+      const head = paperHead(paper);
+      expect(head.path).toBe(`/past-papers/${paper.id}`);
+      expect(head.title, `${paper.id} title`).toContain(paper.title);
+      expect(head.description.length, `${paper.id} description`).toBeGreaterThan(40);
+      const structured = JSON.stringify(head.jsonLd);
+      expect(structured, `${paper.id} resource`).toContain('"LearningResource"');
+      expect(structured, `${paper.id} breadcrumb`).toContain('"BreadcrumbList"');
+    }
+  });
+
+  it("lists every content page in the shipped sitemap, and nothing else", () => {
     const listed = [...read("/dist/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (m) => new URL(m[1]).pathname,
     );
@@ -361,6 +381,7 @@ describe("study pages", () => {
       ...ROUTE_META.filter((m) => !m.noindex && !isPlaceholder(m.path)).map((m) => m.path),
       ...levelPaths(),
       ...topicPaths(),
+      ...paperPaths(),
     ].sort();
 
     expect([...listed].sort()).toEqual(expected);

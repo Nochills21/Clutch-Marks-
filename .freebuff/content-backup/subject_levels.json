@@ -40,6 +40,16 @@
   "updated_at": "2026-11-01 05:55:20.433884+00"
  },
  {
+  "id": "29e567f3-db13-4257-b019-716ad479d808",
+  "subject_id": "7958fe46-62d1-4150-8a42-018d2d43cdab",
+  "level": "AS",
+  "description": "OxfordAQA International AS Chemistry (9620)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-11 11:18:19.144175+00",
+  "updated_at": "2026-11-11 11:18:19.144175+00"
+ },
+ {
   "id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
   "subject_id": "4f197d1e-39c3-41e4-9000-b1e620489d19",
   "level": "IGCSE",
@@ -113,11 +123,11 @@
   "id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
   "subject_id": "03288517-f973-42dc-9b5f-6023962f4b8d",
   "level": "AS",
-  "description": "OxfordAQA International AS Physics (9610)",
+  "description": "OxfordAQA International AS Physics (9630)",
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-03 14:06:05.756086+00"
+  "updated_at": "2026-11-11 11:00:40.867084+00"
  },
  {
   "id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
@@ -180,6 +190,16 @@
   "updated_at": "2026-10-22 07:07:46.163354+00"
  },
  {
+  "id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
+  "subject_id": "7958fe46-62d1-4150-8a42-018d2d43cdab",
+  "level": "A2",
+  "description": "OxfordAQA International A2 Chemistry (9620)",
+  "is_active": true,
+  "sort_order": 2,
+  "created_at": "2026-11-11 11:18:19.475719+00",
+  "updated_at": "2026-11-11 11:18:19.475719+00"
+ },
+ {
   "id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
   "subject_id": "92dbedb5-8a59-4e22-9d6f-172de3366c72",
   "level": "A2",
@@ -203,11 +223,11 @@
   "id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
   "subject_id": "03288517-f973-42dc-9b5f-6023962f4b8d",
   "level": "A2",
-  "description": "OxfordAQA International A2 Physics (9610)",
+  "description": "OxfordAQA International A2 Physics (9630)",
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-03 14:06:05.756086+00"
+  "updated_at": "2026-11-11 11:00:40.867084+00"
  },
  {
   "id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",

@@ -9,16 +9,14 @@
    This file is imported after src/index.css in main.tsx. The built stylesheet
    flattens Tailwind's layers, so a declaration here comes later in the cascade
    than the base mode, skin and study palettes — which is what lets one accent
-   block recolour classic, studio, light, dark and vibrant without repeating the
+   block recolour classic, studio, light and dark without repeating the
    cross-product. Do not move that import before index.css. The `.cm-study`
    companions are needed because that scope re-points the same tokens locally;
    without them a note reader would keep the skin's colour while the rest of the
    app changed.
 
    Manuscript (`--m-*`) tokens are deliberately exempt: long-form readers keep
-   their paper look in every accent. Vibrant's `--v-*` spectrum is also left
-   alone — it is the mode's identity; the accent still owns `--primary` and the
-   `--gold-*` scale inside it.
+   their paper look in every accent.
    ========================================================================== */
 
 /* The rules and hairlines that are drawn from the accent use this gradient
@@ -31,9 +29,7 @@
 }
 
 .dark[data-accent],
-.dark[data-accent] .cm-study,
-.vibrant[data-accent],
-.vibrant[data-accent] .cm-study {
+.dark[data-accent] .cm-study {
   --gradient-gold-rule: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent);
 }
 
@@ -65,9 +61,7 @@
 }
 
 .dark[data-accent="gold"],
-.dark[data-accent="gold"] .cm-study,
-.vibrant[data-accent="gold"],
-.vibrant[data-accent="gold"] .cm-study {
+.dark[data-accent="gold"] .cm-study {
   --primary: 43 92% 55%;
   --primary-foreground: 240 10% 6%;
   --primary-glow: 45 96% 66%;
@@ -119,9 +113,7 @@
 }
 
 .dark[data-accent="crimson"],
-.dark[data-accent="crimson"] .cm-study,
-.vibrant[data-accent="crimson"],
-.vibrant[data-accent="crimson"] .cm-study {
+.dark[data-accent="crimson"] .cm-study {
   --primary: 350 85% 62%;
   --primary-foreground: 240 10% 6%;
   --primary-glow: 352 90% 70%;
@@ -173,9 +165,7 @@
 }
 
 .dark[data-accent="emerald"],
-.dark[data-accent="emerald"] .cm-study,
-.vibrant[data-accent="emerald"],
-.vibrant[data-accent="emerald"] .cm-study {
+.dark[data-accent="emerald"] .cm-study {
   --primary: 160 55% 55%;
   --primary-foreground: 240 10% 6%;
   --primary-glow: 158 65% 65%;
@@ -227,9 +217,7 @@
 }
 
 .dark[data-accent="royal"],
-.dark[data-accent="royal"] .cm-study,
-.vibrant[data-accent="royal"],
-.vibrant[data-accent="royal"] .cm-study {
+.dark[data-accent="royal"] .cm-study {
   --primary: 217 88% 66%;
   --primary-foreground: 240 10% 6%;
   --primary-glow: 217 92% 74%;
@@ -253,16 +241,57 @@
   --chart-1: 217 88% 66%;
 }
 
-/* Vibrant keeps its compilation identity. This block is last and repeats the
-   attribute in the selector on purpose: `.vibrant[data-accent]` (0,2,0) ties the
-   accent blocks and wins on order, while plain `.vibrant` (0,1,0) would lose to
-   them. The accent still owns `--primary`, `--gold-*`, the sidebar and chart-1;
-   vibrant's legacy neon aliases and spectrum hero are the mode's own colour
-   distribution, not the learner's accent. */
-.vibrant[data-accent],
-.vibrant[data-accent] .cm-study {
-  --neon-blue: 217 88% 66%;
-  --neon-purple: 350 85% 62%;
-  --neon-cyan: 160 55% 55%;
-  --gradient-hero: linear-gradient(135deg, hsl(45 96% 66%), hsl(350 85% 62%) 35%, hsl(217 88% 66%) 68%, hsl(160 55% 55%));
+
+/* ---------------------------------------------------------------- iris ---- */
+/* The desktop app's accent. A violet-indigo mixed for the shell rather than a
+   framework swatch; desktop/scripts/check-contrast.cjs measures the pair. */
+
+[data-accent="iris"],
+[data-accent="iris"] .cm-study {
+  --primary: 252 78% 62%;
+  --primary-foreground: 0 0% 100%;
+  --primary-glow: 252 85% 70%;
+  --accent: 252 78% 62%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 252 78% 62%;
+  --sidebar-primary: 252 78% 62%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-ring: 252 78% 62%;
+  --gold: 252 78% 62%;
+  --gold-bright: 252 85% 70%;
+  --gold-soft: 252 60% 72%;
+  --gold-deep: 252 65% 46%;
+  --gold-tint: 252 80% 96%;
+  --headline-accent: 252 65% 48%;
+  --neon-blue: 252 78% 62%;
+  --neon-purple: 258 60% 58%;
+  --neon-cyan: 252 85% 70%;
+  --gradient-hero: linear-gradient(135deg, hsl(252 78% 66%), hsl(252 78% 62%) 55%, hsl(250 66% 54%));
+  --gradient-card: linear-gradient(135deg, hsla(252, 78%, 62%, 0.05), hsla(250, 66%, 54%, 0.03));
+  --chart-1: 252 78% 62%;
+}
+
+.dark[data-accent="iris"],
+.dark[data-accent="iris"] .cm-study {
+  --primary: 252 92% 76%;
+  --primary-foreground: 240 10% 6%;
+  --primary-glow: 252 96% 84%;
+  --accent: 252 92% 76%;
+  --accent-foreground: 240 10% 6%;
+  --ring: 252 92% 76%;
+  --sidebar-primary: 252 92% 76%;
+  --sidebar-primary-foreground: 240 10% 6%;
+  --sidebar-ring: 252 92% 76%;
+  --gold: 252 92% 76%;
+  --gold-bright: 252 96% 84%;
+  --gold-soft: 252 60% 78%;
+  --gold-deep: 252 55% 52%;
+  --gold-tint: 252 55% 13%;
+  --headline-accent: 252 92% 76%;
+  --neon-blue: 252 92% 76%;
+  --neon-purple: 260 70% 74%;
+  --neon-cyan: 252 96% 84%;
+  --gradient-hero: linear-gradient(135deg, hsl(252 96% 84%), hsl(252 92% 76%) 55%, hsl(250 70% 64%));
+  --gradient-card: linear-gradient(135deg, hsla(252, 92%, 76%, 0.07), hsla(250, 70%, 64%, 0.03));
+  --chart-1: 252 92% 76%;
 }

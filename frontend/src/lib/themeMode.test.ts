@@ -2,23 +2,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { MODES, nextMode } from "./themeMode";
+import { DEFAULT_MODE, MODES } from "./themeMode";
 
 describe("theme modes", () => {
-  it("offers exactly the three modes the toggle cycles", () => {
-    expect(MODES.map((mode) => mode.id)).toEqual(["light", "dark", "vibrant"]);
+  it("offers exactly the two modes the switch shows", () => {
+    expect(MODES.map((mode) => mode.id)).toEqual(["light", "dark"]);
   });
 
-  it("cycles light → dark → vibrant → light", () => {
-    expect(nextMode("light")).toBe("dark");
-    expect(nextMode("dark")).toBe("vibrant");
-    expect(nextMode("vibrant")).toBe("light");
-  });
-
-  it("starts an unknown or unset value at light", () => {
-    expect(nextMode(undefined)).toBe("light");
-    expect(nextMode("system")).toBe("light");
-    expect(nextMode("sepia")).toBe("light");
+  it("keeps dark as the brand default", () => {
+    expect(DEFAULT_MODE).toBe("dark");
   });
 
   // The boot script cannot import this module (it is a classic script that runs
