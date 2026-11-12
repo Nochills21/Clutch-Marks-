@@ -15,6 +15,8 @@ import { TOPIC_MANIFEST } from "../frontend/src/lib/topicManifest.generated";
 import { TOPIC_PAGE_KINDS, topicHead } from "../frontend/src/lib/topicSeo";
 import { LEVEL_MANIFEST, levelHead, levelPath } from "../frontend/src/lib/levelSeo";
 import { subjectHubIndexHtml } from "../frontend/src/lib/subjectHubs";
+import { downloadsBodyHtml } from "../frontend/src/lib/downloadsStaticBody";
+import { criticalCssFor } from "./criticalCss";
 import {
   SPA_FALLBACK_FILE,
   SPA_FALLBACK_PATH,
@@ -182,10 +184,49 @@ const ROOT_DIV = /<div id="root"><\/div>/i;
  * and removes this copy, so a visitor never sees both, and a crawler that runs
  * no JavaScript still gets 17 real anchors instead of an empty shell.
  */
-function writeRoute(target: string, shell: string, meta: RouteMeta, body = "") {
+function writeRoute(
+  target: string,
+  shell: string,
+  meta: RouteMeta,
+  body = "",
+  hydrateBody = false,
+  appCss?: { href: string; css: string },
+) {
   mkdirSync(dirname(target), { recursive: true });
-  const html = renderRoute(shell, meta);
-  writeFileSync(target, body ? html.replace(ROOT_DIV, (root) => `${root}\n${body}`) : html);
+  let html = renderRoute(shell, meta);
+  if (!body) {
+    writeFileSync(target, html);
+    return;
+  }
+
+  // `/downloads` needs the first paint out before the full app stylesheet has
+  // parsed. Keep only the classes that body uses inline, and let the complete
+  // stylesheet apply after load. Other routes keep the single inlined bundle.
+  if (hydrateBody && appCss) {
+    const safe = criticalCssFor(appCss.css, body).replace(/<\/style/gi, "<\\/style");
+    const deferred = [
+      `<style data-inlined="downloads-critical">${safe}</style>`,
+      `<link rel="preload" href="${appCss.href}" as="style" id="app-css-preload" />`,
+      `<script src="/css-boot.js" defer></script>`,
+      `<noscript><link rel="stylesheet" href="${appCss.href}" /></noscript>`,
+    ].join("\n    ");
+    html = html.replace(/<style data-inlined="app-css">[\s\S]*?<\/style>/, () => deferred);
+    // Keep the full React bundle off the first paint; the static body is complete
+    // and hydrates once it boots after load.
+    html = html
+      .replace(/\s*<link rel="modulepreload"[^>]*>/g, "")
+      .replace(
+        /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
+        (_match, src: string) => `<script src="/downloads-boot.js" data-app-src="${src}" defer></script>`,
+      );
+  }
+
+  // A hydrated page's body must live inside #root; React replaces that element
+  // on mount, so a body placed after it would flash twice on this route.
+  const markedRoot = hydrateBody
+    ? `<div id="root" data-prerender-body="downloads">${body}</div>`
+    : null;
+  writeFileSync(target, html.replace(ROOT_DIV, () => markedRoot ?? `<div id="root"></div>\n${body}`));
 }
 
 function countSitemapEntries(path: string): number {
@@ -198,6 +239,7 @@ function countSitemapEntries(path: string): number {
 
 export function prerenderSeo(): Plugin {
   let config: ResolvedConfig;
+  let appCss: { href: string; css: string } | undefined;
 
   return {
     name: "clutch-marks-prerender-seo",
@@ -238,6 +280,7 @@ export function prerenderSeo(): Plugin {
           // A literal "</style" inside the CSS would close the element early;
           // CSS-escaping the slash keeps the sequence inert in both places.
           const safe = css.replace(/<\/style/gi, "<\\/style");
+          appCss = { href: cssLink[1], css };
           shell = shell.replace(cssLink[0], () => `<style data-inlined="app-css">${safe}</style>`);
           console.log(
             `prerender-seo: inlined app CSS (${(css.length / 1024).toFixed(0)} KiB raw) — no render-blocking stylesheet request`,
@@ -262,7 +305,13 @@ export function prerenderSeo(): Plugin {
           meta.path === "/"
             ? indexPath
             : resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`);
-        writeRoute(target, shell, meta, meta.path === "/subjects" ? subjectHubIndexHtml() : "");
+        const body =
+          meta.path === "/subjects"
+            ? subjectHubIndexHtml()
+            : meta.path === "/downloads"
+              ? downloadsBodyHtml()
+              : "";
+        writeRoute(target, shell, meta, body, meta.path === "/downloads", appCss);
         prerendered += 1;
       }
 

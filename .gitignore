@@ -190,3 +190,7 @@ sanitized-site.zip
 # history quoting live service keys; the directory was removed from every ref
 # on 2026-11-08. Whole directory: exports are dropped here wholesale.
 .cloud-attachments/
+
+# Playwright artifacts
+test-results/
+playwright-report/

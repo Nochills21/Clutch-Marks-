@@ -26,15 +26,23 @@ function ConfigError({ message }: { message: string }) {
 }
 
 const container = document.getElementById("root")!;
-const root = createRoot(container);
+const path = window.location.pathname.replace(/\/+$/, "") || "/";
+// `/downloads` is the one route whose static body lives *inside* #root and is
+// hydrated in place. Replacing it with a fresh React render would paint the
+// same paragraph a second time and make that later paint the LCP; hydrating
+// keeps the first paint as the final one.
+const isHydratedDownloads =
+  path === "/downloads" && container.getAttribute("data-prerender-body") === "downloads";
 
 if (!isConfigured) {
-  root.render(<ConfigError message={describeConfigProblems()} />);
+  createRoot(container).render(<ConfigError message={describeConfigProblems()} />);
+} else if (isHydratedDownloads) {
+  void import("./downloadsHydrate").then(({ hydrateDownloads }) => hydrateDownloads(container));
 } else {
   // No head-provider wrapper: SEOHead writes <title>/<meta>/<link>/JSON-LD
   // directly. react-helmet-async 3.0.0 emitted nothing here, and wrapping the
   // app in a provider that manages no tags only hid that.
-  root.render(
+  createRoot(container).render(
     <AppErrorBoundary>
       <App />
     </AppErrorBoundary>,
