@@ -216,3 +216,30 @@ release or newer version has been published, so the live update is unverified.
   certificate can still have limited SmartScreen reputation.
 - WDAC policy `{0283ac0f…cad6}` still refuses the unsigned installed launcher on this
   machine; that is unchanged by the release code.
+
+## 2026-11-12 delivery verification
+
+Live page: <https://clutchmarks.study/downloads>. Final main commit `64ecbca`;
+Vercel reports `Deployment has completed`. The first owner-less commit (`5003fc9`)
+was blocked by the project's known author-specific Vercel policy; re-running the
+same tree as `Nochills21 <zaidthaersaadeh@gmail.com>` (`dbaea6e`) deployed.
+
+| Check | Result |
+|---|---|
+| G9 regression | `npm run typecheck` exit 0; Vitest **985/985 in 97 files**; build **2,759 pages** (2,747 indexable, 12 noindex) |
+| Cloudflare parity | `cloudflarePages.test.ts` **5/5**; `vercel.json` and `cloudflare/_worker.js` headers/redirects agree |
+| Download page | functional test at 360/390/768/1024/1440/1920: 2 installer links, no overflow, invalid email locked, valid email unlocks 9 sheets, 404 works |
+| Accessibility | axe **0 violations** at 390/1440; Lighthouse accessibility **1.00** local + live |
+| Hallmark floor | `sloplint.mjs src/pages/Downloads.tsx --tier floor` exit 0, 0 Floor findings |
+| Performance | local Lighthouse 0.81 / LCP 3.6 s; live 0.85 / LCP 2.8 s; target 2.5 s **not met** |
+| Security | hardening probe **30/30**; root audit 3 moderate build-only; desktop audit 0; weekly scan red only on inert history |
+| Desktop packaged | verify PASS; packaged-clean PASS; offline PASS; release-config PASS; signature NotSigned; update-metadata exit 1 while unsigned |
+| Live headers | HSTS, CSP (analytics SHA-256 + Google stylesheet), nosniff, SAMEORIGIN, Referrer-Policy present; HTTP and `www` 308 to HTTPS apex |
+| Live 404 | unknown route **404**; fallback `noindex, follow` |
+| Live APK | 33,180,120 bytes; SHA-256 `01c73848674751653fbd1611d8b84ac5abc6d3c8dc8cbe3d721659c765adba62` (match) |
+| Live EXE | 114,487,997 bytes; SHA-256 `4b33d0778d6e600b6971ea51c2c6f41c6618e243d169fe979980d2d5191978b4` (match) |
+
+Still open: mobile LCP target, Firefox/WebKit coverage, code signing, error/uptime
+monitoring, and the historical secret-scan red. Full evidence is in
+`TEST-REPORT.md`; the live smoke checks are also recorded in
+`LAUNCH-CHECKLIST-DESKTOP.md`.

@@ -1,8 +1,88 @@
 # Launch checklist — Clutch Marks for Windows
 
 What actually ships, what a student must know, and what is deliberately absent.
-Nothing here was published: the installer is a local build, and the website was not
-deployed by this work.
+The **2026-11-12 delivery is live**; the 2026-11-11 local-build notes below are
+retained as history.
+
+## 2026-11-12 launch checklist
+
+Live page: <https://clutchmarks.study/downloads>. Final main commit `64ecbca`;
+Vercel deployment completed. Evidence: `TEST-REPORT.md`.
+
+| Live asset | Size | SHA-256 |
+| --- | ---: | --- |
+| `clutchmarks-1.5.0-release.apk` | 33,180,120 | `01c73848674751653fbd1611d8b84ac5abc6d3c8dc8cbe3d721659c765adba62` |
+| `Clutch-Marks-Setup-1.5.0.exe` | 114,487,997 | `4b33d0778d6e600b6971ea51c2c6f41c6618e243d169fe979980d2d5191978b4` |
+
+### Deploy
+
+- [x] **Production build passes.** `npm run build` exit 0; 2,759 pages verified
+  (2,747 indexable, 12 noindex). Known warning: `[check:css]` skips its indirect
+  pass with an internal Tailwind compatibility message while the direct class
+  check passes; not introduced by this delivery.
+- [x] **Environment and secrets.** The only client build value is the public
+  Supabase publishable key. No secret was added to the repo or the client bundle.
+  Vercel holds the authoritative `VITE_SUPABASE_PUBLISHABLE_KEY`; the rotateable
+  shared secrets remain in Supabase function env / `private.app_secrets`.
+- [x] **Database migrations.** None in this delivery; no schema, policy or function
+  changed. The existing backup/restore runbook is unchanged
+  (`docs/database-backup-and-restore.md`). This project still has no PITR; the
+  nightly encrypted backup is the restore path.
+- [x] **Domain, HTTPS and HSTS.** Apex returns 200; `http://clutchmarks.study` and
+  `https://www.clutchmarks.study` both 308 to the HTTPS apex. HSTS is present;
+  CSP, `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` are
+  present on `/downloads`.
+- [x] **Previews are not indexed.** The build reports 12 noindex pages and the
+  SPA fallback is `noindex, follow`; the live unknown route returns 404, not a
+  catch-all 200.
+
+### Search and sharing
+
+- [x] **Titles, descriptions, canonical and `lang`.** Live `/downloads` and `/auth`
+  carry their own title, description and canonical; `<html lang="en">` is set.
+- [x] **Open Graph and Twitter cards**, including the 1200×630 `og.png`.
+- [x] **`robots.txt`, `sitemap.xml` and JSON-LD** are unchanged and still build.
+- [x] **Favicon and app icons**, plus a real 404 page (verified live).
+
+### Commerce
+
+- [x] **N/A.** Stripe prices, plans, Checkout and the webhook were not touched by
+  this delivery; no test order was run.
+
+### Email
+
+- [ ] **OPEN — owner action.** SPF, DKIM and DMARC for the sending domain were not
+  re-verified from this repository. Signup and reset deliverability is unchanged
+  and should be spot-checked before an admissions season.
+
+### Legal and privacy
+
+- [x] **Privacy policy and terms** are published (`/privacy`, `/terms`) and linked
+  from the app footer.
+- [x] **Cookie consent.** N/A: Plausible is cookieless; the loader honours the
+  stored opt-out before it fetches the script. The CSP now permits only the
+  SHA-256-hashed loader.
+- [x] **Contact details** are in the footer and `SITE.supportEmail`.
+
+### Observability
+
+- [ ] **OPEN — owner action.** No error tracker or uptime monitor is wired into
+  this repository. Recommend Sentry (front end) and an uptime check on `/` and
+  `/auth` with an alert to the owner. This was not added without an account or a
+  requested dependency.
+- [x] **Analytics** is installed and cookieless; it now loads without a CSP error.
+
+### Handover
+
+- [x] **README** covers local run, deploy, secrets, rollback and account ownership.
+- [x] **Reports linked:** `TEST-PLAN.md`, `TEST-REPORT.md`, `SECURITY-REVIEW.md`,
+  `GATES-DESKTOP.md` and this checklist.
+- [x] **Next steps** are named below and in `HANDOVER-DESKTOP.md`.
+
+## Historical 2026-11-11 local build
+
+Nothing in this historical section was published by the original build pass; the
+installer table below describes that local artifact, not the live release.
 
 ## The artefact
 

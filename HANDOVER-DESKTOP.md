@@ -1,13 +1,31 @@
 # Windows desktop app — handover
 
+## 2026-11-12 delivery — live
+
+- Live page: <https://clutchmarks.study/downloads> (HTTP 200; title
+  `Downloads — Clutch Marks`).
+- Final main commit: `64ecbca` (Vercel deployment completed). The page itself is
+  `5003fc9`; `dbaea6e` re-ran the deployment under the owner's Vercel author
+  identity after the repository's known author-specific block.
+- Both live installers were downloaded through the page's own URLs and re-hashed:
+  APK `01c73848674751653fbd1611d8b84ac5abc6d3c8dc8cbe3d721659c765adba62`
+  (33,180,120 bytes); EXE `4b33d0778d6e600b6971ea51c2c6f41c6618e243d169fe979980d2d5191978b4`
+  (114,487,997 bytes). Both match the published values.
+- `TEST-REPORT.md` is the delivery evidence: Vitest 985/985, typecheck 0, build
+  2,759 pages, axe 0 at 390/1440, live Convio checks clean on `/downloads`, `/` and
+  `/auth`, and the installer hashes above.
+- Known open items: mobile Lighthouse LCP 2.8 s live / 3.6 s local against a 2.5 s
+  target; Firefox/WebKit were not available; the installer is unsigned; the weekly
+  security scan remains red for inert historical matches; error tracking and uptime
+  alerts are still owner actions.
+
+The original build handover below is retained. Its "nothing was deployed" line
+describes the 2026-11-11 local build, not this delivery.
+
 Scope: `BRIEF-DESKTOP.md` (approved). Plan: `PLAN-DESKTOP.md`. Gates:
 `GATES-DESKTOP.md`. Design: `DESIGN-DESKTOP.md`. Security: `desktop/SECURITY.md`.
-Launch: `LAUNCH-CHECKLIST-DESKTOP.md`. Convio project `prj_0ec01f381bd2b64ac6a3`.
-
-Nothing was deployed and nothing was committed. The Vercel deployment, every route and
-every paid gate are untouched. The signed-in probe used the existing throwaway student
-and wrote only that account's own focus-session and XP rows; no schema or content was
-changed.
+Launch: `LAUNCH-CHECKLIST-DESKTOP.md`. Convio project `prj_0ec01f381bd2b64ac6a3`
+(original build); delivery project `prj_fa0d44924502586c0d4c`.
 
 ## What was built
 

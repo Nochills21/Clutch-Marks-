@@ -4,9 +4,9 @@ Date: 30 October 2026 (round 2; round 1 was 29 October 2026). Scope: the `clutch
 SPA (Vite + React + TypeScript), the live Supabase project it talks to, its deployed edge
 functions, and the Stripe integration.
 
-> **Status of the site.** Production is paused. The blocker is an unrotated Supabase project
-> access token (`sbp_…`) that was exposed in a chat session; it is the first open item below
-> and only you can revoke it.
+> **Status of the site.** Production is live; this was rechecked on 2026-11-12. The previously
+> exposed Supabase project token now answers `401` at the Management API and is closed in the
+> 2026-11-12 delivery addendum below.
 >
 > **Git history was rewritten on 30 Oct 2026** to remove a committed session credential and the
 > anon-key build artifacts (see M-3/M-4). **Existing clones must be re-cloned** — `main` moved
@@ -72,7 +72,7 @@ node .freebuff/probe-security-hardening.cjs   # 17 checks, exit 1 on regression
 |---|---|---|---|
 | H-1 | High | `notify_admins_of_sensitive_event` was anon- and authenticated-executable, `SECURITY DEFINER`, with no caller check | **Fixed** |
 | H-2 | High | `profiles` SELECT for parents was gated only by `i_am_parent()`, exposing every user's name and email | **Fixed** |
-| H-3 | High | Live Supabase project token exposed in chat; stored in plaintext, never rotated | **Open — needs you** |
+| H-3 | High | Live Supabase project token exposed in chat; stored in plaintext, never rotated | **Closed 2026-11-12 — revoked token answers 401** |
 | M-1 | Medium | `archive_old_audit_entries` was authenticated-executable with no caller check | **Fixed** |
 | M-2 | Medium | `content_integrity_findings` gated by bare `has_role`, so an AAL1 admin could read it | **Fixed** |
 | M-3 | Medium | A live session credential (access + refresh token + password) is committed in git history | **Fixed — history rewritten 30 Oct 2026**; rotate the password anyway |
@@ -331,7 +331,7 @@ erodes.
 
 ## Open items
 
-### H-3 — the live project token (only you can close this)
+### H-3 — the live project token (closed 2026-11-12)
 
 A long-lived Supabase project access token (`sbp_…`) was pasted into a chat session and is
 also stored in plaintext in `.freebuff/get-keys.cjs` (gitignored, but on disk).
@@ -347,6 +347,9 @@ in committed source (verified with Gitleaks over the full history), so this is a
 rotation exercise, not a code change.
 
 Step-by-step, with the verification commands: [`docs/security-credential-rotation.md`](docs/security-credential-rotation.md).
+
+**Verified 2026-11-12.** The old token now answers `401` on `GET /v1/projects`; the current
+token is the replacement stored in the gitignored local file. No credential value was printed.
 
 ### M-3 — a live session credential is in git history
 
@@ -390,19 +393,45 @@ is confirmed working: `rm -f .freebuff-tmp/pre-purge.bundle`.
 61 of the 64 findings from the full-history scan are one key repeated: the Supabase **anon** JWT,
 baked into `production/clutchmarks-frontend.html` (43), the old
 `dist-single/assets/index-CiNaddSj.js` (6), the tracked `.env.production` (2) and copies across
-commits. Decoding each distinct copy confirmed `role=anon` every time — no `service_role` key
-is committed anywhere. This is genuinely low severity — the same key is served to
-every browser that loads the site, and RLS is what protects the data — but build output should
-never be committed. Rotating it is not required;
-regenerating those artifacts from source, or removing them from the tree, is the clean fix.
+commits. Decoding each distinct copy of these anon findings confirmed `role=anon` every time; the
+claim that no `service_role` key is committed anywhere **was false** — see M-4a. For this anon key
+the severity is low: the same key is served to every browser that loads the site, and RLS is what
+protects the data. Rotating it is not required, and the clean fix was never rotation — it was to
+stop committing build output, which is done.
 
-**Resolved, 30 October 2026.** `production/` and `dist-single/` were removed from history in the
-same rewrite (`git log --all -- production/ dist-single/` → **0 commits**) and are now gitignored,
-so a rebuild cannot re-add them. What remains is deliberate: the same key in the tracked
+**Resolved — the pair is an artifact now, not a committed bundle.** `production/` and
+`dist-single/` are build output: `.gitignore` ignores both (`production/` line 15,
+`dist-single/` line 160), `npm run build:single` is their only producer, and
+`.github/workflows/build-production-pair.yml` rebuilds the pair on every push to `main` and
+attaches it as the **`production-pair`** workflow artifact. Nothing is tracked at HEAD, so a
+rebuild cannot re-add the key to a ref. The earlier claim that `git log --all -- production/
+dist-single/` returned **0 commits** was wrong: measured 2026-11-08 it returns **39** — 0 at
+`HEAD`, most on the local `archive/origin-main-2026-10-30` ref, the rest in the ancestry of the
+two `vercel/install-vercel-web-analytics-*` branches. Those two heads carry neither directory in
+their trees (their ancestry still holds 6 and 5 commits that did), and the remote's `main` is the
+rewritten `52ab0fb`. What remains is deliberate: the same key in the tracked
 `.env.production` (build-time config) and in `vercel.json`. Purging those would delete working
 configuration to hide a key that is served to every browser on purpose — the fix for the anon key
 giving away more than it should is RLS and the `anon` grant revocation, which is already done
 (round 2, `20261030120000`), not history editing.
+
+### M-4a — a legacy `service_role` JWT is still reachable by SHA
+
+M-4's claim that no `service_role` key is committed anywhere did not survive a re-scan. On
+2026-11-08, `gitleaks git --log-opts=--all` reports **69 findings over 37 commits**, and three of
+them decode to **`role=service_role`** — all inside
+`.cloud-attachments/imported-conversation-6c40ccc832fec62d985d040e711dd978b7635ca742742efd925e83f981848e09.json`
+at **`4fc0e8a`**, the pre-rewrite `ci-maintenance` tip. The key carries `ref=zzliiazovezhxbmfeqco`
+and a ten-year `exp`, and it is a **legacy** HS256 key, so it went inert when legacy keys were
+disabled on 2026-10-30 — nothing can authenticate with it while that setting stays off.
+
+The exposure that remains is delivery, not power. `4fc0e8a` is on no advertised branch, but
+**GitHub still serves it by SHA**: `git fetch origin 4fc0e8a462262c7da02f581baa142eac61437362`
+succeeded on 2026-11-08, so the file and its key are one request away for anyone holding that
+hash. `.cloud-attachments/` is ignored now and no remote branch carries it; this is a cached
+object, not a path back into the repository. Closing it means evicting the object (delete and
+recreate the repository, or GitHub Support), and re-enabling legacy keys before that happens
+would turn it live again.
 
 ### L-1 — dependency advisories
 
@@ -509,8 +538,11 @@ History rewrite (30 Oct, later the same day):
   `.freebuff/probe-db-restore.cjs` — encrypted off-site dump plus a restore runbook, for the
   "someone deleted the content" case.
 - Git history — `palette-session.json` removed from all 284 rewritten commits on every ref;
-  `production/` and `dist-single/` removed as artifacts.
-- `.gitignore` — `dist-single/`, so a rebuild cannot recommit the key-bearing bundle.
+  `production/` and `dist-single/` removed from `main` and every rewritten ref.
+- `.gitignore` — `production/` and `dist-single/` (lines 15 and 160), so a rebuild cannot
+  recommit the key-bearing bundle.
+- `.github/workflows/build-production-pair.yml` — rebuilds the pair on every push to `main` and
+  publishes it as the `production-pair` artifact; the pair is generated output, never source.
 
 
 ## Round 3 — 31 October 2026
@@ -604,8 +636,9 @@ functions are not browser-executable; no storage bucket is public.
 ### Still open
 
 H-3 (the unrotated `sbp_` project token) and H-6 (no PITR; the encrypted backup
-job still needs the owner's passphrase and bucket) are unchanged and remain the
-only items that need you.
+job still needs the owner's passphrase and bucket) were the open items at the time
+of this round. **H-3 was closed on 2026-11-12** (the old token answers `401`);
+H-6 remains an owner/backup action.
 
 ## Round 4 — 1 November 2026
 
@@ -634,3 +667,579 @@ table is unreadable through PostgREST.
 **Stated plainly: this does not make injection less likely.** It limits how many
 times an action can be attempted. The parameterised statements are what make
 injection impossible.
+
+## Round 5 — 10 November 2026 (scan pass)
+
+Scope, boundaries and invariants for this round live in `SECURITY_MODEL.md`; the
+attack surface is mapped in `SECURITY-MAP.md`. Driver: credentials must be
+unreachable to anyone who is not the owner.
+
+**Scanners run:** gitleaks 8.30.1 over every ref and the whole history;
+`bun audit` against `bun.lock` (600 packages); a live header/response check
+against `https://clutchmarks.study` in real Chrome.
+
+**Not run, recorded as gaps not passes:** semgrep, osv-scanner, Trivy and Docker
+are not installed on this machine, and OWASP ZAP needs Docker. `npm audit`
+cannot run because only `bun.lock` is committed (`ENOLOCK`).
+
+| Result | Count | Triage |
+|---|---|---|
+| gitleaks, history (`--log-opts=--all`) | 96 findings over 5 paths | Triaged below; no live secret |
+| gitleaks, `aws-access-token` | 40 | **False positive.** One distinct 20-character value, SHA-256 `9ee0854d1c…`, which matches the documented fake test key in `scripts/security-weekly.cjs`; the blob contains no `SecretAccessKey`, so it could not authenticate even if it were real |
+| gitleaks, `jwt` | 50 | 44 `role=anon` (the public key, in `production/`, `dist-single/`, `.env.production`, `vercel.json` — public by design) and **6 `role=service_role`**, all in one history-only attachment |
+| gitleaks, `generic-api-key` | 6 | Same attachment blob; no credential |
+| `bun audit` | 2 moderate | **Accepted.** `glob` and `minimatch`, reached only through `tailwindcss > sucrase` and `eslint > typescript-eslint` — build-time, never in the bundle; `bun audit fix` reports "Fixed 0 of 2" because the fix needs a cross-major bump that breaks those parents |
+| Live headers | blocked | The domain answers a Vercel Security Checkpoint (**429**) to curl **and** to real headless Chrome, so response headers could not be read from the deployment. Verified in `vercel.json` instead |
+
+### The 6 `service_role` findings are inert, and that is measured
+
+All six are inside
+`.cloud-attachments/imported-conversation-6c40…json` (5 MB), three at `8fb1414c`
+and three at `4fc0e8a4`; the file is absent from the working tree and from every
+advertised branch. Proved inert on 2026-11-10 by sending one of them to
+`/rest/v1/questions`: the API answers **401 `Legacy API keys are disabled`**. A
+key that cannot authenticate is not a credential leak, whatever its role claim
+says — but it becomes one again the moment legacy keys are re-enabled, so that
+setting is now a security control, not a convenience.
+
+Same request, modern publishable key: **401 `42501`** on `questions`. The answer
+table is not readable by a browser role at all, which is INV-2 holding live.
+
+### Fixes made in this round
+
+- **The weekly pass was never scheduled.** `scripts/security-weekly.cjs` existed
+  and nothing ran it, so history scanning and dependency advisories only happened
+  when someone remembered. `.github/workflows/security-weekly.yml` now runs it
+  Mondays 04:23 UTC, on dispatch, and on changes to the script or the workflow.
+  It installs gitleaks, then fails loudly if the scanner is missing — a schedule
+  that silently skips is worse than a red run.
+- **The two known advisories are accepted by id, not by rule.** The script used
+  to fail on any advisory, which would have made the new schedule red every week
+  and therefore ignored. It now accepts these two GHSA ids with their reason, so
+  a *new* advisory still fails the run.
+- **`bun audit fix` was attempted and reverted by not applying.** It proposes
+  `glob 10.5.0 → 14.0.2` and `minimatch 9.0.7 → 11.0.1`, outside the ranges
+  `sucrase` and `typescript-eslint` declare. `bun.lock` is byte-identical to its
+  pre-fix copy; typecheck, 839 tests and the production build all pass.
+
+### One finding is left deliberately red
+
+The weekly pass now exits **1** on exactly one thing: the six `role=service_role`
+tokens and six generic-key matches in that history-only attachment. They cannot
+authenticate, so this is not a live credential leak — but a service-role key is
+the one credential whose presence in history should never be silently accepted,
+so it is not allowlisted. `.github/workflows/security-weekly.yml` therefore runs
+red on purpose until the object is evicted; the workflow file says so, so the red
+is a reminder rather than a mystery.
+
+**Decision for the owner:** evict the object (delete and recreate the repository,
+or ask GitHub Support to garbage-collect `4fc0e8a` / `8fb1414c`), or accept the
+inert key as a documented risk. Eviction is the only one that satisfies "nobody
+can get to our keys"; neither option is safe to do unasked, because both touch
+history the owner may still need.
+
+## Round 6 — 10 November 2026 (manual review)
+
+Scanners cannot see authorisation logic, so this round read the live catalog and
+the function sources by hand. `trailofbits/sharp-edges` was read and applied:
+the question asked of every interface was "what does the easy path do", not "is
+there a bug on this line". The GKE and mobile-storage skills in this stage's list
+were set aside as not applicable — there is no cluster and no mobile client.
+
+### The 14 anon-executable definer functions, classified
+
+`SECURITY-MAP.md` counted 14. Reading the bodies splits them into three groups,
+and only one group was actually wrong.
+
+| Group | Functions | Verdict |
+|---|---|---|
+| Predicates | `has_role`, `is_admin`, `is_linked_parent`, `i_am_parent` | Safe. They answer a question about a uid and hold no data. `has_role` is an oracle for "does this uid hold this role", not a way in |
+| Gated readers | `browse_questions`, `lesson_bodies`, `note_bodies`, `note_body_presence`, `quiz_files`, `search_note_ids` | Safe. Each re-derives `auth.uid()` and applies `is_admin` / `has_active_plan` / `teacher_covers_level` / the one-free-row rule inside the body. That is the point of the `20261103130000` design: the gate lives where the row is read, not only in the component |
+| **Trigger bodies** | `snapshot_content_revision`, `write_admin_audit_log`, `protect_profile_identity_fields`, `enforce_user_roles_writer` | **Wrong grant, no exploit.** All four return `trigger` and read `TG_OP`/`TG_TABLE_NAME`, so a direct call fails — but shipping `EXECUTE` to `PUBLIC` for a function nobody may call is surface with no purpose |
+
+The fourth group is why this round mattered. Postgres grants `EXECUTE` to
+`PUBLIC` on every new function, so these four were public by omission, not by
+decision, and nothing in the codebase showed it: the grants are not in
+`supabase/base.sql` and not in any TypeScript file.
+
+**Fix (`20261110180000`):** revoked `EXECUTE` from `public`, `anon` and
+`authenticated` on all four. Trigger firing does not check `EXECUTE`, so no
+behaviour changes — confirmed 17 triggers still wired, and no other function in
+the schema calls any of the four by name.
+
+**Deliberately not revoked:** `has_role` / `is_admin` / `is_linked_parent` /
+`i_am_parent`. RLS policies call them *as the querying role*; revoking from
+`anon` would turn a public read into `permission denied for function` instead of
+`false`. Hardening that breaks the site is not hardening.
+
+### Where the keys actually live
+
+Read from inside the function environment and from the built output, not
+assumed:
+
+- The browser bundle carries exactly one credential, the modern publishable key
+  (`sb_publishable_…`), which is public by design; `questions.correct_option`
+  still answers `42501`, so that key cannot read the answer key.
+- The only `sb_secret_` occurrence in the built artifact is `supabase-js`'s own
+  prefix test (`t.startsWith("sb_publishable_")||t.startsWith("sb_secret_")`),
+  not a key.
+- `service_role` appears in source only as a *role comparison* in `draft-content`
+  and in prose. No function file contains a key literal; each reads
+  `Deno.env.get(...)`.
+- Every shared-secret function fails closed when its env var is missing
+  (401/500 with a log), and `stripe-webhook` verifies HMAC-SHA256 in constant
+  time with a 5-minute tolerance, so a replay window and a forged event are both
+  closed.
+
+### Authorisation, area by area
+
+| Area | What was checked | Result |
+|---|---|---|
+| Admin authority | `is_admin` = role **and** `aal2`; 6 admin RPCs and 76 policies | Holds. `manage-accounts` and `generate-questions` repeat the check because their service-role writes bypass RLS |
+| Student-facing functions | `ai-correction`, `billing`, `quiz-feedback`, `serve-material`, `study-planner`, `resolve-login-email` | Each calls `auth.getUser` and scopes to that uid |
+| Cron/mail functions | `weekly-digest`, `past-papers-harvest`, `welcome-email`, `feedback-alert` | Shared secret header compared to the env value, fail closed; not callable by a browser |
+| Webhooks | `stripe-webhook`, `email-events` | Signature verified before any write; `stripe-webhook` is the only writer of subscription state |
+| Uploads | `homework-uploads` path shape vs `ai-correction` guard | The bucket policy pins folder `[1]` to `auth.uid()` and the function refuses a path outside the caller's folder |
+| Rate limits | `consume_rate_limit` inside the definer body, insert-before-count | Holds; a session cannot charge another uid |
+
+`node .freebuff/probe-security-hardening.cjs` re-ran after the migration:
+**30/30**.
+
+### What is still open, ranked
+
+The short version, which is also the answer to "can anyone reach our keys":
+
+1. **Inert `service_role` tokens in git history** — cannot authenticate (401
+   `Legacy API keys are disabled`), but they are the one credential that should
+   not be there. Only the owner can decide to evict them.
+2. **Legacy keys must stay disabled.** Nothing in this repo turns them on again;
+   re-enabling them re-arms six keys in public history. Worth an explicit note in
+   the runbook, because it now reads like a free win instead of a control.
+3. **Edge functions with `verify_jwt: false`** are safe only because each answers
+   401/403 itself. A new function copied from one of them inherits the risk
+   silently — the shared-secret header must come with it.
+4. **Two dev-only advisories** (`glob`, `minimatch`), unfixable without breaking
+   `sucrase`/`typescript-eslint`; accepted by id in the weekly script, so a new
+   advisory still fails.
+5. **Live headers remain unverified** — the production domain answers a Vercel
+   challenge to bots, so this was checked in `vercel.json` (HSTS, CSP, COOP,
+   Permissions-Policy, `script-src 'self'`) rather than over the wire.
+
+## Final report — 10 November 2026
+
+Ranked by what an attacker could actually do with it. "Residual" means no fix is
+possible from inside this repository.
+
+| # | Severity | Finding | Evidence | Impact if exploited | Status |
+|---|---|---|---|---|---|
+| 1 | High (residual) | Six `service_role` JWTs in git history | gitleaks over `--all`; 3 at `8fb1414c`, 3 at `4fc0e8a4`, all inside one 5 MB `.cloud-attachments/` blob | Those keys are the whole database with RLS bypassed. **Inert today** — a live request answers `401 Legacy API keys are disabled` — so the exposure is contingent on legacy keys being re-enabled | **Open — owner decision** (evict the object or accept it) |
+| 2 | Medium | Four trigger bodies granted `EXECUTE` to `PUBLIC` | catalog ACL: `=X/postgres` on all four | None reachable as a plain call (`TG_OP` is null outside a trigger), so this was surface, not a hole — but it is surface that a `CREATE OR REPLACE` silently re-adds | **Fixed** — `20261110180000`, plus a new assertion in the hardening probe |
+| 3 | Medium | The weekly security pass was never scheduled | `scripts/security-weekly.cjs` existed; no workflow referenced it | Secret or advisory drift would go unnoticed until someone remembered to run it by hand | **Fixed** — `.github/workflows/security-weekly.yml`, Mondays 04:23 UTC |
+| 4 | Low | Two dev-only advisories (`glob`, `minimatch`) | `bun audit`; both reached only through `sucrase` / `typescript-eslint` | Build-time DoS at worst; nothing reaches a student's browser | **Accepted by id** in the script, so a new advisory still fails |
+| 5 | Low | Re-enabling legacy keys would re-arm item 1 | Nothing in the repo tracks the setting | Six readable keys in public history would become live | Documented here and in `docs/key-rotation.md`; keep them disabled |
+| 6 | Info | Live response headers could not be read | production origin answers a Vercel checkpoint to curl and headless Chrome (`429`) | None — the config is the source of truth and it sets HSTS, CSP, COOP, `Permissions-Policy` | Gap recorded, not a pass |
+
+### Does anyone else have our code, keys or secrets?
+
+- **Secrets:** no credential is in a tracked file. The browser bundle carries the
+  publishable key alone, and that key cannot read `questions.correct_option`
+  (`42501` measured). Function secrets live in the function env, never in source.
+- **Keys:** the only reachable ones are the six inert tokens in item 1.
+- **Code:** the application source is served to every browser by design (it is an
+  SPA); the server logic — RLS, the 98 definer functions, the function bodies —
+  is not in the bundle.
+- **Repository:** `Nochills21/Clutch-Marks-` is **private** — the GitHub API
+  reports `visibility: private` and an unauthenticated request for it returns
+  404; an anonymous `ls-remote` is refused, so only credentialled access can
+  reach the history. That is what shrinks item 1 from "public leak" to "anyone
+  who already has repository access", and it is the whole reason item 1 is a
+  residual risk rather than a breach.
+- **Who can read it:** exactly two accounts — `Nochills21` (admin) and `yznx4`
+  (**write**, no admin). No deploy keys are configured, so no machine identity
+  can clone it, and an outside fork is impossible while the repo is private.
+  A write collaborator can read every branch *and* the history blob from item 1,
+  which makes that second account the real boundary of the key exposure: if
+  `yznx4` should no longer have push access, removing it leaves the owner as the
+  only reader. Not changed here — access review is the owner's call, and the
+  review has no evidence about whether that account is expected.
+
+### Verification actually run after the fixes
+
+| Check | Result |
+|---|---|
+| `node .freebuff/probe-security-hardening.cjs` | **30/30**, now covering 18 internal functions instead of 14 |
+| `tsc --noEmit -p tsconfig.app.json` | 0 errors |
+| `vitest run` | **839 passed** (80 files) |
+| `npm run build` | success — 897 pages prerendered, 1,702 CSS classes resolve |
+| `.freebuff/golden-dump.cjs` + `smoke-base.cjs` | base.sql regenerated (98 functions, 46 grant/revoke lines) and re-executes cleanly |
+| `scripts/security-weekly.cjs` | exits **1** on item 1 only — the intended signal, not a regression |
+| `gitleaks git --log-opts=--all` | unchanged at 96, all triaged above |
+
+## Round 7 — 10 November 2026 (Android offline surface)
+
+The Android work added two new places where data lives on the device: an
+IndexedDB cache of note/lesson bodies and a queue of flashcard reviews made
+offline. Both are new attack surface, so this round reviewed them as such.
+
+**Scanners:** `gitleaks` is present and was re-run over the working diff
+(`git diff | gitleaks stdin --redact`) — **no leaks**. `npm audit --omit=dev`
+reports **3 moderate**, all the `glob`/`minimatch` advisories reached through
+`sucrase` (Tailwind) and `typescript-eslint`; build-time only, no runtime path,
+already accepted by id in `scripts/security-weekly.cjs`. `semgrep`,
+`osv-scanner`, `trivy` and `docker` (needed for the ZAP baseline) are **not
+installed on this machine** — recorded as gaps, not passes.
+
+### Finding: a queued practice attempt could never have been sent (fixed)
+
+`practice_attempts` has SELECT policies and **no INSERT or UPDATE policy for a
+user** — measured from `pg_policies`. A client-side queue for it would have
+failed on every flush, silently discarding the student's work while telling them
+it was saved. The outbox is therefore scoped to `flashcard_progress` only, the
+one table where the browser holds both grants, and practice writes continue to
+go through the server-side RPC that also awards XP. A unit test asserts the
+queue type cannot quietly regain the second table.
+
+### Why the cache cannot become a way around the paid gate
+
+| Control | Evidence |
+|---|---|
+| Only server-returned bodies are stored | `shouldCacheBody` rejects `null`/empty; the RPC answers a refusal with **no row**, and the `error` branch is the only one that falls back to cache — so a refusal is never written, and never read back |
+| Entries are per account | every entry carries `userId` and `readCachedBody` returns only when it matches the current user, so a second account on the same phone reads nothing |
+| Entries carry their entitlement | `scope` is `paid`, `teacher:<level>` or `free`; `dropScopesExcept` can evict a scope the student no longer holds |
+| Bounded | 40 MB budget, 60-day expiry, oldest-first eviction (`planPrune`, unit-tested) |
+
+### Why the outbox cannot write someone else's row
+
+`flashcard_progress` requires `user_id = auth.uid()` on **insert** and on
+**update**, so a tampered payload is refused by RLS rather than trusted. The
+flush is an upsert on `UNIQUE (user_id, flashcard_id)`, so a replayed queue
+double-counts nothing. Errors keep the item queued instead of dropping it.
+
+### Left open (low, recorded)
+
+Cached bodies survive a sign-out: they are unreadable by the next account on the
+same device (the `userId` check refuses them) and the APK sets
+`allowBackup="false"`, but the ciphertext is still on disk inside the app
+sandbox. Clearing the cache on sign-out is the tidy answer and is **not** in this
+round — it belongs with the phase-2 work rather than being bolted onto the
+auth flow untested.
+
+### Build output, not source (measured)
+
+`gitleaks dir mobile` reports **7** hits, all `generic-api-key`, and every one is
+in generated output: `mobile/www/assets/*.js`, the Capacitor copy under
+`mobile/android/app/src/main/assets/`, `build/intermediates`, and the local
+JDK/SDK files under `.toolchain`. Reading the flagged bundle directly, the only
+credential-shaped values are the **publishable** key (`sb_publishable_…`, which
+ships to every browser by design) and `supabase-js`'s own `sb_secret_` prefix
+test — no `sk_live`/`sk_test`, no `AKIA`, and no `sb_secret_` value. Those paths
+are covered by `mobile/.gitignore` (`www/`, `build/`, `.toolchain/`, `keystore/`),
+so none of it reaches the repository. The `keystore/` directory — which does hold
+the release password — is ignored as well and is absent from the namespace.
+
+Scanning the raw working diff with `gitleaks stdin` reports 28 matches, but stdin
+scanning has no filename, so the repository's allowlist cannot apply; the
+path-aware scans of every changed source tree (`src`, `frontend/src`, `scripts`,
+`supabase`) report **no leaks**, and each new offline module was scanned
+individually and is clean.
+
+No critical or high finding is open.
+
+### What the owner has to do
+
+1. **Decide on item 1.** Evicting `4fc0e8a` / `8fb1414c` (recreate the repo, or ask
+   GitHub Support) is the only step that closes it fully. Nothing here can do it
+   safely without permission, because it rewrites history.
+2. **Keep legacy API keys disabled.** That single setting is what makes item 1
+   harmless.
+3. Optionally revisit item 4 when `sucrase` and `typescript-eslint` widen their
+   ranges; the script accepts them by id, so nothing hides.
+
+## Round 8 — 10 November 2026 (notes paper filter)
+
+Feature: the notes library gained a per-paper filter and per-row paper labels;
+membership is derived from `past_papers.topic_id` through a generated manifest
+(`frontend/src/lib/paperManifest.generated.ts`).
+
+**New attack surface: none.** The change adds no table, query, RPC, edge
+function, bucket, grant, policy or dependency. `package.json` and
+`package-lock.json` are unchanged. The only new data is a build-time constant
+(topic ids per paper label) read from rows that were already public.
+
+Reviewed area by area:
+
+- **Authorisation cannot be widened by a filter.** The selector narrows a list
+  the server already scoped to the student's picked levels; it never asks the
+  database for more. Critically, the one-free-note-per-subject-level picker
+  (`openableIdsAcrossLevels(notes, …)`) is computed from the **unfiltered**
+  `notes`, not `paperFiltered` — filtering or searching cannot move the free note
+  or unlock a locked row. Locked rows still route to `/pricing`.
+- **Input handling.** A paper label only ever reaches a `<Select>` value and
+  React-escaped text; there is no `dangerouslySetInnerHTML`, no query string, no
+  SQL. Unknown labels are shown verbatim rather than interpolated anywhere.
+- **Data exposure.** The manifest is bundled into the client, so it is public —
+  it must be, in a static SPA. It contains topic ids and paper labels only (no
+  note titles, bodies, file paths or user data), for curriculum structure already
+  published in the sitemap and on topic pages. Accepted, with that reasoning.
+- **Fail-closed filtering.** An unknown paper yields an empty shelf with an
+  explanation rather than the whole library, so the filter cannot tell a student
+  every note is on a paper none of them are on.
+
+Scanners on this change:
+
+- `gitleaks stdin` over the diff of the seven touched files and both new
+  documents: **0 findings**. (A whole-tree `gitleaks dir` on this checkout reports
+  28, all from the pre-existing `.cloud-attachments/` deletions and stale legacy
+  keys documented in `AGENTS.md`; none is in this change.)
+- `npm audit --omit=dev`: **3 moderate**, the pre-existing `glob`/`minimatch`
+  advisories the weekly security pass already accepts by GHSA id — unchanged by
+  this work, which adds no dependency.
+- `node .freebuff/probe-security-hardening.cjs`: **30/30 pass** (no function
+  grants, policies, bucket visibility or answer-key exposure regressed).
+
+**Open findings: none critical or high.**
+
+## Signed desktop release and auto-update — Convio `prj_d8ab04bf3509bdd7c863`
+
+Scope: `desktop/main.cjs`, `desktop/package.json`, `desktop/scripts/*` and
+`.github/workflows/desktop-release.yml`. The renderer, database, RLS, edge
+functions and Vercel deployment are unchanged. The threat is a malicious or
+unsigned update being accepted, or release credentials leaking through CI.
+
+### Controls reviewed
+
+- **A release cannot be unsigned.** `require-release-env.cjs` runs before
+  electron-builder and requires the PFX, password and release token. No value is
+  printed. It exits `2` on this machine today, which is the intended fail-closed
+  result.
+- **Both runnable binaries are checked.** `verify-signature.cjs` requires
+  `Get-AuthenticodeSignature` status `Valid`, a signer certificate, a future expiry
+  and a timestamp for the installer **and** `Clutch Marks.exe`.
+- **The updater cannot skip publisher verification.** electron-builder writes a
+  certificate-derived `publisherName` into `app-update.yml` only when signature
+  verification is enabled. `verify-update-metadata.cjs` now rejects a missing
+  `publisherName`; without this, `NsisUpdater.verifySignature()` returns `null` and
+  accepts the download.
+- **Update payload integrity.** The public GitHub feed is HTTPS; `latest.yml`
+  carries SHA-512; the downloaded NSIS installer is checked against the publisher
+  before `quitAndInstall`. The app has no GitHub token.
+- **CI secret scope.** The PFX, password and PAT are attached only to the
+  `Build, sign and publish` step, not to the job, so `bun install` and
+  `npm ci` install scripts do not receive them. `actions/checkout` uses
+  `persist-credentials: false`. Workflow permissions are read-only; publishing uses
+  the separately scoped `RELEASE_REPO_TOKEN`.
+- **Test isolation.** `setupAutoUpdate` returns early for source runs, `--verify`,
+  `--offline-verify` and capture runs, so the security/offline gates never contact
+  the release feed.
+- **Packaging.** Dependency source maps are excluded (`!node_modules/**/*.map`); the
+  rebuilt unpacked archive has 6,463 entries, 0 maps, and 38 electron-updater files.
+  The archive is gitignored.
+
+### Scanner results
+
+- `gitleaks dir desktop/scripts`: **0 findings**.
+- `gitleaks dir desktop`: **3 findings**, all `generic-api-key` in
+  `desktop/release/` (the extracted harness bundle and two `app.asar` copies), all
+  the known Supabase **publishable** key that ships to every browser. The release
+  directory is untracked and gitignored; no source or workflow finding exists. The
+  package scan already rejects `sb_secret_`, `service_role`, legacy JWTs and private
+  keys.
+- `npm --prefix desktop audit --omit=dev`: **0 vulnerabilities**.
+- `npm --prefix desktop audit`: **6 moderate, 0 high, 0 critical**, all in the
+  dev-only electron-builder / `@electron/universal` / `dmg-builder` / `minimatch`
+  build chain. They are not shipped in the app, and `npm audit fix --force` would
+  cross a major version; left for the build-tool upgrade rather than forced here.
+- `osv-scanner` and `semgrep`: **not installed**, so not run. No claim is made for
+  them; the feature-specific static checks above and `node --check` cover the new
+  CJS paths.
+- Metadata fixture: pass. Fail-closed release gate: exit `2`. Old unsigned
+  installer: `NotSigned` (expected negative result).
+
+### Findings
+
+1. **Fixed before handoff — release credentials were job-wide.** They are now scoped
+   to the signing/publish step, and checkout no longer persists credentials.
+2. **Fixed before handoff — a missing publisher name would disable update signature
+   checks.** The metadata verifier now fails closed when `publisherName` is absent.
+3. **Open, accepted — the public release repo is a trust boundary.** A compromised
+   release-repo PAT or account could publish a replacement installer. The
+   certificate-pinned publisher check rejects a file not signed by the configured
+   certificate; the PAT is fine-grained to this one repo and should have 2FA. This
+   is a deployment/account control, not an app-code finding.
+4. **Blocked, not a vulnerability — no signed artifact exists.** No trusted PFX or
+   repository secrets are present, so the signed build and live update cannot be
+   exercised yet. The current 1.5.0 installer is still unsigned.
+
+**Open critical/high findings: none.**
+
+## Due-card dock (2026-11-12)
+
+**Scope:** the new `Due cards` dock figure, the user-keyed in-memory store, and the
+flashcards-side publish/decrement path. No table, RLS policy, RPC, edge function,
+secret, or dependency was added.
+
+### Trust boundaries and controls
+
+- **No new network or database path.** `DesktopDock.tsx` imports only the auth
+  context, the local due-card hook and UI primitives; it has no Supabase client or
+  flashcards query. `/flashcards` remains the only reader of progress and the
+  cached card→set map, as required.
+- **No cross-account display.** The store records the user id alongside the count
+  and `getDueCardsSnapshot(userId)` returns `null` for any other id (and before the
+  count is published). Sign-out clears it. The focused store tests cover the
+  wrong-user and clear cases; the count itself is display state, not an authority.
+- **No untrusted output.** The count is a number formatted with
+  `toLocaleString()`; no HTML, URL, or user-controlled string is rendered by the
+  new path. The store uses no `localStorage`, `sessionStorage`, `innerHTML`, or
+  secret material.
+- **No authorization change.** Rating still writes through the existing
+  authenticated progress path and RLS; the dock is read-only. The decrement is
+  never used to decide access or entitlement.
+- **No new dependencies.** The feature uses only React and existing project code.
+
+### Scanners
+
+- `gitleaks dir` over `dueCards.ts`, `useDueCards.ts`, `DesktopDock.tsx`, and
+  `src/pages/Flashcards.tsx`: **0 leaks** (four clean runs).
+- `npm audit --omit=dev`: **3 moderate** entries in the existing
+  `glob`/`minimatch` dev chain (including GHSA-g3hv-75wg-m249). These are the two
+  dev-only advisories the repository's weekly security pass already accepts
+  (GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249); no production dependency was
+  added by this feature.
+- `git diff --check`: clean.
+- `osv-scanner`, `semgrep`, and ZAP: **not installed / not applicable**. The desktop
+  preview is local, so there is no deployed endpoint for a passive ZAP scan. No
+  claim is made for these tools.
+- Static source checks found no Supabase import or due-card query in the dock and
+  no storage/HTML sinks in the new store.
+
+### Findings
+
+1. **Open, accepted — existing dev dependency advisories.** Three moderate audit
+   entries remain in the glob/minimatch chain. They predate this feature, are not
+   shipped to the browser, and are already tracked by the weekly scan.
+2. **No critical or high finding is open.** The temporary paid test subscription
+   used for the browser rating journey was removed; no content was changed.
+
+**Open critical/high findings: none.**
+
+## Installer branding addendum (2026-11-12)
+
+**Scope:** `desktop/build/installer.nsh`, the generated BMP/ICO assets, the two
+art generator/checker scripts, and the NSIS block in `desktop/package.json`. The
+app runtime, auth, database, update code and signing configuration are unchanged.
+
+### Trust boundaries and controls
+
+| Area | Control | Evidence |
+| --- | --- | --- |
+| Local artwork input | The generator reads only `public/brand/mark-512.png` and writes to a fixed map of paths under `desktop/build` | source review; no network, child process, user-controlled path or URL |
+| NSIS include | Static copy plus `MUI_PAGE_WELCOME` and `MUI_UNPAGE_WELCOME` insertions. No `!system`, `!execute`, `File`, registry, elevation or install-section changes | `check-installer-design.cjs` rejects shell directives; build uses `-WX` (warnings as errors) |
+| Finish-page behaviour | The builder's stock `MUI_FINISHPAGE_RUN` function remains; no custom finish macro. Installer and uninstaller copy use their own MUI page macros because MUI2 shares `MUI_*PAGE_*` settings | checker asserts `customWelcomePage`, `customUnWelcomePage`, `customUninstallPage` and the absence of `customFinishPage` |
+| Installer resource paths | All build paths are relative, resolve under `desktop/`, and the checker rejects drive-letter, root-absolute and `..`-escaping paths | `installer design: PASS` |
+| Shipped package | `build` is excluded from the app archive; no new runtime dependency was added | `package: no secrets, no maps, no .env`; `builder-debug.yml` lists `!build{,/**/*}` |
+| Release integrity | The existing fail-closed PFX/token gate, Authenticode timestamp, publisher pin and public update feed are unchanged | `release-config: updater, signing, public feed and workflow contract OK` |
+| Icon handling | The ICO is generated from the existing brand PNG with fixed sizes; it is data handed to NSIS, not code | generator/checker format assertions; warnings-as-errors NSIS build |
+
+### Scanners and checks
+
+- `gitleaks dir desktop/build`: **no leaks** (94.33 KB scanned, rerun after the page-copy fix).
+- `gitleaks dir desktop/scripts`: **no leaks** (61.09 KB after the packaged-runtime harness was added).
+- `gitleaks dir desktop/build/evidence`: **no leaks** (255.59 KB; screenshot, DOM, runtime JSON, packaged probe result and main log).
+- `node desktop/scripts/capture-packaged-runtime.cjs`: **PASS**; it launches only the unpacked exe with an OS-temp profile and loopback CDP, then kills that process tree. No install, registry write, service change or new dependency. Evidence is in `desktop/build/evidence/`.
+- `npm --prefix desktop audit --omit=dev`: **0 vulnerabilities**.
+- `npm --prefix desktop audit`: **6 moderate** entries in the existing
+  `minimatch`/`@electron/universal` build-tool chain. They are dev-only, predate
+  this change, and are not shipped in the app; fixing them would force
+  `electron-builder@25.1.0`, a breaking downgrade. No new dependency was added.
+- `node --check` on both new scripts: pass.
+- `node desktop/scripts/check-installer-design.cjs`: pass.
+- `node desktop/scripts/verify-desktop.cjs --packaged-clean`: pass.
+- `osv-scanner`, `semgrep`, Docker/ZAP: **not installed**. ZAP also has no
+  deployed endpoint for this desktop-only change. No result is claimed for them.
+
+### Findings
+
+1. **Open, accepted — six moderate dev-only audit entries.** They are in the
+   existing electron-builder tool chain, not the installed app; the production
+   audit is clean. Tracked by the existing weekly security pass.
+2. **Blocked, not introduced — the setup is still unsigned.** No PFX, password or
+   release token exists on this machine, so SmartScreen and publisher identity
+   remain owner actions. `dist:release` still refuses to start without them.
+3. **Verification gap — the setup wizard was not launched.** The unsigned setup
+   may be blocked by this machine's WDAC policy, and launching it would install
+   software. The unpacked packaged app was launched and captured separately; the
+   generated installer artwork was reviewed, but no claim is made that the running
+   welcome/finish pages were clicked through.
+
+**Open critical/high findings introduced by this feature: none.**
+
+## Delivery security addendum (2026-11-12)
+
+Scope: the Windows desktop delivery, the public `/downloads` change, and a project-wide
+recheck of secrets, dependencies, RLS and the release gates.
+
+### Active findings
+
+- **No critical or high finding is open.**
+- **Rotated: the two live shared secrets exposed in the historical `.cloud-attachments` blob.**
+  The old `DIGEST_SECRET` / `weekly_digest_secret` and `HARVEST_SECRET` /
+  `past_papers_harvest_secret` values were active in Supabase. Both function environment
+  values and both `private.app_secrets` rows were replaced on 2026-11-12; the
+  `weekly-parent-digest` cron was recreated from its idempotent migration with the new
+  digest value. Verification:
+  - `weekly-digest` with the old digest value and `{dryRun:true}` → **401**.
+  - `weekly-digest` with the new digest value and `{dryRun:true}` → **200**; no email was sent.
+  - Cron query: exactly one `weekly-parent-digest` job, command contains the new value and
+    not the old value.
+  - `private.app_secrets`: both rows contain the new values.
+  - The old harvest value was deliberately **not invoked**; a harvest request would mutate
+    the archive. Its function environment hash and table row were replaced instead, and no
+    live harvest cron exists.
+- **Revoked: the old `sbp_` project token.** `GET https://api.supabase.com/v1/projects` with
+  the historical value returns **401**. The current token is not in the repository.
+- **Inert: the six `service_role` JWTs in history.** They return
+  `401 Legacy API keys are disabled` (legacy keys disabled 2026-10-30).
+- **Inert: the historical shared-secret values remain in the attachment blob.** They are
+  rotated and cannot authenticate. Evicting the blob or rewriting history is a separate
+  owner choice; the weekly scan will stay red until then by design.
+
+### Scans and checks
+
+- `node .freebuff/probe-security-hardening.cjs`: **30/30** live catalog checks, including RLS
+  on every public table, scoped `profiles` SELECT, no anon write policy, no client-supplied
+  parent link, and no browser read of answer keys.
+- `npm audit --omit=dev`: **3 moderate** (`glob`, `minimatch`, `sucrase`), all build-time
+  transitive advisories; no high or critical. `npm --prefix desktop audit --omit=dev`: **0**.
+- `node scripts/security-weekly.cjs`: exit **1**, reporting **12 historical non-anon matches**
+  in the attachment (6 inert `service_role` JWTs and 6 rotated shared-secret values). The 40
+  AWS hits are the documented fake test keys; the 43 anon hits are the disabled public key.
+  No active credential is among them.
+- `gitleaks dir` over `src`, `frontend`, `backend`, `supabase`, `scripts`, `public` and
+  `.github`: **0 leaks**. `desktop` source/build/scripts: **0 leaks**; the four hits under
+  `desktop/release/*` are the publishable key in built artifacts, not a credential.
+- `node desktop/scripts/verify-desktop.cjs --packaged`: **PASS** (shell, 7/7 bridge keys,
+  navigation/popup denied, CSP, 8 rail routes, labelled controls, version 1.5.0).
+- `node desktop/scripts/verify-desktop.cjs --packaged-clean`: **PASS** (no secrets, maps or
+  `.env` in the packaged tree).
+- `node desktop/scripts/verify-offline.cjs`: **PASS** (two launches, every remote request
+  refused, local assets served, `/notes` offline, window/accent restored).
+- `node desktop/scripts/check-release-config.cjs`: **PASS**.
+- `node desktop/scripts/require-release-env.cjs`: exit **2**, naming the missing PFX/password
+  and release token; fail-closed as intended.
+- `node desktop/scripts/verify-signature.cjs`: `NotSigned` on the 1.5.0 installer (expected).
+- `node desktop/scripts/verify-update-metadata.cjs`: exit **1**, `app-update.yml` has no
+  `publisherName` (expected while the installer is unsigned).
+
+### Remaining limitations
+
+1. The Windows installer is still unsigned; SmartScreen and publisher identity remain owner
+   actions. The release path refuses to build unsigned, and the current 1.5.0 artifact is
+   the already-published unsigned build.
+2. The historical attachment still contains the old secret values and service-role JWTs.
+   They are rotated/disabled, not erased; the weekly scan remains red until the blob is
+   evicted or history is rewritten.
+3. The old harvest secret was not exercised against the deployed function; avoiding a
+   production harvest was deliberate. The environment hash and private table are the evidence.
+
+**Open critical/high findings: none.**
