@@ -45,6 +45,7 @@ const REDIRECTS = [
   { source: "/review", destination: "/practice", permanent: true },
   { source: "/smart-revision", destination: "/practice", permanent: true },
   { source: "/subject-progress", destination: "/progress", permanent: true },
+  { source: "/mastery", destination: "/progress?tab=mastery", permanent: true },
   { source: "/admin/users", destination: "/admin/accounts", permanent: true },
   { source: "/admin/students", destination: "/admin/accounts", permanent: true },
   { source: "/admin/admins", destination: "/admin/accounts", permanent: true },
@@ -97,7 +98,7 @@ const HEADER_RULES = [
       { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
       { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()" },
-      { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' https://plausible.io https://accounts.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.pwnedpasswords.com https://plausible.io https://accounts.google.com; frame-src 'self' https://accounts.google.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; upgrade-insecure-requests" },
+      { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'sha256-fTtSd6SSlASUdY8LNHFO7svU7i+ISKjKo/FCxPnYQbo=' https://plausible.io https://accounts.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.pwnedpasswords.com https://plausible.io https://accounts.google.com; frame-src 'self' https://accounts.google.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; upgrade-insecure-requests" },
       { key: "Access-Control-Allow-Origin", value: "https://clutchmarks.study" },
       { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
       { key: "Cross-Origin-Resource-Policy", value: "same-site" },
@@ -246,7 +247,12 @@ export default {
     const redirect = redirectFor(pathname);
     if (redirect) {
       const target = new URL(url);
-      target.pathname = redirect.destination;
+      // A destination may carry a query (`/progress?tab=mastery`). Setting
+      // `pathname` to the whole string would percent-encode the `?`, so split
+      // it; a destination without one keeps the request's own query string.
+      const [destinationPath, destinationQuery] = redirect.destination.split("?");
+      target.pathname = destinationPath;
+      if (destinationQuery !== undefined) target.search = `?${destinationQuery}`;
       return withHeaders(
         new Response(null, {
           status: redirect.permanent ? 301 : 302,
