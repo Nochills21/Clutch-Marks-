@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import { prerenderSeo } from "./plugins/prerender-seo";
 import { injectAnalytics } from "./plugins/inject-analytics";
-import { preconnectSupabase } from "./plugins/preconnect-supabase";
 
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
@@ -43,7 +42,6 @@ export default defineConfig(() => ({
     react(),
     prerenderSeo(),
     injectAnalytics(),
-    preconnectSupabase(),
   ].filter(Boolean),
   build: {
     // minify aggressively and de-duplicate the two huge ancillaries (pdfExport
