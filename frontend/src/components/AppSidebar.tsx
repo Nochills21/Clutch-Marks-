@@ -19,6 +19,7 @@ import { Separator } from "@/components/ui/separator";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { BrandLockup } from "@/components/BrandMark";
+import { SiteCopyright } from "@/components/SiteCopyright";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SITE } from "@/lib/site";
 import { liveSocials } from "@/lib/socials";
@@ -331,6 +332,7 @@ export function AppSidebar() {
             })}
           </div>
         )}
+        <SiteCopyright className="pt-1 text-center text-[11px] md:text-[10px] text-sidebar-foreground/30" />
         <p className="pt-1 text-center text-[11px] md:text-[10px] tabular-nums text-sidebar-foreground/30">
           v{APP_VERSION}
         </p>

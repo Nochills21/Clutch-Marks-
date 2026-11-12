@@ -2,11 +2,20 @@
 // watermark burned into every page (tiled diagonal "Clutch Marks" + identity
 // footer), then logs the download to the admin audit trail.
 //
+// Entitlement is enforced here, not just in the UI. Study-material bytes follow
+// the same rule as note bodies: an active plan, an admin, or the teacher whose
+// subject-level owns the material's topic. A free account receives no bytes at
+// all — the old free-preview slice hid rows in the browser but still served the
+// complete file to anyone who asked.
+//
+// The storage policy calls the same `material_file_entitlement` function, so a
+// caller cannot bypass this route by signing a Storage URL directly.
+//
 // Why server-side: client-side watermarks are trivially stripped; stamping the
 // bytes at serve time means any re-shared copy still carries the identity.
 //
 // Request:  POST { bucket, path }
-// Auth:     signed-in user with an approved role (student or admin).
+// Auth:     signed-in user whose entitlement covers the requested material.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.97.0";
 import { PDFDocument, rgb, StandardFonts, degrees } from "https://esm.sh/pdf-lib@1.17.1";
 
@@ -24,7 +33,22 @@ function json(body: object, status = 200) {
   });
 }
 
-const escapePdf = (s: string) => s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+/**
+ * HTTP-safe filename for `Content-Disposition`.
+ *
+ * The original used a PDF-string escaper here, which escapes backslashes and
+ * parentheses — the wrong alphabet for an HTTP header. A filename containing a
+ * quote or a newline could break out of the quoted value, so this strips
+ * anything that is not plainly safe instead.
+ */
+function safeFilename(name: string): string {
+  const cleaned = name
+    .replace(/[^\w.\- ]+/g, "_")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+  return cleaned || "file";
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -45,7 +69,6 @@ Deno.serve(async (req) => {
 
     const adminClient = createClient(supabaseUrl, serviceKey);
 
-    // ── Gate: approved student or admin only ───────────────────────────────
     // ── Request validation ─────────────────────────────────────────────────
     const { bucket, path } = await req.json().catch(() => ({ bucket: null, path: null }));
     if (!ALLOWED_BUCKETS.has(bucket) || typeof path !== "string" || !path.trim()) {
@@ -56,7 +79,7 @@ Deno.serve(async (req) => {
       return json({ error: "Invalid path" }, 400);
     }
 
-    // ── Past papers are no longer distributed by us ───────────────────────
+    // ── Past papers are no longer distributed by us ────────────────────────
     // Every past-paper card links to the board's own page for the qualification
     // (`officialPaperPage` in frontend/src/lib/pastPaperFiles.ts), because
     // redistributing board papers is a copyright problem. The copies left in the
@@ -82,6 +105,32 @@ Deno.serve(async (req) => {
       }
     }
 
+    // ── Study-material bytes follow the note-body entitlement ──────────────
+    // The row metadata stays readable so a locked material can advertise the
+    // plan, but the bytes are for an active plan, an admin, or the teacher of
+    // the material's subject-level. The storage policy calls the same function,
+    // so knowing a path is not a way around this check.
+    if (bucket === "study-materials") {
+      const { data: entitled, error: entitlementError } = await adminClient.rpc(
+        "material_file_entitlement",
+        { _user_id: user.id, _path: path },
+      );
+      if (entitlementError) {
+        console.error("study-material entitlement check failed:", entitlementError.message);
+        return json({ error: "Could not verify access" }, 500);
+      }
+      if (!entitled) {
+        return json(
+          {
+            error: "This study material is part of the full plan.",
+            code: "plan_required",
+            upgrade: true,
+          },
+          403,
+        );
+      }
+    }
+
     // ── Fetch the original PDF (service role: buckets are private) ─────────
     const { data: fileData, error: dlError } = await adminClient.storage
       .from(bucket)
@@ -94,9 +143,12 @@ Deno.serve(async (req) => {
     if (!isPdf) {
       return new Response(buf, {
         headers: {
+          // corsHeaders is REQUIRED here: the caller is the app origin, so a
+          // response without Access-Control-Allow-Origin is blocked by the
+          // browser even after a successful preflight.
           ...corsHeaders,
           "Content-Type": fileData.type || "application/octet-stream",
-          "Content-Disposition": `inline; filename="${path.split("/").pop() ?? "file"}"`,
+          "Content-Disposition": `inline; filename="${safeFilename(path.split("/").pop() ?? "file")}"`,
           "Cache-Control": "private, no-store",
         },
       });
@@ -175,7 +227,7 @@ Deno.serve(async (req) => {
       headers: {
         ...corsHeaders,
         "Content-Type": "application/pdf",
-        "Content-Disposition": `inline; filename="${escapePdf(label) || "file.pdf"}"`,
+        "Content-Disposition": `inline; filename="${safeFilename(label)}"`,
         "Cache-Control": "private, no-store",
       },
     });

@@ -11,6 +11,10 @@
 // The wording below is written in our own voice from the CAIE publishing
 // conventions for command words, not copied from a board document.
 
+import { ADDITIONAL_COMMAND_WORDS } from "./commandWordAdditions";
+
+export { AUDITED_EXAM_COMMAND_WORDS, COMMAND_WORD_NOTES } from "./commandWordAdditions";
+
 export interface CommandWordDrill {
   /** The exam-style prompt the student is shown. */
   prompt: string;
@@ -36,6 +40,7 @@ export interface CommandWord {
 }
 
 export const COMMAND_WORDS: CommandWord[] = [
+  ...ADDITIONAL_COMMAND_WORDS,
   {
     word: "state",
     wants: "Name or give the answer. No reasoning is required.",

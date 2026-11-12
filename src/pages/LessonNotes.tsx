@@ -205,11 +205,10 @@ export default function LessonNotes() {
             </div>
             <h3 className="mb-1 font-semibold">This lesson is part of the full plan</h3>
             <p className="mb-5 max-w-md text-sm text-muted-foreground">
-              Lessons are part of the full plan. Unlock every lesson, note, quiz and flashcard set
-              for this subject and level.
+              Unlock every lesson, note, quiz and flashcard set for this subject and level.
             </p>
             <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
-              <Link to="/pricing"><Sparkles className="h-4 w-4" /> Unlock all lessons</Link>
+              <Link to="/pricing"><Sparkles className="h-4 w-4" /> View plans</Link>
             </Button>
           </CardContent>
         </Card>

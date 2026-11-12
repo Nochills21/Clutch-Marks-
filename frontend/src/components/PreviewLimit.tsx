@@ -24,11 +24,13 @@ export function usePreviewSliceWithLimit<T>(items: T[], limit: number): {
   slice: T[];
   hiddenCount: number;
 } {
-  const { loading, previewLimit, hasPaid } = usePlanAccess();
-  // Full-access users see everything; the numeric limit only matters for
-  // free-plan lists. The page-level FREE_PREVIEW_LIMIT is the value to use.
-  const limitForSlice =
-    hasPaid ? items.length : Math.max(0, Math.min(limit, previewLimit));
+  const { loading, previewLimit, isPreview } = usePlanAccess();
+  // Full-access users (paid or admin) see everything; the numeric limit only
+  // matters for the free plan. The page-level FREE_PREVIEW_LIMIT is the value
+  // to use.
+  const limitForSlice = !isPreview
+    ? items.length
+    : Math.max(0, Math.min(limit, previewLimit));
   if (loading || !items) return { slice: items ?? [], hiddenCount: 0 };
   const slice = items.slice(0, limitForSlice);
   const hiddenCount = items.length - slice.length;
@@ -55,8 +57,8 @@ export function PreviewLimit({
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 mb-4">
           <Lock className="h-6 w-6 text-primary" />
         </div>
-        <h3 className="font-semibold mb-1">
-          + {hiddenCount} more {what} included in the full plan
+        <h3 className="mb-1 font-semibold">
+          Unlock {hiddenCount} {what} with the full plan
         </h3>
         <p className="text-sm text-muted-foreground max-w-md mb-5">
           The full plan unlocks every note, lesson, quiz and flashcard set — from{" "}

@@ -44,18 +44,30 @@ export interface MarkedScriptRow {
   corrected_papers: unknown;
   total_earned: number | null;
   total_possible: number | null;
+  created_at?: string | null;
+  mark_scheme_loaded?: boolean | null;
 }
 
 export interface MarkSplitSummary {
   method: number;
   accuracy: number;
+  /** Independent accuracy marks (B), kept apart from unlabelled/other marks. */
+  b: number;
   other: number;
   total: number;
+}
+
+export interface MarkedScriptsSummary extends MarkSplitSummary {
+  scripts: number;
+  /** Marks actually earned; method + accuracy + b + other. */
+  earned: number;
 }
 
 interface CorrectedPoint {
   point?: string;
   verdict?: string;
+  /** Marks this one scheme point is worth; absent on older rows means 1. */
+  marks?: number;
 }
 
 interface CorrectedCriterion {
@@ -88,19 +100,23 @@ export function summariseMarkedScript(row: MarkedScriptRow | null): MarkSplitSum
   const papers = Array.isArray(row.corrected_papers) ? (row.corrected_papers as CorrectedPaper[]) : [];
   let method = 0;
   let accuracy = 0;
+  let b = 0;
   let other = 0;
   let total = 0;
 
   for (const paper of papers) {
     const points = Array.isArray(paper.mark_points) ? paper.mark_points : [];
     if (points.length > 0) {
-      total += points.length;
       for (const point of points) {
+        // One scheme point can be worth 2+ marks; count the marks, not the rows.
+        const weight = Math.max(1, Math.floor(asNumber(point.marks ?? 1)));
+        total += weight;
         if (point.verdict !== "PASS") continue;
         const label = String(point.point ?? "").trim().toUpperCase();
-        if (label.startsWith("M")) method += 1;
-        else if (label.startsWith("A")) accuracy += 1;
-        else other += 1;
+        if (label.startsWith("M")) method += weight;
+        else if (label.startsWith("A")) accuracy += weight;
+        else if (label.startsWith("B")) b += weight;
+        else other += weight;
       }
       continue;
     }
@@ -126,7 +142,42 @@ export function summariseMarkedScript(row: MarkedScriptRow | null): MarkSplitSum
   }
   if (total <= 0) return null;
 
-  return { method, accuracy, other: Math.min(other, total), total };
+  return { method, accuracy, b, other: Math.min(other, total), total };
+}
+
+/**
+ * Aggregate every marked script into one M/A/B view. Rows with no usable marks
+ * are skipped rather than counted as a zero-mark paper.
+ */
+export function summariseMarkedScripts(rows: MarkedScriptRow[]): MarkedScriptsSummary | null {
+  let scripts = 0;
+  let method = 0;
+  let accuracy = 0;
+  let b = 0;
+  let other = 0;
+  let total = 0;
+
+  for (const row of rows) {
+    const split = summariseMarkedScript(row);
+    if (!split) continue;
+    scripts += 1;
+    method += split.method;
+    accuracy += split.accuracy;
+    b += split.b;
+    other += split.other;
+    total += split.total;
+  }
+
+  if (scripts === 0) return null;
+  return {
+    scripts,
+    method,
+    accuracy,
+    b,
+    other,
+    total,
+    earned: method + accuracy + b + other,
+  };
 }
 
 export interface ReviewLadder {

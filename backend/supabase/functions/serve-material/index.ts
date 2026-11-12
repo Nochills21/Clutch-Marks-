@@ -2,31 +2,29 @@
 // watermark burned into every page (tiled diagonal "Clutch Marks" + identity
 // footer), then logs the download to the admin audit trail.
 //
-// Entitlement is enforced here, not just in the UI: an account without an active
-// paid subscription (and not an admin) receives only the first
-// FREE_PREVIEW_PAGES pages of the document. The free-plan slide was previously
-// computed in the browser (usePreviewSliceWithLimit), which hid rows from the
-// list but still served the complete file to anyone who asked — the full text
-// was one network-tab request away. Truncating at serve time means the rest of
-// the document never reaches an unentitled client at all.
+// Entitlement is enforced here, not just in the UI. Study-material bytes follow
+// the same rule as note bodies: an active plan, an admin, or the teacher whose
+// subject-level owns the material's topic. A free account receives no bytes at
+// all — the old free-preview slice hid rows in the browser but still served the
+// complete file to anyone who asked.
+//
+// The storage policy calls the same `material_file_entitlement` function, so a
+// caller cannot bypass this route by signing a Storage URL directly.
 //
 // Why server-side: client-side watermarks are trivially stripped; stamping the
 // bytes at serve time means any re-shared copy still carries the identity.
 //
 // Request:  POST { bucket, path }
-// Auth:     signed-in user with an approved role (student or admin).
+// Auth:     signed-in user whose entitlement covers the requested material.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.97.0";
 import { PDFDocument, rgb, StandardFonts, degrees } from "https://esm.sh/pdf-lib@1.17.1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cm-timeout-ms",
 };
 
 const ALLOWED_BUCKETS = new Set(["study-materials", "past-papers", "quiz-files"]);
-
-/** Pages a non-paying account receives. Mirrors FREE_PREVIEW_LIMIT's intent. */
-const FREE_PREVIEW_PAGES = 3;
 
 function json(body: object, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -71,32 +69,6 @@ Deno.serve(async (req) => {
 
     const adminClient = createClient(supabaseUrl, serviceKey);
 
-    // ── Gate: approved student or admin only ───────────────────────────────
-    const { data: roleRow } = await adminClient
-      .from("user_roles")
-      .select("role, is_approved")
-      .eq("user_id", user.id)
-      .maybeSingle();
-    if (!roleRow || !roleRow.is_approved) {
-      return json({ error: "Your account is awaiting approval" }, 403);
-    }
-
-    // ── Entitlement: does this account receive the whole document? ─────────
-    // Same rule as the client's useSubscription: admins always do; a paid
-    // subscription does while it is active and has not lapsed.
-    let hasFullAccess = roleRow.role === "admin";
-    if (!hasFullAccess) {
-      const { data: sub } = await adminClient
-        .from("subscriptions")
-        .select("status, ends_at")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      hasFullAccess =
-        !!sub && sub.status === "active" && (!sub.ends_at || new Date(sub.ends_at) > new Date());
-    }
-
     // ── Request validation ─────────────────────────────────────────────────
     const { bucket, path } = await req.json().catch(() => ({ bucket: null, path: null }));
     if (!ALLOWED_BUCKETS.has(bucket) || typeof path !== "string" || !path.trim()) {
@@ -105,6 +77,58 @@ Deno.serve(async (req) => {
     // Path traversal hard-stop: no matter what storage would do with it.
     if (path.includes("..") || path.startsWith("/")) {
       return json({ error: "Invalid path" }, 400);
+    }
+
+    // ── Past papers are no longer distributed by us ────────────────────────
+    // Every past-paper card links to the board's own page for the qualification
+    // (`officialPaperPage` in frontend/src/lib/pastPaperFiles.ts), because
+    // redistributing board papers is a copyright problem. The copies left in the
+    // bucket are admin-only: refusing the bucket here means a known path cannot
+    // be used to pull a paper back out, even if a button is ever re-added by
+    // mistake.
+    if (bucket === "past-papers") {
+      const { data: adminRow } = await adminClient
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .eq("is_approved", true)
+        .maybeSingle();
+      if (!adminRow) {
+        return json(
+          {
+            error: "Past papers live on the exam board's own website — open the paper from its card.",
+            code: "board_link_only",
+          },
+          403,
+        );
+      }
+    }
+
+    // ── Study-material bytes follow the note-body entitlement ──────────────
+    // The row metadata stays readable so a locked material can advertise the
+    // plan, but the bytes are for an active plan, an admin, or the teacher of
+    // the material's subject-level. The storage policy calls the same function,
+    // so knowing a path is not a way around this check.
+    if (bucket === "study-materials") {
+      const { data: entitled, error: entitlementError } = await adminClient.rpc(
+        "material_file_entitlement",
+        { _user_id: user.id, _path: path },
+      );
+      if (entitlementError) {
+        console.error("study-material entitlement check failed:", entitlementError.message);
+        return json({ error: "Could not verify access" }, 500);
+      }
+      if (!entitled) {
+        return json(
+          {
+            error: "This study material is part of the full plan.",
+            code: "plan_required",
+            upgrade: true,
+          },
+          403,
+        );
+      }
     }
 
     // ── Fetch the original PDF (service role: buckets are private) ─────────
@@ -121,9 +145,7 @@ Deno.serve(async (req) => {
         headers: {
           // corsHeaders is REQUIRED here: the caller is the app origin, so a
           // response without Access-Control-Allow-Origin is blocked by the
-          // browser even after a successful preflight. Omitting it made every
-          // download fall back to a plain signed URL — unwatermarked and
-          // unaudited.
+          // browser even after a successful preflight.
           ...corsHeaders,
           "Content-Type": fileData.type || "application/octet-stream",
           "Content-Disposition": `inline; filename="${safeFilename(path.split("/").pop() ?? "file")}"`,
@@ -137,19 +159,10 @@ Deno.serve(async (req) => {
     const now = new Date();
     const utc = now.toISOString().replace("T", " ").slice(0, 19) + " UTC";
 
-    const pdf = await PDFDocument.load(buf);
-    const totalPages = pdf.getPageCount();
-
-    // Free accounts are handed just the opening pages of the real document.
-    let doc = pdf;
-    if (!hasFullAccess && totalPages > FREE_PREVIEW_PAGES) {
-      doc = await PDFDocument.create();
-      const kept = await doc.copyPages(pdf, pdf.getPageIndices().slice(0, FREE_PREVIEW_PAGES));
-      for (const page of kept) doc.addPage(page);
-    }
-
-    const font = await doc.embedFont(StandardFonts.Helvetica);
-    const pages = doc.getPages();
+    // updateMetadata:false stops pdf-lib overwriting Producer with its own URL on save.
+    const pdf = await PDFDocument.load(buf, { updateMetadata: false });
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const pages = pdf.getPages();
 
     for (const page of pages) {
       const { width, height } = page.getSize();
@@ -186,24 +199,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Truncated previews say so on the page itself, so a shared screenshot
-    // cannot be mistaken for the whole document.
-    if (pages.length < totalPages) {
-      const last = pages[pages.length - 1];
-      last.drawText(
-        `Preview: pages 1-${pages.length} of ${totalPages} - Clutch Marks`,
-        { x: 24, y: 30, size: 9, font, color: rgb(0.5, 0.2, 0.2), opacity: 0.9 },
-      );
-    }
-
     // Traceable metadata (survives many PDF tools even when visuals are cropped).
-    doc.setTitle(path.split("/").pop() ?? "Clutch Marks material");
-    doc.setProducer("Clutch Marks serve-material");
-    doc.setKeywords([`license:${user.email ?? user.id}`, `ts:${now.toISOString()}`]);
+    pdf.setTitle(path.split("/").pop() ?? "Clutch Marks material");
+    pdf.setProducer("Clutch Marks serve-material");
+    pdf.setKeywords([`license:${user.email ?? user.id}`, `ts:${now.toISOString()}`]);
 
     // useObjectStreams:false keeps the info dictionary plaintext — the
     // traceability metadata stays greppable in any PDF inspector.
-    const stamped = await doc.save({ useObjectStreams: false });
+    const stamped = await pdf.save({ useObjectStreams: false });
 
     // ── Audit: attribute this serve to the receiving account ───────────────
     // Awaited (not fire-and-forget): the isolate can terminate right after the
@@ -214,13 +217,7 @@ Deno.serve(async (req) => {
       p_entity: bucket,
       p_entity_id: null,
       p_entity_label: label,
-      p_details: {
-        path,
-        user_id: user.id,
-        pages: pages.length,
-        total_pages: totalPages,
-        preview: pages.length < totalPages,
-      },
+      p_details: { path, user_id: user.id, pages: pages.length },
       p_actor_id: user.id,
       p_actor_username: user.email ?? user.id,
     });
@@ -232,9 +229,6 @@ Deno.serve(async (req) => {
         "Content-Type": "application/pdf",
         "Content-Disposition": `inline; filename="${safeFilename(label)}"`,
         "Cache-Control": "private, no-store",
-        // Lets a client (or a support query) see that this was a truncated serve.
-        "X-Clutchmarks-Preview": pages.length < totalPages ? "truncated" : "full",
-        "X-Clutchmarks-Pages": String(pages.length),
       },
     });
   } catch (e) {

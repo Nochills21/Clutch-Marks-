@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { ContentEditor } from "@/components/admin/ContentEditor";
 import { usePlanAccess } from "@/components/PreviewLimit";
+import { PreviewBanner } from "@/components/PreviewBanner";
 import { isLockedNote, openableIdsAcrossLevels } from "@/lib/noteAccess";
 import { fetchNoteBodies } from "@/lib/contentBodies";
 import { ALL_PAPERS, filterNotesByPaper, paperCounts, paperOptions, papersForNotes } from "@/lib/paperFilter";
@@ -381,6 +382,7 @@ export default function Notes() {
   return (
     <div className="cm-study mx-auto max-w-4xl space-y-8">
       <SEOHead path="/notes" />
+      <PreviewBanner />
 
       {/* ---------- masthead ---------- */}
       <header>

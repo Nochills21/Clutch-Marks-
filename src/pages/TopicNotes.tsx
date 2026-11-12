@@ -85,10 +85,8 @@ export default function TopicNotes() {
     });
     return () => { active = false; };
   }, [role, lessons, materials]);
-  // Which note of this subject-level a free account may open. The page holds one
-  // topic's materials, while the free note may live in a different topic of the
-  // same level, so this is resolved against the level (the subject hub and the
-  // library do the same) rather than against this topic's list.
+  // Notes are paid content. Resolve entitlement against the subject-level so this
+  // page agrees with the hub and the library; a free reader gets an empty set.
   const { hasPaid } = usePlanAccess();
   // A teacher owns one subject in full; `coversLevel` answers for this level.
   const teacher = useTeacherScope();
@@ -103,13 +101,13 @@ export default function TopicNotes() {
     let cancelled = false;
     // Paid readers, admins and the teacher of this subject have nothing locked
     // (`null` locks nothing).
-    const fullLevel = hasPaid || teacherUnlocksLevel;
+    const fullLevel = hasPaid || isAdminRole || teacherUnlocksLevel;
     if (fullLevel || !subjectLevel?.id) { setOpenableNotes(null); return; }
     fetchOpenableNoteIdsForLevel(subjectLevel.id, false).then((ids) => {
       if (!cancelled) setOpenableNotes(ids);
     });
     return () => { cancelled = true; };
-  }, [hasPaid, subjectLevel?.id, teacherUnlocksLevel]);
+  }, [hasPaid, isAdminRole, subjectLevel?.id, teacherUnlocksLevel]);
 
   // This student's objective states for the ring. Objectives exist only for
   // authored topics and the RPC is authenticated-only, so anything else
@@ -349,9 +347,8 @@ export default function TopicNotes() {
             <p className="text-sm text-muted-foreground py-4 text-center">No revision notes have been uploaded for this topic yet.</p>
           ) : (
             materials.map((m) => {
-              // One note per subject-level is free, and this page has to agree with
-              // the subject hub about *which* note that is — otherwise a note the
-              // student could open from the hub is refused here.
+              // The same entitlement as the subject hub: paid, admin or the
+              // teacher of this level. Everything else is locked.
               const locked = isLockedNote(m.id, openableNotes);
               if (locked) {
                 return (
@@ -367,7 +364,7 @@ export default function TopicNotes() {
                         </p>
                       </div>
                       <Button asChild size="sm" variant="outline" className="gap-1 h-8 shrink-0">
-                        <Link to="/pricing" title="One note in this subject and level is free — unlock the rest">
+                        <Link to="/pricing" title="Notes are part of the full plan — unlock the library">
                           <Lock className="h-3.5 w-3.5" /> Unlock
                         </Link>
                       </Button>
@@ -561,22 +558,22 @@ export default function TopicNotes() {
       </Card>
 
       {mastery && (
-        <Card className={mastery.examReady ? "border-emerald-500/40" : ""}>
+        <Card className={mastery.retained ? "border-emerald-500/40" : ""}>
           <CardContent className="flex flex-wrap items-center gap-4 p-4">
             <TopicMasteryRing percent={mastery.percent} band={mastery.band} label={`${topicTitle} mastery ${mastery.percent}%`} />
             <div className="min-w-0 flex-1">
               <p className="font-semibold">
-                {mastery.examReady ? "Exam-ready" : `${mastery.mastered} of ${mastery.total} objectives mastered`}
+                {mastery.retained ? "Retained" : `${mastery.mastered} of ${mastery.total} objectives mastered`}
               </p>
               <p className="text-xs text-muted-foreground">
-                {mastery.examReady
-                  ? "Every objective in this topic is mastered. Keep it green with refresh checks."
-                  : "Master every objective to turn this topic green — wrong answers come back as Strengthen checks."}
+                {mastery.retained
+                  ? "Every objective is mastered and backed by repeated evidence. Refresh checks keep it that way."
+                  : "Master every objective with evidence across several days to retain this topic — wrong answers come back as Strengthen checks."}
               </p>
             </div>
-            <Button asChild variant={mastery.examReady ? "outline" : "default"} size="sm" className="gap-1.5">
-              <Link to="/mastery">
-                {mastery.examReady ? "Refresh checks" : "Strengthen"} <ArrowRight className="h-3.5 w-3.5" />
+            <Button asChild variant={mastery.retained ? "outline" : "default"} size="sm" className="gap-1.5">
+              <Link to="/progress?tab=mastery">
+                {mastery.retained ? "Refresh checks" : "Strengthen"} <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Button>
           </CardContent>
