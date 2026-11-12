@@ -29,7 +29,7 @@ import { PASSWORD_RULES_TEXT, validatePassword, isBreachedPassword } from "@/lib
 // and the database: one definition in @/lib/username, not three copies.
 import { USERNAME_MAX, USERNAME_RE, USERNAME_RULES, normalizeUsername } from "@/lib/username";
 import { buildSignupConsent } from "@/lib/legal";
-import { fetchEnabledProviders, signInWithGoogle, signInWithGoogleCredential, NO_PROVIDERS } from "@/lib/oauthProviders";
+import { fetchEnabledProviders, signInWithGoogleCredential, NO_PROVIDERS } from "@/lib/oauthProviders";
 import { mountGoogleButton } from "@/lib/googleIdentity";
 // The password step is not the last step for an account with a second factor:
 // GoTrue hands back an AAL1 session and the admin console (and every admin write)
@@ -39,19 +39,6 @@ import { TotpCodeForm } from "@/components/TwoFactor";
 import { ArrowLeft, Sparkles, Mail } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { ForgotPasswordDialog } from "@/components/ForgotPasswordDialog";
-
-/** Google's mark, inline: the brand guidelines forbid recolouring it, so it is
- *  drawn at its own size inside the button rather than using a shared icon. */
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 18 18" aria-hidden="true" className="h-4 w-4">
-      <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z" />
-      <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.81.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18Z" />
-      <path fill="#FBBC05" d="M3.97 10.72a5.41 5.41 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33Z" />
-      <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.9 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58Z" />
-    </svg>
-  );
-}
 
 export default function Auth() {
   const [loading, setLoading] = useState(false);
@@ -70,12 +57,13 @@ export default function Auth() {
   // Social sign-in is only offered when the auth server says the provider is
   // configured — a button that always errors is worse than no button.
   const [providers, setProviders] = useState(NO_PROVIDERS);
-  const [socialLoading, setSocialLoading] = useState(false);
   // Google's own button renders into this slot. When Identity Services cannot load (a
-  // blocked script, or the origin missing from the OAuth client) the styled button below
-  // takes over and uses the redirect flow, which still works.
+  // blocked script, or the origin missing from the OAuth client), the page says so and
+  // points at the email form. It never falls back to the redirect flow: that flow's
+  // callback is the project's supabase.co host, which is not a domain to ask a student to
+  // trust at the moment they hand over a Google account.
   const googleSlotRef = useRef<HTMLDivElement>(null);
-  const [googleFallback, setGoogleFallback] = useState(false);
+  const [googleUnavailable, setGoogleUnavailable] = useState(false);
   useEffect(() => {
     let cancelled = false;
     fetchEnabledProviders().then((p) => { if (!cancelled) setProviders(p); });
@@ -103,13 +91,13 @@ export default function Auth() {
     const element = googleSlotRef.current;
     if (!providers.google || !element) return;
     let cancelled = false;
-    setGoogleFallback(false);
+    setGoogleUnavailable(false);
     void mountGoogleButton(element, {
       credential: (credential, nonce) => {
         void handleGoogleCredential(credential, nonce);
       },
     }).then((mounted) => {
-      if (!cancelled && !mounted) setGoogleFallback(true);
+      if (!cancelled && !mounted) setGoogleUnavailable(true);
     });
     return () => {
       cancelled = true;
@@ -117,17 +105,6 @@ export default function Auth() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [providers.google]);
-
-  const handleGoogle = async () => {
-    if (socialLoading) return;
-    setSocialLoading(true);
-    const error = await signInWithGoogle();
-    // On success the browser navigates to Google, so this only runs on failure.
-    if (error) {
-      setSocialLoading(false);
-      toast({ title: "Google sign-in unavailable", description: "Please use your email and password instead." });
-    }
-  };
 
   const [loginIdentifier, setLoginIdentifier] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
@@ -430,30 +407,10 @@ export default function Auth() {
                       callback — a domain the student has no reason to trust at the
                       moment they are handing over an account. */}
                   <div ref={googleSlotRef} className="flex w-full justify-center" />
-                  {googleFallback ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="h-11 w-full gap-2.5 bg-secondary/40 text-sm font-medium"
-                      onClick={handleGoogle}
-                      disabled={socialLoading || loading}
-                    >
-                      <GoogleMark />
-                      {socialLoading ? "Opening Google…" : "Continue with Google"}
-                    </Button>
-                  ) : (
-                    // Google's button is a cross-origin iframe we cannot read. If the origin is
-                    // missing from the OAuth client's Authorized JavaScript origins, Google shows
-                    // *its own* error inside that frame and tells us nothing — so the redirect
-                    // flow stays one click away instead of leaving a dead button.
-                    <button
-                      type="button"
-                      onClick={handleGoogle}
-                      disabled={socialLoading || loading}
-                      className="text-[12px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-60"
-                    >
-                      {socialLoading ? "Opening Google…" : "Google button not working? Try the basic sign-in page"}
-                    </button>
+                  {googleUnavailable && (
+                    <p className="text-center text-xs text-muted-foreground">
+                      Google sign-in could not load in this browser. Use your email and password below.
+                    </p>
                   )}
                   <div className="flex items-center gap-3" aria-hidden="true">
                     <span className="h-px flex-1 bg-border" />
