@@ -61,7 +61,8 @@ function compareRedirects(vercel, worker) {
 
 function compareRewrites(vercel, worker) {
   const problems = [];
-  const sources = vercel.map((rule) => rule.source);
+  const fallbacks = vercel.filter((rule) => rule.destination === "/spa-fallback.html");
+  const sources = fallbacks.map((rule) => rule.source);
   if (!isDeepStrictEqual(sources, worker)) {
     problems.push(
       `fallback shapes differ: vercel.json=${JSON.stringify(sources)}, worker=${JSON.stringify(worker)}`,
@@ -71,7 +72,8 @@ function compareRewrites(vercel, worker) {
     problems.push("vercel.json has a catch-all rewrite; Cloudflare must keep unknown URLs at 404");
   }
   for (const rule of vercel) {
-    if (rule.destination !== "/spa-fallback.html") {
+    if (rule.destination === "/spa-fallback.html") continue;
+    if (!/^https:\/\//.test(rule.destination)) {
       problems.push(`${rule.source} points at ${rule.destination}, not /spa-fallback.html`);
     }
   }

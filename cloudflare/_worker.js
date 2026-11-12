@@ -22,6 +22,13 @@
  */
 
 const SPA_FALLBACK_PATH = "/spa-fallback.html";
+const AUTH_PROXY_PREFIX = "/api/supabase-auth";
+const SUPABASE_ORIGIN = "https://zzliiazovezhxbmfeqco.supabase.co";
+const AUTH_PROXY_PATHS = [
+  "/functions/v1/login-with-username",
+  "/functions/v1/resolve-login-email",
+  "/rest/v1/profiles",
+];
 
 /** The 301s from vercel.json. A `:path*` source keeps its suffix. */
 const REDIRECTS = [
@@ -114,6 +121,12 @@ const HEADER_RULES = [
  */
 export function cloudflarePagesConfig() {
   return { SPA_FALLBACK_PATH, REDIRECTS, FALLBACK_SOURCES, HEADER_RULES };
+}
+
+/** The API paths the Pages target keeps same-origin too. */
+export function isProxiedAuthPath(pathname) {
+  const path = normalizePath(pathname);
+  return path.startsWith("/auth/v1/") || AUTH_PROXY_PATHS.includes(path);
 }
 
 /** One trailing slash is not a different route for the rules below. */
@@ -243,6 +256,17 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = normalizePath(url.pathname);
+
+    if (pathname.startsWith(`${AUTH_PROXY_PREFIX}/`)) {
+      const suffix = pathname.slice(AUTH_PROXY_PREFIX.length);
+      if (!isProxiedAuthPath(suffix)) {
+        return withHeaders(new Response("Not found", { status: 404 }), pathname, url.hostname);
+      }
+      const target = new URL(`${SUPABASE_ORIGIN}${suffix}`);
+      target.search = url.search;
+      const proxied = await fetch(new Request(target, request));
+      return withHeaders(proxied, pathname, url.hostname);
+    }
 
     const redirect = redirectFor(pathname);
     if (redirect) {

@@ -16,7 +16,7 @@
 //     getter is a module-local singleton, so the client is still created once.
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
-import { fetchWithTimeout } from "@/lib/net";
+import { authAwareFetch } from "@/lib/supabaseAuthProxy";
 import { SUPABASE_KEY_SAFE, SUPABASE_URL_SAFE } from "@/lib/env";
 
 // Import the supabase client like this:
@@ -33,7 +33,7 @@ function getClient() {
       autoRefreshToken: true,
     },
     global: {
-      fetch: fetchWithTimeout,
+      fetch: authAwareFetch,
     },
   });
   return _client;

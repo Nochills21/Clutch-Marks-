@@ -27,11 +27,14 @@ async function worker() {
 describe("cloudflare pages worker", () => {
   it("carries the exact redirect, fallback and header config from vercel.json", async () => {
     const pages = (await worker()).cloudflarePagesConfig();
+    const fallbackRewrites = (vercel.rewrites ?? []).filter(
+      (rule) => rule.destination === pages.SPA_FALLBACK_PATH,
+    );
     expect(pages.REDIRECTS).toEqual(vercel.redirects ?? []);
-    expect(pages.FALLBACK_SOURCES).toEqual((vercel.rewrites ?? []).map((rule) => rule.source));
+    expect(pages.FALLBACK_SOURCES).toEqual(fallbackRewrites.map((rule) => rule.source));
     expect(pages.HEADER_RULES).toEqual(vercel.headers ?? []);
     expect(pages.SPA_FALLBACK_PATH).toBe("/spa-fallback.html");
-    for (const rule of vercel.rewrites ?? []) {
+    for (const rule of fallbackRewrites) {
       expect(rule.destination, `${rule.source} must serve the noindex fallback`).toBe(
         pages.SPA_FALLBACK_PATH,
       );

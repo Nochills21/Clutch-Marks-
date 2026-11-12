@@ -18,7 +18,8 @@
 // deep link back into the APK). It is not offered on the web, because GoTrue fixes its
 // callback to <project>.supabase.co and Google prints that host on the consent screen.
 import { supabase } from "@/integrations/supabase/client";
-import { SUPABASE_KEY_SAFE, SUPABASE_URL_SAFE } from "@/lib/env";
+import { SUPABASE_KEY_SAFE } from "@/lib/env";
+import { authAwareFetch, authEndpoint } from "@/lib/supabaseAuthProxy";
 
 export type EnabledProviders = {
   google: boolean;
@@ -29,7 +30,7 @@ export const NO_PROVIDERS: EnabledProviders = { google: false };
 /** Which social providers this deployment can actually use right now. */
 export async function fetchEnabledProviders(): Promise<EnabledProviders> {
   try {
-    const res = await fetch(`${SUPABASE_URL_SAFE}/auth/v1/settings`, {
+    const res = await authAwareFetch(authEndpoint("/auth/v1/settings"), {
       headers: { apikey: SUPABASE_KEY_SAFE },
     });
     if (!res.ok) return NO_PROVIDERS;

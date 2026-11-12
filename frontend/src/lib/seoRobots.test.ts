@@ -74,11 +74,12 @@ describe("SPA fallback", () => {
   // anything else gets the platform's own 404.
   it("names every route shape the build cannot prerender, and only those", () => {
     const rewrites = config().rewrites ?? [];
+    const fallbackRewrites = rewrites.filter((rule) => rule.destination === SPA_FALLBACK_PATH);
     expect(
       rewrites.filter((rule) => rule.source === "/(.*)"),
       "a catch-all hides a missing page behind a 200",
     ).toHaveLength(0);
-    for (const rule of rewrites) {
+    for (const rule of fallbackRewrites) {
       expect(
         rule.destination,
         `${rule.source} must serve the noindex fallback, not the indexable homepage`,

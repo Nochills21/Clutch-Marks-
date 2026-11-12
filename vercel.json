@@ -4,6 +4,10 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+    { "source": "/api/supabase-auth/auth/v1/:path*", "destination": "https://zzliiazovezhxbmfeqco.supabase.co/auth/v1/:path*" },
+    { "source": "/api/supabase-auth/functions/v1/login-with-username", "destination": "https://zzliiazovezhxbmfeqco.supabase.co/functions/v1/login-with-username" },
+    { "source": "/api/supabase-auth/functions/v1/resolve-login-email", "destination": "https://zzliiazovezhxbmfeqco.supabase.co/functions/v1/resolve-login-email" },
+    { "source": "/api/supabase-auth/rest/v1/profiles", "destination": "https://zzliiazovezhxbmfeqco.supabase.co/rest/v1/profiles" },
     { "source": "/admin/:screen", "destination": "/spa-fallback.html" },
     { "source": "/ai-marker", "destination": "/spa-fallback.html" },
     { "source": "/command-words", "destination": "/spa-fallback.html" },

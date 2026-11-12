@@ -11,6 +11,8 @@ import { describe, expect, it } from "vitest";
 
 const auth = readFileSync("src/pages/Auth.tsx", "utf8");
 const providers = readFileSync("frontend/src/lib/oauthProviders.ts", "utf8");
+const client = readFileSync("frontend/src/integrations/supabase/client.ts", "utf8");
+const proxy = readFileSync("frontend/src/lib/supabaseAuthProxy.ts", "utf8");
 const viteConfig = readFileSync("vite.config.ts", "utf8");
 
 describe("the web Google button stays on the branded path", () => {
@@ -32,5 +34,15 @@ describe("the web Google button stays on the branded path", () => {
 
   it("does not advertise the Supabase host as a page preconnect", () => {
     expect(viteConfig).not.toContain("preconnectSupabase");
+  });
+
+  it("sends every sign-in auth request through the same-origin proxy", () => {
+    expect(proxy).toContain("/api/supabase-auth");
+    expect(proxy).toContain("/auth/v1/");
+    expect(proxy).toContain("/functions/v1/login-with-username");
+    expect(proxy).toContain("/rest/v1/profiles");
+    expect(client).toContain("authAwareFetch");
+    expect(providers).toContain("authEndpoint");
+    expect(providers).not.toContain("fetch(`${SUPABASE_URL_SAFE}/auth/v1/settings`");
   });
 });
