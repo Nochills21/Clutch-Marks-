@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 
 const auth = readFileSync("src/pages/Auth.tsx", "utf8");
 const providers = readFileSync("frontend/src/lib/oauthProviders.ts", "utf8");
+const viteConfig = readFileSync("vite.config.ts", "utf8");
 
 describe("the web Google button stays on the branded path", () => {
   it("does not call the Supabase redirect flow from the auth page", () => {
@@ -27,5 +28,9 @@ describe("the web Google button stays on the branded path", () => {
   it("tells the student to use email when Google Identity Services cannot load", () => {
     expect(auth).toContain("googleUnavailable");
     expect(auth).toContain("Google sign-in could not load");
+  });
+
+  it("does not advertise the Supabase host as a page preconnect", () => {
+    expect(viteConfig).not.toContain("preconnectSupabase");
   });
 });
