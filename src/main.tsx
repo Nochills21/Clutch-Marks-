@@ -39,15 +39,23 @@ function ConfigError({ message }: { message: string }) {
 }
 
 const container = document.getElementById("root")!;
-const root = createRoot(container);
+const path = window.location.pathname.replace(/\/+$/, "") || "/";
+// `/downloads` is the one route whose static body lives *inside* #root and is
+// hydrated in place. Replacing it with a fresh React render (as every other
+// route does) would paint the same paragraph a second time and make that later,
+// larger paint the LCP; hydrating keeps the first paint as the final one.
+const isHydratedDownloads =
+  path === "/downloads" && container.getAttribute("data-prerender-body") === "downloads";
 
-// The prerendered study and hub bodies are written *after* #root (React clears
-// that element on mount, so they cannot live inside it). Removing them here —
-// before the first render, rather than in an effect — keeps the app's DOM free
-// of a second copy of the page without a flash of duplicated content or the
+// The other prerendered study and hub bodies are written *after* #root (React
+// clears that element on mount, so they cannot live inside it). Removing them
+// here — before the first render, rather than in an effect — keeps the app's DOM
+// free of a second copy of the page without a flash of duplicated content or the
 // layout shift an effect would cause. A crawler that runs no JavaScript never
 // reaches this line and reads the copy as the page, which is the point of it.
-for (const block of document.querySelectorAll("[data-prerender-body]")) block.remove();
+if (!isHydratedDownloads) {
+  for (const block of document.querySelectorAll("[data-prerender-body]")) block.remove();
+}
 
 // The Android shell returns from Google through study.clutchmarks.app://auth-callback.
 // MainActivity calls window.__clutchmarksAuthRedirect (or leaves the URL on
@@ -59,12 +67,14 @@ for (const block of document.querySelectorAll("[data-prerender-body]")) block.re
 installNativeAuthBridge(nativeAuthBoot.marker);
 
 if (!isConfigured) {
-  root.render(<ConfigError message={describeConfigProblems()} />);
+  createRoot(container).render(<ConfigError message={describeConfigProblems()} />);
+} else if (isHydratedDownloads) {
+  void import("./downloadsHydrate").then(({ hydrateDownloads }) => hydrateDownloads(container));
 } else {
   // No head-provider wrapper: SEOHead writes <title>/<meta>/<link>/JSON-LD
   // directly. react-helmet-async 3.0.0 emitted nothing here, and wrapping the
   // app in a provider that manages no tags only hid that.
-  root.render(
+  createRoot(container).render(
     <AppErrorBoundary>
       <App />
     </AppErrorBoundary>,

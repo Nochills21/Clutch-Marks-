@@ -11,6 +11,7 @@ import {
   activityByLevel,
   buildStudyActivity,
   emptyStudyActivity,
+  hasStudyActivity,
   paperAverage,
   type StudyActivity,
 } from "@/lib/progressActivity";
@@ -100,6 +101,7 @@ function ProgressOverview() {
   const [topics, setTopics] = useState<TopicStat[]>([]);
   const [marked, setMarked] = useState<MarkedScriptRow[]>([]);
   const [activity, setActivity] = useState<StudyActivity>(() => emptyStudyActivity());
+  const [practiceAttempts, setPracticeAttempts] = useState(0);
   const [topicSL, setTopicSL] = useState<Map<string, string>>(new Map());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -191,7 +193,9 @@ function ProgressOverview() {
       // incorrect/bookmark signals + lesson completion.
       const quizTopic = new Map((quizzesRes.data ?? []).map((q) => [q.id, q.topic_id]));
       const practiceQ = new Map<string, { last_correct: boolean; attempts: number }>();
-      (practiceRes.data ?? []).forEach((a) => {
+      const practiceRows = practiceRes.data ?? [];
+      setPracticeAttempts(practiceRows.length);
+      practiceRows.forEach((a) => {
         practiceQ.set(a.question_id, { last_correct: a.last_correct, attempts: a.attempts_count });
       });
       const bookmarkedIds = new Set((bookmarkRes.data ?? []).map((b) => b.question_id));
@@ -310,15 +314,17 @@ function ProgressOverview() {
   // The empty state is about the student, not the catalogue: every active
   // subject level can be present while the account has never studied. XP seeded
   // by a migration or a welcome award must not make an empty account look busy.
-  const hasActivity =
-    study.papers > 0 ||
-    study.cards > 0 ||
-    study.notes > 0 ||
-    Boolean(markedSummary && markedSummary.scripts > 0) ||
-    totals.attempts > 0 ||
-    totals.done > 0 ||
-    totals.saved > 0 ||
-    totals.wrong > 0;
+  const hasActivity = hasStudyActivity({
+    papers: study.papers,
+    cards: study.cards,
+    notes: study.notes,
+    markedScripts: markedSummary?.scripts ?? 0,
+    quizAttempts: totals.attempts,
+    lessonsCompleted: totals.done,
+    savedQuestions: totals.saved,
+    questionsToReview: totals.wrong,
+    practiceAttempts,
+  });
 
   // Topic heatmap scoped to the subjects the student picked. A student who
   // picks "Math AS" never sees Physics/CS topics here.

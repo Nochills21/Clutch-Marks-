@@ -103,10 +103,21 @@ describe("questionList (ai-correction)", () => {
     expect(questionList(row)).toEqual([row]);
   });
 
+  it("does not mistake a single question's mark_points for the question list", () => {
+    const row = {
+      question: "1",
+      marks_earned: 1,
+      total_marks: 2,
+      mark_points: [{ point: "M1 — method", verdict: "PASS", evidence: "x = 2" }],
+    };
+    expect(questionList(row)).toEqual([row]);
+  });
+
   it("returns null when there is nothing to mark", () => {
     expect(questionList("not json")).toBeNull();
     expect(questionList({ questions: [] })).toBeNull();
     expect(questionList({ note: "sorry" })).toBeNull();
+    expect(questionList({ mark_points: [{ point: "M1", verdict: "PASS" }] })).toBeNull();
     expect(questionList(null)).toBeNull();
   });
 });
@@ -170,23 +181,46 @@ describe("normaliseChecklist (ai-correction, phase 3.1)", () => {
 
   it("reads an explicit marks weight and rejects a zero weight", () => {
     const weighted = normaliseChecklist(
-      { mark_points: [{ point: "A1 — final answer", verdict: "PASS", marks: 2 }] },
+      { mark_points: [{ point: "A1 — final answer", verdict: "PASS", evidence: "x = 4", marks: 2 }] },
       2,
     );
     expect(weighted.points[0].marks).toBe(2);
     expect(weighted.marks_awarded).toBe(2);
 
     const zero = normaliseChecklist(
-      { mark_points: [{ point: "M1 — method", verdict: "PASS", marks: 0 }] },
+      { mark_points: [{ point: "M1 — method", verdict: "PASS", evidence: "2x = 8", marks: 0 }] },
       1,
     );
     expect(zero.points[0].marks).toBe(1);
     expect(zero.marks_awarded).toBe(1);
   });
 
+  it("downgrades a PASS with no quoted evidence to MISS", () => {
+    // The prompt only permits PASS when evidence quotes the student. A model
+    // that omits the quotation cannot be verified, so it must not award credit.
+    const result = normaliseChecklist(
+      {
+        mark_points: [
+          { point: "M1 — method", verdict: "PASS", evidence: "  " },
+          { point: "A1 — answer", verdict: "PASS", evidence: "x = 4" },
+        ],
+      },
+      2,
+    );
+    expect(result.points.map((p) => p.verdict)).toEqual(["MISS", "PASS"]);
+    expect(result.passed).toBe(1);
+    expect(result.marks_awarded).toBe(1);
+    expect(result.disagreesWithMarks).toBe(true);
+  });
+
   it("reads a boolean instead of a verdict word", () => {
     const result = normaliseChecklist(
-      { criteria: [{ point: "B1 — names the unit", awarded: true }, { point: "B1 — sf", awarded: false }] },
+      {
+        criteria: [
+          { point: "B1 — names the unit", awarded: true, evidence: "12 m" },
+          { point: "B1 — sf", awarded: false, evidence: "12.0" },
+        ],
+      },
       1,
     );
     expect(result.points.map((p) => p.verdict)).toEqual(["PASS", "MISS"]);

@@ -64,6 +64,37 @@ const asNumber = (value: unknown): number => {
   return Number.isFinite(n) ? n : 0;
 };
 
+export interface StudyActivityPresence {
+  papers: number;
+  cards: number;
+  notes: number;
+  markedScripts: number;
+  quizAttempts: number;
+  lessonsCompleted: number;
+  savedQuestions: number;
+  questionsToReview: number;
+  practiceAttempts: number;
+}
+
+/**
+ * Whether the student has done anything at all. Practice is included because a
+ * run of only correct answers has no "to review" rows: using that column alone
+ * told a student who had just practised that they had no activity yet.
+ */
+export function hasStudyActivity(signals: StudyActivityPresence): boolean {
+  return (
+    signals.papers > 0 ||
+    signals.cards > 0 ||
+    signals.notes > 0 ||
+    signals.markedScripts > 0 ||
+    signals.quizAttempts > 0 ||
+    signals.lessonsCompleted > 0 ||
+    signals.savedQuestions > 0 ||
+    signals.questionsToReview > 0 ||
+    signals.practiceAttempts > 0
+  );
+}
+
 export function emptyStudyActivity(): StudyActivity {
   return {
     totals: { papers: 0, paperAverage: 0, cards: 0, notes: 0 },

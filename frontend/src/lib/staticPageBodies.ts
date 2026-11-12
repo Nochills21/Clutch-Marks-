@@ -19,6 +19,7 @@
  * The copy is derived from the catalogue and the topic manifest, so a new
  * qualification appears here without anyone editing this file.
  */
+import { downloadsBodyHtml } from "./downloadsStaticBody";
 import { LEVEL_MANIFEST, levelPath } from "./levelSeo";
 import { levelLabel, LEVELS } from "./levels";
 import { LEGAL_PAGE_PATHS, legalPageContent } from "./legalPageBodies";
@@ -76,7 +77,7 @@ const COPY: Record<string, PageCopy> = {
 export const COLLECTION_BODY_PATHS: string[] = Object.keys(COPY);
 
 /** Every literal route this module writes a body for — the build audit holds these to it. */
-export const STATIC_BODY_PATHS: string[] = [...COLLECTION_BODY_PATHS, "/pricing", ...LEGAL_PAGE_PATHS];
+export const STATIC_BODY_PATHS: string[] = [...COLLECTION_BODY_PATHS, "/pricing", "/downloads", ...LEGAL_PAGE_PATHS];
 
 const escapeHtml = (value: string) =>
   value
@@ -122,6 +123,8 @@ ${nav}
 
 /** A page's body, or "" for a path this module has no copy for. */
 export function staticBodyHtml(path: string): string {
+  if (path === "/downloads") return downloadsBodyHtml();
+
   const legal = legalPageContent(path);
   if (legal) {
     return shell({ h1: legal.h1, intro: legal.intro, meta: legal.meta, inner: legal.html, path });

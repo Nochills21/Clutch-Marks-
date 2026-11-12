@@ -4,6 +4,7 @@ import {
   activityByLevel,
   buildStudyActivity,
   emptyStudyActivity,
+  hasStudyActivity,
   paperAverage,
 } from "./progressActivity";
 
@@ -105,6 +106,45 @@ describe("buildStudyActivity", () => {
       totals: { papers: 0, paperAverage: 0, cards: 0, notes: 0 },
       byTopic: new Map(),
     });
+  });
+});
+
+describe("hasStudyActivity", () => {
+  const empty = {
+    papers: 0,
+    cards: 0,
+    notes: 0,
+    markedScripts: 0,
+    quizAttempts: 0,
+    lessonsCompleted: 0,
+    savedQuestions: 0,
+    questionsToReview: 0,
+    practiceAttempts: 0,
+  };
+
+  it("is false only when every kind of work is absent", () => {
+    expect(hasStudyActivity(empty)).toBe(false);
+  });
+
+  it("counts a practice run even when every answer was correct", () => {
+    // A correct-only run leaves questionsToReview at 0; this was the case that
+    // made the page claim no activity after the student had practised.
+    expect(hasStudyActivity({ ...empty, practiceAttempts: 12 })).toBe(true);
+  });
+
+  it("counts each independent activity source", () => {
+    for (const key of [
+      "papers",
+      "cards",
+      "notes",
+      "markedScripts",
+      "quizAttempts",
+      "lessonsCompleted",
+      "savedQuestions",
+      "questionsToReview",
+    ] as const) {
+      expect(hasStudyActivity({ ...empty, [key]: 1 }), key).toBe(true);
+    }
   });
 });
 
