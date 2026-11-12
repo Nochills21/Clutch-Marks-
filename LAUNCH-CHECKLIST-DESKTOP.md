@@ -81,10 +81,12 @@ critical CSS and deferred app boot). Evidence: `TEST-REPORT.md`.
 
 ### Observability
 
-- [ ] **OPEN — owner action.** No error tracker or uptime monitor is wired into
-  this repository. Recommend Sentry (front end) and an uptime check on `/` and
-  `/auth` with an alert to the owner. This was not added without an account or a
-  requested dependency.
+- [ ] **OPEN — activation and per-user tracking.** A scheduled synthetic check
+  for `/downloads` and `/auth` is added in `.github/workflows/uptime.yml`; it
+  opens a GitHub issue when a route is down, returns a non-200, loses its page
+  markers or drops CSP/HSTS, and closes the issue on recovery. Per-user
+  JavaScript error tracking is still not wired and needs an error tracker
+  account and DSN. Runbook: `docs/uptime-monitoring.md`.
 - [x] **Analytics** is installed and cookieless; it now loads without a CSP error.
 
 ### Handover

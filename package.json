@@ -27,7 +27,8 @@
     "provision:test": "node scripts/provision-test-env.cjs",
     "load:test": "node scripts/load-fixture-over-rest.cjs",
     "backup:db": "node scripts/db-backup.cjs",
-    "restore:db": "node scripts/db-restore.cjs"
+    "restore:db": "node scripts/db-restore.cjs",
+    "monitor:uptime": "node scripts/uptime-check.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

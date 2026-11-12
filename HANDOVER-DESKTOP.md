@@ -21,8 +21,9 @@
   2,558 ms), under the 2.5 s target; local median 1,977 ms. One live run exceeded
   2.5 s; the median is the gate.
 - Known open items: the installer is unsigned; SPF/DKIM/DMARC were not re-verified;
-  the weekly security scan remains red for inert historical matches; error tracking
-  and uptime alerts are still owner actions.
+  the weekly security scan remains red for inert historical matches; per-user error
+  tracking is still absent. A scheduled `/downloads` + `/auth` route check is added
+  in `.github/workflows/uptime.yml`; see `docs/uptime-monitoring.md`.
 
 The original build handover below is retained. Its "nothing was deployed" line
 describes the 2026-11-11 local build, not this delivery.
