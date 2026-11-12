@@ -219,10 +219,11 @@ release or newer version has been published, so the live update is unverified.
 
 ## 2026-11-12 delivery verification
 
-Live page: <https://clutchmarks.study/downloads>. Final main commit `d74d39d`,
-pushed on top of `7365a2a` (same-origin auth proxy) under the owner identity
-`Nochills21 <zaidthaersaadeh@gmail.com>`. The live HTML carries the prerendered
-root marker, critical CSS and deferred app boot. The earlier owner-less commit
+Live page: <https://clutchmarks.study/downloads>. Production code commit
+`d74d39d`, pushed on top of `7365a2a` (same-origin auth proxy) under the owner
+identity `Nochills21 <zaidthaersaadeh@gmail.com>`; the evidence docs are a
+separate docs-only commit. The live HTML carries the prerendered root marker,
+critical CSS and deferred app boot. The earlier owner-less commit
 (`5003fc9`) was blocked by the project's known author-specific Vercel policy;
 re-running the same tree as the owner (`dbaea6e`) deployed.
 

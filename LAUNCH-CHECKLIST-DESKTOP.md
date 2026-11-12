@@ -6,7 +6,8 @@ retained as history.
 
 ## 2026-11-12 launch checklist
 
-Live page: <https://clutchmarks.study/downloads>. Final main commit `d74d39d`;
+Live page: <https://clutchmarks.study/downloads>. Production code commit
+`d74d39d`; the evidence in these documents is committed separately (docs-only).
 Vercel is serving the prerendered tree (`data-prerender-body="downloads"`,
 critical CSS and deferred app boot). Evidence: `TEST-REPORT.md`.
 

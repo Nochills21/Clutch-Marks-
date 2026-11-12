@@ -4,11 +4,11 @@
 
 - Live page: <https://clutchmarks.study/downloads> (HTTP 200; title
   `Downloads — Clutch Marks`).
-- Final main commit: `d74d39d` (Vercel serving the prerendered tree), pushed on
-  top of `7365a2a` under the owner's identity `Nochills21
-  <zaidthaersaadeh@gmail.com>`. The page work builds on `5003fc9`; `dbaea6e`
-  re-ran the original deployment after the repository's known author-specific
-  block.
+- Production code commit: `d74d39d` (Vercel serving the prerendered tree),
+  pushed on top of `7365a2a` under the owner's identity `Nochills21
+  <zaidthaersaadeh@gmail.com>`; these evidence docs are a separate docs-only
+  commit. The page work builds on `5003fc9`; `dbaea6e` re-ran the original
+  deployment after the repository's known author-specific block.
 - Both live installers were downloaded through the page's own URLs and re-hashed:
   APK `01c73848674751653fbd1611d8b84ac5abc6d3c8dc8cbe3d721659c765adba62`
   (33,180,120 bytes); EXE `4b33d0778d6e600b6971ea51c2c6f41c6618e243d169fe979980d2d5191978b4`
