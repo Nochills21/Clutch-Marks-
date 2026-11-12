@@ -126,3 +126,34 @@ predicates and the web deployment are untouched.
   guarantee instant reputation.
 - `app-update.yml` is written by the NSIS target, so the `--dir` package check cannot
   prove it; the release verifier fails if it is missing.
+
+## Delivery re-run (2026-11-12)
+
+Fresh checks against the current packaged 1.5.0 build:
+
+- `node desktop/scripts/verify-desktop.cjs --packaged`: **PASS** — desktop shell, 7/7
+  bridge keys, 0 extras/globals, navigation and popup denied, CSP present without
+  `unsafe-eval`, 8/8 rail routes reachable, 9 labelled rail controls, 3 labelled window
+  controls, focus ring present, version 1.5.0.
+- `node desktop/scripts/verify-desktop.cjs --packaged-clean`: **PASS** — no secrets, source
+  maps or `.env` in the packaged tree.
+- `node desktop/scripts/verify-offline.cjs`: **PASS** — two launches with every remote
+  request refused; shell rendered, a Supabase fetch refused, local assets served from
+  `app://`, `/notes` rendered offline, window 1104×703 at 80,80 restored, iris accent kept.
+- `node desktop/scripts/check-release-config.cjs`: **PASS**.
+- `node desktop/scripts/require-release-env.cjs`: exit **2**, naming the missing PFX,
+  password and release token; the release path fails closed.
+- `node desktop/scripts/verify-signature.cjs`: **NotSigned** on the current installer
+  (expected; the published 1.5.0 build is unsigned).
+- `node desktop/scripts/verify-update-metadata.cjs`: exit **1**, `app-update.yml` has no
+  `publisherName`; expected while the build is unsigned.
+- `npm --prefix desktop audit --omit=dev`: **0 vulnerabilities**.
+- `gitleaks dir` over `desktop` source/build/scripts: **0 leaks**. The four matches under
+  `desktop/release/*` are the Supabase publishable key inside built artifacts, not a
+  credential; `--packaged-clean` rejects real secret shapes.
+- Project-wide shared-secret rotation and the web scan results are recorded in
+  [`../SECURITY-REVIEW.md`](../SECURITY-REVIEW.md) under the 2026-11-12 delivery addendum.
+  The desktop app itself uses the modern publishable key and no shared cron secret.
+
+**Open critical/high findings: none.** The unsigned installer and the WDAC limitation remain
+product/owner limitations, not new vulnerabilities.
