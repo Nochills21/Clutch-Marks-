@@ -28,6 +28,7 @@
     "deploy:cloudflare": "npx wrangler pages deploy dist --project-name clutchmarks",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:browser": "playwright test",
     "fixture:test": "node scripts/make-test-fixture.cjs --verify",
     "provision:test": "node scripts/provision-test-env.cjs",
     "load:test": "node scripts/load-fixture-over-rest.cjs",
@@ -92,6 +93,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@playwright/test": "^1.55.0",
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",

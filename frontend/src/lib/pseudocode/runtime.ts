@@ -111,6 +111,13 @@ class ReturnSignal {
 }
 
 const MAX_ARRAY_PREVIEW = 12;
+// The lab runs in the student's tab, so these ceilings protect the page rather
+// than describe an exam limit. They sit far above any real answer but stop one
+// program from allocating or rendering enough to freeze the browser.
+const MAX_ARRAY_ELEMENTS = 1_000_000;
+const MAX_OUTPUT_LINES = 5_000;
+const MAX_OUTPUT_CHARS = 1_000_000;
+const MAX_STRING_LENGTH = 1_000_000;
 
 function isArray(value: Value): value is ArrayValue {
   return typeof value === "object" && value !== null && (value as ArrayValue).kind === "array";
@@ -148,6 +155,7 @@ class Interpreter {
   private readonly procedures = new Map<string, Extract<Stmt, { t: "procedure" | "function" }>>();
   private readonly types: Map<string, Field[]>;
   private readonly output: string[] = [];
+  private outputChars = 0;
   private readonly warnings: string[];
   private readonly inputs: string[];
   private inputsUsed = 0;
@@ -284,7 +292,17 @@ class Interpreter {
           const evaluated = this.evalExpr(value, scope);
           return typeof evaluated === "string" ? evaluated : formatValue(evaluated);
         });
-        this.output.push(parts.join(" "));
+        const line = parts.join(" ");
+        this.outputChars += line.length + 1;
+        if (this.output.length >= MAX_OUTPUT_LINES || this.outputChars > MAX_OUTPUT_CHARS) {
+          throw new PseudocodeError(
+            `The program produced more than ${MAX_OUTPUT_LINES.toLocaleString()} output lines`,
+            stmt.line,
+            1,
+            "Narrow the loop range or print fewer values. The limit keeps a runaway program from freezing the page.",
+          );
+        }
+        this.output.push(line);
         return;
       }
 
@@ -887,7 +905,7 @@ class Interpreter {
 
     switch (expr.op) {
       case "&":
-        return `${formatValue(left)}${formatValue(right)}`;
+        return this.joinText(left, right, expr.line);
 
       case "+":
         if (typeof left === "string" || typeof right === "string") {
@@ -895,37 +913,40 @@ class Interpreter {
             this.plusWarnings.add(expr.line);
             this.warnings.push(`Line ${expr.line}: Cambridge joins strings with & rather than +.`);
           }
-          return `${formatValue(left)}${formatValue(right)}`;
+          return this.joinText(left, right, expr.line);
         }
-        return this.toNumber(left, expr.line, "+") + this.toNumber(right, expr.line, "+");
+        return this.finite(this.toNumber(left, expr.line, "+") + this.toNumber(right, expr.line, "+"), expr.line);
 
       case "-":
-        return this.toNumber(left, expr.line, "-") - this.toNumber(right, expr.line, "-");
+        return this.finite(this.toNumber(left, expr.line, "-") - this.toNumber(right, expr.line, "-"), expr.line);
       case "*":
-        return this.toNumber(left, expr.line, "*") * this.toNumber(right, expr.line, "*");
+        return this.finite(this.toNumber(left, expr.line, "*") * this.toNumber(right, expr.line, "*"), expr.line);
       case "/": {
         const divisor = this.toNumber(right, expr.line, "/");
         if (divisor === 0) {
           throw new PseudocodeError("Division by zero", expr.line, 1, "Guard the divisor with IF before dividing.");
         }
-        return this.toNumber(left, expr.line, "/") / divisor;
+        return this.finite(this.toNumber(left, expr.line, "/") / divisor, expr.line);
       }
       case "DIV": {
         const divisor = this.toNumber(right, expr.line, "DIV");
         if (divisor === 0) {
           throw new PseudocodeError("DIV by zero", expr.line, 1, "DIV is integer division; the divisor must not be 0.");
         }
-        return Math.trunc(this.toNumber(left, expr.line, "DIV") / divisor);
+        return this.finite(Math.trunc(this.toNumber(left, expr.line, "DIV") / divisor), expr.line);
       }
       case "MOD": {
         const divisor = this.toNumber(right, expr.line, "MOD");
         if (divisor === 0) {
           throw new PseudocodeError("MOD by zero", expr.line, 1, "MOD gives the remainder; the divisor must not be 0.");
         }
-        return this.toNumber(left, expr.line, "MOD") % divisor;
+        return this.finite(this.toNumber(left, expr.line, "MOD") % divisor, expr.line);
       }
       case "^":
-        return this.toNumber(left, expr.line, "^") ** this.toNumber(right, expr.line, "^");
+        return this.finite(
+          this.toNumber(left, expr.line, "^") ** this.toNumber(right, expr.line, "^"),
+          expr.line,
+        );
 
       case "=":
         return this.valuesEqual(left, right);
@@ -1057,7 +1078,16 @@ class Interpreter {
             "Check the text contains only digits, a sign and at most one decimal point.",
           );
         }
-        return Number(raw);
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) {
+          throw new PseudocodeError(
+            `STR_TO_NUM("${raw.slice(0, 40)}") is too large to represent`,
+            expr.line,
+            1,
+            "The number must fit the lab's numeric range; split the calculation if the value is genuinely this large.",
+          );
+        }
+        return parsed;
       }
       case "is_num": {
         arity(1, 'IS_NUM("42") is TRUE.');
@@ -1207,6 +1237,14 @@ class Interpreter {
       return { lower, upper };
     });
     const size = dims.reduce((total, dim) => total * (dim.upper - dim.lower + 1), 1);
+    if (size > MAX_ARRAY_ELEMENTS) {
+      throw new PseudocodeError(
+        `This array needs ${size.toLocaleString()} elements`,
+        line,
+        1,
+        `The lab allows up to ${MAX_ARRAY_ELEMENTS.toLocaleString()}; reduce the bounds.`,
+      );
+    }
     return {
       kind: "array",
       dims,
@@ -1301,13 +1339,36 @@ class Interpreter {
   }
 
   private toNumber(value: Value, line: number, what: string): number {
-    if (typeof value === "number") return value;
+    if (typeof value === "number") return this.finite(value, line);
     throw new PseudocodeError(
       `${what} must be a number, not ${describeValue(value)}`,
       line,
       1,
       typeof value === "string" ? "Convert it with STR_TO_NUM(text) first." : undefined,
     );
+  }
+
+  private finite(value: number, line: number): number {
+    if (Number.isFinite(value)) return value;
+    throw new PseudocodeError(
+      "This number is too large to represent",
+      line,
+      1,
+      "The calculation overflowed. Check an exponent, a repeated multiplication, or a very large input.",
+    );
+  }
+
+  private joinText(left: Value, right: Value, line: number): string {
+    const joined = `${formatValue(left)}${formatValue(right)}`;
+    if (joined.length > MAX_STRING_LENGTH) {
+      throw new PseudocodeError(
+        "This string is too long to hold in the lab",
+        line,
+        1,
+        `Text is capped at ${MAX_STRING_LENGTH.toLocaleString()} characters so a runaway concatenation cannot freeze the page.`,
+      );
+    }
+    return joined;
   }
 
   private toInteger(value: Value, line: number, what: string): number {
@@ -1340,7 +1401,7 @@ class Interpreter {
       }
       case "REAL": {
         const parsed = Number(raw.trim());
-        if (raw.trim() === "" || Number.isNaN(parsed)) {
+        if (raw.trim() === "" || !Number.isFinite(parsed)) {
           throw new PseudocodeError(
             `${this.describeTarget(target)} is REAL but the input was "${raw}"`,
             line,
