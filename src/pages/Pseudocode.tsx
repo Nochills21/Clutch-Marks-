@@ -199,11 +199,14 @@ export default function Pseudocode() {
     );
   }, [inputsText, source, level, files]);
 
-  // A result belongs to the source that produced it. Clearing it on an edit
-  // stops an old pass from looking like a verdict on the new program.
+  // A result belongs to the source, inputs and files that produced it.
+  // Clearing it on an edit stops an old pass from looking like a verdict on
+  // the new program; the battery result has the same ownership.
   useEffect(() => {
+    setResult(null);
+    setShowFix(false);
     setBattery(null);
-  }, [source, level]);
+  }, [source, level, inputsText, files]);
 
   const updateBatteryCase = (id: string, patch: Partial<BatteryCase>) => {
     setBatteryCases((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -766,7 +769,8 @@ export default function Pseudocode() {
             This runs the board's pseudocode, not a programming language. There is no CLASS block
             because the guide defines none — object-oriented questions stay conceptual. Files live in
             memory for the session, and a run stops after 200,000 steps so a loop whose condition never
-            changes reports itself instead of hanging.
+            changes reports itself instead of hanging. Output, strings and arrays also have high
+            safety caps so a runaway program cannot freeze the tab.
           </p>
         </TabsContent>
 
@@ -983,7 +987,8 @@ export default function Pseudocode() {
               <p>
                 <span className="font-medium text-foreground">A run is capped</span> at 200,000
                 statements and 200 nested calls, so an endless loop reports itself instead of
-                freezing the tab.
+                freezing the tab. Output, strings and arrays have separate safety caps, far above
+                any exam answer, for the same reason.
               </p>
               <p>
                 <span className="font-medium text-foreground">Two things are strict on purpose:</span>

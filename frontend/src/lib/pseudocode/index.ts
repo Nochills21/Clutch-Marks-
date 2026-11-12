@@ -46,7 +46,15 @@ export function runPseudocode(source: string, options: PseudocodeRunOptions = {}
   const level = options.level ?? "igcse";
 
   if (!source.trim()) {
-    return emptyResult(level, null);
+    return emptyResult(
+      level,
+      new PseudocodeError(
+        "There is no program to run",
+        1,
+        1,
+        "Write a program first, or load one of the examples above the editor.",
+      ),
+    );
   }
 
   try {
