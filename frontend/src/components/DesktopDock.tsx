@@ -4,16 +4,18 @@
 // timer of its own. `useXP` reads `my_xp_summary`, which already carries the
 // active and paused session, so the dock and the dashboard cannot disagree.
 //
-// The due-card count is deliberately absent from v1: the only honest source is
-// the flashcards table, and the Android pass removed exactly that estate-wide
-// download. It ships when the flashcards screen hands its queue size up.
-import { useState } from "react";
+// The due-card count is published by the flashcards screen after it has paid for
+// the progress read and cached card→set map; the dock only subscribes, so it
+// never repeats that estate-wide download.
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { useXP } from "@/hooks/useXP";
+import { useDueCards } from "@/hooks/useDueCards";
 import { useOnline } from "@/lib/offline/useOnline";
+import { clearDueCards } from "@/lib/dueCards";
 import { sanitizeErrorMessage } from "@/lib/net";
 import {
   SESSION_CHOICES,
@@ -31,6 +33,11 @@ export function DesktopDock() {
   const { online, pending, refresh: refreshQueue } = useOnline(user?.id);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const dueCards = useDueCards(user?.id ?? null);
+
+  useEffect(() => {
+    if (!user) clearDueCards();
+  }, [user]);
 
   const active = summary?.today_active_session ?? null;
   const pausedSession = summary?.paused_session ?? null;
@@ -168,6 +175,12 @@ export function DesktopDock() {
           <div className="hidden items-center gap-4 md:flex">
             <DockFigure label="XP today" value={summary?.xp_today} loading={loading} />
             <DockFigure label="Streak" value={summary?.streak} loading={loading} suffix="days" />
+            <DockFigure
+              label="Due cards"
+              value={dueCards ?? undefined}
+              loading={false}
+              title={dueCards === null ? "Open Flashcards to load your due cards" : undefined}
+            />
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
@@ -192,14 +205,16 @@ function DockFigure({
   value,
   loading,
   suffix,
+  title,
 }: {
   label: string;
   value: number | undefined;
   loading: boolean;
   suffix?: string;
+  title?: string;
 }) {
   return (
-    <div className="min-w-[68px]">
+    <div className="min-w-[68px]" title={title}>
       <p className="text-[12px] leading-tight text-muted-foreground">{label}</p>
       {loading ? (
         <span

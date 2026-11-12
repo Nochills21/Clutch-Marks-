@@ -1,0 +1,100 @@
+# Signed Windows desktop release and public auto-update feed.
+#
+# The code repo is private. Release artifacts and latest.yml go to the separate
+# public repo Nochills21/Clutch-Marks-Releases, which the app reads without a
+# token. The workflow's own GITHUB_TOKEN cannot write to another repo, so a
+# fine-grained PAT with contents:write on that repo is RELEASE_REPO_TOKEN.
+#
+# Required secrets on this private repo:
+#   WIN_CSC_LINK          base64 of the .pfx (trusted OV/EV code-signing cert)
+#   WIN_CSC_KEY_PASSWORD  the .pfx password
+#   RELEASE_REPO_TOKEN    fine-grained PAT, contents:write on the releases repo
+#
+# A missing secret fails in require-release-env.cjs before electron-builder runs.
+
+name: Desktop release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["desktop-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  signed-release:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install renderer
+        run: bun install --frozen-lockfile
+
+      - name: Build renderer
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: bun run build
+
+      - name: Install desktop package
+        run: npm --prefix desktop ci
+
+      - name: Verify release configuration
+        run: npm --prefix desktop run verify:release-config
+
+      - name: Build, sign and publish
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+        run: npm --prefix desktop run dist:release
+
+      - name: Verify Authenticode
+        run: npm --prefix desktop run verify:signature
+
+      - name: Verify update metadata
+        run: npm --prefix desktop run verify:update-metadata
+
+      # Publish only after both checks pass. electron-builder is told not to
+      # publish, so a bad signature can never create a live release asset.
+      - name: Publish verified release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./desktop/package.json').version")
+          cd desktop/release
+          FILES=("Clutch Marks Setup ${VERSION}.exe" "latest.yml")
+          if [ -f "Clutch Marks Setup ${VERSION}.exe.blockmap" ]; then
+            FILES+=("Clutch Marks Setup ${VERSION}.exe.blockmap")
+          fi
+          gh release create "v${VERSION}" "${FILES[@]}" \
+            --repo Nochills21/Clutch-Marks-Releases \
+            --title "Clutch Marks ${VERSION}" \
+            --notes "Signed Windows build ${VERSION}." \
+            --latest
+
+      - name: Upload signed artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: clutch-marks-windows-${{ github.ref_name }}
+          path: |
+            desktop/release/*.exe
+            desktop/release/latest.yml
+            desktop/release/*.blockmap
+          if-no-files-found: error

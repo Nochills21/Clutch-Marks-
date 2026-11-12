@@ -12,10 +12,44 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Download, FileText, ShieldCheck } from "lucide-react";
+import { Download, FileText, Monitor, ShieldAlert, ShieldCheck, Smartphone } from "lucide-react";
 import { captureAttribution, track } from "@/lib/analytics";
 
 const GATE_KEY = "cm-download-email";
+
+// The binaries are hosted as GitHub release assets so a normal Vercel deploy
+// does not need to carry ~148 MB of installers. The release is a download-only
+// prerelease, not the auto-update latest release. Keep the version in the
+// filename: a new build must use a new asset URL.
+const RELEASE_BASE =
+  "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download/v1.5.0-downloads";
+
+const APPS = [
+  {
+    platform: "Android",
+    icon: Smartphone,
+    meta: "APK · 32 MB · Android 7.0+",
+    description:
+      "The same Clutch Marks in a phone-sized app: notes, quizzes and past papers, with your account and progress in sync.",
+    file: `${RELEASE_BASE}/clutchmarks-1.5.0-release.apk`,
+    downloadName: "clutchmarks-1.5.0-release.apk",
+    action: "Download APK",
+    note: "Not on Google Play yet — install the APK directly.",
+    warning: null,
+  },
+  {
+    platform: "Windows",
+    icon: Monitor,
+    meta: "Installer · 110 MB · Windows 10 & 11",
+    description:
+      "The full app in its own window, with the desktop shell and the same account, notes and progress as the site.",
+    file: `${RELEASE_BASE}/Clutch-Marks-Setup-1.5.0.exe`,
+    downloadName: "Clutch-Marks-Setup-1.5.0.exe",
+    action: "Download for Windows",
+    note: "Installs for your user account; no admin rights needed.",
+    warning: "This build is not code-signed, so Windows may show a SmartScreen warning.",
+  },
+] as const;
 
 type Sheet = { title: string; description: string; file: string; pages: number };
 type Group = { level: string; board: string; sheets: Sheet[] };
@@ -126,8 +160,64 @@ export default function Downloads() {
         path="/downloads"
       />
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Formula Sheets 📄</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Downloads</h1>
         <p className="text-muted-foreground mt-2">
+          Get the Clutch Marks apps for Android and Windows, or take a printable
+          formula sheet into your revision folder. Both use the same account as the site.
+        </p>
+      </div>
+
+      <section aria-labelledby="app-downloads-heading" className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="app-downloads-heading" className="text-lg font-semibold">
+            Clutch Marks apps
+          </h2>
+          <Badge variant="secondary" className="text-xs">Version 1.5.0</Badge>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {APPS.map((app) => (
+            <Card key={app.platform} className="flex flex-col">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <app.icon className="h-5 w-5 shrink-0 text-primary" /> {app.platform}
+                </CardTitle>
+                <CardDescription>{app.meta}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col gap-4">
+                <p className="text-sm leading-relaxed text-muted-foreground">{app.description}</p>
+                <div className="mt-auto space-y-2">
+                  {app.warning && (
+                    <p className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+                      <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      {app.warning}
+                    </p>
+                  )}
+                  <Button asChild className="w-full gap-2">
+                    <a
+                      href={app.file}
+                      download={app.downloadName}
+                      onClick={() => track("app_download", { platform: app.platform.toLowerCase() })}
+                      aria-label={`Download Clutch Marks for ${app.platform}`}
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" /> {app.action}
+                    </a>
+                  </Button>
+                  <p className="text-[11px] leading-relaxed text-muted-foreground">{app.note}</p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="formula-sheets-heading" className="space-y-3 pt-2">
+        <div className="flex items-center gap-3">
+          <h2 id="formula-sheets-heading" className="text-lg font-semibold">
+            Formula sheets 📄
+          </h2>
+          <span className="h-px flex-1 bg-border" aria-hidden="true" />
+        </div>
+        <p className="text-muted-foreground">
           Every formula, equation and must-recall fact worth memorising, on printable
           pages and matched to the right exam board: <strong>Cambridge</strong> for
           IGCSE Maths, Physics and Computer Science, <strong>Edexcel</strong> for AS/A2
@@ -137,7 +227,7 @@ export default function Downloads() {
           </Link>{" "}
           for those subjects — every equation there carries its symbol key.
         </p>
-      </div>
+      </section>
 
       {!unlocked ? (
         <Card>
@@ -174,7 +264,7 @@ export default function Downloads() {
           {GROUPS.map((g) => (
             <div key={g.level} className="space-y-3">
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-semibold">{g.level}</h2>
+                <h3 className="text-lg font-semibold">{g.level}</h3>
                 <Badge variant="secondary" className="text-xs">{g.board}</Badge>
               </div>
               {g.sheets.map((s) => (
