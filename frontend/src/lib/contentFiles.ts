@@ -76,6 +76,21 @@ export class ExternalPaperGated extends Error {
 }
 
 /**
+ * Thrown when `serve-material` says the file is paid content.
+ *
+ * This is deliberately distinct from a transport failure: falling back to a
+ * signed URL would be wrong for a refused reader, even though Storage enforces
+ * the same entitlement. Callers can show the upgrade message instead of a
+ * generic "serve-material 403".
+ */
+export class MaterialGated extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MaterialGated";
+  }
+}
+
+/**
  * Thrown when the caller has no session, so no file could possibly be served.
  *
  * The material buckets are private and `serve-material` requires a token, so a
@@ -140,8 +155,9 @@ export async function openExternalPaper(url: string, label?: string) {
  * Fetch our material through the serve-material edge function.
  * PDFs come back watermarked per-user (Clutch Marks + identity footer burned
  * into the bytes server-side) and the download is audit-logged; other file
- * types are streamed unchanged. Falls back to a plain signed URL if the
- * function is unreachable, so material access never hard-fails.
+ * types are streamed unchanged. Falls back to a plain signed URL only when the
+ * function is unreachable; the storage policy applies the same entitlement, so
+ * the fallback cannot hand a free account the bytes.
  */
 export async function openProtectedFile(bucket: string, urlOrPath: string, downloadName?: string) {
   // External PDFs are not in our bucket: open them directly.
@@ -177,7 +193,16 @@ export async function openProtectedFile(bucket: string, urlOrPath: string, downl
       },
       body: JSON.stringify({ bucket, path }),
     });
-    if (!res.ok) throw new Error(`serve-material ${res.status}`);
+    if (!res.ok) {
+      if (res.status === 403) {
+        const body = await res.json().catch(() => ({}));
+        if (body?.upgrade) {
+          throw new MaterialGated(body.error ?? "This study material is part of the full plan.");
+        }
+        throw new Error(body?.error ?? "Not allowed");
+      }
+      throw new Error(`serve-material ${res.status}`);
+    }
     // Bound the body too: headers can arrive and then the stream stall.
     const blob = await withDeadline(res.blob(), RENDER_TIMEOUT_MS);
     const url = URL.createObjectURL(blob);
@@ -190,8 +215,10 @@ export async function openProtectedFile(bucket: string, urlOrPath: string, downl
     setTimeout(() => URL.revokeObjectURL(url), 120_000);
   } catch (error) {
     // No session is not a fallback case: the signed-URL route cannot work either
-    // while the bucket is private, so report it as what it is.
-    if (error instanceof SignInRequired) {
+    // while the bucket is private, so report it as what it is. A plan refusal is
+    // also not a transport failure; the same entitlement is enforced by Storage,
+    // so falling back would only turn a clear upgrade prompt into a 400.
+    if (error instanceof SignInRequired || error instanceof MaterialGated) {
       closeTab(tab);
       throw error;
     }

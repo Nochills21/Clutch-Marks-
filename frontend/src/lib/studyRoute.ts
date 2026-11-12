@@ -62,7 +62,7 @@ export function resolveStudyRoute(
   if (!level) return { status: "level-missing", subject };
 
   // Embedded rows arrive in no guaranteed order; the pages have always shown
-  // topics by `sort_order`, and the free lesson depends on that order.
+  // topics by `sort_order`, and the course list depends on that order.
   const topics = [...(level.topics ?? [])].sort(
     (a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name),
   );

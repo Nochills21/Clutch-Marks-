@@ -6,22 +6,38 @@
 //
 // Access, in order:
 //   1. 401 — no bearer token / invalid session.
-//   2. 403 "Account not yet approved" — the approval gate every student
-//      function shares.
-//   3. 403 "plan_required" — no active subscription (admins exempt). This is
+//   2. 403 "plan_required" — no active subscription (admins exempt). This is
 //      the paid gate; `has_active_plan()` is the single source of truth and it
 //      is checked *here*, not in the browser, because the browser is not a
 //      security boundary.
 //
 // Then: read the answer scripts out of the private `homework-uploads` bucket
 // (service role, restricted to the caller's own folder), mark them with a
-// Workers AI model, audit-log the correction, and persist the result.
+// Gemini model (Workers AI when AI_PROVIDER=cloudflare), audit-log the correction, and persist the result.
+//
+// On the Gemini path a PDF script is sent WHOLE (inline_data, application/pdf)
+// — Gemini renders the pages itself, so scans with no text layer mark fine.
+// The in-function text extractor remains only for the Workers AI fallback
+// (its models cannot ingest PDFs); published mark schemes are read with unpdf.
 //
 // Two audit facts worth knowing: `ai_audit_log.action` for this work is
 // 'paper_correction' (the CHECK constraint that omitted it is fixed by
 // 20261008140000), and a failed audit write must never lose a student's marks.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+// Mark schemes are board PDFs whose text is stored as hex CIDs with ToUnicode
+// maps; the small extractor below only understands literal `(…)Tj`, so it read
+// a real 414 KB scheme as 13 characters. unpdf handles both encodings.
+import { extractText, getDocumentProxy } from "https://esm.sh/unpdf@2.1.0";
+import { type MarkPoint, normaliseChecklist, normaliseMarks, questionList } from "./marks.ts";
+import { cardsFromMissedPoints } from "./reviewQueue.ts";
+import {
+  type BandCriterion,
+  ENGLISH_SYSTEM_PROMPT,
+  englishRubric,
+  isEnglishSubject,
+  reconcileBand,
+} from "./englishMarker.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -29,8 +45,12 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-// Optional: free override to switch providers without redeploying env vars.
-const PROVIDER = Deno.env.get("AI_PROVIDER") || "cloudflare";
+// Marking provider. Gemini is the default; AI_PROVIDER=cloudflare restores
+// Workers AI (and its vision chain) without a code change.
+const PROVIDER = Deno.env.get("AI_PROVIDER") || "gemini";
+// Only Gemini can ingest a whole PDF; the Workers AI models take images, so
+// on that fallback a PDF still goes through the text extractor.
+const PDF_NATIVE = PROVIDER === "gemini";
 
 // Workers AI retires models; a stale or bare name is rejected outright
 // ("No such model"). `llama-3.1-8b-instruct` was deprecated on 2026-05-30 and
@@ -65,6 +85,13 @@ const VISION_MODEL_CANDIDATES: string[] = [
 const ANSWER_BUCKET = "homework-uploads";
 const MAX_ANSWER_FILES = 6;
 const MAX_ANSWER_TOTAL_BYTES = 20 * 1024 * 1024;
+/**
+ * Cap on the *raw* bytes we attach inline on the Gemini path. Base64 inflates
+ * by 4/3 and Gemini's per-request ceiling is 20 MB including the prompt, so
+ * 14 MB raw (~18.7 MB base64) leaves headroom; the client already caps each
+ * file at 12 MB, so only a multi-file upload can reach this.
+ */
+const MAX_INLINE_TOTAL_BYTES = 14 * 1024 * 1024;
 /** Cap on extracted PDF text handed to the model, so a huge paper still fits. */
 const MAX_EXTRACTED_CHARS = 24_000;
 /**
@@ -103,6 +130,18 @@ interface CorrectedPaper {
   feedback: string;
   grade: number;
   comment: string;
+  /** Phase 3.1: one entry per mark-scheme point, rendered as a checklist. */
+  mark_points: MarkPoint[];
+  /**
+   * Phase 3.3: which regime marked this question. "band" means the marks came
+   * from a descriptor grid, not from points — the panel labels it accordingly
+   * and must not compare a criterion count against the mark.
+   */
+  marking_mode?: "mark_scheme" | "band";
+  /** The question-level band label, when the paper has bands. */
+  band?: string;
+  /** The band criteria this question was marked on (writing tasks only). */
+  criteria?: BandCriterion[];
   watermark: string;
   audit_ref: string;
 }
@@ -131,7 +170,7 @@ type ChatMessage = { role: string; content: string | unknown[] };
 async function callCloudflareAI(
   model: string,
   messages: ChatMessage[],
-  maxTokens = 4096,
+  maxTokens = 6144,
 ): Promise<unknown> {
   const apiKey = Deno.env.get("CLOUDFLARE_API_KEY");
   const accountId = Deno.env.get("CLOUDFLARE_ACCOUNT_ID");
@@ -145,7 +184,9 @@ async function callCloudflareAI(
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({ messages, max_tokens: maxTokens }),
+      // Low temperature: marking must be deterministic — the same script
+      // marked twice should get the same marks. Creativity here is a bug.
+      body: JSON.stringify({ messages, max_tokens: maxTokens, temperature: 0.2 }),
     },
   );
   if (!res.ok) {
@@ -159,6 +200,104 @@ async function callCloudflareAI(
     );
   }
   return data.result?.response ?? "";
+}
+
+/**
+ * Google Gemini, through the generativelanguage REST API.
+ *
+ * The key travels in the x-goog-api-key header, never in the URL, so it cannot
+ * land in an access log. One multimodal model reads typed text and page photos
+ * alike, so this path has no vision fallback chain. `messages` keeps the shape
+ * the Cloudflare path uses; geminiParts converts it.
+ */
+const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
+
+function geminiParts(content: string | unknown[]): unknown[] {
+  if (typeof content === "string") return [{ text: content }];
+  return content.map((item) => {
+    const part = item as
+      | { type?: string; image_url?: { url?: string }; file?: { url?: string }; text?: string }
+      | null;
+    // Both page photos (image_url) and whole PDFs (file) travel as base64 data
+    // URLs; the mime type in the data URL picks the inline_data type, so one
+    // conversion serves both shapes.
+    const dataUrl = part?.type === "file"
+      ? String(part.file?.url ?? "")
+      : part?.type === "image_url"
+      ? String(part.image_url?.url ?? "")
+      : "";
+    if (dataUrl) {
+      const match = /^data:([^;]+);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+      if (!match) throw new Error("Uploaded page image or PDF was not a base64 data URL");
+      return { inline_data: { mime_type: match[1], data: match[2] } };
+    }
+    return { text: String(part?.text ?? "") };
+  });
+}
+
+/** Gemini answered 429: the daily or per-minute free-tier limit was hit. */
+class GeminiQuotaError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "GeminiQuotaError";
+  }
+}
+
+async function callGemini(
+  messages: ChatMessage[],
+): Promise<{ text: string; model: string }> {
+  const apiKey = Deno.env.get("GEMINI_API_KEY");
+  if (!apiKey) throw new Error("GEMINI_API_KEY not set");
+  const system = messages
+    .filter((m) => m.role === "system")
+    .map((m) => String(m.content))
+    .join("\n\n");
+  const contents = messages
+    .filter((m) => m.role !== "system")
+    .map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: geminiParts(m.content),
+    }));
+  const res = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/" +
+      GEMINI_MODEL + ":generateContent",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      // Low temperature for the same reason as Workers AI: marks must repeat.
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 32768,
+          responseMimeType: "application/json",
+        },
+      }),
+    },
+  );
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    const message = "Gemini API error: " + res.status + " " + detail.slice(0, 300);
+    if (res.status === 429) throw new GeminiQuotaError(message);
+    throw new Error(message);
+  }
+  const data = await res.json();
+  const candidate = data?.candidates?.[0];
+  const parts: Array<{ text?: unknown }> = Array.isArray(candidate?.content?.parts)
+    ? candidate.content.parts
+    : [];
+  const text = parts.map((p) => String(p?.text ?? "")).join("");
+  if (!text.trim()) {
+    const reason = candidate?.finishReason ??
+      data?.promptFeedback?.blockReason ?? "no text returned";
+    const thoughts = data?.usageMetadata?.thoughtsTokenCount ?? "?";
+    throw new Error("Gemini returned no marking text (" + reason + ", thoughts=" + thoughts + ")");
+  }
+  return { text, model: GEMINI_MODEL };
 }
 
 // OpenAI fallback (AI_PROVIDER=openai)
@@ -184,32 +323,52 @@ async function callOpenAiCompat(
 /** What the marker was given, so the prompt can say so. */
 type SubmissionSource = "paste" | "upload" | "mixed";
 
-const SYSTEM_PROMPT = `You are an expert Cambridge IGCSE / AS / A-Level examiner for Mathematics (0580/9709), Physics (0625/9702) and Computer Science (0478/9618).
+const SYSTEM_PROMPT = `You are an expert examiner for Edexcel IAL and Cambridge IGCSE / AS / A-Level Mathematics (0580/9709), Physics (0625/9702) and Computer Science (0478/9618). Mark strictly, like a real examiner: every mark is evidence-based, never impression-based.
 
 Read the student's answer, compare it against the mark scheme, and return a structured JSON array with one object per question.
 
 Each object MUST have exactly these keys:
 - question: the question text
-- original_answer: what the student actually wrote
-- correct_answer: the examiner's model answer
+- original_answer: what the student actually wrote (transcribe faithfully, do not tidy it up)
+- correct_answer: the examiner's model answer from the mark scheme
 - marks_earned: integer marks awarded
-- total_marks: total marks for the question
-- feedback: 1-2 sentences on what was right / what to fix
+- total_marks: the question's total from its bracket (e.g. "(3)") or the mark scheme — never invent or rescale a total
+- feedback: 1-2 sentences on what was right / what to fix, in a tutor's voice, kind but precise
 - grade: percentage for this question (0-100)
 - comment: 1-2 sentences on the grade
+- mark_points: one entry per mark-scheme point, in scheme order, each an object with exactly:
+  - point: the scheme's own label and wording, e.g. "M1 — substitutes u = 0, a = 2 into v = u + at"
+  - marks: integer marks this one scheme point is worth — 1 unless the scheme awards several marks for the same statement (e.g. "all factors of 18" is one statement worth 2). Never duplicate one statement to fake one-per-mark.
+  - verdict: "PASS" or "MISS" — nothing else
+  - evidence: the words, numbers or symbols from the student's answer that earned it (PASS) or the specific defect that lost it (MISS), quoted from their writing. Use "" only when the question was left blank.
+  - accept_equivalents: array of other phrasings the scheme accepts (the scheme's "oe" / alternative answers). [] when the scheme names none.
+  - reject_contradictions: array of what cancels the mark per the scheme. [] when the scheme names none.
+  - ignore_clauses: array of what the scheme tells the examiner to ignore (e.g. "awrt 2 s.f.", "ignore units", "allow spelling"). [] when it says nothing.
 
-Rules:
-- Do NOT invent marks; only award what the mark scheme clearly supports.
-- Award method and follow-through marks: correct working with a wrong final answer still earns credit.
-- Be kind but precise; the tone should be a tutor giving feedback, not a robot.
+How the checklist must agree with the marks:
+- The sum of "marks" across mark_points must equal total_marks, and the sum of "marks" on PASS entries must equal marks_earned. If a single scheme statement carries 2 marks and the student earns only one of them, split it into the two marks the scheme actually awards; never mark an indivisible statement PASS for one and MISS for the other.
+- A PASS is only allowed when evidence quotes something the student actually wrote. If you cannot quote it, the verdict is MISS.
+- Never write a verdict to make the totals agree. If the scheme is ambiguous, mark MISS and say why in evidence — the student can see the point is disputed.
+
+How marks work (Edexcel M/A/B; Cambridge method/accuracy equivalents):
+- M (method): the correct method applied to the question — award it even when an arithmetic slip ruins the final answer.
+- A (accuracy): the correct final answer from correct working, to the stated accuracy (significant figures, nearest integer, exact form). A wrong final answer loses the A mark, never the M marks already earned.
+- B (independent): accuracy marks independent of method — award whenever the required result appears.
+- Follow-through: an early error is penalised ONCE. Working that correctly follows through from the student's own (wrong) value still earns its method marks.
+- A correct answer with no working earns full marks only if the scheme allows it; otherwise award the answer marks, withhold the method marks, and say so.
+
+Anti-hallucination rules (hard requirements):
+- QUOTE TO DEDUCT: every mark you withhold must be tied to a specific defect you QUOTE from the student's answer in feedback (their numbers, symbols or words), or to a blank/unattempted question you name as such. If you cannot point at the defect, award the mark.
+- Do not invent requirements the question and scheme never set (working format, layout, extra steps, restating the question). Mark what is written.
+- Do not downgrade correct mathematics: an equivalent form (unsimplified fraction, exact surd, a correct alternative method) earns full credit unless the question forbids it.
 - Fill in correct_answer from the mark scheme even if the student got nothing.
 - Never output anything except the JSON array.`;
 
 const VISION_INSTRUCTIONS = `
-The student's answers arrive as photographs or scans of their handwritten script.
+The student's answers arrive as photographs, scans, or PDFs of their handwritten script.
 - Transcribe each answer you can read before judging it, and use your transcription as original_answer.
 - Handwriting is often ambiguous: if a value is genuinely illegible, say so in feedback and award no marks for it rather than guessing.
-- The page images are the student's whole script, so find the question numbers on the page yourself.
+- The attached pages or PDF pages are the student's whole script, so find the question numbers on the page yourself.
 - Answer every question you can identify, in question order.`;
 
 /** Tolerate markdown fences, a JSON string, or an already-parsed value. */
@@ -316,33 +475,65 @@ function textFromTextBlock(block: string): string[] {
   return out;
 }
 
-/** Walk every FlateDecode stream that carries a text block. */
+/** Walk every FlateDecode stream that carries a text block.
+ *
+ * Byte-level throughout, deliberately: `TextDecoder("latin1")` is NOT
+ * byte-exact — WHATWG maps the label to windows-1252, so every byte in
+ * 0x80–0x9F decodes to a C1 control's lookalike (0x93 becomes U+201C) and
+ * `charCodeAt` can never rebuild the original bytes. Slicing the string and
+ * inflating the rebuild corrupted every compressed stream that happened to
+ * contain such a byte — i.e. essentially every real mark scheme — so scheme
+ * grounding silently never loaded and the marker fell back to its own memory.
+ * Only the inflated (or raw) *text* is ever decoded as a string.
+ */
 async function eachTextStream(
   bytes: Uint8Array,
   visit: (decoded: string) => void,
 ): Promise<void> {
-  // latin1 decoding is byte-exact, so charCodeAt round-trips the raw bytes.
-  const raw = new TextDecoder("latin1").decode(bytes);
+  const STREAM = [0x73, 0x74, 0x72, 0x65, 0x61, 0x6d]; // "stream"
+  const ENDSTREAM = [0x65, 0x6e, 0x64, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d]; // "endstream"
+  const indexOf = (from: number, needle: number[]): number => {
+    for (let i = from; i + needle.length <= bytes.length; i += 1) {
+      let hit = true;
+      for (let j = 0; j < needle.length; j += 1) {
+        if (bytes[i + j] !== needle[j]) {
+          hit = false;
+          break;
+        }
+      }
+      if (hit) return i;
+    }
+    return -1;
+  };
+
   let searchFrom = 0;
 
   for (;;) {
-    const start = raw.indexOf("stream", searchFrom);
+    let start = indexOf(searchFrom, STREAM);
+    // The spec requires an EOL right after `stream`: without it this is the
+    // tail of an `endstream` (or binary data), not a stream boundary.
+    while (
+      start !== -1 &&
+      bytes[start + STREAM.length] !== 0x0d &&
+      bytes[start + STREAM.length] !== 0x0a
+    ) {
+      start = indexOf(start + 1, STREAM);
+    }
     if (start === -1) break;
-    const end = raw.indexOf("endstream", start);
+    const end = indexOf(start, ENDSTREAM);
     if (end === -1) break;
-    searchFrom = end + 9;
+    searchFrom = end + ENDSTREAM.length;
 
     // Skip the EOL that must follow the `stream` keyword.
-    let dataStart = start + 6;
-    if (raw[dataStart] === "\r") dataStart += 1;
-    if (raw[dataStart] === "\n") dataStart += 1;
+    let dataStart = start + STREAM.length;
+    if (bytes[dataStart] === 0x0d) dataStart += 1;
+    if (bytes[dataStart] === 0x0a) dataStart += 1;
     let dataEnd = end;
-    if (raw[dataEnd - 1] === "\n") dataEnd -= 1;
-    if (raw[dataEnd - 1] === "\r") dataEnd -= 1;
+    if (bytes[dataEnd - 1] === 0x0a) dataEnd -= 1;
+    if (bytes[dataEnd - 1] === 0x0d) dataEnd -= 1;
     if (dataEnd <= dataStart) continue;
 
-    const chunk = new Uint8Array(dataEnd - dataStart);
-    for (let i = dataStart; i < dataEnd; i += 1) chunk[i - dataStart] = raw.charCodeAt(i);
+    const chunk = bytes.subarray(dataStart, dataEnd);
 
     // Streams are usually Flate-compressed, but some are stored raw.
     const decoded = (await inflate(chunk)) ?? new TextDecoder("latin1").decode(chunk);
@@ -374,6 +565,39 @@ async function extractPdfText(bytes: Uint8Array): Promise<string> {
 /* ───────────────────────── mark scheme grounding ──────────────────────── */
 
 /**
+ * What happened when the worker looked for the paper's published mark scheme.
+ *
+ * This is deliberately a result type, not `text | null`: a paper with no scheme
+ * on file may still be marked (honestly labelled ungrounded), while a scheme
+ * that is linked but unreadable must fail closed. Collapsing both into `null`
+ * is what let the old worker return a clean 200 while marking from memory.
+ */
+type MarkSchemeResult =
+  | {
+    status: "loaded";
+    loaded: true;
+    chars: number;
+    path: string;
+    pages: number;
+    extractor: "unpdf";
+    text: string;
+  }
+  | {
+    status: "missing" | "unreadable" | "not_requested";
+    loaded: false;
+    chars: 0;
+    path: string | null;
+    reason?: string;
+  };
+
+/** Read the text layer of a mark-scheme PDF with pdf.js (via unpdf). */
+async function extractMarkSchemeText(bytes: Uint8Array): Promise<{ text: string; pages: number }> {
+  const pdf = await getDocumentProxy(bytes);
+  const { totalPages, text } = await extractText(pdf, { mergePages: true });
+  return { text: Array.isArray(text) ? text.join("\n") : text, pages: totalPages };
+}
+
+/**
  * The published mark scheme for the paper the student sat, read out of the
  * private `past-papers` bucket.
  *
@@ -381,15 +605,16 @@ async function extractPdfText(bytes: Uint8Array): Promise<string> {
  * the paper in the prompt, but nothing ever loaded its mark scheme, so "marked
  * against the mark scheme" was a promise the function could not keep — and a
  * student's method mark turned on whether the model happened to recall the
- * scheme. Best effort throughout: no paper named, no scheme on file, or a
- * scanned (text-less) PDF all fall back to the previous behaviour rather than
- * failing the marking.
+ * scheme. A missing scheme is now surfaced as `missing`; a scheme that exists
+ * but cannot be read is `unreadable` and the caller refuses to mark.
  */
 async function loadMarkScheme(
   admin: ReturnType<typeof createClient>,
   paperRef: { id?: string; markSchemeUrl?: string | null } | null,
-): Promise<{ path: string; text: string } | null> {
-  if (!paperRef) return null;
+): Promise<MarkSchemeResult> {
+  if (!paperRef) {
+    return { status: "missing", loaded: false, chars: 0, path: null, reason: "no paper was selected" };
+  }
 
   let path = typeof paperRef.markSchemeUrl === "string" ? paperRef.markSchemeUrl.trim() : "";
   if (!path && paperRef.id) {
@@ -398,10 +623,36 @@ async function loadMarkScheme(
       .select("mark_scheme_url")
       .eq("id", paperRef.id)
       .maybeSingle();
-    if (error) console.error("ai-correction: mark scheme lookup failed:", error.message);
+    if (error) {
+      console.error("ai-correction: mark scheme lookup failed:", error.message);
+      return {
+        status: "unreadable",
+        loaded: false,
+        chars: 0,
+        path: null,
+        reason: "the paper's mark scheme link could not be looked up",
+      };
+    }
     path = String(data?.mark_scheme_url ?? "").trim();
   }
-  if (!path || !path.toLowerCase().endsWith(".pdf")) return null;
+  if (!path) {
+    return {
+      status: "missing",
+      loaded: false,
+      chars: 0,
+      path: null,
+      reason: "this paper has no mark scheme on file",
+    };
+  }
+  if (!path.toLowerCase().endsWith(".pdf")) {
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: "the stored mark scheme is not a PDF",
+    };
+  }
   // Accept a bare object path or a bucket-qualified one.
   path = path.replace(/^past-papers\//, "").replace(/^\/+/, "");
 
@@ -410,13 +661,58 @@ async function loadMarkScheme(
     .download(path);
   if (downloadError || !blob) {
     console.error("ai-correction: mark scheme download failed:", path, downloadError?.message);
-    return null;
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: "the stored mark scheme could not be downloaded",
+    };
   }
 
-  const text = await extractPdfText(new Uint8Array(await blob.arrayBuffer()));
-  if (text.length < MIN_MARK_SCHEME_CHARS) return null;
-  console.log("ai-correction: mark scheme loaded:", path, text.length, "chars");
-  return { path, text: text.slice(0, MAX_MARK_SCHEME_CHARS) };
+  let extracted: { text: string; pages: number };
+  try {
+    extracted = await extractMarkSchemeText(new Uint8Array(await blob.arrayBuffer()));
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("ai-correction: mark scheme extraction failed:", path, detail);
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: "the stored mark scheme could not be read as text",
+    };
+  }
+
+  const text = extracted.text.trim();
+  if (text.length < MIN_MARK_SCHEME_CHARS) {
+    console.error("ai-correction: mark scheme text too short:", path, text.length, "chars");
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: `only ${text.length} characters could be read`,
+    };
+  }
+  console.log(
+    "ai-correction: mark scheme loaded:",
+    path,
+    text.length,
+    "chars across",
+    extracted.pages,
+    "pages",
+  );
+  return {
+    status: "loaded",
+    loaded: true,
+    chars: text.length,
+    path,
+    pages: extracted.pages,
+    extractor: "unpdf",
+    text: text.slice(0, MAX_MARK_SCHEME_CHARS),
+  };
 }
 
 /* ───────────────────────────── main handler ───────────────────────────── */
@@ -449,18 +745,15 @@ export async function handler(req: Request): Promise<Response> {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    // ── gate 1: approval ────────────────────────────────────────────────
+    // ── caller role: only the admin plan-exemption matters ────────────────────────────────────────────────
     const { data: roleRow } = await admin
       .from("user_roles")
       .select("is_approved, role")
       .eq("user_id", user.id)
       .maybeSingle();
     const isAdmin = roleRow?.role === "admin" && roleRow?.is_approved === true;
-    if (!roleRow?.is_approved && roleRow?.role !== "admin") {
-      return json({ error: "Account not yet approved" }, 403);
-    }
 
-    // ── gate 2: plan ────────────────────────────────────────────────────
+    // ── plan gate ────────────────────────────────────────────────────
     // Fail closed. If the helper is missing (migration not applied) this is a
     // 503 rather than a 403 so the failure is not misreported to a paying
     // student as "you need to upgrade".
@@ -479,6 +772,34 @@ export async function handler(req: Request): Promise<Response> {
         code: "plan_required",
         upgrade: true,
       }, 403);
+    }
+
+    // ── rate limit ───────────────────────────────────────────────────────
+    // The plan gate decides who may mark; it says nothing about how often.
+    // This is the one path in the app that spends money on every call, so it
+    // is throttled per account: six markings an hour is above any plausible
+    // revision session and far below what a loop would burn. The check fails
+    // closed (503) rather than open, so a broken limiter cannot become a
+    // free-for-all, and it fails with its own message so a paying student is
+    // never told to upgrade because of it.
+    const { data: limitRows, error: limitError } = await admin.rpc("consume_rate_limit", {
+      _bucket: "ai_marking",
+      _subject: user.id,
+      _limit: 6,
+      _window_seconds: 3600,
+    });
+    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
+    if (limitError) {
+      console.error("ai-correction: rate limit check failed:", limitError.message);
+      return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+    }
+    if (limit && limit.allowed === false) {
+      const minutes = Math.max(1, Math.ceil((limit.retry_after ?? 60) / 60));
+      return json({
+        error: `You have used your markings for this hour. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+        code: "rate_limited",
+        retry_after: limit.retry_after ?? 60,
+      }, 429);
     }
 
     // ── input ───────────────────────────────────────────────────────────
@@ -520,6 +841,7 @@ export async function handler(req: Request): Promise<Response> {
     // inside the caller's own folder. Without the second one a student could
     // ask us to download and mark another account's upload.
     const images: { dataUrl: string; name: string }[] = [];
+    const pdfs: { dataUrl: string; name: string }[] = [];
     const pdfTexts: string[] = [];
     const acceptedFiles: AnswerFile[] = [];
     let totalBytes = 0;
@@ -541,7 +863,11 @@ export async function handler(req: Request): Promise<Response> {
         return json({ error: `Could not read one of your uploads (${file.name ?? file.path}).` }, 400);
       }
       totalBytes += blob.size;
-      if (totalBytes > MAX_ANSWER_TOTAL_BYTES) {
+      // The Gemini path base64-inlines everything, so its real budget is the
+      // inflated payload, not the raw bytes; Workers AI extracts text instead
+      // and keeps the old raw-bytes cap.
+      const byteCap = PDF_NATIVE ? MAX_INLINE_TOTAL_BYTES : MAX_ANSWER_TOTAL_BYTES;
+      if (totalBytes > byteCap) {
         return json({
           error: "Those uploads are too large to mark together — try fewer or smaller pages.",
         }, 413);
@@ -563,8 +889,23 @@ export async function handler(req: Request): Promise<Response> {
           name: file.name ?? file.path,
         });
       } else if (isPdf) {
-        const extracted = await extractPdfText(new Uint8Array(await blob.arrayBuffer()));
-        if (extracted) pdfTexts.push(extracted);
+        if (PDF_NATIVE) {
+          // Send the PDF whole: Gemini renders every page itself, so a scan
+          // with no text layer marks exactly like typed answers. The old
+          // extractor returned "" for scans and the student was told to
+          // re-photograph their own paper — the scraper failing is why the
+          // corrector "didn't work" for PDF uploads.
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let binary = "";
+          for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+          pdfs.push({
+            dataUrl: `data:application/pdf;base64,${btoa(binary)}`,
+            name: file.name ?? file.path,
+          });
+        } else {
+          const extracted = await extractPdfText(new Uint8Array(await blob.arrayBuffer()));
+          if (extracted) pdfTexts.push(extracted);
+        }
       } else {
         return json({
           error: `We can mark PDFs and photos of your script, not ${ext || "that file type"}.`,
@@ -573,11 +914,13 @@ export async function handler(req: Request): Promise<Response> {
       acceptedFiles.push(file);
     }
 
-    const source: SubmissionSource = images.length + pdfTexts.length > 0
+    const source: SubmissionSource = images.length + pdfs.length + pdfTexts.length > 0
       ? (hasTyped ? "mixed" : "upload")
       : "paste";
 
-    if (source !== "paste" && images.length === 0 && pdfTexts.length === 0) {
+    // Only reachable on the Workers AI fallback now: on Gemini a PDF always
+    // reaches the model whole, whatever is (or isn't) in its text layer.
+    if (source !== "paste" && images.length === 0 && pdfs.length === 0 && pdfTexts.length === 0) {
       return json({
         error:
           "We couldn't read any text from that PDF — it looks like a scan. Upload photographs of your pages instead, or type your answers.",
@@ -586,6 +929,11 @@ export async function handler(req: Request): Promise<Response> {
 
     // ── marking context ─────────────────────────────────────────────────
     let rubric = "";
+    // Phase 3.3: English is marked on band descriptors, not on M1/A1 points,
+    // so it gets its own prompt and rubric. The detection is server-side and
+    // keyed on the subject row, never on anything the browser sends.
+    let english = false;
+    let subjectName = "";
     if (subjectLevelId) {
       const { data: levelRow } = await supabase
         .from("subject_levels")
@@ -597,7 +945,14 @@ export async function handler(req: Request): Promise<Response> {
         .select("id, name, slug")
         .in("id", levelRow ? [levelRow.subject_id] : []);
       const subject = subjectRows?.[0];
-      rubric = `
+      subjectName = String(subject?.name ?? "");
+      english = isEnglishSubject(
+        subject?.slug as string | undefined,
+        subject?.name as string | undefined,
+      );
+      rubric = english
+        ? englishRubric(subjectName, levelRow?.level as string | undefined)
+        : `
 ## Subject context
 - Subject: ${subject?.name ?? "IGCSE / AS / A-Level"}
 - Level: ${levelRow?.level ?? ""}
@@ -623,7 +978,7 @@ Mark scheme style:
 
     const typedText = hasTyped
       ? (Array.isArray(rawPaper)
-        ? rawPaper.map((p: { question?: string; idx?: number; answer?: string; text?: string }) =>
+        ? rawPaper.map((p: { idx?: number; question?: string; answer?: string; text?: string }) =>
           `Q: ${p.question || "Question " + (p.idx ?? "")}\nStudent answer: ${p.answer || p.text || ""}`
         ).join("\n\n---\n\n")
         : String(rawPaper))
@@ -632,9 +987,54 @@ Mark scheme style:
     const textSections: string[] = [rubric];
 
     // The mark scheme is the authority the marks are awarded against, so it
-    // goes in ahead of the student's answers.
-    const markScheme = await loadMarkScheme(admin, paperRef);
-    if (markScheme) {
+    // goes in ahead of the student's answers. English has no scheme on file —
+    // the 0500 and 9280 papers are catalogue-only — and its bands are in the
+    // prompt instead, so asking for one would only add M/A/B language the
+    // English prompt forbids.
+    const markScheme: MarkSchemeResult = english
+      ? { status: "not_requested", loaded: false, chars: 0, path: null }
+      : await loadMarkScheme(admin, paperRef);
+
+    // A linked scheme that cannot be read is not a reason to guess. Refuse
+    // before the model call so a wrong key cannot be presented as grounded.
+    if (markScheme.status === "unreadable") {
+      console.error("ai-correction: mark scheme unavailable:", markScheme.path, markScheme.reason);
+      const warning =
+        "The stored mark scheme could not be read, so no marking was attempted.";
+      return json({
+        error:
+          "The mark scheme for this paper could not be read, so the AI marker would be guessing. Nothing was marked — please report this paper on the feedback page.",
+        code: "mark_scheme_unavailable",
+        mark_scheme: {
+          loaded: false,
+          chars: 0,
+          pages: null,
+          path: markScheme.path,
+          extractor: null,
+          status: markScheme.status,
+          reason: markScheme.reason,
+          warning,
+        },
+        grounding: {
+          status: "ungrounded",
+          loaded: false,
+          chars: 0,
+          path: markScheme.path,
+          warning,
+        },
+      }, 422);
+    }
+
+    const groundingStatus = markScheme.status === "loaded"
+      ? "grounded"
+      : markScheme.status === "not_requested"
+      ? "not_applicable"
+      : "ungrounded";
+    const groundingWarning = groundingStatus === "ungrounded"
+      ? "No mark scheme is on file for this paper. Marks were awarded from the model's syllabus knowledge, not the official scheme — treat them as indicative and check the board's published scheme."
+      : null;
+
+    if (markScheme.status === "loaded") {
       textSections.push(
         `## Official mark scheme for this paper (authoritative)\n` +
           `Award marks exactly as it specifies: the per-question totals, method (M) marks, ` +
@@ -642,6 +1042,11 @@ Mark scheme style:
           `acceptable answer listed here, award the marks even when the wording differs. ` +
           `If a question they answered is not covered by this extract, mark it from your own ` +
           `knowledge of the syllabus and say so in the feedback.\n\n${markScheme.text}`,
+      );
+    } else if (groundingWarning) {
+      textSections.push(
+        `## Mark scheme grounding\n${groundingWarning}\n` +
+          `Do not claim to quote an official mark scheme. Say in each question's feedback that the scheme was unavailable.`,
       );
     }
 
@@ -655,6 +1060,11 @@ Mark scheme style:
         }`,
       );
     }
+    if (pdfs.length > 0) {
+      textSections.push(
+        `## Uploaded script (${pdfs.length} PDF file${pdfs.length === 1 ? "" : "s"} attached in full — read every page yourself, including handwritten pages)`,
+      );
+    }
     if (images.length > 0) {
       textSections.push(
         `## Uploaded script (${images.length} page image${images.length === 1 ? "" : "s"} attached, in order)`,
@@ -663,31 +1073,68 @@ Mark scheme style:
     textSections.push("## Instructions\nReturn ONLY a JSON array. No markdown fences, no explanations outside the JSON.");
 
     const fullPrompt = textSections.filter(Boolean).join("\n\n");
-    const systemPrompt = images.length > 0 ? SYSTEM_PROMPT + VISION_INSTRUCTIONS : SYSTEM_PROMPT;
+    const basePrompt = english ? ENGLISH_SYSTEM_PROMPT : SYSTEM_PROMPT;
+    const systemPrompt = images.length + pdfs.length > 0
+      ? basePrompt + VISION_INSTRUCTIONS
+      : basePrompt;
 
     // ── call the model ──────────────────────────────────────────────────
     const requestedModel = typeof model === "string" && model.trim() ? model.trim() : "";
-    const textModel = PROVIDER === "cloudflare"
+    const textModel = PROVIDER === "gemini"
+      ? GEMINI_MODEL
+      : PROVIDER === "cloudflare"
       ? resolveModel(requestedModel)
       : (requestedModel || "gpt-4o-mini");
+
+    // Text-only prompts stay plain strings; a photographed script adds one
+    // image_url part per page and a PDF script one file part per document, in
+    // order. geminiParts turns both into Gemini inline_data; only images ever
+    // reach the Workers AI path (pdfs is empty there).
+    const multimodalMessages: ChatMessage[] = [
+      { role: "system", content: systemPrompt },
+      {
+        role: "user",
+        content: images.length + pdfs.length > 0
+          ? [
+              { type: "text", text: fullPrompt },
+              ...images.map((img) => ({
+                type: "image_url",
+                image_url: { url: img.dataUrl },
+              })),
+              ...pdfs.map((pdf) => ({
+                type: "file",
+                file: { url: pdf.dataUrl },
+              })),
+            ]
+          : fullPrompt,
+      },
+    ];
 
     let llmOutput: unknown;
     let modelName = textModel;
 
-    if (images.length > 0 && PROVIDER === "cloudflare") {
-      const messages: ChatMessage[] = [
-        { role: "system", content: systemPrompt },
-        {
-          role: "user",
-          content: [
-            { type: "text", text: fullPrompt },
-            ...images.map((img) => ({
-              type: "image_url",
-              image_url: { url: img.dataUrl },
-            })),
-          ],
-        },
-      ];
+    if (PROVIDER === "gemini") {
+      let gemini: { text: string; model: string };
+      try {
+        gemini = await callGemini(multimodalMessages);
+      } catch (error) {
+        // Record each refusal so /admin/ai-quota can show how close marking is
+        // to the limit. Non-fatal: the student still gets the 503 below.
+        if (error instanceof GeminiQuotaError) {
+          const { error: quotaError } = await admin.from("ai_audit_log").insert({
+            user_id: user.id,
+            action: "quota_exhausted",
+            model: GEMINI_MODEL,
+            provider: "gemini",
+            output_preview: error.message.slice(0, 300),
+          });
+          if (quotaError) console.error("ai-correction quota log failed:", quotaError.message);
+        }
+        throw error;
+      }
+      llmOutput = gemini.text;
+      modelName = gemini.model;
+    } else if (images.length > 0 && PROVIDER === "cloudflare") {
       // Keep every candidate's failure, not just the last one: the chain ends
       // with older models whose payload shape differs, so the final error used
       // to be the least informative one. The detail stays server-side (the
@@ -696,7 +1143,7 @@ Mark scheme style:
       const visionFailures: string[] = [];
       for (const candidate of visionModelCandidates()) {
         try {
-          llmOutput = await callCloudflareAI(candidate, messages);
+          llmOutput = await callCloudflareAI(candidate, multimodalMessages);
           modelName = candidate;
           cachedVisionModel = candidate;
           break;
@@ -727,27 +1174,55 @@ Mark scheme style:
       modelName = textModel;
     }
 
-    const parsed = parseModelJson(llmOutput);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    const parsed = questionList(parseModelJson(llmOutput));
+    if (!parsed || parsed.length === 0) {
       throw new Error("The marking model returned no usable results. Please try again.");
     }
 
     const auditRef = crypto.randomUUID();
 
-    const corrected: CorrectedPaper[] = parsed.map((raw: Record<string, unknown> | null | undefined, idx: number) => {
-      const marksEarned = Number(raw?.marks_earned ?? 0) || 0;
-      const totalMarks = Number(raw?.total_marks ?? 0) || 0;
+    const corrected: CorrectedPaper[] = parsed.map((item, idx: number) => {
+      const raw = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
+      // Bounded to 0..total_marks: a stray model value must never give a
+      // negative mark or a grade above 100% (see marks.ts).
+      const marks = normaliseMarks(raw);
+
+      // Phase 3.3: on an English paper a writing task is marked on band
+      // descriptors, so the criteria are the authority for its marks. A
+      // reading question returns no criteria and keeps the point path below.
+      // The question-level mark is passed in as a fallback, not as the answer:
+      // it is what saves a reply that named a band and dropped the arithmetic
+      // from becoming a 0-mark composition (see englishMarker.ts).
+      const band = english ? reconcileBand(raw, marks.total_marks, marks.marks_earned) : null;
+      const banded = Boolean(band && !band.absent);
+      const earned = banded ? band!.marks_earned : marks.marks_earned;
+      const possible = banded ? band!.total_marks : marks.total_marks;
+      const grade = possible > 0 ? Math.round((earned / possible) * 100) : 0;
+
       return {
-        question: String(raw?.question ?? `Question ${idx + 1}`),
-        original_answer: String(raw?.original_answer ?? ""),
-        correct_answer: String(raw?.correct_answer ?? ""),
-        marks_earned: marksEarned,
-        total_marks: totalMarks,
-        feedback: String(raw?.feedback ?? ""),
-        // Recompute the grade from the marks so a stray model value can never
-        // report more than 100%.
-        grade: totalMarks > 0 ? Math.round((marksEarned / totalMarks) * 100) : 0,
-        comment: String(raw?.comment ?? ""),
+        question: String(raw.question ?? `Question ${idx + 1}`),
+        original_answer: String(raw.original_answer ?? ""),
+        correct_answer: String(raw.correct_answer ?? ""),
+        marks_earned: earned,
+        total_marks: possible,
+        feedback: String(raw.feedback ?? ""),
+        grade,
+        comment: String(raw.comment ?? ""),
+        // Phase 3.1: the per-mark-point checklist the panel renders beside the
+        // mark. Normalised here, not in the browser, so a malformed list cannot
+        // become a UI claim about which marks were awarded. English writing
+        // tasks get one entry per band criterion instead, built server-side
+        // from the same normaliser that reconciled the marks.
+        mark_points: banded
+          ? band!.points
+          : normaliseChecklist(raw, marks.marks_earned).points,
+        marking_mode: banded ? "band" : "mark_scheme",
+        ...(banded
+          ? {
+            band: band!.band,
+            criteria: band!.criteria,
+          }
+          : {}),
         watermark: `Clutch Marks · AI-marked · ${auditRef.slice(0, 8)}`,
         audit_ref: auditRef,
       };
@@ -772,6 +1247,10 @@ Mark scheme style:
       output_preview: JSON.stringify(corrected).slice(0, 2000),
       grade: overallGrade,
       corrected_paper: corrected,
+      mark_scheme_loaded: markScheme.loaded,
+      mark_scheme_chars: markScheme.status === "loaded" ? markScheme.chars : null,
+      mark_scheme_path: markScheme.path,
+      grounding_status: groundingStatus,
       cost_cents: 0,
     });
     // A failed audit write must not lose the student's marking.
@@ -793,8 +1272,22 @@ Mark scheme style:
         ? acceptedFiles.map((f) => ({ bucket: f.bucket, path: f.path, name: f.name ?? null }))
         : null,
       paper_ref: paperRef ?? null,
+      mark_scheme_loaded: markScheme.loaded,
+      mark_scheme_chars: markScheme.status === "loaded" ? markScheme.chars : null,
+      mark_scheme_path: markScheme.path,
+      grounding_status: groundingStatus,
     });
     if (persistError) console.error("ai-correction persist failed:", persistError.message);
+
+    // Phase 3.4: the points this student just lost go into their review queue,
+    // due now. Non-fatal on purpose — a marking must not fail because a card
+    // could not be queued, and the student's marks are already safe above.
+    const reviewQueue = await enqueueMissedPoints(admin, user.id, paperRef, corrected).catch(
+      (err: Error) => {
+        console.error("ai-correction review queue failed:", err.message);
+        return { cards: 0, topics: [] as string[] };
+      },
+    );
 
     return json({
       corrected_papers: corrected,
@@ -803,22 +1296,47 @@ Mark scheme style:
       total_earned: totalEarned,
       audit_ref: auditRef,
       source,
+      review_queue: { enqueued_cards: reviewQueue.cards, focus_topics: reviewQueue.topics },
+      // Phase 3.3: which rubric marked this paper, so the panel and any later
+      // audit can tell a band-marked English script from a point-marked one.
+      marking: {
+        regime: english ? "english_band" : "mark_scheme",
+        subject: subjectName || null,
+        banded_questions: corrected.filter((q) => q.marking_mode === "band").length,
+        grounded: markScheme.loaded,
+      },
       model: modelName,
       watermark: `Clutch Marks · AI-marked · ${auditRef.slice(0, 8)}`,
       // Whether this marking had the paper's published mark scheme to work
       // from — a wrong key here is the difference between a method mark and a
-      // lost one, and the probe asserts it.
-      mark_scheme: markScheme
-        ? { loaded: true, chars: markScheme.text.length }
-        : { loaded: false, chars: 0 },
+      // lost one, and the probe asserts it. `status` distinguishes a paper with
+      // no scheme on file (honestly ungrounded) from a linked scheme that could
+      // not be read (refused with 422 before this point).
+      mark_scheme: {
+        loaded: markScheme.loaded,
+        chars: markScheme.chars,
+        pages: markScheme.status === "loaded" ? markScheme.pages : null,
+        path: markScheme.path,
+        extractor: markScheme.status === "loaded" ? markScheme.extractor : null,
+        status: markScheme.status,
+        ...(markScheme.status === "unreadable" && markScheme.reason ? { reason: markScheme.reason } : {}),
+        ...(groundingWarning ? { warning: groundingWarning } : {}),
+      },
+      grounding: {
+        status: groundingStatus,
+        loaded: markScheme.loaded,
+        chars: markScheme.chars,
+        path: markScheme.path,
+        ...(groundingWarning ? { warning: groundingWarning } : {}),
+      },
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unexpected error";
     // The detail goes to the function log, never to the student: an upstream
     // body like "Cloudflare AI error: 429 …10,000 neurons" is useless to them.
     console.error("ai-correction failed:", message);
-    // Workers AI's free daily neuron allocation running out (429) is capacity,
-    // not a broken script — say so, and say the marking can be retried.
+    // A 429 is capacity, not a broken script: Workers AI's free daily neuron
+    // allocation running out, or a Gemini rate limit. Say so; marking can be retried.
     if (/\b429\b|daily free allocation|neurons/i.test(message)) {
       return json({
         error: "The AI marker is at capacity right now. Nothing was lost — please try again in a little while.",
@@ -839,6 +1357,159 @@ let cachedVisionModel: string | null = null;
 function visionModelCandidates(): string[] {
   const rest = VISION_MODEL_CANDIDATES.filter((m) => m !== cachedVisionModel);
   return cachedVisionModel ? [cachedVisionModel, ...rest] : [...VISION_MODEL_CANDIDATES];
+}
+
+/* ───────────────── review queue from missed marks (phase 3.4) ───────────── */
+
+interface QueueResult {
+  /** Cards newly queued for this student (already-due cards are not re-queued). */
+  cards: number;
+  /** Topic names that gained weight, for the planner. */
+  topics: string[];
+}
+
+/**
+ * Cards per marking run, across every question.
+ *
+ * A ten-question paper can miss 80 points, and 80 cards is a wall nobody
+ * reviews — it also spends the whole 40-point daily flashcard XP allowance at
+ * once, because `flashcard_progress` awards XP on insert. Twelve is about two
+ * questions' worth: enough to be honest about what was lost, few enough to be
+ * worked through before the next paper.
+ */
+const MAX_CARDS_PER_MARKING = 12;
+
+/**
+ * Which topic a marked paper belongs to.
+ *
+ * `past_papers.topic_id` is the only link, and it is often null (a board paper
+ * can span a whole syllabus). No topic means no set to file the cards under, so
+ * the queue is skipped rather than inventing an attribution — a card in the
+ * wrong topic would raise the wrong subtopic in the planner.
+ */
+async function topicOfPaper(admin: any, paperId?: string): Promise<{ id: string; name: string } | null> {
+  if (!paperId) return null;
+  const { data } = await admin
+    .from("past_papers")
+    .select("topic_id, topics(id, name)")
+    .eq("id", paperId)
+    .maybeSingle();
+  const topic = (data as any)?.topics;
+  if (!topic?.id) return null;
+  return { id: topic.id, name: String(topic.name ?? "this topic") };
+}
+
+/**
+ * Queue one card per question that lost marks, due immediately (interval 0).
+ *
+ * One per question, not per mark point: the card's front is the question, so a
+ * question that cost three marks is one thing to revise, not three identically
+ * fronted cards. The lost marks ride on the back, so nothing is hidden.
+ *
+ * Cards live in a per-topic set shared by every student — "Marking misses: …" —
+ * because a mark-scheme point and its model answer are curriculum, not personal
+ * data. The student's own queue entry is `flashcard_progress`, which is what
+ * carries the interval. Nothing of a student's wording is written to the set.
+ *
+ * `upsert … ignoreDuplicates` is deliberate: (user_id, flashcard_id) is unique,
+ * so sitting the same paper twice refreshes nothing and the student's existing
+ * schedule is not reset by a repeat miss.
+ */
+async function enqueueMissedPoints(
+  admin: any,
+  userId: string,
+  paperRef: { id?: string } | null,
+  corrected: CorrectedPaper[],
+): Promise<QueueResult> {
+  const topic = await topicOfPaper(admin, paperRef?.id);
+  if (!topic) return { cards: 0, topics: [] };
+
+  // In question order, so the first things lost are the first things queued.
+  const cards: { front: string; back: string }[] = [];
+  for (const q of corrected) {
+    const room = MAX_CARDS_PER_MARKING - cards.length;
+    if (room <= 0) break;
+    cards.push(...cardsFromMissedPoints(q.mark_points, q.correct_answer, room, q.question));
+  }
+  if (cards.length === 0) return { cards: 0, topics: [] };
+
+  const title = `Marking misses: ${topic.name}`.slice(0, 120);
+  const { data: existingSet } = await admin
+    .from("flashcard_sets")
+    .select("id")
+    .eq("topic_id", topic.id)
+    .eq("title", title)
+    .maybeSingle();
+
+  let setId: string | null = existingSet?.id ?? null;
+  if (!setId) {
+    const { data: created, error } = await admin
+      .from("flashcard_sets")
+      .insert({
+        topic_id: topic.id,
+        title,
+        description: "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+      })
+      .select("id")
+      .single();
+    if (error || !created) throw new Error(error?.message ?? "could not create the review set");
+    setId = created.id;
+  }
+
+  const { data: inSet } = await admin.from("flashcards").select("id, front").eq("set_id", setId);
+  const byFront = new Map<string, string>(
+    (inSet ?? []).map((c: { id: string; front: string }) => [String(c.front).trim().toLowerCase(), c.id]),
+  );
+
+  const wantedIds: string[] = [];
+  const toInsert: { front: string; back: string }[] = [];
+  const pending = new Set<string>();
+  for (const card of cards) {
+    const key = card.front.toLowerCase();
+    const existingId = byFront.get(key);
+    if (existingId) {
+      wantedIds.push(existingId);
+      continue;
+    }
+    if (pending.has(key)) continue;
+    pending.add(key);
+    toInsert.push(card);
+  }
+
+  if (toInsert.length > 0) {
+    const { data: created, error } = await admin
+      .from("flashcards")
+      .insert(
+        toInsert.map((card, index) => ({
+          set_id: setId,
+          front: card.front,
+          back: card.back,
+          sort_order: 1000 + index,
+        })),
+      )
+      .select("id, front");
+    if (error) throw new Error(error.message);
+    for (const row of created ?? []) wantedIds.push(row.id);
+  }
+
+  const ids = [...new Set(wantedIds)];
+  if (ids.length === 0) return { cards: 0, topics: [topic.name] };
+
+  const now = new Date().toISOString();
+  const { error: queueError } = await admin.from("flashcard_progress").upsert(
+    ids.map((flashcardId) => ({
+      user_id: userId,
+      flashcard_id: flashcardId,
+      ease_factor: 2.5,
+      interval_days: 0,
+      repetitions: 0,
+      next_review_at: now,
+    })),
+    { onConflict: "user_id,flashcard_id", ignoreDuplicates: true },
+  );
+  if (queueError) throw new Error(queueError.message);
+
+  return { cards: ids.length, topics: [topic.name] };
 }
 
 // Without this the function deploys ACTIVE but is never dispatched: only

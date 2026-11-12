@@ -2,14 +2,18 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { OfflineStrip } from "@/components/OfflineStrip";
+import { enqueue } from "@/lib/offline/outbox";
+import { readDeckMap, writeDeckMap, type DeckRow } from "@/lib/offline/deckMapCache";
+import { adjustDueCards, clearDueCards, publishDueCards } from "@/lib/dueCards";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Layers, RotateCcw, ArrowLeft, CheckCircle2, Clock, Download, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { exportFlashcardsToPdf } from "@/lib/pdfExport";
 import { SEOHead } from "@/components/SEOHead";
 import { ManuscriptFlashcard, ManuscriptHead } from "@/components/StudyManuscript";
 import { usePlanAccess, FREE_PREVIEW_LIMIT, PreviewLimit } from "@/components/PreviewLimit";
@@ -70,6 +74,8 @@ export default function Flashcards() {
   const [flipped, setFlipped] = useState(false);
   const [progressMap, setProgressMap] = useState<Record<string, ProgressRow>>({});
   const [dueCount, setDueCount] = useState<Record<string, number>>({});
+  const [dueCountsLoaded, setDueCountsLoaded] = useState(false);
+  const [setsLoaded, setSetsLoaded] = useState(false);
   const [studyComplete, setStudyComplete] = useState(false);
 
   const loadSets = useCallback(async () => {
@@ -84,6 +90,7 @@ export default function Flashcards() {
     }
     setSets(setsRes.data ?? []);
     setTopics(topicsRes.data ?? []);
+    setSetsLoaded(true);
     const lv: Record<string, string> = {};
     (levelsRes.data ?? []).forEach((l) => { lv[l.id] = l.level; });
     setLevelById(lv);
@@ -91,7 +98,12 @@ export default function Flashcards() {
 
   // Load due counts per set
   const loadDueCounts = useCallback(async () => {
-    if (!user) return;
+    if (!user) {
+      setDueCountsLoaded(false);
+      clearDueCards();
+      return;
+    }
+    setDueCountsLoaded(false);
     const { data: progress, error: progressError } = await supabase.from("flashcard_progress").select("flashcard_id, next_review_at").eq("user_id", user.id);
     if (progressError) { report(progressError); return; }
     const now = new Date();
@@ -100,8 +112,17 @@ export default function Flashcards() {
       if (new Date(p.next_review_at) <= now) dueMap[p.flashcard_id] = true;
     });
 
-    const { data: allCards, error: allCardsError } = await supabase.from("flashcards").select("id, set_id");
-    if (allCardsError) { report(allCardsError); return; }
+    // The card → set map is cached for a week. This is the 7,481-row query that
+    // used to run on every visit just to render a due badge; the student's own
+    // progress is still fetched fresh, because that is the part that changes.
+    const cachedCards = await readDeckMap();
+    let allCards: DeckRow[] = cachedCards ?? [];
+    if (!cachedCards) {
+      const { data: freshCards, error: allCardsError } = await supabase.from("flashcards").select("id, set_id");
+      if (allCardsError) { report(allCardsError); return; }
+      allCards = (freshCards ?? []) as DeckRow[];
+      void writeDeckMap(allCards);
+    }
     const reviewed = new Set((progress ?? []).map((p) => p.flashcard_id));
     const counts: Record<string, number> = {};
     (allCards ?? []).forEach((c) => {
@@ -111,6 +132,7 @@ export default function Flashcards() {
       }
     });
     setDueCount(counts);
+    setDueCountsLoaded(true);
   }, [user, report]);
 
   useEffect(() => { loadSets(); loadDueCounts(); }, [loadSets, loadDueCounts]);
@@ -149,31 +171,53 @@ export default function Flashcards() {
   const handleRate = async (quality: number) => {
     if (!user) return;
     const card = studyCards[currentIdx];
-    const prev = progressMap[card.id] || { ease_factor: 2.5, interval_days: 1, repetitions: 0 };
+    const currentProgress = progressMap[card.id];
+    const wasDue = !currentProgress || new Date(currentProgress.next_review_at) <= new Date();
+    const prev = currentProgress || { ease_factor: 2.5, interval_days: 1, repetitions: 0 };
     const updated = sm2(quality, prev);
 
     // The write used to be fire-and-forget: a dropped request still advanced the
     // session, so the student saw a clean finish while the SM-2 schedule never
     // moved and the card was never scheduled again. Report the failure and keep
     // `progressMap` untouched, so the card stays due and can be rated next time.
-    const { error: saveError } = progressMap[card.id]
-      ? await supabase
-          .from("flashcard_progress")
-          .update(updated)
-          .eq("user_id", user.id)
-          .eq("flashcard_id", card.id)
-      : await supabase
-          .from("flashcard_progress")
-          .insert({ user_id: user.id, flashcard_id: card.id, ...updated });
-    if (saveError) {
-      toast({
-        title: "Couldn't save that card",
-        description: loadFailureMessage("this card's review schedule", saveError),
-        variant: "destructive",
+    // Offline, or a save that fails as if it were: keep the review on this phone
+    // and send it when the connection returns. `flashcard_progress` is UNIQUE
+    // (user_id, flashcard_id), so the flush is an upsert — a replayed queue
+    // cannot double-count a review. The schedule itself is the same SM-2 result
+    // the online path would have written; nothing is recomputed later.
+    const queueReview = async () => {
+      await enqueue("flashcard_progress", user.id, card.id, {
+        user_id: user.id,
+        flashcard_id: card.id,
+        ...updated,
       });
-    } else {
       setProgressMap((m) => ({ ...m, [card.id]: { ...prev, ...updated } }));
+      toast({
+        title: "Saved on this phone",
+        description: "This review syncs when you're back online.",
+      });
+    };
+
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      await queueReview();
+    } else {
+      const { error: saveError } = progressMap[card.id]
+        ? await supabase
+            .from("flashcard_progress")
+            .update(updated)
+            .eq("user_id", user.id)
+            .eq("flashcard_id", card.id)
+        : await supabase
+            .from("flashcard_progress")
+            .insert({ user_id: user.id, flashcard_id: card.id, ...updated });
+      if (saveError) {
+        await queueReview();
+      } else {
+        setProgressMap((m) => ({ ...m, [card.id]: { ...prev, ...updated } }));
+      }
     }
+
+    if (wasDue) adjustDueCards(user.id, -1);
 
     if (currentIdx + 1 < studyCards.length) {
       setCurrentIdx(currentIdx + 1);
@@ -225,19 +269,39 @@ export default function Flashcards() {
     return topics.filter((t) => pickedIds.has(t.subject_level_id)).map((t) => t.id);
   }, [topics, pickedIds, isAdminRole, prefsLoaded]);
 
-  // Everything the student is entitled to see, scoped to their picked subjects
-  // and the active tab. Kept separate from the free-plan slice so the header
-  // can say "4 of 8 sets" instead of comparing against all 100 in the catalogue.
-  const scopedSets = useMemo(() => sets.filter((s) => {
+  // Everything the student is entitled to see, scoped to their picked subjects.
+  // Kept separate from the active tab so the dock's total does not change when
+  // the student switches to "Due for Review".
+  const subjectScopedSets = useMemo(() => sets.filter((s) => {
     // Subject/level gate: only show sets whose topic belongs to a picked
     // subject-level. Admins and the loading/preview states bypass this.
     if (!isAdminRole && prefsLoaded && pickedTopicIds.size > 0) {
-      if (!pickedTopicIds.has(s.topic_id)) return false;
+      return pickedTopicIds.has(s.topic_id);
     }
+    return true;
+  }), [sets, isAdminRole, prefsLoaded, pickedTopicIds]);
+
+  // The dock's count is published only after both the sets and the due pass have
+  // loaded; the free-plan preview and the active tab do not change it.
+  const dueTotal = useMemo(() => {
+    if (!setsLoaded || !dueCountsLoaded) return null;
+    return subjectScopedSets.reduce((total, s) => total + (dueCount[s.id] ?? 0), 0);
+  }, [setsLoaded, dueCountsLoaded, subjectScopedSets, dueCount]);
+
+  useEffect(() => {
+    if (!user || needsSubjectPick) {
+      clearDueCards();
+      return;
+    }
+    if (dueTotal === null || (!isAdminRole && !prefsLoaded)) return;
+    publishDueCards(user.id, dueTotal);
+  }, [user, dueTotal, isAdminRole, prefsLoaded, needsSubjectPick]);
+
+  const scopedSets = useMemo(() => subjectScopedSets.filter((s) => {
     if (filter === "all") return true;
     if (filter === "due") return (dueCount[s.id] ?? 0) > 0;
     return s.topic_id === filter;
-  }), [sets, filter, dueCount, isAdminRole, prefsLoaded, pickedTopicIds]);
+  }), [subjectScopedSets, filter, dueCount]);
 
   const filteredSets = useMemo(() => {
     // Free-plan preview: mirror Lessons — show at most FREE_PREVIEW_LIMIT
@@ -256,6 +320,10 @@ export default function Flashcards() {
     }
     return scopedSets.filter((s) => limited.has(s.id));
   }, [scopedSets, isPreview, hasPaid, topics, FREE_PREVIEW_LIMIT]);
+
+  // A zero-item plan slice still needs the upgrade card, not an empty catalogue
+  // message. Past papers are the only free surface.
+  const planHidesAll = isPreview && !hasPaid && scopedSets.length > 0;
 
   // Subject & level gate: students must pick at least one subject (and its
   // level) before any flashcard content is shown. While preferences are still
@@ -299,6 +367,7 @@ export default function Flashcards() {
     return (
       <div className="cm-study max-w-xl mx-auto space-y-6">
         <SEOHead path="/flashcards" />
+        <OfflineStrip userId={user?.id ?? null} />
         <div className="flex items-center justify-between">
           <Button variant="ghost" onClick={() => { setStudySetId(null); setStudyCards([]); }}>
             <ArrowLeft className="h-4 w-4 mr-2" /> Back
@@ -319,7 +388,12 @@ export default function Flashcards() {
         {flipped && (
           <div className="grid grid-cols-4 gap-2">
             {qualityMap.map((q) => (
-              <Button key={q.label} className={cn("text-sm font-medium", q.color)} onClick={() => handleRate(q.quality)}>
+              <Button
+                key={q.label}
+                aria-label={`Rate this card ${q.label}`}
+                className={cn("h-11 text-sm font-medium", q.color)}
+                onClick={() => handleRate(q.quality)}
+              >
                 {q.label}
               </Button>
             ))}
@@ -343,31 +417,46 @@ export default function Flashcards() {
         title="Flashcards"
         lede={
           isPreview && !hasPaid
-            ? `Preview: ${filteredSets.length} of ${scopedSets.length} sets — full access unlocks everything.`
+            ? "Flashcards are part of the full plan."
             : "Study with spaced repetition to remember key concepts."
         }
       />
 
       {failure && <QueryError message={failure} onRetry={() => { window.location.reload(); }} />}
 
-      <Tabs value={filter} onValueChange={setFilter}>
-        <TabsList className="flex-wrap h-auto justify-start gap-1 max-w-full overflow-x-auto">
-          <TabsTrigger value="all">All Sets</TabsTrigger>
-          <TabsTrigger value="due" className="gap-1">
-            <Clock className="h-3 w-3" /> Due for Review
-          </TabsTrigger>
-          {visibleTopicIds.map((tid) => {
-            const t = topics.find((x) => x.id === tid);
-            return t ? <TabsTrigger key={t.id} value={t.id}>{topicTabLabel(t)}</TabsTrigger> : null;
-          })}
-        </TabsList>
-      </Tabs>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <Tabs value={filter === "all" || filter === "due" ? filter : ""} onValueChange={setFilter}>
+          <TabsList className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto">
+            <TabsTrigger value="all">All Sets</TabsTrigger>
+            <TabsTrigger value="due" className="gap-1">
+              <Clock className="h-3 w-3" /> Due for Review
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <Select
+          value={filter === "all" || filter === "due" ? "any" : filter}
+          onValueChange={(value) => setFilter(value === "any" ? "all" : value)}
+        >
+          <SelectTrigger aria-label="Filter flashcard sets by topic" className="w-full sm:w-72">
+            <SelectValue placeholder="Any topic" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any">Any topic</SelectItem>
+            {visibleTopicIds.map((tid) => {
+              const t = topics.find((x) => x.id === tid);
+              return t ? <SelectItem key={t.id} value={t.id}>{topicTabLabel(t)}</SelectItem> : null;
+            })}
+          </SelectContent>
+        </Select>
+      </div>
       {filteredSets.length === 0 ? (
-        <Card className="border-dashed"><CardContent className="py-12 text-center text-muted-foreground"><Layers className="mx-auto h-10 w-10 mb-3 opacity-40" />{filter === "due"
-          ? "No cards due for review. Great job!"
-          : filter === "all"
-            ? "No flashcard sets available."
-            : "No flashcard sets for this topic yet."}</CardContent></Card>
+        !planHidesAll && (
+          <Card className="border-dashed"><CardContent className="py-12 text-center text-muted-foreground"><Layers className="mx-auto h-10 w-10 mb-3 opacity-40" />{filter === "due"
+            ? "No cards due for review. Great job!"
+            : filter === "all"
+              ? "No flashcard sets available."
+              : "No flashcard sets for this topic yet."}</CardContent></Card>
+        )
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -392,7 +481,7 @@ export default function Flashcards() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="w-full gap-2 text-xs h-7"
+                    className="w-full gap-2 text-xs h-11 md:h-8"
                     onClick={async (e) => {
                       e.stopPropagation();
                       const { data: cards, error: exportError } = await supabase.from("flashcards").select("front, back").eq("set_id", s.id).order("sort_order");
@@ -411,6 +500,10 @@ export default function Flashcards() {
                       try {
                         // Branded, watermarked export: the set title, every card,
                         // and the signed-in account burned into the frame.
+                        // Loaded on click: the exporter carries jsPDF and the
+                        // maths typesetter, which must stay off this route's
+                        // first paint.
+                        const { exportFlashcardsToPdf } = await import("@/lib/pdfExport");
                         await exportFlashcardsToPdf(s.title, cards, {
                           owner: user?.email ?? user?.id ?? null,
                         });

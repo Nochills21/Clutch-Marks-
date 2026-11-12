@@ -65,8 +65,11 @@ export function normaliseMarks(raw: { marks_earned?: unknown; total_marks?: unkn
 /* ───────────────────────── rubric checklist (phase 3.1) ────────────────────
  *
  * A mark is only trustworthy if the student can see which mark-scheme point it
- * came from. The model returns one entry per mark: PASS with the words that
- * earned it, or MISS with the defect quoted.
+ * came from. The model returns one entry per scheme point: PASS with the words
+ * that earned it, or MISS with the defect quoted. A point can be worth more
+ * than one mark (a Cambridge "all factors" statement is two marks but one
+ * line of the scheme), so its weight travels with it rather than being faked
+ * as duplicate rows.
  *
  * Everything here is defensive. A model that omits the list, sends prose
  * instead of an array, invents a verdict like "partial", or puts a string where
@@ -80,6 +83,8 @@ export type MarkPointVerdict = "PASS" | "MISS";
 export interface MarkPoint {
   /** The scheme's own label and wording, e.g. "M1 — substitutes into v = u + at". */
   point: string;
+  /** Marks this one scheme point is worth; absent on older rows means 1. */
+  marks?: number;
   verdict: MarkPointVerdict;
   /** Quoted from the student's answer. Empty only where there is nothing to quote. */
   evidence: string;
@@ -93,9 +98,15 @@ export interface MarkPoint {
 
 export interface NormalisedChecklist {
   points: MarkPoint[];
+  /** Number of scheme points marked PASS (not the mark total). */
   passed: number;
+  /** Number of scheme points marked MISS (not the mark total). */
   missed: number;
-  /** True when the checklist's PASS count disagrees with marks_earned. */
+  /** Marks carried by PASS points, using each point's weight. */
+  marks_awarded: number;
+  /** Marks carried by every point, using each point's weight. */
+  marks_available: number;
+  /** True when the checklist's weighted total disagrees with marks_earned. */
   disagreesWithMarks: boolean;
   /** True when the model sent nothing usable, so the UI must not claim a checklist. */
   absent: boolean;
@@ -104,6 +115,8 @@ export interface NormalisedChecklist {
 const PASS_WORDS = /^(?:pass|passed|award|awarded|earned|yes|true|1|hit|met)$/i;
 const MISS_WORDS = /^(?:miss|missed|not|no|false|0|lost|fail|failed|unmet)$/i;
 const MAX_POINTS = 16;
+/** Sanity ceiling for one point's weight; a question is never worth more. */
+const MAX_POINT_MARKS = 25;
 const MAX_TEXT = 300;
 const MAX_LIST_ITEMS = 6;
 const MAX_LIST_TEXT = 160;
@@ -142,11 +155,41 @@ function verdictOf(raw: Record<string, unknown>): MarkPointVerdict | null {
 }
 
 /**
- * One entry per mark, in scheme order.
+ * How many marks one scheme point carries.
+ *
+ * The prompt asks for `marks`; models often encode the weight in the point text
+ * instead ("(2 marks)"), and rows written before this field existed have
+ * neither. A missing weight means one mark, never zero — a zero-weight point
+ * would silently hide a mark from the checklist.
+ */
+function pointWeight(record: Record<string, unknown>, point: string): number {
+  const stated = record.marks ?? record.marks_available ?? record.weight;
+  const direct = typeof stated === "number"
+    ? stated
+    : typeof stated === "string"
+    ? Number((stated.match(/\d+/) || [])[0])
+    : NaN;
+  if (Number.isFinite(direct) && direct >= 1) {
+    return Math.min(MAX_POINT_MARKS, Math.floor(direct));
+  }
+  const inText = point.match(/(?:\(|\[)\s*(\d+)\s*marks?\s*(?:\)|\])\s*$/i)
+    ?? point.match(/\b(\d+)\s*marks?\b/i);
+  if (inText) {
+    const parsed = Number(inText[1]);
+    if (Number.isFinite(parsed) && parsed >= 1) {
+      return Math.min(MAX_POINT_MARKS, Math.floor(parsed));
+    }
+  }
+  return 1;
+}
+
+/**
+ * One entry per scheme point, in scheme order.
  *
  * An entry needs a point and a readable verdict; anything else is dropped rather
  * than guessed, because a made-up PASS is the exact failure this feature exists
- * to prevent.
+ * to prevent. The weighted totals let the panel show 2/2 when one two-mark
+ * scheme point was earned, instead of claiming the checklist and mark disagree.
  */
 export function normaliseChecklist(
   raw: Record<string, unknown> | null | undefined,
@@ -164,6 +207,7 @@ export function normaliseChecklist(
     if (!point || !verdict) continue;
     points.push({
       point,
+      marks: pointWeight(record, point),
       verdict,
       evidence: text(record.evidence ?? record.quote),
       accept_equivalents: stringList(record.accept_equivalents ?? record.accepted ?? record.oe),
@@ -175,12 +219,19 @@ export function normaliseChecklist(
 
   const passed = points.filter((p) => p.verdict === "PASS").length;
   const missed = points.length - passed;
+  const marksAvailable = points.reduce((sum, p) => sum + (p.marks ?? 1), 0);
+  const marksAwarded = points.reduce(
+    (sum, p) => sum + (p.verdict === "PASS" ? (p.marks ?? 1) : 0),
+    0,
+  );
   return {
     points,
     passed,
     missed,
+    marks_awarded: marksAwarded,
+    marks_available: marksAvailable,
     // Only a disagreement is a signal; an empty checklist is handled by `absent`.
-    disagreesWithMarks: points.length > 0 && passed !== marksEarned,
+    disagreesWithMarks: points.length > 0 && marksAwarded !== marksEarned,
     absent: points.length === 0,
   };
 }

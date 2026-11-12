@@ -5,6 +5,7 @@ import {
   quizTrajectory,
   reviewLadder,
   summariseMarkedScript,
+  summariseMarkedScripts,
 } from "./progressCharts";
 
 describe("quizTrajectory", () => {
@@ -53,7 +54,22 @@ describe("summariseMarkedScript", () => {
       total_earned: 3,
       total_possible: 4,
     });
-    expect(split).toEqual({ method: 1, accuracy: 1, other: 1, total: 4 });
+    expect(split).toEqual({ method: 1, accuracy: 1, b: 1, other: 0, total: 4 });
+  });
+
+  it("counts a multi-mark scheme point by its weight", () => {
+    const split = summariseMarkedScript({
+      corrected_papers: [
+        {
+          mark_points: [
+            { point: "B1 — all factors of 18", verdict: "PASS", marks: 2 },
+          ],
+        },
+      ],
+      total_earned: 2,
+      total_possible: 2,
+    });
+    expect(split).toEqual({ method: 0, accuracy: 0, b: 2, other: 0, total: 2 });
   });
 
   it("does not invent a method/accuracy split for banded criteria", () => {
@@ -69,7 +85,7 @@ describe("summariseMarkedScript", () => {
       total_earned: 11,
       total_possible: 12,
     });
-    expect(split).toEqual({ method: 0, accuracy: 0, other: 11, total: 12 });
+    expect(split).toEqual({ method: 0, accuracy: 0, b: 0, other: 11, total: 12 });
   });
 
   it("falls back to the row totals when the JSON carries no marks", () => {
@@ -78,7 +94,7 @@ describe("summariseMarkedScript", () => {
       total_earned: 7,
       total_possible: 10,
     });
-    expect(split).toEqual({ method: 0, accuracy: 0, other: 7, total: 10 });
+    expect(split).toEqual({ method: 0, accuracy: 0, b: 0, other: 7, total: 10 });
   });
 
   it("returns null rather than rendering an empty chart", () => {
@@ -86,6 +102,41 @@ describe("summariseMarkedScript", () => {
       summariseMarkedScript({ corrected_papers: null, total_earned: null, total_possible: null }),
     ).toBeNull();
     expect(summariseMarkedScript(null)).toBeNull();
+  });
+
+  it("aggregates every marked script by weight", () => {
+    const summary = summariseMarkedScripts([
+      {
+        corrected_papers: [{ mark_points: [{ point: "B1 — factors", verdict: "PASS", marks: 2 }] }],
+        total_earned: 2,
+        total_possible: 2,
+      },
+      {
+        corrected_papers: [
+          { mark_points: [
+            { point: "M1", verdict: "PASS" },
+            { point: "A1", verdict: "PASS" },
+          ] },
+        ],
+        total_earned: 2,
+        total_possible: 2,
+      },
+    ]);
+    expect(summary).toEqual({
+      scripts: 2,
+      method: 1,
+      accuracy: 1,
+      b: 2,
+      other: 0,
+      total: 4,
+      earned: 4,
+    });
+  });
+
+  it("skips rows that carry no usable marks", () => {
+    expect(summariseMarkedScripts([
+      { corrected_papers: null, total_earned: null, total_possible: null },
+    ])).toBeNull();
   });
 });
 

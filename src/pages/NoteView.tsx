@@ -1,13 +1,14 @@
 // Reader page for a single study material. Notes are stored as HTML, so they
 // must render as a page (with the same manuscript design as the topic and
 // lesson notes), not as a file download or a dialog.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import DOMPurify from "dompurify";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Progress } from "@/components/ui/progress";
 import { SEOHead } from "@/components/SEOHead";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { OfflineStrip } from "@/components/OfflineStrip";
@@ -29,7 +30,11 @@ import { fetchNoteBodies } from "@/lib/contentBodies";
 import { nextNote, orderLevelNotes, type LevelNote } from "@/lib/noteNavigation";
 import { usePlanAccess } from "@/hooks/useSubscription";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, Download, Lock, Sparkles, Timer } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, CheckCircle2, Download, Lock, RotateCcw, Sparkles, Timer } from "lucide-react";
+
+const CRAM_SECONDS = 5 * 60;
+const cramClock = (seconds: number) =>
+  `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
 interface MaterialPage {
   id: string;
@@ -64,6 +69,14 @@ export default function NoteView() {
   const { hasPaid } = usePlanAccess();
   const teacher = useTeacherScope();
   const [searchParams, setSearchParams] = useSearchParams();
+  const cramRequested = searchParams.get("mode") === "cram";
+  // Cram is a timed pass, not just a second view of the note. The deadline is
+  // wall-clock so a backgrounded tab does not drift, and the state resets when
+  // the reader moves to another note.
+  const [cramEndsAt, setCramEndsAt] = useState<number | null>(null);
+  const [cramRemaining, setCramRemaining] = useState(CRAM_SECONDS);
+  const [cramComplete, setCramComplete] = useState(false);
+  const cramSavedRef = useRef(false);
   const setMode = (mode: "learn" | "cram") => {
     const next = new URLSearchParams(searchParams);
     if (mode === "cram") next.set("mode", "cram");
@@ -72,6 +85,75 @@ export default function NoteView() {
     // back button should have to walk through.
     setSearchParams(next, { replace: true });
   };
+  useEffect(() => {
+    setCramEndsAt(null);
+    setCramRemaining(CRAM_SECONDS);
+    setCramComplete(false);
+    cramSavedRef.current = false;
+  }, [materialId]);
+
+  // Entering the cram view starts the five minutes. Leaving it clears the
+  // session so coming back is a fresh pass rather than a stale countdown.
+  useEffect(() => {
+    if (!cramRequested) {
+      setCramEndsAt(null);
+      setCramRemaining(CRAM_SECONDS);
+      setCramComplete(false);
+      return;
+    }
+    if (cramEndsAt === null) {
+      setCramEndsAt(Date.now() + CRAM_SECONDS * 1000);
+      setCramRemaining(CRAM_SECONDS);
+      setCramComplete(false);
+    }
+  }, [cramRequested, cramEndsAt]);
+
+  useEffect(() => {
+    if (!cramRequested || cramEndsAt === null || cramComplete) return;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((cramEndsAt - Date.now()) / 1000));
+      setCramRemaining(left);
+      if (left <= 0) setCramComplete(true);
+    };
+    tick();
+    const id = window.setInterval(tick, 500);
+    return () => window.clearInterval(id);
+  }, [cramRequested, cramEndsAt, cramComplete]);
+
+  // A finished five-minute pass is real study, not just a local animation. It
+  // writes the same completion flag the Notes library already uses, which also
+  // means the XP trigger and Progress count it. The ref makes the write
+  // idempotent when the timer and the button both reach completion.
+  useEffect(() => {
+    if (!cramComplete || !user || !material || cramSavedRef.current) return;
+    cramSavedRef.current = true;
+    let cancelled = false;
+    void (async () => {
+      const { error } = await supabase.from("material_progress").upsert(
+        {
+          user_id: user.id,
+          material_id: material.id,
+          completed: true,
+          completed_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id,material_id" },
+      );
+      if (error) {
+        cramSavedRef.current = false;
+        if (!cancelled) {
+          toast({
+            title: "Could not save this pass",
+            description: "Your cram sheet is still here; refresh and try again to save it.",
+            variant: "destructive",
+          });
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [cramComplete, user, material, toast]);
+
   const [openableNotes, setOpenableNotes] = useState<Set<string> | null>(null);
   // `openableNotes === null` means both "not asked" and "nothing is locked", so
   // the page needs its own flag to know the lock decision has landed.
@@ -238,13 +320,13 @@ export default function NoteView() {
             </div>
             <h3 className="mb-1 font-semibold">This note is part of the full plan</h3>
             <p className="mb-5 max-w-md text-sm text-muted-foreground">
-              Notes are part of the full plan. Unlock every note and summary for{" "}
+              Unlock every note and summary for{" "}
               {subject?.name ?? "this subject"}{levelLabel ? ` · ${levelLabel}` : ""} — plus
               lessons, quizzes and flashcards.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
-                <Link to="/pricing"><Sparkles className="h-4 w-4" /> Unlock all notes</Link>
+                <Link to="/pricing"><Sparkles className="h-4 w-4" /> View plans</Link>
               </Button>
               {topicHref && (
                 <Button asChild size="sm" variant="outline" className="gap-2">
@@ -272,6 +354,19 @@ export default function NoteView() {
   const cram = buildCramSheet(material.content ?? "");
   const cramHtml = cram ? applyMathHtml(DOMPurify.sanitize(cram.html)) : "";
   const cramMode = searchParams.get("mode") === "cram" && Boolean(cram);
+  const cramProgress = Math.min(
+    100,
+    Math.round(((CRAM_SECONDS - cramRemaining) / CRAM_SECONDS) * 100),
+  );
+  const finishCram = () => {
+    setCramRemaining(0);
+    setCramComplete(true);
+  };
+  const restartCram = () => {
+    setCramEndsAt(Date.now() + CRAM_SECONDS * 1000);
+    setCramRemaining(CRAM_SECONDS);
+    setCramComplete(false);
+  };
   const next = material ? nextNote(orderLevelNotes(levelNotes), material.id) : null;
 
   // Same branded PDF as a lesson: the export stamps the account watermark on
@@ -381,6 +476,56 @@ export default function NoteView() {
       />
 
       {cramMode && cram ? (
+        <>
+        <section className="cm-m-section" aria-label="Five-minute cram session">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="cm-m-eyebrow">Timed pass</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {cramComplete
+                  ? "Session complete."
+                  : "Read the sheet. The five-minute clock starts as soon as you open this view."}
+              </p>
+            </div>
+            <p
+              className="font-mono text-2xl tabular-nums text-foreground"
+              role="timer"
+              aria-label={`${cramClock(cramRemaining)} remaining`}
+            >
+              {cramClock(cramRemaining)}
+            </p>
+          </div>
+          <Progress
+            value={cramProgress}
+            className="mt-4 h-1.5"
+            aria-label="Cram progress"
+            aria-valuenow={cramProgress}
+            aria-valuetext={`${cramProgress}% complete`}
+          />
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">{cramProgress}% complete</span>
+            {cramComplete ? (
+              <Button size="sm" variant="outline" className="gap-1.5" onClick={restartCram}>
+                <RotateCcw className="h-3.5 w-3.5" /> Start again
+              </Button>
+            ) : (
+              <Button size="sm" variant="ghost" onClick={finishCram}>
+                Finish cram
+              </Button>
+            )}
+          </div>
+          {cramComplete && (
+            <div
+              role="status"
+              className="mt-4 flex items-start gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2.5 text-sm"
+            >
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <span>
+                You made the five-minute pass. The sheet stays here for another look.
+              </span>
+            </div>
+          )}
+        </section>
         <ManuscriptSection
           eyebrow="Cram sheet · five minutes"
           title={cram ? describeCramSheet(cram) : undefined}
@@ -407,6 +552,7 @@ export default function NoteView() {
             for the explanations, worked examples and figures.
           </p>
         </ManuscriptSection>
+        </>
       ) : (
         <ManuscriptSection eyebrow="Notes">
           <div

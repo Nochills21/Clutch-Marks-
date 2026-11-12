@@ -28,7 +28,7 @@ const APPS = [
   {
     platform: "Android",
     icon: Smartphone,
-    meta: "APK · 32 MB · Android 7.0+",
+    meta: "APK, 32 MB, Android 7.0+",
     description:
       "The same Clutch Marks in a phone-sized app: notes, quizzes and past papers, with your account and progress in sync.",
     file: `${RELEASE_BASE}/clutchmarks-1.5.0-release.apk`,
@@ -40,7 +40,7 @@ const APPS = [
   {
     platform: "Windows",
     icon: Monitor,
-    meta: "Installer · 110 MB · Windows 10 & 11",
+    meta: "Installer, 110 MB, Windows 10 & 11",
     description:
       "The full app in its own window, with the desktop shell and the same account, notes and progress as the site.",
     file: `${RELEASE_BASE}/Clutch-Marks-Setup-1.5.0.exe`,
@@ -84,7 +84,7 @@ const GROUPS: Group[] = [
   },
   {
     level: "AS Level",
-    board: "Edexcel (Maths & Physics) · Cambridge (CS)",
+    board: "Edexcel (Maths & Physics), Cambridge (CS)",
     sheets: [
       {
         title: "Mathematics (Edexcel IAL) — Formula Sheet",
@@ -111,7 +111,7 @@ const GROUPS: Group[] = [
   },
   {
     level: "A2 Level",
-    board: "Edexcel (Maths & Physics) · Cambridge (CS)",
+    board: "Edexcel (Maths & Physics), Cambridge (CS)",
     sheets: [
       {
         title: "Mathematics (Edexcel IAL) — Formula Sheet",
@@ -197,7 +197,7 @@ export default function Downloads() {
                       href={app.file}
                       download={app.downloadName}
                       onClick={() => track("app_download", { platform: app.platform.toLowerCase() })}
-                      aria-label={`Download Clutch Marks for ${app.platform}`}
+                      className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" /> {app.action}
                     </a>
@@ -213,7 +213,7 @@ export default function Downloads() {
       <section aria-labelledby="formula-sheets-heading" className="space-y-3 pt-2">
         <div className="flex items-center gap-3">
           <h2 id="formula-sheets-heading" className="text-lg font-semibold">
-            Formula sheets 📄
+            Formula sheets
           </h2>
           <span className="h-px flex-1 bg-border" aria-hidden="true" />
         </div>
@@ -225,7 +225,7 @@ export default function Downloads() {
           <Link to="/notes" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4">
             topic notes
           </Link>{" "}
-          for those subjects — every equation there carries its symbol key.
+          for those subjects; every equation there carries its symbol key.
         </p>
       </section>
 
@@ -234,9 +234,9 @@ export default function Downloads() {
           <CardHeader>
             <CardTitle className="text-lg">Get all 9 sheets</CardTitle>
             <CardDescription>
-              Enter your email to unlock every download. We'll never spam you — and if
-              you sign up later, your progress tracking and streak start right where
-              this leaves off.
+              Enter your email to get all 9 sheets. We'll never spam you, and if you
+              sign up later, your progress tracking and streak start right where this
+              leaves off.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -252,7 +252,7 @@ export default function Downloads() {
               />
             </div>
             <Button className="w-full gap-2" onClick={unlock}>
-              <Download className="h-4 w-4" /> Unlock all sheets
+              <Download className="h-4 w-4" /> Show all 9 sheets
             </Button>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <ShieldCheck className="h-3.5 w-3.5" /> No card, no spam, unsubscribe anytime.
@@ -276,15 +276,16 @@ export default function Downloads() {
                     <CardDescription>{s.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <a
-                      href={s.file}
-                      download
-                      onClick={() => track("formula_sheet_download", { sheet: s.file })}
-                    >
-                      <Button size="sm" className="gap-2">
+                    <Button asChild size="sm" className="gap-2">
+                      <a
+                        href={s.file}
+                        download
+                        onClick={() => track("formula_sheet_download", { sheet: s.file })}
+                        className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
                         <Download className="h-4 w-4" /> Download PDF ({s.pages} page{s.pages === 1 ? "" : "s"})
-                      </Button>
-                    </a>
+                      </a>
+                    </Button>
                   </CardContent>
                 </Card>
               ))}

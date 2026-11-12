@@ -44,6 +44,17 @@
   "zoom_url": null
  },
  {
+  "id": "0743affc-b766-4309-9929-6f0fa17342b2",
+  "topic_id": "2c43b670-7330-4aee-a76a-db4ce27e96f2",
+  "title": "3.3.9 Carboxylic acids and derivatives",
+  "content": "<h2>3.3.9 Carboxylic acids and derivatives</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.9 Carboxylic acids and derivatives</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.9.1</strong> Carboxylic acids and esters</li><li><strong>3.3.9.2</strong> Acylation</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.9 Carboxylic acids and derivatives</h3>\nCarboxylic acids contain the &ndash;COOH group. They are weak acids but react with carbonates and hydrogencarbonates to release carbon dioxide. Their derivatives include esters, acyl chlorides and acid anhydrides.\n<h3>Carboxylic acids and esters</h3>\nCarboxylic acids are weak acids because the carboxylate ion is stabilised by resonance, but they are stronger than alcohols. They react with alcohols in the presence of an acid catalyst to form esters and water. This is esterification, a reversible condensation reaction.\n<h3>Acylation</h3>\nAcyl chlorides and acid anhydrides are reactive derivatives of carboxylic acids. They react with water, alcohols, ammonia and primary amines in nucleophilic addition&ndash;elimination reactions.\n<ul><li>With water, an acyl chloride gives a carboxylic acid and HCl.</li><li>With an alcohol, it gives an ester and HCl.</li><li>With ammonia, it gives an amide and HCl.</li></ul>\n<h3>Worked example: ester formation</h3>\nWrite the equation for ethanoic acid with ethanol in the presence of concentrated sulfuric acid.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not call carboxylic acids strong acids; they are weak acids, even though they react with carbonates.</li><li>When naming an ester, the alcohol part comes first and the acid part second, with the ending -oate.</li><li>Alkaline hydrolysis gives a carboxylate salt, not the free carboxylic acid, unless the mixture is acidified afterwards.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:24.436703+00",
+  "updated_at": "2026-11-11 15:38:24.436703+00",
+  "zoom_url": null
+ },
+ {
   "id": "07ae256d-f9ba-47c4-a70d-a65469f635de",
   "topic_id": "ce670b3a-a111-4f36-bf7e-7dc86ce1ff0b",
   "title": "Scatter Diagrams and Correlation",
@@ -110,6 +121,17 @@
   "zoom_url": null
  },
  {
+  "id": "096116bb-8008-4ff5-89cc-52f687bc1bf2",
+  "topic_id": "fcd9f318-2b5d-4671-8df2-1f47abda4c78",
+  "title": "3.3.4 Alkenes",
+  "content": "<h2>3.3.4 Alkenes</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.4 Alkenes</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.4.1</strong> Structure, bonding and reactivity</li><li><strong>3.3.4.2</strong> Addition reactions of alkenes</li><li><strong>3.3.4.3</strong> Addition polymers</li><li><strong>3.3.4.4</strong> Epoxyethane</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.4 Alkenes</h3>\nAlkenes are unsaturated hydrocarbons containing a carbon&ndash;carbon double bond. The double bond consists of a sigma bond and a pi bond; the pi electrons are exposed above and below the molecular plane, giving a region of high electron density that attracts electrophiles.\n<h3>Structure, bonding and reactivity</h3>\n<ul><li>The C=C bond is planar, with bond angles of about 120&deg; around each carbon.</li><li>Rotation about the double bond is restricted, which gives rise to E&ndash;Z isomerism when each carbon carries two different groups.</li><li>The pi bond is weaker than the sigma bond but is more exposed; it is the site of electrophilic attack.</li></ul>\n<h3>Addition reactions</h3>\nElectrophiles accept an electron pair. In electrophilic addition, the pi bond attacks the electrophile, forming a carbocation intermediate, which is then attacked by a nucleophile.\n<ul><li><strong>Hydrogenation:</strong> with H<sub>2</sub> and a nickel catalyst, an alkene becomes an alkane.</li><li><strong>Halogenation:</strong> with Br<sub>2</sub>, the orange-brown colour is decolourised, giving a dibromoalkane. This is a test for C=C.</li><li><strong>Hydrohalogenation:</strong> with HX, a halogenoalkane forms. The major product usually follows Markovnikov's rule: the hydrogen adds to the carbon with more hydrogens, and the halogen to the carbon with fewer hydrogens, because the more substituted carbocation is more stable.</li></ul>\n<h3>Addition polymers and epoxyethane</h3>\nAlkenes can undergo addition polymerisation. The double bond opens and monomers join without losing any atoms, forming a long saturated polymer chain. For example, ethene gives poly(ethene), and propene gives poly(propene). The polymer is named by putting \"poly\" before the monomer name in brackets.\n<h3>Worked example: addition of HBr</h3>\nPredict the major product of propene with HBr.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:03.218624+00",
+  "updated_at": "2026-11-11 15:38:03.218624+00",
+  "zoom_url": null
+ },
+ {
   "id": "0c1e15ee-d6e9-428a-b3d9-338cbfb88985",
   "topic_id": "8f594323-a3fc-48d1-9d85-9a623aaeb0dc",
   "title": "Graphs of Linear Functions",
@@ -118,6 +140,28 @@
   "sort_order": 1,
   "created_at": "2026-08-22 14:07:20.946923+00",
   "updated_at": "2026-10-26 06:32:01.776078+00",
+  "zoom_url": null
+ },
+ {
+  "id": "0c3de1bc-616c-4a01-b29f-527ad7ee1f54",
+  "topic_id": "15a3950a-0a79-4114-b23a-5a6524676030",
+  "title": "3.1.2 Amount of substance",
+  "content": "<h2>3.1.2 Amount of substance</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.2 Amount of substance</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.2.1</strong> Relative atomic mass and relative molecular mass</li><li><strong>3.1.2.2</strong> The mole and the Avogadro constant</li><li><strong>3.1.2.3</strong> The ideal gas equation</li><li><strong>3.1.2.4</strong> Empirical and molecular formula</li><li><strong>3.1.2.5</strong> Balanced equations and associated calculations</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.2 Amount of substance</h3>\nThe mole connects the mass of a substance to the number of particles it contains. It allows chemists to count atoms and molecules indirectly, and it is the basis of every quantitative calculation in the course: reacting masses, gas volumes, solution concentrations, yields and titrations.\n<h3>Relative mass and the mole</h3>\nThe molar mass of a substance is its relative molecular or formula mass in grams per mole. For example, the molar mass of CaCO<sub>3</sub> is 40.1 + 12.0 + (3 &times; 16.0) = 100.1 g mol<sup>&minus;1</sup>. Therefore 20.0 g of CaCO<sub>3</sub> is 20.0 / 100.1 = 0.200 mol to three significant figures.\n<ul><li>Relative atomic mass, <em>A</em><sub>r</sub>, is the weighted mean mass of an atom compared with 1/12 of the mass of a carbon-12 atom.</li><li>Relative molecular mass, <em>M</em><sub>r</sub>, is the sum of the relative atomic masses in a molecule. For an ionic compound, use the term relative formula mass.</li><li>One mole contains the Avogadro constant, <em>N</em><sub>A</sub> &asymp; 6.02 &times; 10<sup>23</sup> particles per mole. The value is given in the exam if needed.</li></ul>\n<h3>The ideal gas equation</h3>\nFor an ideal gas, <strong>pV = nRT</strong>. Pressure <em>p</em> must be in pascals, volume <em>V</em> in cubic metres, amount <em>n</em> in moles and temperature <em>T</em> in kelvin. The gas constant <em>R</em> is 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.\n<ul><li>Convert cm<sup>3</sup> to dm<sup>3</sup> by dividing by 1000; convert dm<sup>3</sup> to m<sup>3</sup> by dividing by 1000 again.</li><li>Convert degrees Celsius to kelvin by adding 273.</li><li>At the same temperature and pressure, equal volumes of gases contain equal numbers of moles (Avogadro's law). This is why gas-volume ratios in a balanced equation are also mole ratios.</li></ul>\n<h3>Empirical and molecular formulae</h3>\nThe empirical formula is the simplest whole-number ratio of atoms of each element in a compound. The molecular formula is the actual number of atoms in one molecule. To find an empirical formula:\n<h3>Reacting masses, yields and atom economy</h3>\nA balanced equation gives the mole ratio in which substances react. Use the steps: mass &rarr; moles &rarr; mole ratio &rarr; moles of target &rarr; mass of target. The limiting reagent is the reactant that is completely used up and therefore determines the maximum product. The reactant in excess is left over.\n<ul><li>Percentage yield = (actual yield / theoretical yield) &times; 100%.</li><li>Percentage atom economy = (total mass of desired product / total mass of all products) &times; 100%.</li><li>Atom economy measures how much of the reactant mass ends up in the desired product; it is not the same as yield. A reaction can have a high yield but a low atom economy if it produces a large unwanted by-product.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:42.711999+00",
+  "updated_at": "2026-11-11 15:37:42.711999+00",
+  "zoom_url": null
+ },
+ {
+  "id": "0c510b9f-2d84-4599-8b34-d068ece23889",
+  "topic_id": "9e86f56b-9502-4e96-85ee-7b15c14b9260",
+  "title": "3.3.16 Chromatography",
+  "content": "<h2>3.3.16 Chromatography</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.16 Chromatography</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.16.1</strong> Chromatography</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.16 Chromatography</h3>\nChromatography separates the components of a mixture between a stationary phase and a mobile phase. Components with different affinities for the phases move at different rates, allowing separation and identification.\n<h3>Types of chromatography</h3>\nSeparation depends on the balance between solubility in the mobile phase and retention by the stationary phase. A component that is more soluble in the mobile phase moves faster; one that is more strongly adsorbed or partitioned into the stationary phase moves more slowly.\n<ul><li><strong>Thin-layer chromatography (TLC):</strong> a plate coated with a solid adsorbent, usually silica gel, is used as the stationary phase. A solvent moves up the plate by capillary action. The components separate as spots.</li><li><strong>Column chromatography:</strong> a column is packed with a solid stationary phase and a solvent moves down through it. Components are collected as they elute.</li><li><strong>Gas chromatography (GC):</strong> a gas is the mobile phase and moves through a column packed with a solid or a solid coated with a liquid. It is used for volatile compounds; components are detected as they leave the column.</li></ul>\n<h3>Rf values and retention times</h3>\nIn TLC, the retardation factor is <strong>R<sub>f</sub> = distance travelled by the spot / distance travelled by the solvent front</strong>. The R<sub>f</sub> value is between 0 and 1 and is constant for a given compound under the same conditions. It can be compared with values for known standards.\n<h3>Worked example: calculating Rf</h3>\nA spot travels 3.2 cm and the solvent front travels 8.0 cm. Calculate R<sub>f</sub>.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Measure R<sub>f</sub> from the origin to the centre of the spot, not to the top of the spot.</li><li>R<sub>f</sub> depends on the solvent and stationary phase; compare only under the same conditions.</li><li>Do not confuse R<sub>f</sub> with retention time; R<sub>f</sub> is used in TLC, retention time in GC.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:36.118436+00",
+  "updated_at": "2026-11-11 15:38:36.118436+00",
   "zoom_url": null
  },
  {
@@ -341,6 +385,17 @@
   "zoom_url": null
  },
  {
+  "id": "1d46abf6-75bc-446a-b6e6-a368566617ac",
+  "topic_id": "6e611bd4-8de2-44d2-8990-e193b3a1856d",
+  "title": "3.1.5 Oxidation, reduction and redox equations",
+  "content": "<h2>3.1.5 Oxidation, reduction and redox equations</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.5 Oxidation, reduction and redox equations</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.5.1</strong> Oxidation, reduction and redox equations</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.5 Oxidation, reduction and redox equations</h3>\nRedox reactions involve the transfer of electrons. Oxidation is loss of electrons and reduction is gain of electrons. An oxidising agent accepts electrons and is itself reduced; a reducing agent donates electrons and is itself oxidised.\n<h3>Oxidation numbers</h3>\nOxidation numbers (oxidation states) track electron distribution in compounds and ions. The main rules are:\n<ul><li>The oxidation number of an element in its standard state is 0.</li><li>For a monatomic ion, the oxidation number equals the charge (for example, Na<sup>+</sup> is +1 and Cl<sup>&minus;</sup> is &minus;1).</li><li>Oxygen is usually &minus;2, except in peroxides such as H<sub>2</sub>O<sub>2</sub>, where it is &minus;1, and in OF<sub>2</sub>, where it is +2.</li></ul>\n<h3>Half-equations and balancing</h3>\nA half-equation shows electrons explicitly. For example, Fe<sup>2+</sup> &rarr; Fe<sup>3+</sup> + e<sup>&minus;</sup> is an oxidation half-equation; Cl<sub>2</sub> + 2e<sup>&minus;</sup> &rarr; 2Cl<sup>&minus;</sup> is a reduction half-equation. To combine them, multiply each half-equation so that the electrons cancel, then add the equations and cancel species that appear on both sides.\n<h3>Worked example: acidic redox</h3>\nBalance the oxidation of Fe<sup>2+</sup> by MnO<sub>4</sub><sup>&minus;</sup> in acid:\n<h3>Common redox patterns</h3>\n<ul><li>Manganate(VII) in acid is reduced from +7 to +2 and is a strong oxidising agent; its purple colour fades, so it can act as its own indicator in titrations.</li><li>Dichromate(VI) in acid is reduced from +6 to +3 and turns from orange to green.</li><li>Iodide is oxidised to iodine; starch solution turns blue-black in the presence of iodine.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:47.595704+00",
+  "updated_at": "2026-11-11 15:37:47.595704+00",
+  "zoom_url": null
+ },
+ {
   "id": "1d62b0aa-4de7-4b58-aa27-bff4116ca317",
   "topic_id": "ee479e5f-ac19-4cfd-a777-4a9624343af7",
   "title": "Binomial Expansion",
@@ -404,6 +459,28 @@
   "sort_order": 1,
   "created_at": "2026-11-05 09:24:37.817199+00",
   "updated_at": "2026-11-05 09:24:37.817199+00",
+  "zoom_url": null
+ },
+ {
+  "id": "25a2e8d0-4175-4e84-946f-3233cf40d3b7",
+  "topic_id": "d7b0e6ba-a4f0-4fde-9843-10455aa3386e",
+  "title": "3.2.3 Group 7(17), the halogens",
+  "content": "<h2>3.2.3 Group 7(17), the halogens</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.2.3 Group 7(17), the halogens</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.2.3.1</strong> Trends in properties</li><li><strong>3.2.3.2</strong> Uses of chlorine and chlorate(I)</li></ul>\n<h3>Key ideas</h3>\n<h3>3.2.3 Group 7(17), the halogens</h3>\nThe halogens are fluorine, chlorine, bromine, iodine and astatine. Each atom has seven outer electrons and gains one electron to form a 1&minus; ion. The group shows clear trends in colour, state, electronegativity, boiling point and oxidising power.\n<h3>Trends in properties</h3>\n<ul><li>Colour deepens down the group: fluorine is pale yellow, chlorine green, bromine red-brown and iodine purple-black.</li><li>At room temperature, fluorine and chlorine are gases, bromine is a liquid and iodine is a solid.</li><li>Boiling point increases down the group because the molecules are larger and have more electrons, so London forces are stronger.</li></ul>\n<h3>Displacement and reducing ability</h3>\nChlorine displaces bromide and iodide; bromine displaces iodide but not chloride; iodine does not displace chloride or bromide. The colour of the halogen formed confirms the reaction: bromine is red-brown and iodine is brown or purple depending on the solvent.\n<h3>Uses of chlorine and chlorate(I)</h3>\nChlorine is used to disinfect drinking water and swimming pools because it kills microorganisms. It reacts with water to form hydrochloric acid and chloric(I) acid (hypochlorous acid), which is the active disinfectant:\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not confuse the trend in boiling point (increases down) with the trend in oxidising power (decreases down).</li><li>When writing a displacement equation, include the halogen and halide state symbols and balance the charges.</li><li>For concentrated sulfuric acid reactions, identify the halogen and the reduced sulfur product; the observations are not all the same.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:56.735715+00",
+  "updated_at": "2026-11-11 15:37:56.735715+00",
+  "zoom_url": null
+ },
+ {
+  "id": "25cac647-064f-43e7-a122-b3e5ed236bea",
+  "topic_id": "db213292-a961-4107-aad3-41351072f2fd",
+  "title": "3.1.8 Thermodynamics",
+  "content": "<h2>3.1.8 Thermodynamics</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.8 Thermodynamics</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.8.1</strong> Born-Haber cycles</li><li><strong>3.1.8.2</strong> Gibbs free-energy change, delta G, and entropy change, delta S</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.8 Thermodynamics</h3>\nThermodynamics connects enthalpy, entropy and the feasibility of a reaction. Enthalpy tells us whether heat is released or absorbed; entropy tells us how the dispersal of energy changes; the Gibbs free-energy change combines both.\n<h3>Lattice enthalpy and Born&amp;ndash;Haber cycles</h3>\nLattice enthalpy is the enthalpy change when one mole of an ionic compound is formed from its gaseous ions (lattice formation), or when one mole of an ionic lattice is separated into gaseous ions (lattice dissociation). Lattice formation is exothermic; lattice dissociation is endothermic.\n<h3>Entropy and Gibbs free energy</h3>\nEntropy, <em>S</em>, is a measure of the number of ways energy can be distributed among particles. It increases when a solid melts, a liquid boils, a gas is produced, or a substance dissolves and spreads out. The standard entropy change of a reaction is &Delta;<em>S</em>&deg; = &Sigma;<em>S</em>&deg;(products) &minus; &Sigma;<em>S</em>&deg;(reactants).\n<h3>Worked example: feasibility</h3>\nFor a reaction, &Delta;H = +50 kJ mol<sup>&minus;1</sup> and &Delta;S = +150 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. Find the threshold temperature at which &Delta;G becomes negative.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not say that a feasible reaction will definitely occur quickly; kinetics and activation energy also matter.</li><li>Use kJ and J consistently. Convert &Delta;S from J K<sup>&minus;1</sup> mol<sup>&minus;1</sup> to kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup> before combining it with &Delta;H.</li><li>For lattice enthalpy, distinguish formation (exothermic) from dissociation (endothermic).</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:08.106772+00",
+  "updated_at": "2026-11-11 15:38:08.106772+00",
   "zoom_url": null
  },
  {
@@ -503,6 +580,17 @@
   "sort_order": 1,
   "created_at": "2026-09-20 18:43:01.57272+00",
   "updated_at": "2026-10-26 07:57:05.523422+00",
+  "zoom_url": null
+ },
+ {
+  "id": "2c28ea86-af19-495e-83a2-92c9343944c2",
+  "topic_id": "f040abbc-2f2e-49c9-a3c7-81c068445f6a",
+  "title": "3.3.1 Introduction to organic chemistry",
+  "content": "<h2>3.3.1 Introduction to organic chemistry</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.1 Introduction to organic chemistry</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.1.1</strong> Nomenclature</li><li><strong>3.3.1.2</strong> Reaction mechanisms</li><li><strong>3.3.1.3</strong> Isomerism</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.1 Introduction to organic chemistry</h3>\nOrganic chemistry is the study of carbon compounds. Carbon forms four covalent bonds and can bond to itself in chains and rings, producing millions of compounds. This section introduces the language used to name and represent them, the idea of a homologous series, reaction mechanisms and isomerism.\n<h3>Formulae and nomenclature</h3>\nA homologous series is a family of compounds with the same functional group and similar chemical properties, in which each member differs from the next by CH<sub>2</sub>. IUPAC rules choose the longest carbon chain containing the principal functional group, number it to give the functional group the lowest possible locant, and name substituents alphabetically.\n<ul><li><strong>Empirical formula:</strong> the simplest whole-number ratio of atoms.</li><li><strong>Molecular formula:</strong> the actual number of atoms in one molecule.</li><li><strong>General formula:</strong> an algebraic formula for a homologous series, such as C<sub>n</sub>H<sub>2n+2</sub> for alkanes.</li></ul>\n<h3>Reaction mechanisms</h3>\nA mechanism is a step-by-step description of how a reaction occurs. Curly arrows show the movement of electron pairs: an arrow starts from a lone pair or a bond and points to where the pair moves. A radical mechanism uses single half-arrows or dots because a radical has one unpaired electron; curly arrows are not required for radical steps.\n<ul><li><strong>Homolytic fission:</strong> a covalent bond breaks evenly, giving two radicals (one electron each).</li><li><strong>Heterolytic fission:</strong> a covalent bond breaks unevenly, giving a positive ion and a negative ion.</li><li><strong>Nucleophile:</strong> an electron-pair donor, often with a lone pair or negative charge.</li></ul>\n<h3>Isomerism</h3>\nStructural isomers have the same molecular formula but different structural formulae. They can be chain isomers (different carbon skeletons), position isomers (same functional group in different positions) or functional-group isomers (different functional groups).\n<h3>Worked example: naming a compound</h3>\nName CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>OH. The longest chain containing the OH group has three carbon atoms, so the parent is propan-1-ol. There is a methyl group on carbon 2, so the name is 2-methylpropan-1-ol. Numbering from the end nearer the OH group gives the OH the lowest locant.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:58.392517+00",
+  "updated_at": "2026-11-11 15:37:58.392517+00",
   "zoom_url": null
  },
  {
@@ -715,6 +803,17 @@
   "zoom_url": null
  },
  {
+  "id": "3a28475b-7049-41d0-bf47-a5ac4dc8434c",
+  "topic_id": "20d64be5-43a9-4dd4-95c3-d57c2fdc4962",
+  "title": "3.2.6 Reactions of ions in aqueous solution",
+  "content": "<h2>3.2.6 Reactions of ions in aqueous solution</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.2.6 Reactions of ions in aqueous solution</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.2.6.1</strong> Reactions of ions in aqueous solution</li></ul>\n<h3>Key ideas</h3>\n<h3>3.2.6 Reactions of ions in aqueous solution</h3>\nThe reactions of transition-metal ions with aqueous sodium hydroxide and ammonia are useful identification tests. The observations depend on the metal ion, the ligand and whether the hydroxide is amphoteric.\n<h3>Hydroxide precipitates</h3>\n<ul><li><strong>Cu<sup>2+</sup>:</strong> with OH<sup>&minus;</sup>, a pale blue precipitate of Cu(OH)<sub>2</sub>. It is insoluble in excess NaOH. With excess NH<sub>3</sub>, it dissolves to give a deep blue solution of [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>.</li><li><strong>Fe<sup>2+</sup>:</strong> with OH<sup>&minus;</sup>, a green precipitate of Fe(OH)<sub>2</sub>, which slowly oxidises to brown Fe(OH)<sub>3</sub> in air.</li><li><strong>Fe<sup>3+</sup>:</strong> with OH<sup>&minus;</sup>, a red-brown precipitate of Fe(OH)<sub>3</sub>.</li></ul>\n<h3>Ammonia and ligand substitution</h3>\n<p>Ammonia solution can act as a base, precipitating metal hydroxides, and as a ligand, forming ammine complexes. The balance depends on the metal and the concentration of ammonia. For example, copper(II) gives a pale blue hydroxide with a little ammonia, then a deep blue ammine complex with excess ammonia.…</p>\n<h3>Worked example: identifying Fe2+ and Fe3+</h3>\nTwo solutions are pale green and yellow-brown. Adding NaOH gives a green precipitate in one and a red-brown precipitate in the other. The pale green solution contains Fe<sup>2+</sup>; the yellow-brown solution contains Fe<sup>3+</sup>. The precipitates are Fe(OH)<sub>2</sub> and Fe(OH)<sub>3</sub> respectively.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Describe the colour of the precipitate and whether it dissolves in excess reagent; both are part of the observation.</li><li>Do not confuse Fe<sup>2+</sup> (green) with Fe<sup>3+</sup> (yellow-brown); the precipitates are also different colours.</li><li>Chromium(III) hydroxide is amphoteric; aluminium hydroxide is also amphoteric, so use other tests or context to distinguish them.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:19.629942+00",
+  "updated_at": "2026-11-11 15:38:19.629942+00",
+  "zoom_url": null
+ },
+ {
   "id": "3a79f8f3-e6cf-4be3-8aab-7b863715473d",
   "topic_id": "1e8d181f-831e-4c71-a019-f9acca61ba6c",
   "title": "Organic Chemistry",
@@ -748,6 +847,17 @@
   "zoom_url": null
  },
  {
+  "id": "3dc18e54-ef76-415a-a63d-e49353fb908f",
+  "topic_id": "d97cbb22-5288-4136-bc74-fe7d57e3a867",
+  "title": "3.1.7 Chemical equilibria, Le Chatelier's principle and Kc",
+  "content": "<h2>3.1.7 Chemical equilibria, Le Chatelier's principle and Kc</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.7 Chemical equilibria, Le Chatelier's principle and Kc</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.7.1</strong> Chemical equilibria and Le Chatelier's principle</li><li><strong>3.1.7.2</strong> Equilibrium constant Kc for homogeneous systems</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.7 Chemical equilibria, Le Chatelier's principle and Kc</h3>\nMany reactions are reversible. In a closed system, a reversible reaction can reach dynamic equilibrium, where the forward and reverse reactions occur at equal rates and the concentrations of reactants and products remain constant. The equilibrium is dynamic because both reactions continue; it is not a state in which nothing is happening.\n<h3>Le Chatelier's principle</h3>\nLe Chatelier's principle states that when a system at equilibrium is subjected to a change, the equilibrium position shifts in the direction that opposes the change, if possible.\n<ul><li><strong>Concentration:</strong> adding a reactant shifts the equilibrium to the right to use it up; removing a product shifts it to the right to replace it.</li><li><strong>Pressure:</strong> increasing pressure shifts the equilibrium towards the side with fewer moles of gas. If both sides have the same number of moles of gas, pressure has no effect on the position.</li><li><strong>Temperature:</strong> increasing temperature shifts the equilibrium in the endothermic direction, because the system absorbs the added heat. Decreasing temperature shifts it in the exothermic direction.</li></ul>\n<h3>The equilibrium constant Kc</h3>\nFor a homogeneous equilibrium in solution, <em>K</em><sub>c</sub> is the ratio of the product concentrations to the reactant concentrations, each raised to the power of its stoichiometric coefficient in the balanced equation.\n<h3>Worked example: Kc</h3>\nFor H<sub>2</sub>(g) + I<sub>2</sub>(g) &hArr; 2HI(g), an equilibrium mixture at a fixed temperature contains 0.200 mol H<sub>2</sub>, 0.200 mol I<sub>2</sub> and 1.60 mol HI in a 2.00 dm<sup>3</sup> vessel. Calculate <em>K</em><sub>c</sub>.\n<h3>Industrial compromises</h3>\n<p>In the Haber process, N 2 (g) + 3H 2 (g) &amp;hArr; 2NH 3 (g), the forward reaction is exothermic and there are fewer moles of gas on the product side. Low temperature and high pressure favour ammonia, but low temperature makes the reaction slow and high pressure is expensive and dangerous.…</p>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:51.380408+00",
+  "updated_at": "2026-11-11 15:37:51.380408+00",
+  "zoom_url": null
+ },
+ {
   "id": "3eb037f5-0669-498e-a504-188fdef8b532",
   "topic_id": "532f32af-de30-4ad5-a9be-33e0d552a831",
   "title": "Hardware and Logic Gates",
@@ -770,6 +880,17 @@
   "zoom_url": null
  },
  {
+  "id": "3f172a0e-3107-44f1-93fd-140ad2c34b26",
+  "topic_id": "cbc95030-54bb-4d7a-98ea-7b24e81bd4fd",
+  "title": "3.3.13 Amino acids and proteins",
+  "content": "<h2>3.3.13 Amino acids and proteins</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.13 Amino acids and proteins</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.13.1</strong> Amino acids</li><li><strong>3.3.13.2</strong> Proteins</li><li><strong>3.3.13.3</strong> Action of anticancer drugs</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.13 Amino acids and proteins</h3>\nAmino acids contain both an amino group and a carboxylic acid group. Proteins are polymers of amino acids linked by peptide bonds. Their shape and function depend on hydrogen bonding, disulfide bonds and other interactions.\n<h3>Amino acids</h3>\nIn aqueous solution, amino acids exist mainly as zwitterions: the amino group is protonated (&ndash;NH<sub>3</sub><sup>+</sup>) and the carboxylic acid group is deprotonated (&ndash;COO<sup>&minus;</sup>). The molecule has both positive and negative charges but no overall charge at its isoelectric point.\n<h3>Proteins and cisplatin</h3>\n<p>Proteins are formed by condensation polymerisation of amino acids. The link is an amide bond, called a peptide bond.…</p>\n<h3>Worked example: zwitterion formation</h3>\nDraw the zwitterion of glycine, H<sub>2</sub>NCH<sub>2</sub>COOH.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not draw an amino acid in its uncharged molecular form when the question asks for the form in aqueous solution; use the zwitterion.</li><li>Distinguish primary, secondary and tertiary protein structure; disulfide bonds are covalent and contribute to tertiary structure.</li><li>Cisplatin binds DNA by ligand substitution; do not describe it as a simple electrostatic interaction.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:31.287001+00",
+  "updated_at": "2026-11-11 15:38:31.287001+00",
+  "zoom_url": null
+ },
+ {
   "id": "3fab0978-2463-4982-be67-c014e3ce9f5a",
   "topic_id": "c9a18d7a-3d53-4d99-9b1d-b2d1d3151fd7",
   "title": "Medical physics — X-rays, ultrasound and imaging",
@@ -778,6 +899,17 @@
   "sort_order": 1,
   "created_at": "2026-11-05 09:24:49.526355+00",
   "updated_at": "2026-11-05 09:24:49.526355+00",
+  "zoom_url": null
+ },
+ {
+  "id": "3fe6478c-f048-4e0d-82c9-7a6489b62581",
+  "topic_id": "fc1a97f8-3b2c-4767-aa6c-c2ea1e2f8695",
+  "title": "3.1.10 Acids and bases",
+  "content": "<h2>3.1.10 Acids and bases</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.10 Acids and bases</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.10.1</strong> Bronsted-Lowry acid-base equilibria in aqueous solution</li><li><strong>3.1.10.2</strong> Definition and determination of pH</li><li><strong>3.1.10.3</strong> The ionic product of water, Kw</li><li><strong>3.1.10.4</strong> Weak acids and bases; Ka for weak acids</li><li><strong>3.1.10.5</strong> pH curves, titrations and indicators</li><li><strong>3.1.10.6</strong> Buffer action</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.10 Acids and bases</h3>\nAcids and bases are central to aqueous chemistry. A Br&oslash;nsted&ndash;Lowry acid is a proton donor, and a base is a proton acceptor. When an acid donates a proton, it forms its conjugate base; when a base accepts one, it forms its conjugate acid.\n<h3>pH, Kw and strong acids</h3>\npH is defined as <strong>pH = &minus;log<sub>10</sub>[H<sup>+</sup>]</strong>, where [H<sup>+</sup>] is in mol dm<sup>&minus;3</sup>. For a strong monoprotic acid, [H<sup>+</sup>] equals the acid concentration (assuming complete dissociation). For example, 0.010 mol dm<sup>&minus;3</sup> HCl has pH = &minus;log(0.010) = 2.0.\n<h3>Weak acids and Ka</h3>\nA weak acid dissociates only partially. For HA &hArr; H<sup>+</sup> + A<sup>&minus;</sup>, the acid dissociation constant is <strong>K<sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>] / [HA]</strong> and p<em>K</em><sub>a</sub> = &minus;log<sub>10</sub><em>K</em><sub>a</sub>. A smaller <em>K</em><sub>a</sub> (larger p<em>K</em><sub>a</sub>) means a weaker acid.\n<h3>pH curves, indicators and buffers</h3>\n<p>A pH curve shows pH against volume of titrant added. Strong acid&amp;ndash;strong base titrations have a sharp vertical section around pH 7. Strong acid&amp;ndash;weak base and weak acid&amp;ndash;strong base curves have their equivalence points away from pH 7.…</p>\n<h3>Worked example: weak acid pH</h3>\nCalculate the pH of 0.100 mol dm<sup>&minus;3</sup> ethanoic acid, <em>K</em><sub>a</sub> = 1.7 &times; 10<sup>&minus;5</sup> mol dm<sup>&minus;3</sup>.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:11.366557+00",
+  "updated_at": "2026-11-11 15:38:11.366557+00",
   "zoom_url": null
  },
  {
@@ -968,6 +1100,17 @@
   "zoom_url": null
  },
  {
+  "id": "4a57d90d-ec06-4449-ab54-1ae326009b9c",
+  "topic_id": "e4d88675-d59a-4dd2-acb2-6f303472b868",
+  "title": "3.1.12 Equilibrium constant Kp for homogeneous systems",
+  "content": "<h2>3.1.12 Equilibrium constant Kp for homogeneous systems</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.12 Equilibrium constant Kp for homogeneous systems</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.12.1</strong> Equilibrium constant Kp for homogeneous systems</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.12 Equilibrium constant Kp for homogeneous systems</h3>\nFor a gaseous equilibrium, partial pressures can be used instead of concentrations. The equilibrium constant <em>K</em><sub>p</sub> is the ratio of the partial pressures of products to reactants, each raised to its stoichiometric coefficient.\n<h3>Partial pressure and Kp</h3>\nFor aA(g) + bB(g) &hArr; cC(g) + dD(g), <strong>K<sub>p</sub> = p(C)<sup>c</sup>p(D)<sup>d</sup> / (p(A)<sup>a</sup>p(B)<sup>b</sup>)</strong>. The partial pressure of a gas is the pressure it would exert if it occupied the container alone. It is calculated from the mole fraction and total pressure: <strong>p<sub>gas</sub> = mole fraction &times; total pressure</strong>.\n<h3>Worked example</h3>\nFor H<sub>2</sub>(g) + I<sub>2</sub>(g) &hArr; 2HI(g), an equilibrium mixture has partial pressures p(H<sub>2</sub>) = 0.20 atm, p(I<sub>2</sub>) = 0.20 atm and p(HI) = 1.60 atm. Calculate <em>K</em><sub>p</sub>.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not confuse mole fraction with partial pressure; convert using the total pressure.</li><li>Include only gaseous species in the expression; pure solids and liquids are omitted.</li><li>Raise each partial pressure to the correct power from the balanced equation.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:14.729857+00",
+  "updated_at": "2026-11-11 15:38:14.729857+00",
+  "zoom_url": null
+ },
+ {
   "id": "4aa50d7f-a32a-441d-9b7d-4b2196e8b423",
   "topic_id": "287b832d-04c8-4157-b017-05dc30c42306",
   "title": "Algorithms",
@@ -1078,6 +1221,17 @@
   "zoom_url": null
  },
  {
+  "id": "52a0a907-900d-4011-8e78-2a70ea17a62d",
+  "topic_id": "afde4093-e352-425a-ad1a-3cf7ec5ba8b2",
+  "title": "3.2.1 Periodicity",
+  "content": "<h2>3.2.1 Periodicity</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.2.1 Periodicity</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.2.1.1</strong> Classification</li><li><strong>3.2.1.2</strong> Physical properties of Period 3 elements</li></ul>\n<h3>Key ideas</h3>\n<h3>3.2.1 Periodicity</h3>\nThe Periodic Table arranges elements by increasing proton number. Elements in the same group have the same number of outer-shell electrons and similar chemical properties. Across a period, the number of protons increases while the outer electrons remain in the same shell, so trends in atomic radius, ionisation energy and melting point can be explained by structure and bonding.\n<h3>Blocks and classification</h3>\n<p>An element belongs to the s, p, d or f block according to the sub-shell containing its highest-energy electron. s-block elements have their outer electrons in an s sub-shell (Groups 1 and 2); p-block elements have outer electrons in p sub-shells (Groups 13&amp;ndash;18); d-block elements have electrons in d sub-shells (the transition metals).…</p>\n<h3>Physical properties across Period 3</h3>\nThe pattern is evidence for the change from metallic to macromolecular to simple molecular structure across the period. It is not a smooth curve because the bonding type changes.\n<ul><li><strong>Atomic radius</strong> decreases from Na to Cl. Nuclear charge increases while the outer electrons are in the same shell and shielding is broadly similar, so the nucleus pulls the outer electrons closer.</li><li><strong>First ionisation energy</strong> generally increases across the period for the same reason, with small dips at Al and S caused by sub-shell and electron-pair repulsion effects.</li><li><strong>Melting point</strong> rises from Na to Al because the metallic bond strength increases (more delocalised electrons and a smaller cation), then falls sharply at Si. Si is a giant covalent solid with a very high melting point. P, S, Cl and Ar are simple molecular or monatomic substances with only weak intermolecular forces, so their melting points are much lower.</li></ul>\n<h3>Exam technique and common mistakes</h3>\n<ul><li>When explaining atomic radius, mention nuclear charge, shielding and the same shell; \"more protons\" alone does not explain the contraction.</li><li>Do not say that ionisation energy increases in a perfectly straight line. The dips at Al and S are evidence for sub-shells and electron pairing.</li><li>For melting point, identify the structure and the particles/forces that must be overcome before comparing values.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:52.978733+00",
+  "updated_at": "2026-11-11 15:37:52.978733+00",
+  "zoom_url": null
+ },
+ {
   "id": "5300b9c2-7750-4ad7-ae03-cb66ea42d14d",
   "topic_id": "7b80c6e6-d761-4ea0-bd86-14f4f39f5b5d",
   "title": "Atomic structure and the periodic table",
@@ -1163,6 +1317,17 @@
   "sort_order": 1,
   "created_at": "2026-09-20 17:50:43.72583+00",
   "updated_at": "2026-10-26 06:47:26.132021+00",
+  "zoom_url": null
+ },
+ {
+  "id": "587b246b-c008-4d06-860b-9b9a96acd950",
+  "topic_id": "3a62c208-ef7d-4900-a8c5-2e9d6b9562f6",
+  "title": "3.3.15 Nuclear magnetic resonance spectroscopy",
+  "content": "<h2>3.3.15 Nuclear magnetic resonance spectroscopy</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.15 Nuclear magnetic resonance spectroscopy</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.15.1</strong> Nuclear magnetic resonance spectroscopy</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.15 Nuclear magnetic resonance spectroscopy</h3>\nNuclear magnetic resonance (NMR) spectroscopy identifies the environments of hydrogen atoms in a molecule. It is one of the most powerful tools for determining organic structures, especially when combined with mass spectrometry and infrared spectroscopy.\n<h3>Principles and chemical shift</h3>\nNMR depends on the magnetic properties of certain nuclei, especially <sup>1</sup>H. In a strong magnetic field, the nucleus can absorb radio-frequency radiation and flip between spin states. The exact frequency depends on the electron density around the nucleus: different chemical environments give different chemical shifts.\n<h3>Interpreting a spectrum</h3>\nFor example, ethanol, CH<sub>3</sub>CH<sub>2</sub>OH, has three proton environments: CH<sub>3</sub>, CH<sub>2</sub> and OH. The CH<sub>3</sub> peak is a triplet because it is next to the two CH<sub>2</sub> protons; the CH<sub>2</sub> peak is a quartet because it is next to the three CH<sub>3</sub> protons.\n<ul><li><strong>Number of peaks:</strong> the number of different hydrogen environments. Equivalent protons give one peak.</li><li><strong>Chemical shift:</strong> indicates the electronic environment. For example, CH<sub>3</sub> protons are usually around 0.9&ndash;1.5 ppm, while aldehydic protons are around 9&ndash;10 ppm.</li><li><strong>Integration:</strong> the area under a peak is proportional to the number of equivalent hydrogens, so the ratio gives the relative numbers of each type.</li></ul>\n<h3>Worked example: identifying a compound</h3>\nA compound has a triplet at 1.2 ppm (3H), a quartet at 3.6 ppm (2H) and a singlet at 11.0 ppm (1H). Suggest its structure.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not count chemically equivalent protons as different peaks. Use symmetry to identify equivalence.</li><li>The n+1 rule applies to neighbouring non-equivalent protons, not to protons on the same carbon.</li><li>Integration gives ratios, not absolute numbers; combine with the molecular formula.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:34.552499+00",
+  "updated_at": "2026-11-11 15:38:34.552499+00",
   "zoom_url": null
  },
  {
@@ -1298,6 +1463,17 @@
   "zoom_url": null
  },
  {
+  "id": "644025bf-da50-4828-ba4a-587d2a557c37",
+  "topic_id": "21bd9b21-4e84-4064-b31c-3895ba536f4c",
+  "title": "3.2.5 Transition metals",
+  "content": "<h2>3.2.5 Transition metals</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.2.5 Transition metals</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.2.5.1</strong> General properties of transition metals</li><li><strong>3.2.5.2</strong> Substitution reactions</li><li><strong>3.2.5.3</strong> Shapes of complex ions</li><li><strong>3.2.5.4</strong> Formation of coloured ions</li><li><strong>3.2.5.5</strong> Variable oxidation states</li><li><strong>3.2.5.6</strong> Catalysts</li></ul>\n<h3>Key ideas</h3>\n<h3>3.2.5 Transition metals</h3>\nTransition metals are d-block elements that form one or more stable ions with an incomplete d sub-shell. Their characteristic properties include variable oxidation states, complex formation, coloured ions and catalytic activity.\n<h3>General properties and complexes</h3>\nA complex consists of a central metal ion surrounded by ligands. A ligand is a species with a lone pair that forms a dative covalent bond to the metal ion. Common ligands include H<sub>2</sub>O, NH<sub>3</sub>, Cl<sup>&minus;</sup>, CN<sup>&minus;</sup> and EDTA<sup>4&minus;</sup>.\n<ul><li><strong>Coordination number:</strong> the number of ligand donor atoms bonded to the metal ion. It is commonly 6 (octahedral) or 4 (tetrahedral or square planar).</li><li><strong>Ligand substitution:</strong> one ligand is replaced by another. For example, [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> reacts with excess ammonia to give [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>.</li><li><strong>Shapes:</strong> six-coordinate complexes are usually octahedral; four-coordinate complexes can be tetrahedral or square planar.</li></ul>\n<h3>Variable oxidation states and catalysis</h3>\nTransition metals can form ions with different oxidation states, for example Fe<sup>2+</sup> and Fe<sup>3+</sup>, and Mn in +2, +4, +6 and +7. This allows them to act as catalysts by accepting and donating electrons in different steps.\n<h3>Worked example: ligand substitution</h3>\nDescribe what is observed when excess ammonia is added to aqueous copper(II) sulfate.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Not every d-block element is a transition metal; scandium and zinc do not form ions with an incomplete d sub-shell in their common chemistry.</li><li>When naming a complex, give the ligands alphabetically, the metal oxidation state in Roman numerals, and the overall charge.</li><li>Do not say that a colour change is simply \"because the metal is a transition metal\"; explain d-orbital splitting and the complementary colour.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:17.9527+00",
+  "updated_at": "2026-11-11 15:38:17.9527+00",
+  "zoom_url": null
+ },
+ {
   "id": "66825580-33fb-4c51-9203-d1fd44d5085d",
   "topic_id": "538b1800-92e1-45ad-a25b-79062e9874d3",
   "title": "P2 Pure Maths — Trigonometry",
@@ -1419,6 +1595,17 @@
   "zoom_url": null
  },
  {
+  "id": "6ebd2ecc-edd0-49f7-8805-b8910099d502",
+  "topic_id": "9a062e28-f015-4d78-a768-606eadecd1a3",
+  "title": "3.1.9 Electrode potentials and electrochemical cells",
+  "content": "<h2>3.1.9 Electrode potentials and electrochemical cells</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.9 Electrode potentials and electrochemical cells</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.9.1</strong> Electrode potentials and cells</li><li><strong>3.1.9.2</strong> Commercial applications of electrochemical cells</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.9 Electrode potentials and electrochemical cells</h3>\nElectrode potentials measure the tendency of a species to gain electrons. They allow chemists to predict the direction of redox reactions and to construct electrochemical cells that convert chemical energy into electrical energy.\n<h3>Standard electrode potentials</h3>\nA standard electrode potential, <em>E</em>&deg;, is measured under standard conditions: 298 K, 100 kPa, and solutions of concentration 1 mol dm<sup>&minus;3</sup>. Potentials are measured relative to the standard hydrogen electrode (SHE), whose potential is defined as 0.00 V:\n<h3>Commercial applications</h3>\nElectrochemical cells are used in batteries and fuel cells. A primary cell is not rechargeable; a secondary cell can be recharged by reversing the reaction. In a lithium-ion cell, lithium ions move between electrodes during charge and discharge. The simplified reactions involve oxidation and reduction of lithium cobalt oxide and graphite.\n<h3>Worked example: predicting a reaction</h3>\nStandard potentials: Zn<sup>2+</sup>/Zn = &minus;0.76 V; Cu<sup>2+</sup>/Cu = +0.34 V. Predict whether zinc will reduce copper(II) ions.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not reverse the sign of an electrode potential when writing a half-equation; the potential is a property of the reduction half-reaction as tabulated.</li><li>For a spontaneous cell, <em>E</em>&deg;<sub>cell</sub> must be positive; a negative value means the reaction is not feasible in that direction.</li><li>Standard conditions include 1 mol dm<sup>&minus;3</sup> for aqueous ions and 100 kPa for gases.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:09.801646+00",
+  "updated_at": "2026-11-11 15:38:09.801646+00",
+  "zoom_url": null
+ },
+ {
   "id": "6f0d8973-11d7-4363-bd74-cc6f427bd4d6",
   "topic_id": "4cde8094-6c1b-4fb9-9b92-38d6670887ca",
   "title": "Atomic Structure and the Periodic Table",
@@ -1515,6 +1702,17 @@
   "sort_order": 1,
   "created_at": "2026-11-05 09:24:48.592134+00",
   "updated_at": "2026-11-05 09:24:48.592134+00",
+  "zoom_url": null
+ },
+ {
+  "id": "7508e92b-9ff0-4a0c-9a85-8e4a0142f19a",
+  "topic_id": "421d5614-397c-4247-a3a3-6ae3a5b9c1e5",
+  "title": "3.3.8 Aldehydes and ketones",
+  "content": "<h2>3.3.8 Aldehydes and ketones</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.8 Aldehydes and ketones</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.8.1</strong> Aldehydes and ketones</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.8 Aldehydes and ketones</h3>\nAldehydes and ketones contain the carbonyl group, C=O. In an aldehyde, the carbonyl carbon is bonded to at least one hydrogen; in a ketone, it is bonded to two carbon atoms. The polar C=O bond makes the carbonyl carbon electron-poor and open to nucleophilic attack.\n<h3>Oxidation and tests</h3>\nAldehydes are readily oxidised to carboxylic acids. Ketones are not easily oxidised under the same conditions. This difference is the basis of two tests:\n<ul><li><strong>Fehling's solution:</strong> aldehydes give a brick-red precipitate of Cu<sub>2</sub>O on warming; ketones do not.</li><li><strong>Tollens' reagent:</strong> aldehydes give a silver mirror; ketones do not.</li></ul>\n<h3>Nucleophilic addition</h3>\nThe carbonyl carbon is attacked by nucleophiles. With HCN, an aldehyde or ketone forms a hydroxynitrile. The reaction is important because it adds a carbon&ndash;carbon bond and can create a chiral centre. The cyanide ion is a nucleophile; the mechanism involves attack on the carbonyl carbon, formation of an alkoxide intermediate, and protonation.\n<h3>Worked example: identifying an unknown</h3>\nA compound C<sub>3</sub>H<sub>6</sub>O gives a silver mirror with Tollens' reagent. Identify it.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Spell \"aldehyde\" correctly; a common error is \"aldheyde\".</li><li>Do not say that Fehling's solution and Tollens' reagent give the same observation; one gives a red precipitate, the other a silver mirror.</li><li>When drawing the nucleophilic addition mechanism, start the curly arrow at the nucleophile and point it to the carbonyl carbon; then show the pi bond breaking to oxygen.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:22.843224+00",
+  "updated_at": "2026-11-11 15:38:22.843224+00",
   "zoom_url": null
  },
  {
@@ -1672,6 +1870,17 @@
   "zoom_url": null
  },
  {
+  "id": "80aa8573-0cf5-476c-82bb-8a3f92a358f6",
+  "topic_id": "e3142e42-dc87-4c0d-b7d0-e695030d6e2b",
+  "title": "3.3.6 Organic analysis",
+  "content": "<h2>3.3.6 Organic analysis</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.6 Organic analysis</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.6.1</strong> Identification of functional groups by test tube reactions</li><li><strong>3.3.6.2</strong> Mass spectrometry</li><li><strong>3.3.6.3</strong> Infrared spectroscopy</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.6 Organic analysis</h3>\nOrganic analysis identifies functional groups and determines structures. Simple test-tube reactions give quick evidence, while mass spectrometry and infrared spectroscopy provide more detailed information about molecular mass and bonds.\n<h3>Test-tube reactions</h3>\n<ul><li><strong>Alcohols:</strong> acidified potassium dichromate(VI) turns from orange to green with a primary or secondary alcohol; tertiary alcohols do not react under these conditions.</li><li><strong>Aldehydes:</strong> Fehling's solution gives a brick-red precipitate of copper(I) oxide; Tollens' reagent gives a silver mirror. Ketones do not react with either reagent under the usual conditions.</li><li><strong>Alkenes:</strong> bromine water is decolourised from orange-brown to colourless.</li></ul>\n<h3>Mass spectrometry</h3>\nMass spectrometry can determine the molecular formula and relative molecular mass of an organic compound. The molecular ion peak, often the highest <em>m/z</em> peak (though not always the tallest), corresponds to the molecule after losing one electron. Fragment ions are produced when the molecular ion breaks apart; the pattern of fragments can indicate structural features.\n<h3>Infrared spectroscopy</h3>\nInfrared radiation is absorbed by covalent bonds that change dipole moment as they vibrate. Different bonds absorb at characteristic wavenumbers, so an IR spectrum can identify functional groups.\n<ul><li>O&ndash;H in alcohols: broad absorption around 3200&ndash;3600 cm<sup>&minus;1</sup>.</li><li>C=O in aldehydes, ketones and carboxylic acids: strong absorption around 1680&ndash;1750 cm<sup>&minus;1</sup>.</li><li>C&ndash;H in alkanes: absorption around 2850&ndash;2950 cm<sup>&minus;1</sup>.</li></ul>\n<h3>Worked example: distinguishing aldehydes and ketones</h3>\nA compound with the molecular formula C<sub>3</sub>H<sub>6</sub>O gives a silver mirror with Tollens' reagent. What is its structure?\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:06.426434+00",
+  "updated_at": "2026-11-11 15:38:06.426434+00",
+  "zoom_url": null
+ },
+ {
   "id": "834524fa-4949-4147-8f91-5e779797dbe3",
   "topic_id": "930c6a2d-5a61-42c6-8b2b-97ff3f42caf5",
   "title": "Digestion and absorption",
@@ -1804,6 +2013,17 @@
   "zoom_url": null
  },
  {
+  "id": "895797f0-3964-4460-9512-d2da4ae8d5d7",
+  "topic_id": "49d03bf6-8e3a-4ae6-9714-d10a235900a6",
+  "title": "3.3.14 Organic synthesis",
+  "content": "<h2>3.3.14 Organic synthesis</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.14 Organic synthesis</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<p>State, explain and apply the ideas below — this topic's specification points are examined through definitions, processes and the data questions that follow them.</p>\n<h3>Key ideas</h3>\n<h3>3.3.14 Organic synthesis</h3>\nOrganic synthesis uses a sequence of reactions to convert a starting material into a target molecule. Good synthesis is not just a list of reactions: it requires choosing routes that give the right functional group, the right carbon skeleton and a practical yield, while controlling selectivity and hazards.\n<h3>Planning a route</h3>\nCommon interconversions include: alkene to alcohol by hydration; alcohol to aldehyde or ketone by oxidation; aldehyde to carboxylic acid by oxidation; carboxylic acid to ester by esterification; halogenoalkane to amine by reaction with ammonia; nitrile to amine by reduction; and nitrobenzene to phenylamine by reduction.\n<ul><li>Identify the functional groups in the starting material and the target.</li><li>Work backwards (retrosynthesis): ask which reaction could make the target, then which precursor that reaction needs.</li><li>Check the carbon skeleton. Reactions that form C&ndash;C bonds include nucleophilic addition of HCN, Friedel&ndash;Crafts reactions and the reaction of halogenoalkanes with cyanide.</li></ul>\n<h3>Worked example: two-step synthesis</h3>\nConvert ethene into ethylamine.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not write a reaction that changes the carbon skeleton when the target requires the same number of carbon atoms.</li><li>Specify reagents and conditions, not just the product. \"Oxidation\" alone is not a method.</li><li>Watch for functional-group compatibility: a strong oxidising agent may oxidise more than one group.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:32.898366+00",
+  "updated_at": "2026-11-11 15:38:32.898366+00",
+  "zoom_url": null
+ },
+ {
   "id": "8a610926-3dde-4ee3-83ee-51239cbe8979",
   "topic_id": "e1e9eead-fb8c-402e-9894-ec34fa6a8e79",
   "title": "Web Technologies",
@@ -1933,6 +2153,17 @@
   "sort_order": 1,
   "created_at": "2026-09-14 18:41:39.431705+00",
   "updated_at": "2026-10-26 07:51:36.594396+00",
+  "zoom_url": null
+ },
+ {
+  "id": "9521d283-09ba-4a2d-9e23-d121a317c285",
+  "topic_id": "ea0f66d6-6a7b-44e6-b861-c99a50c5f02a",
+  "title": "3.3.10 Aromatic chemistry",
+  "content": "<h2>3.3.10 Aromatic chemistry</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.10 Aromatic chemistry</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.10.1</strong> Bonding</li><li><strong>3.3.10.2</strong> Electrophilic substitution</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.10 Aromatic chemistry</h3>\nBenzene, C<sub>6</sub>H<sub>6</sub>, is the parent of aromatic compounds. Its six carbon atoms form a planar hexagonal ring, and its six pi electrons are delocalised around the ring. This delocalisation makes benzene more stable than the hypothetical alternating single/double-bond structure.\n<h3>Bonding in benzene</h3>\nThe enthalpy of hydrogenation of benzene is less exothermic than expected for a molecule with three isolated double bonds. The difference is the delocalisation energy, which is evidence for the stability of the delocalised ring.\n<ul><li>Each carbon is bonded to two other carbons and one hydrogen, with one unhybridised p orbital perpendicular to the ring.</li><li>The p orbitals overlap to form a continuous pi system above and below the ring.</li><li>All six carbon&ndash;carbon bonds are equal in length, intermediate between single and double bonds.</li></ul>\n<h3>Electrophilic substitution</h3>\nBenzene undergoes electrophilic substitution rather than addition. The electrophile attacks the ring, forming a carbocation intermediate, and a proton is lost to restore aromaticity.\n<ul><li><strong>Nitration:</strong> with concentrated nitric and sulfuric acids, nitrobenzene is formed. The electrophile is NO<sub>2</sub><sup>+</sup>.</li><li><strong>Halogenation:</strong> with Cl<sub>2</sub> or Br<sub>2</sub> and a Lewis acid catalyst such as FeCl<sub>3</sub> or AlCl<sub>3</sub>, a halogenobenzene is formed.</li><li><strong>Friedel&ndash;Crafts alkylation or acylation:</strong> with an alkyl halide or acyl chloride and AlCl<sub>3</sub>, an alkyl or acyl group is introduced.</li></ul>\n<h3>Worked example: nitration</h3>\nWrite the equation for the formation of nitrobenzene from benzene.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not draw benzene with three fixed double bonds when explaining its stability; use a circle or delocalised ring notation.</li><li>Do not say benzene undergoes addition readily; its aromatic stabilisation favours substitution.</li><li>For nitration, identify NO<sub>2</sub><sup>+</sup> as the electrophile and show the curly arrows onto the ring.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:26.018308+00",
+  "updated_at": "2026-11-11 15:38:26.018308+00",
   "zoom_url": null
  },
  {
@@ -2442,6 +2673,17 @@
   "zoom_url": null
  },
  {
+  "id": "af035be3-1405-4938-894e-0b6ad859f767",
+  "topic_id": "056944ef-0fb3-44f8-972a-3088acf4fbf7",
+  "title": "3.2.2 Group 2, the alkaline earth metals",
+  "content": "<h2>3.2.2 Group 2, the alkaline earth metals</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.2.2 Group 2, the alkaline earth metals</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.2.2.1</strong> Group 2, the alkaline earth metals</li></ul>\n<h3>Key ideas</h3>\n<h3>3.2.2 Group 2, the alkaline earth metals</h3>\nGroup 2 contains beryllium, magnesium, calcium, strontium and barium. Each atom has two outer electrons, which it loses to form a 2+ ion. Reactivity increases down the group because the outer electrons are further from the nucleus and more shielded, so they are easier to remove.\n<h3>Trends down the group</h3>\n<ul><li>Atomic radius increases because a new shell is added.</li><li>First ionisation energy decreases because the outer electron is further from the nucleus and more shielded.</li><li>Melting point generally decreases. The metallic bond weakens as the ions become larger and the charge density falls, although the trend is not perfectly smooth.</li></ul>\n<h3>Reactions</h3>\nGroup 2 metals react with oxygen to form basic oxides, with water to form hydroxides and hydrogen, and with dilute acids to form salts and hydrogen. For example:\n<h3>Worked example: identifying a Group 2 ion</h3>\nA solution contains a Group 2 metal ion. Adding dilute sulfuric acid gives a white precipitate that is insoluble in excess acid. The precipitate is likely barium sulfate or strontium sulfate. A flame test can help distinguish the metal: calcium gives a brick-red flame, strontium crimson and barium apple-green.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not say that reactivity increases because the atoms have more electrons; the key is the increasing ease of losing the two outer electrons.</li><li>Write state symbols for the metal, water, hydroxide and hydrogen in reactions with water.</li><li>Distinguish solubility trends: hydroxides become more soluble down the group, sulfates become less soluble.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:54.647012+00",
+  "updated_at": "2026-11-11 15:37:54.647012+00",
+  "zoom_url": null
+ },
+ {
   "id": "af296d15-dad6-4207-97bc-144adfcf52cd",
   "topic_id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
   "title": "Rate and extent of chemical change",
@@ -2516,6 +2758,17 @@
   "sort_order": 1,
   "created_at": "2026-10-29 15:34:18.889677+00",
   "updated_at": "2026-10-29 15:34:18.889677+00",
+  "zoom_url": null
+ },
+ {
+  "id": "b2f8156a-b49a-4ed0-883b-5b3bb10526a1",
+  "topic_id": "94867d6e-8967-4c1f-bc67-df2af140104a",
+  "title": "3.1.3 Bonding",
+  "content": "<h2>3.1.3 Bonding</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.3 Bonding</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.3.1</strong> Ionic bonding</li><li><strong>3.1.3.2</strong> Nature of covalent and dative covalent bonds</li><li><strong>3.1.3.3</strong> Metallic bonding</li><li><strong>3.1.3.4</strong> Bonding and physical properties</li><li><strong>3.1.3.5</strong> Shapes of simple molecules and ions</li><li><strong>3.1.3.6</strong> Bond polarity</li><li><strong>3.1.3.7</strong> Forces between molecules</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.3 Bonding</h3>\nBonding describes how particles are held together. The three main types are ionic, covalent and metallic. The type of bonding and the arrangement of particles determine melting point, solubility, conductivity and many other physical properties.\n<h3>Ionic, covalent and metallic bonding</h3>\nIonic compounds have high melting points because strong electrostatic attractions must be overcome throughout the lattice. They conduct electricity when molten or dissolved, because the ions become mobile, but not when solid because the ions are fixed. Many ionic compounds dissolve in water, but not all: solubility depends on the balance between lattice enthalpy and hydration enthalpy.\n<ul><li><strong>Ionic bonding</strong> is the electrostatic attraction between oppositely charged ions in a giant ionic lattice. It usually forms between a metal and a non-metal. The formula of an ionic compound is the simplest ratio of ions that gives no overall charge.</li><li><strong>Covalent bonding</strong> is the shared attraction of a pair of electrons between two atoms. A dative covalent (coordinate) bond forms when one atom supplies both electrons in the shared pair, for example in NH<sub>4</sub><sup>+</sup> or H<sub>3</sub>O<sup>+</sup>.</li><li><strong>Metallic bonding</strong> is the attraction between a lattice of positive metal ions and delocalised electrons. The delocalised electrons are free to move, which explains electrical and thermal conductivity.</li></ul>\n<h3>Structures and physical properties</h3>\nGraphite is a special case: each carbon atom is covalently bonded to three others in layers, with delocalised electrons between the layers. The layers can slide, so graphite is soft and acts as a lubricant; the delocalised electrons make it conduct electricity. Diamond has each carbon bonded to four others in a rigid three-dimensional network, so it is very hard and does not conduct.\n<ul><li><strong>Giant ionic:</strong> NaCl, MgO. High melting point, brittle, conducts when molten or aqueous.</li><li><strong>Giant metallic:</strong> Mg, Fe. High melting point, malleable, conducts electricity.</li><li><strong>Giant covalent (macromolecular):</strong> diamond, silicon dioxide. Very high melting point, hard, usually does not conduct.</li></ul>\n<h3>Shapes of molecules and ions (VSEPR)</h3>\nElectron pairs repel each other and arrange themselves as far apart as possible. Lone pairs repel more strongly than bonding pairs, so they reduce bond angles by about 2.5&deg; per lone pair.\n<ul><li>2 electron pairs, 0 lone pairs: linear, 180&deg; (CO<sub>2</sub>, BeCl<sub>2</sub>).</li><li>3 pairs, 0 lone: trigonal planar, 120&deg; (BF<sub>3</sub>).</li><li>4 pairs, 0 lone: tetrahedral, 109.5&deg; (CH<sub>4</sub>).</li></ul>\n<h3>Electronegativity and polarity</h3>\nElectronegativity is the power of an atom to attract the pair of electrons in a covalent bond. A bond between atoms of different electronegativity is polar: the more electronegative atom carries a partial negative charge (&delta;&minus;) and the less electronegative atom a partial positive charge (&delta;+).\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:44.3552+00",
+  "updated_at": "2026-11-11 15:37:44.3552+00",
   "zoom_url": null
  },
  {
@@ -2728,6 +2981,28 @@
   "zoom_url": null
  },
  {
+  "id": "c358544e-5677-4417-b9b6-60738b6af2fc",
+  "topic_id": "54319f62-8ebc-4f07-8663-582115f0da10",
+  "title": "3.3.11 Amines",
+  "content": "<h2>3.3.11 Amines</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.11 Amines</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.11.1</strong> Preparation</li><li><strong>3.3.11.2</strong> Base properties</li><li><strong>3.3.11.3</strong> Nucleophilic properties</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.11 Amines</h3>\nAmines are organic derivatives of ammonia in which one or more hydrogen atoms are replaced by alkyl or aryl groups. They are basic because the nitrogen atom has a lone pair that can accept a proton, and they are nucleophilic for the same reason.\n<h3>Preparation</h3>\n<ul><li>Primary aliphatic amines can be prepared by heating a halogenoalkane with excess ammonia, or by reducing a nitrile with hydrogen and a nickel catalyst.</li><li>Aromatic amines such as phenylamine can be prepared by reducing nitrobenzene with tin and concentrated hydrochloric acid, followed by neutralisation.</li><li>Reduction of a nitrile adds two hydrogen atoms per molecule and produces a primary amine.</li></ul>\n<h3>Base properties</h3>\nAmines react with acids to form salts. For example, methylamine reacts with HCl to give methylammonium chloride. The strength of an amine as a base depends on the availability of the nitrogen lone pair.\n<ul><li>Alkyl groups release electron density and stabilise the protonated ammonium ion, so primary aliphatic amines are generally stronger bases than ammonia.</li><li>Phenylamine is a weaker base than ammonia because the nitrogen lone pair is delocalised into the benzene ring, making it less available for protonation.</li><li>In aqueous solution, the base strength also depends on the stability of the conjugate acid and on solvation.</li></ul>\n<h3>Nucleophilic properties</h3>\nAmines attack electron-poor carbon atoms. With halogenoalkanes, they undergo nucleophilic substitution to form secondary and tertiary amines. With acyl chlorides or acid anhydrides, they form amides. This makes amines useful in synthesis, including the preparation of dyes and pharmaceuticals.\n<h3>Worked example: base strength</h3>\nExplain why phenylamine is a weaker base than ethylamine.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:27.552419+00",
+  "updated_at": "2026-11-11 15:38:27.552419+00",
+  "zoom_url": null
+ },
+ {
+  "id": "c35bda1b-ee76-47b1-9581-e72c38c43905",
+  "topic_id": "46749045-75dd-4cd3-b520-ca4946138e86",
+  "title": "3.3.5 Alcohols",
+  "content": "<h2>3.3.5 Alcohols</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.5 Alcohols</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.5.1</strong> Oxidation of alcohols</li><li><strong>3.3.5.2</strong> Elimination</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.5 Alcohols</h3>\nAlcohols contain one or more hydroxyl (&ndash;OH) groups. They can be classified as primary, secondary or tertiary depending on how many carbon atoms are attached to the carbon bearing the OH group. This classification controls their oxidation products.\n<h3>Oxidation of alcohols</h3>\nAcidified dichromate(VI) changes from orange to green when it is reduced from Cr(VI) to Cr(III). This colour change is a useful test for a primary or secondary alcohol under the right conditions.\n<ul><li><strong>Primary alcohols</strong> can be oxidised to aldehydes and then to carboxylic acids. Acidified potassium dichromate(VI) is the usual oxidising agent. Distilling the aldehyde as it forms prevents it from being oxidised further; refluxing with excess oxidising agent gives the carboxylic acid.</li><li><strong>Secondary alcohols</strong> are oxidised to ketones. Further oxidation of a ketone is difficult under normal conditions.</li><li><strong>Tertiary alcohols</strong> are resistant to oxidation because the carbon bearing the OH group has no hydrogen atom to remove.</li></ul>\n<h3>Elimination and other reactions</h3>\nAlcohols can undergo elimination to alkenes when heated with a concentrated acid catalyst, such as concentrated sulfuric acid or phosphoric acid. The OH group is protonated and leaves as water, and a hydrogen is removed from an adjacent carbon, forming a C=C bond.\n<h3>Worked example: oxidation products</h3>\nPredict the organic product when propan-1-ol is refluxed with acidified potassium dichromate(VI).\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not say that tertiary alcohols are \"unreactive\"; they do not undergo oxidation at the carbon bearing OH, but they can undergo other reactions.</li><li>Distinguish distillation from reflux: distillation removes the aldehyde before it can be oxidised; reflux keeps the reaction mixture hot and returns vapours.</li><li>When drawing the oxidation product, remember that a primary alcohol gives an aldehyde and then a carboxylic acid; a secondary alcohol gives a ketone.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:04.754969+00",
+  "updated_at": "2026-11-11 15:38:04.754969+00",
+  "zoom_url": null
+ },
+ {
   "id": "c48dd146-66c9-4420-a930-f498c58a8fab",
   "topic_id": "91b7a610-f198-410e-b388-1104f58715e4",
   "title": "Dna, genes and chromosomes",
@@ -2736,6 +3011,17 @@
   "sort_order": 1,
   "created_at": "2026-11-05 09:24:21.494937+00",
   "updated_at": "2026-11-05 09:24:21.494937+00",
+  "zoom_url": null
+ },
+ {
+  "id": "c4b73cda-0fb4-4ea4-97ca-cab45d0cc512",
+  "topic_id": "ee980a4b-c928-4b37-b2cd-29f855905ce5",
+  "title": "3.3.12 Polymers",
+  "content": "<h2>3.3.12 Polymers</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.12 Polymers</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.12.1</strong> Condensation polymers</li><li><strong>3.3.12.2</strong> Biodegradability and disposal of polymers</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.12 Polymers</h3>\nPolymers are large molecules built from repeating monomer units. Addition polymers form by opening double bonds, while condensation polymers form by reactions that eliminate a small molecule, usually water or HCl.\n<h3>Condensation polymers</h3>\nCondensation polymers form when monomers with two functional groups react and join, losing a small molecule at each link.\n<ul><li>Dicarboxylic acids with diols form polyesters. The linkage is an ester bond.</li><li>Dicarboxylic acids with diamines form polyamides. The linkage is an amide bond.</li><li>Amino acids can polymerise to form proteins, which are polyamides.</li></ul>\n<h3>Biodegradability and disposal</h3>\nAddition polymers such as poly(ethene) and poly(propene) have inert carbon&ndash;carbon backbones, so they are generally non-biodegradable. They persist in the environment and can cause litter and microplastic pollution. Recycling, incineration with energy recovery and reduction in use are possible responses.\n<h3>Worked example: drawing a polyester repeat unit</h3>\nA polyester is made from HOOC&ndash;C<sub>6</sub>H<sub>4</sub>&ndash;COOH and HO&ndash;CH<sub>2</sub>CH<sub>2</sub>&ndash;OH. Draw the repeat unit.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not confuse addition and condensation polymerisation. Addition loses no atoms; condensation loses a small molecule.</li><li>When drawing a repeat unit, include the bonds that extend beyond the unit and omit the small molecule by-product.</li><li>Identify the linkage: ester for a polyester, amide for a polyamide.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:29.557535+00",
+  "updated_at": "2026-11-11 15:38:29.557535+00",
   "zoom_url": null
  },
  {
@@ -3014,6 +3300,17 @@
   "zoom_url": null
  },
  {
+  "id": "d45e9763-7b7f-4a55-af98-3f7327647095",
+  "topic_id": "8b43e484-881b-4fdd-8135-225e05fb82dd",
+  "title": "3.3.2 Alkanes",
+  "content": "<h2>3.3.2 Alkanes</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.2 Alkanes</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.2.1</strong> Fractional distillation of crude oil</li><li><strong>3.3.2.2</strong> Modification of alkanes by cracking</li><li><strong>3.3.2.3</strong> Combustion of alkanes</li><li><strong>3.3.2.4</strong> Chlorination of alkanes</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.2 Alkanes</h3>\nAlkanes are saturated hydrocarbons with the general formula C<sub>n</sub>H<sub>2n+2</sub>. They contain only single covalent bonds and are the main constituents of crude oil and natural gas. They are relatively unreactive, but they burn readily and undergo substitution with halogens under the right conditions.\n<h3>Fractional distillation and cracking</h3>\nCrude oil is a mixture of hydrocarbons with different chain lengths and boiling points. Fractional distillation separates them by boiling point: shorter chains are more volatile and are collected near the top of the column, while longer chains condense lower down.\n<h3>Combustion</h3>\nAlkanes burn in oxygen. Complete combustion produces carbon dioxide and water and releases a large amount of energy:\n<h3>Chlorination</h3>\nAlkanes react with chlorine in the presence of ultraviolet light in a free-radical substitution reaction. The mechanism has three stages:\n<ul><li><strong>Initiation:</strong> UV light splits Cl<sub>2</sub> into two chlorine radicals: Cl<sub>2</sub> &rarr; 2Cl•.</li><li><strong>Propagation:</strong> a chlorine radical abstracts a hydrogen from the alkane, forming HCl and an alkyl radical; the alkyl radical then reacts with Cl<sub>2</sub> to form a chlorinated product and a new chlorine radical.</li><li><strong>Termination:</strong> two radicals combine, removing radicals from the chain and forming stable molecules.</li></ul>\n<h3>Worked example: balancing combustion</h3>\nBalance the complete combustion of propane, C<sub>3</sub>H<sub>8</sub>.\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:59.967061+00",
+  "updated_at": "2026-11-11 15:37:59.967061+00",
+  "zoom_url": null
+ },
+ {
   "id": "d687d8a6-0d79-47b3-8e3d-542ecd13d47c",
   "topic_id": "128ec2c3-400d-41b5-b087-6b6f0da0b13f",
   "title": "Living organisms vary",
@@ -3135,6 +3432,17 @@
   "zoom_url": null
  },
  {
+  "id": "e05031bc-f683-401d-8bf3-bd13052b5b90",
+  "topic_id": "5dbe4212-79a3-4ed5-90c9-eafd7a93af57",
+  "title": "3.1.6 Kinetics",
+  "content": "<h2>3.1.6 Kinetics</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.6 Kinetics</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.6.1</strong> Collision theory</li><li><strong>3.1.6.2</strong> Maxwell-Boltzmann distribution</li><li><strong>3.1.6.3</strong> Effect of temperature on reaction rate</li><li><strong>3.1.6.4</strong> Effect of concentration and pressure</li><li><strong>3.1.6.5</strong> Catalysts</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.6 Kinetics</h3>\nKinetics is the study of reaction rates and the factors that affect them. A reaction can only occur when particles collide with enough energy and with the correct orientation. The minimum energy required for a successful collision is the activation energy, <em>E</em><sub>a</sub>.\n<h3>Collision theory and activation energy</h3>\nThe activation energy is the energy barrier between reactants and products. A reaction with a high activation energy is slow at room temperature because very few collisions have enough energy to overcome the barrier. Catalysts lower the activation energy by providing an alternative reaction pathway.\n<ul><li>Particles must collide for a reaction to occur.</li><li>Only collisions with energy at least equal to the activation energy are successful.</li><li>The particles must also collide in the correct orientation so that the relevant bonds can break and new bonds can form.</li></ul>\n<h3>Maxwell&amp;ndash;Boltzmann distribution</h3>\nThe Maxwell&ndash;Boltzmann distribution shows the range of kinetic energies of particles in a gas at a given temperature. The curve starts at the origin, rises to a peak and has a long tail at high energy. The area under the curve represents the total number of particles.\n<ul><li>At a higher temperature, the peak is lower and shifted to the right, and the curve has a longer tail. The total area stays the same.</li><li>The number of particles with energy greater than or equal to <em>E</em><sub>a</sub> increases greatly when the temperature rises, even if the average energy increases only modestly. This is why a small temperature increase can produce a large increase in rate.</li><li>Raising the temperature also increases the frequency of collisions, but the increase in the proportion of successful collisions is usually the more important effect.</li></ul>\n<h3>Concentration, pressure and surface area</h3>\n<p>Increasing the concentration of a reactant in solution increases the number of particles per unit volume, so collisions become more frequent and the rate increases. For gases, increasing pressure has the same effect because the particles are compressed into a smaller volume.…</p>\n<h3>Catalysts</h3>\nA catalyst increases the rate of a reaction without being used up or permanently changed in chemical composition or amount. It provides an alternative pathway with a lower activation energy, so a larger fraction of collisions is successful.\n<ul><li><strong>Homogeneous catalysts</strong> are in the same phase as the reactants, for example aqueous acid catalysis of ester hydrolysis.</li><li><strong>Heterogeneous catalysts</strong> are in a different phase, usually a solid catalyst with gaseous or liquid reactants. Reactants adsorb onto active sites, react, and products desorb.</li><li>Catalysts can be poisoned by impurities that bind strongly to active sites. They may also be specific to a particular reaction.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:49.752029+00",
+  "updated_at": "2026-11-11 15:37:49.752029+00",
+  "zoom_url": null
+ },
+ {
   "id": "e0575801-5f93-446c-80a5-8ee539be4133",
   "topic_id": "5883f323-f4cd-4741-a6bc-a9c051b11ebf",
   "title": "Quadratics",
@@ -3143,6 +3451,17 @@
   "sort_order": 1,
   "created_at": "2026-09-20 17:50:34.82444+00",
   "updated_at": "2026-10-26 06:47:26.132021+00",
+  "zoom_url": null
+ },
+ {
+  "id": "e1c875a4-f689-4a2c-8191-fae9f0fe8370",
+  "topic_id": "c208c9e9-b6f5-4e94-acfa-ba0a9c810e7d",
+  "title": "3.2.4 Properties of Period 3 elements and their oxides and chlorides",
+  "content": "<h2>3.2.4 Properties of Period 3 elements and their oxides and chlorides</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.2.4 Properties of Period 3 elements and their oxides and chlorides</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.2.4.1</strong> Properties of Period 3 elements and their oxides and chlorides</li></ul>\n<h3>Key ideas</h3>\n<h3>3.2.4 Properties of Period 3 elements and their oxides and chlorides</h3>\nThe oxides and chlorides of Period 3 elements show a change from ionic to covalent bonding across the period. This change explains their structures, melting points and reactions with water.\n<h3>Oxides</h3>\nThe melting points reflect structure: MgO has a high melting point because of its strong ionic lattice; SiO<sub>2</sub> has a very high melting point because it is a giant covalent network; the molecular oxides have low melting points because only weak intermolecular forces are overcome.\n<ul><li>Na<sub>2</sub>O and MgO are ionic basic oxides. They react with acids to form salts and water, and their solutions are alkaline.</li><li>Al<sub>2</sub>O<sub>3</sub> is amphoteric: it reacts with both acids and bases.</li><li>SiO<sub>2</sub> is a giant covalent acidic oxide. It is insoluble in water and unreactive under normal conditions, but it reacts with hot concentrated alkali.</li></ul>\n<h3>Chlorides</h3>\n<ul><li>NaCl and MgCl<sub>2</sub> are ionic chlorides. They dissolve in water to give neutral or slightly acidic solutions, and they conduct when molten or aqueous.</li><li>AlCl<sub>3</sub> is predominantly covalent and hydrolyses in water, giving an acidic solution and fumes of HCl.</li><li>SiCl<sub>4</sub>, PCl<sub>5</sub> and S<sub>2</sub>Cl<sub>2</sub> are covalent chlorides that hydrolyse readily, producing acidic solutions and HCl.</li></ul>\n<h3>Worked example: explaining pH</h3>\nExplain why a solution of MgCl<sub>2</sub> is approximately neutral, while a solution of SiCl<sub>4</sub> is strongly acidic.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not describe all Period 3 oxides as ionic; the bonding changes from ionic to covalent across the period.</li><li>For amphoteric oxides, give both an acid reaction and a base reaction.</li><li>When explaining hydrolysis, refer to the polarising power of the central ion and the formation of HCl.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:16.394063+00",
+  "updated_at": "2026-11-11 15:38:16.394063+00",
   "zoom_url": null
  },
  {
@@ -3209,6 +3528,17 @@
   "sort_order": 1,
   "created_at": "2026-11-05 09:24:49.243753+00",
   "updated_at": "2026-11-05 09:24:49.243753+00",
+  "zoom_url": null
+ },
+ {
+  "id": "e5013307-ff71-43c2-9ca4-4aa6500a2daf",
+  "topic_id": "4588fb6e-33d4-408d-bc27-1bbafdb1d7a7",
+  "title": "3.1.11 Rate equations",
+  "content": "<h2>3.1.11 Rate equations</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.11 Rate equations</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.11.1</strong> Rate equations</li><li><strong>3.1.11.2</strong> Determination of rate equation</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.11 Rate equations</h3>\nRate equations relate the rate of reaction to the concentrations of reactants. They are determined experimentally, not from the balanced equation, and they give information about the reaction mechanism.\n<h3>Rate equations and orders</h3>\nFor a reaction involving A and B, the rate equation often has the form <strong>rate = k[A]<sup>m</sup>[B]<sup>n</sup></strong>. The power <em>m</em> is the order with respect to A, and <em>n</em> is the order with respect to B. The overall order is <em>m</em> + <em>n</em>.\n<ul><li>Zero order: the rate is independent of concentration; a concentration&ndash;time graph is a straight line with a constant gradient.</li><li>First order: the rate is directly proportional to concentration; the half-life is constant.</li><li>Second order: the rate is proportional to the square of the concentration.</li></ul>\n<h3>Determining orders from experiment</h3>\nInitial-rate experiments compare the rate at different initial concentrations while keeping other concentrations constant. If doubling [A] doubles the rate, the reaction is first order in A. If doubling [A] has no effect, it is zero order. If doubling [A] quadruples the rate, it is second order.\n<h3>Temperature and the Arrhenius equation</h3>\nThe rate constant increases with temperature. The Arrhenius equation is <strong>k = A e<sup>&minus;Ea/RT</sup></strong>, where <em>A</em> is the pre-exponential factor, <em>E</em><sub>a</sub> is the activation energy, <em>R</em> is the gas constant and <em>T</em> is temperature in kelvin.\n<h3>Worked example: using initial rates</h3>\nDoubling the concentration of A doubles the rate, while doubling B has no effect. What is the rate equation?\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:13.029583+00",
+  "updated_at": "2026-11-11 15:38:13.029583+00",
   "zoom_url": null
  },
  {
@@ -3333,6 +3663,17 @@
   "zoom_url": null
  },
  {
+  "id": "ece76e5a-f081-4a3e-ba32-35c638a9228b",
+  "topic_id": "5195151c-7e4a-4f63-a513-72bfa9bbc3d5",
+  "title": "3.3.3 Halogenoalkanes",
+  "content": "<h2>3.3.3 Halogenoalkanes</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.3 Halogenoalkanes</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.3.1</strong> Nucleophilic substitution</li><li><strong>3.3.3.2</strong> Elimination</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.3 Halogenoalkanes</h3>\nHalogenoalkanes contain a halogen atom attached to an alkane chain. The carbon&ndash;halogen bond is polar, making the carbon electron-poor and susceptible to attack by nucleophiles. Halogenoalkanes are important intermediates in organic synthesis and have been used as solvents, refrigerants and pharmaceuticals.\n<h3>Nucleophilic substitution</h3>\nA nucleophile donates an electron pair to the electron-poor carbon and displaces the halide ion. Common nucleophiles are OH<sup>&minus;</sup> (from aqueous NaOH), CN<sup>&minus;</sup> (from KCN) and NH<sub>3</sub>.\n<ul><li>With aqueous sodium hydroxide, a halogenoalkane is hydrolysed to an alcohol: R&ndash;X + OH<sup>&minus;</sup> &rarr; R&ndash;OH + X<sup>&minus;</sup>.</li><li>With cyanide, a nitrile is formed: R&ndash;X + CN<sup>&minus;</sup> &rarr; R&ndash;CN + X<sup>&minus;</sup>. The nitrile can be hydrolysed to a carboxylic acid.</li><li>With ammonia, an amine is formed; further substitution can give secondary and tertiary amines.</li></ul>\n<h3>Elimination</h3>\nUnder strongly basic conditions, especially with hot ethanolic potassium hydroxide, a halogenoalkane can undergo elimination rather than substitution. The base removes a hydrogen from the carbon adjacent to the carbon bearing the halogen, and the halide leaves, forming an alkene.\n<h3>Worked example: choosing the reaction</h3>\nPredict the main organic product when 1-bromopropane is heated with aqueous NaOH, and when it is heated with ethanolic KOH.\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not write \"OH\" without the negative charge when it acts as a nucleophile; the lone pair on OH<sup>&minus;</sup> is what attacks.</li><li>For S<sub>N</sub>2, show the curly arrow from the nucleophile to the carbon and from the C&ndash;X bond to X; for S<sub>N</sub>1, show the leaving group first, then the attack on the carbocation.</li><li>Remember that elimination produces an alkene and requires a base and heat; substitution produces an alcohol or other nucleophile adduct.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:01.596438+00",
+  "updated_at": "2026-11-11 15:38:01.596438+00",
+  "zoom_url": null
+ },
+ {
   "id": "ed7ad040-8076-4580-b28d-853bc172d8d8",
   "topic_id": "8fb378b7-7c2d-4899-a050-4d9120fc7d28",
   "title": "Respiration, Muscles and the Internal Environment",
@@ -3344,6 +3685,17 @@
   "zoom_url": null
  },
  {
+  "id": "ee1b9b22-90dd-48a6-b3c9-f5b3e7a594a9",
+  "topic_id": "5f57c482-4488-4d5f-9b5f-b93dae932dd5",
+  "title": "3.3.7 Optical isomerism",
+  "content": "<h2>3.3.7 Optical isomerism</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.3.7 Optical isomerism</strong>, in the order the ideas are usually taught at A2.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.3.7.1</strong> Optical isomerism</li></ul>\n<h3>Key ideas</h3>\n<h3>3.3.7 Optical isomerism</h3>\nOptical isomers are stereoisomers that differ in their effect on plane-polarised light. They arise when a carbon atom has four different groups attached, making the molecule chiral.\n<h3>Chirality and enantiomers</h3>\nA chiral centre (asymmetric carbon) is a carbon atom bonded to four different groups. The two non-superimposable mirror-image forms are called enantiomers. They have the same physical properties except for the direction in which they rotate plane-polarised light: one rotates it clockwise, the other anticlockwise.\n<h3>Drawing and recognising optical isomers</h3>\nTo test for chirality, look for a carbon with four different groups. A common example is 2-hydroxypropanoic acid, CH<sub>3</sub>CH(OH)COOH, where the central carbon is bonded to H, OH, CH<sub>3</sub> and COOH. The two mirror images are not superimposable.\n<h3>Worked example</h3>\nDoes 2-bromobutane have optical isomers?\n<h3>Exam technique and common mistakes</h3>\n<ul><li>Do not confuse optical isomerism with E&ndash;Z isomerism. E&ndash;Z depends on restricted rotation about a double bond; optical isomerism depends on a chiral centre.</li><li>Check that all four groups are different; a carbon with two identical groups is not chiral.</li><li>When drawing enantiomers, make the mirror image obvious; a flat structure can hide the difference.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:38:21.271281+00",
+  "updated_at": "2026-11-11 15:38:21.271281+00",
+  "zoom_url": null
+ },
+ {
   "id": "ef0ff164-e64e-4a40-9f63-21ce16ad0558",
   "topic_id": "8d008059-63b7-44c4-94e6-2c0a35559487",
   "title": "Chemical Reactions",
@@ -3352,6 +3704,17 @@
   "sort_order": 1,
   "created_at": "2026-10-29 15:34:15.501275+00",
   "updated_at": "2026-10-29 15:34:15.501275+00",
+  "zoom_url": null
+ },
+ {
+  "id": "f0169cff-91b5-465b-8b2c-7405ff05e8ea",
+  "topic_id": "3c26c6c7-4ee3-47da-be9a-ab9ecffaaec7",
+  "title": "3.1.4 Energetics",
+  "content": "<h2>3.1.4 Energetics</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.4 Energetics</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.4.1</strong> Enthalpy change</li><li><strong>3.1.4.2</strong> Calorimetry</li><li><strong>3.1.4.3</strong> Applications of Hess's law</li><li><strong>3.1.4.4</strong> Bond enthalpies</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.4 Energetics</h3>\nEnergetics is the study of heat energy changes in chemical reactions. Reactions can release energy (exothermic) or absorb it (endothermic). The enthalpy change, &Delta;<em>H</em>, is the heat energy change measured at constant pressure.\n<h3>Enthalpy changes and standard conditions</h3>\nEnthalpy change is measured in kJ mol<sup>&minus;1</sup>. The sign and magnitude matter. A reaction with &Delta;<em>H</em> = &minus;890 kJ mol<sup>&minus;1</sup> releases 890 kJ for every mole of reaction as written. If the equation is reversed, the sign of &Delta;<em>H</em> reverses. If the equation is multiplied, &Delta;<em>H</em> is multiplied by the same factor.\n<ul><li><strong>Exothermic:</strong> &Delta;<em>H</em> is negative because the system loses energy to the surroundings; the temperature of the surroundings rises.</li><li><strong>Endothermic:</strong> &Delta;<em>H</em> is positive because the system gains energy from the surroundings; the temperature of the surroundings falls.</li><li><strong>Standard enthalpy of formation, &Delta;<sub>f</sub>H&deg;:</strong> the enthalpy change when one mole of a compound is formed from its elements in their standard states under standard conditions (100 kPa and a stated temperature, usually 298 K).</li></ul>\n<h3>Calorimetry</h3>\nIn a simple calorimeter, the heat change is calculated from the temperature change of a known mass of water:\n<h3>Hess's law</h3>\nHess's law states that the enthalpy change of a reaction is independent of the route taken, provided the initial and final conditions are the same. This allows an unknown enthalpy change to be calculated from known ones, often using a cycle.\n<h3>Bond enthalpies</h3>\nThe mean bond enthalpy is the average energy needed to break one mole of a particular covalent bond in the gaseous state, averaged over a range of compounds. Bond breaking is endothermic (positive); bond making is exothermic (negative).\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:45.967212+00",
+  "updated_at": "2026-11-11 15:37:45.967212+00",
   "zoom_url": null
  },
  {
@@ -3517,6 +3880,17 @@
   "sort_order": 1,
   "created_at": "2026-09-20 17:50:58.044016+00",
   "updated_at": "2026-10-26 06:47:26.132021+00",
+  "zoom_url": null
+ },
+ {
+  "id": "fe17f97c-13ce-497b-9602-9b13b6a4a61a",
+  "topic_id": "f2b175d0-d7a3-4d0f-98bb-443d9cef1ef9",
+  "title": "3.1.1 Atomic structure",
+  "content": "<h2>3.1.1 Atomic structure</h2>\n<p>This lesson covers what the specification asks of you in <strong>3.1.1 Atomic structure</strong>, in the order the ideas are usually taught at AS.</p>\n<h3>What you must be able to do</h3>\n<ul><li><strong>3.1.1.1</strong> Fundamental particles</li><li><strong>3.1.1.2</strong> Mass number and isotopes</li><li><strong>3.1.1.3</strong> Electron configuration</li></ul>\n<h3>Key ideas</h3>\n<h3>3.1.1 Atomic structure</h3>\nAtomic structure explains why elements have the properties they do. The nucleus contains protons and neutrons, while electrons occupy energy levels around it. The arrangement of those electrons, especially the outer electrons, controls chemical behaviour, ionisation energy and position in the Periodic Table.\n<h3>Fundamental particles and atomic number</h3>\nThe model of the atom developed over time: Thomson's plum-pudding model was replaced by Rutherford's nuclear model after the alpha-particle scattering experiment, and later evidence led to the Bohr model and the quantum mechanical model of orbitals. Scientific models change when new evidence cannot be explained by the old model.\n<ul><li>A proton has relative charge +1 and relative mass 1. A neutron has charge 0 and relative mass 1. An electron has charge &minus;1 and a relative mass of about 1/1836, so it is treated as negligible.</li><li>The atomic (proton) number <em>Z</em> is the number of protons. It identifies the element. In a neutral atom, the number of electrons equals <em>Z</em>.</li><li>The mass number <em>A</em> is the number of protons plus neutrons. The number of neutrons is <em>A</em> &minus; <em>Z</em>.</li></ul>\n<h3>Isotopes and relative atomic mass</h3>\nIsotopes are atoms of the same element with the same number of protons but different numbers of neutrons. They have the same electron configuration and therefore essentially the same chemical properties, although their physical properties and stability can differ. Some isotopes are radioactive.\n<h3>Time-of-flight mass spectrometry</h3>\nA time-of-flight (TOF) mass spectrometer can determine the mass of atoms and molecules. The main stages are:\n<ul><li><strong>Ionisation:</strong> the sample is converted into positive ions, usually by electron impact or electrospray ionisation.</li><li><strong>Acceleration:</strong> an electric field accelerates the ions so that all ions of the same charge have the same kinetic energy.</li><li><strong>Drift:</strong> the ions travel through a field-free region. Lighter ions travel faster and reach the detector first.</li></ul>\n<h3>Electron configuration</h3>\nElectrons occupy shells and sub-shells: s, p and d. The order of filling for atoms up to <em>Z</em> = 36 is 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p. The 4s sub-shell fills before 3d because it is slightly lower in energy for these atoms, but the 3d electrons are written before 4s in the conventional configuration.\n<ul><li>Na: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>.</li><li>Cl: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>.</li><li>Fe: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>6</sup> 4s<sup>2</sup>.</li></ul>\n<h3>Exam technique</h3>\n<p>Answer definitions in one precise sentence, then give the process as numbered steps — the marks are in the mechanism, not the conclusion. Where a question says \"explain\", each step needs its own cause-and-effect.</p>\n<h3>Check yourself</h3>\n<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
+  "video_url": null,
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:37:40.980755+00",
+  "updated_at": "2026-11-11 15:37:40.980755+00",
   "zoom_url": null
  },
  {

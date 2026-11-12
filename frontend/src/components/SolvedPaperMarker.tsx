@@ -38,7 +38,6 @@ import {
   type CorrectedPaper,
   type PaperRef,
 } from "@/lib/ai";
-import { exportMarkedPaperToPdf } from "@/lib/pdfExport";
 import { SITE } from "@/lib/site";
 import { supportMailto } from "@/lib/support";
 import DOMPurify from "dompurify";
@@ -53,6 +52,7 @@ import {
   Lock,
   RotateCcw,
   Scale,
+  ShieldCheck,
   Sparkles,
   Trash2,
   Upload,
@@ -97,6 +97,23 @@ function markTone(paper: CorrectedPaper): string {
   if (paper.total_marks > 0 && paper.marks_earned >= paper.total_marks) return "bg-emerald-500";
   if (paper.total_marks > 0 && paper.marks_earned <= 0) return "bg-red-500";
   return "bg-amber-500";
+}
+
+/** Weight of one checklist point; rows written before `marks` existed count as 1. */
+function pointMarks(point: { marks?: number }): number {
+  const n = Number(point.marks);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
+}
+
+function checklistEarned(points: { verdict: string; marks?: number }[]): number {
+  return points.reduce(
+    (sum, point) => sum + (point.verdict === "PASS" ? pointMarks(point) : 0),
+    0,
+  );
+}
+
+function checklistAvailable(points: { marks?: number }[]): number {
+  return points.reduce((sum, point) => sum + pointMarks(point), 0);
 }
 
 /**
@@ -379,6 +396,7 @@ export function SolvedPaperMarker({
     if (!result) return;
     setDownloading(true);
     try {
+      const { exportMarkedPaperToPdf } = await import("@/lib/pdfExport");
       await exportMarkedPaperToPdf(result, {
         title: title || "Marked past paper",
         studentName: (user?.user_metadata?.full_name as string | undefined) ?? null,
@@ -436,6 +454,32 @@ export function SolvedPaperMarker({
             </p>
           </div>
 
+          {result.grounding?.status === "grounded" && (
+            <p className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Marked against the official mark scheme
+                {result.mark_scheme?.chars
+                  ? ` — ${result.mark_scheme.chars.toLocaleString()} characters`
+                  : ""}
+                {result.mark_scheme?.pages
+                  ? ` from ${result.mark_scheme.pages} page${result.mark_scheme.pages === 1 ? "" : "s"}`
+                  : ""}
+                .
+              </span>
+            </p>
+          )}
+
+          {result.grounding?.status === "ungrounded" && (
+            <p className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {result.grounding.warning ??
+                  "No mark scheme was on file for this paper, so these marks are indicative."}
+              </span>
+            </p>
+          )}
+
           {totalAwarded > 0 && (
             <p className="text-xs text-muted-foreground">
               Includes {totalAwarded} mark{totalAwarded === 1 ? "" : "s"} you awarded yourself —
@@ -486,8 +530,8 @@ export function SolvedPaperMarker({
                             : (
                               <>
                                 Mark scheme points —{" "}
-                                {paper.mark_points.filter((p) => p.verdict === "PASS").length} of{" "}
-                                {paper.mark_points.length} earned
+                                {checklistEarned(paper.mark_points)} of{" "}
+                                {checklistAvailable(paper.mark_points)} earned
                               </>
                             )}
                         </p>
@@ -513,6 +557,11 @@ export function SolvedPaperMarker({
                                 >
                                   {point.point}
                                 </span>
+                                {pointMarks(point) > 1 && (
+                                  <span className="whitespace-nowrap text-muted-foreground">
+                                    {" "}· {pointMarks(point)} marks
+                                  </span>
+                                )}
                                 {point.evidence && (
                                   <span className="text-muted-foreground"> — {point.evidence}</span>
                                 )}
@@ -575,7 +624,7 @@ export function SolvedPaperMarker({
                           ))}
                         </ul>
                         {paper.marking_mode !== "band" &&
-                          (paper.mark_points.filter((p) => p.verdict === "PASS").length !== paper.marks_earned) && (
+                          (checklistEarned(paper.mark_points) !== paper.marks_earned) && (
                           <p className="text-[12px] md:text-[11px] text-muted-foreground">
                             This checklist and the mark disagree — treat the mark as provisional and your teacher's
                             marking as final.

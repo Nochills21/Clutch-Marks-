@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-11T13:35:28.547Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-12T05:15:40.775Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -72,6 +72,10 @@ create table if not exists public."ai_audit_log" (
   "corrected_paper" jsonb,
   "cost_cents" numeric(10,0) default 0,
   "created_at" timestamp with time zone default now() not null,
+  "mark_scheme_loaded" boolean default false not null,
+  "mark_scheme_chars" integer,
+  "mark_scheme_path" text,
+  "grounding_status" text default 'unknown'::text not null,
   constraint "ai_audit_log_action_check" CHECK (action = ANY (ARRAY['plan'::text, 'correction'::text, 'paper_correction'::text, 'quota_exhausted'::text, 'mark_explanation'::text])),
   constraint "ai_audit_log_pkey" PRIMARY KEY (id)
 );
@@ -90,6 +94,10 @@ create table if not exists public."ai_correction" (
   "source" text default 'paste'::text not null,
   "answer_files" jsonb,
   "paper_ref" jsonb,
+  "mark_scheme_loaded" boolean default false not null,
+  "mark_scheme_chars" integer,
+  "mark_scheme_path" text,
+  "grounding_status" text default 'unknown'::text not null,
   constraint "ai_correction_pkey" PRIMARY KEY (id),
   constraint "ai_correction_source_check" CHECK (source = ANY (ARRAY['paste'::text, 'upload'::text, 'mixed'::text]))
 );
@@ -1329,6 +1337,15 @@ AS $function$
   ORDER BY z.title, q.sort_order
   LIMIT GREATEST(1, LEAST(_limit, 200))
   OFFSET GREATEST(0, _offset);
+$function$;
+
+CREATE OR REPLACE FUNCTION public.can_read_study_material(_path text)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select public.material_file_entitlement(auth.uid(), _path);
 $function$;
 
 CREATE OR REPLACE FUNCTION public.check_practice_answer(_question_id uuid, _selected integer)
@@ -2740,6 +2757,54 @@ begin
       )
     limit 1;
 end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.material_file_entitlement(_user_id uuid, _path text)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with target as (
+    select t.subject_level_id
+      from public.study_materials m
+      left join public.topics t on t.id = m.topic_id
+     where m.file_url = _path
+        or m.preview_url = _path
+        or right(m.file_url, length(_path) + 1) = '/' || _path
+        or right(m.preview_url, length(_path) + 1) = '/' || _path
+    union
+    select t.subject_level_id
+      from public.content_file_versions v
+      join public.study_materials m on m.id = v.entity_id
+      left join public.topics t on t.id = m.topic_id
+     where v.bucket = 'study-materials'
+       and v.entity_type = 'material'
+       and (v.file_path = _path or right(v.file_path, length(_path) + 1) = '/' || _path)
+  )
+  select
+    _user_id is not null
+    and (
+      exists (
+        select 1
+          from public.user_roles
+         where user_id = _user_id
+           and role = 'admin'
+           and is_approved = true
+      )
+      or (
+        exists (select 1 from target)
+        and (
+          public.has_active_plan(_user_id)
+          or exists (
+            select 1
+              from target
+             where subject_level_id is not null
+               and public.teacher_covers_level(_user_id, subject_level_id)
+          )
+        )
+      )
+    );
 $function$;
 
 CREATE OR REPLACE FUNCTION public.my_next_objective()
@@ -4968,7 +5033,6 @@ alter table public."subjects" enable row level security;
 alter table public."quizzes" enable row level security;
 alter table public."subject_levels" enable row level security;
 alter table public."topics" enable row level security;
-alter table public."ai_correction" enable row level security;
 alter table public."plans" enable row level security;
 alter table public."announcement_reads" enable row level security;
 alter table public."streaks" enable row level security;
@@ -4978,6 +5042,7 @@ alter table public."parent_link_invites" enable row level security;
 alter table public."login_lookup_throttle" enable row level security;
 alter table public."weekly_reports" enable row level security;
 alter table public."parent_student_links" enable row level security;
+alter table public."ai_correction" enable row level security;
 alter table public."_seed_fixes" enable row level security;
 alter table public."past_papers" enable row level security;
 alter table public."material_progress" enable row level security;
@@ -5561,8 +5626,8 @@ drop policy if exists "Anyone can view lesson resources" on "storage"."objects";
 create policy "Anyone can view lesson resources" on "storage"."objects" for select using ((bucket_id = 'lesson-resources'::text));
 drop policy if exists "Authenticated read quiz files" on "storage"."objects";
 create policy "Authenticated read quiz files" on "storage"."objects" for select to "authenticated" using ((bucket_id = 'quiz-files'::text));
-drop policy if exists "Authenticated read study materials" on "storage"."objects";
-create policy "Authenticated read study materials" on "storage"."objects" for select to "authenticated" using ((bucket_id = 'study-materials'::text));
+drop policy if exists "Entitled read study materials" on "storage"."objects";
+create policy "Entitled read study materials" on "storage"."objects" for select to "authenticated" using (((bucket_id = 'study-materials'::text) AND can_read_study_material(name)));
 drop policy if exists "Users can delete own homework files" on "storage"."objects";
 create policy "Users can delete own homework files" on "storage"."objects" for delete to "authenticated" using (((bucket_id = 'homework-uploads'::text) AND ((auth.uid())::text = (storage.foldername(name))[1])));
 drop policy if exists "Users can upload own homework files" on "storage"."objects";

@@ -150,6 +150,40 @@ describe("normaliseChecklist (ai-correction, phase 3.1)", () => {
     expect(result.disagreesWithMarks).toBe(true);
   });
 
+  it("carries a multi-mark scheme point as one weighted entry", () => {
+    const result = normaliseChecklist(
+      {
+        mark_points: [{
+          point: "B1 — all factors of 18 (2 marks)",
+          verdict: "PASS",
+          evidence: "1, 2, 3, 6, 9, 18",
+        }],
+      },
+      2,
+    );
+    expect(result.points).toHaveLength(1);
+    expect(result.points[0].marks).toBe(2);
+    expect(result.marks_awarded).toBe(2);
+    expect(result.marks_available).toBe(2);
+    expect(result.disagreesWithMarks).toBe(false);
+  });
+
+  it("reads an explicit marks weight and rejects a zero weight", () => {
+    const weighted = normaliseChecklist(
+      { mark_points: [{ point: "A1 — final answer", verdict: "PASS", marks: 2 }] },
+      2,
+    );
+    expect(weighted.points[0].marks).toBe(2);
+    expect(weighted.marks_awarded).toBe(2);
+
+    const zero = normaliseChecklist(
+      { mark_points: [{ point: "M1 — method", verdict: "PASS", marks: 0 }] },
+      1,
+    );
+    expect(zero.points[0].marks).toBe(1);
+    expect(zero.marks_awarded).toBe(1);
+  });
+
   it("reads a boolean instead of a verdict word", () => {
     const result = normaliseChecklist(
       { criteria: [{ point: "B1 — names the unit", awarded: true }, { point: "B1 — sf", awarded: false }] },

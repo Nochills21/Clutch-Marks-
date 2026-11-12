@@ -44,6 +44,7 @@ import { listTotpFactors, readAssurance } from "@/lib/mfa";
 import { TotpCodeForm } from "@/components/TwoFactor";
 import { ArrowLeft, Sparkles, Mail } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { SiteCopyright } from "@/components/SiteCopyright";
 import { ForgotPasswordDialog } from "@/components/ForgotPasswordDialog";
 
 /** Google's mark, inline: the brand guidelines forbid recolouring it, so it is
@@ -184,8 +185,9 @@ export default function Auth() {
   // the form has to hand over to a state that says what to do next.
   const [awaitingConfirmation, setAwaitingConfirmation] = useState<string | null>(null);
   const [signupEmail, setSignupEmail] = useState("");
-  // PDPL: account creation is the moment consent is given, so the tick is part
-  // of the form and its version is stored with the account (see
+  // PDPL and contract: account creation is the moment consent is given, so the
+  // tick is part of the form and the accepted Terms/Privacy versions are stored
+  // with the account (see
   // supabase/migrations/20261008120001_pdpl_consent_export_and_requests.sql).
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [signupPassword, setSignupPassword] = useState("");
@@ -285,8 +287,8 @@ export default function Auth() {
     // stated instead of the submit silently doing nothing.
     if (!consentAccepted) {
       toast({
-        title: "Please accept the Privacy Policy",
-        description: "Tick the box above to agree to how we handle your data — you can read both documents first.",
+        title: "Please accept the Terms of Service",
+        description: "Tick the box above to accept the Terms of Service and Privacy Policy — you can read both first.",
         variant: "destructive",
       });
       return;
@@ -526,6 +528,11 @@ export default function Auth() {
                     <span className="text-[12px] md:text-[11px] uppercase tracking-[0.14em] text-muted-foreground">or</span>
                     <span className="h-px flex-1 bg-border" />
                   </div>
+                  <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                    By continuing with Google, you agree to our{" "}
+                    <Link to="/terms" className="text-primary underline">Terms of Service</Link> and{" "}
+                    <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>.
+                  </p>
                 </div>
               )}
             </CardHeader>
@@ -641,15 +648,17 @@ export default function Auth() {
                       id="signup-consent"
                       checked={consentAccepted}
                       onCheckedChange={(value) => setConsentAccepted(value === true)}
+                      required
+                      aria-required="true"
                       className="mt-0.5"
                     />
                     <Label
                       htmlFor="signup-consent"
                       className="cursor-pointer text-xs font-normal leading-relaxed text-muted-foreground"
                     >
-                      I have read and agree to the{" "}
-                      <Link to="/privacy" className="text-primary underline">Privacy Policy</Link> and the{" "}
-                      <Link to="/terms" className="text-primary underline">Terms of Service</Link>, including
+                      I accept the{" "}
+                      <Link to="/terms" className="text-primary underline">Terms of Service</Link> and the{" "}
+                      <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>, including
                       how my answers and study activity are used to mark my work. I can withdraw this at any
                       time by deleting my account.
                     </Label>
@@ -672,6 +681,7 @@ export default function Auth() {
             <Sparkles className="h-3 w-3" /> Powered by Clutch Marks
           </div>
         </div>
+        <SiteCopyright className="mt-3 text-center text-[11px] text-muted-foreground/60" />
       </div>
     </div>
   );

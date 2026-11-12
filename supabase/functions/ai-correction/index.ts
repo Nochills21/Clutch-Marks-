@@ -18,13 +18,17 @@
 // On the Gemini path a PDF script is sent WHOLE (inline_data, application/pdf)
 // — Gemini renders the pages itself, so scans with no text layer mark fine.
 // The in-function text extractor remains only for the Workers AI fallback
-// (its models cannot ingest PDFs) and for grounding on published mark schemes.
+// (its models cannot ingest PDFs); published mark schemes are read with unpdf.
 //
 // Two audit facts worth knowing: `ai_audit_log.action` for this work is
 // 'paper_correction' (the CHECK constraint that omitted it is fixed by
 // 20261008140000), and a failed audit write must never lose a student's marks.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+// Mark schemes are board PDFs whose text is stored as hex CIDs with ToUnicode
+// maps; the small extractor below only understands literal `(…)Tj`, so it read
+// a real 414 KB scheme as 13 characters. unpdf handles both encodings.
+import { extractText, getDocumentProxy } from "https://esm.sh/unpdf@2.1.0";
 import { type MarkPoint, normaliseChecklist, normaliseMarks, questionList } from "./marks.ts";
 import { cardsFromMissedPoints } from "./reviewQueue.ts";
 import {
@@ -332,8 +336,9 @@ Each object MUST have exactly these keys:
 - feedback: 1-2 sentences on what was right / what to fix, in a tutor's voice, kind but precise
 - grade: percentage for this question (0-100)
 - comment: 1-2 sentences on the grade
-- mark_points: ONE ENTRY PER MARK, in mark-scheme order, each an object with exactly:
+- mark_points: one entry per mark-scheme point, in scheme order, each an object with exactly:
   - point: the scheme's own label and wording, e.g. "M1 — substitutes u = 0, a = 2 into v = u + at"
+  - marks: integer marks this one scheme point is worth — 1 unless the scheme awards several marks for the same statement (e.g. "all factors of 18" is one statement worth 2). Never duplicate one statement to fake one-per-mark.
   - verdict: "PASS" or "MISS" — nothing else
   - evidence: the words, numbers or symbols from the student's answer that earned it (PASS) or the specific defect that lost it (MISS), quoted from their writing. Use "" only when the question was left blank.
   - accept_equivalents: array of other phrasings the scheme accepts (the scheme's "oe" / alternative answers). [] when the scheme names none.
@@ -341,7 +346,7 @@ Each object MUST have exactly these keys:
   - ignore_clauses: array of what the scheme tells the examiner to ignore (e.g. "awrt 2 s.f.", "ignore units", "allow spelling"). [] when it says nothing.
 
 How the checklist must agree with the marks:
-- The number of PASS verdicts must equal marks_earned, and the number of entries must equal total_marks. If a single scheme point is worth 2 marks, write it as one entry whose point ends with "(2 marks)" and count it once per mark.
+- The sum of "marks" across mark_points must equal total_marks, and the sum of "marks" on PASS entries must equal marks_earned. If a single scheme statement carries 2 marks and the student earns only one of them, split it into the two marks the scheme actually awards; never mark an indivisible statement PASS for one and MISS for the other.
 - A PASS is only allowed when evidence quotes something the student actually wrote. If you cannot quote it, the verdict is MISS.
 - Never write a verdict to make the totals agree. If the scheme is ambiguous, mark MISS and say why in evidence — the student can see the point is disputed.
 
@@ -560,6 +565,39 @@ async function extractPdfText(bytes: Uint8Array): Promise<string> {
 /* ───────────────────────── mark scheme grounding ──────────────────────── */
 
 /**
+ * What happened when the worker looked for the paper's published mark scheme.
+ *
+ * This is deliberately a result type, not `text | null`: a paper with no scheme
+ * on file may still be marked (honestly labelled ungrounded), while a scheme
+ * that is linked but unreadable must fail closed. Collapsing both into `null`
+ * is what let the old worker return a clean 200 while marking from memory.
+ */
+type MarkSchemeResult =
+  | {
+    status: "loaded";
+    loaded: true;
+    chars: number;
+    path: string;
+    pages: number;
+    extractor: "unpdf";
+    text: string;
+  }
+  | {
+    status: "missing" | "unreadable" | "not_requested";
+    loaded: false;
+    chars: 0;
+    path: string | null;
+    reason?: string;
+  };
+
+/** Read the text layer of a mark-scheme PDF with pdf.js (via unpdf). */
+async function extractMarkSchemeText(bytes: Uint8Array): Promise<{ text: string; pages: number }> {
+  const pdf = await getDocumentProxy(bytes);
+  const { totalPages, text } = await extractText(pdf, { mergePages: true });
+  return { text: Array.isArray(text) ? text.join("\n") : text, pages: totalPages };
+}
+
+/**
  * The published mark scheme for the paper the student sat, read out of the
  * private `past-papers` bucket.
  *
@@ -567,15 +605,16 @@ async function extractPdfText(bytes: Uint8Array): Promise<string> {
  * the paper in the prompt, but nothing ever loaded its mark scheme, so "marked
  * against the mark scheme" was a promise the function could not keep — and a
  * student's method mark turned on whether the model happened to recall the
- * scheme. Best effort throughout: no paper named, no scheme on file, or a
- * scanned (text-less) PDF all fall back to the previous behaviour rather than
- * failing the marking.
+ * scheme. A missing scheme is now surfaced as `missing`; a scheme that exists
+ * but cannot be read is `unreadable` and the caller refuses to mark.
  */
 async function loadMarkScheme(
   admin: ReturnType<typeof createClient>,
   paperRef: { id?: string; markSchemeUrl?: string | null } | null,
-): Promise<{ path: string; text: string } | null> {
-  if (!paperRef) return null;
+): Promise<MarkSchemeResult> {
+  if (!paperRef) {
+    return { status: "missing", loaded: false, chars: 0, path: null, reason: "no paper was selected" };
+  }
 
   let path = typeof paperRef.markSchemeUrl === "string" ? paperRef.markSchemeUrl.trim() : "";
   if (!path && paperRef.id) {
@@ -584,10 +623,36 @@ async function loadMarkScheme(
       .select("mark_scheme_url")
       .eq("id", paperRef.id)
       .maybeSingle();
-    if (error) console.error("ai-correction: mark scheme lookup failed:", error.message);
+    if (error) {
+      console.error("ai-correction: mark scheme lookup failed:", error.message);
+      return {
+        status: "unreadable",
+        loaded: false,
+        chars: 0,
+        path: null,
+        reason: "the paper's mark scheme link could not be looked up",
+      };
+    }
     path = String(data?.mark_scheme_url ?? "").trim();
   }
-  if (!path || !path.toLowerCase().endsWith(".pdf")) return null;
+  if (!path) {
+    return {
+      status: "missing",
+      loaded: false,
+      chars: 0,
+      path: null,
+      reason: "this paper has no mark scheme on file",
+    };
+  }
+  if (!path.toLowerCase().endsWith(".pdf")) {
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: "the stored mark scheme is not a PDF",
+    };
+  }
   // Accept a bare object path or a bucket-qualified one.
   path = path.replace(/^past-papers\//, "").replace(/^\/+/, "");
 
@@ -596,13 +661,58 @@ async function loadMarkScheme(
     .download(path);
   if (downloadError || !blob) {
     console.error("ai-correction: mark scheme download failed:", path, downloadError?.message);
-    return null;
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: "the stored mark scheme could not be downloaded",
+    };
   }
 
-  const text = await extractPdfText(new Uint8Array(await blob.arrayBuffer()));
-  if (text.length < MIN_MARK_SCHEME_CHARS) return null;
-  console.log("ai-correction: mark scheme loaded:", path, text.length, "chars");
-  return { path, text: text.slice(0, MAX_MARK_SCHEME_CHARS) };
+  let extracted: { text: string; pages: number };
+  try {
+    extracted = await extractMarkSchemeText(new Uint8Array(await blob.arrayBuffer()));
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("ai-correction: mark scheme extraction failed:", path, detail);
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: "the stored mark scheme could not be read as text",
+    };
+  }
+
+  const text = extracted.text.trim();
+  if (text.length < MIN_MARK_SCHEME_CHARS) {
+    console.error("ai-correction: mark scheme text too short:", path, text.length, "chars");
+    return {
+      status: "unreadable",
+      loaded: false,
+      chars: 0,
+      path,
+      reason: `only ${text.length} characters could be read`,
+    };
+  }
+  console.log(
+    "ai-correction: mark scheme loaded:",
+    path,
+    text.length,
+    "chars across",
+    extracted.pages,
+    "pages",
+  );
+  return {
+    status: "loaded",
+    loaded: true,
+    chars: text.length,
+    path,
+    pages: extracted.pages,
+    extractor: "unpdf",
+    text: text.slice(0, MAX_MARK_SCHEME_CHARS),
+  };
 }
 
 /* ───────────────────────────── main handler ───────────────────────────── */
@@ -881,8 +991,50 @@ Mark scheme style:
     // the 0500 and 9280 papers are catalogue-only — and its bands are in the
     // prompt instead, so asking for one would only add M/A/B language the
     // English prompt forbids.
-    const markScheme = english ? null : await loadMarkScheme(admin, paperRef);
-    if (markScheme) {
+    const markScheme: MarkSchemeResult = english
+      ? { status: "not_requested", loaded: false, chars: 0, path: null }
+      : await loadMarkScheme(admin, paperRef);
+
+    // A linked scheme that cannot be read is not a reason to guess. Refuse
+    // before the model call so a wrong key cannot be presented as grounded.
+    if (markScheme.status === "unreadable") {
+      console.error("ai-correction: mark scheme unavailable:", markScheme.path, markScheme.reason);
+      const warning =
+        "The stored mark scheme could not be read, so no marking was attempted.";
+      return json({
+        error:
+          "The mark scheme for this paper could not be read, so the AI marker would be guessing. Nothing was marked — please report this paper on the feedback page.",
+        code: "mark_scheme_unavailable",
+        mark_scheme: {
+          loaded: false,
+          chars: 0,
+          pages: null,
+          path: markScheme.path,
+          extractor: null,
+          status: markScheme.status,
+          reason: markScheme.reason,
+          warning,
+        },
+        grounding: {
+          status: "ungrounded",
+          loaded: false,
+          chars: 0,
+          path: markScheme.path,
+          warning,
+        },
+      }, 422);
+    }
+
+    const groundingStatus = markScheme.status === "loaded"
+      ? "grounded"
+      : markScheme.status === "not_requested"
+      ? "not_applicable"
+      : "ungrounded";
+    const groundingWarning = groundingStatus === "ungrounded"
+      ? "No mark scheme is on file for this paper. Marks were awarded from the model's syllabus knowledge, not the official scheme — treat them as indicative and check the board's published scheme."
+      : null;
+
+    if (markScheme.status === "loaded") {
       textSections.push(
         `## Official mark scheme for this paper (authoritative)\n` +
           `Award marks exactly as it specifies: the per-question totals, method (M) marks, ` +
@@ -890,6 +1042,11 @@ Mark scheme style:
           `acceptable answer listed here, award the marks even when the wording differs. ` +
           `If a question they answered is not covered by this extract, mark it from your own ` +
           `knowledge of the syllabus and say so in the feedback.\n\n${markScheme.text}`,
+      );
+    } else if (groundingWarning) {
+      textSections.push(
+        `## Mark scheme grounding\n${groundingWarning}\n` +
+          `Do not claim to quote an official mark scheme. Say in each question's feedback that the scheme was unavailable.`,
       );
     }
 
@@ -1090,6 +1247,10 @@ Mark scheme style:
       output_preview: JSON.stringify(corrected).slice(0, 2000),
       grade: overallGrade,
       corrected_paper: corrected,
+      mark_scheme_loaded: markScheme.loaded,
+      mark_scheme_chars: markScheme.status === "loaded" ? markScheme.chars : null,
+      mark_scheme_path: markScheme.path,
+      grounding_status: groundingStatus,
       cost_cents: 0,
     });
     // A failed audit write must not lose the student's marking.
@@ -1111,6 +1272,10 @@ Mark scheme style:
         ? acceptedFiles.map((f) => ({ bucket: f.bucket, path: f.path, name: f.name ?? null }))
         : null,
       paper_ref: paperRef ?? null,
+      mark_scheme_loaded: markScheme.loaded,
+      mark_scheme_chars: markScheme.status === "loaded" ? markScheme.chars : null,
+      mark_scheme_path: markScheme.path,
+      grounding_status: groundingStatus,
     });
     if (persistError) console.error("ai-correction persist failed:", persistError.message);
 
@@ -1138,15 +1303,32 @@ Mark scheme style:
         regime: english ? "english_band" : "mark_scheme",
         subject: subjectName || null,
         banded_questions: corrected.filter((q) => q.marking_mode === "band").length,
+        grounded: markScheme.loaded,
       },
       model: modelName,
       watermark: `Clutch Marks · AI-marked · ${auditRef.slice(0, 8)}`,
       // Whether this marking had the paper's published mark scheme to work
       // from — a wrong key here is the difference between a method mark and a
-      // lost one, and the probe asserts it.
-      mark_scheme: markScheme
-        ? { loaded: true, chars: markScheme.text.length }
-        : { loaded: false, chars: 0 },
+      // lost one, and the probe asserts it. `status` distinguishes a paper with
+      // no scheme on file (honestly ungrounded) from a linked scheme that could
+      // not be read (refused with 422 before this point).
+      mark_scheme: {
+        loaded: markScheme.loaded,
+        chars: markScheme.chars,
+        pages: markScheme.status === "loaded" ? markScheme.pages : null,
+        path: markScheme.path,
+        extractor: markScheme.status === "loaded" ? markScheme.extractor : null,
+        status: markScheme.status,
+        ...(markScheme.status === "unreadable" && markScheme.reason ? { reason: markScheme.reason } : {}),
+        ...(groundingWarning ? { warning: groundingWarning } : {}),
+      },
+      grounding: {
+        status: groundingStatus,
+        loaded: markScheme.loaded,
+        chars: markScheme.chars,
+        path: markScheme.path,
+        ...(groundingWarning ? { warning: groundingWarning } : {}),
+      },
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unexpected error";
