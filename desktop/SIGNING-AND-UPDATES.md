@@ -1,0 +1,157 @@
+# Signed releases and auto-update
+
+Status at 2026-11-11: the release path is implemented, but **no signed installer
+has been produced yet**. The owner has chosen a PFX certificate; it is not present
+on this machine and the GitHub secrets are not configured. The existing
+`desktop/release/Clutch Marks Setup 1.5.0.exe` is the older unsigned build and
+still shows the unknown-publisher warning. Nothing in this document changes that
+until the steps below are completed.
+
+## What is wired
+
+| Piece | Where | Behaviour |
+|---|---|---|
+| Signing | `desktop/package.json` → `win.signtoolOptions` | SHA-256 Authenticode, RFC 3161 timestamp from DigiCert |
+| Signing gate | `desktop/scripts/require-release-env.cjs` | Refuses to start without the PFX, password and release token |
+| Signature proof | `desktop/scripts/verify-signature.cjs` | `Get-AuthenticodeSignature` must report `Valid` for the installer **and** the app exe, with a signer and timestamp |
+| Update runtime | `desktop/main.cjs` | Packaged app checks 10 s after launch, downloads in the background, then offers Restart / Later |
+| Update feed | `Nochills21/Clutch-Marks-Releases` | Public GitHub Releases; the code repo stays private |
+| Release workflow | `.github/workflows/desktop-release.yml` | Windows runner; signed build; verifies signature and `latest.yml`; publishes |
+| Artifact metadata | `electron-builder` + `desktop/scripts/verify-update-metadata.cjs` | Requires `app-update.yml`, `publisherName`, `latest.yml`, a matching version and SHA-512 |
+
+The public release repo contains only release artifacts and metadata. It has no
+application source.
+
+## Required secrets
+
+Add these to **the private code repository** (Settings → Secrets and variables →
+Actions), not to the public release repo:
+
+| Secret | Value |
+|---|---|
+| `WIN_CSC_LINK` | Base64 of the `.pfx` code-signing certificate |
+| `WIN_CSC_KEY_PASSWORD` | The `.pfx` password |
+| `RELEASE_REPO_TOKEN` | Fine-grained GitHub PAT with **Contents: Read and write** on `Nochills21/Clutch-Marks-Releases` only |
+
+`RELEASE_REPO_TOKEN` is passed to `electron-builder` as `GH_TOKEN`. The workflow
+does not use the private repo's `GITHUB_TOKEN` for publishing, because that token
+cannot write to another repository. No token is embedded in the app.
+
+PowerShell can create the Base64 value without printing the certificate:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\to\clutch-marks.pfx")) |
+  Set-Clipboard
+```
+
+Paste it into the secret field, then clear the clipboard. Never commit the PFX,
+its password or a token; `*.pfx`, `*.p12`, `*.cer` and `desktop/secrets/` are
+gitignored.
+
+## Certificate requirements
+
+Use a certificate issued by a publicly trusted CA with the **Code Signing** EKU.
+An OV or EV certificate is suitable. A self-signed certificate is not: it would
+still show an unknown publisher on a student's PC and is explicitly outside this
+work.
+
+The certificate's subject CN becomes the `publisherName` that `electron-builder`
+writes into `app-update.yml`. `electron-updater` uses that name to verify the
+downloaded installer. The release check fails if `publisherName` is missing,
+because the library otherwise skips update signature verification.
+
+A new OV certificate may still trigger SmartScreen until Microsoft has enough
+reputation for it. A trusted signature removes the "unknown publisher" identity
+warning; it does not guarantee that every new certificate has instant SmartScreen
+reputation.
+
+## Cut a release
+
+1. Make sure the root and desktop versions match, and both are higher than the
+   version already installed. The updater will never install the same or an older
+   version.
+2. Run the local checks:
+
+   ```bash
+   npm --prefix desktop run verify:release-config
+   npm --prefix desktop audit --omit=dev
+   ```
+
+3. Commit the version change and push it to `main`.
+4. Create and push a tag:
+
+   ```bash
+   git tag desktop-v1.5.1
+   git push origin desktop-v1.5.1
+   ```
+
+5. The **Desktop release** workflow builds the renderer, installs the desktop
+   package with `npm ci`, runs the fail-closed release gate, signs the app and
+   installer, verifies the Authenticode signature and metadata, and only then
+   creates the release in `Nochills21/Clutch-Marks-Releases`. The build itself uses
+   `--publish never`, so a failed check cannot leave a live asset.
+6. Confirm the public release has `Clutch Marks Setup <version>.exe`, its
+   `.blockmap` if generated, and `latest.yml`; then confirm the installer's
+   `Get-AuthenticodeSignature` is `Valid` on a clean Windows machine.
+
+The workflow also accepts **Run workflow** from the Actions tab. That is useful
+for a release candidate, but it must still use a higher version than the installed
+build for clients to see it.
+
+## How an installed client updates
+
+- On a packaged launch, the app waits 10 seconds, then reads the public GitHub
+  release feed. Source runs, `--verify`, `--offline-verify` and capture runs skip
+  the check.
+- A newer installer downloads in the background. When it is ready, the app shows
+  **Restart and update** / **Later**.
+- `Later` does not install on quit. The downloaded update remains available for
+  the next launch; choosing Restart runs the NSIS installer with
+  `quitAndInstall`.
+- The updater verifies the downloaded file's publisher against `publisherName`
+  from `app-update.yml`. The installer itself is Authenticode-signed before it is
+  published.
+- If the feed is unavailable, the app logs the failure and continues normally.
+  There is no blocking update screen.
+
+## Manual verification
+
+On a Windows machine with a trusted certificate and the secrets set:
+
+```bash
+# Full signed build (requires the three secrets); publishes nothing itself
+npm --prefix desktop run dist:release
+
+# The two checks the release script runs
+npm --prefix desktop run verify:signature
+npm --prefix desktop run verify:update-metadata
+```
+
+`verify-signature` fails on the existing unsigned 1.5.0 installer with a
+`NotSigned` status. That is the expected negative result, not a test failure of
+the new pipeline.
+
+To test an update, install a signed version, publish a signed build with a higher
+version, launch the installed app, wait for the prompt, choose Restart, and confirm
+the installed version changes. This has **not** been run because no signed
+artifact exists yet.
+
+## Rollback and revocation
+
+- A bad update can be unpublished from the public release repo. Existing clients
+  keep their installed version.
+- Do not reuse a version that has already been published; publish a higher one.
+- If the PFX is compromised, remove `WIN_CSC_LINK` and `WIN_CSC_KEY_PASSWORD` from
+  the repository secrets immediately, revoke the certificate with the CA, obtain a
+  replacement, and publish a higher signed version. Clients only accept updates
+  whose publisher matches the configured name.
+- Removing the public release or the repo makes the feed unavailable; the app
+  continues to run its current version and logs the failed check.
+
+## Deliberately not covered
+
+- Buying the certificate and creating the PAT are owner actions.
+- macOS and Linux packaging.
+- Microsoft Store distribution.
+- Wiping SmartScreen reputation, which is controlled by Microsoft.
+- Automatic installation without the user's Restart choice.
