@@ -10,6 +10,9 @@
 //     Unit 3 (3.3) → A-level Paper 1; Unit 4 (3.4) → A-level Paper 2.
 //     Paper 3 is synoptic (any content), so it is not the paper "for" a topic
 //     and is deliberately absent here.
+//   Chemistry 9620 — 3.1 and 3.2 are the inorganic/physical papers; 3.3 is the
+//     organic paper. AS Paper 1 covers 3.1–3.2, AS Paper 2 covers 3.3, and the
+//     A-level papers split the same way. Paper 3 is synoptic and is absent here.
 //   Mathematics 9660 — P1 → AS Paper 1; PSM1 → AS Paper 2; P2 → A-level
 //     Paper 1; S2 → A-level Paper 2 (Option A); M2 → Paper 2 (Option B).
 //   Physics 9630 — AS Paper 1 is mechanics, materials and atoms, AS Paper 2 is
@@ -55,6 +58,10 @@ const UNITS: Record<string, Record<string, LevelUnits>> = {
   "biology-ial": {
     AS: { "3-1": PAPER_1, "3-2": PAPER_2 },
     A2: { "3-3": PAPER_1, "3-4": PAPER_2 },
+  },
+  "chemistry-ial": {
+    AS: { "3-1": PAPER_1, "3-2": PAPER_1, "3-3": PAPER_2 },
+    A2: { "3-1": PAPER_1, "3-2": PAPER_1, "3-3": PAPER_2 },
   },
   "mathematics-ial": {
     AS: { "3-1": PAPER_1, "3-2": PAPER_2 },

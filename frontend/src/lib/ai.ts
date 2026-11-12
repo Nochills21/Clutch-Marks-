@@ -99,6 +99,32 @@ export interface AiCorrectionOutput {
     regime: "english_band" | "mark_scheme";
     subject: string | null;
     banded_questions: number;
+    /** True only when the paper's own mark scheme was read and sent to the model. */
+    grounded?: boolean;
+  };
+  /**
+   * The mark scheme lookup, as the worker saw it. `status: "missing"` is an
+   * honest ungrounded marking; `"unreadable"` is refused with 422 before any
+   * marking. `"not_requested"` is English band marking, whose descriptors are
+   * in the prompt instead.
+   */
+  mark_scheme?: {
+    loaded: boolean;
+    chars: number;
+    pages: number | null;
+    path: string | null;
+    extractor: string | null;
+    status: "loaded" | "missing" | "unreadable" | "not_requested";
+    reason?: string;
+    warning?: string;
+  };
+  /** Top-level grounding verdict for the marking as a whole. */
+  grounding?: {
+    status: "grounded" | "ungrounded" | "not_applicable";
+    loaded: boolean;
+    chars: number;
+    path: string | null;
+    warning?: string;
   };
 }
 
@@ -284,6 +310,13 @@ export async function callPaperCorrector(
     audit_ref: data.audit_ref ?? "",
     source: data.source,
     model: data.model,
+    // These are the worker's own grounding verdict, not something the panel may
+    // infer. Dropping them here made an ungrounded marking look identical to a
+    // scheme-grounded one, and hid the positive grounded state entirely.
+    review_queue: data.review_queue,
+    marking: data.marking,
+    mark_scheme: data.mark_scheme,
+    grounding: data.grounding,
   };
 }
 

@@ -64,6 +64,14 @@
   "updated_at": "2026-11-05 09:45:22.520948+00"
  },
  {
+  "id": "047019df-7716-4546-9522-f75257a7375f",
+  "topic_id": "f040abbc-2f2e-49c9-a3c7-81c068445f6a",
+  "title": "3.3.1 Introduction to organic chemistry — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.1 Introduction to organic chemistry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:52.926588+00",
+  "updated_at": "2026-11-11 15:38:52.926588+00"
+ },
+ {
   "id": "056e492d-c0f3-49c8-9a02-be16b1fafeec",
   "topic_id": "4149e92f-7b66-43ee-af8a-cab08f65524a",
   "title": "Trigonometry",
@@ -104,6 +112,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "069b2ebd-c2aa-4bf8-89fa-aca49970108a",
+  "topic_id": "ee980a4b-c928-4b37-b2cd-29f855905ce5",
+  "title": "3.3.12 Polymers — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.12 Polymers, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:39:13.171027+00",
+  "updated_at": "2026-11-11 15:39:13.171027+00"
+ },
+ {
   "id": "0770e11f-8477-4a3f-969b-cd734e372cd3",
   "topic_id": "8f594323-a3fc-48d1-9d85-9a623aaeb0dc",
   "title": "Algebra — Graphs",
@@ -136,6 +152,14 @@
   "updated_at": "2026-10-24 10:08:54.159664+00"
  },
  {
+  "id": "0a47ec57-bb90-4248-8a0e-c3d25a39b512",
+  "topic_id": "9e86f56b-9502-4e96-85ee-7b15c14b9260",
+  "title": "3.3.16 Chromatography — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.16 Chromatography, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:16.751744+00",
+  "updated_at": "2026-11-11 15:39:16.751744+00"
+ },
+ {
   "id": "0a7e3fb8-4040-4fe4-a846-3271dda8f6a7",
   "topic_id": "d274bd8b-4c4e-4976-9e17-4b570c0a1631",
   "title": "Statistical Estimation — Key Terms & Definitions",
@@ -150,6 +174,14 @@
   "description": "Rapid-recall cards for Experimental Techniques and Chemical Analysis.",
   "created_at": "2026-10-24 10:44:00.463403+00",
   "updated_at": "2026-10-24 10:44:00.463403+00"
+ },
+ {
+  "id": "0ad34c2b-665e-40b2-a947-275a28014ce8",
+  "topic_id": "3a62c208-ef7d-4900-a8c5-2e9d6b9562f6",
+  "title": "3.3.15 Nuclear magnetic resonance spectroscopy — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.15 Nuclear magnetic resonance spectroscopy, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:16.751744+00",
+  "updated_at": "2026-11-11 15:39:16.751744+00"
  },
  {
   "id": "0d5243f6-b4e0-4c7d-b297-510571f3d48a",
@@ -174,6 +206,14 @@
   "description": "Key terms and facts from the Further Trigonometry study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "0f29bd0b-6f05-4f41-a378-7fa1f38fc3c6",
+  "topic_id": "3c26c6c7-4ee3-47da-be9a-ab9ecffaaec7",
+  "title": "3.1.4 Energetics — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.4 Energetics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:45.678234+00",
+  "updated_at": "2026-11-11 15:38:45.678234+00"
  },
  {
   "id": "0f459219-a637-4fcf-a10b-f74c659c2ed5",
@@ -230,6 +270,14 @@
   "description": "Rapid-recall cards for Chemical Reactions.",
   "created_at": "2026-10-24 10:37:47.784072+00",
   "updated_at": "2026-10-24 10:37:47.784072+00"
+ },
+ {
+  "id": "1678b57c-a99f-4c65-86c4-4c67408e49a8",
+  "topic_id": "e3142e42-dc87-4c0d-b7d0-e695030d6e2b",
+  "title": "3.3.6 Organic analysis — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.6 Organic analysis, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:58.487823+00",
+  "updated_at": "2026-11-11 15:38:58.487823+00"
  },
  {
   "id": "18bcb7bd-97f0-4ed1-9fa0-8a9aac7c3e7f",
@@ -344,6 +392,14 @@
   "updated_at": "2026-10-24 10:04:50.717348+00"
  },
  {
+  "id": "1d7b0a08-6ba6-4028-a2e1-86e9fc301b46",
+  "topic_id": "9a062e28-f015-4d78-a768-606eadecd1a3",
+  "title": "3.1.9 Electrode potentials and electrochemical cells — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.9 Electrode potentials and electrochemical cells, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:00.299943+00",
+  "updated_at": "2026-11-11 15:39:00.299943+00"
+ },
+ {
   "id": "1dfdaa59-a170-48f1-baa6-afb2ccdac6f4",
   "topic_id": "07ed58e0-8fc0-4827-a2fb-d8a78810885f",
   "title": "Waves — Key Terms & Definitions",
@@ -376,6 +432,14 @@
   "updated_at": "2026-10-19 09:39:56.147114+00"
  },
  {
+  "id": "1fa606ac-d92a-40e9-958d-a34a54ff2c7e",
+  "topic_id": "21bd9b21-4e84-4064-b31c-3895ba536f4c",
+  "title": "3.2.5 Transition metals — Key Terms & Definitions",
+  "description": "Recall cards for 3.2.5 Transition metals, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:05.940698+00",
+  "updated_at": "2026-11-11 15:39:05.940698+00"
+ },
+ {
   "id": "1fdce502-7d3b-43f7-9dfe-53ab84ce3cd8",
   "topic_id": "912435ae-fe60-4f5d-a277-2e5c0a3ee597",
   "title": "Transport into and out of cells — Key Terms & Definitions",
@@ -390,6 +454,14 @@
   "description": "Recall Coulomb's law, field strength, potential and capacitance.",
   "created_at": "2026-10-13 13:49:10.355822+00",
   "updated_at": "2026-10-13 13:49:10.355822+00"
+ },
+ {
+  "id": "20a1f3c9-6123-4cfe-adf9-5300d7b48142",
+  "topic_id": "4588fb6e-33d4-408d-bc27-1bbafdb1d7a7",
+  "title": "3.1.11 Rate equations — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.11 Rate equations, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:04.121124+00",
+  "updated_at": "2026-11-11 15:39:04.121124+00"
  },
  {
   "id": "21937e33-916a-42cb-9759-42946b3f0503",
@@ -438,6 +510,14 @@
   "description": "Key terms and facts from the Quadratics study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:50.23248+00"
+ },
+ {
+  "id": "28f14c8c-7a69-4374-ab13-13c4ab4a9722",
+  "topic_id": "15a3950a-0a79-4114-b23a-5a6524676030",
+  "title": "3.1.2 Amount of substance — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.2 Amount of substance, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:43.625+00",
+  "updated_at": "2026-11-11 15:38:43.625+00"
  },
  {
   "id": "2a8e2621-3d6b-47b0-8d6f-701f433a9115",
@@ -496,6 +576,14 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "31e5fb74-84f9-4833-84da-c33f402f5548",
+  "topic_id": "6e611bd4-8de2-44d2-8990-e193b3a1856d",
+  "title": "3.1.5 Oxidation, reduction and redox equations — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.5 Oxidation, reduction and redox equations, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:38:47.452551+00",
+  "updated_at": "2026-11-11 15:38:47.452551+00"
+ },
+ {
   "id": "32753c1d-4a73-45fe-bd75-6e106dab8e99",
   "topic_id": "49127785-ac5d-47b2-8b43-341067363044",
   "title": "Kinematics — Key Terms & Definitions",
@@ -552,6 +640,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "39579e16-d8e7-4d70-aa94-e60febcb56e0",
+  "topic_id": "8b43e484-881b-4fdd-8135-225e05fb82dd",
+  "title": "3.3.2 Alkanes — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.2 Alkanes, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:38:54.771118+00",
+  "updated_at": "2026-11-11 15:38:54.771118+00"
+ },
+ {
   "id": "3b8ebe3f-2864-41af-8381-40d5281f5bcb",
   "topic_id": "039033f5-a544-456a-928d-b9e8e29026b9",
   "title": "Descriptive Writing — Key Terms & Definitions",
@@ -590,6 +686,14 @@
   "description": "Recall cards for Particle Model of Matter, each tagged with the specification statement it covers.",
   "created_at": "2026-10-30 20:16:57.841733+00",
   "updated_at": "2026-10-30 20:16:57.841733+00"
+ },
+ {
+  "id": "3fa4788e-f0f1-45af-a720-dc8ca4f6f1c3",
+  "topic_id": "46749045-75dd-4cd3-b520-ca4946138e86",
+  "title": "3.3.5 Alcohols — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.5 Alcohols, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:58.487823+00",
+  "updated_at": "2026-11-11 15:38:58.487823+00"
  },
  {
   "id": "40079a4e-a983-4d69-9964-f5bc85c4b7cc",
@@ -752,12 +856,28 @@
   "updated_at": "2026-09-30 17:20:50.23248+00"
  },
  {
+  "id": "4d64ab9c-5326-455a-8b40-f36225584bea",
+  "topic_id": "5dbe4212-79a3-4ed5-90c9-eafd7a93af57",
+  "title": "3.1.6 Kinetics — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.6 Kinetics, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:49.290442+00",
+  "updated_at": "2026-11-11 15:38:49.290442+00"
+ },
+ {
   "id": "4e6ce75b-d3ce-458b-b5fe-5e5f867bebb5",
   "topic_id": "40c45da5-d7b0-40e0-9174-2ae13931fc75",
   "title": "The circulation of blood and the structure of the — Key Terms & Definitions",
   "description": "Recall cards for The circulation of blood and the structure of the, drawn from this topic's notes.",
   "created_at": "2026-11-05 09:45:29.391993+00",
   "updated_at": "2026-11-05 09:45:29.391993+00"
+ },
+ {
+  "id": "4ebfdfaa-f54d-4d63-a8f3-bb6b79967f3b",
+  "topic_id": "49d03bf6-8e3a-4ae6-9714-d10a235900a6",
+  "title": "3.3.14 Organic synthesis — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.14 Organic synthesis, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:15.010048+00",
+  "updated_at": "2026-11-11 15:39:15.010048+00"
  },
  {
   "id": "4f973854-1af0-40b2-9dfb-3bedc8f864fb",
@@ -814,6 +934,14 @@
   "description": "Key terms and facts from the Thermal Physics study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "5596387d-f816-4f21-a576-71cbe5129cc1",
+  "topic_id": "421d5614-397c-4247-a3a3-6ae3a5b9c1e5",
+  "title": "3.3.8 Aldehydes and ketones — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.8 Aldehydes and ketones, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:09.581013+00",
+  "updated_at": "2026-11-11 15:39:09.581013+00"
  },
  {
   "id": "56622b4a-16e5-4c45-ab7d-8fc200a23354",
@@ -878,6 +1006,14 @@
   "description": "Key terms and facts from the Number — Arithmetic and Place Value study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "5d0f9ba4-0a6b-4312-9e84-d74d1026fd83",
+  "topic_id": "5f57c482-4488-4d5f-9b5f-b93dae932dd5",
+  "title": "3.3.7 Optical isomerism — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.7 Optical isomerism, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:07.789794+00",
+  "updated_at": "2026-11-11 15:39:07.789794+00"
  },
  {
   "id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
@@ -998,6 +1134,14 @@
   "description": "Recall cards for Trigonometry, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 12:51:36.89173+00",
   "updated_at": "2026-11-03 12:51:36.89173+00"
+ },
+ {
+  "id": "6438cb40-26b5-4ec0-bf1e-a8204df5c70e",
+  "topic_id": "db213292-a961-4107-aad3-41351072f2fd",
+  "title": "3.1.8 Thermodynamics — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.8 Thermodynamics, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:00.299943+00",
+  "updated_at": "2026-11-11 15:39:00.299943+00"
  },
  {
   "id": "64d9ce73-1bf9-4b2e-87fb-e76194ca7bbc",
@@ -1424,12 +1568,28 @@
   "updated_at": "2026-11-01 05:45:35.147427+00"
  },
  {
+  "id": "845f44a9-c46e-49f5-96f3-fdc234690f99",
+  "topic_id": "2c43b670-7330-4aee-a76a-db4ce27e96f2",
+  "title": "3.3.9 Carboxylic acids and derivatives — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.9 Carboxylic acids and derivatives, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:39:11.440928+00",
+  "updated_at": "2026-11-11 15:39:11.440928+00"
+ },
+ {
   "id": "84807873-e960-47b3-89af-15e40bdfb548",
   "topic_id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
   "title": "Functions and Graphs — Key Terms & Definitions",
   "description": "Recall cards for Functions and Graphs, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 10:30:17.87828+00",
   "updated_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
+  "id": "8488aa7b-c2ff-414f-850b-e6f45995594c",
+  "topic_id": "d97cbb22-5288-4136-bc74-fe7d57e3a867",
+  "title": "3.1.7 Chemical equilibria, Le Chatelier's principle and Kc — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.7 Chemical equilibria, Le Chatelier's principle and Kc, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:38:49.290442+00",
+  "updated_at": "2026-11-11 15:38:49.290442+00"
  },
  {
   "id": "85a133cc-d478-41de-9fdc-0f7ba8c1c491",
@@ -1640,6 +1800,22 @@
   "updated_at": "2026-10-19 10:05:40.927242+00"
  },
  {
+  "id": "998aae8e-16b3-4dca-862d-71182787ddc8",
+  "topic_id": "20d64be5-43a9-4dd4-95c3-d57c2fdc4962",
+  "title": "3.2.6 Reactions of ions in aqueous solution — Key Terms & Definitions",
+  "description": "Recall cards for 3.2.6 Reactions of ions in aqueous solution, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:07.789794+00",
+  "updated_at": "2026-11-11 15:39:07.789794+00"
+ },
+ {
+  "id": "99ef7e0f-a06f-492d-a400-c7e0e8a5ee1b",
+  "topic_id": "ea0f66d6-6a7b-44e6-b861-c99a50c5f02a",
+  "title": "3.3.10 Aromatic chemistry — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.10 Aromatic chemistry, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:39:11.440928+00",
+  "updated_at": "2026-11-11 15:39:11.440928+00"
+ },
+ {
   "id": "9b303f9e-f8b0-4cbc-9da6-6ffba93f21ea",
   "topic_id": "ef569055-35ca-414b-b7bc-e7211c868d3d",
   "title": "Key terms: Superposition",
@@ -1736,6 +1912,14 @@
   "updated_at": "2026-11-03 10:30:17.87828+00"
  },
  {
+  "id": "a1a40d65-ddbf-4063-8fe1-24575330a9e1",
+  "topic_id": "54319f62-8ebc-4f07-8663-582115f0da10",
+  "title": "3.3.11 Amines — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.11 Amines, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:39:13.171027+00",
+  "updated_at": "2026-11-11 15:39:13.171027+00"
+ },
+ {
   "id": "a2716338-f90a-4b86-a124-c0ac1cdfa3c4",
   "topic_id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
   "title": "Exponentials and Logarithms — Key Terms & Definitions",
@@ -1774,6 +1958,14 @@
   "description": "Recall cards for The defensive functions of mammalian blood, drawn from this topic's notes.",
   "created_at": "2026-11-05 09:45:26.890889+00",
   "updated_at": "2026-11-05 09:45:26.890889+00"
+ },
+ {
+  "id": "a5d175b9-b8e7-4a65-b2e9-f9734813d3e3",
+  "topic_id": "f2b175d0-d7a3-4d0f-98bb-443d9cef1ef9",
+  "title": "3.1.1 Atomic structure — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.1 Atomic structure, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:43.625+00",
+  "updated_at": "2026-11-11 15:38:43.625+00"
  },
  {
   "id": "a7521be7-2d7a-4cd0-bf07-34cc92e2e107",
@@ -1872,6 +2064,22 @@
   "updated_at": "2026-10-24 10:14:17.093296+00"
  },
  {
+  "id": "adf26f1e-f381-4d37-8e3a-1a3868b2f9c3",
+  "topic_id": "c208c9e9-b6f5-4e94-acfa-ba0a9c810e7d",
+  "title": "3.2.4 Properties of Period 3 elements and their oxides and chlorides — Key Terms & Definitions",
+  "description": "Recall cards for 3.2.4 Properties of Period 3 elements and their oxides and chlorides, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:05.940698+00",
+  "updated_at": "2026-11-11 15:39:05.940698+00"
+ },
+ {
+  "id": "ae70665e-a948-45f1-8014-fe9d8080c4e9",
+  "topic_id": "fc1a97f8-3b2c-4767-aa6c-c2ea1e2f8695",
+  "title": "3.1.10 Acids and bases — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.10 Acids and bases, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:02.201576+00",
+  "updated_at": "2026-11-11 15:39:02.201576+00"
+ },
+ {
   "id": "ae89e7d5-3d79-40b2-b9d8-13e04c3a6897",
   "topic_id": "d5fdd815-9c22-40dd-8130-c71ddc890dde",
   "title": "Algebra and Expressions — Key Terms & Definitions",
@@ -1918,6 +2126,14 @@
   "description": "Recall cards for Probability Distributions, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 12:36:48.244445+00",
   "updated_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
+  "id": "b3106705-490a-4187-9d22-7b2e323403c4",
+  "topic_id": "fcd9f318-2b5d-4671-8df2-1f47abda4c78",
+  "title": "3.3.4 Alkenes — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.4 Alkenes, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:56.673455+00",
+  "updated_at": "2026-11-11 15:38:56.673455+00"
  },
  {
   "id": "b3491b43-04f3-48b4-97ae-f7c64cc35239",
@@ -2008,6 +2224,14 @@
   "updated_at": "2026-10-19 09:39:56.147114+00"
  },
  {
+  "id": "b6ea80ff-b5c0-47c0-8b81-62e0f417a644",
+  "topic_id": "056944ef-0fb3-44f8-972a-3088acf4fbf7",
+  "title": "3.2.2 Group 2, the alkaline earth metals — Key Terms & Definitions",
+  "description": "Recall cards for 3.2.2 Group 2, the alkaline earth metals, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:38:51.169504+00",
+  "updated_at": "2026-11-11 15:38:51.169504+00"
+ },
+ {
   "id": "b75f4c20-5d35-4994-9cf1-f432eec7fb25",
   "topic_id": "0bea2707-6672-4f20-8be1-a847f759f0ca",
   "title": "Algebra — Equations",
@@ -2080,6 +2304,14 @@
   "updated_at": "2026-10-19 09:56:24.235503+00"
  },
  {
+  "id": "bde4903b-3081-411f-8282-808acf282502",
+  "topic_id": "94867d6e-8967-4c1f-bc67-df2af140104a",
+  "title": "3.1.3 Bonding — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.3 Bonding, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:38:45.678234+00",
+  "updated_at": "2026-11-11 15:38:45.678234+00"
+ },
+ {
   "id": "bf15db31-cbf2-49f4-88eb-dd2a03f788e5",
   "topic_id": "c00c11ce-1dcc-43c9-8d5a-2683f2149492",
   "title": "Alkenes — Key Terms & Definitions",
@@ -2142,6 +2374,14 @@
   "description": "Key terms and facts from the Computational Thinking and Problem-Solving study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "c1168837-b68d-4489-8a0d-5053e9f0f9d7",
+  "topic_id": "e4d88675-d59a-4dd2-acb2-6f303472b868",
+  "title": "3.1.12 Equilibrium constant Kp for homogeneous systems — Key Terms & Definitions",
+  "description": "Recall cards for 3.1.12 Equilibrium constant Kp for homogeneous systems, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:39:04.121124+00",
+  "updated_at": "2026-11-11 15:39:04.121124+00"
  },
  {
   "id": "c1429011-f93b-4228-a2a5-e2a56a69f64f",
@@ -2376,6 +2616,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "d6770251-69e9-4686-b62c-9edf779385ef",
+  "topic_id": "cbc95030-54bb-4d7a-98ea-7b24e81bd4fd",
+  "title": "3.3.13 Amino acids and proteins — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.13 Amino acids and proteins, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:39:15.010048+00",
+  "updated_at": "2026-11-11 15:39:15.010048+00"
+ },
+ {
   "id": "d84e1338-4daf-43f0-afbf-3c9c003bab0a",
   "topic_id": "f08508a7-5ca2-4527-97d4-cd63ac22309e",
   "title": "Probability",
@@ -2406,6 +2654,14 @@
   "description": "Recall cards for Materials: Deformation and Stored Energy — Key Terms, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:49:05.741909+00",
   "updated_at": "2026-11-03 13:49:05.741909+00"
+ },
+ {
+  "id": "dc2a8d27-0209-4cc3-ba1f-eef6c31f3a21",
+  "topic_id": "d7b0e6ba-a4f0-4fde-9843-10455aa3386e",
+  "title": "3.2.3 Group 7(17), the halogens — Key Terms & Definitions",
+  "description": "Recall cards for 3.2.3 Group 7(17), the halogens, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:52.926588+00",
+  "updated_at": "2026-11-11 15:38:52.926588+00"
  },
  {
   "id": "dc48bdae-3f95-4d47-b7f3-5f6eab566718",
@@ -2494,6 +2750,14 @@
   "description": "Key terms and facts from the Algebra — Inequalities study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.128336+00"
+ },
+ {
+  "id": "e0ae62bf-8682-4a30-ad7d-6d069bd955b1",
+  "topic_id": "afde4093-e352-425a-ad1a-3cf7ec5ba8b2",
+  "title": "3.2.1 Periodicity — Key Terms & Definitions",
+  "description": "Recall cards for 3.2.1 Periodicity, drawn from this topic's notes.",
+  "created_at": "2026-11-11 15:38:51.169504+00",
+  "updated_at": "2026-11-11 15:38:51.169504+00"
  },
  {
   "id": "e1fafcdb-db47-4b89-9dae-79bbb7b51033",
@@ -2678,6 +2942,14 @@
   "description": "Key terms and facts from the Magnetic Fields and Electromagnetism study notes.",
   "created_at": "2026-09-29 18:46:40.165437+00",
   "updated_at": "2026-09-30 17:20:49.76339+00"
+ },
+ {
+  "id": "f70120ef-9f04-49ce-a92f-dcc024690000",
+  "topic_id": "5195151c-7e4a-4f63-a513-72bfa9bbc3d5",
+  "title": "3.3.3 Halogenoalkanes — Key Terms & Definitions",
+  "description": "Recall cards for 3.3.3 Halogenoalkanes, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-11 15:38:54.771118+00",
+  "updated_at": "2026-11-11 15:38:54.771118+00"
  },
  {
   "id": "f7ef30db-5a1e-4752-817e-9e29d11068af",

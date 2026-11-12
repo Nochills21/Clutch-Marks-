@@ -66,6 +66,10 @@ export type Database = {
           source: string
           answer_files: Json | null
           paper_ref: Json | null
+          mark_scheme_loaded: boolean
+          mark_scheme_chars: number | null
+          mark_scheme_path: string | null
+          grounding_status: string
         }
         Insert: {
           id?: string
@@ -82,6 +86,10 @@ export type Database = {
           source?: string
           answer_files?: Json | null
           paper_ref?: Json | null
+          mark_scheme_loaded?: boolean
+          mark_scheme_chars?: number | null
+          mark_scheme_path?: string | null
+          grounding_status?: string
         }
         Update: {
           id?: string
@@ -98,6 +106,10 @@ export type Database = {
           source?: string
           answer_files?: Json | null
           paper_ref?: Json | null
+          mark_scheme_loaded?: boolean
+          mark_scheme_chars?: number | null
+          mark_scheme_path?: string | null
+          grounding_status?: string
         }
         Relationships: []
       }

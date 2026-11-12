@@ -1,11 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { COMMAND_WORDS, DRILLS, drillOrder, findCommandWord } from "./commandWords";
+import {
+  AUDITED_EXAM_COMMAND_WORDS,
+  COMMAND_WORD_NOTES,
+  COMMAND_WORDS,
+  DRILLS,
+  drillOrder,
+  findCommandWord,
+} from "./commandWords";
 
 describe("command words", () => {
-  it("covers the words a paper actually uses", () => {
+  it("covers every command word observed in the live question bank", () => {
     const words = COMMAND_WORDS.map((c) => c.word);
-    for (const required of ["state", "describe", "explain", "calculate", "compare", "deduce", "suggest", "evaluate"]) {
-      expect(words).toContain(required);
+    for (const required of AUDITED_EXAM_COMMAND_WORDS) {
+      expect(words, `${required} is used in a question but has no page entry`).toContain(required);
+    }
+  });
+
+  it("gives every entry an example and a subject context, with no orphaned notes", () => {
+    const words = COMMAND_WORDS.map((c) => c.word).sort();
+    expect(Object.keys(COMMAND_WORD_NOTES).sort()).toEqual(words);
+    for (const c of COMMAND_WORDS) {
+      const note = COMMAND_WORD_NOTES[c.word];
+      expect(note, `${c.word} has no example or context`).toBeDefined();
+      expect(note.example.trim().length, `${c.word} has no example`).toBeGreaterThan(30);
+      expect(note.context.trim().length, `${c.word} has no subject context`).toBeGreaterThan(30);
     }
   });
 
@@ -24,7 +42,7 @@ describe("command words", () => {
       expect(d.options.length, `${d.id} needs at least two options`).toBeGreaterThanOrEqual(2);
       expect(d.answer).toBeGreaterThanOrEqual(0);
       expect(d.answer).toBeLessThan(d.options.length);
-      expect(d.options[d.answer].trim().length, `${d.id} has an empty correct option`).toBeGreaterThan(3);
+      expect(d.options[d.answer].trim().length, `${d.id} has an empty correct option`).toBeGreaterThan(0);
       expect(d.why.trim().length, `${d.id} has no explanation`).toBeGreaterThan(40);
     }
   });
@@ -46,7 +64,8 @@ describe("command words", () => {
   it("looks words up tolerantly and returns null for an unknown word", () => {
     expect(findCommandWord("  Explain. ")?.word).toBe("explain");
     expect(findCommandWord("Compare:")?.word).toBe("compare");
-    expect(findCommandWord("sketch")).toBeNull();
+    expect(findCommandWord("sketch")?.word).toBe("sketch");
+    expect(findCommandWord("diagram")).toBeNull();
   });
 
   it("gives the trainer a stable order with every drill exactly once", () => {

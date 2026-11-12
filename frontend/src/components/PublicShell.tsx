@@ -9,6 +9,7 @@
 import { Link, Outlet } from "react-router-dom";
 import { ArrowRight, LayoutDashboard, LogOut } from "lucide-react";
 import { BrandLockup } from "@/components/BrandMark";
+import { SiteCopyright } from "@/components/SiteCopyright";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -61,6 +62,11 @@ export function PublicShell() {
       <main className="container max-w-5xl px-4 py-10">
         <Outlet />
       </main>
+      <footer className="border-t border-border/60">
+        <div className="container max-w-5xl px-4 py-5">
+          <SiteCopyright className="text-center text-xs text-muted-foreground" />
+        </div>
+      </footer>
     </div>
   );
 }

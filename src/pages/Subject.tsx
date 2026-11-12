@@ -191,10 +191,9 @@ export default function Subject() {
   const matchesTopic = (topicId: string | null) => topicFilter === ALL || topicId === topicFilter;
 
   // The level's topics in course order, so the lesson list reads as a sequence
-  // (topic, then lesson) and the free lesson is simply the first row rather than
-  // an arbitrary one from the middle.
-  // Ranked by the shared helper: the index ranks topics the same way, so the
-  // free lesson is the same row on both surfaces.
+  // (topic, then lesson).
+  // Ranked by the shared helper so the hub and the /lessons index order the same
+  // course the same way.
   const topicRank = useMemo(() => rankTopics(topics), [topics]);
   const lessonOrder = useMemo(() => courseOrder(lessons, topicRank), [lessons, topicRank]);
 
@@ -203,13 +202,10 @@ export default function Subject() {
   const visibleQuizzes = quizzes.filter((q) =>
     matchesTopic(q.topic_id) && matchesText(q.title, q.description) &&
     (examType === ALL || q.exam_type === examType));
-  // Free-plan preview for questions and quizzes: the rest of those lists folds
-  // into an upgrade prompt, because a question you cannot answer is worthless
-  // as a sample. Materials follow the rule below instead.
-  // A free account opens one note and one lesson in this level; every other row
-  // stays in the list with a lock on it, so the plan's contents are visible
-  // rather than only counted. Both picks come from the unfiltered lists, so
-  // typing in the search box cannot hand out a different free item.
+  // Notes and lessons stay in the list with a lock on every row, so the plan's
+  // contents are visible rather than only counted. Questions and quizzes fold
+  // into the upgrade card. The access sets come from the unfiltered lists, so
+  // typing in search cannot change them.
   const { hasPaid } = usePlanAccess();
   // A teacher owns one subject outright. Folding that into `hasPaid` would give
   // them the whole estate; scoping it to this level is what keeps the other
@@ -223,15 +219,13 @@ export default function Subject() {
     [lessonOrder, fullLevel, topicRank],
   );
   const openableNotes = useMemo(
-    // `materials`, not `visibleMaterials`: the free note is a fixed choice per
-    // level, and computing it from a search-filtered list made typing in the
-    // search box hand out a different note.
+    // `materials`, not `visibleMaterials`: entitlement is a property of the
+    // level, not of the current search.
     () => openableNoteIds(materials, fullLevel),
     [materials, fullLevel],
   );
   // The plan-aware slices, then this level's own unlock on top: a teacher owns
-  // every quiz and question set of their subject, which is the same list the
-  // free tier shows only two of.
+  // every quiz and question set of their subject; a free reader gets none.
   const planQuizzes = usePreviewSlice(visibleQuizzes);
   const planQuestions = usePreviewSlice(questions);
   const previewQuizzes = fullLevel ? visibleQuizzes : planQuizzes;
@@ -343,19 +337,19 @@ export default function Subject() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="exam-subject-hub space-y-6">
       {/* Title, description, canonical and JSON-LD come from levelSeo, which is
           also what the build-time prerenderer writes into this URL's static HTML
           — so the crawler's head and the browser's head cannot disagree. */}
       <SEOHead {...levelHead({ subjectSlug: slug, subjectName: subject.name, level })} />
 
       <div className={`cm-m-band p-6 flex flex-wrap items-center gap-4 ${accent.border}`}>
-        <div className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${accent.border} ${accent.bg} ${accent.text}`}>
+        <div className={`exam-hub-mark flex h-14 w-14 items-center justify-center rounded-2xl border ${accent.border} ${accent.bg} ${accent.text}`}>
           <Icon className="h-7 w-7" />
         </div>
-        <div className="flex-1 min-w-[200px]">
+        <div className="exam-hub-copy flex-1 min-w-[200px]">
           <p className="cm-m-eyebrow eyebrow-bar"><BrandBars />{LEVEL_LABELS[levelCode]} · Subject hub</p>
-          <div className="flex items-center gap-2">
+          <div className="exam-hub-title-row flex items-center gap-2">
             <h1 className="cm-m-title">{subject.name}</h1>
             <Badge variant="secondary">{LEVEL_LABELS[levelCode]}</Badge>
           </div>
@@ -363,7 +357,7 @@ export default function Subject() {
             {subjectLevel.description || subject.description || "Everything you need for this level."}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="exam-hub-actions flex gap-2">
           <Button asChild variant="outline" size="sm" className="gap-2">
             <Link to={`/practice?level=${subjectLevel.id}&mode=incorrect`}>Practise mistakes</Link>
           </Button>
@@ -373,7 +367,7 @@ export default function Subject() {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="exam-hub-figures grid gap-3 sm:grid-cols-3">
         {[
           { label: "Topics", value: topics.length, icon: BookOpen },
           { label: "Lessons", value: lessons.length, icon: FileText },
@@ -383,8 +377,8 @@ export default function Subject() {
             <CardContent className="flex items-center gap-3 p-4">
               <s.icon className={`h-5 w-5 ${accent.text}`} />
               <div>
-                <p className="text-xl font-bold leading-none">{s.value}</p>
-                <p className="text-xs text-muted-foreground mt-1">{s.label}</p>
+                <p className="exam-hub-value text-xl font-bold leading-none">{s.value}</p>
+                <p className="exam-hub-label text-xs text-muted-foreground mt-1">{s.label}</p>
               </div>
             </CardContent>
           </Card>
@@ -458,7 +452,7 @@ export default function Subject() {
                           locked notes do: the row is the advertisement. */}
                       {locked ? (
                         <Button asChild size="sm" variant="outline" className="gap-1">
-                          <Link to="/pricing" title="One lesson in this subject and level is free — unlock the rest">
+                          <Link to="/pricing" title="Lessons are part of the full plan — unlock the course">
                             <Lock className="h-3.5 w-3.5" /> Unlock
                           </Link>
                         </Button>
@@ -488,12 +482,11 @@ export default function Subject() {
                           {locked && " · full plan"}
                         </p>
                       </div>
-                      {/* Locked notes stay in the list on purpose: a free account
-                          gets one note per subject and level, and the row it
-                          cannot open is the advertisement for the rest. */}
+                      {/* Locked notes stay in the list on purpose: every row
+                          advertises what the plan opens. */}
                       {locked ? (
                         <Button asChild size="sm" variant="outline" className="gap-1">
-                          <Link to="/pricing" title="One note in this subject and level is free — unlock the rest">
+                          <Link to="/pricing" title="Notes are part of the full plan — unlock the library">
                             <Lock className="h-3.5 w-3.5" /> Unlock
                           </Link>
                         </Button>

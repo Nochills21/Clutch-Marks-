@@ -9,6 +9,15 @@ describe("ialPaperUnitForTopic", () => {
     expect(ialPaperUnitForTopic("biology-ial", "A2", "3-4-10")?.paperNumber).toBe("Paper 2");
   });
 
+  it("maps Chemistry 9620 units to the physical/inorganic and organic papers", () => {
+    expect(ialPaperUnitForTopic("chemistry-ial", "AS", "3-1-1")?.paperNumber).toBe("Paper 1");
+    expect(ialPaperUnitForTopic("chemistry-ial", "AS", "3-2-3")?.paperNumber).toBe("Paper 1");
+    expect(ialPaperUnitForTopic("chemistry-ial", "AS", "3-3-6")?.paperNumber).toBe("Paper 2");
+    expect(ialPaperUnitForTopic("chemistry-ial", "A2", "3-1-12")?.paperNumber).toBe("Paper 1");
+    expect(ialPaperUnitForTopic("chemistry-ial", "A2", "3-2-6")?.paperNumber).toBe("Paper 1");
+    expect(ialPaperUnitForTopic("chemistry-ial", "A2", "3-3-16")?.paperNumber).toBe("Paper 2");
+  });
+
   it("maps Mathematics 9660 units, keeping the S2/M2 options apart", () => {
     expect(ialPaperUnitForTopic("mathematics-ial", "AS", "3-1-7")?.paperNumber).toBe("Paper 1");
     expect(ialPaperUnitForTopic("mathematics-ial", "AS", "3-2-9")?.paperNumber).toBe("Paper 2");

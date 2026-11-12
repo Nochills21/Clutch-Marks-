@@ -447,14 +447,12 @@ export const ROUTE_META: RouteMeta[] = [
   {
     path: "/downloads",
     title: "Downloads — Clutch Marks",
-    // Names the actual qualifications and syllabus codes — this is what a
-    // student searching "IGCSE 0580 formula sheet" matches against.
-    // Only the sheets the page actually lists: nine of them, for Maths,
-    // Physics and Computer Science. Naming Chemistry, Biology or English here
-    // would describe downloads that do not exist — the subject list generated
-    // for the other surfaces is not usable on a page with a fixed inventory.
+    // The page now carries the two app installers as well as the nine sheets.
+    // Keep the syllabus codes: they are what a student searching "IGCSE 0580
+    // formula sheet" matches against, and the app downloads do not replace that
+    // search intent.
     description:
-      "Download formula and reference sheets for IGCSE Maths 0580, Physics 0625 and Computer Science 0478, plus Edexcel IAL AS/A2 Maths and Physics and Cambridge 9618 Computer Science."
+      "Download Clutch Marks for Android (APK) and Windows, plus formula and reference sheets for IGCSE 0580, 0625, 0478 and A-level Maths, Physics and Computer Science."
   },
   {
     path: "/privacy",

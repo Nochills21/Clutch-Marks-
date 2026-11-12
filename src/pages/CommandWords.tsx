@@ -16,7 +16,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, RotateCcw, XCircle, PenLine, BookOpen } from "lucide-react";
-import { COMMAND_WORDS, drillOrder, type DrillItem } from "@/lib/commandWords";
+import { COMMAND_WORD_NOTES, COMMAND_WORDS, drillOrder, type DrillItem } from "@/lib/commandWords";
 
 export default function CommandWords() {
   const order = useMemo(() => drillOrder(), []);
@@ -60,8 +60,9 @@ export default function CommandWords() {
         </h1>
         <p className="mt-1 max-w-3xl text-muted-foreground">
           Every question tells you what kind of answer earns the mark. “Describe” wants what
-          happens; “explain” wants why. Learn the eight words that decide most of your marks,
-          then check you can spot the difference.
+          happens; “explain” wants why. The {COMMAND_WORDS.length} entries below cover every
+          command word in the question bank, with a worked example and where you meet it. Read the
+          distinction, then check you can spot it.
         </p>
       </div>
 
@@ -164,26 +165,45 @@ export default function CommandWords() {
         </TabsContent>
 
         <TabsContent value="reference" className="space-y-3">
-          {COMMAND_WORDS.map((c) => (
-            <Card key={c.word}>
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <span className="font-mono text-primary">{c.word}</span>
-                </CardTitle>
-                <CardDescription>{c.wants}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm">
-                <p>
-                  <span className="font-semibold text-foreground">The shape: </span>
-                  <span className="text-muted-foreground">{c.shape}</span>
-                </p>
-                <p className="rounded-md bg-destructive/5 px-3 py-2 text-muted-foreground">
-                  <span className="font-semibold text-destructive">The trap: </span>
-                  {c.trap}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+          <p className="text-sm text-muted-foreground">
+            Each entry gives the definition, the shape of a scoring answer, the common trap, a worked
+            example and the subject where the word appears.
+          </p>
+          {COMMAND_WORDS.map((c) => {
+            const note = COMMAND_WORD_NOTES[c.word];
+            return (
+              <Card key={c.word}>
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <span className="font-mono text-primary">{c.word}</span>
+                  </CardTitle>
+                  <CardDescription>{c.wants}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm">
+                  <p>
+                    <span className="font-semibold text-foreground">The shape: </span>
+                    <span className="text-muted-foreground">{c.shape}</span>
+                  </p>
+                  {note && (
+                    <p>
+                      <span className="font-semibold text-foreground">The example: </span>
+                      <span className="text-muted-foreground">{note.example}</span>
+                    </p>
+                  )}
+                  {note && (
+                    <p className="rounded-md bg-secondary/50 px-3 py-2 text-muted-foreground">
+                      <span className="font-semibold text-foreground">Where you meet it: </span>
+                      {note.context}
+                    </p>
+                  )}
+                  <p className="rounded-md bg-destructive/5 px-3 py-2 text-muted-foreground">
+                    <span className="font-semibold text-destructive">The trap: </span>
+                    {c.trap}
+                  </p>
+                </CardContent>
+              </Card>
+            );
+          })}
         </TabsContent>
       </Tabs>
     </div>

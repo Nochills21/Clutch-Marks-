@@ -10,9 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Circle, BookOpen, ChevronRight, Download, FileText, Loader2, ClipboardList, Layers, Lock } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { exportLessonToPdf } from "@/lib/pdfExport";
 import { SEOHead } from "@/components/SEOHead";
-import { openSignedFile } from "@/lib/contentFiles";
+import { openProtectedFile } from "@/lib/contentFiles";
 import { topicNotesPath, topicQuizPath, topicSlugOf } from "@/lib/topicUrls";
 import { LEVELS, LEVEL_LABELS } from "@/lib/subjects";
 import { useMySubjects } from "@/hooks/useMySubjects";
@@ -58,6 +57,7 @@ export default function Lessons() {
   // a blocked canvas) — awaited in a try/catch rather than fired into the void.
   const saveLessonPdf = async (lesson: Tables<"lessons">) => {
     try {
+      const { exportLessonToPdf } = await import("@/lib/pdfExport");
       await exportLessonToPdf(lesson, { owner: user?.email ?? user?.id ?? null });
       toast({ title: "Saved", description: "Your PDF is downloading." });
     } catch (e) {
@@ -402,7 +402,7 @@ export default function Lessons() {
                           // rendering lesson content the account did not pay for.
                           onClick={() => (locked ? navigate("/pricing") : openLesson(lesson))}
                           disabled={openingId === lesson.id}
-                          title={locked ? "One lesson in this subject and level is free — unlock the rest" : undefined}
+                          title={locked ? "Lessons are part of the full plan — unlock the course" : undefined}
                           className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm hover:bg-muted transition-colors text-left"
                         >
                           {locked ? (
@@ -442,18 +442,34 @@ export default function Lessons() {
                     {topicNotes.map((n) => {
                       const dest = topicLinks[n.topic_id]?.notes;
                       if (!n.file_url && !dest) return null;
+                      // File-backed notes follow the note-body rule: paid, admin,
+                      // or the teacher of this subject-level. While the plan is
+                      // loading, nothing flashes as locked; the server is still
+                      // the boundary if the click lands early.
+                      const levelId = n.topic_id ? levelOfTopic.get(n.topic_id) : undefined;
+                      const notesLocked = !planLoading && !!levelId
+                        && !(hasPaid || isAdmin || teacher.coversLevel(levelId));
                       return (
                         <button
                           key={n.id}
                           onClick={() => {
-                            if (n.file_url) openSignedFile("study-materials", n.file_url).catch((e) => toast({ title: "Couldn't open this file", description: e?.message ?? "Please try again.", variant: "destructive" }));
+                            if (notesLocked) navigate("/pricing");
+                            else if (n.file_url) openProtectedFile("study-materials", n.file_url).catch((e) => toast({ title: "Couldn't open this file", description: e?.message ?? "Please try again.", variant: "destructive" }));
                             else if (dest) navigate(dest);
                           }}
+                          title={notesLocked ? "Notes are part of the full plan — unlock the library" : undefined}
                           className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm hover:bg-muted transition-colors text-left"
                         >
                           <FileText className="h-4 w-4 text-primary shrink-0" />
-                          <span className="min-w-0 flex-1 truncate">{n.title}</span>
-                          <span className="text-xs text-muted-foreground">Notes</span>
+                          <span className={`min-w-0 flex-1 truncate ${notesLocked ? "text-muted-foreground" : ""}`}>{n.title}</span>
+                          {notesLocked ? (
+                            <span className="flex shrink-0 items-center gap-1.5 text-xs text-primary">
+                              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                              Unlock
+                            </span>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">Notes</span>
+                          )}
                         </button>
                       );
                     })}

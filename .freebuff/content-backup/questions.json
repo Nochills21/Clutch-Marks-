@@ -1944,6 +1944,24 @@
   "statement_id": null
  },
  {
+  "id": "0409a9ae-43dc-470f-9aa2-c4f9d6007392",
+  "quiz_id": "6d1cd923-a24b-4ba7-ba3a-cd6c13a252f6",
+  "question_text": "How is the rate equation for a reaction determined?",
+  "options": [
+   "From the balanced equation",
+   "Experimentally",
+   "From the enthalpy change",
+   "From the equilibrium constant"
+  ],
+  "correct_option": 1,
+  "explanation": "Orders depend on the mechanism and must be found by experiment; they cannot be read from the stoichiometric equation.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:24.021075+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "041349d3-0aa8-4fd6-9536-28f67509918f",
   "quiz_id": "3d65aeeb-d48e-4200-a459-39d083ce8f40",
   "question_text": "Differentiate y = 4x^3 - 6x + 2.",
@@ -3148,6 +3166,24 @@
   "difficulty": "exam",
   "objective_id": "eca316c8-b63f-40ec-841c-ff7da255b32e",
   "statement_id": "1aadb3b5-41d8-4e3c-a38b-20bba713ebcd"
+ },
+ {
+  "id": "06ed602c-56b4-46e1-a359-ec36814940e3",
+  "quiz_id": "25e925bd-c2b4-4696-86e1-2793db93a4bc",
+  "question_text": "What is observed when sodium hydroxide is added to Al3+?",
+  "options": [
+   "A white precipitate that dissolves in excess NaOH",
+   "A blue precipitate",
+   "A red-brown precipitate",
+   "A green solution with no precipitate"
+  ],
+  "correct_option": 0,
+  "explanation": "Aluminium hydroxide is a white amphoteric precipitate that dissolves in excess sodium hydroxide to give [Al(OH)4]-.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:37.945061+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "06f34d72-30c3-4088-bef4-8821cbe0b48c",
@@ -4788,6 +4824,24 @@
   "statement_id": "a74de478-dafa-4781-aed2-a2d6a46d44b5"
  },
  {
+  "id": "0a2b7027-7f03-4b3b-8c52-c62ea8ccaa1e",
+  "quiz_id": "ef984cec-7b32-406b-84d4-cf2e5f1a5475",
+  "question_text": "What are the products of the alkaline hydrolysis of a triglyceride?",
+  "options": [
+   "Soap and glycerol",
+   "A carboxylic acid and water",
+   "A polyester and HCl",
+   "Glucose and fatty acids"
+  ],
+  "correct_option": 0,
+  "explanation": "Alkaline hydrolysis of a triglyceride produces the salts of long-chain carboxylic acids, which are soaps, and glycerol.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:47.553506+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "0a3393f4-f494-48fd-8477-979b78a5cc4d",
   "quiz_id": "02fefde3-60d2-4b6c-9445-f86c05bd4232",
   "question_text": "Why is the glomerulus under high pressure?",
@@ -4804,6 +4858,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "a33e80c8-9676-436b-81d9-6ed75db1bf90"
+ },
+ {
+  "id": "0a4fbed3-2fc0-4957-9af4-0688ab906559",
+  "quiz_id": "6067383f-7125-43b7-a130-2af7b6a60dc3",
+  "question_text": "Which Period 3 element is a semiconductor?",
+  "options": [
+   "Sodium",
+   "Magnesium",
+   "Silicon",
+   "Chlorine"
+  ],
+  "correct_option": 2,
+  "explanation": "Silicon has a giant covalent structure with some delocalised electrons, so it conducts only partially and is a semiconductor.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:46.445552+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "0a5369c3-9393-40a7-a933-bdfb49f198ab",
@@ -6930,6 +7002,24 @@
   "statement_id": null
  },
  {
+  "id": "0ee1bd3f-290e-4160-8e8e-1eeacbb8cba9",
+  "quiz_id": "88c26efa-fa22-4521-9959-6682ec5906a5",
+  "question_text": "Which set of units is required in the ideal gas equation pV = nRT?",
+  "options": [
+   "Pressure in kPa, volume in dm3, temperature in degrees Celsius",
+   "Pressure in Pa, volume in m3, temperature in K",
+   "Pressure in atm, volume in cm3, temperature in K",
+   "Pressure in Pa, volume in dm3, temperature in degrees Celsius"
+  ],
+  "correct_option": 1,
+  "explanation": "R is 8.31 J K-1 mol-1, so pressure must be in pascals, volume in cubic metres and temperature in kelvin.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:27.220747+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "0ee3c309-51d4-4182-8021-ba0022d644bf",
   "quiz_id": "d312357c-60da-4c07-95cc-7942c67e6b8e",
   "question_text": "Which change would increase the rate of photosynthesis in a plant kept in bright light and warm conditions?",
@@ -7142,6 +7232,24 @@
   "sort_order": 14,
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "0f836c29-6040-4ab0-93c3-f782693d4cbb",
+  "quiz_id": "6067383f-7125-43b7-a130-2af7b6a60dc3",
+  "question_text": "Why does silicon have a much higher melting point than phosphorus?",
+  "options": [
+   "Silicon is a simple molecular solid",
+   "Silicon is a giant covalent solid, while phosphorus is simple molecular",
+   "Silicon has weaker intermolecular forces",
+   "Phosphorus is ionic"
+  ],
+  "correct_option": 1,
+  "explanation": "Silicon's giant covalent network requires many strong covalent bonds to be broken; phosphorus has only weak intermolecular forces between molecules.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:45.384054+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -8422,6 +8530,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "c62ab963-bc7d-4eb4-89ef-ef9c587074c1"
+ },
+ {
+  "id": "1242a5ce-10cb-4f63-bf83-bb2f99cb2bd0",
+  "quiz_id": "848abbca-3d2b-4f3f-9836-0e2f2a4565c3",
+  "question_text": "What does the molecular ion peak in a mass spectrum give?",
+  "options": [
+   "The number of isotopes",
+   "The relative molecular mass of the compound",
+   "The number of functional groups",
+   "The boiling point"
+  ],
+  "correct_option": 1,
+  "explanation": "The molecular ion is the molecule after losing one electron, so its m/z value gives the relative molecular mass.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:11.069513+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "1246c5b8-bd98-445d-93e7-7dd2735b0fb2",
@@ -10350,6 +10476,24 @@
   "statement_id": "95eab996-a60e-4aa6-9c6c-dcb0083331dc"
  },
  {
+  "id": "1637f443-1946-4068-bf31-32bedd56f448",
+  "quiz_id": "31ee222b-613e-432c-9783-334ec0c95aa1",
+  "question_text": "On a Maxwell-Boltzmann distribution, what happens when temperature increases?",
+  "options": [
+   "The curve moves left and becomes taller",
+   "The peak moves right and the tail above Ea becomes larger",
+   "The total area under the curve increases",
+   "The activation energy decreases"
+  ],
+  "correct_option": 1,
+  "explanation": "At a higher temperature the most probable energy is higher and the distribution has a longer high-energy tail, so more particles have energy at least Ea.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:39.46983+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "163945e9-b7c5-4c16-a988-377a8c6feaff",
   "quiz_id": "ebdf936a-fa65-465e-a206-c750aaf31521",
   "question_text": "Inputs A = 1, B = 0, C = 1 feed the circuit (A OR B) AND (NOT C). Find the output.",
@@ -10852,6 +10996,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "fe5a5e2e-727d-403a-8751-b6cfde95b800"
+ },
+ {
+  "id": "171d1e47-5ee3-4c4d-83d2-6b71a66a26c1",
+  "quiz_id": "69ad676f-c8e8-4a2f-b325-6d577c698a3a",
+  "question_text": "Why are addition polymers such as poly(ethene) generally non-biodegradable?",
+  "options": [
+   "They contain ester bonds",
+   "They have inert carbon-carbon backbones",
+   "They are ionic",
+   "They dissolve in water"
+  ],
+  "correct_option": 1,
+  "explanation": "The C-C backbone is unreactive and not easily hydrolysed by water, acids, bases or enzymes, so the polymer persists.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:56.094094+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "17228800-bc00-4b97-ab4b-db4580a46f5a",
@@ -12060,6 +12222,24 @@
   "statement_id": "e28cc4df-4ee4-4d82-83ec-5cfedfc090ae"
  },
  {
+  "id": "19344678-a7e3-46ec-b2bd-0859b50662ee",
+  "quiz_id": "de7a0fb4-0563-4869-bc63-80789361b69c",
+  "question_text": "Why are many transition-metal complexes coloured?",
+  "options": [
+   "They contain delocalised electrons in the ligand",
+   "Electrons move between split d orbitals by absorbing visible light",
+   "They always contain water",
+   "They are radioactive"
+  ],
+  "correct_option": 1,
+  "explanation": "Ligands split the d orbitals; visible light excites electrons between them and the complementary colour is observed.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:34.835147+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "1934f875-78f7-4728-993d-d9fbecb084d6",
   "quiz_id": "6fd24449-abb2-40ab-bcb9-182f8deb5a3e",
   "question_text": "HAVING differs from WHERE because HAVING:",
@@ -12346,6 +12526,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "926677cc-555f-48f8-ae7e-5e3417870400"
+ },
+ {
+  "id": "19d2e737-9cc2-4d22-abff-e40442d2081c",
+  "quiz_id": "88c26efa-fa22-4521-9959-6682ec5906a5",
+  "question_text": "For N2 + 3H2 -> 2NH3, what is the percentage atom economy for ammonia?",
+  "options": [
+   "25%",
+   "50%",
+   "75%",
+   "100%"
+  ],
+  "correct_option": 3,
+  "explanation": "All of the product mass is ammonia, so the mass of desired product equals the total mass of products and the atom economy is 100%.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:28.115187+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "19d8828e-bfd7-4f6f-9d67-42faa6dcecf9",
@@ -12670,6 +12868,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "e60fe70f-1ce0-48cc-91db-7c409f102570"
+ },
+ {
+  "id": "1addb344-692b-418b-94fb-0b9114ebbb02",
+  "quiz_id": "1df0d95b-3a55-405f-aab6-5f16fb90a917",
+  "question_text": "Why is tetramethylsilane used as the NMR standard?",
+  "options": [
+   "It gives a single sharp peak at 0 ppm",
+   "It reacts strongly with the sample",
+   "It is a gas at room temperature",
+   "It contains no hydrogen"
+  ],
+  "correct_option": 0,
+  "explanation": "TMS gives one sharp reference peak at 0 ppm, is unreactive, volatile and soluble in organic solvents.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:41:04.425194+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "1ae2d3e8-71a0-4f72-b183-356a08961db9",
@@ -15190,6 +15406,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "17276bd0-c875-42e7-b8cb-0598a7571bcf"
+ },
+ {
+  "id": "205d6e3b-22ad-4745-89e9-1ac15932beb8",
+  "quiz_id": "52fe2662-a515-4952-b083-1c9273282d1b",
+  "question_text": "What effect does adding a catalyst have on an equilibrium?",
+  "options": [
+   "It shifts the equilibrium to the right",
+   "It increases Kc",
+   "It reaches equilibrium faster but does not change its position or Kc",
+   "It stops the reverse reaction"
+  ],
+  "correct_option": 2,
+  "explanation": "A catalyst speeds up both directions equally, so equilibrium is reached sooner but the position and equilibrium constant are unchanged.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:42.759922+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "206e3e9c-287b-4ed4-a83b-2c1fc3861c08",
@@ -18612,6 +18846,24 @@
   "statement_id": "3130226b-f456-4cb3-932a-7888e08b0bf5"
  },
  {
+  "id": "287919cf-b1bc-4306-aba0-df5ab6c812d7",
+  "quiz_id": "25a9403b-529e-474f-b10d-e0e5028125e4",
+  "question_text": "Why does solid sodium chloride not conduct electricity?",
+  "options": [
+   "It contains no charged particles",
+   "The ions are fixed in position in the lattice",
+   "The electrons are delocalised",
+   "The ionic bonds are covalent"
+  ],
+  "correct_option": 1,
+  "explanation": "Solid NaCl contains ions, but they cannot move; it conducts only when molten or dissolved, when the ions become mobile.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:30.353887+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "288186e7-22ca-4394-881d-5d28adcd72ae",
   "quiz_id": "032754ba-c243-4c7e-b57f-966729613a00",
   "question_text": "∫ x³ dx =",
@@ -19114,6 +19366,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "e60fe70f-1ce0-48cc-91db-7c409f102570"
+ },
+ {
+  "id": "292bd03f-5de5-43d6-aa06-a16655cf03c0",
+  "quiz_id": "15501e18-57c6-4ecb-8118-9eacc2408434",
+  "question_text": "What is produced when a nitrile is reduced with hydrogen and a nickel catalyst?",
+  "options": [
+   "A primary amine",
+   "A carboxylic acid",
+   "An aldehyde",
+   "An ester"
+  ],
+  "correct_option": 0,
+  "explanation": "Reduction adds hydrogen across the C-N triple bond and converts the nitrile into a primary amine.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:53.265753+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "29347039-c35b-4810-9000-9a40a44a994d",
@@ -19760,6 +20030,24 @@
   "sort_order": 25,
   "created_at": "2026-10-19 10:13:23.382937+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "2a54671f-a94c-4962-a0ad-c266f94d69f0",
+  "quiz_id": "15501e18-57c6-4ecb-8118-9eacc2408434",
+  "question_text": "What is produced when an amine reacts with an acyl chloride?",
+  "options": [
+   "An amide",
+   "An ester",
+   "A nitrile",
+   "An alcohol"
+  ],
+  "correct_option": 0,
+  "explanation": "The amine attacks the acyl chloride and displaces chloride, forming an amide; this is a nucleophilic addition-elimination reaction.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:53.721191+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -20772,6 +21060,24 @@
   "statement_id": "3a927033-1273-4861-9327-73028d56aca1"
  },
  {
+  "id": "2cf5a8ed-3a1b-4f92-9d17-261fcc7e4f13",
+  "quiz_id": "88c26efa-fa22-4521-9959-6682ec5906a5",
+  "question_text": "What does the empirical formula of a compound show?",
+  "options": [
+   "The actual number of atoms in one molecule",
+   "The simplest whole-number ratio of atoms of each element",
+   "The arrangement of atoms in space",
+   "The ions present in the lattice"
+  ],
+  "correct_option": 1,
+  "explanation": "The empirical formula is the simplest whole-number ratio; the molecular formula gives the actual number of atoms in a molecule.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:27.650098+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "2cf72a35-05e3-419d-ab82-6c554a6aa4ac",
   "quiz_id": "9a984240-6281-4b4c-8bc8-96fecaeafb66",
   "question_text": "Which sentence contains a simile?",
@@ -21202,6 +21508,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "636e6516-32cb-4d3b-9ee2-f6671711e675"
+ },
+ {
+  "id": "2de23b59-ca04-4f8f-819a-e7a8bce8dc3f",
+  "quiz_id": "e6fe60e8-01f9-40d4-bb4d-a50b92e54f5d",
+  "question_text": "Why are alkenes more reactive than alkanes?",
+  "options": [
+   "They have only sigma bonds",
+   "The exposed pi bond has a high electron density that attracts electrophiles",
+   "They contain no hydrogen",
+   "They are always ionic"
+  ],
+  "correct_option": 1,
+  "explanation": "The pi electrons lie above and below the molecular plane, making the C=C bond electron-rich and open to electrophilic attack.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:03.467655+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "2de97ff7-eeb2-4f13-98bc-068d211ecda6",
@@ -22622,6 +22946,24 @@
   "sort_order": 20,
   "created_at": "2026-10-24 09:37:39.672476+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "311a4943-da05-4cf7-a882-7ef8f524ee84",
+  "quiz_id": "1df0d95b-3a55-405f-aab6-5f16fb90a917",
+  "question_text": "What does the number of peaks in a proton NMR spectrum tell you?",
+  "options": [
+   "The number of carbon atoms",
+   "The number of different hydrogen environments",
+   "The molecular mass",
+   "The number of double bonds"
+  ],
+  "correct_option": 1,
+  "explanation": "Equivalent protons give one peak, so each distinct environment produces its own peak.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:41:04.929162+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -24228,6 +24570,24 @@
   "statement_id": "33fb8e3c-3e8c-4618-91a2-001db76b6b97"
  },
  {
+  "id": "34c58a47-094f-4e0e-a0ce-fdf827f6f02e",
+  "quiz_id": "ef984cec-7b32-406b-84d4-cf2e5f1a5475",
+  "question_text": "What is formed when an acyl chloride reacts with an alcohol?",
+  "options": [
+   "An ester and HCl",
+   "A carboxylic acid and water",
+   "An amide and HCl",
+   "An alkene and water"
+  ],
+  "correct_option": 0,
+  "explanation": "The alcohol attacks the acyl chloride and displaces chloride, forming an ester and hydrogen chloride.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:47.020222+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "34ceaae5-6ecc-45eb-b7ea-1b173305edae",
   "quiz_id": "a0aa3908-fe16-49bc-b8da-7041b086b69b",
   "question_text": "What is the term for a table that has no repeating groups or multi-valued fields?",
@@ -24244,6 +24604,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "8539e3b0-0308-4d57-b60a-87be02e47eba"
+ },
+ {
+  "id": "34cfe489-b630-499a-9c6f-818f82845639",
+  "quiz_id": "edcedd78-c58b-4702-a650-022637e24812",
+  "question_text": "What is Kp for H2(g) + I2(g) <=> 2HI(g)?",
+  "options": [
+   "p(H2)p(I2) / p(HI)2",
+   "p(HI)2 / (p(H2)p(I2))",
+   "p(HI) / (p(H2)p(I2))",
+   "p(H2)p(I2) / p(HI)"
+  ],
+  "correct_option": 1,
+  "explanation": "Products go in the numerator and reactants in the denominator, each raised to its stoichiometric coefficient; HI has coefficient 2.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:27.726925+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "34e187c1-f1f8-41df-9f2a-ea7f53066105",
@@ -24712,6 +25090,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "fa2af42e-cc13-44a2-9cf5-298dac5438fe"
+ },
+ {
+  "id": "35be36d9-e260-477d-b364-92a250729583",
+  "quiz_id": "f258b8b0-25e3-4609-8c0d-97e1cec6c492",
+  "question_text": "A Bronsted-Lowry acid is...",
+  "options": [
+   "An electron-pair donor",
+   "A proton donor",
+   "A proton acceptor",
+   "An electron-pair acceptor"
+  ],
+  "correct_option": 1,
+  "explanation": "A Bronsted-Lowry acid donates a proton; its conjugate base is what remains after the proton is lost.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:20.343463+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "35c2b1c4-60dc-4a32-83e5-33f704012b88",
@@ -25340,6 +25736,24 @@
   "sort_order": 2,
   "created_at": "2026-10-24 09:44:37.669975+00",
   "difficulty": "check",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "36e09e7a-8566-4192-8e0a-3a0baad6e0b1",
+  "quiz_id": "4f671290-c04f-407a-85f3-cd89a1928090",
+  "question_text": "Which Period 3 oxide is amphoteric?",
+  "options": [
+   "Na2O",
+   "MgO",
+   "Al2O3",
+   "SiO2"
+  ],
+  "correct_option": 2,
+  "explanation": "Aluminium oxide reacts with both acids and bases, so it is amphoteric; sodium and magnesium oxides are basic.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:30.41407+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -26638,6 +27052,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "06c5b29a-e98f-4f77-accb-22833feb46ba"
+ },
+ {
+  "id": "3937419a-05d2-4154-89c5-41eb24fe8d18",
+  "quiz_id": "57e4ca18-5676-4801-9819-45db64d820a6",
+  "question_text": "Which carbon-halogen bond is weakest?",
+  "options": [
+   "C-F",
+   "C-Cl",
+   "C-Br",
+   "C-I"
+  ],
+  "correct_option": 3,
+  "explanation": "The C-I bond is the weakest, so iodoalkanes react fastest in substitution because the leaving group departs most easily.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:01.125107+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "393a0dba-69e5-487f-9385-9288b7bdda2a",
@@ -29898,6 +30330,24 @@
   "statement_id": null
  },
  {
+  "id": "3fd6c962-58b8-45a6-87fd-0f4fe75e12a3",
+  "quiz_id": "4f671290-c04f-407a-85f3-cd89a1928090",
+  "question_text": "Which oxide is basic?",
+  "options": [
+   "SO2",
+   "P4O10",
+   "Na2O",
+   "Cl2O7"
+  ],
+  "correct_option": 2,
+  "explanation": "Na2O is an ionic oxide of a metal; it reacts with acids to form a salt and water, so it is basic.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:32.059855+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "3fdabde7-8692-4f05-b21d-c65b41aaebf8",
   "quiz_id": "c3971186-2007-4e88-8779-1b1e91bc4785",
   "question_text": "A student measures the length of a block using a vernier caliper with a main scale division of 1 mm and a vernier scale division of 0.1 mm. If the main scale reading is 25 mm and the vernier scale reading is 3 divisions, what is the length of the block in mm?",
@@ -32634,6 +33084,24 @@
   "statement_id": "1e36321d-4c1c-40e3-ba66-6794c80c228d"
  },
  {
+  "id": "44bd9104-0561-42d7-82b3-e2f9a10322ec",
+  "quiz_id": "52fe2662-a515-4952-b083-1c9273282d1b",
+  "question_text": "Which statement describes a system at dynamic equilibrium?",
+  "options": [
+   "The forward reaction has stopped",
+   "The forward and reverse reactions occur at equal rates and concentrations stay constant",
+   "All reactants have been used up",
+   "The equilibrium constant is zero"
+  ],
+  "correct_option": 1,
+  "explanation": "Both reactions continue at the same rate, so the amounts of reactants and products remain constant even though the system is not static.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:41.913857+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "44c5f951-7eec-4a47-a6e6-865d041a1b92",
   "quiz_id": "1f27018b-9cb1-488e-97f2-3bfdda99332a",
   "question_text": "Which statement about dipole–dipole forces is correct?",
@@ -33822,6 +34290,24 @@
   "statement_id": "161ee029-67fd-4ad9-9520-ff309031f985"
  },
  {
+  "id": "46e3da28-d063-4d4e-8521-c62334bebd39",
+  "quiz_id": "03454cd4-0efa-4f6d-843b-42a6cf4e5064",
+  "question_text": "Why does benzene undergo electrophilic substitution rather than addition?",
+  "options": [
+   "Substitution preserves the stable aromatic ring",
+   "Addition is always endothermic",
+   "Benzene has no pi electrons",
+   "Benzene cannot react with electrophiles"
+  ],
+  "correct_option": 0,
+  "explanation": "Addition would break the delocalised pi system and lose aromatic stability, so substitution is favoured.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:49.601847+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "46fde34f-dca1-43b0-9c5c-4dd12fd7f5ca",
   "quiz_id": "6c4f2f2a-3633-4b34-9ca5-52e19f2c2e96",
   "question_text": "The graph of y = (x - 2)^2(x + 1) touches the x-axis at which value of x?",
@@ -34538,6 +35024,24 @@
   "sort_order": 2,
   "created_at": "2026-10-17 10:32:45.913821+00",
   "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "481e3d0b-04fc-4a61-9d56-250487d18494",
+  "quiz_id": "4a4fff2f-437c-4802-b56f-55bc5cee15e6",
+  "question_text": "What form does an amino acid mainly take in aqueous solution?",
+  "options": [
+   "A neutral molecule with no charges",
+   "A zwitterion with both positive and negative charges",
+   "A free radical",
+   "A polymer"
+  ],
+  "correct_option": 1,
+  "explanation": "The amino group is protonated and the carboxylic acid group is deprotonated, giving a zwitterion with no overall charge.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:58.052948+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -35478,6 +35982,24 @@
   "statement_id": "e7ccd480-7016-45b8-b780-861f237f7e5e"
  },
  {
+  "id": "49cc95fa-fe34-4431-a11b-dc88c4f562ec",
+  "quiz_id": "921b4b28-5317-429d-836b-c17ed216c6e9",
+  "question_text": "A reaction is feasible when...",
+  "options": [
+   "Delta G is positive",
+   "Delta G is zero at all temperatures",
+   "Delta G is negative",
+   "Delta H is always negative"
+  ],
+  "correct_option": 2,
+  "explanation": "A negative Gibbs free-energy change means the reaction is feasible under the stated conditions.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:13.566735+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "49e2b6db-bf8c-40e9-a321-592cc6f47a66",
   "quiz_id": "2a68fcf8-1ee6-4138-b7b1-e339dbcc1a22",
   "question_text": "In the core practical that finds an enthalpy change using Hess's Law, why is the temperature change measured?",
@@ -35728,6 +36250,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc"
+ },
+ {
+  "id": "4a7cd9e2-8fc3-42ff-9ee6-af064dbe2d26",
+  "quiz_id": "dcdb17b7-d477-4eaf-b9c2-755d4357dd27",
+  "question_text": "In q = mc delta T, what is the specific heat capacity of water?",
+  "options": [
+   "4.18 J g-1 K-1",
+   "8.31 J g-1 K-1",
+   "1.00 J g-1 K-1",
+   "100 J g-1 K-1"
+  ],
+  "correct_option": 0,
+  "explanation": "Water has a specific heat capacity of 4.18 J g-1 K-1, meaning 4.18 J raises the temperature of 1 g of water by 1 K.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:33.956022+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "4aa1e1be-17c9-4d64-b4b4-6e6c4c34d415",
@@ -36068,6 +36608,24 @@
   "sort_order": 21,
   "created_at": "2026-10-24 10:35:06.866921+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "4b2a16ae-b9bf-4e2d-a2c4-37e3779576d1",
+  "quiz_id": "25e925bd-c2b4-4696-86e1-2793db93a4bc",
+  "question_text": "What colour precipitate does Fe2+ give with sodium hydroxide?",
+  "options": [
+   "White",
+   "Green",
+   "Red-brown",
+   "Pale pink"
+  ],
+  "correct_option": 1,
+  "explanation": "Iron(II) hydroxide is green; it slowly oxidises in air to brown iron(III) hydroxide.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:36.880814+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -37710,6 +38268,24 @@
   "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
+  "id": "4f08a1d5-1e68-403f-82f7-d3a8122efc55",
+  "quiz_id": "6d1cd923-a24b-4ba7-ba3a-cd6c13a252f6",
+  "question_text": "Which property is characteristic of a first-order reaction?",
+  "options": [
+   "A constant half-life",
+   "A constant rate",
+   "A half-life that doubles with concentration",
+   "No change in rate with concentration"
+  ],
+  "correct_option": 0,
+  "explanation": "For a first-order reaction the half-life is independent of concentration, which is a useful way to identify the order.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:25.290623+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "4f0b3010-27e9-4a12-86e2-173cdc112e24",
   "quiz_id": "43429ea8-98f4-4a32-a2d4-5ff0a4420891",
   "question_text": "ASCII uses:",
@@ -38572,6 +39148,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "8308c367-8bbf-42eb-be43-f98c47192e70"
+ },
+ {
+  "id": "50cc3fb3-228b-482e-86fe-ab2d07da2df6",
+  "quiz_id": "2a3088de-e318-42bf-a13d-d7f5b51d0ecc",
+  "question_text": "What is the retention time in gas chromatography?",
+  "options": [
+   "The time from injection to detection of a component",
+   "The time the column is heated",
+   "The volume of the sample",
+   "The distance the spot travels"
+  ],
+  "correct_option": 0,
+  "explanation": "Retention time is characteristic of a compound under fixed conditions and can be compared with standards to identify it.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:41:08.474393+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "50e22f16-1e59-4a26-83cc-8bd6c9f3a186",
@@ -41616,6 +42210,24 @@
   "statement_id": null
  },
  {
+  "id": "575e375b-174f-4b6f-ba19-bac9b0193ac8",
+  "quiz_id": "aaa57dbc-9e10-4730-9581-166e003ba930",
+  "question_text": "What is formed when ethanol is heated with concentrated sulfuric acid?",
+  "options": [
+   "Ethane",
+   "Ethene",
+   "Ethanoic acid",
+   "Ethyl ethanoate"
+  ],
+  "correct_option": 1,
+  "explanation": "Concentrated sulfuric acid protonates the OH group and catalyses elimination of water, forming ethene.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:07.937907+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5771fe4e-6e7f-4b8f-b4dd-ea0e7563f11c",
   "quiz_id": "73af83be-8478-44a2-a7fb-8a6e8c093783",
   "question_text": "What is the pH at the equivalence point when hydrochloric acid is titrated with ammonia solution?",
@@ -42282,6 +42894,24 @@
   "statement_id": "9889cc49-3a0b-4f61-9ef1-98995b791e46"
  },
  {
+  "id": "58ae85d7-5654-4424-bd98-d51e3e50fbd4",
+  "quiz_id": "921b4b28-5317-429d-836b-c17ed216c6e9",
+  "question_text": "Lattice enthalpy of formation is the enthalpy change when...",
+  "options": [
+   "One mole of an ionic compound is formed from its gaseous ions",
+   "One mole of an ionic compound dissolves in water",
+   "One mole of a gas condenses",
+   "One mole of an element is atomised"
+  ],
+  "correct_option": 0,
+  "explanation": "Lattice formation starts from gaseous ions and forms one mole of the solid ionic lattice; it is exothermic.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:12.584916+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "58c28599-19bd-4827-a27a-ae38baf272e0",
   "quiz_id": "c6e44632-54be-432f-9cf4-58431a6a50eb",
   "question_text": "P(A) = 0.3 and P(B) = 0.4. If A and B are independent, P(A and B) =?",
@@ -42550,6 +43180,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "825de8ef-6ea1-4bb6-b099-cc467db1eb39"
+ },
+ {
+  "id": "5948ee6f-50e5-4edb-9bf8-856cda35f308",
+  "quiz_id": "dcdb17b7-d477-4eaf-b9c2-755d4357dd27",
+  "question_text": "Which statement describes an exothermic reaction?",
+  "options": [
+   "It has a positive delta H and cools the surroundings",
+   "It has a negative delta H and warms the surroundings",
+   "It has a negative delta H and absorbs heat",
+   "It has no enthalpy change"
+  ],
+  "correct_option": 1,
+  "explanation": "An exothermic reaction releases energy to the surroundings, so the surroundings warm and the enthalpy change of the system is negative.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:33.416905+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "59601852-a179-42c4-a65e-3f6cbd1da37b",
@@ -43344,6 +43992,42 @@
   "statement_id": "e4599c0a-040c-47d4-b508-c4eb6ffe353f"
  },
  {
+  "id": "5ace7e62-4dc4-44ef-b29d-24a054003ec2",
+  "quiz_id": "4a5a5eb1-1b49-422f-a77b-7274cd146067",
+  "question_text": "What does a curly arrow in a reaction mechanism show?",
+  "options": [
+   "The movement of an atom",
+   "The movement of an electron pair from a source to a destination",
+   "The direction of heat flow",
+   "The formation of a precipitate"
+  ],
+  "correct_option": 1,
+  "explanation": "A curly arrow starts at a lone pair or bond and points to where that pair of electrons moves, showing bond breaking or forming.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:55.388471+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5ada0ea2-0740-4224-9445-67270e3b71a5",
+  "quiz_id": "25a9403b-529e-474f-b10d-e0e5028125e4",
+  "question_text": "A dative covalent bond is formed when...",
+  "options": [
+   "Each atom supplies one electron to the shared pair",
+   "One atom supplies both electrons in the shared pair",
+   "Two ions share a lattice of electrons",
+   "A metal donates electrons to a non-metal"
+  ],
+  "correct_option": 1,
+  "explanation": "In a dative or coordinate bond, one atom donates a lone pair and the other atom accepts it, as in the formation of NH4+.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:29.745272+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5adbb3e3-54de-475b-abac-941b81364fd2",
   "quiz_id": "2c427ca2-da96-498e-b5e0-c39a92b2a05c",
   "question_text": "How is velocity recovered from an acceleration function?",
@@ -43776,6 +44460,24 @@
   "statement_id": "a06aba3e-da5a-4213-85d0-e25bf144332c"
  },
  {
+  "id": "5b7ebe49-4221-4dda-8c77-1d8410e03b23",
+  "quiz_id": "88c26efa-fa22-4521-9959-6682ec5906a5",
+  "question_text": "How many moles are present in 20.0 g of CaCO3? Use Mr = 100.1.",
+  "options": [
+   "0.100 mol",
+   "0.200 mol",
+   "0.500 mol",
+   "2.00 mol"
+  ],
+  "correct_option": 1,
+  "explanation": "Amount = mass / molar mass = 20.0 / 100.1 = 0.200 mol to three significant figures.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:26.786037+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "5b7ffe24-96a2-4122-ad41-0797c9b38556",
   "quiz_id": "c48bbc84-5221-4be3-8e63-c76eee92f4e1",
   "question_text": "Which symbol means \"is a subset of\"?",
@@ -43844,6 +44546,24 @@
   "sort_order": 21,
   "created_at": "2026-10-24 10:02:47.07526+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5ba1e5dd-4864-4ff5-ba3f-ee3e7a629cff",
+  "quiz_id": "386b2879-d7fc-4ea7-8d28-6d66fd7f613e",
+  "question_text": "Which halogen can displace bromide from aqueous bromide ions?",
+  "options": [
+   "Iodine",
+   "Chlorine",
+   "Astatine",
+   "Bromine"
+  ],
+  "correct_option": 1,
+  "explanation": "Chlorine is higher in Group 7 and is a stronger oxidising agent than bromine, so it oxidises bromide ions to bromine.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:51.290648+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -44044,6 +44764,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "0bd53756-50c7-4682-b027-9046bde4b687"
+ },
+ {
+  "id": "5c247a0b-ba80-43c5-aa46-b416d9e3e33f",
+  "quiz_id": "31ee222b-613e-432c-9783-334ec0c95aa1",
+  "question_text": "Why does increasing the concentration of a reactant usually increase the rate?",
+  "options": [
+   "It lowers the activation energy",
+   "It increases the frequency of collisions",
+   "It increases the temperature",
+   "It changes the stoichiometry"
+  ],
+  "correct_option": 1,
+  "explanation": "More particles per unit volume means collisions happen more often, so the frequency of successful collisions increases.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:40.031216+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "5c265b91-343d-42c8-adf8-3ad269f54195",
@@ -44852,6 +45590,24 @@
   "sort_order": 12,
   "created_at": "2026-11-01 05:11:43.19384+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5dbc18f7-50f0-4ec3-91a3-45c4587c6d73",
+  "quiz_id": "25e925bd-c2b4-4696-86e1-2793db93a4bc",
+  "question_text": "What happens when excess sodium hydroxide is added to Cr3+?",
+  "options": [
+   "A green precipitate forms and remains insoluble",
+   "A green precipitate dissolves to give a green solution",
+   "A white precipitate forms",
+   "No precipitate forms"
+  ],
+  "correct_option": 1,
+  "explanation": "Chromium(III) hydroxide is amphoteric, so it dissolves in excess NaOH to form [Cr(OH)6]3-.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:37.452879+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -45715,6 +46471,24 @@
   "explanation": "Friction acts opposite to the displacement, so the work it does is negative. This removes kinetic energy from the block and turns it into thermal energy.",
   "sort_order": 9,
   "created_at": "2026-09-20 18:41:59.437368+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "5fbdffa1-b54e-4b84-afde-0b5866afa23f",
+  "quiz_id": "921b4b28-5317-429d-836b-c17ed216c6e9",
+  "question_text": "A Born-Haber cycle applies which principle?",
+  "options": [
+   "Le Chatelier's principle",
+   "Hess's law",
+   "Markovnikov's rule",
+   "The ideal gas law"
+  ],
+  "correct_option": 1,
+  "explanation": "Born-Haber cycles use Hess's law to relate lattice enthalpy to formation, atomisation, ionisation and electron-affinity steps.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:13.051486+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -47268,6 +48042,24 @@
   "statement_id": "1ec78a9c-5540-450c-a5a0-c2f14f6da452"
  },
  {
+  "id": "62bfcbb1-10a2-4ed0-8f31-c4bb574cee17",
+  "quiz_id": "69ad676f-c8e8-4a2f-b325-6d577c698a3a",
+  "question_text": "Which monomers form PET?",
+  "options": [
+   "A dicarboxylic acid and a diol",
+   "A dicarboxylic acid and a diamine",
+   "Two alkenes",
+   "An amino acid and a sugar"
+  ],
+  "correct_option": 0,
+  "explanation": "PET is a polyester made by condensation of benzene-1,4-dicarboxylic acid with ethane-1,2-diol.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:56.526477+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "62c11fd7-8a0f-4ffa-bdd3-1bee8fb3d8cd",
   "quiz_id": "c494fe3a-6283-4d30-8d1a-42fb307a8a56",
   "question_text": "A writer states, 'Sadly, the old library will close.' What is revealed?",
@@ -47318,6 +48110,24 @@
   "sort_order": 2,
   "created_at": "2026-10-24 10:44:00.463403+00",
   "difficulty": "check",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "62d1933f-f762-482c-b90a-75efb7fab882",
+  "quiz_id": "89025eaf-cb14-43d9-8ebc-d3f9fcb1c885",
+  "question_text": "Oxidation is best defined as...",
+  "options": [
+   "Gain of electrons",
+   "Loss of electrons",
+   "Gain of protons",
+   "Loss of neutrons"
+  ],
+  "correct_option": 1,
+  "explanation": "Oxidation is loss of electrons; reduction is gain of electrons, remembered by the mnemonic OIL RIG.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:36.202853+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -47446,6 +48256,42 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "84cca657-86e1-40f4-8ba7-a5791d010ed1"
+ },
+ {
+  "id": "62f09ad8-e156-4104-b623-19b53ecadbc3",
+  "quiz_id": "6067383f-7125-43b7-a130-2af7b6a60dc3",
+  "question_text": "Why is the first ionisation energy of aluminium lower than that of magnesium?",
+  "options": [
+   "Aluminium has fewer protons",
+   "Aluminium's outer electron is in a 3p orbital, which is higher in energy and more shielded",
+   "Magnesium has a full outer shell",
+   "Aluminium has a larger nuclear charge and no shielding"
+  ],
+  "correct_option": 1,
+  "explanation": "The 3p electron in aluminium is higher in energy and more shielded than the 3s electron in magnesium, so it is easier to remove.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:45.947509+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "62f43f8f-0457-4539-8313-831356a01bee",
+  "quiz_id": "03454cd4-0efa-4f6d-843b-42a6cf4e5064",
+  "question_text": "Why is benzene more stable than the hypothetical alternating single/double-bond structure?",
+  "options": [
+   "It has three isolated double bonds",
+   "Its pi electrons are delocalised around the ring",
+   "It contains only single bonds",
+   "It is ionic"
+  ],
+  "correct_option": 1,
+  "explanation": "The six pi electrons are delocalised above and below the planar ring, giving all C-C bonds equal length and extra stability.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:48.968271+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "62f6cd0b-5768-49b6-b105-f6ca6723f1cb",
@@ -49014,6 +49860,24 @@
   "statement_id": "461cf768-1017-42b5-a50a-b9d1226a6d6a"
  },
  {
+  "id": "66aa97ab-7f42-4721-b7d9-4a659f7f6666",
+  "quiz_id": "be544416-58c4-4cee-8fd0-4652e843a759",
+  "question_text": "What does cracking do to long-chain alkanes?",
+  "options": [
+   "Joins them into longer chains",
+   "Breaks them into shorter alkanes and alkenes",
+   "Converts them entirely to carbon dioxide",
+   "Adds water across double bonds"
+  ],
+  "correct_option": 1,
+  "explanation": "Cracking breaks less useful long-chain alkanes into shorter, more useful alkanes and alkenes for fuels and polymers.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:57.387508+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "66bfa664-cba0-43d8-9111-635f238093d6",
   "quiz_id": "2e978894-9e26-477d-852a-c158b6c12aaf",
   "question_text": "Increasing the volume of a gas equilibrium mixture has the same effect as:",
@@ -49590,6 +50454,24 @@
   "statement_id": null
  },
  {
+  "id": "68067bfe-f0cf-4a64-a64e-7af839204159",
+  "quiz_id": "386b2879-d7fc-4ea7-8d28-6d66fd7f613e",
+  "question_text": "Which halide ion is the strongest reducing agent?",
+  "options": [
+   "Fluoride",
+   "Chloride",
+   "Bromide",
+   "Iodide"
+  ],
+  "correct_option": 3,
+  "explanation": "Reducing ability increases down the group because the outer electron is easier to lose, so iodide is the strongest reducing agent of the common halides.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:52.600653+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "68096253-cb65-4574-8ee6-010456931449",
   "quiz_id": "ccb42b62-7562-4f90-8dc3-b6b5db3bf553",
   "question_text": "Compare and contrast serial and parallel data transmission methods. What are the advantages and disadvantages of each?",
@@ -50092,6 +50974,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "a33e80c8-9676-436b-81d9-6ed75db1bf90"
+ },
+ {
+  "id": "68d3e8d6-4fed-4edb-9da9-3c06606bd9ba",
+  "quiz_id": "dcdb17b7-d477-4eaf-b9c2-755d4357dd27",
+  "question_text": "What does Hess's law state?",
+  "options": [
+   "The enthalpy change depends only on the route taken",
+   "The enthalpy change is independent of the route taken",
+   "Enthalpy always increases in a reaction",
+   "The rate depends on the enthalpy change"
+  ],
+  "correct_option": 1,
+  "explanation": "Hess's law says the total enthalpy change is the same whichever route is taken, because enthalpy is a state function.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:34.384093+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "68d4646e-1459-45f0-bc62-8bd13470658e",
@@ -51516,6 +52416,24 @@
   "statement_id": "eabbfe57-ee21-4476-b833-4a1021f21160"
  },
  {
+  "id": "6b79b18e-1a3d-44ba-bf23-e33d9e7f6968",
+  "quiz_id": "2a3088de-e318-42bf-a13d-d7f5b51d0ecc",
+  "question_text": "What does GC-MS combine?",
+  "options": [
+   "Separation by gas chromatography with identification by mass spectrometry",
+   "Separation by TLC with infrared spectroscopy",
+   "Gravimetric analysis with titration",
+   "Electrolysis with chromatography"
+  ],
+  "correct_option": 0,
+  "explanation": "The gas chromatograph separates the mixture and the mass spectrometer identifies each component as it elutes.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:41:08.92695+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "6b8db658-13b6-4540-b895-60f5ca8609b1",
   "quiz_id": "28708e15-bc95-4947-a8bd-487d38c58dbe",
   "question_text": "Why does a modelling assumption need to be stated in a solution?",
@@ -52124,6 +53042,24 @@
   "sort_order": 2,
   "created_at": "2026-11-05 09:46:44.376194+00",
   "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "6ce5cf9b-147d-44a6-8aed-f3aa6020bb36",
+  "quiz_id": "89025eaf-cb14-43d9-8ebc-d3f9fcb1c885",
+  "question_text": "What is the oxidation number of manganese in MnO4-?",
+  "options": [
+   "+2",
+   "+4",
+   "+6",
+   "+7"
+  ],
+  "correct_option": 3,
+  "explanation": "Oxygen is usually -2, so the four oxygens total -8; the ion has charge -1, so manganese must be +7.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:36.642357+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -55170,6 +56106,24 @@
   "statement_id": null
  },
  {
+  "id": "72e58580-586b-4d70-bce5-7d67c140a80c",
+  "quiz_id": "7a3b1832-7b30-4f82-97aa-320f984efc5d",
+  "question_text": "In a time-of-flight mass spectrometer, why do lighter ions reach the detector first?",
+  "options": [
+   "They carry more charge",
+   "They are accelerated to a higher kinetic energy",
+   "They have a higher speed because all ions have the same kinetic energy",
+   "They are deflected less by the electric field"
+  ],
+  "correct_option": 2,
+  "explanation": "The electric field gives ions of the same charge the same kinetic energy; because kinetic energy is half mv squared, the lighter ion travels faster.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:25.345965+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "72ef8709-aa0b-40ff-bdf7-bb8df62ad08c",
   "quiz_id": "71b7d94f-909f-486d-8611-774b00bbe1ce",
   "question_text": "What is the mass of 0.50 mol of a substance with Mᵣ 40?",
@@ -56358,6 +57312,24 @@
   "statement_id": null
  },
  {
+  "id": "74c4703f-2a1e-4234-a19b-73fa95111e17",
+  "quiz_id": "386b2879-d7fc-4ea7-8d28-6d66fd7f613e",
+  "question_text": "Why does the boiling point increase down Group 7?",
+  "options": [
+   "The molecules become more polar",
+   "There are more electrons and stronger London dispersion forces",
+   "The atoms form ionic bonds",
+   "The number of outer electrons increases"
+  ],
+  "correct_option": 1,
+  "explanation": "Larger halogen molecules have more electrons, so the temporary dipoles and London forces between molecules are stronger.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:51.712366+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "74c90f35-7d8f-4d80-9eb1-d47ae41e4230",
   "quiz_id": "8187cd78-6bdb-4168-a36e-72aef972dde1",
   "question_text": "How are the crystals dried after crystallisation?",
@@ -56520,6 +57492,24 @@
   "statement_id": "7aa90238-b7c8-41cd-80e2-556eddb6f941"
  },
  {
+  "id": "750b92fd-21a3-4b99-833a-0bd994a6e60b",
+  "quiz_id": "c1f6fea0-497a-4913-801a-7d2a00d655d2",
+  "question_text": "Which reaction forms a new carbon-carbon bond?",
+  "options": [
+   "Esterification of ethanol with ethanoic acid",
+   "Addition of HCN to an aldehyde",
+   "Hydrolysis of an ester",
+   "Oxidation of a primary alcohol"
+  ],
+  "correct_option": 1,
+  "explanation": "The cyanide ion adds to the carbonyl carbon, introducing a new carbon and forming a hydroxynitrile.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:41:02.537584+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "7514a267-1e2b-4e29-a50b-ccb3564a3f64",
   "quiz_id": "6dbb07b8-8c93-4641-8501-aaae1a91dd3f",
   "question_text": "Which radiation is most penetrating and requires thick lead shielding?",
@@ -56680,6 +57670,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "fab97451-fb57-4088-bec4-949c3692a849"
+ },
+ {
+  "id": "75664342-314c-4230-b245-363284240d5b",
+  "quiz_id": "848abbca-3d2b-4f3f-9836-0e2f2a4565c3",
+  "question_text": "What is observed when Fehling's solution is warmed with an aldehyde?",
+  "options": [
+   "A silver mirror",
+   "A brick-red precipitate of copper(I) oxide",
+   "A purple colour",
+   "A white precipitate"
+  ],
+  "correct_option": 1,
+  "explanation": "Aldehydes reduce copper(II) ions in Fehling's solution to copper(I) oxide, which is a brick-red precipitate.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:09.952061+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "757203b3-28fb-4771-b49b-d547ca41b784",
@@ -59778,6 +60786,24 @@
   "statement_id": "e4146fb0-5124-4e30-8f1d-a87466baf158"
  },
  {
+  "id": "7c1b2d6d-4b20-44a8-ac98-8840307acf78",
+  "quiz_id": "6d1cd923-a24b-4ba7-ba3a-cd6c13a252f6",
+  "question_text": "Doubling [A] doubles the rate, while doubling [B] has no effect. What are the orders?",
+  "options": [
+   "First order in A, zero order in B",
+   "Zero order in A, first order in B",
+   "Second order in A, first order in B",
+   "First order in both A and B"
+  ],
+  "correct_option": 0,
+  "explanation": "A doubling of rate with doubled [A] means first order in A; no change when [B] doubles means zero order in B.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:25.850671+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "7c1d39bc-57c7-40b7-8644-2fa94a677e95",
   "quiz_id": "0136a2cb-bcf0-48bb-be4f-02253b54b86d",
   "question_text": "Why is the potential taken as zero at infinity?",
@@ -60694,6 +61720,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "08e5181a-60d4-4c6a-8cf8-e16bfe49e59a"
+ },
+ {
+  "id": "7e57131a-5e1a-49cb-b0c8-7340f5a1d904",
+  "quiz_id": "f258b8b0-25e3-4609-8c0d-97e1cec6c492",
+  "question_text": "At 298 K, what is [H+] in 0.010 mol dm-3 sodium hydroxide?",
+  "options": [
+   "1.0 x 10-1 mol dm-3",
+   "1.0 x 10-7 mol dm-3",
+   "1.0 x 10-12 mol dm-3",
+   "1.0 x 10-14 mol dm-3"
+  ],
+  "correct_option": 2,
+  "explanation": "Kw = 1.0 x 10-14 and [OH-] = 0.010, so [H+] = 1.0 x 10-14 / 0.010 = 1.0 x 10-12 mol dm-3.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:21.522252+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "7e5850a3-6a2d-4532-b509-115656ea303d",
@@ -61866,6 +62910,24 @@
   "statement_id": "c2bccf91-de9f-44b3-84ca-5d24226d5400"
  },
  {
+  "id": "807a7a35-a1ec-46d0-9146-2c18b31818a7",
+  "quiz_id": "57e4ca18-5676-4801-9819-45db64d820a6",
+  "question_text": "A nucleophile is...",
+  "options": [
+   "An electron-pair acceptor",
+   "An electron-pair donor",
+   "A proton donor",
+   "A radical with one electron"
+  ],
+  "correct_option": 1,
+  "explanation": "A nucleophile donates an electron pair to an electron-poor centre, often using a lone pair or a negative charge.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:01.659316+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "808955ee-13dc-46fd-9e86-ebe7fc302e0e",
   "quiz_id": "0136a2cb-bcf0-48bb-be4f-02253b54b86d",
   "question_text": "Why is the electric field inside a conductor in electrostatic equilibrium zero?",
@@ -62332,6 +63394,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "8c095405-746a-48c7-97d0-e4c7f6e87f1d"
+ },
+ {
+  "id": "815032ec-739a-4aa3-a6f4-ee6d05790665",
+  "quiz_id": "e6fe60e8-01f9-40d4-bb4d-a50b92e54f5d",
+  "question_text": "What is produced when ethene undergoes addition polymerisation?",
+  "options": [
+   "Poly(ethene) with no small molecule lost",
+   "Ethanol and water",
+   "Poly(ethene) and HCl",
+   "A polyester"
+  ],
+  "correct_option": 0,
+  "explanation": "Addition polymerisation opens the double bond and joins monomers without eliminating any atoms, so the polymer has the same empirical formula as the monomer.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:04.803375+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "8172192d-5782-487d-8d6f-0d3842673188",
@@ -62838,6 +63918,24 @@
   "statement_id": "9d7f7428-84fa-4d58-8393-2dbe5b199251"
  },
  {
+  "id": "82a115aa-d94b-4d46-9e8d-470b4e0ddb99",
+  "quiz_id": "9cbdc5bd-63ed-4faf-a8e2-deb3d65e07f7",
+  "question_text": "Which statement about ketones is correct?",
+  "options": [
+   "They are easily oxidised to carboxylic acids",
+   "They give a silver mirror with Tollens' reagent",
+   "They are not easily oxidised under normal conditions",
+   "They contain a hydrogen attached to the carbonyl carbon"
+  ],
+  "correct_option": 2,
+  "explanation": "Ketones lack the aldehydic hydrogen, so they resist oxidation under the usual Fehling's and Tollens' conditions.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:44.636348+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "82ab9b9a-9152-47df-8fcd-bc7beba203c1",
   "quiz_id": "2a0c45c8-78c9-4560-9bdd-179d203f7c3a",
   "question_text": "The suffix -less means:",
@@ -62890,6 +63988,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "4929b376-90ef-4796-b84c-f2d5172e3eda"
+ },
+ {
+  "id": "82c80b7f-f2ab-44fc-956f-bc3b2402deee",
+  "quiz_id": "57e4ca18-5676-4801-9819-45db64d820a6",
+  "question_text": "Which conditions favour elimination from a halogenoalkane?",
+  "options": [
+   "Aqueous sodium hydroxide at room temperature",
+   "Hot ethanolic potassium hydroxide",
+   "Dilute acid at low temperature",
+   "Water alone"
+  ],
+  "correct_option": 1,
+  "explanation": "Hot ethanolic KOH favours elimination to an alkene; aqueous conditions favour nucleophilic substitution to an alcohol.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:00.09378+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "82d06ac5-f77a-448f-a68b-f7c96b410035",
@@ -63018,6 +64134,24 @@
   "statement_id": "fc80beaa-9a68-476a-b2e8-d7fb648b5176"
  },
  {
+  "id": "830d504a-7d2e-4b7f-ba58-3362f0d27519",
+  "quiz_id": "edcedd78-c58b-4702-a650-022637e24812",
+  "question_text": "What changes the value of Kp?",
+  "options": [
+   "Total pressure",
+   "Temperature",
+   "Adding a catalyst",
+   "The size of the container"
+  ],
+  "correct_option": 1,
+  "explanation": "Kp depends on temperature; changing pressure or adding a catalyst may shift the position but does not change Kp at constant temperature.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:28.222646+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "831b039b-4de3-4929-ae83-9e93e7f8d484",
   "quiz_id": "8c48deeb-1a15-4168-839e-7ca246c20d4a",
   "question_text": "Variation between individuals is caused by",
@@ -63121,6 +64255,24 @@
   "explanation": "Expanding R sin(x + α) gives R cos α = 3 and R sin α = 4. So R² = 3² + 4² = 25 and R = 5.",
   "sort_order": 3,
   "created_at": "2026-09-20 17:50:51.51593+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "835b2b30-f0ff-4bff-948c-0d6b8e16b16e",
+  "quiz_id": "16061dae-6141-45c4-9d50-5d604b8a03a2",
+  "question_text": "How is the standard cell potential calculated?",
+  "options": [
+   "Eright - Eleft",
+   "Eleft - Eright",
+   "Eright + Eleft",
+   "Eleft x Eright"
+  ],
+  "correct_option": 0,
+  "explanation": "The cell emf is the difference between the right-hand (reduction) and left-hand (oxidation) electrode potentials.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:18.248767+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -64260,6 +65412,24 @@
   "statement_id": null
  },
  {
+  "id": "8581694e-22ed-488d-ba00-5b2e47594365",
+  "quiz_id": "4a4fff2f-437c-4802-b56f-55bc5cee15e6",
+  "question_text": "How does cisplatin bind to DNA?",
+  "options": [
+   "By electrostatic attraction",
+   "By ligand substitution forming cross-links",
+   "By hydrogen bonding only",
+   "By intercalating between bases"
+  ],
+  "correct_option": 1,
+  "explanation": "Cisplatin undergoes ligand substitution, replacing chloride ligands with DNA bases and forming cross-links that block replication.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:59.637699+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "8584de79-55cb-4380-8508-ac5c0dc85b4f",
   "quiz_id": "50697b06-be41-4776-8adf-88f711800116",
   "question_text": "Expand (3x − 2)²",
@@ -65178,6 +66348,24 @@
   "statement_id": "b0370c3f-f42c-4b3a-8a77-c2f361313260"
  },
  {
+  "id": "8794393b-cc85-4f11-b768-d4611b02380f",
+  "quiz_id": "4f671290-c04f-407a-85f3-cd89a1928090",
+  "question_text": "Why does silicon dioxide have a very high melting point?",
+  "options": [
+   "It is a simple molecular solid",
+   "It is a giant covalent network",
+   "It is an ionic lattice",
+   "It contains hydrogen bonds"
+  ],
+  "correct_option": 1,
+  "explanation": "Silicon dioxide is a giant covalent network, so many strong covalent bonds must be broken to melt it.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:30.970481+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "87993753-346a-472d-8c8e-c66d782173c6",
   "quiz_id": "c02d049f-0df0-4d3f-8bea-a932822334aa",
   "question_text": "Write 3 log 2 as a single logarithm.",
@@ -66038,6 +67226,24 @@
   "sort_order": 13,
   "created_at": "2026-10-19 10:20:13.94637+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "894bd86e-6c66-44a0-bd5b-0a323f8520c8",
+  "quiz_id": "921b4b28-5317-429d-836b-c17ed216c6e9",
+  "question_text": "If delta H is negative and delta S is positive, the reaction is...",
+  "options": [
+   "Never feasible",
+   "Feasible only at high temperature",
+   "Feasible at all temperatures",
+   "Feasible only at low temperature"
+  ],
+  "correct_option": 2,
+  "explanation": "Delta G = delta H - T delta S; a negative delta H and positive delta S make delta G negative at every temperature.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:14.148029+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -66906,6 +68112,24 @@
   "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
+  "id": "8bbf7560-daa6-453a-a2fe-6a4845c6f15b",
+  "quiz_id": "03454cd4-0efa-4f6d-843b-42a6cf4e5064",
+  "question_text": "What is the electrophile in the nitration of benzene?",
+  "options": [
+   "NO3-",
+   "NO2+",
+   "NH4+",
+   "HNO2"
+  ],
+  "correct_option": 1,
+  "explanation": "Concentrated nitric and sulfuric acids generate the nitronium ion, NO2+, which attacks the benzene ring.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:50.106442+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "8bc5751f-d1f9-4778-aadf-541876aaa192",
   "quiz_id": "41c80e2c-584e-410e-9ce5-5a58ecacef68",
   "question_text": "Two species each have 10 individuals. Simpson's index D = 1 − Σ(n/N)² equals:",
@@ -66939,6 +68163,24 @@
   "created_at": "2026-10-12 11:01:58.898383+00",
   "difficulty": "check",
   "objective_id": "45513edc-d2d9-4eb1-bfd7-e47ff626d0d9",
+  "statement_id": null
+ },
+ {
+  "id": "8bd7c205-7aa7-4cdc-9d12-03881c8344e3",
+  "quiz_id": "25a9403b-529e-474f-b10d-e0e5028125e4",
+  "question_text": "Which intermolecular force is mainly responsible for the high boiling point of water?",
+  "options": [
+   "London dispersion forces",
+   "Dipole-dipole forces",
+   "Hydrogen bonds",
+   "Ionic attractions"
+  ],
+  "correct_option": 2,
+  "explanation": "Water molecules form hydrogen bonds through O-H groups; these are stronger than ordinary dipole-dipole attractions and require more energy to overcome.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:31.710036+00",
+  "difficulty": "hard",
+  "objective_id": null,
   "statement_id": null
  },
  {
@@ -67444,6 +68686,24 @@
   "difficulty": "exam",
   "objective_id": "efe6ba21-5cac-4640-a470-98034327f2f1",
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
+ },
+ {
+  "id": "8d79971e-f5a8-45dd-814f-87ca9010c3f8",
+  "quiz_id": "7a3b1832-7b30-4f82-97aa-320f984efc5d",
+  "question_text": "Chlorine contains 75% Cl-35 and 25% Cl-37. What is its relative atomic mass?",
+  "options": [
+   "35.0",
+   "35.5",
+   "36.0",
+   "37.0"
+  ],
+  "correct_option": 1,
+  "explanation": "The weighted mean is (0.75 x 35) + (0.25 x 37) = 26.25 + 9.25 = 35.5, not the simple average of 36.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:24.784294+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "8d7b7977-f1ce-4914-9e53-1c18637dd36c",
@@ -68886,6 +70146,24 @@
   "statement_id": null
  },
  {
+  "id": "9011288b-a40d-4c93-afc5-b46886732286",
+  "quiz_id": "15501e18-57c6-4ecb-8118-9eacc2408434",
+  "question_text": "Why are amines basic?",
+  "options": [
+   "They contain a carbonyl group",
+   "The nitrogen lone pair can accept a proton",
+   "They contain a C=C double bond",
+   "They are always negatively charged"
+  ],
+  "correct_option": 1,
+  "explanation": "The lone pair on nitrogen accepts a proton, forming a protonated ammonium ion; the same lone pair makes amines nucleophilic.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:52.251607+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "902f406d-5208-44fa-bcba-61d0fdf2d802",
   "quiz_id": "7a2de2ae-4c99-46fc-ba95-878637ed411a",
   "question_text": "What effect does a catalyst have on activation energy?",
@@ -70236,6 +71514,24 @@
   "statement_id": "5b739efa-1859-4cc4-a266-1acab4fe51ab"
  },
  {
+  "id": "92fed357-ff70-4a25-92dd-326a99908d26",
+  "quiz_id": "ef984cec-7b32-406b-84d4-cf2e5f1a5475",
+  "question_text": "Esterification of a carboxylic acid with an alcohol is...",
+  "options": [
+   "An irreversible addition reaction",
+   "A reversible condensation catalysed by acid",
+   "A redox reaction producing hydrogen",
+   "A polymerisation with no by-product"
+  ],
+  "correct_option": 1,
+  "explanation": "The acid-catalysed reaction is reversible and produces an ester plus water, so removing water or using excess reactant improves yield.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:46.60311+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "93025072-e69e-4b40-9baa-442c3f295b7c",
   "quiz_id": "36f53938-a69f-4e8d-97a5-b480d171edef",
   "question_text": "Which drug is used medically to treat severe pain but is also misused?",
@@ -71262,6 +72558,24 @@
   "statement_id": "1ec78a9c-5540-450c-a5a0-c2f14f6da452"
  },
  {
+  "id": "957e6e4b-72c1-4ddf-a30d-f4fcd7b2a02c",
+  "quiz_id": "de7a0fb4-0563-4869-bc63-80789361b69c",
+  "question_text": "What is the usual shape of a six-coordinate complex?",
+  "options": [
+   "Linear",
+   "Tetrahedral",
+   "Square planar",
+   "Octahedral"
+  ],
+  "correct_option": 3,
+  "explanation": "Six ligands arranged around a central ion normally give an octahedral complex.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:34.363425+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "958adf05-c2f2-4437-a136-95f517c44fcd",
   "quiz_id": "b35f35d0-1c08-4be2-893c-60f2f0c87ed5",
   "question_text": "Which sense is most often neglected in description?",
@@ -71528,6 +72842,24 @@
   "sort_order": 10,
   "created_at": "2026-10-12 08:01:24.968181+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "96716ecc-d723-482b-a632-b0351d90062e",
+  "quiz_id": "70a85cf9-623d-474c-befe-8152a381fc52",
+  "question_text": "Which Group 2 compound is used as a radiopaque contrast agent?",
+  "options": [
+   "Magnesium sulfate",
+   "Calcium hydroxide",
+   "Barium sulfate",
+   "Strontium chloride"
+  ],
+  "correct_option": 2,
+  "explanation": "Barium sulfate is insoluble and not absorbed, so it can coat the digestive tract for X-ray imaging; soluble barium salts are toxic.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:48.568072+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -73058,6 +74390,24 @@
   "sort_order": 23,
   "created_at": "2026-10-24 10:44:00.463403+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "99f889e6-672b-4267-bcc4-d23dbd41f9e3",
+  "quiz_id": "03454cd4-0efa-4f6d-843b-42a6cf4e5064",
+  "question_text": "Which reagent is needed for the chlorination of benzene?",
+  "options": [
+   "A Lewis acid catalyst such as FeCl3",
+   "Water",
+   "Sodium hydroxide",
+   "Ultraviolet light only"
+  ],
+  "correct_option": 0,
+  "explanation": "Chlorine needs a Lewis acid such as FeCl3 or AlCl3 to polarise the molecule and generate a stronger electrophile.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:50.650369+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -76608,6 +77958,24 @@
   "statement_id": "b649cab1-b2c6-4937-9297-a73a870e3b23"
  },
  {
+  "id": "a1c80659-2973-4bbb-a519-7a69b88fdbbd",
+  "quiz_id": "1df0d95b-3a55-405f-aab6-5f16fb90a917",
+  "question_text": "What does the integration of an NMR peak give?",
+  "options": [
+   "The relative number of equivalent hydrogens",
+   "The boiling point",
+   "The number of lone pairs",
+   "The bond angle"
+  ],
+  "correct_option": 0,
+  "explanation": "The area under a peak is proportional to the number of equivalent hydrogen atoms in that environment.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:41:05.485842+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a1d9be7f-11b2-485e-8d0b-916eb67c5d00",
   "quiz_id": "37c6df60-a73a-46c7-a515-48018a8a8168",
   "question_text": "Why must a food test be repeated on a known sample as a control?",
@@ -76658,6 +78026,24 @@
   "sort_order": 4,
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "a1f208ad-b37e-438c-963f-2201e1f204ae",
+  "quiz_id": "dcdb17b7-d477-4eaf-b9c2-755d4357dd27",
+  "question_text": "Why is a measured enthalpy of combustion often less exothermic than the data-book value?",
+  "options": [
+   "The reaction is always endothermic",
+   "Heat is lost to the surroundings and combustion may be incomplete",
+   "The water has no specific heat capacity",
+   "The thermometer reads the enthalpy directly"
+  ],
+  "correct_option": 1,
+  "explanation": "Heat loss, incomplete combustion and heating the apparatus make the measured temperature rise smaller, so the calculated energy release is too small.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:34.848935+00",
+  "difficulty": "hard",
   "objective_id": null,
   "statement_id": null
  },
@@ -77004,6 +78390,24 @@
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
  },
  {
+  "id": "a2762ad7-a738-4c27-98bc-c8e98494d256",
+  "quiz_id": "52fe2662-a515-4952-b083-1c9273282d1b",
+  "question_text": "For N2(g) + 3H2(g) <=> 2NH3(g), what happens when pressure is increased?",
+  "options": [
+   "The equilibrium shifts left",
+   "The equilibrium shifts right, towards fewer gas moles",
+   "The equilibrium does not move",
+   "Kc changes immediately"
+  ],
+  "correct_option": 1,
+  "explanation": "There are four moles of gas on the left and two on the right, so higher pressure favours the side with fewer gas moles, the products.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:42.344825+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a27b0df5-b768-48be-9f23-fe4a67d6c904",
   "quiz_id": "c2781b30-a319-4f2d-903d-2e86fd885ad9",
   "question_text": "Adding 5 to every value in a dataset:",
@@ -77074,6 +78478,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "1de65e66-23f3-4095-adfd-cf06ae6b9905"
+ },
+ {
+  "id": "a2ab4fe3-fd30-45cf-a4ea-756cc0e04dc2",
+  "quiz_id": "848abbca-3d2b-4f3f-9836-0e2f2a4565c3",
+  "question_text": "A strong infrared absorption at about 1680-1750 cm-1 indicates which bond?",
+  "options": [
+   "O-H",
+   "C=O",
+   "C-H",
+   "C-O"
+  ],
+  "correct_option": 1,
+  "explanation": "The C=O stretch is strong and appears around 1680-1750 cm-1 in aldehydes, ketones and carboxylic acids.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:10.471496+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "a2ac8a2b-45e9-4e05-bc42-486d1b1f658a",
@@ -79560,6 +80982,24 @@
   "statement_id": "2a23ec74-fd94-4653-b2eb-47127055d17f"
  },
  {
+  "id": "a8b56314-73e1-4172-9cf4-c491b5f33434",
+  "quiz_id": "25a9403b-529e-474f-b10d-e0e5028125e4",
+  "question_text": "What is the shape of a methane molecule?",
+  "options": [
+   "Linear",
+   "Trigonal planar",
+   "Tetrahedral",
+   "Octahedral"
+  ],
+  "correct_option": 2,
+  "explanation": "Four bonding pairs around carbon repel equally and arrange themselves tetrahedrally, with bond angles of about 109.5 degrees.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:30.920277+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "a8bb16fd-47f8-44a5-a6b0-5230111c5363",
   "quiz_id": "6a9a9825-2828-474e-9fe4-482212e896c7",
   "question_text": "What is the expected value of a single fair die roll?",
@@ -80296,6 +81736,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "de3570a1-242e-4b43-854d-c97bd84e5e91"
+ },
+ {
+  "id": "aa759677-ae7c-4156-800e-729808fa0f34",
+  "quiz_id": "70a85cf9-623d-474c-befe-8152a381fc52",
+  "question_text": "What flame colour does calcium produce?",
+  "options": [
+   "Lilac",
+   "Brick-red",
+   "Apple-green",
+   "Blue-green"
+  ],
+  "correct_option": 1,
+  "explanation": "Calcium gives a brick-red flame; strontium gives crimson and barium gives apple-green.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:49.662932+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "aa7e616a-2d6f-408b-90f3-c6c18a1001ad",
@@ -81090,6 +82548,24 @@
   "statement_id": null
  },
  {
+  "id": "ac09c007-30cd-4621-9dcd-0b984b5acdbd",
+  "quiz_id": "de7a0fb4-0563-4869-bc63-80789361b69c",
+  "question_text": "Which definition describes a transition metal?",
+  "options": [
+   "Any element in the d block",
+   "A d-block element that forms at least one stable ion with an incomplete d subshell",
+   "Any metal that conducts electricity",
+   "A metal with only one oxidation state"
+  ],
+  "correct_option": 1,
+  "explanation": "Being in the d block is not enough: the characteristic property is forming a stable ion with an incomplete d subshell.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:33.448501+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ac1f53b8-f590-42f8-a7df-2db8b147f7f9",
   "quiz_id": "203194c4-4734-4d07-8600-4e441c7b06b2",
   "question_text": "Which identity is true for every value of x?",
@@ -81682,6 +83158,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "08e5181a-60d4-4c6a-8cf8-e16bfe49e59a"
+ },
+ {
+  "id": "ace9ed93-27de-4288-918c-cf8d3e0a306a",
+  "quiz_id": "de7a0fb4-0563-4869-bc63-80789361b69c",
+  "question_text": "What is a ligand?",
+  "options": [
+   "A metal ion at the centre of a complex",
+   "A species with a lone pair that forms a dative bond to a metal ion",
+   "A negatively charged electron",
+   "A molecule that cannot bond to metals"
+  ],
+  "correct_option": 1,
+  "explanation": "Ligands such as H2O, NH3 and Cl- donate a lone pair into a dative covalent bond with the central metal ion.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:33.886906+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "acfcdf3f-1d48-4e64-8271-858dd3dbcfb1",
@@ -82422,6 +83916,24 @@
   "statement_id": "c69f36a5-0757-42f2-8378-40248105bd75"
  },
  {
+  "id": "ae66b281-ec4b-46ff-b073-60235475936b",
+  "quiz_id": "16061dae-6141-45c4-9d50-5d604b8a03a2",
+  "question_text": "What is the standard electrode potential of the standard hydrogen electrode?",
+  "options": [
+   "-1.00 V",
+   "0.00 V",
+   "+0.76 V",
+   "+1.00 V"
+  ],
+  "correct_option": 1,
+  "explanation": "The standard hydrogen electrode is the reference and is defined as exactly 0.00 V under standard conditions.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:17.122308+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ae673008-30e9-4e42-ac7b-4e8e57619897",
   "quiz_id": "a86af7b4-d4a0-4784-adf5-1406f554240b",
   "question_text": "Calculate (2 × 10³) × (3 × 10⁴).",
@@ -82746,6 +84258,24 @@
   "statement_id": null
  },
  {
+  "id": "af6dd597-b5e5-4709-8d6c-a6f01cd99603",
+  "quiz_id": "4a5a5eb1-1b49-422f-a77b-7274cd146067",
+  "question_text": "How do consecutive members of a homologous series differ?",
+  "options": [
+   "By CH2",
+   "By CH4",
+   "By one proton",
+   "By one isomer"
+  ],
+  "correct_option": 0,
+  "explanation": "Each member differs from the next by a CH2 unit and they share the same functional group and similar chemical properties.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:54.162559+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "af729909-a010-4940-9ac8-3f6b3b299429",
   "quiz_id": "db62cbdd-171a-4e53-beba-aac71008f615",
   "question_text": "OR gate output when A=0, B=1:",
@@ -83016,6 +84546,24 @@
   "statement_id": null
  },
  {
+  "id": "b028bdab-b696-43fa-96e9-af78e42811ad",
+  "quiz_id": "4a4fff2f-437c-4802-b56f-55bc5cee15e6",
+  "question_text": "What is the primary structure of a protein?",
+  "options": [
+   "The sequence of amino acids",
+   "The alpha-helix and beta-sheet arrangement",
+   "The overall three-dimensional shape",
+   "The disulfide bonds only"
+  ],
+  "correct_option": 0,
+  "explanation": "Primary structure is the order of amino acids in the chain; secondary and tertiary structures describe how that chain folds.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:59.107795+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b044f7bf-2e7f-4837-80d5-240c36cd399a",
   "quiz_id": "118cf8cf-5a1a-496f-878e-e9127a09d12f",
   "question_text": "25 cm3 of 0.1 mol/dm3 HCl neutralises 25 cm3 of NaOH. Calculate the concentration of the NaOH.",
@@ -83194,6 +84742,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "f8b1da55-f443-4e10-afd4-e422d9617b76"
+ },
+ {
+  "id": "b0970d56-3f62-47b5-9a08-9710d70aff17",
+  "quiz_id": "7a3b1832-7b30-4f82-97aa-320f984efc5d",
+  "question_text": "Which particle has relative charge +1 and relative mass 1?",
+  "options": [
+   "Electron",
+   "Neutron",
+   "Proton",
+   "Positron"
+  ],
+  "correct_option": 2,
+  "explanation": "A proton carries +1 relative charge and has relative mass 1; a neutron has no charge and an electron has negligible relative mass.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:23.681816+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "b0a52089-37c4-4c4a-aa14-15c8963d4470",
@@ -83988,6 +85554,24 @@
   "statement_id": null
  },
  {
+  "id": "b268aa05-efcc-4fb0-937c-f08d6ff70d3e",
+  "quiz_id": "69ad676f-c8e8-4a2f-b325-6d577c698a3a",
+  "question_text": "What linkage is present in a polyester?",
+  "options": [
+   "Amide",
+   "Ester",
+   "Peptide",
+   "Glycosidic"
+  ],
+  "correct_option": 1,
+  "explanation": "A polyester is formed from dicarboxylic acids and diols, and the ester linkage repeats along the chain.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:55.622929+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b27a6fa5-cfb2-4c34-9926-d4fc8a34ada2",
   "quiz_id": "9d4ea14f-20b7-496c-bac6-af4f8de6d6f3",
   "question_text": "A booking system inserts and cancels reservations constantly in the middle of the list. Which structure fits best and why?",
@@ -84776,6 +86360,24 @@
   "sort_order": 102,
   "created_at": "2026-10-13 13:54:31.315752+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "b4164c09-c875-46b6-8711-85ae3b5b2826",
+  "quiz_id": "af8da817-2226-4a5a-a28d-08bd536a618b",
+  "question_text": "Enantiomers are best described as...",
+  "options": [
+   "Structural isomers with different formulae",
+   "Non-superimposable mirror images",
+   "The same molecule rotated",
+   "Isomers with different numbers of carbon atoms"
+  ],
+  "correct_option": 1,
+  "explanation": "Enantiomers are optical isomers; they are mirror images that cannot be superimposed on each other.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:40.742049+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -86634,6 +88236,24 @@
   "statement_id": null
  },
  {
+  "id": "b8039f21-e1e9-4590-83cb-a8ffb7c7ce80",
+  "quiz_id": "f258b8b0-25e3-4609-8c0d-97e1cec6c492",
+  "question_text": "An acidic buffer contains...",
+  "options": [
+   "A strong acid and its salt",
+   "A weak acid and its conjugate base in comparable amounts",
+   "A strong base and water only",
+   "Two strong acids"
+  ],
+  "correct_option": 1,
+  "explanation": "A weak acid and its conjugate base reservoir absorb added H+ or OH-, keeping the pH nearly constant.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:22.207918+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "b8086e57-fa95-41f9-8baa-961522586003",
   "quiz_id": "bc02c9bc-4652-49f1-866c-db720da628a2",
   "question_text": "The graph of \\(y = x^2\\) passes through which point?",
@@ -87136,6 +88756,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "8cd47cc1-ef98-413f-8a77-6167d0584010"
+ },
+ {
+  "id": "b8cb5777-2b9f-4e96-b7ab-2d5c7d03465a",
+  "quiz_id": "e6fe60e8-01f9-40d4-bb4d-a50b92e54f5d",
+  "question_text": "Why does bromine water decolourise when shaken with an alkene?",
+  "options": [
+   "Bromine is oxidised to bromide",
+   "Bromine adds across the C=C double bond",
+   "The alkene is reduced to an alkane",
+   "Bromine dissolves without reacting"
+  ],
+  "correct_option": 1,
+  "explanation": "The orange-brown bromine adds across the double bond to form a colourless dibromoalkane, which is a test for C=C.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:03.949271+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "b8dd459c-c984-4421-a70c-47df4febeab2",
@@ -88321,6 +89959,24 @@
   "explanation": "pOH = -log10(0.01) = 2, so pH = 14 - 2 = 12. A solution with a high hydroxide concentration is alkaline, so its pH is above 7.",
   "sort_order": 15,
   "created_at": "2026-10-18 06:26:06.25873+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "bb7d71cc-138c-49fe-aab0-80a6965a3836",
+  "quiz_id": "e6fe60e8-01f9-40d4-bb4d-a50b92e54f5d",
+  "question_text": "What is the major product of propene reacting with HBr?",
+  "options": [
+   "1-bromopropane",
+   "2-bromopropane",
+   "Propan-1-ol",
+   "Propan-2-ol"
+  ],
+  "correct_option": 1,
+  "explanation": "Markovnikov's rule gives the more substituted carbocation, so H adds to the terminal carbon and Br adds to the middle carbon.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:04.358534+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -90882,6 +92538,24 @@
   "statement_id": "b362c2d0-a018-4b56-a8d8-e15e4e743f9e"
  },
  {
+  "id": "c18533b7-892b-4f69-aa67-269935d4ec44",
+  "quiz_id": "4a5a5eb1-1b49-422f-a77b-7274cd146067",
+  "question_text": "Structural isomers have...",
+  "options": [
+   "The same molecular formula but different structural formulae",
+   "The same structure but different molecular formulae",
+   "Identical physical properties",
+   "The same arrangement of atoms"
+  ],
+  "correct_option": 0,
+  "explanation": "Structural isomers share a molecular formula but their atoms are joined in a different order, giving different structures.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:54.728957+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c187af2b-edf7-46bf-8f45-204a57075c5d",
   "quiz_id": "89edec12-c3b6-4490-a001-4fff5a5d98eb",
   "question_text": "Why is the trachea lined with cartilage rings?",
@@ -91238,6 +92912,24 @@
   "sort_order": 4,
   "created_at": "2026-11-05 09:27:47.235693+00",
   "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "c23c1d2c-4b2c-45a3-9fc6-8817dfd5fcd4",
+  "quiz_id": "9cbdc5bd-63ed-4faf-a8e2-deb3d65e07f7",
+  "question_text": "What is produced when a ketone is reduced by sodium tetrahydridoborate?",
+  "options": [
+   "A primary alcohol",
+   "A secondary alcohol",
+   "A carboxylic acid",
+   "An alkene"
+  ],
+  "correct_option": 1,
+  "explanation": "NaBH4 reduces the carbonyl group of a ketone to a secondary alcohol; an aldehyde would give a primary alcohol.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:43.562099+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -92448,6 +94140,24 @@
   "statement_id": null
  },
  {
+  "id": "c4a85da8-4867-4382-9eb7-cc284110d613",
+  "quiz_id": "c1f6fea0-497a-4913-801a-7d2a00d655d2",
+  "question_text": "Which sequence converts ethene into ethylamine?",
+  "options": [
+   "HBr, then excess ammonia",
+   "Water, then ammonia",
+   "Hydrogen, then ammonia",
+   "Bromine water, then sodium hydroxide"
+  ],
+  "correct_option": 0,
+  "explanation": "HBr adds across the double bond to give bromoethane; heating that with excess ammonia replaces bromide with an amino group.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:41:02.084426+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c4c3b647-20e7-4086-8c15-981f8226e87b",
   "quiz_id": "146e6712-431c-4644-b8f5-83d73f424db8",
   "question_text": "What is the primary challenge in training neural networks?",
@@ -92500,6 +94210,24 @@
   "difficulty": "drill",
   "objective_id": "9017a916-c1c3-46b6-85e9-aab1d8439039",
   "statement_id": "c53edd88-6d34-4602-9c0a-5e6908753d65"
+ },
+ {
+  "id": "c4dd60a4-e5a5-4c86-9dee-6bb446a8b80c",
+  "quiz_id": "be544416-58c4-4cee-8fd0-4652e843a759",
+  "question_text": "Why is carbon monoxide toxic?",
+  "options": [
+   "It reacts with water to form an acid",
+   "It binds to haemoglobin more strongly than oxygen",
+   "It destroys the lungs",
+   "It is a greenhouse gas"
+  ],
+  "correct_option": 1,
+  "explanation": "Carbon monoxide binds strongly to haemoglobin, reducing the amount of oxygen that can be transported around the body.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:58.66238+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "c4e48b0f-7352-443c-9dd7-1ffdffbfa7b3",
@@ -92682,6 +94410,24 @@
   "statement_id": "884eec33-f615-411d-b184-6e07885e7973"
  },
  {
+  "id": "c533b5c2-7cd4-454a-be0e-445c28b9c3db",
+  "quiz_id": "c1f6fea0-497a-4913-801a-7d2a00d655d2",
+  "question_text": "What is retrosynthesis?",
+  "options": [
+   "Working forwards from the starting material",
+   "Working backwards from the target to simpler precursors",
+   "Purifying the final product",
+   "Measuring the yield of a reaction"
+  ],
+  "correct_option": 1,
+  "explanation": "Retrosynthesis asks which reaction could make the target, then which precursor that reaction needs, and repeats until a available starting material is reached.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:41:01.557905+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c533d91c-daa9-4761-9934-36b305704b2d",
   "quiz_id": "88582417-bd17-48f3-ad21-3d2cd8b9efed",
   "question_text": "Which statement about active transport is correct?",
@@ -92767,6 +94513,24 @@
   "explanation": "For similar solids, lengths scale by k, so volumes scale by k³. With scale factor 3, the volume ratio is 3³ = 27, so 27 : 1. The area ratio would be k² = 9, which is not the volume ratio.",
   "sort_order": 5,
   "created_at": "2026-08-22 14:11:19.667716+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "c58a7927-9ea6-404e-8444-3485a5f8b436",
+  "quiz_id": "4a4fff2f-437c-4802-b56f-55bc5cee15e6",
+  "question_text": "What type of bond links amino acids in a protein?",
+  "options": [
+   "Ester bond",
+   "Peptide bond",
+   "Glycosidic bond",
+   "Hydrogen bond"
+  ],
+  "correct_option": 1,
+  "explanation": "A peptide bond is an amide linkage formed by condensation between the amine group of one amino acid and the carboxyl group of another.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:58.565906+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -93402,6 +95166,24 @@
   "statement_id": null
  },
  {
+  "id": "c67a003b-38dd-4738-82ca-68abb94649b3",
+  "quiz_id": "aaa57dbc-9e10-4730-9581-166e003ba930",
+  "question_text": "What is produced when a secondary alcohol is oxidised under normal conditions?",
+  "options": [
+   "An aldehyde",
+   "A carboxylic acid",
+   "A ketone",
+   "An alkene"
+  ],
+  "correct_option": 2,
+  "explanation": "Secondary alcohols are oxidised to ketones; further oxidation is difficult because the carbonyl carbon has no hydrogen.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:06.988925+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c67bebd3-0363-49e4-8912-b9d49bd507ad",
   "quiz_id": "0775a6ab-6dbb-4fde-a4f5-10b27f52ac07",
   "question_text": "A wire of cross-sectional area 2 × 10^-6 square metres carries a tension of 40 N. What is the stress?",
@@ -93924,6 +95706,24 @@
   "statement_id": "f5f84d99-166c-4241-b031-949781124519"
  },
  {
+  "id": "c7ca8361-e627-4abb-9dfe-af9b7aad0572",
+  "quiz_id": "edcedd78-c58b-4702-a650-022637e24812",
+  "question_text": "How is the partial pressure of a gas calculated?",
+  "options": [
+   "Mole fraction x total pressure",
+   "Moles / volume",
+   "Total pressure / mole fraction",
+   "Mass x molar mass"
+  ],
+  "correct_option": 0,
+  "explanation": "The partial pressure is the pressure the gas would exert alone, equal to its mole fraction multiplied by the total pressure.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:27.29936+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "c7d2f4a2-6a52-49ad-9f06-1052893bc3e2",
   "quiz_id": "f9102e1f-6083-4de7-9172-54c989ba3aa6",
   "question_text": "What is the best calculator route for \\((38.4 - 12.6) \\div (4.2 + 1.8)\\)?",
@@ -94318,6 +96118,24 @@
   "difficulty": "check",
   "objective_id": null,
   "statement_id": "84cca657-86e1-40f4-8ba7-a5791d010ed1"
+ },
+ {
+  "id": "c8939ba9-4f13-4bcb-b1ca-541ae669a3ec",
+  "quiz_id": "be544416-58c4-4cee-8fd0-4652e843a759",
+  "question_text": "What is the initiation step in the chlorination of methane?",
+  "options": [
+   "CH4 + Cl2 -> CH3Cl + HCl",
+   "Cl2 -> 2Cl radical, caused by UV light",
+   "CH3 radical + Cl2 -> CH3Cl + Cl radical",
+   "Two radicals combine"
+  ],
+  "correct_option": 1,
+  "explanation": "Ultraviolet light supplies enough energy to break the Cl-Cl bond homolytically, producing two chlorine radicals.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:58.248142+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "c8956392-6db4-4bc4-beea-f4ad19791eb0",
@@ -94804,6 +96622,24 @@
   "difficulty": "exam",
   "objective_id": "4756d52d-6018-4150-9817-5d8f524f7611",
   "statement_id": "6ce916a8-1105-4534-8542-13b1edfba4b0"
+ },
+ {
+  "id": "c9e607fb-fae7-45dd-aeec-d19cbe108bb1",
+  "quiz_id": "aaa57dbc-9e10-4730-9581-166e003ba930",
+  "question_text": "What is the final product when propan-1-ol is refluxed with excess acidified potassium dichromate(VI)?",
+  "options": [
+   "Propanal",
+   "Propanoic acid",
+   "Propan-2-ol",
+   "Propene"
+  ],
+  "correct_option": 1,
+  "explanation": "A primary alcohol is first oxidised to an aldehyde and then, under reflux with excess oxidising agent, to a carboxylic acid.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:06.387607+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "ca183291-673d-4fc9-b768-239f6800f293",
@@ -95416,6 +97252,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "f519bb32-44f6-44c4-8051-bff7db31e88c"
+ },
+ {
+  "id": "cb6ff34a-b906-419d-bd8f-e849542b4b5a",
+  "quiz_id": "57e4ca18-5676-4801-9819-45db64d820a6",
+  "question_text": "Which mechanism do primary halogenoalkanes mainly follow?",
+  "options": [
+   "SN1",
+   "SN2",
+   "Electrophilic addition",
+   "Free-radical substitution"
+  ],
+  "correct_option": 1,
+  "explanation": "Primary halogenoalkanes favour SN2 because the carbon is less sterically hindered, so the nucleophile can attack directly.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:00.596895+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "cb739c3a-188a-4465-b98f-cf22b544d380",
@@ -96426,6 +98280,24 @@
   "statement_id": "72a12ab0-14d1-4a48-a248-f143bd40fb0e"
  },
  {
+  "id": "cda5315f-8bc9-43ee-be5e-345522744cac",
+  "quiz_id": "15501e18-57c6-4ecb-8118-9eacc2408434",
+  "question_text": "Why is phenylamine a weaker base than ethylamine?",
+  "options": [
+   "The nitrogen lone pair is delocalised into the benzene ring",
+   "Phenylamine has no nitrogen",
+   "Ethylamine has no lone pair",
+   "Phenylamine is ionic"
+  ],
+  "correct_option": 0,
+  "explanation": "Delocalisation of the nitrogen lone pair into the aromatic ring makes it less available for protonation, so phenylamine is a weaker base.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:52.73397+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "cda70cf7-ec30-459b-ac31-062d270fa3be",
   "quiz_id": "61199bec-f9a8-4a62-9e1d-dada4739e441",
   "question_text": "Evaluate the integral of 3x^2 from 1 to 2.",
@@ -96442,6 +98314,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "63130ccf-bfe6-4a19-918b-b112404a4683"
+ },
+ {
+  "id": "cdac753b-b6ef-443d-b398-a4d55ffbb723",
+  "quiz_id": "be544416-58c4-4cee-8fd0-4652e843a759",
+  "question_text": "What are the products of the complete combustion of methane?",
+  "options": [
+   "Carbon and water",
+   "Carbon monoxide and hydrogen",
+   "Carbon dioxide and water",
+   "Methane and oxygen"
+  ],
+  "correct_option": 2,
+  "explanation": "Complete combustion in excess oxygen produces carbon dioxide and water; incomplete combustion can produce carbon monoxide or soot.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:57.839783+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "cdb4f47b-36bf-45e1-bfdf-80244138ada9",
@@ -98442,6 +100332,24 @@
   "statement_id": "1fb8071f-c77c-4a07-a79a-907036c51840"
  },
  {
+  "id": "d1e4aa4c-7f0f-48ff-9f9d-3751f871fef9",
+  "quiz_id": "af8da817-2226-4a5a-a28d-08bd536a618b",
+  "question_text": "A chiral centre is a carbon atom bonded to...",
+  "options": [
+   "Two identical groups",
+   "Three different groups",
+   "Four different groups",
+   "Only hydrogen atoms"
+  ],
+  "correct_option": 2,
+  "explanation": "Four different groups make the carbon asymmetric, so the molecule and its mirror image are not superimposable.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:40.30379+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "d1ecde56-3107-4e7b-8157-9dc7ccc97a3f",
   "quiz_id": "ff89eced-2666-4d5d-a2e7-7bab00e4db60",
   "question_text": "If X ~ B(5, 0.4), what is Var(X)?",
@@ -98980,6 +100888,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "ab610ee3-6a2c-45f6-a3ac-de58fe63c08f"
+ },
+ {
+  "id": "d304b082-da42-4a89-9a7d-4eb665969d9a",
+  "quiz_id": "16061dae-6141-45c4-9d50-5d604b8a03a2",
+  "question_text": "Zinc has E = -0.76 V and copper has E = +0.34 V. Which reaction is spontaneous?",
+  "options": [
+   "Cu + Zn2+ -> Cu2+ + Zn",
+   "Zn + Cu2+ -> Zn2+ + Cu",
+   "Zn + Cu -> Zn2+ + Cu2+",
+   "No reaction occurs"
+  ],
+  "correct_option": 1,
+  "explanation": "Zinc is more easily oxidised and copper(II) is more easily reduced, so zinc reduces copper(II) ions in the spontaneous reaction.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:17.668467+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "d305a0a1-45cd-4ffd-b342-a81656e12097",
@@ -99612,6 +101538,24 @@
   "statement_id": "b362c2d0-a018-4b56-a8d8-e15e4e743f9e"
  },
  {
+  "id": "d4aadacf-a691-4c7e-930f-59abe4f2d095",
+  "quiz_id": "31ee222b-613e-432c-9783-334ec0c95aa1",
+  "question_text": "The activation energy of a reaction is...",
+  "options": [
+   "The energy released when products form",
+   "The minimum energy a collision needs to be successful",
+   "The total energy of all the reactants",
+   "The energy change of the reaction"
+  ],
+  "correct_option": 1,
+  "explanation": "Activation energy is the energy barrier that colliding particles must overcome for bonds to break and the reaction to proceed.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:40.557257+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "d4b563f1-d74e-4cf6-81b0-46f19f0ca0e1",
   "quiz_id": "5c0fd6d7-780f-442f-a303-172338598c89",
   "question_text": "Which part of the leaf is the main site of evaporation?",
@@ -100024,6 +101968,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "746aac96-d994-4608-9185-15199383e864"
+ },
+ {
+  "id": "d59e66c8-3521-48a9-8512-ddc569b8d1e9",
+  "quiz_id": "386b2879-d7fc-4ea7-8d28-6d66fd7f613e",
+  "question_text": "What is formed when chlorine reacts with water?",
+  "options": [
+   "Hydrochloric acid and chloric(I) acid",
+   "Sodium chloride and oxygen",
+   "Hydrogen and chlorine dioxide",
+   "Chloric(VII) acid only"
+  ],
+  "correct_option": 0,
+  "explanation": "Chlorine disproportionates in water to HCl and HClO; HClO is the active disinfecting agent.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:52.130633+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "d5a9ad5f-de92-41fd-aa72-38f03ade0e41",
@@ -100728,6 +102690,24 @@
   "statement_id": "c29af8b2-934e-4914-8ef1-32df997301b8"
  },
  {
+  "id": "d6b75840-0f82-4af0-8aee-9cac01c84e54",
+  "quiz_id": "16061dae-6141-45c4-9d50-5d604b8a03a2",
+  "question_text": "What is the only product of a hydrogen-oxygen fuel cell?",
+  "options": [
+   "Carbon dioxide",
+   "Water",
+   "Hydrogen peroxide",
+   "Methane"
+  ],
+  "correct_option": 1,
+  "explanation": "Hydrogen is oxidised and oxygen is reduced; the overall reaction produces water, which is why fuel cells can be low-emission.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:18.803382+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "d6dae8b4-abed-4a81-954c-b3b2be7f2a9e",
   "quiz_id": "d444df1e-62b2-430a-8192-0d445f25adcc",
   "question_text": "A wire is stretched beyond its elastic limit. Which statement about its force–extension graph is correct?",
@@ -101066,6 +103046,24 @@
   "sort_order": 103,
   "created_at": "2026-10-13 13:42:55.802533+00",
   "difficulty": "exam",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "d749c4b9-5dbc-4165-860f-779314bf71a1",
+  "quiz_id": "6067383f-7125-43b7-a130-2af7b6a60dc3",
+  "question_text": "Why does atomic radius generally decrease across Period 3?",
+  "options": [
+   "A new shell is added",
+   "Nuclear charge increases while shielding and the outer shell stay broadly similar",
+   "The number of neutrons decreases",
+   "Metallic bonding becomes weaker"
+  ],
+  "correct_option": 1,
+  "explanation": "More protons attract the outer electrons more strongly while the outer shell and shielding are similar, so the radius contracts.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:44.807196+00",
+  "difficulty": "easy",
   "objective_id": null,
   "statement_id": null
  },
@@ -102474,6 +104472,24 @@
   "statement_id": null
  },
  {
+  "id": "da19afb1-c0fb-47fc-b99a-d8c28f5602ae",
+  "quiz_id": "31ee222b-613e-432c-9783-334ec0c95aa1",
+  "question_text": "How does a catalyst increase the rate of a reaction?",
+  "options": [
+   "It raises the activation energy",
+   "It lowers the activation energy by providing an alternative pathway",
+   "It increases the temperature of the reaction",
+   "It changes the equilibrium constant"
+  ],
+  "correct_option": 1,
+  "explanation": "A catalyst provides a different pathway with a lower activation energy, so a larger fraction of collisions are successful.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:39.008591+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "da1a8080-bf8e-46fc-81a4-3c3657c6c5c5",
   "quiz_id": "9f435cfd-b6e1-4cbb-9255-c42a18ea48fa",
   "question_text": "What does glucagon do when blood glucose falls?",
@@ -102490,6 +104506,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "9893c0e4-f051-4c06-adee-b33d52ce0c2f"
+ },
+ {
+  "id": "da29c710-1b90-4259-bc27-ef3c9bd83ce8",
+  "quiz_id": "89025eaf-cb14-43d9-8ebc-d3f9fcb1c885",
+  "question_text": "A disproportionation reaction is one in which...",
+  "options": [
+   "Two different elements are oxidised",
+   "The same element is both oxidised and reduced",
+   "No electrons are transferred",
+   "A compound decomposes into its elements"
+  ],
+  "correct_option": 1,
+  "explanation": "In disproportionation, one element starts at a single oxidation state and ends in both a higher and a lower state.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:37.629507+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "da2eaff6-5d7a-4335-8831-f32324c751d4",
@@ -102703,6 +104737,24 @@
   "explanation": "At terminal velocity the speed is constant, so acceleration and resultant force are zero. Upward drag therefore balances the downward weight.",
   "sort_order": 10,
   "created_at": "2026-09-20 18:41:55.778375+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "dab58083-962a-490d-8df9-8b78301896a8",
+  "quiz_id": "7a3b1832-7b30-4f82-97aa-320f984efc5d",
+  "question_text": "Isotopes of the same element have the same number of protons but a different number of what?",
+  "options": [
+   "Electrons",
+   "Neutrons",
+   "Ions",
+   "Orbitals"
+  ],
+  "correct_option": 1,
+  "explanation": "Isotopes have the same proton number, so they are the same element, but different neutron numbers give them different mass numbers.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:39:24.233987+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -103446,6 +105498,24 @@
   "statement_id": "d94933d2-01ed-4b5d-b885-f3408fc34748"
  },
  {
+  "id": "dc556263-7851-4729-9a08-6225c00d73b3",
+  "quiz_id": "edcedd78-c58b-4702-a650-022637e24812",
+  "question_text": "A mixture has p(H2) = 0.20 atm, p(I2) = 0.20 atm and p(HI) = 1.60 atm. What is Kp?",
+  "options": [
+   "4.0",
+   "8.0",
+   "32",
+   "64"
+  ],
+  "correct_option": 3,
+  "explanation": "Kp = (1.60)2 / (0.20 x 0.20) = 2.56 / 0.040 = 64, so the equilibrium favours HI.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:28.745362+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "dc65bf56-7534-44c1-8a7c-fbf0510a6272",
   "quiz_id": "3cd8cd4b-82ae-4c0a-a1aa-98c09f15415d",
   "question_text": "A car accelerates from rest to 30 m/s in 6.0 s. Its acceleration is",
@@ -103927,6 +105997,24 @@
   "explanation": "x = 0 is the y-axis. Reflection in y-axis: (x, y) → (−x, y). So (4, 7) → (−4, 7).",
   "sort_order": 9,
   "created_at": "2026-08-22 14:11:38.922169+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "dd626abd-14f1-4996-a485-99717d2c00d6",
+  "quiz_id": "f258b8b0-25e3-4609-8c0d-97e1cec6c492",
+  "question_text": "What is the pH of 0.010 mol dm-3 hydrochloric acid?",
+  "options": [
+   "1.0",
+   "2.0",
+   "7.0",
+   "12.0"
+  ],
+  "correct_option": 1,
+  "explanation": "HCl is a strong monoprotic acid, so [H+] = 0.010 and pH = -log(0.010) = 2.0.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:20.826634+00",
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
@@ -108540,6 +110628,24 @@
   "statement_id": "7d346fe8-1234-4bbd-a52e-4b1a2ee17eca"
  },
  {
+  "id": "e6626309-d22b-4547-94cd-73fa240c7523",
+  "quiz_id": "ef984cec-7b32-406b-84d4-cf2e5f1a5475",
+  "question_text": "What is produced when a carboxylic acid reacts with sodium carbonate?",
+  "options": [
+   "Hydrogen",
+   "Carbon dioxide",
+   "Chlorine",
+   "Ammonia"
+  ],
+  "correct_option": 1,
+  "explanation": "Carboxylic acids release carbon dioxide from carbonates and hydrogencarbonates, which turns limewater milky.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:46.140727+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "e667e35b-e554-4b09-b0c5-1f3f17782f40",
   "quiz_id": "5fd981fd-05a3-46df-971c-d2f76a626790",
   "question_text": "How does the total energy change if the amplitude is doubled?",
@@ -110682,6 +112788,24 @@
   "statement_id": "2b222f3f-7251-4bc2-b810-bcc612e42149"
  },
  {
+  "id": "ea52acd8-6b55-4fb9-97e5-365a1120ed18",
+  "quiz_id": "25e925bd-c2b4-4696-86e1-2793db93a4bc",
+  "question_text": "What is observed when excess ammonia is added to aqueous copper(II) ions?",
+  "options": [
+   "A white precipitate that dissolves",
+   "A pale blue precipitate that does not change",
+   "A deep blue solution containing a copper-ammine complex",
+   "A green gas"
+  ],
+  "correct_option": 2,
+  "explanation": "A pale blue hydroxide forms first, then excess ammonia replaces water ligands and gives the deep blue [Cu(NH3)4(H2O)2]2+ ion.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:36.320516+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "ea5331d0-f126-41c4-a3b0-8746b573b381",
   "quiz_id": "c95f20ce-3981-4534-924d-c4f8778cefaf",
   "question_text": "A programmer wants to implement a bubble sort algorithm to sort a list of numbers. Which of the following is the correct implementation?",
@@ -110822,6 +112946,24 @@
   "sort_order": 18,
   "created_at": "2026-10-19 10:17:40.897405+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "eaa5dc56-42a1-423b-bc03-51c3de33f1bb",
+  "quiz_id": "2a3088de-e318-42bf-a13d-d7f5b51d0ecc",
+  "question_text": "In chromatography, what happens to a component that is more soluble in the mobile phase?",
+  "options": [
+   "It moves faster",
+   "It stays at the origin",
+   "It decomposes",
+   "It becomes the stationary phase"
+  ],
+  "correct_option": 0,
+  "explanation": "A component that spends more time in the mobile phase is carried further and moves faster than one strongly retained by the stationary phase.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:41:08.040075+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -111024,6 +113166,24 @@
   "statement_id": "e363095f-310d-43c7-b19e-93282d21bb45"
  },
  {
+  "id": "eaf6544c-cae8-430d-9853-76aed26b6dd2",
+  "quiz_id": "89025eaf-cb14-43d9-8ebc-d3f9fcb1c885",
+  "question_text": "In the reaction Zn + Cu2+ -> Zn2+ + Cu, which species is oxidised?",
+  "options": [
+   "Zn",
+   "Cu2+",
+   "Cu",
+   "Zn2+"
+  ],
+  "correct_option": 0,
+  "explanation": "Zinc goes from oxidation state 0 to +2, losing electrons; it is oxidised and acts as the reducing agent.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:37.098616+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "eaf8c230-96e6-4407-812c-4deb2fa808f1",
   "quiz_id": "0775a6ab-6dbb-4fde-a4f5-10b27f52ac07",
   "question_text": "How is tensile stress defined?",
@@ -111130,6 +113290,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "4967ba79-35b3-45a3-bd24-29b823f3fd5d"
+ },
+ {
+  "id": "eb430950-39a0-4ae6-b41a-fa52ffe4a084",
+  "quiz_id": "6d1cd923-a24b-4ba7-ba3a-cd6c13a252f6",
+  "question_text": "What does zero order with respect to a reactant mean?",
+  "options": [
+   "The rate is proportional to its concentration",
+   "The rate is independent of its concentration",
+   "The rate is proportional to the square of its concentration",
+   "The reaction cannot happen"
+  ],
+  "correct_option": 1,
+  "explanation": "In zero order the concentration term has no effect on rate, so changing that reactant's concentration does not change the rate.",
+  "sort_order": 2,
+  "created_at": "2026-11-11 15:40:24.588657+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "eb55bce8-40f9-4927-9d5a-856f14bda6f4",
@@ -112064,6 +114242,24 @@
   "sort_order": 16,
   "created_at": "2026-10-19 10:20:13.94637+00",
   "difficulty": "drill",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "ed820c77-be87-482d-8035-ad70ee6d7532",
+  "quiz_id": "4f671290-c04f-407a-85f3-cd89a1928090",
+  "question_text": "Why is an aqueous solution of SiCl4 strongly acidic?",
+  "options": [
+   "It contains free silicon ions",
+   "It hydrolyses to form HCl",
+   "It is an ionic chloride",
+   "It contains dissolved oxygen"
+  ],
+  "correct_option": 1,
+  "explanation": "Covalent SiCl4 is readily hydrolysed by water, producing silanol and HCl, which makes the solution acidic.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:31.527637+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -113778,6 +115974,24 @@
   "statement_id": "f898c889-265b-4122-bb7a-7b810e3cc6e3"
  },
  {
+  "id": "f156acb5-9566-4503-9709-e4795f294205",
+  "quiz_id": "69ad676f-c8e8-4a2f-b325-6d577c698a3a",
+  "question_text": "What distinguishes condensation polymerisation from addition polymerisation?",
+  "options": [
+   "Condensation eliminates a small molecule at each link",
+   "Condensation uses only alkenes",
+   "Addition produces water",
+   "Addition breaks carbon chains"
+  ],
+  "correct_option": 0,
+  "explanation": "Condensation monomers join with loss of a small molecule such as water or HCl; addition polymerisation loses no atoms.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:55.15361+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "f157ca87-3cb8-4a88-9fc6-74206c197d15",
   "quiz_id": "305026c6-bb21-4076-b3f4-cfd926052af4",
   "question_text": "Meselson and Stahl's experiment provided evidence for which model of DNA replication?",
@@ -114750,6 +116964,24 @@
   "statement_id": "1f458db2-8cd7-4f59-a61f-61159367658b"
  },
  {
+  "id": "f2cb6855-2eae-4ab6-bb9e-746ea85aec82",
+  "quiz_id": "4a5a5eb1-1b49-422f-a77b-7274cd146067",
+  "question_text": "Homolytic fission of a covalent bond produces...",
+  "options": [
+   "Two ions",
+   "Two radicals",
+   "A carbocation and a halide",
+   "A double bond"
+  ],
+  "correct_option": 1,
+  "explanation": "In homolytic fission each atom takes one electron from the shared pair, producing two radicals with unpaired electrons.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:55.904041+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "f2ce7acf-4238-4dc1-8905-9e4965af4ea3",
   "quiz_id": "8d527870-8399-41bd-b55d-f70313bb16ab",
   "question_text": "Which equation shows the reaction at the cathode when molten sodium chloride is electrolysed?",
@@ -114984,6 +117216,24 @@
   "statement_id": null
  },
  {
+  "id": "f316afa4-19a5-42e7-bd8c-e707cf171b54",
+  "quiz_id": "70a85cf9-623d-474c-befe-8152a381fc52",
+  "question_text": "Why does the reactivity of Group 2 metals increase down the group?",
+  "options": [
+   "The atoms have more electrons in the outer shell",
+   "The outer electrons are further from the nucleus and more shielded, so they are easier to remove",
+   "The metals become more electronegative",
+   "The ionic charge increases"
+  ],
+  "correct_option": 1,
+  "explanation": "Down the group the outer electrons are in a higher shell, further from the nucleus and more shielded, so ionisation becomes easier.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:39:48.076356+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "f31f7b8c-8260-439b-990f-7c62ca8d84a0",
   "quiz_id": "ffcb9b50-1c15-4bce-adf7-ad424e5a776d",
   "question_text": "Explain one problem with disposing of addition polymers.",
@@ -115054,6 +117304,24 @@
   "difficulty": "medium",
   "objective_id": null,
   "statement_id": "7fe7d055-d0c1-4a7c-abf3-0c52d0769593"
+ },
+ {
+  "id": "f34e20fd-4793-411b-b73f-99287a169e9e",
+  "quiz_id": "52fe2662-a515-4952-b083-1c9273282d1b",
+  "question_text": "For aA + bB <=> cC + dD, which expression is Kc?",
+  "options": [
+   "[A]a[B]b / ([C]c[D]d)",
+   "[C]c[D]d / ([A]a[B]b)",
+   "[C][D] / ([A][B])",
+   "[A][B] / ([C][D])"
+  ],
+  "correct_option": 1,
+  "explanation": "Kc has products in the numerator and reactants in the denominator, each raised to the power of its stoichiometric coefficient.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:39:43.182317+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "f3527653-6abe-406a-b270-e1a1d832f2d7",
@@ -115560,6 +117828,24 @@
   "statement_id": "08c6daae-ec11-483c-aaa7-908e746cf655"
  },
  {
+  "id": "f447dab8-4ebb-423d-849e-305e1faef88f",
+  "quiz_id": "70a85cf9-623d-474c-befe-8152a381fc52",
+  "question_text": "How does the solubility of Group 2 hydroxides change down the group?",
+  "options": [
+   "It decreases",
+   "It increases",
+   "It stays exactly the same",
+   "It becomes zero at calcium"
+  ],
+  "correct_option": 1,
+  "explanation": "Group 2 hydroxides become more soluble down the group, so their solutions become more strongly alkaline.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:39:49.139347+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "f458671e-0a3e-4a76-b01c-6e586c409b54",
   "quiz_id": "01c7bc32-c4ea-4f0f-a31a-10606314129d",
   "question_text": "Explain why an enzyme reaction stops completely at a very high temperature, whereas it only slows at a low temperature.",
@@ -115954,6 +118240,24 @@
   "difficulty": "drill",
   "objective_id": null,
   "statement_id": "9c31c1b0-e9d8-4c0e-a46f-73055fb544d0"
+ },
+ {
+  "id": "f582425f-421a-4979-b1b0-80063a277a2f",
+  "quiz_id": "9cbdc5bd-63ed-4faf-a8e2-deb3d65e07f7",
+  "question_text": "Which observation distinguishes an aldehyde from a ketone with Tollens' reagent?",
+  "options": [
+   "A brick-red precipitate",
+   "A silver mirror",
+   "A purple colour",
+   "A white precipitate"
+  ],
+  "correct_option": 1,
+  "explanation": "Aldehydes reduce Tollens' reagent to silver metal, forming a silver mirror; ketones do not react under the usual conditions.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:43.092895+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "f59c634c-e327-41b7-b904-aee33cc63a14",
@@ -116728,6 +119032,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "252248c7-a749-41ba-93c7-716f46597c2e"
+ },
+ {
+  "id": "f7089992-fdb4-4451-be70-7c4d5c9aa5e4",
+  "quiz_id": "af8da817-2226-4a5a-a28d-08bd536a618b",
+  "question_text": "Which compound is chiral?",
+  "options": [
+   "1-bromobutane",
+   "2-bromobutane",
+   "Propan-1-ol",
+   "Ethene"
+  ],
+  "correct_option": 1,
+  "explanation": "Carbon-2 of 2-bromobutane is bonded to H, Br, CH3 and C2H5, four different groups; 1-bromobutane has two hydrogens on carbon-1.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:40:41.642939+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "f7155079-301d-4527-864a-86b3a1ffb444",
@@ -117828,6 +120150,24 @@
   "statement_id": null
  },
  {
+  "id": "f9e5f9b7-cc19-46d1-808c-e54508c6e7e5",
+  "quiz_id": "c1f6fea0-497a-4913-801a-7d2a00d655d2",
+  "question_text": "Why is a protecting group used in a synthesis?",
+  "options": [
+   "To make the product more volatile",
+   "To stop a reagent attacking another functional group",
+   "To increase the temperature",
+   "To remove the need for a catalyst"
+  ],
+  "correct_option": 1,
+  "explanation": "A protecting group temporarily masks a reactive group so a later step can be carried out selectively elsewhere in the molecule.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:41:03.003442+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "f9ea19e2-4bc8-4e17-a35c-e38b92385ccf",
   "quiz_id": "444699b3-858e-4243-a865-0facb42333f8",
   "question_text": "Evaluate \\((2^3)^2 \\div 2^4\\).",
@@ -118224,6 +120564,24 @@
   "statement_id": null
  },
  {
+  "id": "fa95303a-5243-42e9-baa3-43b10ee3fb04",
+  "quiz_id": "aaa57dbc-9e10-4730-9581-166e003ba930",
+  "question_text": "Why are tertiary alcohols resistant to oxidation?",
+  "options": [
+   "They contain no oxygen",
+   "The carbon bearing the OH group has no hydrogen atom to remove",
+   "They are always gases",
+   "They react only with water"
+  ],
+  "correct_option": 1,
+  "explanation": "Oxidation of the alcohol carbon requires a hydrogen on that carbon; a tertiary alcohol has only alkyl groups attached.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:07.476564+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "fa9b0050-976b-4f60-bf60-eda264ea2a92",
   "quiz_id": "cbaaa62a-dca4-44aa-8309-b9e8020f80a2",
   "question_text": "Why does a pyramid of energy always narrow upward?",
@@ -118384,6 +120742,24 @@
   "difficulty": "exam",
   "objective_id": "328590c9-f2ab-4ca7-86cc-09c511e3505b",
   "statement_id": "b8c1670b-811d-49dd-9299-80514158abab"
+ },
+ {
+  "id": "fafea339-045d-40f3-ad28-246a50697586",
+  "quiz_id": "1df0d95b-3a55-405f-aab6-5f16fb90a917",
+  "question_text": "A CH3 group next to a CH2 group gives which splitting pattern?",
+  "options": [
+   "Singlet",
+   "Doublet",
+   "Triplet",
+   "Quartet"
+  ],
+  "correct_option": 2,
+  "explanation": "The n+1 rule applies: two neighbouring CH2 protons split the CH3 peak into 3 peaks, a triplet.",
+  "sort_order": 4,
+  "created_at": "2026-11-11 15:41:06.028098+00",
+  "difficulty": "hard",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "fb07c6cb-bdbe-4fc9-8840-534e55da2232",
@@ -118962,6 +121338,24 @@
   "statement_id": "fb094c36-226a-4d4e-b09e-7e88fe24f060"
  },
  {
+  "id": "fc6c0efb-496c-4349-ab15-18c38bb809d0",
+  "quiz_id": "9cbdc5bd-63ed-4faf-a8e2-deb3d65e07f7",
+  "question_text": "What type of product forms when HCN adds to an aldehyde or ketone?",
+  "options": [
+   "A hydroxynitrile",
+   "An ester",
+   "An amine",
+   "A carboxylic acid"
+  ],
+  "correct_option": 0,
+  "explanation": "Cyanide attacks the carbonyl carbon in nucleophilic addition, giving a hydroxynitrile and often a new chiral centre.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:44.105068+00",
+  "difficulty": "medium",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "fc723812-6495-47f9-a688-8af62e127f3e",
   "quiz_id": "460df1a8-bb6c-4344-b607-c2d150a0b104",
   "question_text": "A pictogram uses one car symbol to represent 4 cars. A row shows 7 and a half symbols. How many cars is that?",
@@ -118994,6 +121388,24 @@
   "sort_order": 2,
   "created_at": "2026-11-05 09:46:42.219573+00",
   "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
+  "id": "fc9a054f-9f96-42c8-a2f7-0ae43f3fa4b5",
+  "quiz_id": "af8da817-2226-4a5a-a28d-08bd536a618b",
+  "question_text": "A racemic mixture is...",
+  "options": [
+   "A 50:50 mixture of enantiomers with no net optical activity",
+   "A mixture of two structural isomers",
+   "Pure single enantiomer",
+   "A mixture that rotates light strongly"
+  ],
+  "correct_option": 0,
+  "explanation": "The equal amounts of the two enantiomers rotate plane-polarised light equally in opposite directions, cancelling the rotation.",
+  "sort_order": 3,
+  "created_at": "2026-11-11 15:40:41.212433+00",
+  "difficulty": "medium",
   "objective_id": null,
   "statement_id": null
  },
@@ -119502,6 +121914,24 @@
   "statement_id": "e75303b0-9601-4109-a5aa-f4adcb3afe37"
  },
  {
+  "id": "fdb2f46a-e04b-4a86-a957-58bd2bdf3d7d",
+  "quiz_id": "848abbca-3d2b-4f3f-9836-0e2f2a4565c3",
+  "question_text": "Which reagent gives a silver mirror with an aldehyde?",
+  "options": [
+   "Fehling's solution",
+   "Tollens' reagent",
+   "Bromine water",
+   "Limewater"
+  ],
+  "correct_option": 1,
+  "explanation": "Tollens' reagent is reduced by an aldehyde to silver metal, which forms a silver mirror on the test tube.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:40:09.442093+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
+ },
+ {
   "id": "fdb483c7-34cb-4dd9-85fa-c962bf0cb1ae",
   "quiz_id": "24b0fe23-cb55-4531-9f3a-2ae27362f3e0",
   "question_text": "A regular hexagon has side length 4 cm. Find the sum of its interior angles.",
@@ -119932,6 +122362,24 @@
   "difficulty": "exam",
   "objective_id": null,
   "statement_id": "418dfdc8-5128-49cb-b768-a8663c61a264"
+ },
+ {
+  "id": "fe99a337-4116-4e0d-8818-7b7c7b3a81ba",
+  "quiz_id": "2a3088de-e318-42bf-a13d-d7f5b51d0ecc",
+  "question_text": "How is the Rf value in thin-layer chromatography calculated?",
+  "options": [
+   "Distance travelled by the spot / distance travelled by the solvent front",
+   "Distance travelled by the solvent front / distance travelled by the spot",
+   "Mass of the spot / mass of the solvent",
+   "Retention time / column length"
+  ],
+  "correct_option": 0,
+  "explanation": "Rf is the distance from the origin to the centre of the spot divided by the distance from the origin to the solvent front.",
+  "sort_order": 1,
+  "created_at": "2026-11-11 15:41:07.49625+00",
+  "difficulty": "easy",
+  "objective_id": null,
+  "statement_id": null
  },
  {
   "id": "fe9addc9-1d83-42aa-864e-e669d0af5caa",

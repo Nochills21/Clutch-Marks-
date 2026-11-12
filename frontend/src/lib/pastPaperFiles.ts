@@ -278,6 +278,8 @@ const BOARD_PAPER_PAGES: Record<string, string> = {
   "chemistry/A2/edexcel": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=International-Advanced-Level&Qualification-Subject=Chemistry%20(2018)",
   // OxfordAQA — the qualification page itself.
   "english-as-a-second-language-oxford/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/",
+  "chemistry-ial/AS/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chemistry-9620/",
+  "chemistry-ial/A2/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chemistry-9620/",
   // The five International GCSE qualifications. Each URL was opened and
   // answered 200 before it was written here — a paper desk that links a board
   // 404 is worse than one that links nothing.

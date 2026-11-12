@@ -227,6 +227,13 @@ export default function Index() {
               </Button>
             </div>
 
+            <Link
+              to="/downloads"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Get the Android &amp; Windows apps <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+
             <p className="mt-5 text-[13px] text-muted-foreground">
               No card required &middot; Past papers are free — browse every level
             </p>

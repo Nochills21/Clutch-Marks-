@@ -105,6 +105,9 @@ dist-ssr
 # Live verifier for the teacher account type: role + one-subject grant and the
 # RLS that keeps the grant read-only from a browser session.
 !.freebuff/probe-teacher-live.cjs
+# The file-backed study-material gate: free, paid and teacher accounts against
+# serve-material and the study-materials Storage policy, with cleanup.
+!.freebuff/probe-material-gate-live.cjs
 # The security regression guard: 24 assertions read from the live catalog (grants,
 # definer gates, storage policies, the parent-link RPC). AGENTS.md names it as the
 # check to re-run after any migration, and it is what stops anon's write grants
@@ -201,3 +204,9 @@ desktop/release/
 desktop/.verify.json
 desktop/.offline-*.json
 desktop/.probe.json
+
+# Code-signing material must never enter git; CI receives it as a secret.
+*.pfx
+*.p12
+*.cer
+desktop/secrets/

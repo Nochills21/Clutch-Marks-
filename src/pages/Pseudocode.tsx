@@ -21,7 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link, useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { AlertTriangle, CheckCircle2, Copy, FileText, Keyboard, Link2, Play, Plus, RotateCcw, Terminal, Trash2, Variable, FlaskConical, MessageSquareWarning, TriangleAlert, Wand2, Wrench } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Copy, FileText, Keyboard, Link2, ListChecks, Play, Plus, RotateCcw, Terminal, Trash2, Variable, FlaskConical, MessageSquareWarning, TriangleAlert, Wand2, Wrench, XCircle } from "lucide-react";
 import {
   LEVELS,
   LEVEL_INFO,
@@ -34,6 +34,7 @@ import {
   type Sample,
 } from "@/lib/pseudocode";
 import { decodeProgram, encodeProgram } from "@/lib/pseudocode/share";
+import { runBattery, type BatteryCase, type BatteryResult } from "@/lib/pseudocode/battery";
 import { useToast } from "@/hooks/useToast";
 
 /** One line of the syntax reference, tagged with the level that introduces it. */
@@ -89,6 +90,11 @@ export default function Pseudocode() {
   const [inputsText, setInputsText] = useState<string>((samples[0]?.inputs ?? []).join("\n"));
   const [files, setFiles] = useState<Record<string, string[]>>(samples[0]?.files ?? {});
   const [result, setResult] = useState<RunResult | null>(null);
+  const [batteryCases, setBatteryCases] = useState<BatteryCase[]>([
+    { id: "case-1", name: "Case 1", inputs: "", expected: "" },
+  ]);
+  const [battery, setBattery] = useState<BatteryResult | null>(null);
+  const nextBatteryId = useRef(2);
   // The fix is opt-in: after a failed run the student reads the error first,
   // and asks for the remedy when they want it rather than being handed both
   // at once. Reset on every run so a stale fix cannot outlive its error.
@@ -192,6 +198,34 @@ export default function Pseudocode() {
       }),
     );
   }, [inputsText, source, level, files]);
+
+  // A result belongs to the source that produced it. Clearing it on an edit
+  // stops an old pass from looking like a verdict on the new program.
+  useEffect(() => {
+    setBattery(null);
+  }, [source, level]);
+
+  const updateBatteryCase = (id: string, patch: Partial<BatteryCase>) => {
+    setBatteryCases((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+    setBattery(null);
+  };
+
+  const addBatteryCase = () => {
+    const id = `case-${nextBatteryId.current}`;
+    nextBatteryId.current += 1;
+    setBatteryCases((current) => [...current, { id, name: `Case ${current.length + 1}`, inputs: "", expected: "" }]);
+    setBattery(null);
+  };
+
+  const removeBatteryCase = (id: string) => {
+    if (batteryCases.length <= 1) return;
+    setBatteryCases((current) => current.filter((item) => item.id !== id));
+    setBattery(null);
+  };
+
+  const runCases = () => {
+    setBattery(runBattery(source, level, batteryCases, files));
+  };
 
   // Ctrl/⌘ + Enter runs from anywhere on the page, which is the muscle memory a
   // student brings from any other editor.
@@ -307,6 +341,9 @@ export default function Pseudocode() {
               title="Run the program"
             >
               <Play className="h-3.5 w-3.5" /> Run
+            </TabsTrigger>
+            <TabsTrigger value="tests" className="gap-1.5">
+              <ListChecks className="h-3.5 w-3.5" /> Test cases
             </TabsTrigger>
             <TabsTrigger value="reference" className="gap-1.5">
               <FileText className="h-3.5 w-3.5" /> Reference
@@ -561,6 +598,7 @@ export default function Pseudocode() {
 
                       <div
                         aria-live="polite"
+                        aria-label="Program output"
                         className="max-h-64 overflow-auto rounded-lg bg-secondary/40 p-3 font-mono text-[13px] leading-6"
                       >
                         {result.output.length === 0 ? (
@@ -730,6 +768,153 @@ export default function Pseudocode() {
             memory for the session, and a run stops after 200,000 steps so a loop whose condition never
             changes reports itself instead of hanging.
           </p>
+        </TabsContent>
+
+        <TabsContent value="tests" className="space-y-4">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base">Test cases</CardTitle>
+              <CardDescription>
+                Add the inputs and the output you expect. The battery runs every case and names the
+                one that fails, with the expected and actual lines side by side. Expected output is
+                compared line by line; trailing spaces and trailing blank lines are ignored.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {batteryCases.map((testCase, index) => (
+                <div key={testCase.id} className="space-y-3 rounded-lg border border-border/60 p-3">
+                  <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+                    <div className="space-y-1">
+                      <label htmlFor={`battery-name-${testCase.id}`} className="text-xs font-medium text-muted-foreground">
+                        Case name
+                      </label>
+                      <Input
+                        id={`battery-name-${testCase.id}`}
+                        value={testCase.name}
+                        onChange={(event) => updateBatteryCase(testCase.id, { name: event.target.value })}
+                        placeholder={`Case ${index + 1}`}
+                        className="h-8"
+                      />
+                    </div>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      className="h-8 gap-1.5"
+                      aria-label={`Remove case ${index + 1}`}
+                      onClick={() => removeBatteryCase(testCase.id)}
+                      disabled={batteryCases.length <= 1}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" /> Remove
+                    </Button>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-1">
+                      <label htmlFor={`battery-inputs-${testCase.id}`} className="text-xs font-medium text-muted-foreground">
+                        Inputs
+                      </label>
+                      <Textarea
+                        id={`battery-inputs-${testCase.id}`}
+                        value={testCase.inputs}
+                        onChange={(event) => updateBatteryCase(testCase.id, { inputs: event.target.value })}
+                        spellCheck={false}
+                        className="min-h-[5rem] font-mono text-xs"
+                        placeholder="One value per line"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor={`battery-expected-${testCase.id}`} className="text-xs font-medium text-muted-foreground">
+                        Expected output
+                      </label>
+                      <Textarea
+                        id={`battery-expected-${testCase.id}`}
+                        value={testCase.expected}
+                        onChange={(event) => updateBatteryCase(testCase.id, { expected: event.target.value })}
+                        spellCheck={false}
+                        className="min-h-[5rem] font-mono text-xs"
+                        placeholder="One output line per line"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={addBatteryCase}>
+                  <Plus className="h-3.5 w-3.5" /> Add case
+                </Button>
+                <Button type="button" size="sm" className="gap-1.5" onClick={runCases}>
+                  <Play className="h-3.5 w-3.5" /> Run all cases
+                </Button>
+              </div>
+
+              {battery && (
+                <div className="space-y-3" aria-live="polite" aria-label="Test case results">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-medium">
+                      {battery.passed} of {battery.results.length} test case{battery.results.length === 1 ? "" : "s"} pass
+                    </p>
+                    <Badge variant={battery.ok ? "secondary" : "destructive"}>
+                      {battery.ok ? "All pass" : `${battery.failed} fail`}
+                    </Badge>
+                  </div>
+                  {battery.message && <p className="text-sm text-muted-foreground">{battery.message}</p>}
+                  <div className="space-y-2">
+                    {battery.results.map((caseResult) => (
+                      <div
+                        key={caseResult.id}
+                        className={cn(
+                          "rounded-lg border p-3",
+                          caseResult.ok
+                            ? "border-emerald-500/40 bg-emerald-500/5"
+                            : "border-destructive/40 bg-destructive/5",
+                        )}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="flex items-center gap-1.5 text-sm font-medium">
+                            {caseResult.ok ? (
+                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                            ) : (
+                              <XCircle className="h-4 w-4 text-destructive" />
+                            )}
+                            {caseResult.name}
+                          </p>
+                          <Badge variant={caseResult.ok ? "secondary" : "destructive"}>
+                            {caseResult.ok ? "PASS" : "FAIL"}
+                          </Badge>
+                        </div>
+                        {caseResult.error && (
+                          <p role="alert" className="mt-2 text-sm text-destructive">
+                            Error{caseResult.error.line ? ` on line ${caseResult.error.line}` : ""}:{" "}
+                            {caseResult.error.message}
+                            {caseResult.error.hint ? ` ${caseResult.error.hint}` : ""}
+                          </p>
+                        )}
+                        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                          <div>
+                            <p className="text-[12px] md:text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70">
+                              Expected
+                            </p>
+                            <pre className="mt-1 max-h-32 overflow-auto rounded bg-background/60 p-2 font-mono text-xs whitespace-pre-wrap break-words">
+                              {caseResult.expected.length === 0 ? "(no output)" : caseResult.expected.join("\n")}
+                            </pre>
+                          </div>
+                          <div>
+                            <p className="text-[12px] md:text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70">
+                              Actual
+                            </p>
+                            <pre className="mt-1 max-h-32 overflow-auto rounded bg-background/60 p-2 font-mono text-xs whitespace-pre-wrap break-words">
+                              {caseResult.actual.length === 0 ? "(no output)" : caseResult.actual.join("\n")}
+                            </pre>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="reference" className="space-y-4">
