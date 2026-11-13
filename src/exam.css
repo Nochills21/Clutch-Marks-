@@ -475,7 +475,7 @@
   color: hsl(var(--signal));
 }
 
-[data-ui="exam"] .exam-subject-card .font-medium {
+[data-ui="exam"] .exam-subject-card .exam-subject-title {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 500;
@@ -503,9 +503,101 @@
   padding-top: 0;
 }
 
-[data-ui="exam"] .exam-subject-card .mt-auto button {
+/* The card's one action. It reads as an index tab, not a second heading: a
+   mono verb, the level in the display face, and one arrow that moves. The
+   earlier generic `.font-medium` rule caught this button too and pushed it to
+   1.45rem, which is why the action outweighed the subject it belonged to. */
+[data-ui="exam"] .exam-subject-card .exam-subject-action {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.8rem 0.55rem 0.9rem;
+  border: 1px solid hsl(var(--ink) / 0.28);
   border-radius: 1px;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: none;
   white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+[data-ui="exam"] .exam-subject-action-copy {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+[data-ui="exam"] .exam-subject-action-verb {
+  color: hsl(var(--muted-foreground));
+  transition: color 160ms ease;
+}
+
+[data-ui="exam"] .exam-subject-action-level {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  text-transform: none;
+}
+
+[data-ui="exam"] .exam-subject-action-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  color: hsl(var(--muted-foreground));
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+[data-ui="exam"] .exam-subject-action--open:hover {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+[data-ui="exam"] .exam-subject-action--open:hover .exam-subject-action-verb,
+[data-ui="exam"] .exam-subject-action--open:hover .exam-subject-action-icon {
+  color: hsl(var(--background) / 0.65);
+}
+
+[data-ui="exam"] .exam-subject-action--open:hover .exam-subject-action-icon {
+  transform: translateX(3px);
+}
+
+[data-ui="exam"] .exam-subject-action--add {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+[data-ui="exam"] .exam-subject-action--add .exam-subject-action-verb,
+[data-ui="exam"] .exam-subject-action--add .exam-subject-action-icon {
+  color: hsl(var(--primary-foreground) / 0.72);
+}
+
+[data-ui="exam"] .exam-subject-action--add:hover {
+  border-color: hsl(var(--primary) / 0.88);
+  background: hsl(var(--primary) / 0.88);
+  color: hsl(var(--primary-foreground));
+}
+
+[data-ui="exam"] .exam-subject-action[aria-busy="true"] {
+  justify-content: center;
+}
+
+[data-ui="exam"] .exam-subject-action:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
 }
 
 [data-ui="exam"] .exam-hub-index {

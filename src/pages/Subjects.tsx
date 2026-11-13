@@ -23,7 +23,7 @@ import { useAuth } from "@/lib/auth";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { useSubjectLevelOptions } from "@/hooks/useSubjectLevelOptions";
 import { useToast } from "@/hooks/useToast";
-import { ChevronRight, Info, Loader2, Plus } from "lucide-react";
+import { ArrowRight, ChevronRight, Info, Loader2, Plus } from "lucide-react";
 import { useUI } from "@/components/UIProvider";
 import { cn } from "@/lib/utils";
 
@@ -152,7 +152,9 @@ export default function Subjects() {
                       <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 font-medium leading-snug">{card.label}</p>
+                      <p className="exam-subject-title line-clamp-2 font-medium leading-snug">
+                        {card.label}
+                      </p>
                       <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                         <p className="text-xs text-muted-foreground">
                           {levelCount} level{levelCount === 1 ? "" : "s"}
@@ -223,18 +225,34 @@ export default function Subjects() {
                     <Button
                       size="sm"
                       variant={opensDirectly ? "outline" : "default"}
-                      className="w-full gap-1.5"
+                      className={cn(
+                        "exam-subject-action w-full",
+                        opensDirectly ? "exam-subject-action--open" : "exam-subject-action--add",
+                      )}
                       disabled={adding !== null}
+                      aria-busy={adding === selected.id}
+                      aria-label={`${opensDirectly ? "Open" : "Add"} ${selected.levelLabel} for ${card.label}`}
                       onClick={() => void open(selected)}
                     >
                       {adding === selected.id ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : opensDirectly ? (
-                        <ChevronRight className="h-3.5 w-3.5" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
-                        <Plus className="h-3.5 w-3.5" />
+                        <>
+                          <span className="exam-subject-action-copy">
+                            <span className="exam-subject-action-verb">
+                              {opensDirectly ? "Open" : "Add"}
+                            </span>
+                            <span className="exam-subject-action-level">
+                              {selected.levelLabel}
+                            </span>
+                          </span>
+                          {opensDirectly ? (
+                            <ArrowRight className="exam-subject-action-icon" aria-hidden="true" />
+                          ) : (
+                            <Plus className="exam-subject-action-icon" aria-hidden="true" />
+                          )}
+                        </>
                       )}
-                      {opensDirectly ? `Open ${selected.levelLabel}` : `Add ${selected.levelLabel}`}
                     </Button>
                   </div>
                 </CardContent>
