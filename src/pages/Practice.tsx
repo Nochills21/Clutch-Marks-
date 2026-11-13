@@ -25,6 +25,7 @@ import { loadFailureMessage } from "@/lib/net";
 import { SubjectPicker } from "@/components/SubjectPicker";
 import { SubjectGate } from "@/components/SubjectGate";
 import { FeedbackNudge } from "@/components/FeedbackNudge";
+import { PreviewLimit, usePlanAccess } from "@/components/PreviewLimit";
 import { QuestionList, SavedProgressPanel, type Attempt, type TopicSummary } from "@/components/practice/QuestionBankParts";
 import { cn } from "@/lib/utils";
 import {
@@ -82,6 +83,7 @@ interface LevelOption { id: string; label: string }
 export default function Practice() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { loading: planLoading, isPreview, hasPaid } = usePlanAccess();
   const { pickedIds, loaded: prefsLoaded, isAdmin, needsSubjectPick, filtering } = useMySubjects();
   const [params, setParams] = useSearchParams();
   const requestedMode = params.get("mode") ?? "incorrect";
@@ -452,6 +454,14 @@ export default function Practice() {
     return bankSummary.filter((s) => pickedSlByTopic.has(s.topic_id));
   }, [bankSummary, pickedIds, prefsLoaded, isAdmin, pickedSlByTopic]);
 
+  // Practice is paid content, like notes and flashcards. The question count is
+  // the scoped bank total; use the loaded lists as a fallback so the upgrade
+  // card still has real copy while the summary request is in flight.
+  const planHidesAll = !planLoading && isPreview && !hasPaid;
+  const unlockableQuestions = visibleBankSummary.reduce((n, s) => n + s.total_questions, 0)
+    || questions.length
+    || bankQuestions.length;
+
   // Keep the topic picker showing something real. It defaults to the first
   // topic in the whole bank, which for a student is usually NOT one of their
   // picked subject-levels — a Radix Select with a value that has no matching
@@ -467,6 +477,13 @@ export default function Practice() {
   // Subject & level gate: students must pick at least one subject (and its
   // level) before any practice content renders — nothing is shown while prefs
   // are loading or when nothing is picked. Early returns sit after every hook.
+  if (planLoading) {
+    return (
+      <div className="flex justify-center py-24">
+        <Skeleton className="h-8 w-8 rounded-full" />
+      </div>
+    );
+  }
   if (!isAdmin && !prefsLoaded) {
     return (
       <div className="flex justify-center py-24">
@@ -479,6 +496,26 @@ export default function Practice() {
       <div className="space-y-6">
         <SEOHead path="/practice" />
         <SubjectGate />
+      </div>
+    );
+  }
+
+  // Free accounts get the upgrade card instead of the bank. Every route into
+  // Practice (subject question cards, topic links, review links) lands here, so
+  // a paid-only Practise action can no longer open onto working content.
+  if (planHidesAll) {
+    return (
+      <div className="space-y-6">
+        <SEOHead path="/practice" />
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+            <Target className="h-6 w-6 text-primary" /> Practice
+          </h1>
+          <p className="text-muted-foreground">Every question in one place: browse by topic, revisit the ones you're less sure of, and fix mistakes.</p>
+        </div>
+        {unlockableQuestions > 0
+          ? <PreviewLimit hiddenCount={unlockableQuestions} what="questions" />
+          : <Skeleton className="h-64 rounded-2xl" />}
       </div>
     );
   }
