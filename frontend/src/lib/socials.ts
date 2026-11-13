@@ -34,8 +34,7 @@ export const SOCIALS: readonly SocialLink[] = [
   {
     id: "tiktok",
     label: "Clutch Marks on TikTok",
-    // Waiting on the handle. Set it and the footer picks it up on the next build.
-    href: null,
+    href: "https://www.tiktok.com/@clutchmarks",
   },
 ];
 

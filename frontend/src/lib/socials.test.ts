@@ -5,14 +5,12 @@ describe("social channels", () => {
   // The footer renders whatever is live, so this is the gate that stops a
   // placeholder handle shipping as a broken link.
   it("publishes only the channels that exist", () => {
-    expect(liveSocials().map((social) => social.id)).toEqual(["instagram", "whatsapp"]);
+    expect(liveSocials().map((social) => social.id)).toEqual(["instagram", "whatsapp", "tiktok"]);
   });
 
-  it("keeps TikTok listed but unpublished until its handle arrives", () => {
+  it("publishes TikTok at its canonical profile", () => {
     const tiktok = SOCIALS.find((social) => social.id === "tiktok");
-    expect(tiktok).toBeDefined();
-    expect(tiktok?.href).toBeNull();
-    expect(liveSocials().map((social) => social.id)).not.toContain("tiktok");
+    expect(tiktok?.href).toBe("https://www.tiktok.com/@clutchmarks");
   });
 
   it("links over https and drops share-tracking parameters", () => {
