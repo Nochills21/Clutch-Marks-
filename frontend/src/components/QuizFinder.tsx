@@ -419,6 +419,9 @@ function DiagnosticQuiz({
                   ? "Every mark missed is in your review queue now, so this is the best place to start."
                   : "Your missed questions are in your practice history — the review queue will bring them back."}
             </p>
+            <p className="text-sm font-medium text-foreground">
+              With Clutch Marks, you&apos;ll improve.
+            </p>
             <div className="flex flex-wrap gap-2">
               <Button onClick={restart} variant="outline" className="gap-2">
                 <RotateCcw className="h-4 w-4" /> Again
