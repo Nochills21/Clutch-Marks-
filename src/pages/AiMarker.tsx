@@ -22,8 +22,8 @@ export default function AiMarker() {
           <Wand2 className="h-7 w-7 text-primary" /> AI Marker
         </h1>
         <p className="mt-1 text-muted-foreground">
-          Solve a past paper on paper, upload your pages, and get every question marked against
-          the mark scheme — with method marks, follow-through and a downloadable marked script.
+          Solve a past paper on paper, upload your pages, and get every question marked
+          question by question, with method marks, follow-through and a downloadable marked script.
         </p>
       </div>
 

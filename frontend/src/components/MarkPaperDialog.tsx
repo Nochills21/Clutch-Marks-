@@ -45,7 +45,8 @@ export function MarkPaperDialog({ paper, open, onOpenChange, onMarked }: MarkPap
           <DialogDescription>
             {paper ? (
               <>
-                {paper.title} — your script is marked against this paper&apos;s own mark scheme.
+                {paper.title} — your script is marked question by question, using this
+                paper&apos;s own mark scheme when one is on file.
               </>
             ) : (
               "Submit your solved script for AI marking."
