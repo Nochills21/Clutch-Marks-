@@ -131,13 +131,13 @@ function UpgradeCard({ lapsed = false }: { lapsed?: boolean }) {
           {lapsed ? "Your plan has ended — AI marking is paused" : "AI marking is part of the full plan"}
         </h2>
         <p className="mt-2 max-w-md text-sm text-muted-foreground">
-          Solve any past paper on paper, upload it, and our examiner marks it against the
-          mark scheme before you would have finished checking it yourself.
+          Solve any past paper on paper, upload it, and our examiner marks each answer
+          question by question before you would have finished checking it yourself.
         </p>
         <ul className="mt-6 max-w-md space-y-2 text-left text-sm text-muted-foreground">
           <li className="flex gap-2">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            Every question marked against the mark scheme, with method marks and follow-through.
+            Every question marked question by question, with method marks and follow-through, and a note on which source was used.
           </li>
           <li className="flex gap-2">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -640,7 +640,9 @@ export function SolvedPaperMarker({
                     )}
                     {paper.correct_answer && (
                       <p className="text-xs text-muted-foreground">
-                        <span className="font-semibold text-foreground/70">Mark scheme: </span>
+                        <span className="font-semibold text-foreground/70">
+                          {result.grounding?.status === "grounded" ? "Mark scheme: " : "Examiner's answer: "}
+                        </span>
                         <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(inlineMarkdownToHtml(paper.correct_answer)) }} />
                       </p>
                     )}
@@ -681,11 +683,21 @@ export function SolvedPaperMarker({
           <Wand2 className="h-5 w-5 text-primary" /> {title}
         </CardTitle>
         <CardDescription>
-          Photograph or scan your handwritten answers (or attach the paper as a PDF), and the
-          examiner marks every question against the mark scheme.
+          Photograph or scan your handwritten answers (or attach the paper as a PDF). The
+          examiner marks every question and tells you which source it used.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        {!paperRef && (
+          <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+            This upload is not tied to a paper, so marks come from the syllabus and are
+            indicative. To mark against a paper&apos;s own scheme, open{" "}
+            <Link to="/past-papers" className="underline hover:text-foreground">
+              Past Papers
+            </Link>{" "}
+            and choose Submit for marking on that paper.
+          </p>
+        )}
         {error && (
           <div className="flex items-start gap-2 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -797,7 +809,7 @@ export function SolvedPaperMarker({
         {stage === "marking" && (
           <div className="flex items-start gap-2 rounded-md bg-primary/10 px-3 py-2 text-sm text-primary">
             <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />
-            <span>Your paper has been submitted and is being corrected against the mark scheme — hang tight.</span>
+            <span>Your paper has been submitted. The examiner is reading your answers now — hang tight.</span>
           </div>
         )}
 
@@ -809,7 +821,7 @@ export function SolvedPaperMarker({
           )}
           {stage === "marking" && (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" /> Marking your paper against the mark scheme…
+              <Loader2 className="h-4 w-4 animate-spin" /> Marking your paper…
             </>
           )}
           {stage === "idle" && (
