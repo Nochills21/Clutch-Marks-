@@ -141,10 +141,17 @@ export default function Subjects() {
               <Card
                 key={card.family}
                 className={cn(
-                  "flex h-full w-full min-w-0 flex-col transition-colors",
+                  "flex h-full w-full min-w-0 cursor-pointer flex-col transition-colors",
                   exam && "exam-subject-card",
                   opensDirectly ? "hover:border-primary/50" : "opacity-90 hover:opacity-100",
                 )}
+                onClick={(e) => {
+                  // The card is the pointer target. Its level toggles and the
+                  // action button handle their own clicks; the button stays the
+                  // focusable path for keyboard users.
+                  if (adding || (e.target as HTMLElement).closest("button, a")) return;
+                  void open(selected);
+                }}
               >
                 <CardContent className="flex h-full flex-col gap-3 py-5">
                   <div className="flex min-w-0 items-center gap-3">
