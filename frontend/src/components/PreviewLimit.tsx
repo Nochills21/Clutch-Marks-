@@ -57,17 +57,16 @@ export function PreviewLimit({
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 mb-4">
           <Lock className="h-6 w-6 text-primary" />
         </div>
-        <h3 className="mb-1 font-semibold">
-          Unlock {hiddenCount} {what} with the full plan
-        </h3>
+        <h3 className="mb-1 font-semibold">This is part of the paid plan</h3>
         <p className="text-sm text-muted-foreground max-w-md mb-5">
-          The full plan unlocks every note, lesson, quiz and flashcard set — from{" "}
+          Unlock {hiddenCount} {what} and the rest of the full plan — every
+          subject, level, note, lesson, quiz and deck. From{" "}
           {cheapest?.label ?? "the paid plan"}/month on the{" "}
-          {cheapest?.plan.name.toLowerCase() ?? "annual"} plan. Past papers are
+          {cheapest?.plan.name.toLowerCase() ?? "annual"} plan. Past papers stay
           free.
         </p>
         <Button asChild size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
-          <Link to="/pricing"><Sparkles className="h-4 w-4" /> View plans</Link>
+          <Link to="/pricing"><Sparkles className="h-4 w-4" /> Go to Upgrade</Link>
         </Button>
       </CardContent>
     </Card>
