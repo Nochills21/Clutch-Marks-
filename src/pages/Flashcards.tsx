@@ -415,15 +415,15 @@ export default function Flashcards() {
       <ManuscriptHead
         eyebrow="Spaced repetition"
         title="Flashcards"
-        lede={
-          isPreview && !hasPaid
-            ? "Flashcards are part of the full plan."
-            : "Study with spaced repetition to remember key concepts."
-        }
+        lede="Study with spaced repetition to remember key concepts."
       />
 
       {failure && <QueryError message={failure} onRetry={() => { window.location.reload(); }} />}
 
+      {planHidesAll ? (
+        <PreviewLimit hiddenCount={scopedSets.length} what="flashcard sets" />
+      ) : (
+        <>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <Tabs value={filter === "all" || filter === "due" ? filter : ""} onValueChange={setFilter}>
           <TabsList className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto">
@@ -529,6 +529,8 @@ export default function Flashcards() {
               what="flashcard sets"
             />
           )}
+        </>
+      )}
         </>
       )}
     </div>
