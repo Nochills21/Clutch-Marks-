@@ -30,6 +30,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 // a real 414 KB scheme as 13 characters. unpdf handles both encodings.
 import { extractText, getDocumentProxy } from "https://esm.sh/unpdf@2.1.0";
 import { type MarkPoint, normaliseChecklist, normaliseMarks, questionList } from "./marks.ts";
+import { geminiShouldRetry, isAiCapacityError } from "./errors.ts";
 import { cardsFromMissedPoints } from "./reviewQueue.ts";
 import {
   type BandCriterion,
@@ -186,7 +187,7 @@ async function callCloudflareAI(
       },
       // Low temperature: marking must be deterministic — the same script
       // marked twice should get the same marks. Creativity here is a bug.
-      body: JSON.stringify({ messages, max_tokens: maxTokens, temperature: 0.2 }),
+      body: JSON.stringify({ messages, max_tokens: maxTokens, temperature: 0 }),
     },
   );
   if (!res.ok) {
@@ -258,46 +259,56 @@ async function callGemini(
       role: m.role === "assistant" ? "model" : "user",
       parts: geminiParts(m.content),
     }));
-  const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-      GEMINI_MODEL + ":generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      // Low temperature for the same reason as Workers AI: marks must repeat.
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 32768,
-          responseMimeType: "application/json",
+  // A 503 here is Google's own overload notice, not a fault in the script.
+  // Two short retries usually get through; if they do not, the handler below
+  // reports capacity honestly so the student knows to try again.
+  for (let attempt = 0; ; attempt += 1) {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+        GEMINI_MODEL + ":generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-      }),
-    },
-  );
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    const message = "Gemini API error: " + res.status + " " + detail.slice(0, 300);
-    if (res.status === 429) throw new GeminiQuotaError(message);
-    throw new Error(message);
+        // Low temperature for the same reason as Workers AI: marks must repeat.
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents,
+          generationConfig: {
+            temperature: 0,
+            maxOutputTokens: 32768,
+            responseMimeType: "application/json",
+          },
+        }),
+      },
+    );
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      const message = "Gemini API error: " + res.status + " " + detail.slice(0, 300);
+      if (attempt < 2 && geminiShouldRetry(res.status)) {
+        console.warn("ai-correction: Gemini busy, retrying:", res.status, "attempt", attempt + 1);
+        await new Promise((resolve) => setTimeout(resolve, 300 * 2 ** attempt + Math.random() * 200));
+        continue;
+      }
+      if (res.status === 429) throw new GeminiQuotaError(message);
+      throw new Error(message);
+    }
+    const data = await res.json();
+    const candidate = data?.candidates?.[0];
+    const parts: Array<{ text?: unknown }> = Array.isArray(candidate?.content?.parts)
+      ? candidate.content.parts
+      : [];
+    const text = parts.map((p) => String(p?.text ?? "")).join("");
+    if (!text.trim()) {
+      const reason = candidate?.finishReason ??
+        data?.promptFeedback?.blockReason ?? "no text returned";
+      const thoughts = data?.usageMetadata?.thoughtsTokenCount ?? "?";
+      throw new Error("Gemini returned no marking text (" + reason + ", thoughts=" + thoughts + ")");
+    }
+    return { text, model: GEMINI_MODEL };
   }
-  const data = await res.json();
-  const candidate = data?.candidates?.[0];
-  const parts: Array<{ text?: unknown }> = Array.isArray(candidate?.content?.parts)
-    ? candidate.content.parts
-    : [];
-  const text = parts.map((p) => String(p?.text ?? "")).join("");
-  if (!text.trim()) {
-    const reason = candidate?.finishReason ??
-      data?.promptFeedback?.blockReason ?? "no text returned";
-    const thoughts = data?.usageMetadata?.thoughtsTokenCount ?? "?";
-    throw new Error("Gemini returned no marking text (" + reason + ", thoughts=" + thoughts + ")");
-  }
-  return { text, model: GEMINI_MODEL };
 }
 
 // OpenAI fallback (AI_PROVIDER=openai)
@@ -414,7 +425,8 @@ function extensionOf(pathOrName: string): string {
  */
 async function inflate(bytes: Uint8Array): Promise<string | null> {
   try {
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+    const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream("deflate"));
     const buf = new Uint8Array(await new Response(stream).arrayBuffer());
     return new TextDecoder("latin1").decode(buf);
   } catch {
@@ -609,7 +621,7 @@ async function extractMarkSchemeText(bytes: Uint8Array): Promise<{ text: string;
  * but cannot be read is `unreadable` and the caller refuses to mark.
  */
 async function loadMarkScheme(
-  admin: ReturnType<typeof createClient>,
+  admin: any,
   paperRef: { id?: string; markSchemeUrl?: string | null } | null,
 ): Promise<MarkSchemeResult> {
   if (!paperRef) {
@@ -774,35 +786,7 @@ export async function handler(req: Request): Promise<Response> {
       }, 403);
     }
 
-    // ── rate limit ───────────────────────────────────────────────────────
-    // The plan gate decides who may mark; it says nothing about how often.
-    // This is the one path in the app that spends money on every call, so it
-    // is throttled per account: six markings an hour is above any plausible
-    // revision session and far below what a loop would burn. The check fails
-    // closed (503) rather than open, so a broken limiter cannot become a
-    // free-for-all, and it fails with its own message so a paying student is
-    // never told to upgrade because of it.
-    const { data: limitRows, error: limitError } = await admin.rpc("consume_rate_limit", {
-      _bucket: "ai_marking",
-      _subject: user.id,
-      _limit: 6,
-      _window_seconds: 3600,
-    });
-    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
-    if (limitError) {
-      console.error("ai-correction: rate limit check failed:", limitError.message);
-      return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
-    }
-    if (limit && limit.allowed === false) {
-      const minutes = Math.max(1, Math.ceil((limit.retry_after ?? 60) / 60));
-      return json({
-        error: `You have used your markings for this hour. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
-        code: "rate_limited",
-        retry_after: limit.retry_after ?? 60,
-      }, 429);
-    }
-
-    // ── input ───────────────────────────────────────────────────────────
+        // ── input ───────────────────────────────────────────────────────────
     const body = await req.json().catch(() => ({}));
     const { paper: rawPaper, model } = body;
     const subjectLevelId = body.subjectLevelId ?? null;
@@ -821,7 +805,7 @@ export async function handler(req: Request): Promise<Response> {
     const answerFiles: AnswerFile[] = (Array.isArray(body.answerFiles) ? body.answerFiles : [])
       .slice(0, MAX_ANSWER_FILES)
       .filter((f: unknown): f is Record<string, unknown> => Boolean(f) && typeof f === "object")
-      .map((f) => ({
+      .map((f: Record<string, unknown>) => ({
         bucket: String(f.bucket ?? ""),
         path: String(f.path ?? ""),
         name: typeof f.name === "string" ? f.name : null,
@@ -1078,6 +1062,32 @@ Mark scheme style:
       ? basePrompt + VISION_INSTRUCTIONS
       : basePrompt;
 
+    // ── rate limit ───────────────────────────────────────────────────────
+    // The plan gate decides who may mark; it says nothing about how often.
+    // Charge the slot only after the request is known to be markable and its
+    // uploads have passed validation. Doing this first meant an empty body or
+    // a forbidden file path burned one of the student's six hourly markings
+    // without ever reaching the model.
+    const { data: limitRows, error: limitError } = await admin.rpc("consume_rate_limit", {
+      _bucket: "ai_marking",
+      _subject: user.id,
+      _limit: 6,
+      _window_seconds: 3600,
+    });
+    const limit = Array.isArray(limitRows) ? limitRows[0] : limitRows;
+    if (limitError) {
+      console.error("ai-correction: rate limit check failed:", limitError.message);
+      return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+    }
+    if (limit && limit.allowed === false) {
+      const minutes = Math.max(1, Math.ceil((limit.retry_after ?? 60) / 60));
+      return json({
+        error: `You have used your markings for this hour. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+        code: "rate_limited",
+        retry_after: limit.retry_after ?? 60,
+      }, 429);
+    }
+
     // ── call the model ──────────────────────────────────────────────────
     const requestedModel = typeof model === "string" && model.trim() ? model.trim() : "";
     const textModel = PROVIDER === "gemini"
@@ -1195,8 +1205,21 @@ Mark scheme style:
       // from becoming a 0-mark composition (see englishMarker.ts).
       const band = english ? reconcileBand(raw, marks.total_marks, marks.marks_earned) : null;
       const banded = Boolean(band && !band.absent);
-      const earned = banded ? band!.marks_earned : marks.marks_earned;
+      const checklist = banded ? null : normaliseChecklist(raw, marks.marks_earned);
       const possible = banded ? band!.total_marks : marks.total_marks;
+      // When the checklist accounts for every mark on the question, it is the
+      // evidence record: an unquoted PASS has already been downgraded to MISS,
+      // so using the model's original total would still award the credit the
+      // checklist refused. A checklist that does not span the question stays a
+      // warning, not a quiet rescale.
+      const checklistComplete = Boolean(
+        checklist && !checklist.absent && checklist.marks_available === possible,
+      );
+      const earned = banded
+        ? band!.marks_earned
+        : checklistComplete
+        ? Math.min(possible, checklist!.marks_awarded)
+        : marks.marks_earned;
       const grade = possible > 0 ? Math.round((earned / possible) * 100) : 0;
 
       return {
@@ -1213,9 +1236,7 @@ Mark scheme style:
         // become a UI claim about which marks were awarded. English writing
         // tasks get one entry per band criterion instead, built server-side
         // from the same normaliser that reconciled the marks.
-        mark_points: banded
-          ? band!.points
-          : normaliseChecklist(raw, marks.marks_earned).points,
+        mark_points: banded ? band!.points : (checklist?.points ?? []),
         marking_mode: banded ? "band" : "mark_scheme",
         ...(banded
           ? {
@@ -1319,7 +1340,6 @@ Mark scheme style:
         path: markScheme.path,
         extractor: markScheme.status === "loaded" ? markScheme.extractor : null,
         status: markScheme.status,
-        ...(markScheme.status === "unreadable" && markScheme.reason ? { reason: markScheme.reason } : {}),
         ...(groundingWarning ? { warning: groundingWarning } : {}),
       },
       grounding: {
@@ -1335,9 +1355,10 @@ Mark scheme style:
     // The detail goes to the function log, never to the student: an upstream
     // body like "Cloudflare AI error: 429 …10,000 neurons" is useless to them.
     console.error("ai-correction failed:", message);
-    // A 429 is capacity, not a broken script: Workers AI's free daily neuron
-    // allocation running out, or a Gemini rate limit. Say so; marking can be retried.
-    if (/\b429\b|daily free allocation|neurons/i.test(message)) {
+    // Provider capacity is not a broken script: Workers AI's free daily neuron
+    // allocation, a Gemini rate limit, or Gemini answering 503 under load. Say
+    // so; the student can retry instead of assuming their upload was lost.
+    if (isAiCapacityError(message)) {
       return json({
         error: "The AI marker is at capacity right now. Nothing was lost — please try again in a little while.",
         code: "ai_busy",
@@ -1514,4 +1535,6 @@ async function enqueueMissedPoints(
 
 // Without this the function deploys ACTIVE but is never dispatched: only
 // `handler` is exported, so invocations hang until the platform kills them.
-Deno.serve(handler);
+// The import-only switch lets the Deno acceptance test call `handler` with a
+// mocked network without starting a listener.
+if (Deno.env.get("AI_CORRECTION_IMPORT_ONLY") !== "1") Deno.serve(handler);

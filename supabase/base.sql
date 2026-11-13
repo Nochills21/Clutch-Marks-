@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-12T05:15:40.775Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-13T10:23:00.914Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -2825,6 +2825,20 @@ AS $function$
          m.confidence, m.confidence_rank, m.evidence_count, m.days_with_evidence
     from public.my_objective_mastery() m
    where m.checks > 0
+     and (
+       not exists (
+         select 1
+           from public.student_subject_prefs p
+          where p.user_id = auth.uid()
+       )
+       or exists (
+         select 1
+           from public.student_subject_prefs p
+           join public.topics t on t.subject_level_id = p.subject_level_id
+          where p.user_id = auth.uid()
+            and t.id = m.topic_id
+       )
+     )
    order by (case when m.overdue then 0 else 1 end),
             (case when m.overdue then now() - m.due_at else interval '0' end) desc,
             (case m.state when 'working' then 0 when 'not_started' then 1 else 2 end),

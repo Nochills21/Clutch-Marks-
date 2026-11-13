@@ -30,6 +30,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 // a real 414 KB scheme as 13 characters. unpdf handles both encodings.
 import { extractText, getDocumentProxy } from "https://esm.sh/unpdf@2.1.0";
 import { type MarkPoint, normaliseChecklist, normaliseMarks, questionList } from "./marks.ts";
+import { geminiShouldRetry, isAiCapacityError } from "./errors.ts";
 import { cardsFromMissedPoints } from "./reviewQueue.ts";
 import {
   type BandCriterion,
@@ -258,46 +259,56 @@ async function callGemini(
       role: m.role === "assistant" ? "model" : "user",
       parts: geminiParts(m.content),
     }));
-  const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-      GEMINI_MODEL + ":generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      // Low temperature for the same reason as Workers AI: marks must repeat.
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: {
-          temperature: 0,
-          maxOutputTokens: 32768,
-          responseMimeType: "application/json",
+  // A 503 here is Google's own overload notice, not a fault in the script.
+  // Two short retries usually get through; if they do not, the handler below
+  // reports capacity honestly so the student knows to try again.
+  for (let attempt = 0; ; attempt += 1) {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+        GEMINI_MODEL + ":generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-      }),
-    },
-  );
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    const message = "Gemini API error: " + res.status + " " + detail.slice(0, 300);
-    if (res.status === 429) throw new GeminiQuotaError(message);
-    throw new Error(message);
+        // Low temperature for the same reason as Workers AI: marks must repeat.
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents,
+          generationConfig: {
+            temperature: 0,
+            maxOutputTokens: 32768,
+            responseMimeType: "application/json",
+          },
+        }),
+      },
+    );
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      const message = "Gemini API error: " + res.status + " " + detail.slice(0, 300);
+      if (attempt < 2 && geminiShouldRetry(res.status)) {
+        console.warn("ai-correction: Gemini busy, retrying:", res.status, "attempt", attempt + 1);
+        await new Promise((resolve) => setTimeout(resolve, 300 * 2 ** attempt + Math.random() * 200));
+        continue;
+      }
+      if (res.status === 429) throw new GeminiQuotaError(message);
+      throw new Error(message);
+    }
+    const data = await res.json();
+    const candidate = data?.candidates?.[0];
+    const parts: Array<{ text?: unknown }> = Array.isArray(candidate?.content?.parts)
+      ? candidate.content.parts
+      : [];
+    const text = parts.map((p) => String(p?.text ?? "")).join("");
+    if (!text.trim()) {
+      const reason = candidate?.finishReason ??
+        data?.promptFeedback?.blockReason ?? "no text returned";
+      const thoughts = data?.usageMetadata?.thoughtsTokenCount ?? "?";
+      throw new Error("Gemini returned no marking text (" + reason + ", thoughts=" + thoughts + ")");
+    }
+    return { text, model: GEMINI_MODEL };
   }
-  const data = await res.json();
-  const candidate = data?.candidates?.[0];
-  const parts: Array<{ text?: unknown }> = Array.isArray(candidate?.content?.parts)
-    ? candidate.content.parts
-    : [];
-  const text = parts.map((p) => String(p?.text ?? "")).join("");
-  if (!text.trim()) {
-    const reason = candidate?.finishReason ??
-      data?.promptFeedback?.blockReason ?? "no text returned";
-    const thoughts = data?.usageMetadata?.thoughtsTokenCount ?? "?";
-    throw new Error("Gemini returned no marking text (" + reason + ", thoughts=" + thoughts + ")");
-  }
-  return { text, model: GEMINI_MODEL };
 }
 
 // OpenAI fallback (AI_PROVIDER=openai)
@@ -1344,9 +1355,10 @@ Mark scheme style:
     // The detail goes to the function log, never to the student: an upstream
     // body like "Cloudflare AI error: 429 …10,000 neurons" is useless to them.
     console.error("ai-correction failed:", message);
-    // A 429 is capacity, not a broken script: Workers AI's free daily neuron
-    // allocation running out, or a Gemini rate limit. Say so; marking can be retried.
-    if (/\b429\b|daily free allocation|neurons/i.test(message)) {
+    // Provider capacity is not a broken script: Workers AI's free daily neuron
+    // allocation, a Gemini rate limit, or Gemini answering 503 under load. Say
+    // so; the student can retry instead of assuming their upload was lost.
+    if (isAiCapacityError(message)) {
       return json({
         error: "The AI marker is at capacity right now. Nothing was lost — please try again in a little while.",
         code: "ai_busy",
