@@ -109,7 +109,7 @@ const archivePapersPage = (from: number) =>
     // Board file paths (`paper_url`, `mark_scheme_url`) are not granted to an
     // anonymous caller (`20261103130000`); the archive links the board's own page
     // and never needed them.
-    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, created_at, updated_at, topics(name, subject_levels(level, subjects(name, slug)))")
+    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, topics(name, subject_levels(level, subjects(name, slug)))")
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);
@@ -121,6 +121,11 @@ type ArchivePaper = NonNullable<Awaited<ReturnType<typeof archivePapersPage>>["d
 // Cambridge rows store "Paper 2 (22)" and Edexcel IAL rows "Unit 3 (WBI13/01)", so
 // the prefix is only added when the value carries neither word.
 const paperLabel = (n: string | null) => (!n ? "—" : /^(paper|unit)\b/i.test(n) ? n : `Paper ${n}`);
+
+// Rendering the whole archive at once put 1,600+ cards in the first paint. The
+// data is still complete (filters and search see every row); only the rendered
+// list is capped until the reader asks for more.
+const INITIAL_VISIBLE = 60;
 
 export default function PastPapers() {
   const { user } = useAuth();
@@ -163,6 +168,7 @@ export default function PastPapers() {
   }, [params]);
 
   const [practicePaper, setPracticePaper] = useState<PracticePaper | null>(null);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   // The paper whose row the student tapped “Submit for marking” on — the
   // marking is scoped to that paper's own mark scheme.
   const [markPaper, setMarkPaper] = useState<MarkablePaper | null>(null);
@@ -172,7 +178,10 @@ export default function PastPapers() {
     queryFn: async () => {
       // Throw so React Query surfaces the failure; ignoring `error` here meant
       // a broken request looked exactly like "no topics exist".
-      const { data, error } = await supabase.from("topics").select("*").order("sort_order");
+      const { data, error } = await supabase
+        .from("topics")
+        .select("id, name, slug, subject_level_id")
+        .order("sort_order");
       if (error) throw error;
       return data ?? [];
     },
@@ -434,14 +443,18 @@ export default function PastPapers() {
   // board or session never offers a year that would come up empty.
   const years = [...new Set(matchedPapers.map((p) => p.year))].sort((a, b) => b - a);
   const yearScoped = yearFilter === "all" ? matchedPapers : matchedPapers.filter((p) => p.year === Number(yearFilter));
-  // No preview slice any more: reading papers is free, so every row that
-  // survives the filters is shown. The plan gate now lives only on the AI
-  // marker, which is the part that costs us money to run.
+  // Reading papers is free, so every row that survives the filters counts and
+  // can be reached. The initial DOM is deliberately smaller than the result
+  // set: mounting 1,600 cards before the first paper is readable is the cost we
+  // are avoiding, not a content limit.
   const filteredPapers = yearScoped;
+  const visiblePapers = filteredPapers.slice(0, visibleCount);
+  const remainingPapers = filteredPapers.length - visiblePapers.length;
 
-  const groupedPapers = years
-    .map((y) => ({ year: y, papers: filteredPapers.filter((p) => p.year === y) }))
-    .filter((g) => g.papers.length > 0);
+  // A new search or filter is a new question, so start its answer at the top.
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE);
+  }, [search, yearFilter, subjectFilter, topicFilter, levelFilter, boardFilter, paperFilter, sessionFilter]);
 
   return (
     <div className="space-y-8">
@@ -628,8 +641,7 @@ export default function PastPapers() {
         </Card>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {groupedPapers.flatMap((g) =>
-            g.papers.map((p) => {
+          {visiblePapers.map((p) => {
               // The board's own page for this qualification — the only place a
               // paper is opened from now on.
               const boardPage = officialPaperPage(p);
@@ -733,7 +745,19 @@ export default function PastPapers() {
                 </CardContent>
               </Card>
               );
-            })
+          })}
+          {remainingPapers > 0 && (
+            <div className="flex flex-col items-center gap-2 py-2 sm:col-span-2 lg:col-span-3">
+              <p className="text-xs text-muted-foreground">
+                Showing {visiblePapers.length.toLocaleString()} of {filteredPapers.length.toLocaleString()} papers
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => setVisibleCount((count) => count + INITIAL_VISIBLE)}
+              >
+                Show {Math.min(INITIAL_VISIBLE, remainingPapers)} more papers
+              </Button>
+            </div>
           )}
         </div>
       )}
