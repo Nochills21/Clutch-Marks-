@@ -14,6 +14,7 @@
 import { existsSync, readFileSync, readdirSync } from "fs";
 import { describe, it, expect } from "vitest";
 import { FAQ_ITEMS, ROUTE_META, ROBOTS_INDEX, SITE_URL, getRouteMeta, headFor } from "./seoRoutes";
+import { liveSocials } from "./socials";
 import {
   PUBLISHED_SUBJECTS,
   levelPhrase,
@@ -371,6 +372,17 @@ describe("study pages", () => {
       expect(structured, `${paper.id} resource`).toContain('"LearningResource"');
       expect(structured, `${paper.id} breadcrumb`).toContain('"BreadcrumbList"');
     }
+  });
+
+  it("links the brand's structured data to every live social profile", () => {
+    const home = ROUTE_META.find((meta) => meta.path === "/");
+    const blocks = Array.isArray(home?.jsonLd) ? home.jsonLd : [home?.jsonLd];
+    const org = blocks.find((block) =>
+      String((block as Record<string, unknown> | undefined)?.["@type"] ?? "").includes("Organization"),
+    ) as Record<string, unknown> | undefined;
+
+    expect(org?.sameAs).toEqual(liveSocials().map((social) => social.href));
+    expect(org?.sameAs).toContain("https://www.tiktok.com/@clutchmarks");
   });
 
   it("lists every content page in the shipped sitemap, and nothing else", () => {

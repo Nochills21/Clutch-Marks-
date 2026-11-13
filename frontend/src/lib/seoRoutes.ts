@@ -8,6 +8,7 @@
  */
 
 import { PAID_PLAN_IDS, cheapestPerMonth, planById, perMonthOf, totalOf } from "./plans";
+import { liveSocials } from "./socials";
 import { subjectCoverage, subjectList } from "./subjectCatalogue";
 
 // Read Vite's env defensively: this module is imported by the build-time
@@ -65,6 +66,9 @@ const organization = {
   name: SITE_NAME,
   legalName: SITE_LEGAL_NAME,
   url: `${SITE_URL}/`,
+  // The same live channels the footer renders, so a profile is never listed in
+  // one public surface and missing from the brand's structured data.
+  sameAs: liveSocials().map((social) => social.href),
   // Enumerated from the topic manifest, not typed by hand: the hand-typed
   // version still said "Maths, Physics and Computer Science" after Chemistry,
   // Biology and English shipped pages.
