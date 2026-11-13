@@ -205,11 +205,16 @@ export function normaliseChecklist(
     const point = text(record.point ?? record.label ?? record.criterion ?? record.description);
     const verdict = verdictOf(record);
     if (!point || !verdict) continue;
+    const evidence = text(record.evidence ?? record.quote);
+    // The prompt makes a quotation a condition of PASS: if the model cannot
+    // show the words that earned the mark, the mark is not verifiable. Treat
+    // it as MISS rather than letting an empty PASS award credit.
+    const verifiedVerdict = verdict === "PASS" && !evidence ? "MISS" : verdict;
     points.push({
       point,
       marks: pointWeight(record, point),
-      verdict,
-      evidence: text(record.evidence ?? record.quote),
+      verdict: verifiedVerdict,
+      evidence,
       accept_equivalents: stringList(record.accept_equivalents ?? record.accepted ?? record.oe),
       reject_contradictions: stringList(record.reject_contradictions ?? record.rejected ?? record.contradictions),
       ignore_clauses: stringList(record.ignore_clauses ?? record.ignored ?? record.ignore),
@@ -241,13 +246,24 @@ export function normaliseChecklist(
  * array, but models also wrap it ({"questions": [...]}) or return one question
  * as a bare object. Anything else returns null, so the caller can refuse it.
  */
+function isQuestionEntry(value: unknown): boolean {
+  if (typeof value !== "object" || value === null) return false;
+  const record = value as Record<string, unknown>;
+  return "question" in record || ("marks_earned" in record && "total_marks" in record);
+}
+
 export function questionList(parsed: unknown): unknown[] | null {
   if (Array.isArray(parsed)) return parsed;
   if (typeof parsed !== "object" || parsed === null) return null;
   const record = parsed as Record<string, unknown>;
+
+  // A bare question object may itself contain arrays (mark_points is the
+  // common one). Unwrapping the first array we find treated the checklist as
+  // the question list, so the marker marked the scheme instead of the answer.
+  // Only unwrap an array that actually holds question-shaped entries.
   for (const value of Object.values(record)) {
-    if (Array.isArray(value) && value.length > 0) return value;
+    if (Array.isArray(value) && value.length > 0 && value.some(isQuestionEntry)) return value;
   }
-  if ("marks_earned" in record || "question" in record) return [parsed];
+  if (isQuestionEntry(record)) return [parsed];
   return null;
 }
