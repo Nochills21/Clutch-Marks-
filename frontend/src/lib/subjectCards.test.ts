@@ -20,6 +20,13 @@ const option = (
 const MATHS_OL = option("m-ol", "Mathematics", "mathematics", "OL", "IGCSE");
 const MATHS_AS = option("m-as", "Mathematics", "mathematics", "AS", "AS Level");
 const MATHS_A2 = option("m-a2", "Mathematics", "mathematics", "A2", "A2 Level");
+const MATHS_CAM = option(
+  "m-cam",
+  "Mathematics (Cambridge International A-Level)",
+  "mathematics-cambridge",
+  "AS",
+  "AS Level",
+);
 const MATHS_AQA = option("m-aqa", "Mathematics (OxfordAQA)", "mathematics-oxfordaqa", "IGCSE", "IGCSE");
 const MATHS_IAL_AS = option(
   "m-ial-as",
@@ -29,6 +36,13 @@ const MATHS_IAL_AS = option(
   "AS Level",
 );
 const PHYSICS_OL = option("p-ol", "Physics", "physics", "OL", "IGCSE");
+const CS_EDEXCEL = option(
+  "cs-edx",
+  "Computer Science (Edexcel International A-Level)",
+  "computer-science-edexcel",
+  "AS",
+  "AS Level",
+);
 const ENGLISH_FL = option(
   "eng-fl",
   "English First Language (Cambridge)",
@@ -47,7 +61,7 @@ const ENGLISH_ESL = option(
 describe("subjectFamilies", () => {
   it("puts every Maths qualification on one card, with its levels inside", () => {
     const [maths] = subjectFamilies(
-      [MATHS_OL, MATHS_AS, MATHS_A2, MATHS_AQA, MATHS_IAL_AS],
+      [MATHS_OL, MATHS_AS, MATHS_A2, MATHS_CAM, MATHS_AQA, MATHS_IAL_AS],
       new Set(),
     );
 
@@ -55,16 +69,17 @@ describe("subjectFamilies", () => {
     expect(maths.label).toBe("Maths");
     expect(maths.qualifications.map((q) => q.boardLabel)).toEqual([
       "Cambridge",
+      "Edexcel",
       "OxfordAQA",
       "OxfordAQA IAL",
     ]);
-    expect(maths.qualifications[0].levels.map((l) => l.levelLabel)).toEqual([
+    expect(maths.qualifications[1].levels.map((l) => l.levelLabel)).toEqual([
       "IGCSE",
       "AS Level",
       "A2 Level",
     ]);
-    expect(maths.qualifications[1].levels.map((l) => l.id)).toEqual(["m-aqa"]);
-    expect(maths.qualifications[2].levels.map((l) => l.id)).toEqual(["m-ial-as"]);
+    expect(maths.qualifications[2].levels.map((l) => l.id)).toEqual(["m-aqa"]);
+    expect(maths.qualifications[3].levels.map((l) => l.id)).toEqual(["m-ial-as"]);
   });
 
   it("keeps the same level on different boards as separate choices", () => {
@@ -75,6 +90,16 @@ describe("subjectFamilies", () => {
       .map((level) => level.id);
 
     expect(igcseIds).toEqual(["m-ol", "m-aqa"]);
+  });
+
+  it("keeps the new Edexcel Computer Science row separate from Cambridge", () => {
+    const [cs] = subjectFamilies(
+      [option("cs-cam", "Computer Science", "computer-science", "AS", "AS Level"), CS_EDEXCEL],
+      new Set(),
+    );
+
+    expect(cs.qualifications.map((q) => q.boardLabel)).toEqual(["Cambridge", "Edexcel"]);
+    expect(cs.qualifications[1].levels[0].href).toBe("/study/computer-science-edexcel/as");
   });
 
   it("collapses both English qualifications into one subject", () => {

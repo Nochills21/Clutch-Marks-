@@ -352,6 +352,14 @@
   "updated_at": "2026-11-03 12:36:48.244445+00"
  },
  {
+  "id": "1b573ae8-57e1-45d8-aecb-0e244cddf4cf",
+  "topic_id": "4fbcf844-f1cc-41c3-a81d-e4dba7ad964b",
+  "title": "Marking misses: Energy, Work & Power",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-14 15:15:19.809995+00",
+  "updated_at": "2026-11-14 15:15:19.809995+00"
+ },
+ {
   "id": "1be83c89-e448-48fc-a899-a46b825e27ed",
   "topic_id": "333739b9-8c29-4b03-b1c0-ec9767823dfd",
   "title": "Key terms: Waves",
@@ -654,6 +662,14 @@
   "description": "Rapid-recall cards for Descriptive Writing.",
   "created_at": "2026-10-19 10:17:40.897405+00",
   "updated_at": "2026-10-19 10:17:40.897405+00"
+ },
+ {
+  "id": "3c375433-d652-4955-ab08-b4c9e96b7049",
+  "topic_id": "0d13c88b-1c48-4bbd-9a2f-07a991960694",
+  "title": "Marking misses: Analysing Language Choices",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-14 15:17:33.811175+00",
+  "updated_at": "2026-11-14 15:17:33.811175+00"
  },
  {
   "id": "3cd7c9dc-e3da-4733-b5aa-d29f2d73f79b",
@@ -1176,6 +1192,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "topic_id": "4a4ae03f-b502-41f7-8136-209e2a811174",
+  "title": "Marking misses: Complex Numbers",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-14 13:34:05.785889+00",
+  "updated_at": "2026-11-14 13:34:05.785889+00"
+ },
+ {
   "id": "65f3d9fc-81b6-48f6-9667-a8e740db6d72",
   "topic_id": "b9c00307-b10e-4727-aa8c-d43940fa0448",
   "title": "Prepositions and Collocations — Key Terms & Definitions",
@@ -1358,6 +1382,14 @@
   "description": "Recall cards for Differential Equations, each tagged with the specification statement it covers.",
   "created_at": "2026-11-01 05:45:35.147427+00",
   "updated_at": "2026-11-01 05:45:35.147427+00"
+ },
+ {
+  "id": "733b9bec-5060-4ae2-9fb3-3d7a84291666",
+  "topic_id": "13f60c5e-232b-43a2-b2d1-92c181f204a0",
+  "title": "Marking misses: Cell Structure, Reproduction and Development",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-14 15:16:08.495959+00",
+  "updated_at": "2026-11-14 15:16:08.495959+00"
  },
  {
   "id": "7463d2f4-4f0a-4029-b8a0-5bb48c68384c",
@@ -2544,6 +2576,14 @@
   "updated_at": "2026-09-30 17:20:49.76339+00"
  },
  {
+  "id": "ce3e0a31-f875-4b6f-8c1c-21c047e601fb",
+  "topic_id": "f5ce9e1c-9c8f-46d2-95bd-ac9687b6ea07",
+  "title": "Marking misses: Communication and Networking",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-14 15:09:44.15517+00",
+  "updated_at": "2026-11-14 15:09:44.15517+00"
+ },
+ {
   "id": "cec08a21-858f-4178-ad17-499f706b2400",
   "topic_id": "76009be1-cc64-4122-9b06-77ed8f586688",
   "title": "Electrochemistry — Key Terms & Definitions",
@@ -2886,6 +2926,14 @@
   "description": "Recall cards for Equations and Inequalities, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 10:30:17.87828+00",
   "updated_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
+  "id": "eb6d401e-79ea-46c0-8349-d47756baa5ad",
+  "topic_id": "af004def-0a18-4adb-890c-b0a7fcb9d4af",
+  "title": "Marking misses: Atoms, Elements and Compounds",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-14 15:16:46.213087+00",
+  "updated_at": "2026-11-14 15:16:46.213087+00"
  },
  {
   "id": "ece2fe28-6929-44f4-b937-c85c6f37d5d7",

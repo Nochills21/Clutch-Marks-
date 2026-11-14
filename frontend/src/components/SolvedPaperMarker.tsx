@@ -38,6 +38,7 @@ import {
   type CorrectedPaper,
   type PaperRef,
 } from "@/lib/ai";
+import { markScriptToItems } from "@/lib/markingScript";
 import { SITE } from "@/lib/site";
 import { supportMailto } from "@/lib/support";
 import DOMPurify from "dompurify";
@@ -202,7 +203,18 @@ export function SolvedPaperMarker({
   if (isPreview || planBlocked) return <UpgradeCard lapsed={planBlocked} />;
 
   const busy = stage === "uploading" || stage === "marking";
-  const canMark = !busy && (queued.length > 0 || notes.trim().length > 0);
+  // A paper-scoped marking grounds each answer against the scheme row for the
+  // question it answers. Text the parser cannot turn into a question and an
+  // answer ("3(a) x = 4") gets matched to whatever row the marker picks: measured
+  // on the IAL maths paper, an unrelated quotient-rule question and every mark
+  // lost. So for a paper-scoped marking with nothing uploaded the question is
+  // required, not merely advised, and the hint says why while they type.
+  // A submission with an uploaded script, or text it can read, is untouched.
+  const notesNeedQuestion =
+    Boolean(paperRef) && queued.length === 0 && notes.trim().length > 0 && !markScriptToItems(notes);
+  const canMark =
+    !busy &&
+    (queued.length > 0 || (notes.trim().length > 0 && !notesNeedQuestion));
 
   const overrideKey = (qIndex: number, pIndex: number) => `${qIndex}:${pIndex}`;
   const awardedFor = (qIndex: number) =>
@@ -802,8 +814,15 @@ export function SolvedPaperMarker({
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
             disabled={busy}
+            aria-describedby={notesNeedQuestion ? "ai-marker-notes-help" : undefined}
             placeholder="e.g. I only attempted questions 1–6. Or paste typed answers here instead of uploading."
           />
+          {notesNeedQuestion && (
+            <p id="ai-marker-notes-help" className="text-xs text-amber-700 dark:text-amber-400">
+              Add the question you answered, or the marker cannot tell what your working belongs
+              to. Paste the question with your answer, or upload your script.
+            </p>
+          )}
         </div>
 
         {stage === "marking" && (

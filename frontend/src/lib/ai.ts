@@ -5,6 +5,7 @@
 // approved automatically at signup, so there is no account-approval gate.)
 
 import { supabase } from "@/integrations/supabase/client";
+import { markScriptToItems } from "@/lib/markingScript";
 import type { Json } from "@/integrations/supabase/types";
 import { AI_TIMEOUT_MS, TIMEOUT_HEADER } from "@/lib/net";
 // Type-only: the checklist shape is defined once, in the edge function's pure
@@ -278,29 +279,71 @@ export async function callPaperCorrector(
   /** Uploaded answer scripts (photos or PDFs) already in the private bucket. */
   answerFiles?: AnswerFileRef[],
 ): Promise<AiCorrectionOutput> {
-  const { data, error } = await supabase.functions.invoke("ai-correction", {
-    body: {
-      paper,
-      subjectLevelId,
-      paperRef,
-      answerFiles: answerFiles?.length ? answerFiles : undefined,
-      // No model is pinned here: the worker chooses it (GEMINI_MODEL by default,
-      // or the Workers AI model when AI_PROVIDER=cloudflare).
-      provider,
-    },
-    ...aiRequest,
-  });
-  if (error || !data) {
-    const planMessage = await planRequiredFrom(error);
-    if (planMessage) throw new PlanRequiredError(planMessage);
-    // Prefer the worker's own sentence; fall back to naming the endpoint, since
-    // this is a separate deployment and an undeployed function otherwise
-    // surfaces only as "non-2xx status code".
-    const workerMessage = await workerErrorMessage(error);
-    throw new Error(
-      workerMessage ??
-        `AI marking is unavailable right now (ai-correction): ${error?.message ?? "no data"}`,
-    );
+  // A paper-scoped marking sends the typed script as the question. If it opens
+  // with "Question 3 (a)", the marker looks that number up in the paper and
+  // marks against a different question's marks (0/6 for a correct answer, five
+  // calls out of five). Splitting the script into question/answer items and
+  // dropping the label is the only lever the client has, since the marker's own
+  // prompt lives in a function this project cannot deploy. Uploaded scripts are
+  // left alone: their text is the attachment, not the notes box.
+  const structured =
+    paperRef && typeof paper === "string" && !answerFiles?.length
+      ? markScriptToItems(paper)
+      : null;
+  const invoke = () =>
+    supabase.functions.invoke("ai-correction", {
+      body: {
+        paper: structured ?? paper,
+        subjectLevelId,
+        paperRef,
+        answerFiles: answerFiles?.length ? answerFiles : undefined,
+        // No model is pinned here: the worker chooses it (GEMINI_MODEL by
+        // default, or the Workers AI model when AI_PROVIDER=cloudflare).
+        provider,
+      },
+      ...aiRequest,
+    });
+
+  const unwrap = async (result: { data: unknown; error: unknown }) => {
+    const { data, error } = result;
+    const payload = data as Record<string, unknown> | null;
+    if (error || !payload) {
+      const planMessage = await planRequiredFrom(error);
+      if (planMessage) throw new PlanRequiredError(planMessage);
+      // Prefer the worker's own sentence; fall back to naming the endpoint,
+      // since this is a separate deployment and an undeployed function
+      // otherwise surfaces only as "non-2xx status code".
+      const workerMessage = await workerErrorMessage(error);
+      throw new Error(
+        workerMessage ??
+          `AI marking is unavailable right now (ai-correction): ${(error as Error)?.message ?? "no data"}`,
+      );
+    }
+    return payload;
+  };
+
+  type WorkerData = Awaited<ReturnType<typeof invoke>>["data"];
+  let data = (await unwrap(await invoke())) as WorkerData;
+  // A marking with no total against it is not a verdict, it is a marking that
+  // failed to read a question out of a terse submission (measured: "Question 3
+  // (a): Solve 2x + 3 = 11 -> x = 4" came back 0/0 once in five, 1/1 the rest).
+  // One retry turns it into a real mark rather than a 0% result.
+  if (
+    Number(data.total_possible ?? 0) === 0 &&
+    !answerFiles?.length &&
+    Boolean(paperRef || structured)
+  ) {
+    data = (await unwrap(await invoke())) as WorkerData;
+    // Still nothing to mark: the second attempt is not a verdict either, and
+    // returning it would save a 0/0 script — a paper Progress counts that has
+    // no percentage against it and an XP award for a marking that never
+    // happened. Refuse it instead, so the caller keeps the answers and can
+    // resubmit.
+    if (Number(data.total_possible ?? 0) === 0) {
+      throw new Error(
+        "The marker could not read a markable answer out of that, so nothing was saved. Try again, or paste your working question by question.",
+      );
+    }
   }
   return {
     corrected_papers: data.corrected_papers ?? [],
