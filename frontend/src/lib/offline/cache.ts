@@ -8,7 +8,7 @@
 // through `shouldCacheBody`, and every entry carries the entitlement scope it
 // was stored under so a plan change can drop it.
 
-import { idbAll, idbDelete, idbGet, idbPut, indexedDbAvailable } from "./db";
+import { idbAll, idbClear, idbDelete, idbGet, idbPut, indexedDbAvailable, type StoreName } from "./db";
 
 export type ContentKind = "note" | "lesson" | "deck-map";
 
@@ -128,4 +128,20 @@ export async function pruneCache(maxBytes = MAX_CACHE_BYTES): Promise<number> {
   const doomed = planPrune(entries, maxBytes);
   await Promise.all(doomed.map((key) => idbDelete("content", key)));
   return doomed.length;
+}
+
+/**
+ * Remove every local trace of the signed-out account: cached bodies, deck maps,
+ * queued reviews and local metadata. This runs on sign-out, on a rejected
+ * refresh token, and when another device takes over the live session. Clearing
+ * only `content` would leave a queued review or a deck from the previous reader
+ * on a shared phone.
+ *
+ * Deletion is best-effort like the rest of the offline layer: a private-mode or
+ * blocked IndexedDB must not make sign-out fail.
+ */
+export async function clearOfflineData(): Promise<void> {
+  if (!indexedDbAvailable()) return;
+  const stores: StoreName[] = ["content", "decks", "outbox", "meta"];
+  await Promise.all(stores.map((store) => idbClear(store)));
 }

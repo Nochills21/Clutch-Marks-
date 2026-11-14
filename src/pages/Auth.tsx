@@ -33,7 +33,7 @@ import { createLoginAttemptGate } from "@/lib/loginAttempt";
 // and the database: one definition in @/lib/username, not three copies.
 import { USERNAME_MAX, USERNAME_RE, USERNAME_RULES, normalizeUsername } from "@/lib/username";
 import { buildSignupConsent } from "@/lib/legal";
-import { fetchEnabledProviders, signInWithGoogle, signInWithGoogleCredential, NO_PROVIDERS } from "@/lib/oauthProviders";
+import { fetchEnabledProviders, signInWithGoogleCredential, NO_PROVIDERS } from "@/lib/oauthProviders";
 import { mountGoogleButton } from "@/lib/googleIdentity";
 import { NATIVE_AUTH_ERROR_KEY, isNativeApp, startNativeGoogleSignIn } from "@/lib/nativeAuth";
 import { sanitizeErrorMessage } from "@/lib/net";
@@ -81,10 +81,12 @@ export default function Auth() {
   const [providers, setProviders] = useState(NO_PROVIDERS);
   const [socialLoading, setSocialLoading] = useState(false);
   // Google's own button renders into this slot. When Identity Services cannot load (a
-  // blocked script, or the origin missing from the OAuth client) the styled button below
-  // takes over and uses the redirect flow, which still works.
+  // blocked script, or the origin missing from the OAuth client), the page says so and
+  // points at the email form. It never falls back to the redirect flow: that flow's
+  // callback is the project's supabase.co host, which is not a domain to ask a student to
+  // trust at the moment they hand over a Google account.
   const googleSlotRef = useRef<HTMLDivElement>(null);
-  const [googleFallback, setGoogleFallback] = useState(false);
+  const [googleUnavailable, setGoogleUnavailable] = useState(false);
   // Inside the APK, GIS cannot run (Google refuses OAuth in a WebView), so the
   // button starts the redirect handshake in Chrome instead. The hook that
   // finishes it is installed in main.tsx by installNativeAuthBridge().
@@ -133,13 +135,13 @@ export default function Auth() {
     const element = googleSlotRef.current;
     if (!providers.google || !element) return;
     let cancelled = false;
-    setGoogleFallback(false);
+    setGoogleUnavailable(false);
     void mountGoogleButton(element, {
       credential: (credential, nonce) => {
         void handleGoogleCredential(credential, nonce);
       },
     }).then((mounted) => {
-      if (!cancelled && !mounted) setGoogleFallback(true);
+      if (!cancelled && !mounted) setGoogleUnavailable(true);
     });
     return () => {
       cancelled = true;
@@ -161,17 +163,6 @@ export default function Auth() {
         description: sanitizeErrorMessage(error),
         variant: "destructive",
       });
-    }
-  };
-
-  const handleGoogle = async () => {
-    if (socialLoading) return;
-    setSocialLoading(true);
-    const error = await signInWithGoogle();
-    // On success the browser navigates to Google, so this only runs on failure.
-    if (error) {
-      setSocialLoading(false);
-      toast({ title: "Google sign-in unavailable", description: "Please use your email and password instead." });
     }
   };
 
@@ -492,34 +483,13 @@ export default function Auth() {
                       accounts.google.com, so the account chooser names clutchmarks.study.
                       The redirect flow it replaced named the project's supabase.co
                       callback — a domain the student has no reason to trust at the
-                      moment they are handing over an account. */}
+                      moment they are handing over an account. It is deliberately not
+                      reachable from this page. */}
                   <div ref={googleSlotRef} className="flex w-full justify-center" />
-                  {googleFallback ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="h-11 w-full gap-2.5 bg-secondary/40 text-sm font-medium"
-                      onClick={handleGoogle}
-                      disabled={socialLoading || loading}
-                    >
-                      <GoogleMark />
-                      {socialLoading ? "Opening Google…" : "Continue with Google"}
-                    </Button>
-                  ) : (
-                    // Google's button is a cross-origin iframe we cannot read. If the origin is
-                    // missing from the OAuth client's Authorized JavaScript origins, Google shows
-                    // *its own* error inside that frame and tells us nothing — so the redirect
-                    // flow stays one click away instead of leaving a dead button.
-                    <button
-                      type="button"
-                      onClick={handleGoogle}
-                      disabled={socialLoading || loading}
-                      className="whitespace-nowrap text-[12px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-60"
-                    >
-                      {/* `whitespace-nowrap` + the shorter label: at 320 px the old
-                          string wrapped to two lines inside the fallback control. */}
-                      {socialLoading ? "Opening Google…" : "Google not working? Use basic sign-in"}
-                    </button>
+                  {googleUnavailable && (
+                    <p role="status" className="text-center text-[12px] leading-relaxed text-muted-foreground">
+                      Google sign-in could not load in this browser. Use your email and password below.
+                    </p>
                   )}
                     </>
                   )}
@@ -677,11 +647,11 @@ export default function Auth() {
         </Card>
 
         <div className="mt-6 flex justify-center">
-          <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/60">
+          <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <Sparkles className="h-3 w-3" /> Powered by Clutch Marks
           </div>
         </div>
-        <SiteCopyright className="mt-3 text-center text-[11px] text-muted-foreground/60" />
+        <SiteCopyright className="mt-3 text-center text-[11px] text-muted-foreground" />
       </div>
     </div>
   );

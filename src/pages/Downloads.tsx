@@ -42,7 +42,7 @@ export default function Downloads() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-6">
+    <main className="mx-auto max-w-2xl space-y-6 py-6">
       <SEOHead
         path="/downloads"
       />
@@ -185,6 +185,6 @@ export default function Downloads() {
           </Card>
         </div>
       )}
-    </div>
+    </main>
   );
 }

@@ -930,6 +930,22 @@
   color: hsl(var(--muted-foreground));
 }
 
+[data-ui="exam"] .exam-start-short {
+  display: none;
+}
+
+/* 320 px phones are below the 360 px design floor, but the wordmark and the
+   full "Start free" label together overflowed the top bar by 13 px. */
+@media (max-width: 359px) {
+  [data-ui="exam"] .exam-start-long {
+    display: none;
+  }
+
+  [data-ui="exam"] .exam-start-short {
+    display: inline;
+  }
+}
+
 [data-ui="exam"] .exam-action {
   border-radius: 1px;
   box-shadow: none;
@@ -1546,7 +1562,7 @@
 }
 
 [data-ui="exam"] .exam-close .exam-kicker {
-  color: hsl(var(--signal));
+  color: hsl(var(--foreground));
 }
 
 [data-ui="exam"] .exam-close-action {

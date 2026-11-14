@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found: Clutch Marks</title>
+    <meta
+      name="description"
+      content="This Clutch Marks page does not exist or has moved. Return to the library for past papers, notes and revision material."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fdfcf8" />
+    <style>
+      /* Hallmark · theme: custom · idea: a missing page still belongs to the course · paper: warm white · accent: brass · display: Fraunces · job: send the reader back to the library */
+      :root {
+        --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+        --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --paper: #fdfcf8;
+        --ink: #17171c;
+        --muted: #62626e;
+        --gold: #b8860b;
+        --gold-deep: #8a6508;
+        --line: #e7e2d6;
+        --wash: #f6f2e8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        -webkit-text-size-adjust: 100%;
+        overflow-x: clip;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: min(1120px, calc(100% - 3rem));
+        margin: 0 auto;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 1.85rem;
+        height: 1.85rem;
+        border: 1px solid var(--gold);
+        border-radius: 999px;
+        color: var(--gold-deep);
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .topbar a:last-child {
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-underline-offset: 0.2em;
+      }
+
+      main {
+        flex: 1;
+        width: min(1120px, calc(100% - 3rem));
+        margin: 0 auto;
+        display: grid;
+        align-content: center;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(2rem, 7vw, 6rem);
+        padding: clamp(3.5rem, 10vh, 7rem) 0;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 1.35rem;
+        color: var(--gold-deep);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 1.9rem;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      h1 {
+        max-width: 12ch;
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.7rem, 6vw, 5.2rem);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      .lede {
+        max-width: 31rem;
+        margin: 1.4rem 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.3vw, 1.1rem);
+        line-height: 1.7;
+        text-wrap: pretty;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 2rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.9rem;
+        padding: 0.7rem 1.2rem;
+        border: 1px solid var(--ink);
+        border-radius: 0.35rem;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background-color 140ms ease, color 140ms ease;
+      }
+
+      .button--primary {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .button--primary:hover {
+        background: var(--gold-deep);
+        border-color: var(--gold-deep);
+      }
+
+      .button--quiet {
+        border-color: var(--line);
+        color: var(--ink);
+      }
+
+      .button--quiet:hover {
+        background: var(--wash);
+        border-color: var(--gold);
+      }
+
+      .button:focus-visible,
+      .wordmark:focus-visible,
+      .topbar a:last-child:focus-visible,
+      .route:focus-visible {
+        outline: 2px solid var(--gold-deep);
+        outline-offset: 3px;
+      }
+
+      .routes {
+        align-self: center;
+        border-top: 1px solid var(--line);
+      }
+
+      .routes p {
+        margin: 0;
+        padding: 1rem 0 0.4rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .route {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+      }
+
+      .route span:first-child {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .route span:last-child {
+        color: var(--gold-deep);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .route:hover span:first-child {
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-underline-offset: 0.22em;
+      }
+
+      footer {
+        width: min(1120px, calc(100% - 3rem));
+        margin: 0 auto;
+        padding: 1.2rem 0 1.6rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.6rem 1.5rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      footer a {
+        text-underline-offset: 0.2em;
+      }
+
+      footer span:last-child a + a {
+        margin-left: 0.7rem;
+      }
+
+      .status {
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (max-width: 720px) {
+        main {
+          grid-template-columns: 1fr;
+          align-content: start;
+          gap: 2.5rem;
+          padding: 3rem 0 2.5rem;
+        }
+
+        h1 {
+          max-width: 11ch;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Clutch Marks home">
+        <span class="mark" aria-hidden="true">CM</span>
+        Clutch Marks
+      </a>
+      <a href="/downloads">Get the apps</a>
+    </header>
+
+    <main>
+      <div>
+        <p class="eyebrow">Error 404</p>
+        <h1>This page has left the syllabus.</h1>
+        <p class="lede">
+          The address may be mistyped, or the page may have moved. Everything you need for
+          revision is still in the library.
+        </p>
+        <div class="actions">
+          <a class="button button--primary" href="/subjects">Back to the library</a>
+          <a class="button button--quiet" href="/">Go home</a>
+        </div>
+      </div>
+
+      <nav class="routes" aria-label="Popular destinations">
+        <p>Try one of these</p>
+        <a class="route" href="/subjects">
+          <span>Subjects and past papers</span>
+          <span aria-hidden="true">Open</span>
+        </a>
+        <a class="route" href="/notes">
+          <span>Notes and lessons</span>
+          <span aria-hidden="true">Open</span>
+        </a>
+        <a class="route" href="/downloads">
+          <span>Windows and Android apps</span>
+          <span aria-hidden="true">Open</span>
+        </a>
+        <a class="route" href="mailto:clutchmarks.support@gmail.com?subject=Broken%20link">
+          <span>Report a broken link</span>
+          <span aria-hidden="true">Email</span>
+        </a>
+      </nav>
+    </main>
+
+    <footer>
+      <span class="status">404: Page not found</span>
+      <span>Clutch Marks <a href="/privacy">Privacy</a> <a href="/terms">Terms</a></span>
+    </footer>
+  </body>
+</html>
