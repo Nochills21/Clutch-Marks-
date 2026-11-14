@@ -1477,6 +1477,14 @@
   }
 }
 
+/* Mobile browser chrome changes the visual viewport; 100vh includes the part
+   hidden behind it, which leaves full-height screens with an extra scroll. */
+@supports (height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

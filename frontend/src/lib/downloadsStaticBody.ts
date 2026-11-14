@@ -56,10 +56,11 @@ function appCard(app: DownloadApp): string {
 }
 
 export function downloadsBodyHtml(): string {
-  const html = `<main class="mx-auto max-w-2xl space-y-6 py-6">
+  const html = `<main class="exam-downloads mx-auto max-w-2xl space-y-6 py-6">
   <div>
+    <a href="/" class="exam-inline-link mb-3">← Back to Clutch Marks</a>
     <h1 class="text-3xl font-bold tracking-tight">Downloads</h1>
-    <p class="text-muted-foreground mt-2">Get the Clutch Marks apps for Android and Windows, or take a printable formula sheet into your revision folder. Both use the same account as the site.</p>
+    <p class="exam-downloads-lede text-muted-foreground mt-2">Get the Clutch Marks apps for Android and Windows, or take a printable formula sheet into your revision folder. Both use the same account as the site.</p>
   </div>
 
   <section aria-labelledby="app-downloads-heading" class="space-y-3">
