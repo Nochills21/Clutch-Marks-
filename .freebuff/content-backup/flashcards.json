@@ -144,6 +144,14 @@
   "created_at": "2026-09-29 18:46:40.564659+00"
  },
  {
+  "id": "008ebb2d-5127-4fb3-8c43-4410de11069e",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "3(a)",
+  "back": "( )( ) ( ) ( )24 3 2 4 1 3d3d xyx x+ − + +=+ with numerator expanded or quotient/product rule correctly applied\n\nMarks lost: M1: Attempts the quotient rule and achieves a correct derivative form for the numerator · A1: For a correct (unsimplified) derivative",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 14:32:16.490907+00"
+ },
+ {
   "id": "00a2c2e4-27a5-45a1-bb40-1f7fa3eadff0",
   "set_id": "b5809eed-4089-40e3-84f9-a272d1cb4512",
   "front": "Desalination",
@@ -2614,6 +2622,14 @@
   "back": "P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ for r = 0, 1, ..., n. The ⁿCᵣ counts which r of the n trials were the successes.",
   "sort_order": 1,
   "created_at": "2026-09-29 18:46:41.1524+00"
+ },
+ {
+  "id": "0b21637e-0cb2-47c6-bc21-dc2ca50ba6d1",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 4",
+  "back": "See official mark scheme for Q4 (involves partial fractions and integration).\n\nMark lost: Question not in paper",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 14:08:58.823644+00"
  },
  {
   "id": "0b3c4c8f-f865-477f-9f8d-154a31c91b39",
@@ -12664,6 +12680,14 @@
   "created_at": "2026-11-11 15:39:02.201576+00"
  },
  {
+  "id": "32a9a789-2bef-447b-9fae-ff278e83a3df",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 1: Solve 2x + 3 = 11, showing your working.",
+  "back": "x = 4\n\nMarks lost: M1 — Attempt at root finding / numerical methods per P3 specification · B1 — Proof in part b · M1A1A1 — Iteration part c",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 13:50:53.822829+00"
+ },
+ {
   "id": "32b59246-8f5f-423e-bbf2-b39cea2b5cf6",
   "set_id": "7e8ce5bf-5136-49b9-905f-b86cf1bb23ea",
   "front": "Type 1 diabetes",
@@ -19670,6 +19694,14 @@
   "back": "Deliberate exaggeration for emphasis.",
   "sort_order": 4,
   "created_at": "2026-10-19 10:17:40.897405+00"
+ },
+ {
+  "id": "4f915a95-63f9-41b9-a550-ca5d4f64c706",
+  "set_id": "eb6d401e-79ea-46c0-8349-d47756baa5ad",
+  "front": "State the electronic configuration of a chlorine atom.",
+  "back": "2,8,7\n\nMark lost: B1 for electronic configuration 2,8,7",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 15:16:46.436166+00"
  },
  {
   "id": "4f9177e2-f439-4cdf-8035-1d5535bc767f",
@@ -28208,6 +28240,14 @@
   "created_at": "2026-11-03 14:02:40.433243+00"
  },
  {
+  "id": "72380f00-9ac3-40d3-b85d-be0c8d47322c",
+  "set_id": "ce3e0a31-f875-4b6f-8c1c-21c047e601fb",
+  "front": "State how many bits make one byte.",
+  "back": "8 bits\n\nMark lost: 8 bits",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 15:09:44.481477+00"
+ },
+ {
   "id": "7242bd9d-a235-491d-b580-8d6b75bf9998",
   "set_id": "cf01b96d-b0fa-4eb7-892d-41a4e2317cc6",
   "front": "Why resistance alleles spread even though they are rare",
@@ -32422,6 +32462,14 @@
   "back": "Conventional current: + → − (electron flow opposite). I = Q/t. Ammeter in series; voltmeter in parallel.",
   "sort_order": 0,
   "created_at": "2026-09-29 18:46:40.564659+00"
+ },
+ {
+  "id": "82acd825-c34e-4f76-9899-d2de03ce3420",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Q1: dy/dx = 6x + 5. Q2: gradient = 12 + 5 = 17.",
+  "back": "Question 1: (a) f(0.1) = -0.39, f(0.2) = 0.24, sign change and continuous root. (b) 2/(3cos x) - 3. (c) (i) 0.1629, (ii) 0.1622\n\nMarks lost: M1 — Attempts the value of f(x) at 0.1 and 0.2 · A1 — Both values correct with reason and minimal conclusion · B1* — Shows all necessary steps to show given result · M1 — Uses iterative formula and x1 = 0.15 to find x2 · A1 — awrt 0.1629 for x2 · A1 — alpha = 0.1622",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 16:58:46.757385+00"
  },
  {
   "id": "82c0327b-e2d3-410c-9c3b-962fc3f601ef",
@@ -36752,6 +36800,14 @@
   "created_at": "2026-10-24 09:43:27.393292+00"
  },
  {
+  "id": "934fd048-b5b1-47e5-bb55-4d1aa058e284",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Solve 2x + 3 = 11, showing your working.",
+  "back": "x = 4\n\nMark lost: Question not present in mark scheme",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 13:59:34.253538+00"
+ },
+ {
   "id": "9351213b-328c-4aad-a4e2-b875787ad632",
   "set_id": "726dad66-b04d-4c46-be52-5025389991f4",
   "front": "Boundary and initial conditions",
@@ -36830,6 +36886,14 @@
   "back": "Show exactly one intersection, or that the substituted quadratic has zero discriminant.<br><strong>Tag:</strong> 3.1.5.2 · 9660",
   "sort_order": 26,
   "created_at": "2026-11-03 10:30:17.87828+00"
+ },
+ {
+  "id": "93af7b38-6b13-4729-be1e-0d537d716bd0",
+  "set_id": "1b573ae8-57e1-45d8-aecb-0e244cddf4cf",
+  "front": "State the SI unit of electric current and its symbol.",
+  "back": "ampere (or amp), symbol A\n\nMarks lost: B1 — correct unit of electric current (ampere / amp) · B1 — correct symbol for electric current unit (A)",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 15:15:20.333529+00"
  },
  {
   "id": "93b02872-d7b4-4c07-a1a2-734f04d55a26",
@@ -37334,6 +37398,14 @@
   "back": "a structure that detects the stimulus and produces a signal.",
   "sort_order": 5,
   "created_at": "2026-11-05 09:45:46.557099+00"
+ },
+ {
+  "id": "95fd23aa-d946-45b9-aeed-ea15f6181768",
+  "set_id": "3c375433-d652-4955-ab08-b4c9e96b7049",
+  "front": "Describe a busy market place.",
+  "back": "A descriptive piece that creates a vivid, atmospheric picture of a busy market place using varied sensory details, ambitious vocabulary, and structured paragraphs.\n\nMarks lost: Uses sensory details (sight, sound, smell, etc.) · Employs varied and ambitious vocabulary · Structured paragraphs and narrative/descriptive arc",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 15:17:34.157791+00"
  },
  {
   "id": "960b3b20-cf5e-4692-bd1c-1139884c1f82",
@@ -46032,6 +46104,14 @@
   "created_at": "2026-10-24 10:02:47.07526+00"
  },
  {
+  "id": "b8d96825-0cee-4329-81e7-237309b22a55",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 3 (a): Solve 2x + 3 = 11, showing your working.",
+  "back": "2x = 8, x = 4\n\nMark lost: Question not in mark scheme",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 14:00:08.303201+00"
+ },
+ {
   "id": "b8da8411-9c7a-4793-aeb8-64195565fe5e",
   "set_id": "017b1915-beff-48c4-b2f5-ab338626cf67",
   "front": "Mucus in the stomach",
@@ -47080,6 +47160,14 @@
   "created_at": "2026-11-03 12:43:45.02606+00"
  },
  {
+  "id": "bcafdc3e-37c7-452d-9fba-c0dd108d1b86",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 1: State the value of 2 + 2 and explain your answer.",
+  "back": "This question is not from the provided WMA13/01 paper mark scheme extract, but based on general marking principles, the value is 4 with a valid mathematical explanation.\n\nMark lost: Question not in mark scheme",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 13:34:06.149698+00"
+ },
+ {
   "id": "bcb3dd33-6338-4926-ae87-8b95aed39f51",
   "set_id": "ece2fe28-6929-44f4-b937-c85c6f37d5d7",
   "front": "Adaptation of a nerve cell",
@@ -47894,6 +47982,14 @@
   "back": "The object keeps accelerating under any constant applied force, which overstates long-term speed.<br><strong>Tag:</strong> 3.2.6.1 · 9660",
   "sort_order": 35,
   "created_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
+  "id": "c04f4664-b82d-4dc9-93d4-be0f184fb9c4",
+  "set_id": "733b9bec-5060-4ae2-9fb3-3d7a84291666",
+  "front": "State one function of red blood cells.",
+  "back": "Transport of oxygen (around the body)\n\nMark lost: Correct function of red blood cells (transport of oxygen)",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 15:16:08.876998+00"
  },
  {
   "id": "c0659410-fe66-4071-8134-f8de0859a2fa",
@@ -53984,6 +54080,14 @@
   "created_at": "2026-11-03 13:52:41.289396+00"
  },
  {
+  "id": "d9882306-9547-4113-a329-bd69ba9054e9",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Q1 and Q2 from student submission",
+  "back": "See official mark scheme for Questions 1-10 of WMA13/01.\n\nMark lost: Student attempted paper questions",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 17:17:36.006294+00"
+ },
+ {
   "id": "d9901607-5d87-4ed5-9525-51e48cf0ba01",
   "set_id": "2ddc404d-e94b-46ae-a883-586e7d1126d6",
   "front": "Why the grid uses high voltage",
@@ -58280,6 +58384,14 @@
   "created_at": "2026-11-05 09:45:51.999377+00"
  },
  {
+  "id": "ed42edb0-7fa9-4de2-825a-cf73ce269c22",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 3 (a) - Solve 2x + 3 = 11, showing your working.",
+  "back": "x = 4\n\nMark lost: Question not on paper / Mark scheme does not cover basic linear equations",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 14:12:47.51288+00"
+ },
+ {
   "id": "ed450c1c-ed18-496b-9a58-db390a8c56d4",
   "set_id": "b5809eed-4089-40e3-84f9-a272d1cb4512",
   "front": "Why water is filtered",
@@ -58814,6 +58926,14 @@
   "back": "Control systems are often real-time: late output can be wrong output. Sampling rate must exceed twice the highest signal frequency (Nyquist) to avoid aliasing.",
   "sort_order": 3,
   "created_at": "2026-09-30 05:35:34.091917+00"
+ },
+ {
+  "id": "efc83a92-6558-487c-97bc-d80835f710a3",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Solve 2x + 3 = 11 -> x = 4",
+  "back": "x = 4\n\nMark lost: Not applicable",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 14:30:18.223822+00"
  },
  {
   "id": "eff123e1-84c7-498d-b1cb-b6bf0807d58b",
@@ -60616,6 +60736,14 @@
   "created_at": "2026-11-05 09:45:17.024913+00"
  },
  {
+  "id": "f7a7f722-52e6-4889-9a3f-2617f8c1665a",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 3 (a): Solve 2x + 3 = 11 -> x = 4",
+  "back": "This question does not appear on the official WMA13/01 January 2025 mark scheme (which features a calculus / quotient rule question for Q3).\n\nMark lost: No corresponding mark scheme entry for this question number and content.",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 14:29:57.138942+00"
+ },
+ {
   "id": "f7a97175-d3bf-40b0-8f2f-cbf7f0d12ec3",
   "set_id": "dd733c0d-2a41-42be-98cf-fb0813f56194",
   "front": "Three forces in equilibrium",
@@ -60806,6 +60934,14 @@
   "back": "Substance taken to improve sporting performance, banned in competition.<br><strong>Tag:</strong> 15.1 · 0610/4",
   "sort_order": 22,
   "created_at": "2026-10-24 10:04:50.717348+00"
+ },
+ {
+  "id": "f872a6ad-6c39-48e8-bb9c-b1757400eba7",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Question 3 (a)",
+  "back": "x = 4\n\nMarks lost: M1 — Attempts the quotient rule and achieves derivative expression · A1 — For a correct unsimplified derivative · M1 — Solves numerator = 0 to obtain critical values · A1 — Critical value of 5/2 · B1 — Critical value of -3 · A1 — Range of values for increasing function",
+  "sort_order": 1000,
+  "created_at": "2026-11-14 13:59:14.82641+00"
  },
  {
   "id": "f876431b-c6f5-41e2-b0e4-3d263d1b1b5a",

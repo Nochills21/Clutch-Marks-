@@ -38,11 +38,17 @@ import {
   filterArchivePapers,
 } from "@/lib/pastPaperFiles";
 import { levelLabel } from "@/lib/levels";
+import {
+  SCHEME_ABSENT_BADGE,
+  SCHEME_ABSENT_NOTE,
+  schemeButtonTitle,
+  schemePresence,
+} from "@/lib/markSchemeState";
 import { filterPapersBySearch } from "@/lib/pastPaperSearch";
 import { relatedTopicPapers } from "@/lib/topicPapers";
 import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
 import { Highlight } from "@/components/Highlight";
-import { Loader2, FileText, Search, ExternalLink, Clock, Trophy, Wand2 } from "lucide-react";
+import { AlertCircle, Loader2, FileText, Search, ExternalLink, Clock, Trophy, Wand2 } from "lucide-react";
 import { SolvedPaperMarker } from "@/components/SolvedPaperMarker";
 import { MarkPaperDialog, type MarkablePaper } from "@/components/MarkPaperDialog";
 import { QueryError } from "@/components/QueryError";
@@ -57,6 +63,7 @@ interface PastPaper {
   topic_id: string | null;
   paper_url: string | null;
   mark_scheme_url: string | null;
+  has_mark_scheme: boolean;
   topic_name: string | null;
   subject_slug: string | null;
   level: "OL" | "AS" | "A2" | "IGCSE" | null;
@@ -109,7 +116,9 @@ const archivePapersPage = (from: number) =>
     // Board file paths (`paper_url`, `mark_scheme_url`) are not granted to an
     // anonymous caller (`20261103130000`); the archive links the board's own page
     // and never needed them.
-    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, topics(name, subject_levels(level, subjects(name, slug)))")
+    // `has_mark_scheme` is the table's own yes/no about the stored scheme; the
+    // path it is generated from stays unreadable here.
+    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, topics(name, subject_levels(level, subjects(name, slug)))")
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);
@@ -674,6 +683,16 @@ export default function PastPapers() {
                           {levelLabel(p.topics?.subject_levels?.level)}
                         </Badge>
                       )}
+                      {schemePresence(p.has_mark_scheme) === "absent" && (
+                        <Badge
+                          variant="outline"
+                          className="gap-1 border-amber-500/40 text-[11px] md:text-[10px] text-amber-700 dark:text-amber-400"
+                          title={SCHEME_ABSENT_NOTE}
+                        >
+                          <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                          {SCHEME_ABSENT_BADGE}
+                        </Badge>
+                      )}
                       <span>
                         {p.session ? `${p.session} · ` : ""}
                         <Highlight text={`Year ${p.year}`} query={search} />
@@ -725,7 +744,7 @@ export default function PastPapers() {
                         size="sm"
                         variant="outline"
                         className="gap-1.5"
-                        title="Submit your solved script — marked against this paper's mark scheme"
+                        title={schemeButtonTitle(p.has_mark_scheme)}
                         onClick={() => setMarkPaper(p)}
                       >
                         <Wand2 className="h-3.5 w-3.5" /> Submit for marking

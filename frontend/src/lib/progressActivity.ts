@@ -156,7 +156,14 @@ export function buildStudyActivity(input: {
   };
 
   let paperPctSum = 0;
+  let papers = 0;
   for (const row of input.paperAttempts) {
+    // A script with no marks against it was never a paper result. Older rows
+    // could hold one (a marking that failed to read a question came back 0/0),
+    // and counting it added a paper the student never had marked and pulled the
+    // average towards 0%.
+    if (asNumber(row.total_marks) <= 0 && row.percentage === null) continue;
+    papers += 1;
     const percentage = percentageOf(row);
     paperPctSum += percentage;
     const topicId = paperTopic.get(row.paper_id);
@@ -189,7 +196,6 @@ export function buildStudyActivity(input: {
     ensure(topicId).notes += 1;
   }
 
-  const papers = input.paperAttempts.length;
   return {
     totals: {
       papers,

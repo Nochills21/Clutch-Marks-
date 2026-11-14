@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, BookOpen, CalendarDays, Clock, ExternalLink, FileText, GraduationCap, Layers, Loader2, Wand2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, BookOpen, CalendarDays, Clock, ExternalLink, FileText, GraduationCap, Layers, Loader2, ShieldCheck, Wand2 } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { QueryError } from "@/components/QueryError";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,12 @@ import { PaperPractice, type PracticePaper } from "@/components/PaperPractice";
 import { MarkPaperDialog, type MarkablePaper } from "@/components/MarkPaperDialog";
 import { supabase } from "@/integrations/supabase/client";
 import { loadFailureMessage } from "@/lib/net";
+import {
+  SCHEME_ABSENT_NOTE,
+  SCHEME_PRESENT_NOTE,
+  schemeButtonTitle,
+  schemePresence,
+} from "@/lib/markSchemeState";
 import { levelLabel } from "@/lib/levels";
 import {
   archiveBoard,
@@ -48,6 +54,8 @@ interface PaperPageRow {
   level: string | null;
   source_url: string | null;
   updated_at: string | null;
+  /** `mark_scheme_url is not null`, computed by the table (20261114120000). */
+  has_mark_scheme: boolean;
   topics: {
     name: string | null;
     slug: string | null;
@@ -76,7 +84,7 @@ export default function PastPaper() {
         // Board file paths are deliberately absent: they are private and this
         // page only needs the discovery fields.
         .select(
-          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, updated_at, topics(name, slug, subject_levels(level, subjects(name, slug)))",
+          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, updated_at, has_mark_scheme, topics(name, slug, subject_levels(level, subjects(name, slug)))",
         )
         .eq("id", paperId!)
         .maybeSingle();
@@ -210,9 +218,9 @@ export default function PastPaper() {
                 {seoInput.title}
               </CardTitle>
               <p className="text-sm text-muted-foreground">
-                Free to find and free to read. The paper and its mark scheme are
-                published by the exam board, so this page links to the board's own
-                copy instead of mirroring it.
+                Free to find and free to read. The paper is published by the exam
+                board, so this page links to the board's own copy instead of
+                mirroring it.
               </p>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -265,6 +273,27 @@ export default function PastPaper() {
                 </p>
               )}
 
+              {schemePresence(paper.has_mark_scheme) !== "unknown" && (
+                <p
+                  className={
+                    schemePresence(paper.has_mark_scheme) === "absent"
+                      ? "flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-700 dark:text-amber-400"
+                      : "flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-700 dark:text-emerald-300"
+                  }
+                >
+                  {schemePresence(paper.has_mark_scheme) === "absent" ? (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>
+                    {schemePresence(paper.has_mark_scheme) === "absent"
+                      ? SCHEME_ABSENT_NOTE
+                      : SCHEME_PRESENT_NOTE}
+                  </span>
+                </p>
+              )}
+
               <div className="flex flex-wrap gap-2">
                 {boardPage ? (
                   <Button asChild className="gap-1.5">
@@ -289,7 +318,7 @@ export default function PastPaper() {
                 <Button
                   variant="outline"
                   className="gap-1.5"
-                  title="Submit your solved script — marked against this paper's mark scheme"
+                  title={schemeButtonTitle(paper.has_mark_scheme)}
                   onClick={() => setMarkPaper(paper)}
                 >
                   <Wand2 className="h-4 w-4" /> Submit for marking

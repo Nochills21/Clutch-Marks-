@@ -449,10 +449,13 @@ function ProgressOverview() {
             { key: "cards", label: "Cards reviewed", value: String(study.cards), detail: "unique cards", icon: Layers },
             { key: "papers", label: "Papers practised", value: String(study.papers), detail: study.papers > 0 ? study.paperAverage + "% average" : "no timed papers yet", icon: FileText },
           ].map((item) => (
+            // The detail line carries the paper average, so it belongs in the
+            // label too: a screen reader that heard only "Papers practised: 2"
+            // never got the number the card exists to show.
             <div
               key={item.key}
               data-study-stat={item.key}
-              aria-label={item.label + ": " + item.value}
+              aria-label={item.label + ": " + item.value + (item.detail && item.key !== "days" ? ", " + item.detail : "")}
               className="flex items-center gap-3 rounded-lg border border-border/60 bg-muted/20 p-3"
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">

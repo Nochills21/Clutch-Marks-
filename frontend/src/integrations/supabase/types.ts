@@ -1116,6 +1116,8 @@ export type Database = {
       past_papers: {
         Row: {
           created_at: string
+          /** Generated from `mark_scheme_url` — see 20261114120000. Never writable. */
+          has_mark_scheme: boolean
           id: string
           level: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url: string | null

@@ -57,8 +57,23 @@ const FAMILY_ORDER = [
 
 const BOARD_RANK: Record<string, number> = {
   Cambridge: 0,
-  OxfordAQA: 1,
-  "OxfordAQA IAL": 2,
+  Edexcel: 1,
+  OxfordAQA: 2,
+  "OxfordAQA IAL": 3,
+};
+
+/**
+ * The board a base subject is taught under. The slug does not carry it for the
+ * original rows: `mathematics`, `physics`, `biology` and `chemistry` are the
+ * Edexcel International A-levels, while `computer-science` is Cambridge 9618.
+ * The suffix rows (`-cambridge`, `-edexcel`, `-oxfordaqa`, `-ial`) name their own.
+ */
+const BASE_BOARD: Record<string, string> = {
+  biology: "Edexcel",
+  chemistry: "Edexcel",
+  mathematics: "Edexcel",
+  physics: "Edexcel",
+  "computer-science": "Cambridge",
 };
 
 const titleCaseSlug = (slug: string) =>
@@ -72,7 +87,7 @@ const titleCaseSlug = (slug: string) =>
  */
 function familyOf(slug: string): string {
   if (slug.startsWith("english-")) return "english";
-  return slug.replace(/-oxfordaqa$/, "").replace(/-ial$/, "");
+  return slug.replace(/-(oxfordaqa|ial|cambridge|edexcel)$/, "");
 }
 
 function familyLabel(family: string): string {
@@ -80,13 +95,19 @@ function familyLabel(family: string): string {
 }
 
 function boardLabel(option: SubjectLevelOption): string {
+  if (/-edexcel$/i.test(option.subjectSlug) || /edexcel/i.test(option.subjectName)) {
+    return "Edexcel";
+  }
+  if (/-cambridge$/i.test(option.subjectSlug) || /cambridge/i.test(option.subjectName)) {
+    return "Cambridge";
+  }
   if (/-ial$/i.test(option.subjectSlug) || /international a-level/i.test(option.subjectName)) {
     return "OxfordAQA IAL";
   }
   if (/-oxfordaqa$/i.test(option.subjectSlug) || /oxford/i.test(option.subjectName)) {
     return "OxfordAQA";
   }
-  return "Cambridge";
+  return BASE_BOARD[option.subjectSlug] ?? "Cambridge";
 }
 
 const familyRank = (family: string) => {

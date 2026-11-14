@@ -36,6 +36,43 @@ const CRAM_SECONDS = 5 * 60;
 const cramClock = (seconds: number) =>
   `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
+// The five minutes are wall-clock, and they have to outlive the tab: the
+// deadline used to live only in React state, so a reload during a cram pass
+// restarted the clock at 05:00 and the student could read the same sheet for
+// as long as they liked. Stored per account and per note, like the timed
+// paper's draft, and dropped once the pass is over or the student leaves it.
+const CRAM_KEY_PREFIX = "cm-cram:";
+const cramKey = (userId: string | undefined, materialId: string | undefined) =>
+  userId && materialId ? `${CRAM_KEY_PREFIX}${userId}:${materialId}` : null;
+const readCramDeadline = (key: string | null): number | null => {
+  if (!key) return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    const endsAt = Number(JSON.parse(raw)?.endsAt);
+    return Number.isFinite(endsAt) ? endsAt : null;
+  } catch {
+    return null;
+  }
+};
+const writeCramDeadline = (key: string | null, endsAt: number) => {
+  if (!key) return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify({ endsAt }));
+  } catch {
+    // Private mode or a full store: the pass still runs, it just cannot be
+    // resumed after a reload.
+  }
+};
+const clearCramDeadline = (key: string | null) => {
+  if (!key) return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Nothing to clean up if storage is unavailable.
+  }
+};
+
 interface MaterialPage {
   id: string;
   title: string;
@@ -99,14 +136,29 @@ export default function NoteView() {
       setCramEndsAt(null);
       setCramRemaining(CRAM_SECONDS);
       setCramComplete(false);
+      clearCramDeadline(cramKey(user?.id, materialId));
       return;
     }
-    if (cramEndsAt === null) {
-      setCramEndsAt(Date.now() + CRAM_SECONDS * 1000);
-      setCramRemaining(CRAM_SECONDS);
+    if (cramEndsAt !== null) return;
+    const key = cramKey(user?.id, materialId);
+    const stored = readCramDeadline(key);
+    // A stored deadline in the future is the pass the student was in the middle
+    // of: keep counting from it instead of handing out five more minutes. One
+    // that has already run out means the time went by while they were away, so
+    // it is dropped rather than credited as a finished pass.
+    if (stored !== null && stored > Date.now()) {
+      setCramEndsAt(stored);
+      setCramRemaining(Math.max(1, Math.ceil((stored - Date.now()) / 1000)));
       setCramComplete(false);
+      return;
     }
-  }, [cramRequested, cramEndsAt]);
+    if (stored !== null) clearCramDeadline(key);
+    const endsAt = Date.now() + CRAM_SECONDS * 1000;
+    writeCramDeadline(key, endsAt);
+    setCramEndsAt(endsAt);
+    setCramRemaining(CRAM_SECONDS);
+    setCramComplete(false);
+  }, [cramRequested, cramEndsAt, user?.id, materialId]);
 
   useEffect(() => {
     if (!cramRequested || cramEndsAt === null || cramComplete) return;
@@ -147,6 +199,10 @@ export default function NoteView() {
             variant: "destructive",
           });
         }
+      } else {
+        // Saved: the pass is over, so a reload must not resume a finished
+        // clock and its deadline is not needed any more.
+        clearCramDeadline(cramKey(user.id, material.id));
       }
     })();
     return () => {
@@ -363,7 +419,9 @@ export default function NoteView() {
     setCramComplete(true);
   };
   const restartCram = () => {
-    setCramEndsAt(Date.now() + CRAM_SECONDS * 1000);
+    const endsAt = Date.now() + CRAM_SECONDS * 1000;
+    writeCramDeadline(cramKey(user?.id, materialId), endsAt);
+    setCramEndsAt(endsAt);
     setCramRemaining(CRAM_SECONDS);
     setCramComplete(false);
   };

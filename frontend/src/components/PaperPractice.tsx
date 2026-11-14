@@ -40,7 +40,70 @@ interface PaperPracticeProps {
 
 const DURATIONS_MIN = [15, 30, 45, 60, 90];
 
+// A sitting lives in this tab as well as in React state. Without that, a reload
+// (or a phone switching tabs and being discarded) emptied the answer box and
+// reset the clock, so twenty minutes of typing vanished while nothing had been
+// submitted. The draft is keyed by account and paper, so two accounts on one
+// device never see each other's work, and it is dropped once the sitting is
+// saved or once the deadline is a day old.
+const SITTING_KEY_PREFIX = "cm-paper-sitting";
+const SITTING_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
 type Step = "setup" | "running" | "correcting" | "result";
+
+interface SittingDraft {
+  answers: string;
+  minutes: number;
+  startedAt: number;
+  endsAt: number;
+}
+
+function sittingKey(userId: string | undefined, paperId: string | undefined): string | null {
+  return userId && paperId ? `${SITTING_KEY_PREFIX}:${userId}:${paperId}` : null;
+}
+
+function readSitting(key: string | null): SittingDraft | null {
+  if (!key) return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SittingDraft>;
+    if (typeof parsed.answers !== "string") return null;
+    if (!Number.isFinite(parsed.minutes) || Number(parsed.minutes) <= 0) return null;
+    if (!Number.isFinite(parsed.startedAt) || !Number.isFinite(parsed.endsAt)) return null;
+    if (Date.now() - Number(parsed.endsAt) > SITTING_MAX_AGE_MS) {
+      window.localStorage.removeItem(key);
+      return null;
+    }
+    return {
+      answers: parsed.answers,
+      minutes: Number(parsed.minutes),
+      startedAt: Number(parsed.startedAt),
+      endsAt: Number(parsed.endsAt),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeSitting(key: string | null, draft: SittingDraft) {
+  if (!key) return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(draft));
+  } catch {
+    // Private mode or a full quota: the sitting still works, it just cannot be
+    // resumed after a reload.
+  }
+}
+
+function clearSitting(key: string | null) {
+  if (!key) return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Nothing to do: a leftover draft expires on its own.
+  }
+}
 
 interface SavedAttempt {
   attempt_id: string;
@@ -80,7 +143,9 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
     ? Math.min(100, Math.round(((totalSeconds - secondsLeft) / totalSeconds) * 100))
     : 0;
 
-  // Fresh sitting whenever a different paper opens.
+  // Fresh sitting whenever a different paper opens, then any saved draft for
+  // this account and paper is put back: the answers, the chosen limit and the
+  // original deadline, so the clock has kept running while the page was gone.
   useEffect(() => {
     if (!open) return;
     setStep("setup");
@@ -93,7 +158,31 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
     setSecondsLeft(0);
     startedAtRef.current = null;
     endsAtRef.current = null;
-  }, [open, paper?.id]);
+
+    const draft = readSitting(sittingKey(user?.id, paper?.id));
+    if (!draft) return;
+    const remaining = Math.max(0, Math.ceil((draft.endsAt - Date.now()) / 1000));
+    setAnswers(draft.answers);
+    setMinutes(draft.minutes);
+    setSecondsLeft(remaining);
+    setTimedOut(remaining <= 0);
+    startedAtRef.current = draft.startedAt;
+    endsAtRef.current = draft.endsAt;
+    setStep("running");
+  }, [open, paper?.id, user?.id]);
+
+  // Keep the draft current while the clock runs: every keystroke and every
+  // start is written, so a reload at any moment restores what was there.
+  useEffect(() => {
+    if (step !== "running") return;
+    if (startedAtRef.current == null || endsAtRef.current == null) return;
+    writeSitting(sittingKey(user?.id, paper?.id), {
+      answers,
+      minutes,
+      startedAt: startedAtRef.current,
+      endsAt: endsAtRef.current,
+    });
+  }, [step, answers, minutes, paper?.id, user?.id]);
 
   // Countdown from a wall-clock deadline, not a decrementing counter, so a
   // backgrounded tab does not drift behind.
@@ -159,6 +248,7 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
       setResult(out);
       setSaved(attempt);
       setStep("result");
+      clearSitting(sittingKey(user?.id, paper.id));
       onSaved?.(paper.id);
       toast({
         title: "Sitting saved",
