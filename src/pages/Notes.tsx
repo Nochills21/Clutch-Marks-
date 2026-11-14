@@ -530,7 +530,7 @@ export default function Notes() {
                     className={`absolute left-0 top-0 h-full w-[2px] transition-opacity ${studied ? "bg-primary opacity-100" : "opacity-0"}`}
                   />
                   <CardContent className="flex flex-wrap items-center gap-4 p-5">
-                    <span className="num hidden w-7 shrink-0 font-mono text-xs text-muted-foreground/65 sm:block">
+                    <span className="num hidden w-7 shrink-0 font-mono text-xs text-muted-foreground sm:block">
                       {String(i + 1).padStart(2, "0")}
                     </span>
 

@@ -63,22 +63,24 @@ export default defineConfig(() => ({
         // `__vitePreload` dependency map fetches a lazy chunk's deps in parallel
         // without this, so turning it off costs nothing.
         hoistTransitiveImports: false,
+        // No blanket "ui" chunk. Grouping every Radix package forced `/` to
+        // preload dialogs, selects and tables it never mounts; letting Rollup
+        // follow the import graph cut the home page's preloaded JS from 206 kB
+        // to 186 kB gzip (measured 2026-11-14). Reintroduce a UI chunk only if
+        // it is split by what the entry actually imports.
         manualChunks: {
           // react + react-dom shared chunk (kept separate from the app bundle)
           react: ["react", "react-dom", "react-router-dom", "next-themes", "@tanstack/react-query", "react-resizable-panels"],
-          // peer libraries that ship 200-500 kB bundles and are loaded everywhere
-          ui: ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-select", "@radix-ui/react-tabs", "@radix-ui/react-toast", "@radix-ui/react-tooltip", "@radix-ui/react-accordion", "@radix-ui/react-alert-dialog", "@radix-ui/react-checkbox", "@radix-ui/react-switch", "@radix-ui/react-radio-group", "@radix-ui/react-slider", "@radix-ui/react-progress", "@radix-ui/react-separator"],
           // The Supabase client (~150 kB) changes far less often than app code:
           // its own chunk stays cached across deploys instead of being
           // re-downloaded inside the entry chunk every release.
           supabase: ["@supabase/supabase-js"],
           // tslib is shared: @supabase/supabase-js needs its helpers, and so do
           // some radix packages. Without a chunk of its own Rollup parked it
-          // *inside* the supabase chunk, and the ui chunk then imported
-          // `{ __assign, __rest }` from there — a static edge from radix to the
-          // 173 kB Supabase bundle that made every page, landing page included,
-          // fetch it before first paint. One small chunk breaks that edge; the
-          // deferred client still imports it when it finally loads.
+          // inside the Supabase chunk, creating a static edge from a UI
+          // primitive to the 173 kB client and making every page fetch it
+          // before first paint. One small chunk breaks that edge; the deferred
+          // client still imports it when it finally loads.
           tslib: ["tslib"],
         },
       },
