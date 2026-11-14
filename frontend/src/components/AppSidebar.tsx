@@ -313,21 +313,21 @@ export function AppSidebar() {
         <div className="flex items-center justify-center gap-1">
             <a
               href="/privacy"
-              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/65 hover:text-sidebar-foreground px-1"
             >
               Privacy
             </a>
             <span className="text-sidebar-foreground/20 text-[12px] md:text-[11px]">·</span>
             <a
               href="/terms"
-              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/65 hover:text-sidebar-foreground px-1"
             >
               Terms
             </a>
             <span className="text-sidebar-foreground/20 text-[12px] md:text-[11px]">·</span>
             <a
               href="/refunds"
-              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/65 hover:text-sidebar-foreground px-1"
             >
               Refunds
             </a>
@@ -335,7 +335,7 @@ export function AppSidebar() {
             <a
               href={`mailto:${SITE.supportEmail}`}
               title="Contact support"
-              className="text-[12px] md:text-[11px] text-sidebar-foreground/40 hover:text-sidebar-foreground px-1"
+              className="text-[12px] md:text-[11px] text-sidebar-foreground/65 hover:text-sidebar-foreground px-1"
             >
               Support
             </a>
@@ -360,8 +360,8 @@ export function AppSidebar() {
             })}
           </div>
         )}
-        <SiteCopyright className="pt-1 text-center text-[11px] md:text-[10px] text-sidebar-foreground/30" />
-        <p className="pt-1 text-center text-[11px] md:text-[10px] tabular-nums text-sidebar-foreground/30">
+        <SiteCopyright className="pt-1 text-center text-[11px] md:text-[10px] text-sidebar-foreground/55" />
+        <p className="pt-1 text-center text-[11px] md:text-[10px] tabular-nums text-sidebar-foreground/55">
           v{APP_VERSION}
         </p>
       </SidebarFooter>

@@ -155,7 +155,7 @@ export default function IndexExamDesk() {
 
       <header className="exam-topbar" data-exam-chrome>
         <div className="exam-wrap exam-topbar-inner">
-          <Link to="/" className="min-w-0 shrink-0" aria-label="Clutch Marks home">
+          <Link to="/" className="min-w-0 shrink-0">
             <BrandLockup size={34} subtitle="Study platform" />
           </Link>
           <nav className="exam-nav" aria-label="Primary">
@@ -176,7 +176,9 @@ export default function IndexExamDesk() {
             </Button>
             <Button asChild size="sm" className="exam-action gap-1.5">
               <Link to="/auth">
-                Start free <ArrowRight className="h-3.5 w-3.5" />
+                <span className="exam-start-long">Start free</span>
+                <span className="exam-start-short">Start</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Button>
           </div>

@@ -124,8 +124,13 @@ export function NotificationCenter() {
     <>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground">
-            <Bell className="h-5 w-5" />
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Notifications"
+            className="relative text-muted-foreground hover:text-foreground"
+          >
+            <Bell className="h-5 w-5" aria-hidden="true" />
             {unread > 0 && (
               // Count only. The pill is 20px tall, so the old "3 new" label
               // spilled sideways and collided with the header controls; the

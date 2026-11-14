@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { mergeFocusTopics } from "./focus.ts";
 
 const corsHeaders = {
@@ -42,7 +42,7 @@ export async function handler(req: Request): Promise<Response> {
      * is swallowed for the same reason — a plan without the extra focus is still
      * a plan.
      */
-    async function dueTopicNames(client: any): Promise<string[]> {
+    async function dueTopicNames(client: SupabaseClient): Promise<string[]> {
       try {
         const now = new Date().toISOString();
         const { data: due } = await client

@@ -1744,6 +1744,14 @@
   "updated_at": "2026-11-05 09:45:50.185943+00"
  },
  {
+  "id": "93264887-1028-44ac-9566-813408782ebd",
+  "topic_id": "3aef5c79-5146-499d-b4ce-b7118005ffe7",
+  "title": "Marking misses: Hardware & Architecture",
+  "description": "Mark-scheme points lost when a paper was AI-marked. Review them until they stick.",
+  "created_at": "2026-11-13 10:20:02.853387+00",
+  "updated_at": "2026-11-13 10:20:02.853387+00"
+ },
+ {
   "id": "935e16f9-12bc-4985-b236-806d79eec3ac",
   "topic_id": "34cac24b-22ca-439b-a12c-599dfbf6e832",
   "title": "Reading for Main Ideas and Detail — Key Terms & Definitions",

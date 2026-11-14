@@ -1,4 +1,4 @@
-# Android APK
+# Android APK and Play AAB
 
 The Android app is the existing web app in a Capacitor 8 shell. Nothing in
 `src/`, `frontend/`, `vite.config.ts` or the root `package.json` changes: the
@@ -15,7 +15,7 @@ mobile/
   scripts/                prepare-www, build-apk, verify-android, icons, keystore, bridge test
   android/                generated Capacitor project (committed)
   www/                    build output (gitignored)
-  artifacts/              built APKs (gitignored)
+  artifacts/              built APKs/AABs (gitignored)
   .toolchain/             JDK 21 + Android SDK 36 (gitignored, ~3 GB)
   keystore/               release key + password (gitignored — back this up)
 ```
@@ -48,11 +48,12 @@ cd mobile
 npm install            # once
 npm run apk:debug      # -> mobile/artifacts/clutchmarks-<version>-debug.apk
 npm run apk:release    # -> mobile/artifacts/clutchmarks-<version>-release.apk (signed)
+npm run aab:release    # -> mobile/artifacts/clutchmarks-<version>-aab.aab (Play, signed)
 ```
 
-Both rebuild the web app first, so an APK can never carry a stale bundle — a
-change landed in `src/` or `frontend/` (including from another session) reaches
-the next APK without any native step.
+All modes rebuild the web app first, so an artifact can never carry a stale
+bundle — a change landed in `src/` or `frontend/` (including from another session)
+reaches the next APK or AAB without any native step.
 
 The version is not written in Gradle. `build-apk.cjs` reads the root
 `package.json` and passes `versionName` plus `versionCode` (`1.5.0` → `10500`),
@@ -60,7 +61,9 @@ so bumping the app version is the only version bump needed.
 
 `npm test` runs the bridge's URL rules; `node scripts/verify-android.cjs
 <toolchain|identity|assets|signature> [debug|release]` checks the toolchain or a
-built APK (package id, version, min/target SDK, bundled assets, signature).
+built APK (package id, version, min/target SDK, bundled assets, signature). Verify
+the AAB's upload signature with `jarsigner -verify`; Play re-signs the uploaded
+bundle with the app-signing key.
 
 ## Signing
 
@@ -129,7 +132,8 @@ resolved from `mobile/android/app/`).
   distributed on Google Play requires Play Billing, not Stripe. This APK is
   fine to sideload; publishing it on Play with Stripe Checkout inside the app
   would need either Play Billing or hiding the upgrade path in the Play build.
-- **No push notifications, offline content cache or deep links** — not built.
+- **No push notifications.** Offline body caching and the native auth deep link
+  are built; see the offline and Google-sign-in sections above.
 - Play Console: new apps must target API 36 (this one does), and personal
   developer accounts created after 13 Nov 2023 need a closed test with 12
   testers for 14 days before production.

@@ -56,7 +56,7 @@ function appCard(app: DownloadApp): string {
 }
 
 export function downloadsBodyHtml(): string {
-  const html = `<div class="mx-auto max-w-2xl space-y-6 py-6">
+  const html = `<main class="mx-auto max-w-2xl space-y-6 py-6">
   <div>
     <h1 class="text-3xl font-bold tracking-tight">Downloads</h1>
     <p class="text-muted-foreground mt-2">Get the Clutch Marks apps for Android and Windows, or take a printable formula sheet into your revision folder. Both use the same account as the site.</p>
@@ -94,7 +94,7 @@ ${DOWNLOAD_APPS.map(appCard).join("\n")}
       <p class="flex items-center gap-1.5 text-xs text-muted-foreground">${SHIELD_CHECK_ICON} No card, no spam, unsubscribe anytime.</p>
     </div>
   </div>
-</div>`;
+</main>`;
   // React's server output has no whitespace text nodes between block elements;
   // newlines here would make the HTML parser create nodes hydration cannot match.
   return html.replace(/>\s+</g, "><").trim();
