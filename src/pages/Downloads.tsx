@@ -42,13 +42,16 @@ export default function Downloads() {
   };
 
   return (
-    <main className="mx-auto max-w-2xl space-y-6 py-6">
+    <main className="exam-downloads mx-auto max-w-2xl space-y-6 py-6">
       <SEOHead
         path="/downloads"
       />
       <div>
+        <a href="/" className="exam-inline-link mb-3">
+          ← Back to Clutch Marks
+        </a>
         <h1 className="text-3xl font-bold tracking-tight">Downloads</h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="exam-downloads-lede text-muted-foreground mt-2">
           Get the Clutch Marks apps for Android and Windows, or take a printable
           formula sheet into your revision folder. Both use the same account as the site.
         </p>

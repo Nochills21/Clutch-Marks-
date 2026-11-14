@@ -863,6 +863,7 @@
 
 [data-ui="exam"] .exam-home {
   min-height: 100vh;
+  min-height: 100dvh;
   background: hsl(var(--background));
 }
 
@@ -1624,6 +1625,29 @@
   margin: 0;
 }
 
+/* --------------------------------------------------------------- downloads --- */
+
+[data-ui="exam"] .exam-downloads h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+[data-ui="exam"] .exam-downloads h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+[data-ui="exam"] .exam-downloads .exam-downloads-lede {
+  max-width: 56ch;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 /* --------------------------------------------------------------- responsive --- */
 
 @media (max-width: 960px) {
@@ -1677,6 +1701,52 @@
 }
 
 @media (max-width: 760px) {
+  /* A 14 px blur across a sticky header is a continuous GPU paint while a
+     phone scrolls, and it buys nothing over the paper canvas. Keep the glass
+     effect on desktop; on a phone the chrome is simply opaque. */
+  [data-ui="exam"] .exam-topbar,
+  [data-ui="exam"] [data-exam-chrome] {
+    background: hsl(var(--background));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Pointer targets, not typography: the home index's level chips measured
+     22 px high and the subject links 30 px. Both are primary navigation on a
+     phone, so give them a thumb-sized box without changing their desktop
+     density. */
+  [data-ui="exam"] .exam-level-chip {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    padding: 0.3rem 0.55rem;
+  }
+
+  [data-ui="exam"] .exam-row-name {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
+  [data-ui="exam"] .exam-tool-link,
+  [data-ui="exam"] .exam-inline-link,
+  [data-ui="exam"] .exam-reveal {
+    min-height: 2.75rem;
+  }
+
+  [data-ui="exam"] .exam-tool-link,
+  [data-ui="exam"] .exam-inline-link {
+    align-items: center;
+  }
+
+  [data-ui="exam"] .exam-level-chip:focus-visible,
+  [data-ui="exam"] .exam-row-name:focus-visible,
+  [data-ui="exam"] .exam-tool-link:focus-visible,
+  [data-ui="exam"] .exam-inline-link:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+
   [data-ui="exam"] .exam-nav {
     display: none;
   }
