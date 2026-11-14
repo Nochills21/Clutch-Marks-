@@ -27,6 +27,8 @@ import { SubjectGate } from "@/components/SubjectGate";
 import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSubjects";
 import { StudyLoadError } from "@/components/StudyLoadError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
+import { usePlanAccess } from "@/hooks/useSubscription";
+import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { fetchLessonBodies, fetchNoteBodies } from "@/lib/contentBodies";
 import type { Tables } from "@/integrations/supabase/types";
 
@@ -41,6 +43,11 @@ type LessonWithTopic = Pick<Tables<"lessons">, "id" | "title" | "content" | "top
 export default function LessonNotes() {
   const { lessonId } = useParams();
   const { user, role } = useAuth();
+  const { hasPaid, loading: planLoading } = usePlanAccess();
+  const { loading: teacherLoading, coversLevel } = useTeacherScope();
+  // Wait for the plan and teacher grant before storing a body: the scope is
+  // part of the cache entry, and "not loaded yet" must not be recorded as free.
+  const accessResolved = !user || (!planLoading && !teacherLoading);
   const { failure, report } = useLoadFailure("this lesson");
   const [reloadKey, setReloadKey] = useState(0);
   const bump = () => setReloadKey((k) => k + 1);
@@ -53,7 +60,7 @@ export default function LessonNotes() {
   const unpicked = useSubjectUnpicked(lesson?.topics?.subject_levels?.id);
 
   useEffect(() => {
-    if (!lessonId) return;
+    if (!lessonId || !accessResolved) return;
     const load = async () => {
       setLoading(true);
       const { data: l, error: lessonError } = await supabase
@@ -65,7 +72,17 @@ export default function LessonNotes() {
       // with the spinner still on left the page stuck.
       if (lessonError) { report(lessonError); setLoading(false); return; }
       // The body is an entitlement-checked read, not a column (`20261103130000`).
-      const lessonBody = (await fetchLessonBodies([lessonId])).get(lessonId) ?? null;
+      // Store it under the entitlement that produced it so a downgrade can drop
+      // it, matching the note reader.
+      const levelId = l?.topics?.subject_levels?.id ?? null;
+      const scope =
+        role === "admin" || hasPaid
+          ? "paid"
+          : coversLevel(levelId)
+            ? `teacher:${levelId}`
+            : "free";
+      const cache = { userId: user?.id ?? null, scope };
+      const lessonBody = (await fetchLessonBodies([lessonId], cache)).get(lessonId) ?? null;
       setLesson(l ? { ...l, content: lessonBody } : null);
       if (l?.topic_id) {
         const { data, error: notesError } = await supabase
@@ -75,7 +92,7 @@ export default function LessonNotes() {
           .eq("topic_id", l.topic_id)
           .order("title");
         if (notesError) { report(notesError); setLoading(false); return; }
-        const bodies = await fetchNoteBodies((data ?? []).map((m) => m.id));
+        const bodies = await fetchNoteBodies((data ?? []).map((m) => m.id), cache);
         const t = l;
         setNotes((data ?? []).map((m) => ({
           id: m.id,
@@ -104,7 +121,7 @@ export default function LessonNotes() {
       setLoading(false);
     };
     load();
-  }, [lessonId, user, reloadKey, report]);
+  }, [lessonId, user, role, hasPaid, accessResolved, coversLevel, reloadKey, report]);
 
   const toggleLesson = async () => {
     if (!user || !lessonId) return;

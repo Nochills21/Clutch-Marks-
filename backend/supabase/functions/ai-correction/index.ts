@@ -24,7 +24,7 @@
 // 'paper_correction' (the CHECK constraint that omitted it is fixed by
 // 20261008140000), and a failed audit write must never lose a student's marks.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 // Mark schemes are board PDFs whose text is stored as hex CIDs with ToUnicode
 // maps; the small extractor below only understands literal `(…)Tj`, so it read
 // a real 414 KB scheme as 13 characters. unpdf handles both encodings.
@@ -621,7 +621,7 @@ async function extractMarkSchemeText(bytes: Uint8Array): Promise<{ text: string;
  * but cannot be read is `unreadable` and the caller refuses to mark.
  */
 async function loadMarkScheme(
-  admin: any,
+  admin: SupabaseClient,
   paperRef: { id?: string; markSchemeUrl?: string | null } | null,
 ): Promise<MarkSchemeResult> {
   if (!paperRef) {
@@ -1408,14 +1408,14 @@ const MAX_CARDS_PER_MARKING = 12;
  * the queue is skipped rather than inventing an attribution — a card in the
  * wrong topic would raise the wrong subtopic in the planner.
  */
-async function topicOfPaper(admin: any, paperId?: string): Promise<{ id: string; name: string } | null> {
+async function topicOfPaper(admin: SupabaseClient, paperId?: string): Promise<{ id: string; name: string } | null> {
   if (!paperId) return null;
   const { data } = await admin
     .from("past_papers")
     .select("topic_id, topics(id, name)")
     .eq("id", paperId)
     .maybeSingle();
-  const topic = (data as any)?.topics;
+  const topic = (data as { topics?: { id?: string; name?: string | null } | null } | null)?.topics;
   if (!topic?.id) return null;
   return { id: topic.id, name: String(topic.name ?? "this topic") };
 }
@@ -1437,7 +1437,7 @@ async function topicOfPaper(admin: any, paperId?: string): Promise<{ id: string;
  * schedule is not reset by a repeat miss.
  */
 async function enqueueMissedPoints(
-  admin: any,
+  admin: SupabaseClient,
   userId: string,
   paperRef: { id?: string } | null,
   corrected: CorrectedPaper[],

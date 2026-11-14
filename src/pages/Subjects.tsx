@@ -245,10 +245,10 @@ export default function Subjects() {
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
                         <>
-                          <span className="exam-subject-action-copy">
+                          <span className="exam-subject-action-copy" aria-hidden="true">
                             <span className="exam-subject-action-verb">
                               {opensDirectly ? "Open" : "Add"}
-                            </span>
+                            </span>{" "}
                             <span className="exam-subject-action-level">
                               {selected.levelLabel}
                             </span>

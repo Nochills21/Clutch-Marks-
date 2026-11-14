@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-13T10:23:00.914Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-13T13:49:30.414Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -351,6 +351,7 @@ create table if not exists public."study_sessions" (
   "started_at" timestamp with time zone default now() not null,
   "ended_at" timestamp with time zone,
   "elapsed_seconds" integer default 0 not null,
+  "last_activity_at" timestamp with time zone default now() not null,
   constraint "study_sessions_elapsed_seconds_check" CHECK (elapsed_seconds >= 0),
   constraint "study_sessions_pkey" PRIMARY KEY (id),
   constraint "study_sessions_planned_minutes_check" CHECK (planned_minutes = ANY (ARRAY[10, 20, 30])),
@@ -2490,6 +2491,42 @@ AS $function$
   )
 $function$;
 
+CREATE OR REPLACE FUNCTION public.heartbeat_study_session()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  _uid uuid := auth.uid();
+  _row public.study_sessions;
+begin
+  if _uid is null then raise exception 'Not authenticated'; end if;
+
+  update public.study_sessions
+     set last_activity_at = now()
+   where user_id = _uid
+     and status = 'active'
+  returning * into _row;
+
+  -- No active row is a normal answer, not an error: the session was finished,
+  -- paused, or retired by the sweep, and the card should simply stop relying on
+  -- it. Reporting it as ok:false keeps a caller from mistaking the silence for
+  -- success.
+  if _row.id is null then
+    return jsonb_build_object('ok', false);
+  end if;
+
+  return jsonb_build_object(
+    'ok', true,
+    'id', _row.id,
+    'started_at', _row.started_at,
+    'elapsed_seconds', _row.elapsed_seconds,
+    'last_activity_at', _row.last_activity_at
+  );
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.i_am_parent()
  RETURNS boolean
  LANGUAGE sql
@@ -4125,6 +4162,7 @@ begin
   update public.study_sessions
      set status = 'active',
          started_at = now(),
+         last_activity_at = now(),
          ended_at = null
    where id = _session_id and user_id = _uid
    returning * into _row;
@@ -4393,7 +4431,10 @@ begin
          )
    where user_id = _uid
      and status = 'active'
-     and started_at <= now() - interval '12 hours';
+     -- coalesce is for rows written before the column existed; the backfill
+     -- above makes it redundant, and it stays so a restore of older data cannot
+     -- turn every session stale at once.
+     and coalesce(last_activity_at, started_at) <= now() - interval '12 hours';
 
   get diagnostics _closed = row_count;
   return _closed;
@@ -4583,8 +4624,8 @@ begin
          )
    where user_id = _uid and status = 'active';
 
-  insert into public.study_sessions (user_id, planned_minutes)
-  values (_uid, _minutes)
+  insert into public.study_sessions (user_id, planned_minutes, last_activity_at)
+  values (_uid, _minutes, now())
   returning * into _row;
 
   return jsonb_build_object(
@@ -5074,8 +5115,8 @@ alter table public."study_plans" enable row level security;
 alter table public."mark_disputes" enable row level security;
 alter table public."past_paper_link_checks" enable row level security;
 alter table public."past_paper_attempts" enable row level security;
-alter table public."student_prefs" enable row level security;
 alter table public."study_sessions" enable row level security;
+alter table public."student_prefs" enable row level security;
 alter table public."consent_records" enable row level security;
 alter table public."blocked_signup_domains" enable row level security;
 alter table public."teacher_subjects" enable row level security;

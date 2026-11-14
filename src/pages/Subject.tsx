@@ -45,6 +45,8 @@ interface BankQuestion {
 }
 
 const ALL = "all";
+const DIFFICULTY_LABELS: Record<string, string> = { all: "Any difficulty", easy: "Easy", medium: "Medium", hard: "Hard" };
+const EXAM_TYPE_LABELS: Record<string, string> = { all: "Any exam type", quiz: "Quiz", exam: "Exam", mock: "Mock", ai_bank: "Question bank" };
 
 export default function Subject() {
   const { slug = "", level = "" } = useParams();
@@ -336,6 +338,10 @@ export default function Subject() {
     </Card>
   );
 
+  const topicFilterLabel = topicFilter === ALL
+    ? "All topics"
+    : topics.find((topic) => topic.id === topicFilter)?.name ?? "All topics";
+
   return (
     <div className="exam-subject-hub space-y-6">
       {/* Title, description, canonical and JSON-LD come from levelSeo, which is
@@ -389,17 +395,17 @@ export default function Subject() {
         <CardContent className="flex flex-wrap items-center gap-3 p-4">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" placeholder="Search this subject…" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" placeholder="Search this subject…" aria-label="Search this subject" />
           </div>
           <Select value={topicFilter} onValueChange={setTopicFilter}>
-            <SelectTrigger className="w-[190px]"><SelectValue placeholder="Topic" /></SelectTrigger>
+            <SelectTrigger className="w-[190px]" aria-label={`Topic: ${topicFilterLabel}`}><SelectValue placeholder="Topic" /></SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>All topics</SelectItem>
               {topics.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={difficulty} onValueChange={setDifficulty}>
-            <SelectTrigger className="w-[150px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-[150px]" aria-label={`Difficulty: ${DIFFICULTY_LABELS[difficulty] ?? difficulty}`}><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>Any difficulty</SelectItem>
               <SelectItem value="easy">Easy</SelectItem>
@@ -408,7 +414,7 @@ export default function Subject() {
             </SelectContent>
           </Select>
           <Select value={examType} onValueChange={setExamType}>
-            <SelectTrigger className="w-[150px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-[150px]" aria-label={`Exam type: ${EXAM_TYPE_LABELS[examType] ?? examType}`}><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>Any exam type</SelectItem>
               <SelectItem value="quiz">Quiz</SelectItem>
@@ -432,7 +438,7 @@ export default function Subject() {
           <TabsTrigger value="bank">Question Bank ({visibleAiQuestions.length})</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="materials" id="materials" className="space-y-3 pt-4">
+        <TabsContent value="materials" className="space-y-3 pt-4">
           {visibleLessons.length === 0 && visibleMaterials.length === 0 ? empty("material") : (
             <>
               {visibleLessons.map((l) => {
@@ -507,7 +513,7 @@ export default function Subject() {
           )}
         </TabsContent>
 
-        <TabsContent value="questions" id="questions" className="space-y-3 pt-4">
+        <TabsContent value="questions" className="space-y-3 pt-4">
           {previewQuestions.length === 0 ? empty("questions") : (
             <>
               {previewQuestions.map(questionCard)}
@@ -516,7 +522,7 @@ export default function Subject() {
           )}
         </TabsContent>
 
-        <TabsContent value="exams" id="exams" className="space-y-3 pt-4">
+        <TabsContent value="exams" className="space-y-3 pt-4">
           {visibleQuizzes.length === 0 ? empty("exams") : (
             <>
               {previewQuizzes.map((q) => {
@@ -548,7 +554,7 @@ export default function Subject() {
           )}
         </TabsContent>
 
-        <TabsContent value="bank" id="bank" className="space-y-3 pt-4">
+        <TabsContent value="bank" className="space-y-3 pt-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><Database className="h-5 w-5 text-primary" /> Question Bank</CardTitle>

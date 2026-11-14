@@ -420,14 +420,14 @@ export default function Notes() {
           />
         </div>
         <Select value={subject} onValueChange={setSubject}>
-          <SelectTrigger className="w-full sm:w-[180px]"><SelectValue placeholder="Subject" /></SelectTrigger>
+          <SelectTrigger className="w-full sm:w-[180px]" aria-label={`Subject: ${subject === "all" ? "All subjects" : subjects.find(([id]) => id === subject)?.[1] ?? "All subjects"}`}><SelectValue placeholder="Subject" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All subjects</SelectItem>
             {subjects.map(([id, name]) => <SelectItem key={id} value={id}>{name}</SelectItem>)}
           </SelectContent>
         </Select>
         <Select value={level} onValueChange={setLevel}>
-          <SelectTrigger className="w-full sm:w-[160px]"><SelectValue placeholder="Level" /></SelectTrigger>
+          <SelectTrigger className="w-full sm:w-[160px]" aria-label={`Level: ${level === "all" ? "All levels" : level}`}><SelectValue placeholder="Level" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All levels</SelectItem>
             {LEVEL_FILTER_LABELS.map((label) => (
@@ -436,7 +436,7 @@ export default function Notes() {
           </SelectContent>
         </Select>
         <Select value={type} onValueChange={setType}>
-          <SelectTrigger className="w-full sm:w-[150px]" aria-label="Material type"><SelectValue placeholder="Type" /></SelectTrigger>
+          <SelectTrigger className="w-full sm:w-[150px]" aria-label={`Material type: ${type === "all" ? "All types" : type === "notes" ? "Notes" : "Summaries"}`}><SelectValue placeholder="Type" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All types</SelectItem>
             <SelectItem value="notes">Notes</SelectItem>
@@ -446,7 +446,7 @@ export default function Notes() {
         <Select value={paper} onValueChange={setPaper} disabled={!paperScope}>
           <SelectTrigger
             className="w-full sm:w-[170px]"
-            aria-label="Filter by exam paper"
+            aria-label={`Exam paper: ${paperScope ? (paper === ALL_PAPERS ? "All papers" : paper) : "Paper"}`}
             title={paperScope ? `Filter by paper — ${paperScope.subjectName} ${paperScope.level}` : "Choose one subject and level to filter by paper"}
           >
             <SelectValue placeholder="Paper" />
@@ -530,7 +530,7 @@ export default function Notes() {
                     className={`absolute left-0 top-0 h-full w-[2px] transition-opacity ${studied ? "bg-primary opacity-100" : "opacity-0"}`}
                   />
                   <CardContent className="flex flex-wrap items-center gap-4 p-5">
-                    <span className="num hidden w-7 shrink-0 font-mono text-xs text-muted-foreground/50 sm:block">
+                    <span className="num hidden w-7 shrink-0 font-mono text-xs text-muted-foreground/65 sm:block">
                       {String(i + 1).padStart(2, "0")}
                     </span>
 

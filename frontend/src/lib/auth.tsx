@@ -6,6 +6,7 @@ import { retrySupabase } from "@/lib/net";
 import { shouldBootstrapAuth } from "@/lib/authBootstrap";
 import { SESSION_CHECK_MS, sessionLockFor, type SessionState } from "@/lib/sessionCheck";
 import { clearSessionReplaced, markSessionExpired, markSessionReplaced } from "@/lib/sessionNotice";
+import { clearOfflineData } from "@/lib/offline/cache";
 import type { AssuranceLevel } from "@/lib/mfa";
 import type { User, Session } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
@@ -118,6 +119,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // on boot, which used to fire three identical `user_roles` queries per page
   // load. Coalesce them onto one in-flight request per user.
   const roleRequest = useRef<{ userId: string; promise: Promise<void> } | null>(null);
+  // Tracks a real signed-in account across auth events so the initial
+  // signed-out event does not look like a sign-out worth clearing for.
+  const signedInUser = useRef<string | null>(null);
 
   // AAL comes from the access token's own claim, so reading it is a local decode
   // rather than a round trip; it changes on sign-in and when a code is verified.
@@ -213,6 +217,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
+          signedInUser.current = session.user.id;
           // A successful sign-in makes the "signed out on this tab" note obsolete.
           clearSessionReplaced();
           // Deferred: awaiting a query inside the auth callback can deadlock the
@@ -231,10 +236,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }, 0);
           void refreshAssurance();
         } else {
+          const hadSignedInUser = signedInUser.current !== null;
+          signedInUser.current = null;
           roleRequest.current = null;
           setRole(null);
           setAal(null);
           setRoleLoading(false);
+          // A shared phone must not keep the previous reader's cached bodies,
+          // deck maps or queued reviews after the session ends.
+          if (hadSignedInUser) void clearOfflineData();
         }
         setSessionLoading(false);
       }
@@ -255,12 +265,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // replays the same failing refresh, so clear the local copy.
         if (error) {
           await client.auth.signOut({ scope: "local" }).catch(() => {});
+          await clearOfflineData().catch(() => {});
           if (!active) return;
         }
         const session = error ? null : data?.session ?? null;
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
+          signedInUser.current = session.user.id;
           clearSessionReplaced();
           fetchRole(session.user.id);
           void refreshAssurance();
@@ -300,6 +312,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       else markSessionReplaced();
       // Local scope only: another device may own the server-side session now.
       await client.auth.signOut({ scope: "local" }).catch(() => {});
+      await clearOfflineData().catch(() => {});
       // Stop this effect's own callers: a tick that lands between the sign-out
       // and the re-render would query as an anonymous visitor and could replace
       // the "expired" notice with a "replaced" one.
@@ -366,10 +379,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // failed is the worse outcome, and GoTrue has already dropped the token.
       console.error("auth: sign-out request failed", error);
     } finally {
+      signedInUser.current = null;
       setUser(null);
       setSession(null);
       setRole(null);
       setAal(null);
+      await clearOfflineData().catch(() => {});
     }
   };
 

@@ -320,7 +320,9 @@ describe("study pages", () => {
     expect(fill(levelMeta!.description), "level description template").toBe(level.description);
   });
 
-  it("prerenders every study page with its own head", () => {
+  // Reads 2,759 prerendered files; the 5 s default flakes when the full suite
+  // runs in parallel on Windows, so this one gets room for its I/O.
+  it("prerenders every study page with its own head", { timeout: 15_000 }, () => {
     const levels = new Set(levelPaths());
     const heads = [
       ...LEVEL_MANIFEST.map((level) => levelHead(level)),

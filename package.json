@@ -17,6 +17,7 @@
     "check:migrations": "node scripts/check-migrations.cjs",
     "check:project-ref": "node scripts/check-project-ref.cjs",
     "seo:search-console": "node scripts/search-console-snapshot.cjs",
+    "monitor:uptime": "node scripts/uptime-check.cjs",
     "build:single": "vite build --config vite.single.config.ts && node scripts/build-single-file.cjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
@@ -92,6 +93,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^9.32.0",
     "@playwright/test": "^1.55.0",
     "@tailwindcss/typography": "^0.5.16",

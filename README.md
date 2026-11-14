@@ -9,6 +9,7 @@ Edge Functions, Storage) behind it.
 - Security review: [`SECURITY-REVIEW.md`](SECURITY-REVIEW.md)
 - Test plan and last results: [`TEST-PLAN.md`](TEST-PLAN.md), [`TEST-REPORT.md`](TEST-REPORT.md)
 - Launch checklist: [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md)
+- 1.5.0 Windows/Android release checklist: [`LAUNCH-CHECKLIST-PRODUCTION.md`](LAUNCH-CHECKLIST-PRODUCTION.md)
 - Agent/engineering notes: [`AGENTS.md`](AGENTS.md)
 
 ## Run it locally
