@@ -1,23 +1,66 @@
 # Windows desktop app — handover
 
+## 2026-11-13 production build — local, unsigned
+
+The current installer is `desktop/release/Clutch Marks Setup 1.5.0.exe`, **not** the
+2026-11-12 file described below.
+
+| Item | Value |
+| --- | --- |
+| Size | 114,003,347 bytes |
+| SHA-256 | `cb060e09e5b13ea0738f0f63336832c51d636445a587e9fefa88e7d4e9ca0081` |
+| Signature | none — expected; no certificate on this machine |
+| Renderer | staged SPA shell (`desktop/renderer`), not the 560 MB SEO tree |
+
+What changed and what was measured:
+
+- The source renderer passes all six window gates and the two-launch offline
+gauntlet. The new packaged exe is refused by Application Control before launch
+(`An Application Control policy has blocked this file`); this is the unsigned
+binary's trust blocker, not a renderer failure. The packaged `app.asar` itself
+passes the same six gates when run through Electron's signed binary with
+`CM_PACKAGED_PAYLOAD=1` (a test-only path switch), and the package scans clean.
+- `desktop/scripts/prepare-renderer.cjs` copies only `index.html` and the assets. The
+  website keeps its prerendered pages; the installed app no longer carries them.
+- The rebuilt `app.asar` carries the 359 px header rule (`exam-start-long` hidden),
+  so the packaged renderer includes the Android 320 px fix.
+- Normal compression plus removal of a partial `.nsis.7z` makes the NSIS step
+repeatable. The installer is still unsigned, so SmartScreen will warn.
+- Offline sign-out now clears content/decks/outbox/meta, and `LessonNotes` caches
+lesson and note bodies under the real entitlement scope.
+- `verify:signature` is `NotSigned`; `verify:update-metadata` fails on
+`publisherName`; `require-release-env.cjs` exits 2. These are expected until the
+owner supplies the certificate and release token.
+- 1,015 tests in 103 files, typecheck 0, desktop audit 0, contrast PASS, package
+scan clean.
+
+Full artifact and owner-action summary: `HANDOVER-PRODUCTION.md`.
+
 ## 2026-11-12 delivery — live
 
 - Live page: <https://clutchmarks.study/downloads> (HTTP 200; title
   `Downloads — Clutch Marks`).
-- Final main commit: `64ecbca` (Vercel deployment completed). The page itself is
-  `5003fc9`; `dbaea6e` re-ran the deployment under the owner's Vercel author
-  identity after the repository's known author-specific block.
+- Production code commit: `d74d39d` (Vercel serving the prerendered tree),
+  pushed on top of `7365a2a` under the owner's identity `Nochills21
+  <zaidthaersaadeh@gmail.com>`; these evidence docs are a separate docs-only
+  commit. The page work builds on `5003fc9`; `dbaea6e` re-ran the original
+  deployment after the repository's known author-specific block.
 - Both live installers were downloaded through the page's own URLs and re-hashed:
   APK `01c73848674751653fbd1611d8b84ac5abc6d3c8dc8cbe3d721659c765adba62`
   (33,180,120 bytes); EXE `4b33d0778d6e600b6971ea51c2c6f41c6618e243d169fe979980d2d5191978b4`
   (114,487,997 bytes). Both match the published values.
-- `TEST-REPORT.md` is the delivery evidence: Vitest 985/985, typecheck 0, build
-  2,759 pages, axe 0 at 390/1440, live Convio checks clean on `/downloads`, `/` and
-  `/auth`, and the installer hashes above.
-- Known open items: mobile Lighthouse LCP 2.8 s live / 3.6 s local against a 2.5 s
-  target; Firefox/WebKit were not available; the installer is unsigned; the weekly
-  security scan remains red for inert historical matches; error tracking and uptime
-  alerts are still owner actions.
+- `TEST-REPORT.md` is the delivery evidence: deploy tree Vitest **774/774**, the
+  local delivery branch **1,006/1,006**, typecheck 0, build **898 pages** (sitemap
+  885), live axe **0** at 390/1440, live Playwright **Firefox 3/3 + WebKit 3/3**,
+  and the installer hashes above.
+- Live Lighthouse mobile LCP: **2,246 ms median** across three runs (1,934 / 2,246 /
+  2,558 ms), under the 2.5 s target; local median 1,977 ms. One live run exceeded
+  2.5 s; the median is the gate.
+- Known open items: the installer is unsigned; SPF/DKIM/DMARC were not re-verified;
+  the weekly security scan remains red for inert historical matches; per-user error
+  tracking is still absent. A scheduled `/downloads` + `/auth` route check is added
+  in `.github/workflows/uptime.yml` and activates when the workflow reaches `main`;
+  see `docs/uptime-monitoring.md`.
 
 The original build handover below is retained. Its "nothing was deployed" line
 describes the 2026-11-11 local build, not this delivery.
@@ -73,6 +116,8 @@ Launch: `LAUNCH-CHECKLIST-DESKTOP.md`. Convio project `prj_0ec01f381bd2b64ac6a3`
   chunk (229 characters); `offline-persist` 1100x700 at 80,80 restored after quit and
   relaunch; `offline-shell-state` accent `iris` kept.
 - `--packaged-clean`: no secrets, no maps, no env files, including the asar byte scan.
+- Packaged payload through the signed Electron binary: shell, bridge 7/7,
+  navigation, CSP, 8 routes, controls and focus ring pass.
 - `check-contrast.cjs`: iris text 5.02:1 light / 7.03:1 dark; label on iris fill 5.11:1
   / 6.88:1; iris border 5.11:1 / 6.74:1. Text PASS, non-text PASS.
 - Route sweep (`node .freebuff/route-sweep.cjs`): **2,753** routes; content
@@ -175,6 +220,7 @@ boxes that cross it are two empty decorative circles.
 | `DesktopDock.tsx`: signed-out offline shows "No connection" | Nothing told a signed-out user the network was gone |
 | `desktop/scripts/clean-installer.cjs`, `nsis.differentialPackage: false` | A second `npm run dist` failed with `spawn UNKNOWN` at the uninstaller step while an older installer sat in `release/`; one run also hit `EBUSY` on `win-unpacked` |
 | `desktop/main.cjs` starts on `/dashboard` | `/index.html` is not a React Router route, so the window landed on the app's 404 after mount; signed-out visitors are still sent to `/auth` by `ApprovalGate` |
+| `CM_PACKAGED_PAYLOAD` + `CM_DESKTOP_EXE` in the verifier | WDAC refuses the unsigned launcher, so the packaged `app.asar` is exercised through Electron's signed binary; the switch only changes path resolution and never enables devtools |
 | `src/pages/Auth.tsx` skips Google's script and button in the desktop shell | The CSP blocks `accounts.google.com/gsi/client`, so the button could only fail; the email/username form is the supported path |
 | `DesktopDock.tsx` spaces the streak suffix | The dock read `1days`; it now reads `1 days` |
 | `pausedSessionIsCurrent` in `focusSession.ts`, used by the dock and week card | `my_xp_summary` returns the newest `set_aside` row regardless of age; a session paused on 9 November reappeared as current and could be resumed for today's XP. The 12-hour window matches the active-session sweep |

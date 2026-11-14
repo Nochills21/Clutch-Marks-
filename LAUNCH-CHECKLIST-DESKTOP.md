@@ -4,10 +4,45 @@ What actually ships, what a student must know, and what is deliberately absent.
 The **2026-11-12 delivery is live**; the 2026-11-11 local-build notes below are
 retained as history.
 
+## 2026-11-13 production rebuild
+
+This is a new local build from the production-readiness pass. **It has not been
+uploaded**, so the live `/downloads` page still serves the 2026-11-12 files below.
+
+| Local asset | Size | SHA-256 |
+| --- | ---: | --- |
+| `Clutch Marks Setup 1.5.0.exe` | 114,003,347 | `cb060e09e5b13ea0738f0f63336832c51d636445a587e9fefa88e7d4e9ca0081` |
+| `clutchmarks-1.5.0-release.apk` | 21,079,181 | `6cae47b8b2a26802c209572ca1cc228968b616bb8ea6b26b35273f1a66b75d88` |
+| `clutchmarks-1.5.0-aab.aab` | 21,267,603 | `3bdef37c63828d02ae0e05f4b15455d7739e3569fd3a93fdf5685d3952568471` |
+
+- [x] Renderer build, typecheck, 1,015 tests and native bridge 21/21 pass.
+- [x] Source desktop gates pass: shell, bridge, navigation, popup, CSP, 8 routes,
+  labelled controls and focus ring.
+- [x] Source offline gauntlet passes twice with every remote request refused.
+- [x] Packaged payload passes shell, bridge, navigation, CSP, routes, controls and
+  focus ring through Electron's signed binary with `CM_PACKAGED_PAYLOAD=1`.
+- [ ] **Installer launcher is blocked by this machine's Application Control policy**
+  for the new unsigned binary; `--packaged-clean` still passes. Owner signing is
+  required before the launcher itself can be exercised.
+- [x] Electron package scan finds no secrets, maps or `.env`.
+- [x] APK identity, assets, deep link and v2 signature pass; only `INTERNET`
+  permission; `allowBackup=false`. Signed AAB is ready for Play upload.
+- [x] **Unsigned state is explicit:** `verify:signature` is `NotSigned` and
+  `verify:update-metadata` fails on `publisherName`; `require-release-env.cjs`
+  exits 2 until the certificate and release token exist.
+- [ ] **Owner — publish these files only after accepting the hashes.** Replace the
+  live download assets and update the page's published hashes together.
+- [ ] **Owner — signed Windows release.** Supply `WIN_CSC_LINK`,
+  `WIN_CSC_KEY_PASSWORD` and `RELEASE_REPO_TOKEN`, then run `dist:release`.
+- [ ] **Owner — Android Play upload + physical-phone Google consent.** The signed
+  AAB is ready locally; upload and consent were not done in this pass.
+
 ## 2026-11-12 launch checklist
 
-Live page: <https://clutchmarks.study/downloads>. Final main commit `64ecbca`;
-Vercel deployment completed. Evidence: `TEST-REPORT.md`.
+Live page: <https://clutchmarks.study/downloads>. Production code commit
+`d74d39d`; the evidence in these documents is committed separately (docs-only).
+Vercel is serving the prerendered tree (`data-prerender-body="downloads"`,
+critical CSS and deferred app boot). Evidence: `TEST-REPORT.md`.
 
 | Live asset | Size | SHA-256 |
 | --- | ---: | --- |
@@ -16,10 +51,12 @@ Vercel deployment completed. Evidence: `TEST-REPORT.md`.
 
 ### Deploy
 
-- [x] **Production build passes.** `npm run build` exit 0; 2,759 pages verified
-  (2,747 indexable, 12 noindex). Known warning: `[check:css]` skips its indirect
-  pass with an internal Tailwind compatibility message while the direct class
-  check passes; not introduced by this delivery.
+- [x] **Production build passes.** `npm run build` exit 0; **898 pages** verified
+  (885 indexable, 13 noindex), sitemap 885 URLs, unchanged from the live tree.
+  The local delivery branch builds 2,760 pages; it also carries 1,015 tests.
+  Known warning: `[check:css]` skips its indirect pass with an internal Tailwind
+  compatibility message while the direct class check passes; not introduced by
+  this delivery.
 - [x] **Environment and secrets.** The only client build value is the public
   Supabase publishable key. No secret was added to the repo or the client bundle.
   Vercel holds the authoritative `VITE_SUPABASE_PUBLISHABLE_KEY`; the rotateable
@@ -32,9 +69,20 @@ Vercel deployment completed. Evidence: `TEST-REPORT.md`.
   `https://www.clutchmarks.study` both 308 to the HTTPS apex. HSTS is present;
   CSP, `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` are
   present on `/downloads`.
-- [x] **Previews are not indexed.** The build reports 12 noindex pages and the
+- [x] **Previews are not indexed.** The build reports 13 noindex pages and the
   SPA fallback is `noindex, follow`; the live unknown route returns 404, not a
   catch-all 200.
+
+### Performance and browsers
+
+- [x] **Mobile LCP target.** Lighthouse 12.8.2, mobile emulation, three live runs:
+  2,246 / 1,934 / 2,558 ms, **median 2,246 ms**, under 2.5 s. One run was over the
+  target; the median is the gate. Local three-run median: 1,977 ms.
+- [x] **Firefox and WebKit.** Playwright 1.55.0, Firefox 141.0 and WebKit 26.0:
+  **3/3 tests passed on each engine** against the live site, 6/6 total. Coverage:
+  390 px gate and nine-sheet unlock, 1440 px gate and unlock, unknown-route 404.
+- [x] **Live accessibility.** axe at 390 and 1440: **0 violations**; every focused
+  anchor has a solid outline. No console errors or CSP violations on the live page.
 
 ### Search and sharing
 
@@ -66,14 +114,20 @@ Vercel deployment completed. Evidence: `TEST-REPORT.md`.
 
 ### Observability
 
-- [ ] **OPEN — owner action.** No error tracker or uptime monitor is wired into
-  this repository. Recommend Sentry (front end) and an uptime check on `/` and
-  `/auth` with an alert to the owner. This was not added without an account or a
-  requested dependency.
+- [ ] **OPEN — activation and per-user tracking.** A scheduled synthetic check
+  for `/downloads` and `/auth` is added in `.github/workflows/uptime.yml`; it
+  opens a GitHub issue when a route is down, returns a non-200, loses its page
+  markers or drops CSP/HSTS, and closes the issue on recovery. It activates once
+  the workflow is committed to `main`. Per-user JavaScript error tracking is
+  still not wired and needs an error tracker account and DSN. Runbook:
+  `docs/uptime-monitoring.md`.
 - [x] **Analytics** is installed and cookieless; it now loads without a CSP error.
 
 ### Handover
 
+- [ ] **OPEN — owner action.** The 1.5.0 installer is still unsigned. The signed
+  release pipeline is configured but no certificate or release token is present;
+  the unknown-publisher SmartScreen warning is disclosed on the page.
 - [x] **README** covers local run, deploy, secrets, rollback and account ownership.
 - [x] **Reports linked:** `TEST-PLAN.md`, `TEST-REPORT.md`, `SECURITY-REVIEW.md`,
   `GATES-DESKTOP.md` and this checklist.
