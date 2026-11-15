@@ -1,7 +1,7 @@
 {
   "name": "clutchmarks-mobile",
   "private": true,
-  "version": "1.5.0",
+  "version": "2.0.0",
   "type": "module",
   "description": "Android shell for Clutch Marks (Capacitor). The web app itself lives at the repo root and is untouched by this package.",
   "scripts": {
@@ -9,6 +9,7 @@
     "sync": "npm run prepare:www && cap sync android",
     "apk:debug": "node scripts/build-apk.cjs debug",
     "apk:release": "node scripts/build-apk.cjs release",
+    "aab:release": "node scripts/build-apk.cjs aab",
     "test": "node scripts/test-native-bridge.cjs"
   },
   "dependencies": {

@@ -260,15 +260,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     retrySupabase(() => client.auth.getSession(), { attempts: 3 })
       .then(async ({ data, error }) => {
         if (!active) return;
-        // A refresh token the server rejects (revoked, expired, or left over from
-        // an old project) comes back as `error`. Keeping it means every visit
-        // replays the same failing refresh, so clear the local copy.
+        // A restore that could not get an answer is not a rejected token.
+        // supabase-js has already dropped the stored session when the server
+        // refused the refresh, and `onAuthStateChange` has reported whatever
+        // session the browser still holds; signing out here on top of that
+        // ended a live session mid-pass after one dropped request.
         if (error) {
-          await client.auth.signOut({ scope: "local" }).catch(() => {});
-          await clearOfflineData().catch(() => {});
-          if (!active) return;
+          console.warn("auth: could not restore the session, keeping the stored one", error);
+          return;
         }
-        const session = error ? null : data?.session ?? null;
+        const session = data?.session ?? null;
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {

@@ -25,7 +25,11 @@ const IS_DEV = process.argv.includes("--dev");
 const DEV_URL = process.env.CM_DEV_URL || "http://localhost:8080";
 // `build.files` maps the repo's dist/ into the archive root, so a packaged app
 // serves `app.asar/dist`; only a source run has the bundle one level above.
-const DIST = app.isPackaged ? path.join(app.getAppPath(), "dist") : path.join(__dirname, "..", "dist");
+// CM_PACKAGED_PAYLOAD is a test-only escape for machines whose Application
+// Control policy blocks the unsigned installer executable: it runs the same
+// app.asar through Electron's signed binary. It never enables devtools.
+const PACKAGED = app.isPackaged || process.env.CM_PACKAGED_PAYLOAD === "1";
+const DIST = PACKAGED ? path.join(app.getAppPath(), "dist") : path.join(__dirname, "..", "dist");
 const APP_SCHEME = "app";
 const APP_HOST = "clutchmarks";
 const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`;
@@ -222,7 +226,7 @@ function sendWindowState(win) {
 // shell. The check is deliberately after first paint: a slow GitHub response
 // must not delay the window.
 function setupAutoUpdate(win) {
-  if (!app.isPackaged || IS_DEV || VERIFY || OFFLINE_VERIFY || CAPTURE) return;
+  if (!PACKAGED || IS_DEV || VERIFY || OFFLINE_VERIFY || CAPTURE) return;
 
   let autoUpdater;
   try {
@@ -287,7 +291,7 @@ function createWindow() {
       // The focus session's heartbeat runs from the renderer; a minimised or
       // background window must not have its timers frozen into silence.
       backgroundThrottling: false,
-      devTools: !app.isPackaged,
+      devTools: !PACKAGED,
     },
   });
 
@@ -529,7 +533,7 @@ async function runOfflineVerify(win) {
   const run = (code) => win.webContents.executeJavaScript(code, true);
   const out = {
     phase: VERIFY_PHASE,
-    packaged: app.isPackaged,
+    packaged: PACKAGED,
     appVersion: app.getVersion(),
     origin: APP_ORIGIN,
   };

@@ -34,7 +34,13 @@ import {
   type Sample,
 } from "@/lib/pseudocode";
 import { decodeProgram, encodeProgram } from "@/lib/pseudocode/share";
-import { runBattery, type BatteryCase, type BatteryResult } from "@/lib/pseudocode/battery";
+import type { BatteryCase, BatteryResult } from "@/lib/pseudocode/battery";
+import {
+  EXAM_STORAGE_KEY,
+  judgeScript,
+  type ExamVerdict,
+  type StoredExamVerdict,
+} from "@/lib/pseudocode/exam";
 import { useToast } from "@/hooks/useToast";
 
 /** One line of the syntax reference, tagged with the level that introduces it. */
@@ -94,6 +100,8 @@ export default function Pseudocode() {
     { id: "case-1", name: "Case 1", inputs: "", expected: "" },
   ]);
   const [battery, setBattery] = useState<BatteryResult | null>(null);
+  // The exam-style verdict for the same run: a mark, not a pass count.
+  const [exam, setExam] = useState<ExamVerdict | null>(null);
   const nextBatteryId = useRef(2);
   // The fix is opt-in: after a failed run the student reads the error first,
   // and asks for the remedy when they want it rather than being handed both
@@ -206,7 +214,31 @@ export default function Pseudocode() {
     setResult(null);
     setShowFix(false);
     setBattery(null);
+    setExam(null);
   }, [source, level, inputsText, files]);
+
+  // A mark belongs to the program it was awarded for, so a stored verdict is
+  // restored only while that program is still in the editor.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(EXAM_STORAGE_KEY);
+      if (!raw) return;
+      const stored = JSON.parse(raw) as StoredExamVerdict;
+      if (stored && stored.source === source && stored.level === level && Number.isFinite(stored.mark)) {
+        setExam({
+          mark: stored.mark,
+          total: stored.total,
+          grade: stored.grade,
+          headline: stored.headline,
+          detail: stored.detail,
+          battery: null,
+        });
+      }
+    } catch {
+      // A corrupt or unavailable store is not an error the student can act on.
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const updateBatteryCase = (id: string, patch: Partial<BatteryCase>) => {
     setBatteryCases((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -227,7 +259,24 @@ export default function Pseudocode() {
   };
 
   const runCases = () => {
-    setBattery(runBattery(source, level, batteryCases, files));
+    const verdict = judgeScript(source, level, batteryCases, files);
+    setBattery(verdict.battery);
+    setExam(verdict);
+    try {
+      const stored: StoredExamVerdict = {
+        mark: verdict.mark,
+        total: verdict.total,
+        grade: verdict.grade,
+        headline: verdict.headline,
+        detail: verdict.detail,
+        level,
+        source,
+        at: new Date().toISOString(),
+      };
+      window.localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(stored));
+    } catch {
+      // A full or blocked store does not change the mark on screen.
+    }
   };
 
   // Ctrl/⌘ + Enter runs from anywhere on the page, which is the muscle memory a
@@ -851,6 +900,17 @@ export default function Pseudocode() {
                   <Play className="h-3.5 w-3.5" /> Run all cases
                 </Button>
               </div>
+
+              {exam && (
+                <div
+                  className="rounded-lg border border-border/60 bg-muted/30 p-3"
+                  aria-live="polite"
+                  aria-label="Teacher mark"
+                >
+                  <p className="text-sm font-semibold">Teacher mark: {exam.headline}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{exam.detail}</p>
+                </div>
+              )}
 
               {battery && (
                 <div className="space-y-3" aria-live="polite" aria-label="Test case results">

@@ -73,6 +73,37 @@ const clearCramDeadline = (key: string | null) => {
   }
 };
 
+// A finished pass is a fact about the note, not about this tab: without this
+// marker a reload after finishing handed out a fresh five minutes and the same
+// sheet could be read as often as the student liked. "Start again" clears it.
+const CRAM_DONE_PREFIX = "cm-cram-done:";
+const cramDoneKey = (userId: string | undefined, materialId: string | undefined) =>
+  userId && materialId ? `${CRAM_DONE_PREFIX}${userId}:${materialId}` : null;
+const readCramDone = (key: string | null): boolean => {
+  if (!key) return false;
+  try {
+    return window.localStorage.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+};
+const writeCramDone = (key: string | null) => {
+  if (!key) return;
+  try {
+    window.localStorage.setItem(key, "1");
+  } catch {
+    // Storage unavailable: the completion still lives in the database.
+  }
+};
+const clearCramDone = (key: string | null) => {
+  if (!key) return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Nothing to clean up.
+  }
+};
+
 interface MaterialPage {
   id: string;
   title: string;
@@ -140,6 +171,14 @@ export default function NoteView() {
       return;
     }
     if (cramEndsAt !== null) return;
+    // A pass finished on this note stays finished across a reload.
+    if (readCramDone(cramDoneKey(user?.id, materialId))) {
+      cramSavedRef.current = true;
+      setCramEndsAt(null);
+      setCramRemaining(0);
+      setCramComplete(true);
+      return;
+    }
     const key = cramKey(user?.id, materialId);
     const stored = readCramDeadline(key);
     // A stored deadline in the future is the pass the student was in the middle
@@ -203,6 +242,7 @@ export default function NoteView() {
         // Saved: the pass is over, so a reload must not resume a finished
         // clock and its deadline is not needed any more.
         clearCramDeadline(cramKey(user.id, material.id));
+        writeCramDone(cramDoneKey(user.id, material.id));
       }
     })();
     return () => {
@@ -333,7 +373,10 @@ export default function NoteView() {
   // A locked note's body is refused by the server, so "no body" cannot be read as
   // "no note": wait for the lock decision and let it answer, or a paid note would
   // report itself missing.
-  if (loading || (material && !material.content && !lockResolved)) {
+  // A background re-read keeps the note on screen: replacing a loaded note with
+  // a skeleton also tears down the cram pass, so a slow refresh used to take the
+  // clock and its controls away mid-session.
+  if ((!material && loading) || (material && !material.content && !lockResolved)) {
     return <div className="space-y-3"><Skeleton className="h-10 w-48" /><Skeleton className="h-40 rounded-xl" /></div>;
   }
 
@@ -419,6 +462,7 @@ export default function NoteView() {
     setCramComplete(true);
   };
   const restartCram = () => {
+    clearCramDone(cramDoneKey(user?.id, materialId));
     const endsAt = Date.now() + CRAM_SECONDS * 1000;
     writeCramDeadline(cramKey(user?.id, materialId), endsAt);
     setCramEndsAt(endsAt);

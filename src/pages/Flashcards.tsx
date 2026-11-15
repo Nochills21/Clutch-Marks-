@@ -383,6 +383,7 @@ export default function Flashcards() {
           hint="Tap to reveal answer"
           flipped={flipped}
           onFlip={() => setFlipped(!flipped)}
+          cardId={card.id}
         />
 
         {flipped && (

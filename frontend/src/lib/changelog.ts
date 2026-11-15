@@ -20,6 +20,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "2.0.0",
+    title: "Every topic, fully taught",
+    changes: [
+      "All 356 topics across the 16 subjects now open a full revision note and a summary, written out rather than left as placeholders.",
+      "Past papers sit beside every topic, and the marker grades a written answer against the paper's mark scheme and names the command words it missed.",
+      "The command-word reference covers all 36 words the boards use, and every question that tests one is covered by it.",
+      "A five-minute cram session now finishes cleanly and credits the cards you actually reviewed.",
+      "Progress reflects the work you do: notes read, papers marked, flashcards reviewed and pseudocode runs all count.",
+    ],
+  },
+  {
     version: "1.5.0",
     title: "Progress and mastery, together",
     changes: [
