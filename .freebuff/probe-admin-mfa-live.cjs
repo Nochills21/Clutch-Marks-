@@ -10,34 +10,29 @@
 //
 // The owner's account is never enrolled (a probe cannot hold their authenticator);
 // a throwaway admin is created for the run and deleted afterwards.
-const fs = require("fs");
-const https = require("https");
+//
+// Credentials: this used to read `service_role` out of GET /api-keys. That key is a
+// legacy JWT and answers `401 Legacy API keys are disabled`, and the modern secret
+// key the same endpoint lists is masked, so the whole run died before its first
+// check. It now uses the two paths that work (see .freebuff/lib/supabase.cjs):
+//
+//   * the throwaway account is created by GoTrue signup with the publishable key —
+//     the same path a student takes, not an admin API that needs a secret;
+//   * everything administrative — granting the role, reading the owner, deleting
+//     the fixtures — goes through Management API `sql()`, which runs as the project
+//     owner and needs no project key. `enforce_user_roles_writer` allows that grant
+//     precisely because a SQL request carries no end-user JWT.
 const crypto = require("crypto");
 const { createClient } = require("@supabase/supabase-js");
+const { sql, publishable, PROJECT_REF } = require("./lib/supabase.cjs");
 
-const TOKEN = (fs.readFileSync(".freebuff/get-keys.cjs", "utf8").match(/sbp_[a-f0-9]+/) || [])[0];
-const ENV = fs.readFileSync(".env", "utf8");
-const REF = (ENV.match(/VITE_SUPABASE_PROJECT_ID\s*=\s*"?([\w-]+)"?/) || [])[1];
-const ANON = (ENV.match(/VITE_SUPABASE_PUBLISHABLE_KEY\s*=\s*"?([\w.-]+)"?/) || [])[1];
-const SUPABASE_URL = `https://${REF}.supabase.co`;
+const SUPABASE_URL = `https://${PROJECT_REF}.supabase.co`;
 
-function management(path) {
-  return new Promise((resolve, reject) => {
-    https
-      .get({ hostname: "api.supabase.com", path: `/v1/projects/${REF}${path}`, headers: { Authorization: `Bearer ${TOKEN}` } },
-        (res) => {
-          let d = "";
-          res.on("data", (c) => (d += c));
-          res.on("end", () => resolve(d));
-        })
-      .on("error", reject);
+/** A browser-equivalent client: publishable key, no persisted session. */
+const anonClient = () =>
+  createClient(SUPABASE_URL, publishable(), {
+    auth: { persistSession: false, autoRefreshToken: false },
   });
-}
-
-async function serviceKey() {
-  const keys = JSON.parse(await management("/api-keys"));
-  return (keys.find((k) => k.name === "service_role") || {}).api_key;
-}
 
 // ── TOTP (RFC 6238, SHA-1, 6 digits, 30s) ────────────────────────────────────
 // Written out rather than pulled from a package: the probe must be able to prove
@@ -87,29 +82,43 @@ function check(label, ok, detail) {
   console.log(`${ok ? "PASS" : "FAIL"}  ${label}${detail ? `  — ${detail}` : ""}`);
 }
 
+/** The real owner: an admin row that is not this run's fixture. */
+const ownerRow = (excludeId) =>
+  sql(`select p.user_id, p.email, p.username,
+              (select count(*)::int from auth.mfa_factors f where f.user_id = p.user_id) as factors
+         from public.profiles p
+         join public.user_roles r on r.user_id = p.user_id and r.role = 'admin'
+        where p.user_id <> '${excludeId}'
+        order by p.user_id
+        limit 1`);
+
 (async () => {
-  const admin = createClient(SUPABASE_URL, await serviceKey());
   const stamp = crypto.randomUUID().slice(0, 6);
   const email = `mfa-admin-${stamp}@igcse-platform.local`;
   const password = `Mfa-${stamp}-Zz9!`;
   let userId = null;
+  let ownerBefore = null;
 
   try {
-    // ── a throwaway admin, provisioned the way admin access is granted: SQL ──
-    const created = await admin.auth.admin.createUser({
+    // ── a throwaway admin, provisioned the way a student arrives, then granted ──
+    const signup = await anonClient().auth.signUp({
       email,
       password,
-      email_confirm: true,
-      user_metadata: { full_name: "MFA Probe" },
+      options: { data: { full_name: "MFA Probe" } },
     });
-    if (created.error) throw created.error;
-    userId = created.data.user.id;
-    const grant = await admin.from("user_roles").insert({ user_id: userId, role: "admin", is_approved: true });
-    if (grant.error) throw grant.error;
+    if (signup.error) throw signup.error;
+    userId = signup.data.user?.id ?? null;
+    if (!userId) throw new Error("signup returned no user");
+    // SQL, not the browser: user_roles has no write policy for end-user sessions.
+    await sql(
+      `insert into public.user_roles (user_id, role, is_approved) values ('${userId}', 'admin', true)
+       on conflict do nothing`,
+    );
+    ownerBefore = (await ownerRow(userId))[0] ?? null;
     check("throwaway admin provisioned by SQL", true, userId);
 
     // ── AAL1: password only ─────────────────────────────────────────────────
-    const client = createClient(SUPABASE_URL, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
+    const client = anonClient();
     const signIn = await client.auth.signInWithPassword({ email, password });
     if (signIn.error) throw signIn.error;
     const aal1 = aalOf(signIn.data.session);
@@ -154,7 +163,7 @@ function check(label, ok, detail) {
     // ── enroll, then the same calls at AAL2 ────────────────────────────────
     const enroll = await client.auth.mfa.enroll({ factorType: "totp", friendlyName: "Probe authenticator" });
     if (enroll.error || !enroll.data?.totp?.secret) throw enroll.error ?? new Error("no TOTP secret returned");
-    check("TOTP enrollment returns a secret and QR", Boolean(enroll.data.totp.secret) && enroll.data.totp.qr_code.startsWith("data:image"),
+    check("TOTP enrollment returns a secret and QR", Boolean(enroll.data.totp.secret) && enroll.data.totp.qr_code.startsWith("data:image/"),
       `factor=${enroll.data.id}`);
 
     const challenge = await client.auth.mfa.challenge({ factorId: enroll.data.id });
@@ -201,23 +210,36 @@ function check(label, ok, detail) {
     check("AAL2 passes the manage-accounts second-factor gate", acct2Status !== 403, `HTTP ${acct2Status ?? "200"}`);
 
     // ── the owner is untouched ─────────────────────────────────────────────
-    const ownerFactors = await admin
-      .from("profiles")
-      .select("user_id, email, username")
-      .eq("user_id", (await admin.from("user_roles").select("user_id").eq("role", "admin").neq("user_id", userId)).data?.[0]?.user_id ?? "")
-      .maybeSingle();
-    check("the real owner account exists and was not enrolled by the probe", Boolean(ownerFactors.data?.email),
-      `${ownerFactors.data?.username ?? "?"} has ${ownerFactors.data ? "its own factors" : "none"}`);
+    // Compared against the count taken before the run: asserting "has factors"
+    // would pass whether or not this probe enrolled one more.
+    const ownerAfter = (await ownerRow(userId))[0] ?? null;
+    check(
+      "the real owner account exists and was not enrolled by the probe",
+      Boolean(ownerAfter?.email) && (ownerAfter?.factors ?? -1) === (ownerBefore?.factors ?? -2),
+      `${ownerAfter?.username ?? "?"} factors ${ownerBefore?.factors ?? "?"} → ${ownerAfter?.factors ?? "?"}`,
+    );
   } finally {
-    if (userId) {
-      await admin.from("announcements").delete().like("title", "mfa probe%");
-      await admin.auth.admin.deleteUser(userId).catch(() => {});
-    }
-    const { data: leftovers } = await admin.auth.admin.listUsers();
-    for (const user of leftovers?.users ?? []) {
-      if (user.email?.startsWith("mfa-admin-") && user.email.endsWith("@igcse-platform.local")) {
-        await admin.auth.admin.deleteUser(user.id).catch(() => {});
+    // Cleanup is part of the contract: a leftover admin is worse than a failed run,
+    // so a refused delete is reported and fails the probe rather than vanishing.
+    const cleanup = async (label, statement) => {
+      try {
+        await sql(statement);
+      } catch (error) {
+        console.error(`CLEANUP FAILED (${label}): ${String(error.message).slice(0, 200)}`);
+        results.push({ label: `cleanup: ${label}`, ok: false });
+        process.exitCode = 1;
       }
+    };
+
+    if (userId) {
+      await cleanup("probe announcements", `delete from public.announcements where title like 'mfa probe%'`);
+      await cleanup("probe account", `delete from auth.users where id = '${userId}'`);
+    }
+    const leftovers = await sql(
+      `select id from auth.users where email like 'mfa-admin-%@igcse-platform.local'`,
+    ).catch(() => []);
+    for (const row of leftovers) {
+      await cleanup(`leftover ${row.id}`, `delete from auth.users where id = '${row.id}'`);
     }
     console.log("\nfixtures removed");
   }

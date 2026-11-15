@@ -278,16 +278,37 @@ function check(name, pass, detail) {
     where n.nspname = 'public' and p.proname in (
       'handle_new_user', 'log_student_activity', 'notify_admins_error_feedback',
       'notify_admins_new_feedback', 'notify_feedback_reply', 'pdpl_notify_admins_of_request',
-      'pdpl_snapshot_request_email', 'send_welcome_email', 'trg_practice_attempt_objective',
+      'pdpl_snapshot_request_email', 'send_welcome_email', 'record_objective_evidence',
       'xp_on_flashcard_review', 'xp_on_lesson_complete', 'xp_on_material_complete',
-      'rls_auto_enable', 'get_profile_id')`);
+      'rls_auto_enable', 'get_profile_id',
+      -- added 2026-11-10 (20261110180000): four trigger bodies shipped PUBLIC
+      -- EXECUTE by default. Unreachable as plain calls, but surface with no
+      -- purpose, and a CREATE OR REPLACE re-adds it.
+      'snapshot_content_revision', 'write_admin_audit_log',
+      'protect_profile_identity_fields', 'enforce_user_roles_writer')`);
   check(
     "internal definer functions are not browser-executable",
-    internal.length === 14 && internal.every((r) => r.anon_can === false && r.auth_can === false),
+    internal.length === 18 && internal.every((r) => r.anon_can === false && r.auth_can === false),
     internal.filter((r) => r.anon_can || r.auth_can).map((r) => r.proname).join(", ") || `found ${internal.length}`,
   );
 
-  // 15. No public bucket: a public bucket serves any object to anyone with the
+  // 15. The evidence ledger and its projection are server-written. Browser
+  //     roles may read what RLS allows, but no write grant may return after a
+  //     restore or a broad default grant.
+  const evidenceWrites = await query(`
+    select has_table_privilege('authenticated', 'public.objective_evidence', 'INSERT') as ev_auth_insert,
+           has_table_privilege('authenticated', 'public.objective_evidence', 'UPDATE') as ev_auth_update,
+           has_table_privilege('authenticated', 'public.objective_evidence', 'DELETE') as ev_auth_delete,
+           has_table_privilege('authenticated', 'public.practice_attempts', 'INSERT') as pa_auth_insert,
+           has_table_privilege('authenticated', 'public.practice_attempts', 'UPDATE') as pa_auth_update,
+           has_table_privilege('authenticated', 'public.practice_attempts', 'DELETE') as pa_auth_delete`);
+  check(
+    "objective_evidence and practice_attempts have no authenticated write grant",
+    evidenceWrites.length === 1 && Object.values(evidenceWrites[0]).every((v) => v === false),
+    JSON.stringify(evidenceWrites[0] || null),
+  );
+
+  // 16. No public bucket: a public bucket serves any object to anyone with the
   //     path, which sidesteps the lesson and note sales gates.
   const publicBuckets = await query(`select id from storage.buckets where public = true`);
   check(
