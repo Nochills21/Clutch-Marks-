@@ -107,7 +107,7 @@ const HEADER_RULES = [
     headers: [{ key: "Cache-Control", value: "no-store" }],
   },
   {
-    source: "/admin/(.*)",
+    source: "/spa-fallback.html",
     headers: [{ key: "Cache-Control", value: "no-store" }],
   },
   {
