@@ -66,7 +66,7 @@ export function downloadsBodyHtml(): string {
   <section aria-labelledby="app-downloads-heading" class="space-y-3">
     <div class="flex items-center justify-between gap-3">
       <h2 id="app-downloads-heading" class="text-lg font-semibold">Clutch Marks apps</h2>
-      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version 1.5.0</div>
+      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version 2.0.0</div>
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
 ${DOWNLOAD_APPS.map(appCard).join("\n")}

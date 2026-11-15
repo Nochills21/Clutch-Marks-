@@ -62,7 +62,7 @@ export default function Downloads() {
           <h2 id="app-downloads-heading" className="text-lg font-semibold">
             Clutch Marks apps
           </h2>
-          <Badge variant="secondary" className="text-xs">Version 1.5.0</Badge>
+          <Badge variant="secondary" className="text-xs">Version 2.0.0</Badge>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {DOWNLOAD_APPS.map((app) => {
