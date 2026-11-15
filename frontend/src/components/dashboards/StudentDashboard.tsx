@@ -127,8 +127,8 @@ function PlanStrip() {
 
   const detail = !hasPaid
     ? lapsed
-      ? "Your previous plan has ended — you're back on the free preview."
-      : "One note in every subject and level is free; the rest of the library is locked."
+      ? "Your previous plan has ended — you're back on the free plan."
+      : "Past papers are free; notes, lessons, quizzes and flashcards are part of the plan."
     : comped
       ? `Access was granted to this account, so there is no card on file and nothing will be charged${
           endLabel ? ` — it runs until ${endLabel}` : ""
@@ -154,14 +154,14 @@ function PlanStrip() {
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Plan</p>
             <Badge variant={hasPaid ? "secondary" : "outline"}>
-              {hasPaid ? plan?.name ?? "Paid" : "Free preview"}
+              {hasPaid ? plan?.name ?? "Paid" : "Free plan"}
             </Badge>
             {hasPaid && isTrialing && <Badge variant="outline">Free trial</Badge>}
             {hasPaid && comped && <Badge variant="outline">Granted</Badge>}
             {hasPaid && cancelAtPeriodEnd && !isTrialing && <Badge variant="outline">Will not renew</Badge>}
           </div>
           <p className="mt-1 font-display text-lg tracking-tight">
-            {hasPaid ? "Everything is unlocked" : "You're on the free preview"}
+            {hasPaid ? "Everything is unlocked" : "Past papers are free"}
           </p>
           <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{detail}</p>
         </div>
@@ -278,7 +278,7 @@ export function StudentDashboard() {
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="exam-dashboard space-y-10">
       {/* Masthead */}
       <header className="space-y-6">
         <div className="flex items-center gap-4">

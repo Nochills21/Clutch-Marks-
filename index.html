@@ -49,10 +49,17 @@
     <!-- One variable file per family (scripts/fetch-fonts.cjs): Google serves the
          same woff2 for every weight, so the per-weight copies were the identical
          bytes behind different URLs — four Fraunces and five Inter downloads on a
-         page that used two weights. These two are the ones first paint needs; the
-         mono face loads when a mark or timer actually renders. -->
+         page that used two weights. All three faces are above the fold on the
+         Exam Desk (the mono face sets kickers, marks and question labels), so all
+         three start with the HTML; the extended subsets stay on demand. -->
     <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- No hero-image preload here on purpose. It was added for the landing
+         page's LCP and measured: Lighthouse mobile LCP stayed at 3.5 s with the
+         preload shipped in dist/index.html, so the hero image is not what gates
+         that paint — every route would have paid 21 kB for nothing. -->
 
     <!-- Appearance, before first paint. This must be a same-origin file rather
          than an inline snippet: the CSP sends `script-src 'self'` and

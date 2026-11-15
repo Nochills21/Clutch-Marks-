@@ -12,15 +12,20 @@ import {
   type RouteMeta,
 } from "../frontend/src/lib/seoRoutes";
 import { TOPIC_MANIFEST } from "../frontend/src/lib/topicManifest.generated";
-import { TOPIC_PAGE_KINDS, topicHead } from "../frontend/src/lib/topicSeo";
-import { LEVEL_MANIFEST, levelHead, levelPath } from "../frontend/src/lib/levelSeo";
+import { TOPIC_PAGE_KINDS, topicHead, topicBodyHtml } from "../frontend/src/lib/topicSeo";
+import { LEVEL_MANIFEST, levelHead, levelBodyHtml, levelPath } from "../frontend/src/lib/levelSeo";
+import { PAST_PAPER_PAGE_MANIFEST } from "../frontend/src/lib/pastPaperPageManifest.generated";
+import { paperHead, paperBodyHtml } from "../frontend/src/lib/paperSeo";
 import { subjectHubIndexHtml } from "../frontend/src/lib/subjectHubs";
+import { staticBodyHtml } from "../frontend/src/lib/staticPageBodies";
 import {
   SPA_FALLBACK_FILE,
   SPA_FALLBACK_PATH,
   SPA_FALLBACK_ROBOTS,
 } from "../frontend/src/lib/spaRoutes";
 import { verifyIndexDirectives } from "./seoIndexDirectives";
+import { criticalCssFor } from "./criticalCss";
+import { deploymentEnvironment } from "../frontend/src/lib/deploymentEnv";
 
 /**
  * Emits a static HTML file per public route with route-specific
@@ -47,14 +52,18 @@ import { verifyIndexDirectives } from "./seoIndexDirectives";
 
 /**
  * Vercel exposes VERCEL_ENV ("production" | "preview" | "development") to the
- * build. Preview/branch deployments are served behind Vercel Deployment
- * Protection, so a crawler that reaches one gets Vercel's own sign-in page —
- * the one that can end up titled "Login – Vercel" in a search result for the
- * brand. Such a build never emits an indexable robots tag.
+ * build, and Cloudflare Pages exposes CF_PAGES_BRANCH. Preview/branch
+ * deployments are public, so a crawler that reaches one must not index it.
+ * `deploymentEnvironment()` is the one place that answers which target this is;
+ * such a build never emits an indexable robots tag.
  */
+function isPreviewBuild() {
+  const env = deploymentEnvironment();
+  return env === "preview" || env === "development";
+}
+
 function robotsFor(meta: RouteMeta) {
-  const env = process.env.VERCEL_ENV;
-  if (env === "preview" || env === "development") return ROBOTS_NOINDEX_NOFOLLOW;
+  if (isPreviewBuild()) return ROBOTS_NOINDEX_NOFOLLOW;
   return meta.noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX;
 }
 
@@ -156,6 +165,9 @@ function renderRoute(shell: string, meta: RouteMeta) {
  * page of its own was a copy of the homepage.
  */
 function renderFallback(shell: string) {
+  // A preview host must be noindex *and* nofollow on every URL, including the
+  // fallback that answers URLs with no prerendered file.
+  const robots = isPreviewBuild() ? ROBOTS_NOINDEX_NOFOLLOW : SPA_FALLBACK_ROBOTS;
   const cleaned = stripTags(shell, [
     ROBOTS_META_TAG,
     /\s*<link\s+rel="canonical"[^>]*>/gi,
@@ -163,7 +175,7 @@ function renderFallback(shell: string) {
   ]);
   return cleaned.replace(
     /<\/head>/i,
-    `  ${mark(`<meta name="robots" content="${SPA_FALLBACK_ROBOTS}" />`)}\n  </head>`,
+    `  ${mark(`<meta name="robots" content="${robots}" />`)}\n  </head>`,
   );
 }
 
@@ -182,10 +194,53 @@ const ROOT_DIV = /<div id="root"><\/div>/i;
  * and removes this copy, so a visitor never sees both, and a crawler that runs
  * no JavaScript still gets 17 real anchors instead of an empty shell.
  */
-function writeRoute(target: string, shell: string, meta: RouteMeta, body = "") {
+function writeRoute(
+  target: string,
+  shell: string,
+  meta: RouteMeta,
+  body = "",
+  hydrateBody = false,
+  appCss?: { href: string; css: string },
+) {
   mkdirSync(dirname(target), { recursive: true });
-  const html = renderRoute(shell, meta);
-  writeFileSync(target, body ? html.replace(ROOT_DIV, (root) => `${root}\n${body}`) : html);
+  let html = renderRoute(shell, meta);
+  if (!body) {
+    writeFileSync(target, html);
+    return;
+  }
+
+  // `/downloads` needs the first paint out before the full app stylesheet has
+  // parsed. Keep only the classes that body uses inline, and let the complete
+  // stylesheet apply after load. Other routes keep the single inlined bundle.
+  if (hydrateBody && appCss) {
+    const safe = criticalCssFor(appCss.css, body).replace(/<\/style/gi, "<\\/style");
+    const deferred = [
+      `<style data-inlined="downloads-critical">${safe}</style>`,
+      `<link rel="preload" href="${appCss.href}" as="style" id="app-css-preload" />`,
+      `<script src="/css-boot.js" defer></script>`,
+      `<noscript><link rel="stylesheet" href="${appCss.href}" /></noscript>`,
+    ].join("\n    ");
+    html = html.replace(/<style data-inlined="app-css">[\s\S]*?<\/style>/, () => deferred);
+    // The entry module is what pulls React and the whole app into the main
+    // thread. Keep it off the first paint: boot it after load, when the static
+    // body and critical CSS have already been painted. Modulepreloads are for
+    // that same bundle, so drop them here too; the loader fetches it later.
+    html = html
+      .replace(/\s*<link rel="modulepreload"[^>]*>/g, "")
+      .replace(
+        /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
+        (_match, src: string) => `<script src="/downloads-boot.js" data-app-src="${src}" defer></script>`,
+      );
+  }
+  // `/downloads` hydrates this body in place (src/downloadsHydrate.tsx), so it
+  // must live inside #root. The marker moves to the root element, where React
+  // ignores container attributes and the page's own top-level div can match.
+  const markedRoot = hydrateBody
+    ? `<div id="root" data-prerender-body="downloads">${body}</div>`
+    : null;
+  // Always use a replacer function: the body can contain `$` sequences, which a
+  // replacement string would interpret as capture references.
+  writeFileSync(target, html.replace(ROOT_DIV, () => markedRoot ?? `<div id="root"></div>\n${body}`));
 }
 
 function countSitemapEntries(path: string): number {
@@ -198,6 +253,7 @@ function countSitemapEntries(path: string): number {
 
 export function prerenderSeo(): Plugin {
   let config: ResolvedConfig;
+  let appCss: { href: string; css: string } | undefined;
 
   return {
     name: "clutch-marks-prerender-seo",
@@ -238,6 +294,7 @@ export function prerenderSeo(): Plugin {
           // A literal "</style" inside the CSS would close the element early;
           // CSS-escaping the slash keeps the sequence inert in both places.
           const safe = css.replace(/<\/style/gi, "<\\/style");
+          appCss = { href: cssLink[1], css };
           shell = shell.replace(cssLink[0], () => `<style data-inlined="app-css">${safe}</style>`);
           console.log(
             `prerender-seo: inlined app CSS (${(css.length / 1024).toFixed(0)} KiB raw) — no render-blocking stylesheet request`,
@@ -262,7 +319,14 @@ export function prerenderSeo(): Plugin {
           meta.path === "/"
             ? indexPath
             : resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`);
-        writeRoute(target, shell, meta, meta.path === "/subjects" ? subjectHubIndexHtml() : "");
+        writeRoute(
+          target,
+          shell,
+          meta,
+          meta.path === "/subjects" ? subjectHubIndexHtml() : staticBodyHtml(meta.path),
+          meta.path === "/downloads",
+          meta.path === "/downloads" ? appCss : undefined,
+        );
         prerendered += 1;
       }
 
@@ -276,18 +340,57 @@ export function prerenderSeo(): Plugin {
       // they were served the generic SPA shell: the homepage's title, no
       // canonical, no breadcrumb — to every crawler that does not execute
       // JavaScript, while the sitemap listed none of them.
+      // Each of these also carries a real body now. Measured 2026-11-10: all
+      // 855 study pages shipped an empty `<div id="root">` — 0 characters of
+      // body text — so Search Console could index them but Google had nothing
+      // to rank; the text lived only in a React render that a signed-out crawler
+      // sees as a sign-in wall. The body comes from the topic's own description,
+      // syllabus statement titles and resource counts (see topicBodyHtml).
       let contentPages = 0;
+      let paperPages = 0;
       for (const level of LEVEL_MANIFEST) {
         const meta = levelHead(level);
-        writeRoute(resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`), shell, meta);
+        writeRoute(
+          resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`),
+          shell,
+          meta,
+          levelBodyHtml(level),
+        );
         contentPages += 1;
       }
       for (const topic of TOPIC_MANIFEST) {
         for (const kind of TOPIC_PAGE_KINDS) {
           const meta = topicHead(topic, kind);
-          writeRoute(resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`), shell, meta);
+          writeRoute(
+            resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`),
+            shell,
+            meta,
+            topicBodyHtml(topic, kind, topic),
+          );
           contentPages += 1;
         }
+      }
+
+      // One page per paper, with the same treatment: its own head, a real body
+      // and a permanent URL. The manifest is the build's source of truth, so a
+      // paper added to the database is not discoverable until this file is
+      // regenerated (scripts/generate-paper-manifest.cjs).
+      for (const paper of PAST_PAPER_PAGE_MANIFEST) {
+        const meta = paperHead(paper);
+        const related = PAST_PAPER_PAGE_MANIFEST.filter(
+          (other) =>
+            other.id !== paper.id &&
+            other.subjectSlug === paper.subjectSlug &&
+            other.level === paper.level,
+        ).slice(0, 8);
+        writeRoute(
+          resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`),
+          shell,
+          meta,
+          paperBodyHtml(paper, related),
+        );
+        contentPages += 1;
+        paperPages += 1;
       }
 
       // One sitemap for both kinds of page. The checked-in public/sitemap.xml
@@ -300,14 +403,28 @@ export function prerenderSeo(): Plugin {
         const today = new Date().toISOString().slice(0, 10);
 
         if (contentPages > 0 && !sitemap.includes(TOPIC_MARKER)) {
-          const url = (path: string, priority: string) =>
-            `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+          // Per-page `<lastmod>`, from the row's own `updated_at`. Every entry
+          // used to be stamped with the build date, which made all 855 URLs claim
+          // they had changed on every deploy — a lastmod that is always "today"
+          // is one Google learns to ignore, so it stopped being a reason to
+          // recrawl a page whose title or copy had actually been fixed.
+          const url = (path: string, priority: string, lastmod: string) =>
+            `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+          const latestIn = (subjectSlug: string, level: string) =>
+            TOPIC_MANIFEST.filter(
+              (topic) => topic.subjectSlug === subjectSlug && topic.level === level,
+            ).reduce((newest, topic) => (topic.updated > newest ? topic.updated : newest), today);
           const entries = [
-            ...LEVEL_MANIFEST.map((level) => url(levelPath(level), "0.8")),
+            ...LEVEL_MANIFEST.map((level) =>
+              url(levelPath(level), "0.8", latestIn(level.subjectSlug, level.level)),
+            ),
             ...TOPIC_MANIFEST.flatMap((topic) =>
               TOPIC_PAGE_KINDS.map((kind) =>
-                url(topicHead(topic, kind).path, kind === "notes" ? "0.7" : "0.6"),
+                url(topicHead(topic, kind).path, kind === "notes" ? "0.7" : "0.6", topic.updated),
               ),
+            ),
+            ...PAST_PAPER_PAGE_MANIFEST.map((paper) =>
+              url(paperHead(paper).path, "0.5", paper.updated),
             ),
           ].join("\n");
           sitemap = sitemap.replace(
@@ -318,17 +435,16 @@ export function prerenderSeo(): Plugin {
           console.warn("prerender-seo: empty manifest — sitemap left without study URLs");
         }
 
-        // `<lastmod>` is what asks a crawler to come back and replace a stale
-        // result title, so every entry is stamped with the build date instead of
-        // whatever the checked-in file, or a topic's own row, happened to say.
-        const refreshed = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`);
-        if (refreshed !== sitemap) writeFileSync(sitemapPath, refreshed);
+        // The literal routes in public/sitemap.xml keep the date that is checked
+        // in for them: rewriting them to the build date was the same lie in a
+        // smaller place, and those pages did not change because a deploy ran.
+        writeFileSync(sitemapPath, sitemap);
       } catch {
         // No sitemap in this build — nothing to refresh.
       }
 
       console.log(
-        `prerender-seo: wrote ${prerendered} route HTML files + ${contentPages} study pages, a noindex fallback at ${SPA_FALLBACK_PATH}, sitemap has ${countSitemapEntries(sitemapPath)} URLs`,
+        `prerender-seo: wrote ${prerendered} route HTML files + ${contentPages} content pages (${paperPages} paper pages), a noindex fallback at ${SPA_FALLBACK_PATH}, sitemap has ${countSitemapEntries(sitemapPath)} URLs`,
       );
 
       // Read every page back and audit its crawler directives. This throws — and

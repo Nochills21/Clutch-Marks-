@@ -58,15 +58,47 @@ describe("deriveSubscriptionState", () => {
     expect(state.status).toBe("trialing");
   });
 
-  it("keeps a failed payment manageable while its period runs", () => {
+  it("keeps a failed payment manageable and *paid* through the grace window", () => {
+    // `has_active_plan()` allows three days for a `past_due` row. The UI used to
+    // drop access the same hour Stripe started retrying the card, so a paying
+    // student saw the upgrade wall while the database still entitled them.
     const state = deriveSubscriptionState(
       [row({ status: "past_due", stripe_customer_id: "cus_1", stripe_subscription_id: "sub_1" })],
       NOW,
     );
-    expect(state.hasPaid).toBe(false);
+    expect(state.hasPaid).toBe(true);
     expect(state.liveStripeSubscription).toBe(true);
     expect(state.hasStripeCustomer).toBe(true);
     expect(state.lapsed).toBe(false);
+  });
+
+  it("ends a failed payment once the grace window has passed", () => {
+    // PAST is four days before NOW: outside the three days the database allows.
+    const state = deriveSubscriptionState(
+      [row({ status: "past_due", ends_at: PAST, stripe_subscription_id: "sub_1" })],
+      NOW,
+    );
+    expect(state.hasPaid).toBe(false);
+    expect(state.lapsed).toBe(true);
+  });
+
+  it("keeps access through a late webhook that has not extended the row yet", () => {
+    // ends_at two days ago: Stripe renewed, the event has not landed.
+    const state = deriveSubscriptionState(
+      [row({ status: "active", ends_at: "2026-10-27T12:00:00Z", stripe_subscription_id: "sub_1" })],
+      NOW,
+    );
+    expect(state.hasPaid).toBe(true);
+    expect(state.lapsed).toBe(false);
+  });
+
+  it("does not treat an ended row as paid just because it is recent", () => {
+    const state = deriveSubscriptionState(
+      [row({ status: "cancelled", ends_at: "2026-10-27T12:00:00Z", stripe_subscription_id: "sub_1" })],
+      NOW,
+    );
+    expect(state.hasPaid).toBe(false);
+    expect(state.lapsed).toBe(true);
   });
 
   it("accepts both spellings of an ended subscription", () => {

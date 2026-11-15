@@ -25,7 +25,7 @@ import {
   topicSlugOf,
 } from "@/lib/topicUrls";
 import { topicHead } from "@/lib/topicSeo";
-import { Archive, ArrowRight, ExternalLink, Wand2, BookOpen, Play } from "lucide-react";
+import { AlertCircle, Archive, ArrowRight, ExternalLink, Wand2, BookOpen, Play } from "lucide-react";
 import { PaperDesk } from "@/components/PaperDesk";
 import { MarkPaperDialog } from "@/components/MarkPaperDialog";
 import {
@@ -37,6 +37,12 @@ import {
   sortSessions,
 } from "@/lib/pastPaperFiles";
 import { relatedTopicPapers } from "@/lib/topicPapers";
+import {
+  SCHEME_ABSENT_BADGE,
+  SCHEME_ABSENT_NOTE,
+  schemeButtonTitle,
+  schemePresence,
+} from "@/lib/markSchemeState";
 import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { SubjectGate } from "@/components/SubjectGate";
@@ -51,6 +57,8 @@ interface TopicPaper {
   paper_number: string | null;
   paper_url: string | null;
   mark_scheme_url: string | null;
+  /** `mark_scheme_url is not null`, computed by the table (20261114120000). */
+  has_mark_scheme: boolean;
   source_url: string | null;
   topic_id: string | null;
   /** The row's own qualification — a level can hold papers from two boards. */
@@ -181,12 +189,12 @@ export default function TopicPapers() {
             // board instead of serving them.
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, created_at, updated_at")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, created_at, updated_at")
               .eq("topic_id", topicRow.id)
               .order("year", { ascending: false }),
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, created_at, updated_at")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, created_at, updated_at")
               .in("topic_id", levelTopicIds)
               .order("year", { ascending: false }),
           ]);
@@ -413,7 +421,7 @@ export default function TopicPapers() {
                       size="sm"
                       variant="outline"
                       className="gap-1.5"
-                      title="Submit your solved script — marked against this paper's mark scheme"
+                      title={schemeButtonTitle(paper.has_mark_scheme)}
                       onClick={() => setMarkPaper(paper)}
                     >
                       <Wand2 className="h-3.5 w-3.5" /> Submit for marking
@@ -421,6 +429,14 @@ export default function TopicPapers() {
                   </div>
                   {accessNote && (
                     <p className="text-[11px] text-muted-foreground">{accessNote}</p>
+                  )}
+                  {schemePresence(paper.has_mark_scheme) === "absent" && (
+                    <p className="flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-400">
+                      <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>
+                        <span className="font-medium">{SCHEME_ABSENT_BADGE}</span> — {SCHEME_ABSENT_NOTE}
+                      </span>
+                    </p>
                   )}
                   <div className="space-y-1.5 border-t pt-3">
                     <p className="text-[11px] md:text-[10px] uppercase tracking-[0.08em] text-muted-foreground">

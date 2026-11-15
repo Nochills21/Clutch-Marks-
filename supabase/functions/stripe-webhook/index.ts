@@ -162,7 +162,22 @@ async function syncSubscription(
     if (error) throw error;
   } else {
     const { error } = await admin.from("subscriptions").insert(row);
-    if (error) throw error;
+    if (error) {
+      // Two events for the same new subscription (created + a dashboard
+      // `updated` arriving together) can both miss the select above. The unique
+      // index on `stripe_subscription_id` is the arbiter; losing that race is
+      // not a failure, so write the row instead of asking Stripe to retry a
+      // delivery that has already done its work.
+      if ((error as { code?: string }).code === "23505") {
+        const { error: updateError } = await admin
+          .from("subscriptions")
+          .update(row)
+          .eq("stripe_subscription_id", sub.id);
+        if (updateError) throw updateError;
+        return "stored";
+      }
+      throw error;
+    }
   }
   return "stored";
 }
@@ -203,11 +218,34 @@ Deno.serve(async (req) => {
   const valid = await verifySignature(payload, signature, secret);
   if (!valid) return json({ error: "Invalid signature" }, 400);
 
-  let event: { id?: string; type: string; data: { object: Record<string, unknown> } };
+  let event: {
+    id?: string;
+    type: string;
+    livemode?: boolean;
+    data: { object: Record<string, unknown> };
+  };
   try {
     event = JSON.parse(payload);
   } catch {
     return json({ error: "Invalid JSON" }, 400);
+  }
+
+  // A live key and a test key are different accounts, and so are their events.
+  // Mixing them writes test rows into the production database (or, worse, leaves
+  // a live subscriber reading a test-mode status). The signature alone cannot
+  // catch this — it only proves which secret signed the body — so the mode is
+  // compared against the key this function is configured with.
+  const keyLive = stripeKey.startsWith("sk_live_") || stripeKey.startsWith("rk_live_");
+  const keyTest = stripeKey.startsWith("sk_test_") || stripeKey.startsWith("rk_test_");
+  if (
+    typeof event.livemode === "boolean" &&
+    (keyLive || keyTest) &&
+    event.livemode !== keyLive
+  ) {
+    console.error(
+      `stripe-webhook: ${event.type} has livemode=${event.livemode} but the configured key is ${keyLive ? "live" : "test"} — refused`,
+    );
+    return json({ error: "Event mode does not match this account." }, 400);
   }
 
   try {
@@ -221,7 +259,43 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
-    const outcome = await syncSubscription(admin, subscriptionId);
+
+    // Claim the event id before writing anything. Stripe delivers at least once
+    // and retries for three days (and the dashboard can replay on demand), so
+    // without this a redelivery re-reads and rewrites the same row — harmless
+    // for state, but it also re-runs any side effect added later, and it hides
+    // the answer to “did we see this event?”. `20261107110000` created this table
+    // and described exactly this claim; the function never made it until now.
+    if (!event.id) {
+      // No id means no way to tell a retry from a fresh delivery.
+      return json({ error: "Event has no id." }, 400);
+    }
+    const claim = await admin
+      .from("stripe_events")
+      .insert({ event_id: event.id, event_type: event.type });
+    if (claim.error) {
+      if ((claim.error as { code?: string }).code === "23505") {
+        console.log(`stripe-webhook: ${event.type} ${event.id} already processed — duplicate`);
+        return json({ received: true, duplicate: true });
+      }
+      throw claim.error;
+    }
+
+    let outcome: "stored" | "ignored";
+    try {
+      outcome = await syncSubscription(admin, subscriptionId);
+    } catch (e) {
+      // Release the claim: the row must not survive as “processing” when the
+      // work failed, or Stripe's retry would be answered `duplicate: true` and
+      // the subscription would never be written.
+      await admin.from("stripe_events").delete().eq("event_id", event.id);
+      throw e;
+    }
+
+    await admin
+      .from("stripe_events")
+      .update({ processed_at: new Date().toISOString(), outcome })
+      .eq("event_id", event.id);
     console.log(`stripe-webhook: ${event.type} ${subscriptionId} -> ${outcome}`);
     return json({ received: true, outcome });
   } catch (e) {

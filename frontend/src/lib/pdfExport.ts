@@ -22,6 +22,7 @@ import {
   type BrandIdentity,
 } from "@/lib/brandPdf";
 import type { AiCorrectionOutput, CorrectedPaper } from "@/lib/ai";
+import { gradeBand } from "@/lib/gradeBand";
 import { mathToPlainText } from "@/lib/mathText";
 
 // Card faces and lesson HTML carry named entities (`h&rho;g`); jsPDF draws
@@ -249,14 +250,9 @@ export async function exportQuizResultToPdf(meta: QuizResultMeta): Promise<void>
   doc2.save(pdfFileName(`${meta.quizTitle} result`));
 }
 
-/** The loose band labels used on-screen, kept in one place. */
-export function gradeBand(percent: number): string {
-  if (percent >= 85) return "Excellent";
-  if (percent >= 70) return "Strong";
-  if (percent >= 55) return "Getting there";
-  if (percent >= 40) return "Keep going";
-  return "Needs work";
-}
+/** Re-exported so existing callers keep working; the labels live in `gradeBand.ts`
+ * so a results screen can show one without loading this module. */
+export { gradeBand };
 
 export interface MarkedPaperMeta {
   /** e.g. "Mathematics 0580 · Paper 4 · Oct/Nov 2024". */

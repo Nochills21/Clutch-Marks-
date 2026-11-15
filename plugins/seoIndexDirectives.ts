@@ -35,7 +35,7 @@
  */
 import { readFileSync, readdirSync } from "fs";
 import { join, relative, resolve, sep } from "path";
-import { ROUTE_META } from "../frontend/src/lib/seoRoutes";
+import { ROUTE_META, SITE_URL } from "../frontend/src/lib/seoRoutes";
 import {
   SPA_FALLBACK_PATH,
   SPA_ONLY_ROUTES,
@@ -44,6 +44,10 @@ import {
 import { TOPIC_MANIFEST } from "../frontend/src/lib/topicManifest.generated";
 import { TOPIC_PAGE_KINDS, topicHead } from "../frontend/src/lib/topicSeo";
 import { LEVEL_MANIFEST, levelHead } from "../frontend/src/lib/levelSeo";
+import { PAST_PAPER_PAGE_MANIFEST } from "../frontend/src/lib/pastPaperPageManifest.generated";
+import { paperHead } from "../frontend/src/lib/paperSeo";
+import { deploymentEnvironment } from "../frontend/src/lib/deploymentEnv";
+import { STATIC_BODY_PATHS } from "../frontend/src/lib/staticPageBodies";
 
 /** One page the build is expected to emit, with whether it may be indexed. */
 export interface PageDirective {
@@ -70,15 +74,16 @@ export interface IndexAuditOptions {
  * such variable — is treated as production: that is the shape a local build has
  * to be checked against, or the audit would pass locally and fail in CI.
  */
-export function isPreviewDeployment(env: string | undefined = process.env.VERCEL_ENV): boolean {
+export function isPreviewDeployment(env: string | undefined = deploymentEnvironment()): boolean {
   const value = (env ?? "production").trim().toLowerCase();
   return value === "preview" || value === "development";
 }
 
 /**
- * Every page the build should emit, from the same three sources the prerenderer
+ * Every page the build should emit, from the same four sources the prerenderer
  * writes them from: the literal routes, the subject+level hubs derived from the
- * topic manifest, and the per-topic pages.
+ * topic manifest, the per-topic pages, and the per-paper pages derived from the
+ * paper manifest.
  *
  * A `:slug` entry in ROUTE_META is a template rather than a page — the real
  * pages are the level and topic ones below — so it is not listed here, and a
@@ -95,6 +100,9 @@ export function expectedPages(): PageDirective[] {
     indexable: !meta.noindex,
     source: "ROUTE_META",
   }));
+  // Vercel serves this file for a URL that matches no page, so it is a real
+  // emitted HTML document even though it is not a React route.
+  const hostFallback = { path: "/404.html", indexable: false, source: "public/404.html" };
   const levels = LEVEL_MANIFEST.map((level) => ({
     path: levelHead(level).path,
     indexable: true,
@@ -107,7 +115,12 @@ export function expectedPages(): PageDirective[] {
       source: "topicSeo",
     })),
   );
-  return [...literal, ...levels, ...topics];
+  const papers = PAST_PAPER_PAGE_MANIFEST.map((paper) => ({
+    path: paperHead(paper).path,
+    indexable: true,
+    source: "paperSeo",
+  }));
+  return [hostFallback, ...literal, ...levels, ...topics, ...papers];
 }
 
 /** Every .html file under `dir`, recursively. */
@@ -326,13 +339,104 @@ function spaOnlyProblems(pages: PageDirective[]): string[] {
 }
 
 /**
+ * A study page with a perfect head and no body is the failure this repo actually
+ * shipped: on 2026-11-10 all 855 study pages carried an empty `<div id="root">`
+ * — 0 characters of text — and Search Console reported them "Submitted and
+ * indexed" while the property earned 45 impressions in three months. A correct
+ * title does not make a rankable page; text and links do.
+ *
+ * Only the content sources are held to this, because they are the pages whose
+ * whole job is to be found. The rule is deliberately about *published*
+ * body text outside `#root`: that is what a crawler which runs no JavaScript
+ * reads, and what Google's first pass sees before it renders anything.
+ */
+function contentProblems(path: string, source: string, html: string): string[] {
+  const isStudy = source === "topicSeo" || source === "levelSeo" || source === "paperSeo";
+  // `/downloads` links to the two installers on GitHub and one internal page,
+  // by design; the four-internal-link floor would fail a page whose job is a
+  // direct download. Its body text is still checked below.
+  const isDownloadPage = path === "/downloads";
+  // The collection pages opt in by declaring copy for themselves; a legal page
+  // that inherits the empty shell is reported in the summary, not failed —
+  // inventing a refund-policy summary to satisfy a word count is worse.
+  if (!isStudy && !isDownloadPage && !STATIC_BODY_PATHS.includes(path)) return [];
+
+  // `/downloads` carries its body inside #root (it hydrates the prerender), so
+  // look for the root element with or without extra attributes.
+  const rootTag = /<div id="root"[^>]*>/i.exec(html);
+  const tail = rootTag ? html.slice(rootTag.index) : "";
+  const text = tail
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const links = (tail.match(/<a\s[^>]*href="\//g) ?? []).length;
+
+  const problems: string[] = [];
+  if (text.length < 400) {
+    problems.push(
+      `${path} (${source}) is a study page but has only ${text.length} characters of body text outside #root — a crawler that does not run JavaScript sees no content`,
+    );
+  }
+  if (links < 4 && !isDownloadPage) {
+    problems.push(
+      `${path} (${source}) has ${links} internal links, expected at least 4 (breadcrumb, sibling pages, other topics)`,
+    );
+  }
+  return problems;
+}
+
+/**
+ * The sitemap against the pages that are actually allowed to be indexed.
+ *
+ * "Update the sitemap so all our pages get indexed" is a coverage claim, and
+ * coverage is exactly what nothing was checking: the build wrote 1,019 pages and
+ * a sitemap, and only a human diff would have noticed one missing. This compares
+ * the two sets in both directions — an indexable page absent from the sitemap is
+ * a page Google is never told about, and a `noindex` page listed in it is a
+ * contradiction the crawler resolves by distrusting the file.
+ */
+function sitemapProblems(outDir: string, pages: PageDirective[]): string[] {
+  let xml: string;
+  try {
+    xml = readFileSync(join(outDir, "sitemap.xml"), "utf8");
+  } catch {
+    return ["dist/sitemap.xml was not emitted — nothing tells a crawler these pages exist"];
+  }
+
+  const listed = new Set(
+    [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim()),
+  );
+  const at = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
+
+  const problems: string[] = [];
+  for (const page of pages) {
+    if (!page.indexable) {
+      if (listed.has(at(page.path))) {
+        problems.push(
+          `${page.path} (${page.source}) is noindex but listed in sitemap.xml — a sitemap must not list a page it forbids`,
+        );
+      }
+      continue;
+    }
+    if (!listed.has(at(page.path))) {
+      problems.push(
+        `${page.path} (${page.source}) is indexable but absent from sitemap.xml, so Google is never told it exists`,
+      );
+    }
+  }
+  return problems;
+}
+
+/**
  * Audit the emitted HTML and the two config files that can contradict it.
  * Throws — failing the build — with every violation it found, or returns a
  * one-line summary for the caller to log.
  */
 export function verifyIndexDirectives(options: IndexAuditOptions): string {
   const { root, outDir } = options;
-  const env = (options.env ?? process.env.VERCEL_ENV ?? "production").trim() || "production";
+  const env = (options.env ?? deploymentEnvironment()).trim() || "production";
   const preview = isPreviewDeployment(env);
 
   const pages = expectedPages();
@@ -364,7 +468,8 @@ export function verifyIndexDirectives(options: IndexAuditOptions): string {
       continue;
     }
 
-    const found = robotsDirectives(readFileSync(file, "utf8"));
+    const html = readFileSync(file, "utf8");
+    const found = robotsDirectives(html);
     if (found.length !== 1) {
       problems.push(
         `${path}: ${found.length} robots meta tag(s) [${found.join(" | ")}], expected exactly one`,
@@ -397,6 +502,8 @@ export function verifyIndexDirectives(options: IndexAuditOptions): string {
         `${path} (${page.source}) is a private page but ships "${found[0]}" — it is indexable`,
       );
     }
+
+    problems.push(...contentProblems(path, page.source, html));
   }
 
   for (const page of pages) {
@@ -416,6 +523,7 @@ export function verifyIndexDirectives(options: IndexAuditOptions): string {
     ...spaOnlyProblems(pages),
     ...headerProblems(root, pages),
     ...robotsTxtProblems(root, pages),
+    ...sitemapProblems(outDir, pages),
   );
 
   if (problems.length > 0) {

@@ -33,7 +33,7 @@ import { useMySubjects } from "@/hooks/useMySubjects";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SubjectGate } from "@/components/SubjectGate";
 import { QuizFinder } from "@/components/QuizFinder";
-import { exportQuizResultToPdf, gradeBand } from "@/lib/pdfExport";
+import { gradeBand } from "@/lib/gradeBand";
 import { formatSeconds, pacingSummary, toTimingRows, type PacingSummary, type QuestionTiming } from "@/lib/pacing";
 
 function LocalLabel({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -215,6 +215,9 @@ export default function Quizzes() {
     visibleQuizzes.every((q) => teacher.coversLevel(q.topics?.subject_level_id as string | undefined));
   const shownQuizzes = teacherOwnsList ? visibleQuizzes : planQuizzes;
   const hiddenCount = teacherOwnsList ? 0 : planHidden;
+  // A free account's zero-item preview should show the plan card alone, not the
+  // "no quizzes match the subjects you have picked" empty state.
+  const planHidesAll = !!user && isPreview && !hasPaid && hiddenCount > 0;
 
   // One section per subject-level. Subject alphabetically, then level from the
   // lowest a student meets, so the same order appears on every visit. Grouping
@@ -436,6 +439,7 @@ export default function Quizzes() {
     if (!activeQuiz) return;
     setExporting(true);
     try {
+      const { exportQuizResultToPdf } = await import("@/lib/pdfExport");
       await exportQuizResultToPdf({
         quizTitle: activeQuiz.title ?? "Quiz result",
         topicName: activeQuiz.topics?.name ?? null,
@@ -769,13 +773,13 @@ export default function Quizzes() {
           is the way forward from a list this account cannot see anything in.
           The old empty state said only "No quizzes available yet." */}
       <QuizFinder />
-      {shownQuizzes.length === 0 ? (
+      {shownQuizzes.length === 0 && !planHidesAll ? (
         <Card className="neon-border bg-card"><CardContent className="flex flex-col items-center py-10 text-center">
           <Brain className="h-12 w-12 text-muted-foreground/50 mb-4" />
           <p className="max-w-md text-muted-foreground">
             {user
               ? "No quizzes match the subjects you have picked yet. The diagnostic above works for every level, and adding a subject brings its quizzes into this list."
-              : "This list follows the subjects you pick, and marking an answer needs an account. Sign in to see your subjects' quizzes and to mark the five-question diagnostic above."}
+              : "Sign in to pick your subjects and mark answers in the five-question diagnostic above. The quiz list is part of the full plan."}
           </p>
           <Button asChild variant="outline" className="mt-4">
             <Link to={user ? "/subjects" : "/auth"}>{user ? "Add a subject" : "Sign in"}</Link>
