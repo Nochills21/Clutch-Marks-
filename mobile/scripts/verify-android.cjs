@@ -19,9 +19,10 @@ const path = require("path");
 const zlib = require("zlib");
 const { spawnSync } = require("child_process");
 
+const { findDir, jdkDir, sdkDir } = require("./toolchain.cjs");
+
 const MOBILE = path.resolve(__dirname, "..");
 const ROOT = path.resolve(MOBILE, "..");
-const TOOLCHAIN = path.join(MOBILE, ".toolchain");
 const ARTIFACTS = path.join(MOBILE, "artifacts");
 
 const mode = process.argv[2];
@@ -32,27 +33,7 @@ function fail(message) {
   process.exit(1);
 }
 
-function findDir(parent, prefix) {
-  if (!fs.existsSync(parent)) return null;
-  const dirs = fs
-    .readdirSync(parent, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name.toLowerCase().startsWith(prefix))
-    .map((entry) => path.join(parent, entry.name))
-    .sort();
-  return dirs.length ? dirs[dirs.length - 1] : null;
-}
-
 const exe = (name) => (process.platform === "win32" ? `${name}.exe` : name);
-
-function jdkDir() {
-  const dir = findDir(TOOLCHAIN, "jdk");
-  return dir && fs.existsSync(path.join(dir, "bin", exe("java"))) ? dir : null;
-}
-
-function sdkDir() {
-  const dir = path.join(TOOLCHAIN, "android-sdk");
-  return fs.existsSync(path.join(dir, "platforms")) ? dir : null;
-}
 
 function buildToolsDir() {
   const sdk = sdkDir();

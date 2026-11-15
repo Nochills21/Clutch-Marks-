@@ -6,11 +6,12 @@
  * toolchain is unzipped into mobile/.toolchain (gitignored) and this script
  * points Gradle at it. Nothing here needs administrator rights.
  *
- * Usage: node scripts/build-apk.cjs [debug|release]
+ * Usage: node scripts/build-apk.cjs [debug|release|aab]
  *   1. `debug`   — installable immediately, signed with the debug key.
  *   2. `release` — signed with mobile/keystore/*.jks (see docs/android-build.md).
+ *   3. `aab`     — Play upload bundle, signed with the same release keystore.
  *
- * Both build the web assets first (`prepare-www`), so an APK is never stale.
+ * All modes build the web assets first (`prepare-www`), so an artifact is never stale.
  * The version comes from the root package.json (1.5.0 -> versionCode 10500).
  */
 "use strict";
@@ -21,13 +22,12 @@ const path = require("path");
 
 const MOBILE = path.resolve(__dirname, "..");
 const ROOT = path.resolve(MOBILE, "..");
-const TOOLCHAIN = path.join(MOBILE, ".toolchain");
 const ANDROID = path.join(MOBILE, "android");
 const ARTIFACTS = path.join(MOBILE, "artifacts");
 
 const variant = (process.argv[2] || "debug").toLowerCase();
-if (variant !== "debug" && variant !== "release") {
-  console.error(`build-apk: unknown variant "${variant}" (debug|release)`);
+if (variant !== "debug" && variant !== "release" && variant !== "aab") {
+  console.error(`build-apk: unknown variant "${variant}" (debug|release|aab)`);
   process.exit(2);
 }
 
@@ -36,23 +36,15 @@ function fail(message) {
   process.exit(1);
 }
 
-function findDir(parent, prefix) {
-  if (!fs.existsSync(parent)) return null;
-  const match = fs
-    .readdirSync(parent, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && e.name.toLowerCase().startsWith(prefix))
-    .map((e) => path.join(parent, e.name))
-    .sort();
-  return match.length ? match[match.length - 1] : null;
-}
+const { jdkDir, sdkDir } = require("./toolchain.cjs");
 
-const jdk = findDir(TOOLCHAIN, "jdk");
-if (!jdk || !fs.existsSync(path.join(jdk, "bin", process.platform === "win32" ? "java.exe" : "java"))) {
-  fail("no JDK in mobile/.toolchain — see docs/android-build.md (Toolchain)");
+const jdk = jdkDir();
+if (!jdk) {
+  fail("no JDK — unzip one into mobile/.toolchain (docs/android-build.md) or set JAVA_HOME");
 }
-const sdk = path.join(TOOLCHAIN, "android-sdk");
-if (!fs.existsSync(path.join(sdk, "platforms"))) {
-  fail("no Android SDK in mobile/.toolchain/android-sdk — see docs/android-build.md");
+const sdk = sdkDir();
+if (!sdk) {
+  fail("no Android SDK — unzip one into mobile/.toolchain/android-sdk (docs/android-build.md) or set ANDROID_HOME");
 }
 if (!fs.existsSync(path.join(ANDROID, "gradlew.bat"))) {
   fail("mobile/android is missing — run `npm run sync` in mobile/ first");
@@ -88,6 +80,16 @@ const prep = spawnSync(process.execPath, [path.join(__dirname, "prepare-www.cjs"
 });
 if (prep.status !== 0) fail(`prepare-www exited ${prep.status}`);
 
+// Refuse to package a shell whose entry bundle has no native auth hook: the
+// Google redirect would come back to a page that cannot finish the exchange.
+console.log("build-apk: checking the native auth bridge is in the bundle");
+const bootCheck = spawnSync(
+  process.execPath,
+  [path.join(__dirname, "check-native-auth-boot.cjs"), "--dist", path.join(MOBILE, "www")],
+  { stdio: "inherit" }
+);
+if (bootCheck.status !== 0) fail("web bundle does not install the native auth bridge — see docs/android-google-signin.md");
+
 console.log("build-apk: cap sync android");
 const sync = spawnSync(process.execPath, [path.join(MOBILE, "node_modules", "@capacitor", "cli", "bin", "capacitor"), "sync", "android"], {
   cwd: MOBILE,
@@ -96,7 +98,7 @@ const sync = spawnSync(process.execPath, [path.join(MOBILE, "node_modules", "@ca
 });
 if (sync.status !== 0) fail(`cap sync exited ${sync.status}`);
 
-const task = variant === "debug" ? "assembleDebug" : "assembleRelease";
+const task = variant === "debug" ? "assembleDebug" : variant === "aab" ? "bundleRelease" : "assembleRelease";
 console.log(`build-apk: gradle ${task} (versionCode ${versionCode}, versionName ${versionName})`);
 // Run the wrapper's own entry point instead of gradlew.bat. Git Bash exports
 // NoDefaultCurrentDirectoryInExePath (so cmd.exe refuses to find a bare
@@ -123,11 +125,14 @@ if (gradle.status !== 0) fail(`gradle ${task} exited ${gradle.status}`);
 const output =
   variant === "debug"
     ? path.join(ANDROID, "app", "build", "outputs", "apk", "debug", "app-debug.apk")
-    : path.join(ANDROID, "app", "build", "outputs", "apk", "release", "app-release.apk");
+    : variant === "aab"
+      ? path.join(ANDROID, "app", "build", "outputs", "bundle", "release", "app-release.aab")
+      : path.join(ANDROID, "app", "build", "outputs", "apk", "release", "app-release.apk");
 if (!fs.existsSync(output)) fail(`gradle reported success but ${output} does not exist`);
 
 fs.mkdirSync(ARTIFACTS, { recursive: true });
-const target = path.join(ARTIFACTS, `clutchmarks-${versionName}-${variant}.apk`);
+const extension = variant === "aab" ? "aab" : "apk";
+const target = path.join(ARTIFACTS, `clutchmarks-${versionName}-${variant}.${extension}`);
 fs.copyFileSync(output, target);
 const megabytes = (fs.statSync(target).size / 1024 / 1024).toFixed(1);
-console.log(`build-apk: ${variant} APK ready -> ${target} (${megabytes} MB)`);
+console.log(`build-apk: ${variant} ${extension.toUpperCase()} ready -> ${target} (${megabytes} MB)`);

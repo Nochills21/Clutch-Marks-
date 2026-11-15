@@ -1,0 +1,260 @@
+# Builds the student-facing installers from source and attaches them to a
+# download-only release, so publishing no longer depends on one Windows machine.
+#
+# This is deliberately separate from desktop-release.yml, which publishes the
+# signed auto-update feed as release tag `v<version>` with --latest. This one
+# creates `v<version>-downloads`, the tag the Downloads page links to, and never
+# marks it latest: the updater must keep reading the signed release.
+#
+# Secrets (private code repo):
+#   RELEASE_REPO_TOKEN          fine-grained PAT, contents:write on
+#                               Nochills21/Clutch-Marks-Releases. Required.
+#   ANDROID_KEYSTORE_BASE64     base64 of mobile/keystore/clutchmarks-release.jks
+#   ANDROID_KEYSTORE_PASSWORD   that keystore's password
+#   ANDROID_KEY_ALIAS           key alias inside it
+#   ANDROID_KEY_PASSWORD        that key's password
+#   WIN_CSC_LINK                optional; base64 .pfx. Without it the installer
+#   WIN_CSC_KEY_PASSWORD        is built unsigned, exactly as `npm run dist` does.
+
+name: Release artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update (default v<version>-downloads)"
+        required: false
+        default: ""
+  push:
+    tags: ["v*-downloads"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-artifacts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desktop:
+    name: Windows installer
+    runs-on: windows-latest
+    env:
+      WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+      WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install renderer
+        run: bun install --frozen-lockfile
+
+      - name: Build renderer
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: bun run build
+
+      - name: Install desktop package
+        run: npm --prefix desktop ci
+
+      - name: Verify release configuration
+        run: npm --prefix desktop run verify:release-config
+
+      # Signed path: refuses to run without the certificate, then proves the
+      # Authenticode signature and update metadata before anything is uploaded.
+      - name: Build signed installer
+        if: env.WIN_CSC_LINK != ''
+        env:
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+        run: npm --prefix desktop run dist:release
+
+      # No certificate on this repository: build the same installer unsigned so
+      # the download link still works, and say so in the job summary.
+      - name: Build unsigned installer
+        if: env.WIN_CSC_LINK == ''
+        run: |
+          npm --prefix desktop run dist
+          echo "::warning::WIN_CSC_LINK is unset — this installer is unsigned and SmartScreen will warn."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: desktop/release/*.exe
+          if-no-files-found: error
+
+  android:
+    name: Android APK and bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install renderer
+        run: bun install --frozen-lockfile
+
+      - name: Install mobile package
+        run: npm --prefix mobile ci
+
+      # A release APK signed with nothing installs on nothing, so the material is
+      # required rather than optional. The build.gradle reads
+      # mobile/keystore/keystore.properties, whose storeFile is resolved from
+      # mobile/android/app — hence the relative path below.
+      - name: Restore release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=""
+          [ -n "$KEYSTORE_BASE64" ] || missing="$missing ANDROID_KEYSTORE_BASE64"
+          [ -n "$KEYSTORE_PASSWORD" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          [ -n "$KEY_PASSWORD" ] || missing="$missing ANDROID_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::missing secrets:$missing (see docs/android-build.md)"
+            exit 1
+          fi
+          mkdir -p mobile/keystore
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > mobile/keystore/clutchmarks-release.jks
+          {
+            echo "storeFile=../../keystore/clutchmarks-release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > mobile/keystore/keystore.properties
+
+      # prepare-www runs the root Vite build, so it needs the same variables the
+      # site build gets; without them the bundle ships with no backend URL.
+      - name: Build release APK and bundle
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: |
+          npm --prefix mobile run apk:release
+          npm --prefix mobile run aab:release
+
+      # Same gates this machine runs, against the CI toolchain.
+      - name: Verify the APK identity and signature
+        run: |
+          node mobile/scripts/verify-android.cjs identity release
+          node mobile/scripts/verify-android.cjs signature release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-artifacts
+          path: |
+            mobile/artifacts/*.apk
+            mobile/artifacts/*.aab
+          if-no-files-found: error
+
+  attach:
+    name: Attach to the downloads release
+    needs: [desktop, android]
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::RELEASE_REPO_TOKEN is unset; nothing can be attached to the releases repo"
+            exit 1
+          fi
+
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="${TAG_INPUT:-v${VERSION}-downloads}"
+          REPO=Nochills21/Clutch-Marks-Releases
+
+          # The Downloads page links to these exact names. GitHub rewrites a
+          # space in an asset name to a dot, so the installer is renamed here.
+          mkdir -p upload
+          mv "artifacts/windows-installer/Clutch Marks Setup ${VERSION}.exe" \
+             "upload/Clutch-Marks-Setup-${VERSION}.exe"
+          mv "artifacts/android-artifacts/clutchmarks-${VERSION}-release.apk" \
+             "upload/clutchmarks-${VERSION}-release.apk"
+          mv "artifacts/android-artifacts/clutchmarks-${VERSION}-aab.aab" \
+             "upload/clutchmarks-${VERSION}-aab.aab"
+
+          FILES=(upload/Clutch-Marks-Setup-${VERSION}.exe
+                 upload/clutchmarks-${VERSION}-release.apk
+                 upload/clutchmarks-${VERSION}-aab.aab)
+          for file in "${FILES[@]}"; do
+            [ -s "$file" ] || { echo "::error::$file is empty or missing"; exit 1; }
+          done
+
+          {
+            echo "Clutch Marks ${VERSION} — installers built by CI from ${GITHUB_SHA::7}."
+            echo
+            echo "SHA-256:"
+            echo
+            echo '```'
+            sha256sum "${FILES[@]}" | sed -E 's#^([a-f0-9]+) .*/(.+)$#\1  \2#'
+            echo '```'
+          } > notes.md
+
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber --repo "$REPO"
+            gh release edit "$TAG" --notes-file notes.md --repo "$REPO"
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --repo "$REPO" \
+              --title "Clutch Marks ${VERSION} downloads" \
+              --notes-file notes.md \
+              --latest=false
+          fi
+
+      - name: Confirm the assets are downloadable
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="${{ inputs.tag }}"
+          TAG="${TAG:-v${VERSION}-downloads}"
+          gh release view "$TAG" --repo Nochills21/Clutch-Marks-Releases --json assets \
+            --jq '.assets[] | "\(.name) \(.size)"'
