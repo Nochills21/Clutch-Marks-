@@ -1,19 +1,39 @@
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
-const {
-  proposalFor,
-  statementCodeFromObjective,
-}: {
+
+type ProposalModule = {
   proposalFor: (
     question: { question_text: string; options?: string[]; explanation?: string; objective_code?: string },
     statements: { code: string; title: string }[],
   ) => { code: string | null; rule: string };
   statementCodeFromObjective: (code: string | null | undefined) => string | null;
-} = require("../../../.freebuff/link-question-statements.cjs");
+};
 
-describe("statementCodeFromObjective", () => {
+// The linker lives in .freebuff/, which is machine-local: it reads the Management
+// API token out of .freebuff/get-keys.cjs when it loads, so a checkout without
+// the operator's keys cannot import it. Run the suite where both files exist and
+// skip it (reported as skipped, not passed) everywhere else, so a missing module
+// never reads as a green assertion.
+const linker = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../../.freebuff/link-question-statements.cjs",
+);
+const available =
+  existsSync(linker) && existsSync(resolve(dirname(linker), "get-keys.cjs"));
+const suite = available ? describe : describe.skip;
+const { proposalFor, statementCodeFromObjective }: ProposalModule = available
+  ? (require(linker) as ProposalModule)
+  : {
+      proposalFor: () => ({ code: null, rule: "linker unavailable" }),
+      statementCodeFromObjective: () => null,
+    };
+
+suite("statementCodeFromObjective", () => {
   it("drops the board prefix and the objective's trailing letter", () => {
     expect(statementCodeFromObjective("0478 1.3b")).toBe("1.3");
     expect(statementCodeFromObjective("0580 1.5a")).toBe("1.5");
@@ -27,7 +47,7 @@ describe("statementCodeFromObjective", () => {
   });
 });
 
-describe("proposalFor with an objective", () => {
+suite("proposalFor with an objective", () => {
   const statements = [
     { code: "1.1", title: "Number systems" },
     { code: "1.3", title: "Data storage and compression" },
