@@ -9,6 +9,8 @@
     "start:dev": "electron . --dev",
     "dist": "node scripts/clean-installer.cjs && node scripts/prepare-renderer.cjs && electron-builder --win nsis --x64 --publish never",
     "dist:release": "node scripts/require-release-env.cjs && node scripts/clean-installer.cjs && node scripts/prepare-renderer.cjs && electron-builder --win nsis --x64 --publish never -c.win.forceCodeSigning=true && npm run verify:signature && npm run verify:update-metadata",
+    "dist:store": "node scripts/build-store.cjs && node scripts/verify-store.cjs",
+    "verify:store": "node scripts/verify-store.cjs",
     "verify": "node scripts/verify-desktop.cjs",
     "verify:release-config": "node scripts/check-release-config.cjs",
     "verify:signature": "node scripts/verify-signature.cjs",
@@ -64,6 +66,10 @@
           "sha256"
         ]
       }
+    },
+    "appx": {
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.22621.0"
     },
     "nsis": {
       "differentialPackage": false,

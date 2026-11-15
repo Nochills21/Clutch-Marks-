@@ -17,13 +17,18 @@ npm run start:dev                  # opens http://localhost:8080 instead (Vite m
 npm run verify                     # six renderer gates against a real window
 npm run dist                       # unsigned local installer -> release/Clutch Marks Setup <version>.exe
 npm run dist:release               # signed release + public update feed (needs secrets)
+npm run dist:store                 # Microsoft Store package -> release-store/ (needs Partner Center identity)
+npm run verify:store               # AppxManifest identity inside that package
 npm run verify:release-config      # release contract, no certificate needed
 npm run verify:signature           # Authenticode on a built release
 npm run verify:update-metadata     # app-update.yml + latest.yml
 ```
 
 `npm run dist` is the unsigned local build; it still shows the unknown-publisher
-prompt. `npm run dist:release` is the signed path and refuses to start unless
+prompt. `npm run dist:store` builds the Store package instead, which needs neither
+certificate nor PFX: the Store re-signs it. It reads `STORE_PUBLISHER` and
+`STORE_IDENTITY_NAME` from the environment because those must match the identity
+reserved in Partner Center exactly. Runbook: `SIGNING-AND-UPDATES.md`. `npm run dist:release` is the signed path and refuses to start unless
 `WIN_CSC_LINK`, `WIN_CSC_KEY_PASSWORD` and `GH_TOKEN` are present. It builds and
 verifies the signed artifacts; the release workflow publishes them to the public
 `Nochills21/Clutch-Marks-Releases` repo only after those checks pass, never to the

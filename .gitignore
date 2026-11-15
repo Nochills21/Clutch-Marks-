@@ -201,6 +201,7 @@ sanitized-site.zip
 
 # Desktop (Electron) build output — never tracked
 desktop/release/
+desktop/release-store/
 desktop/renderer/
 desktop/.verify.json
 desktop/.offline-*.json

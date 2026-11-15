@@ -227,6 +227,9 @@ function sendWindowState(win) {
 // must not delay the window.
 function setupAutoUpdate(win) {
   if (!PACKAGED || IS_DEV || VERIFY || OFFLINE_VERIFY || CAPTURE) return;
+  // A package installed from the Microsoft Store updates through the Store, and
+  // Store policy does not allow an app to replace itself outside it.
+  if (process.windowsStore) return;
 
   let autoUpdater;
   try {

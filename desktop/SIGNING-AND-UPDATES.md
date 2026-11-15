@@ -148,10 +148,50 @@ artifact exists yet.
 - Removing the public release or the repo makes the feed unavailable; the app
   continues to run its current version and logs the failed check.
 
+## Microsoft Store (free, no certificate)
+
+An unsigned installer is what students are blocked by: SmartScreen refuses an
+unknown publisher, and a signed-but-new certificate still warns until it has
+reputation. The Store is the one route that removes the prompt entirely, and it
+costs nothing — registration is free for individual and company accounts alike
+(the old $19 and $99 onboarding fees were waived), and a Store-published package
+is re-signed by Microsoft, so no certificate is bought or managed.
+
+1. Register at **storedeveloper.microsoft.com**. That entry point is the only one
+   on the free flow; starting from Partner Center directly still asks for the fee.
+2. Reserve the app name, then copy **Product identity** from Partner Center.
+3. Build and check the package with those names:
+
+   ```bash
+   cd desktop
+   STORE_PUBLISHER="CN=<Publisher from Product identity>" \
+   STORE_IDENTITY_NAME="<Identity Name from Product identity>" \
+   npm run dist:store          # -> release-store/Clutch Marks <version>.appx
+   npm run verify:store        # reads AppxManifest.xml back out of the package
+   ```
+
+4. Upload the `.appx` in Partner Center, fill in the listing and age/content
+   ratings, and submit. Certification re-signs the package, so the result
+   installs with no SmartScreen prompt and updates through the Store.
+
+Two consequences of shipping through the Store:
+
+- The identity is per-account, so `dist:store` refuses to run without
+  `STORE_PUBLISHER` and `STORE_IDENTITY_NAME` instead of guessing them, and
+  `verify:store` fails when the package disagrees with either.
+- A Store build skips the GitHub update feed (`process.windowsStore` in
+  `main.cjs`), because Store policy does not allow an app to replace itself
+  outside the Store. A new version means a new submission, not a `latest.yml`.
+
+SmartScreen is not the only thing that blocks a download. If **Defender or
+another AV** quarantines the installer, that is a false positive, not a
+reputation problem: submit the file at
+`https://www.microsoft.com/en-us/wdsi/filesubmission`, which is free and usually
+answered within a few days. Signing neither causes nor prevents it.
+
 ## Deliberately not covered
 
 - Buying the certificate and creating the PAT are owner actions.
 - macOS and Linux packaging.
-- Microsoft Store distribution.
 - Wiping SmartScreen reputation, which is controlled by Microsoft.
 - Automatic installation without the user's Restart choice.
