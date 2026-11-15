@@ -9224,6 +9224,14 @@
   "created_at": "2026-10-19 10:05:40.927242+00"
  },
  {
+  "id": "257603c8-7353-45e5-97c6-943f1f5fe47c",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Q2: Find the gradient at x = 2. 6(2) + 5 = 17.",
+  "back": "Not from this paper's mark scheme (student attempted extraneous questions not on WMA13/01 Feb/Mar 2025).\n\nMark lost: External question not on paper",
+  "sort_order": 1001,
+  "created_at": "2026-11-15 06:10:20.149553+00"
+ },
+ {
   "id": "257fbfe0-837e-4a6c-ad7e-f9bb20ea358c",
   "set_id": "ab2fb00f-89b0-4bd4-8485-b050b9acbcb1",
   "front": "Why efficiency can never exceed 100 per cent",
@@ -13822,6 +13830,14 @@
   "back": "Energy is transferred between forms but never created or destroyed.<br><strong>Tag:</strong> 4.1.2.4 · 9630",
   "sort_order": 31,
   "created_at": "2026-11-03 13:44:55.956111+00"
+ },
+ {
+  "id": "37e10c77-f866-4173-80c0-8b722cb23e31",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Solve 5x - 7 = 3x + 9, showing your working.",
+  "back": "x = 8\n\nMark lost: Correct final solution for x",
+  "sort_order": 1000,
+  "created_at": "2026-11-15 05:34:58.470181+00"
  },
  {
   "id": "37e450d9-63a2-4998-863a-180c5d0bfaba",
@@ -21942,6 +21958,14 @@
   "back": "that digestion is not simply 'mixing food with acid'; it is a series of coordinated steps, and absorption depends on a large surface area and on the transport properties of the cells lining the intestine.",
   "sort_order": 2,
   "created_at": "2026-11-05 09:45:22.520948+00"
+ },
+ {
+  "id": "589ef22a-9d90-4fab-a91e-b51e1f8095d9",
+  "set_id": "ce3e0a31-f875-4b6f-8c1c-21c047e601fb",
+  "front": "State two differences between a compiler and an interpreter.",
+  "back": "A compiler translates the whole program into machine code before execution, whereas an interpreter translates and executes code line-by-line. A compiler produces an executable file, whereas an interpreter does not.\n\nMark lost: Second difference between compiler and interpreter",
+  "sort_order": 1000,
+  "created_at": "2026-11-15 05:43:02.559712+00"
  },
  {
   "id": "58aba11b-6ffc-466c-a31f-09704bfe81d5",
@@ -52448,6 +52472,14 @@
   "created_at": "2026-10-19 10:43:51.208625+00"
  },
  {
+  "id": "d2c52f2d-4d6b-46ca-a66e-7d85af94e3ea",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Find the modulus of the complex number z = 3 + 4i.",
+  "back": "5\n\nMark lost: Question not in mark scheme",
+  "sort_order": 1000,
+  "created_at": "2026-11-15 05:40:55.406954+00"
+ },
+ {
   "id": "d2c549a8-6496-42ef-88b0-ab0a1e099dc8",
   "set_id": "b41bc26b-0fe3-4e91-bd86-5d2caff40c5c",
   "front": "Preparation of amines",
@@ -54758,6 +54790,14 @@
   "back": "The change in momentum is fixed, so spreading it over more time lowers the average force.<br><strong>Tag:</strong> 3.2.9.1 · 9660",
   "sort_order": 27,
   "created_at": "2026-11-03 12:36:48.244445+00"
+ },
+ {
+  "id": "dcff45c4-308e-42a9-9445-25436db80b24",
+  "set_id": "1b573ae8-57e1-45d8-aecb-0e244cddf4cf",
+  "front": "A car accelerates uniformly from rest to 12 m/s in 4.0 s. Calculate its acceleration, giving the unit.",
+  "back": "3.0 m/s^2\n\nMark lost: A1 — final numerical answer 3.0 with unit m/s^2",
+  "sort_order": 1000,
+  "created_at": "2026-11-15 05:35:39.80835+00"
  },
  {
   "id": "dd10025a-6f70-41b1-a19b-7cf18a0fc223",
@@ -61894,6 +61934,14 @@
   "back": "0.3 mm, from speed divided by frequency.<br><strong>Tag:</strong> 4.3.2.1 · 9630",
   "sort_order": 4,
   "created_at": "2026-11-03 13:49:05.741909+00"
+ },
+ {
+  "id": "fc6cf5c1-f4ba-472d-b18a-4e7106291c61",
+  "set_id": "65de484f-7aae-4513-8efb-f67b72760f5c",
+  "front": "Q1: Differentiate y = 3x^2 + 5x. dy/dx = 6x + 5.",
+  "back": "Not from this paper's mark scheme (student attempted extraneous questions not on WMA13/01 Feb/Mar 2025).\n\nMark lost: External question not on paper",
+  "sort_order": 1000,
+  "created_at": "2026-11-15 06:10:20.149553+00"
  },
  {
   "id": "fc79234b-d4d0-41ab-863d-09756b2e82c7",
