@@ -1,14 +1,14 @@
 {
   "name": "clutchmarks-desktop",
   "private": true,
-  "version": "1.5.0",
+  "version": "2.0.0",
   "description": "Windows desktop shell for Clutch Marks. The web app lives at the repo root and is untouched by this package.",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
     "start:dev": "electron . --dev",
-    "dist": "node scripts/clean-installer.cjs && electron-builder --win nsis --x64 --publish never",
-    "dist:release": "node scripts/require-release-env.cjs && node scripts/clean-installer.cjs && electron-builder --win nsis --x64 --publish never -c.win.forceCodeSigning=true && npm run verify:signature && npm run verify:update-metadata",
+    "dist": "node scripts/clean-installer.cjs && node scripts/prepare-renderer.cjs && electron-builder --win nsis --x64 --publish never",
+    "dist:release": "node scripts/require-release-env.cjs && node scripts/clean-installer.cjs && node scripts/prepare-renderer.cjs && electron-builder --win nsis --x64 --publish never -c.win.forceCodeSigning=true && npm run verify:signature && npm run verify:update-metadata",
     "verify": "node scripts/verify-desktop.cjs",
     "verify:release-config": "node scripts/check-release-config.cjs",
     "verify:signature": "node scripts/verify-signature.cjs",
@@ -23,6 +23,7 @@
     "appId": "study.clutchmarks.desktop",
     "productName": "Clutch Marks",
     "asar": true,
+    "compression": "normal",
     "directories": {
       "output": "release"
     },
@@ -32,7 +33,7 @@
       "package.json",
       "!node_modules/**/*.map",
       {
-        "from": "../dist",
+        "from": "renderer",
         "to": "dist",
         "filter": [
           "**/*"

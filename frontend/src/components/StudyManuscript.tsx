@@ -213,18 +213,22 @@ export function ManuscriptFlashcard({
   hint,
   flipped,
   onFlip,
+  cardId,
 }: {
   eyebrow: string;
   face: string;
   hint?: string | null;
   flipped: boolean;
   onFlip: () => void;
+  /** The card this face belongs to, so a test can tell two positions apart. */
+  cardId?: string;
 }) {
   return (
     <button
       type="button"
       onClick={onFlip}
       data-flipped={flipped}
+      data-card-id={cardId}
       aria-live="polite"
       className="cm-m-flash w-full"
     >
