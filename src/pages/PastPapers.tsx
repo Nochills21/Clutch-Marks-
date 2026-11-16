@@ -3,8 +3,8 @@
 // Reading a past paper costs nothing: the archive is open to everyone and every
 // card links out to the board's own page for that qualification. We do not host,
 // mirror or distribute board papers — that is a copyright decision, not a
-// paywall — so there is deliberately no view or download button here. What is
-// paid is the AI marker ("Submit for marking"), which is our own work.
+// paywall — so there is deliberately no view or download button here. The AI
+// marker ("Submit for marking") is our own work and, like the archive, free.
 //
 // Nothing here filters by the student's picked subjects. The archive is a
 // catalogue, not a personal dashboard: anonymous, free, student, teacher, parent
@@ -486,9 +486,7 @@ export default function PastPapers() {
         />
       )}
 
-      {/* AI marking of an uploaded solved paper. The component gates itself:
-          free accounts get an upgrade card, and the worker enforces the plan
-          server-side regardless. */}
+      {/* AI marking of an uploaded solved paper — free, like the archive. */}
       <div className="max-w-4xl mx-auto">
         <SolvedPaperMarker title="Mark a solved past paper" />
       </div>

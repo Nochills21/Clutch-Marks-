@@ -143,7 +143,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Do I need a credit card to start?",
-    a: "Only for the free trial. The free plan (past papers and browsing every level) needs no card; a paid plan asks for a card or Apple Pay up front because the trial converts automatically after 3 days.",
+    a: "Only for the free trial. The free plan (past papers, their AI marking, and browsing every level) needs no card; a paid plan asks for a card or Apple Pay up front because the trial converts automatically after 3 days.",
   },
 ];
 

@@ -27,7 +27,12 @@ export const DOWNLOAD_APPS: readonly DownloadApp[] = [
   {
     platform: "Android",
     icon: "smartphone",
-    meta: "APK, 21 MB, Android 7.0+",
+    // Decimal MB of the published asset (113,356,861 B for 2.0.0), the same
+    // convention as the Windows line below. "21 MB" described a build that did
+    // not duplicate the app stylesheet into every prerendered page; the shipped
+    // 2.0.0 APK carries 192 KB of inlined CSS in each of 2,735 documents, which
+    // is why it is 113 MB. Re-measure after that is fixed rather than guessing.
+    meta: "APK, 113 MB, Android 7.0+",
     description:
       "The same Clutch Marks in a phone-sized app: notes, quizzes and past papers, with your account and progress in sync.",
     file: `${RELEASE_BASE}/clutchmarks-2.0.0-release.apk`,

@@ -206,8 +206,8 @@ export default function IndexExamDesk() {
                 <Link to="/subjects">Browse the subject index</Link>
               </Button>
             </div>
-            <Link to="/downloads" className="exam-inline-link mt-4">
-              Get the Android &amp; Windows apps <ArrowRight aria-hidden="true" />
+            <Link to="/downloads#apps" className="exam-inline-link mt-4">
+              Download the Android &amp; Windows apps <ArrowRight aria-hidden="true" />
             </Link>
             <p className="exam-fineprint">
               <span>Past papers free</span> Notes, lessons and quizzes are part of
@@ -375,7 +375,7 @@ export default function IndexExamDesk() {
           <BrandLockup size={32} />
           <nav className="exam-footer-links" aria-label="Footer">
             <Link to="/pricing">Pricing</Link>
-            <Link to="/downloads">Downloads</Link>
+            <Link to="/downloads#apps">Download apps</Link>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <a href={`mailto:${SITE.supportEmail}`}>Support</a>

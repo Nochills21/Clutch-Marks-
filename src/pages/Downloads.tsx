@@ -34,6 +34,15 @@ export default function Downloads() {
     setUnlocked(!!localStorage.getItem(DOWNLOAD_GATE_KEY));
   }, []);
 
+  // A router navigation does not trigger the browser's own hash scroll, so the
+  // homepage's /downloads#apps link landed at the top of the page. `scroll-mt-24`
+  // on the sections keeps the heading clear of the sticky header.
+  useEffect(() => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+  }, []);
+
   const unlock = () => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
     localStorage.setItem(DOWNLOAD_GATE_KEY, email.toLowerCase());
@@ -55,15 +64,24 @@ export default function Downloads() {
           Get the Clutch Marks apps for Android and Windows, or take a printable
           formula sheet into your revision folder. Both use the same account as the site.
         </p>
+        {/* The page holds two different things, and "Downloads" alone did not
+            say which half held the installers. */}
+        <nav aria-label="On this page" className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <a href="#apps" className="exam-inline-link">Apps for Android &amp; Windows</a>
+          <a href="#formula-sheets" className="exam-inline-link">Formula sheets</a>
+        </nav>
       </div>
 
-      <section aria-labelledby="app-downloads-heading" className="space-y-3">
+      <section id="apps" aria-labelledby="app-downloads-heading" className="scroll-mt-24 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h2 id="app-downloads-heading" className="text-lg font-semibold">
-            Clutch Marks apps
+            Apps for Android &amp; Windows
           </h2>
           <Badge variant="secondary" className="text-xs">Version 2.0.0</Badge>
         </div>
+        <p className="text-sm text-muted-foreground">
+          Pick your device — each button downloads that platform's installer straight from this page.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {DOWNLOAD_APPS.map((app) => {
             const Icon = APP_ICONS[app.icon];
@@ -103,7 +121,7 @@ export default function Downloads() {
         </div>
       </section>
 
-      <section aria-labelledby="formula-sheets-heading" className="space-y-3 pt-2">
+      <section id="formula-sheets" aria-labelledby="formula-sheets-heading" className="scroll-mt-24 space-y-3 pt-2">
         <div className="flex items-center gap-3">
           <h2 id="formula-sheets-heading" className="text-lg font-semibold">
             Formula sheets

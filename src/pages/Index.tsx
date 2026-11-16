@@ -228,10 +228,10 @@ export default function Index() {
             </div>
 
             <Link
-              to="/downloads"
+              to="/downloads#apps"
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              Get the Android &amp; Windows apps <ArrowRight className="h-3.5 w-3.5" />
+              Download the Android &amp; Windows apps <ArrowRight className="h-3.5 w-3.5" />
             </Link>
 
             <p className="mt-5 text-[13px] text-muted-foreground">
@@ -426,7 +426,7 @@ export default function Index() {
           <BrandLockup size={32} />
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
             <Link to="/pricing" className="transition-colors hover:text-foreground">Pricing</Link>
-            <Link to="/downloads" className="transition-colors hover:text-foreground">Downloads</Link>
+            <Link to="/downloads#apps" className="transition-colors hover:text-foreground">Download apps</Link>
             <Link to="/privacy" className="transition-colors hover:text-foreground">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-foreground">Terms</Link>
             <a href={`mailto:${SITE.supportEmail}`} className="transition-colors hover:text-foreground">

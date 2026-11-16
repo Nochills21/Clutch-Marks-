@@ -296,8 +296,8 @@ const App = () => (
                       <Route path="/feedback" element={<FeedbackPage />} />
                       <Route path="/reset-password" element={<ResetPassword />} />
                       <Route path="/announcements" element={<Announcements />} />
-                      {/* AI marking is a paid feature; the page itself is account-gated
-                          and the worker enforces the plan server-side. */}
+                      {/* Marking a past paper is free — the page is account-gated and
+                          the worker's only limit is 6 markings an hour. */}
                       <Route path="/ai-marker" element={<AiMarker />} />
                       <Route path="/lessons/:lessonId/notes" element={<LessonNotes />} />
                       <Route path="/heatmap" element={<RedirectPreservingQuery to="/progress" />} />

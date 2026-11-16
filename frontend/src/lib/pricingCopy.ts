@@ -15,13 +15,13 @@ export const PLAN_FEATURES = [
   "Everything unlocked",
   "All levels: IGCSE, AS Level & A2 Level",
   "Every lesson, note, quiz & past paper",
-  "AI marking of your handwritten scripts",
+  "Instant AI explanations for every question",
   "AI study planner",
   "Flashcards & smart revision",
 ];
 
 /** The page's own opening sentence, used by the page and the static body. */
-export const PRICING_INTRO = "Preview every level for free, then unlock the whole syllabus: all six subjects, IGCSE to A2, every lesson, note, quiz and past paper, plus AI marking and the study planner. Every paid plan starts with a free trial, and you can cancel any time.";
+export const PRICING_INTRO = "Preview every level for free, then unlock the whole syllabus: all six subjects, IGCSE to A2, every lesson, note and quiz, plus instant AI explanations and the study planner. Past papers and their AI marking are free on every account. Every paid plan starts with a free trial, and you can cancel any time.";
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -76,7 +76,7 @@ ${rows}
     <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
 ${PLAN_FEATURES.map((feature) => `      <li style="margin:0 0 .25rem">${escapeHtml(feature)}</li>`).join("\n")}
     </ul>
-    <p style="margin:0 0 1rem">Every paid plan starts with a ${TRIAL_DAYS}-day free trial with full access: nothing is charged during it, and cancelling before it ends costs nothing. Payment is handled by Stripe by card or Apple Pay; the free plan (past papers and browsing every level) needs no card. See the <a href="/refunds" style="color:inherit">refund policy</a> for what happens when a payment is taken at the end of a trial.</p>
+    <p style="margin:0 0 1rem">Every paid plan starts with a ${TRIAL_DAYS}-day free trial with full access: nothing is charged during it, and cancelling before it ends costs nothing. Payment is handled by Stripe by card or Apple Pay; the free plan (past papers, their AI marking, and browsing every level) needs no card. See the <a href="/refunds" style="color:inherit">refund policy</a> for what happens when a payment is taken at the end of a trial.</p>
     <h2 style="font-size:1.15rem;margin:1.5rem 0 .5rem">Frequently asked questions</h2>
 ${faq}
     <p style="margin:1.5rem 0 0">Prices are in US dollars. Read the <a href="/terms" style="color:inherit">terms of service</a> and the <a href="/privacy" style="color:inherit">privacy policy</a>, or browse <a href="/subjects" style="color:inherit">every subject and level</a>.</p>`;

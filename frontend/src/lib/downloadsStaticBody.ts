@@ -61,19 +61,21 @@ export function downloadsBodyHtml(): string {
     <a href="/" class="exam-inline-link mb-3">← Back to Clutch Marks</a>
     <h1 class="text-3xl font-bold tracking-tight">Downloads</h1>
     <p class="exam-downloads-lede text-muted-foreground mt-2">Get the Clutch Marks apps for Android and Windows, or take a printable formula sheet into your revision folder. Both use the same account as the site.</p>
+    <nav aria-label="On this page" class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><a href="#apps" class="exam-inline-link">Apps for Android &amp; Windows</a><a href="#formula-sheets" class="exam-inline-link">Formula sheets</a></nav>
   </div>
 
-  <section aria-labelledby="app-downloads-heading" class="space-y-3">
+  <section id="apps" aria-labelledby="app-downloads-heading" class="scroll-mt-24 space-y-3">
     <div class="flex items-center justify-between gap-3">
-      <h2 id="app-downloads-heading" class="text-lg font-semibold">Clutch Marks apps</h2>
+      <h2 id="app-downloads-heading" class="text-lg font-semibold">Apps for Android &amp; Windows</h2>
       <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version 2.0.0</div>
     </div>
+    <p class="text-sm text-muted-foreground">Pick your device — each button downloads that platform's installer straight from this page.</p>
     <div class="grid gap-4 sm:grid-cols-2">
 ${DOWNLOAD_APPS.map(appCard).join("\n")}
     </div>
   </section>
 
-  <section aria-labelledby="formula-sheets-heading" class="space-y-3 pt-2">
+  <section id="formula-sheets" aria-labelledby="formula-sheets-heading" class="scroll-mt-24 space-y-3 pt-2">
     <div class="flex items-center gap-3">
       <h2 id="formula-sheets-heading" class="text-lg font-semibold">Formula sheets</h2>
       <span class="h-px flex-1 bg-border" aria-hidden="true"></span>

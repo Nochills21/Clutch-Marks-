@@ -23,7 +23,17 @@ const deployScript = `${root}/.freebuff/deploy-functions.cjs`;
 const MIRROR_ONLY = ["ai-explain"];
 
 /** Slugs mirrored byte-for-byte into the deploy tree, so the two copies cannot drift. */
-const MIRRORED_IDENTICAL = ["billing", "stripe-webhook"];
+const MIRRORED_IDENTICAL = [
+  "ai-correction",
+  "billing",
+  "stripe-webhook",
+  "study-planner",
+  "quiz-feedback",
+  "serve-external-paper",
+];
+
+/** Mirrored slugs the deploy scripts upload (serve-external-paper is invoked, not listed). */
+const MIRRORED_AND_DEPLOYED = ["billing", "stripe-webhook", "study-planner", "quiz-feedback"];
 
 // Endpoints deliberately removed. Both deploy scripts upload whatever directory
 // they find (`deploy-one` by slug, `deploy-all` by readdir) and a deploy creates
@@ -54,7 +64,18 @@ const describeWithSources = hasDeployScript ? describe : describe.skip;
 describeWithSources("edge function sources", () => {
   it("lists the mirrored slugs for deployment", () => {
     const slugs = deployedSlugs();
-    for (const slug of MIRRORED_IDENTICAL) expect(slugs).toContain(slug);
+    for (const slug of MIRRORED_AND_DEPLOYED) expect(slugs).toContain(slug);
+  });
+
+  it("never deploys a source that still carries the removed approval gate", () => {
+    // The signup approval gate was removed from production on 2026-10-20, but its
+    // source survived in three backend copies, so one bulk deploy would have
+    // re-blocked every student at login. The list alone cannot prevent that.
+    const gate = /not yet approved|awaiting approval/i;
+    for (const slug of deployedSlugs()) {
+      const source = readFileSync(`${truth}/${slug}/index.ts`, "utf8");
+      expect(gate.test(source), `${slug} still carries the approval gate`).toBe(false);
+    }
   });
 
   it("has a source file in the deploy tree for every slug it deploys", () => {
@@ -73,6 +94,15 @@ describeWithSources("edge function sources", () => {
       (slug) => !existsSync(`${truth}/${slug}/index.ts`) && !MIRROR_ONLY.includes(slug),
     );
     expect(onlyInMirror, "mirror functions with no backend/supabase/functions source").toEqual([]);
+  });
+
+  it("keeps past-paper marking free of a plan gate", () => {
+    // The archive is free, and the worker that marks a solved paper became free
+    // with it (2026-11-16). ai-explain is the paid per-question feature; this
+    // worker must not grow an entitlement check back.
+    const source = readFileSync(`${truth}/ai-correction/index.ts`, "utf8");
+    expect(source).not.toMatch(/has_active_plan/);
+    expect(source).not.toMatch(/code:\s*"plan_required"/);
   });
 
   it("keeps each mirrored slug's two copies identical", () => {
