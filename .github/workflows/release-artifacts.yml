@@ -118,7 +118,23 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: android-actions/setup-android@v3
+      # The image's own SDK is used directly. setup-android@v3 fails on the 26.04
+      # image: its licence step leaves sdkmanager waiting on the "Review
+      # licenses" prompt, which exits 1 with no input (measured in run 1).
+      # Answering with `yes` and installing the exact platform is deterministic.
+      - name: Prepare the Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          [ -d "$SDK/platforms" ] || { echo "::error::no Android SDK at $SDK"; exit 1; }
+          {
+            echo "ANDROID_HOME=$SDK"
+            echo "ANDROID_SDK_ROOT=$SDK"
+          } >> "$GITHUB_ENV"
+          SDKMANAGER="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager | tail -1)"
+          [ -x "$SDKMANAGER" ] || { echo "::error::sdkmanager not found under $SDK"; exit 1; }
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install renderer
         run: bun install --frozen-lockfile
