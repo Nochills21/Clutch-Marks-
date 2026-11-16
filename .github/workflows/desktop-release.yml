@@ -83,11 +83,21 @@ jobs:
           if [ -f "Clutch Marks Setup ${VERSION}.exe.blockmap" ]; then
             FILES+=("Clutch Marks Setup ${VERSION}.exe.blockmap")
           fi
-          gh release create "v${VERSION}" "${FILES[@]}" \
-            --repo Nochills21/Clutch-Marks-Releases \
-            --title "Clutch Marks ${VERSION}" \
-            --notes "Signed Windows build ${VERSION}." \
-            --latest
+          # Re-runnable: a retry after a failed step must not die on "release
+          # already exists", and the update feed has to stay `latest` either way.
+          if gh release view "v${VERSION}" --repo Nochills21/Clutch-Marks-Releases >/dev/null 2>&1; then
+            gh release upload "v${VERSION}" "${FILES[@]}" --clobber --repo Nochills21/Clutch-Marks-Releases
+          else
+            gh release create "v${VERSION}" "${FILES[@]}" \
+              --repo Nochills21/Clutch-Marks-Releases \
+              --title "Clutch Marks ${VERSION}" \
+              --notes "Signed Windows build ${VERSION}."
+          fi
+          # --prerelease=false matters on a retry: promoting a prerelease to
+          # latest is rejected outright ("Latest release cannot be draft or
+          # prerelease"), so an earlier run that left the tag marked must not
+          # make this step fail forever.
+          gh release edit "v${VERSION}" --prerelease=false --latest --repo Nochills21/Clutch-Marks-Releases
 
       - name: Upload signed artifacts
         uses: actions/upload-artifact@v4

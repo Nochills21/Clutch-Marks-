@@ -89,5 +89,24 @@ describe("release artifacts contract", () => {
       expect(signed).toContain("--latest");
       expect(workflow()).toContain("--latest=false");
     });
+
+    it("keeps downloads releases ineligible to be latest", () => {
+      // --latest=false alone does not hold: with no other release marked,
+      // GitHub resolves /releases/latest by date, so the updater would read a
+      // prerelease-free Downloads build that ships no latest.yml. Prereleases
+      // are excluded from that resolution, so the flag is the guarantee.
+      const yml = workflow();
+      expect(yml).toMatch(/gh release create "\$TAG"[\s\S]*?--prerelease/);
+      expect(yml).toMatch(/gh release edit "\$TAG"[^\n]*--prerelease/);
+    });
+
+    it("lets the signed publish run twice", () => {
+      // A retry must not fail on an existing release, and must survive a tag an
+      // earlier run left marked as a prerelease.
+      const signed = readFileSync(`${root}/.github/workflows/desktop-release.yml`, "utf8");
+      expect(signed).toContain('gh release view "v${VERSION}"');
+      expect(signed).toContain("--clobber");
+      expect(signed).toContain("--prerelease=false");
+    });
   });
 });

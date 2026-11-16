@@ -21,10 +21,6 @@ name: Release artifacts
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Release tag to create or update (default v<version>-downloads)"
-        required: false
-        default: ""
       unsigned_test:
         description: "Build without the release keystore (debug APK) to test the toolchain"
         type: boolean
@@ -130,13 +126,9 @@ jobs:
         run: |
           set -euo pipefail
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          [ -d "$SDK/platforms" ] || { echo "::error::no Android SDK at $SDK"; exit 1; }
-          {
-            echo "ANDROID_HOME=$SDK"
-            echo "ANDROID_SDK_ROOT=$SDK"
-          } >> "$GITHUB_ENV"
+          # No match makes the command substitution fail, which is the error to report.
           SDKMANAGER="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager | tail -1)"
-          [ -x "$SDKMANAGER" ] || { echo "::error::sdkmanager not found under $SDK"; exit 1; }
+          { echo "ANDROID_HOME=$SDK"; echo "ANDROID_SDK_ROOT=$SDK"; } >> "$GITHUB_ENV"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
@@ -234,31 +226,28 @@ jobs:
       - name: Create or update the release
         env:
           GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
-          TAG_INPUT: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::error::RELEASE_REPO_TOKEN is unset; nothing can be attached to the releases repo"
-            exit 1
-          fi
+          [ -n "${GH_TOKEN:-}" ] || { echo "::error::RELEASE_REPO_TOKEN is unset; nothing can be attached to the releases repo"; exit 1; }
 
+          # The version is the single source of truth for the tag: a tag that
+          # disagreed with it is how the Downloads page came to point at builds
+          # nobody had made, and a pushed tag that disagrees must not create a
+          # release whose assets are named for a different version.
           VERSION=$(node -p "require('./package.json').version")
-          TAG="${TAG_INPUT:-v${VERSION}-downloads}"
+          TAG="v${VERSION}-downloads"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
           REPO=Nochills21/Clutch-Marks-Releases
 
-          # The Downloads page links to these exact names. GitHub rewrites a
-          # space in an asset name to a dot, so the installer is renamed here.
+          # Only the installer needs renaming: GitHub rewrites a space in an
+          # asset name to a dot, and the Downloads page links to the hyphenated
+          # form. The Android assets are already named for the page.
           mkdir -p upload
           mv "artifacts/windows-installer/Clutch Marks Setup ${VERSION}.exe" \
              "upload/Clutch-Marks-Setup-${VERSION}.exe"
-          mv "artifacts/android-artifacts/clutchmarks-${VERSION}-release.apk" \
-             "upload/clutchmarks-${VERSION}-release.apk"
-          mv "artifacts/android-artifacts/clutchmarks-${VERSION}-aab.aab" \
-             "upload/clutchmarks-${VERSION}-aab.aab"
-
-          FILES=(upload/Clutch-Marks-Setup-${VERSION}.exe
-                 upload/clutchmarks-${VERSION}-release.apk
-                 upload/clutchmarks-${VERSION}-aab.aab)
+          cp artifacts/android-artifacts/* upload/
+          FILES=(upload/*)
           for file in "${FILES[@]}"; do
             [ -s "$file" ] || { echo "::error::$file is empty or missing"; exit 1; }
           done
@@ -269,18 +258,26 @@ jobs:
             echo "SHA-256:"
             echo
             echo '```'
-            sha256sum "${FILES[@]}" | sed -E 's#^([a-f0-9]+) .*/(.+)$#\1  \2#'
+            (cd upload && sha256sum *)
             echo '```'
           } > notes.md
 
+          # These assets are for humans, not the updater: the signed `v<version>`
+          # release is the one carrying latest.yml. `--latest=false` alone does
+          # not keep them out of /releases/latest, because when no other release
+          # is marked, GitHub resolves latest by date and hands the app a build
+          # with no update metadata. A prerelease is ineligible to be latest at
+          # all, which is the guarantee we actually need.
           if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber --repo "$REPO"
-            gh release edit "$TAG" --notes-file notes.md --repo "$REPO"
+            # --prerelease also demotes a release an earlier run left as latest.
+            gh release edit "$TAG" --prerelease --notes-file notes.md --repo "$REPO"
           else
             gh release create "$TAG" "${FILES[@]}" \
               --repo "$REPO" \
               --title "Clutch Marks ${VERSION} downloads" \
               --notes-file notes.md \
+              --prerelease \
               --latest=false
           fi
 
@@ -288,9 +285,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
         run: |
-          set -euo pipefail
-          VERSION=$(node -p "require('./package.json').version")
-          TAG="${{ inputs.tag }}"
-          TAG="${TAG:-v${VERSION}-downloads}"
           gh release view "$TAG" --repo Nochills21/Clutch-Marks-Releases --json assets \
             --jq '.assets[] | "\(.name) \(.size)"'
