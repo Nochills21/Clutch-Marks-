@@ -49,7 +49,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 supabase functions deploy study-planner quiz-feedback generate-questions \
   manage-accounts resolve-login-email serve-material \
   serve-external-paper welcome-email weekly-digest email-events feedback-alert \
-  past-papers-harvest ai-correction billing
+  past-papers-harvest ai-correction billing stripe-webhook
 ```
 
 (One slug at a time without the CLI: `node .freebuff/deploy-one.cjs <slug> [verify_jwt]`,
@@ -65,7 +65,7 @@ Always deploy from `backend/supabase/functions/`, which is the source of truth.
 The top-level `supabase/functions/` tree is a mirror that lags behind for
 several slugs (`frontend/src/lib/edgeFunctionSources.test.ts` fails when a
 function is missing from the source-of-truth tree altogether — that is how
-`billing` once shipped without `allow_promotion_codes`). The mirror — deploying it once shipped `serve-material` without its
+`billing` once shipped without `allow_promotion_codes`, and `stripe-webhook` while it was the only copy). `billing` and `stripe-webhook` are now mirrored byte-for-byte into `backend/` and listed in `.freebuff/deploy-functions.cjs`; `ai-explain` is the only slug still mirror-only. `stripe-webhook` deploys public (`verify_jwt: false`) because Stripe cannot present a Supabase token — its HMAC signature over `STRIPE_WEBHOOK_SECRET` is the gate, so a JWT-protected deploy would 401 every delivery. The mirror — deploying it once shipped `serve-material` without its
 entitlement gate and without the CORS header on the PDF branch, so every
 download silently fell back to an unwatermarked signed URL.
 

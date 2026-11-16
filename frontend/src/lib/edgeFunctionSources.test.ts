@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 // sets FUNCS_DIR to it and uploads exactly those files. The top-level
 // `supabase/functions/` tree is a mirror that lags behind, and a function whose
 // only copy lives there cannot be deployed from the source of truth at all —
-// which is how `billing` came to run v22 in production (no discount codes) while
-// its one source file sat in the tree nobody deploys from.
+// which is how `billing` came to run v22 in production (no discount codes) and
+// `stripe-webhook` v18 (behind its own source) while each one's only source file
+// sat in the tree nobody deploys from.
 //
 // These checks are about existence, not content: the mirror is allowed to lag on
 // a slug's body (docs/deploy.md records that it already did, once, to
@@ -19,7 +20,17 @@ const mirror = `${root}/supabase/functions`;
 const deployScript = `${root}/.freebuff/deploy-functions.cjs`;
 
 /** Live functions whose only copy is still the mirror. Mirroring them is its own change. */
-const MIRROR_ONLY = ["ai-explain", "stripe-webhook"];
+const MIRROR_ONLY = ["ai-explain"];
+
+/** Slugs mirrored byte-for-byte into the deploy tree, so the two copies cannot drift. */
+const MIRRORED_IDENTICAL = ["billing", "stripe-webhook"];
+
+// Endpoints deliberately removed. Both deploy scripts upload whatever directory
+// they find (`deploy-one` by slug, `deploy-all` by readdir) and a deploy creates
+// a missing function, so a leftover source file is a live endpoint waiting for
+// one command. `promote-admin` was removed with the admin-promotion lockdown
+// (`20261022150000`) and must not come back.
+const REMOVED = ["promote-admin"];
 
 const hasDeployScript = existsSync(deployScript);
 
@@ -41,13 +52,20 @@ function functionsIn(dir: string): string[] {
 const describeWithSources = hasDeployScript ? describe : describe.skip;
 
 describeWithSources("edge function sources", () => {
-  it("lists billing for deployment", () => {
-    expect(deployedSlugs()).toContain("billing");
+  it("lists the mirrored slugs for deployment", () => {
+    const slugs = deployedSlugs();
+    for (const slug of MIRRORED_IDENTICAL) expect(slugs).toContain(slug);
   });
 
   it("has a source file in the deploy tree for every slug it deploys", () => {
     const missing = deployedSlugs().filter((slug) => !existsSync(`${truth}/${slug}/index.ts`));
     expect(missing, "slugs listed for deploy with no backend/supabase/functions source").toEqual([]);
+  });
+
+  it("keeps removed endpoints out of the deploy tree", () => {
+    for (const slug of REMOVED) {
+      expect(existsSync(`${truth}/${slug}/index.ts`), `${slug} must stay deleted`).toBe(false);
+    }
   });
 
   it("has no function that exists only in the lagging mirror", () => {
@@ -57,8 +75,12 @@ describeWithSources("edge function sources", () => {
     expect(onlyInMirror, "mirror functions with no backend/supabase/functions source").toEqual([]);
   });
 
-  it("keeps billing's two copies identical", () => {
+  it("keeps each mirrored slug's two copies identical", () => {
     const normalise = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-    expect(normalise(`${mirror}/billing/index.ts`)).toBe(normalise(`${truth}/billing/index.ts`));
+    for (const slug of MIRRORED_IDENTICAL) {
+      expect(normalise(`${mirror}/${slug}/index.ts`), `${slug} mirror vs deploy tree`).toBe(
+        normalise(`${truth}/${slug}/index.ts`),
+      );
+    }
   });
 });
