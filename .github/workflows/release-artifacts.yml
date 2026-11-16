@@ -25,6 +25,10 @@ on:
         description: "Release tag to create or update (default v<version>-downloads)"
         required: false
         default: ""
+      unsigned_test:
+        description: "Build without the release keystore (debug APK) to test the toolchain"
+        type: boolean
+        default: false
   push:
     tags: ["v*-downloads"]
 
@@ -147,6 +151,7 @@ jobs:
       # mobile/keystore/keystore.properties, whose storeFile is resolved from
       # mobile/android/app — hence the relative path below.
       - name: Restore release keystore
+        if: inputs.unsigned_test != true
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -175,6 +180,7 @@ jobs:
       # prepare-www runs the root Vite build, so it needs the same variables the
       # site build gets; without them the bundle ships with no backend URL.
       - name: Build release APK and bundle
+        if: inputs.unsigned_test != true
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
@@ -183,8 +189,21 @@ jobs:
           npm --prefix mobile run apk:release
           npm --prefix mobile run aab:release
 
+      # Proves cap sync, the Gradle build and the toolchain resolution work on a
+      # Linux runner, without needing the release keystore.
+      - name: Build debug APK
+        if: inputs.unsigned_test == true
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: |
+          npm --prefix mobile run apk:debug
+          node mobile/scripts/verify-android.cjs identity debug
+
       # Same gates this machine runs, against the CI toolchain.
       - name: Verify the APK identity and signature
+        if: inputs.unsigned_test != true
         run: |
           node mobile/scripts/verify-android.cjs identity release
           node mobile/scripts/verify-android.cjs signature release
@@ -200,6 +219,7 @@ jobs:
   attach:
     name: Attach to the downloads release
     needs: [desktop, android]
+    if: inputs.unsigned_test != true
     runs-on: ubuntu-latest
 
     steps:
