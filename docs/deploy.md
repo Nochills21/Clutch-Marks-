@@ -49,7 +49,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 supabase functions deploy study-planner quiz-feedback generate-questions \
   manage-accounts resolve-login-email serve-material \
   serve-external-paper welcome-email weekly-digest email-events feedback-alert \
-  past-papers-harvest ai-correction
+  past-papers-harvest ai-correction billing
 ```
 
 (One slug at a time without the CLI: `node .freebuff/deploy-one.cjs <slug> [verify_jwt]`,
@@ -63,7 +63,9 @@ HARVEST_SECRET=<value>` must match the `past_papers_harvest_secret` row in
 
 Always deploy from `backend/supabase/functions/`, which is the source of truth.
 The top-level `supabase/functions/` tree is a mirror that lags behind for
-several slugs — deploying it once shipped `serve-material` without its
+several slugs (`frontend/src/lib/edgeFunctionSources.test.ts` fails when a
+function is missing from the source-of-truth tree altogether — that is how
+`billing` once shipped without `allow_promotion_codes`). The mirror — deploying it once shipped `serve-material` without its
 entitlement gate and without the CORS header on the PDF branch, so every
 download silently fell back to an unwatermarked signed URL.
 

@@ -19,9 +19,9 @@ const SLUGS = [
   { slug: 'feedback-alert', verifyJwt: false },
   { slug: 'weekly-digest', verifyJwt: false },
   { slug: 'manage-accounts', verifyJwt: true },
-  { slug: 'promote-admin', verifyJwt: true },
   { slug: 'quiz-feedback', verifyJwt: true },
   { slug: 'generate-questions', verifyJwt: true },
+  { slug: 'billing', verifyJwt: true },
   { slug: 'study-planner', verifyJwt: true },
   { slug: 'serve-material', verifyJwt: true },
 ];
