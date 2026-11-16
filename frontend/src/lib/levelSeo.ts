@@ -48,6 +48,8 @@ export function levelHead(input: LevelSeoInput): {
   title: string;
   description: string;
   jsonLd: Record<string, unknown>[];
+  /** Behind the sign-in wall (2026-11-16), so the page is not offered to Google. */
+  noindex: boolean;
 } {
   const label = levelLabel(input.level);
   const name = `${input.subjectName} ${label}`;
@@ -55,6 +57,7 @@ export function levelHead(input: LevelSeoInput): {
 
   return {
     path,
+    noindex: true,
     title: `${name} — ${SITE_NAME}`,
     description: `Lessons, revision materials, exams and a question bank for ${name}.`,
     jsonLd: [

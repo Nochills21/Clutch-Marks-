@@ -387,16 +387,17 @@ describe("study pages", () => {
     expect(org?.sameAs).toContain("https://www.tiktok.com/@clutchmarks");
   });
 
-  it("lists every content page in the shipped sitemap, and nothing else", () => {
+  it("lists every public page in the shipped sitemap, and nothing else", () => {
+    // Since the sign-in wall (2026-11-16) the study, topic and paper pages are
+    // noindex, so the sitemap is the public pages only — a sitemap entry for a
+    // page Google is told not to index is a contradiction it resolves by
+    // distrusting the whole file.
     const listed = [...read("/dist/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (m) => new URL(m[1]).pathname,
     );
-    const expected = [
-      ...ROUTE_META.filter((m) => !m.noindex && !isPlaceholder(m.path)).map((m) => m.path),
-      ...levelPaths(),
-      ...topicPaths(),
-      ...paperPaths(),
-    ].sort();
+    const expected = ROUTE_META.filter((m) => !m.noindex && !isPlaceholder(m.path)).map(
+      (m) => m.path,
+    ).sort();
 
     expect([...listed].sort()).toEqual(expected);
     expect(new Set(listed).size, "the sitemap repeats a URL").toBe(listed.length);

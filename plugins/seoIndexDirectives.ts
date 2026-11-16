@@ -103,21 +103,24 @@ export function expectedPages(): PageDirective[] {
   // Vercel serves this file for a URL that matches no page, so it is a real
   // emitted HTML document even though it is not a React route.
   const hostFallback = { path: "/404.html", indexable: false, source: "public/404.html" };
+  // The generated heads decide their own indexability: since the sign-in wall
+  // (2026-11-16) every study and paper page is noindex, and this audit exists to
+  // keep the sitemap and the emitted robots directives telling the same story.
   const levels = LEVEL_MANIFEST.map((level) => ({
     path: levelHead(level).path,
-    indexable: true,
+    indexable: !levelHead(level).noindex,
     source: "levelSeo",
   }));
   const topics = TOPIC_MANIFEST.flatMap((topic) =>
     TOPIC_PAGE_KINDS.map((kind) => ({
       path: topicHead(topic, kind).path,
-      indexable: true,
+      indexable: !topicHead(topic, kind).noindex,
       source: "topicSeo",
     })),
   );
   const papers = PAST_PAPER_PAGE_MANIFEST.map((paper) => ({
     path: paperHead(paper).path,
-    indexable: true,
+    indexable: !paperHead(paper).noindex,
     source: "paperSeo",
   }));
   return [hostFallback, ...literal, ...levels, ...topics, ...papers];

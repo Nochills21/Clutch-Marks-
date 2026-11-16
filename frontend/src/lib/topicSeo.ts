@@ -122,6 +122,8 @@ export function topicHead(
   title: string;
   description: string;
   jsonLd: Record<string, unknown>[];
+  /** Behind the sign-in wall (2026-11-16), so the page is not offered to Google. */
+  noindex: boolean;
 } {
   const copy = KIND_COPY[kind];
   const label = levelLabel(input.level);
@@ -129,6 +131,7 @@ export function topicHead(
   const path = topicPath(input, kind);
 
   return {
+    noindex: true,
     path,
     // "| Clutch Marks" is dropped from neither the brand nor the topic: the topic
     // name leads (that is what a search matched), the level label qualifies it

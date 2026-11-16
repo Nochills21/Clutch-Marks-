@@ -100,6 +100,8 @@ export function paperHead(input: PaperSeoInput): RouteMeta {
   const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(updated) ? updated : null;
 
   const breadcrumbs = [{ name: "Past papers", path: "/past-papers" }];
+  // One page per paper, all behind the sign-in wall (2026-11-16): noindex, and
+  // kept out of the sitemap with the rest of the archive.
   const subjectPath = paperSubjectPath(input);
   if (subjectPath) {
     breadcrumbs.push({ name: input.subjectName ?? input.subjectSlug ?? "Subject", path: subjectPath });
@@ -125,6 +127,7 @@ export function paperHead(input: PaperSeoInput): RouteMeta {
 
   return {
     path,
+    noindex: true,
     title,
     description,
     jsonLd: [resource, breadcrumbJsonLd(breadcrumbs)],

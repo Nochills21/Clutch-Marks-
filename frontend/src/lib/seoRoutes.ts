@@ -290,13 +290,20 @@ export const ROUTE_META: RouteMeta[] = [
     description: "Completing sign-in.",
     noindex: true,
   },
+  // The app is behind a sign-in wall (2026-11-16), so these pages are noindex:
+  // a signed-out visitor is redirected to /auth, and advertising a page whose
+  // content only a logged-in account can see is cloaking. What a crawler is
+  // allowed to index is exactly what a logged-out visitor can read — see
+  // PUBLIC_STANDALONE_PATHS in authBootstrap.ts and public/sitemap.xml.
   {
+    noindex: true,
     path: "/subjects",
     ogImage: "/og/subjects.png",
     title: "Subjects & Levels — Clutch Marks",
     description: `${subjectCoverage()}: lessons, revision materials, exams and the AI question bank for every topic.`,
   },
   {
+    noindex: true,
     path: "/lessons",
     ogImage: "/og/lessons.png",
     title: "Lessons — Clutch Marks",
@@ -313,6 +320,7 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
+    noindex: true,
     path: "/notes",
     ogImage: "/og/notes.png",
     title: "Topic Notes — Clutch Marks",
@@ -332,12 +340,14 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
+    noindex: true,
     path: "/quizzes",
     ogImage: "/og/quizzes.png",
     title: "Quizzes — Clutch Marks",
     description: `Timed exam-style topic quizzes with instant marking and worked answers for ${subjectList()}.`,
   },
   {
+    noindex: true,
     path: "/past-papers",
     ogImage: "/og/past-papers.png",
     title: "Past Papers & Mark Schemes — Clutch Marks",
@@ -360,10 +370,9 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
-    // A free, client-side interpreter for the boards' own pseudocode. It needs no
-    // account and no network call, so it is indexable like the study pages:
-    // "cambridge pseudocode interpreter" is a search a student types the week
-    // before Paper 2.
+    // A free, client-side interpreter for the boards' own pseudocode — but the
+    // page lives under AppLayout, so it is behind the sign-in wall with the rest.
+    noindex: true,
     path: "/pseudocode",
     title: "Pseudocode Interpreter — Clutch Marks",
     description:
@@ -406,22 +415,26 @@ export const ROUTE_META: RouteMeta[] = [
   // no jsonLd: the LearningResource + BreadcrumbList for a topic page is built
   // only in topicSeo.ts.
   {
+    noindex: true,
     path: "/study/:slug/:level",
     title: ":subject :levelLabel — Clutch Marks",
     description: "Lessons, revision materials, exams and a question bank for :subject :levelLabel.",
   },
   {
+    noindex: true,
     path: "/study/:slug/:level/:topic/notes",
     title: ":topic — Notes | :subject :levelLabel | Clutch Marks",
     description: "Revision notes, topic questions and past papers for :topic in :subject :levelLabel.",
   },
   {
+    noindex: true,
     path: "/study/:slug/:level/:topic/quiz",
     title: ":topic — Quiz | :subject :levelLabel | Clutch Marks",
     description:
       "Exam-style topic questions for :topic in :subject :levelLabel. Instant marking, worked answers and AI feedback.",
   },
   {
+    noindex: true,
     path: "/study/:slug/:level/:topic/papers",
     title: ":topic — Papers | :subject :levelLabel | Clutch Marks",
     description:
