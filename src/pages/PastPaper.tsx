@@ -1,8 +1,9 @@
 // One permanent page per past paper.
 //
 // The archive links here, and so does the sitemap. Reading is free for every
-// visitor: there is no plan check on this page and no subject-pick gate. The AI
-// marker is our own service and became free with the archive on 2026-11-16.
+// visitor: there is no plan check on this page and no subject-pick gate. The
+// only paid action is the AI marker, which is our own service and still gates
+// itself.
 //
 // The page never reads or renders a stored board file path. Every paper opens on
 // the board's own page, exactly like the archive cards.

@@ -12,21 +12,18 @@ import { SearchPalette } from "@/components/SearchPalette";
 import { ChangelogDialog } from "@/components/ChangelogDialog";
 import { SubjectFilterNotice } from "@/components/SubjectFilterNotice";
 import { useDeviceType } from "@/hooks/useDevice";
-import { isPublicContentPath } from "@/lib/authBootstrap";
 import { isDesktopShell } from "@/lib/desktopShell";
 
-// Routes that must render without an account live in one list, shared with the
-// rule that decides whether auth boots at all (`authBootstrap.ts`). Their content
-// is readable by anonymous callers (the tables allow anonymous SELECT) and they
-// are the pages a crawler has to be able to reach, so bouncing to /auth here
-// would both hide the content from visitors and hand a search engine a sign-in
-// redirect instead of the page. Personal routes keep the redirect below.
+// Every route in this shell needs an account (2026-11-16): the site is a
+// signed-in product, and the only pages that render without a session are the
+// marketing/legal/downloads ones in `PublicShell`. A signed-out deep link is
+// sent to /auth with `next`, so signing in returns the visitor to the page they
+// asked for instead of dropping them on the dashboard.
 
 export function AppLayout() {
   const { user, loading } = useAuth();
   const device = useDeviceType();
   const { pathname, search, hash } = useLocation();
-  const isPublicContent = isPublicContentPath(pathname);
   // Carry the page they asked for through the sign-in form. Without this a
   // signed-out deep link ended on /dashboard and the visitor had to find the
   // page again; `postLoginPath` re-validates whatever comes back.
@@ -53,7 +50,7 @@ export function AppLayout() {
     );
   }
 
-  if (!user && !isPublicContent) return <Navigate to={signInHref} replace />;
+  if (!user) return <Navigate to={signInHref} replace />;
 
   // In the desktop window the chrome lives above the router (DesktopShell), so
   // this shell keeps only the guards and the page surface. Rendering the

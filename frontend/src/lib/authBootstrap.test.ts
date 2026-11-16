@@ -7,7 +7,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   hasStoredSession,
-  isPublicContentPath,
+  isMarketingPath,
   isSignedOutOkPath,
   shouldBootstrapAuth,
 } from "./authBootstrap";
@@ -47,7 +47,10 @@ describe("hasStoredSession", () => {
 });
 
 describe("public routes", () => {
-  it("knows the pages whose content is readable without an account", () => {
+  it("puts every study surface behind a sign-in", () => {
+    // The app is a signed-in product since 2026-11-16. These used to render for
+    // anonymous visitors so crawlers could read them; now AppLayout redirects
+    // them to /auth with a `next` back to the page.
     for (const path of [
       "/subjects",
       "/lessons",
@@ -55,33 +58,34 @@ describe("public routes", () => {
       "/notes/8b1c",
       "/quizzes",
       "/past-papers",
+      "/past-papers/8b1c",
       "/study/mathematics",
       "/study/chemistry/as/titration/notes",
+      "/study/chemistry/as/titration/quiz",
+      "/study/chemistry/as/titration/papers",
+      "/pseudocode",
     ]) {
-      expect(isPublicContentPath(path), path).toBe(true);
-      expect(isSignedOutOkPath(path), path).toBe(true);
+      expect(isSignedOutOkPath(path), path).toBe(false);
     }
   });
 
   it("does not treat account pages as public", () => {
     for (const path of ["/dashboard", "/practice", "/settings", "/admin/users", "/auth", "/mastery"]) {
-      expect(isPublicContentPath(path), path).toBe(false);
       expect(isSignedOutOkPath(path), path).toBe(false);
     }
   });
 
-  it("covers the marketing pages, which render their own signed-out chrome", () => {
-    for (const path of ["/", "/pricing", "/privacy", "/terms", "/data-rights", "/downloads", "/pricing/"]) {
+  it("leaves only the sign-up, payment, download and legal pages open", () => {
+    for (const path of ["/", "/pricing", "/privacy", "/terms", "/data-rights", "/refunds", "/downloads", "/pricing/"]) {
       expect(isSignedOutOkPath(path), path).toBe(true);
     }
   });
 
-  it("does not let a prefix match a sibling route", () => {
-    // "/study/" must not make "/studying" public, and "/notes" must not make
-    // "/noteworthy" public.
-    expect(isPublicContentPath("/studying")).toBe(false);
-    expect(isPublicContentPath("/noteworthy")).toBe(false);
-    expect(isPublicContentPath("/past-papers-archive")).toBe(false);
+  it("does not widen the marketing list by prefix", () => {
+    for (const path of ["/studying", "/noteworthy", "/past-papers-archive", "/pricing/extra", "/downloads/foo"]) {
+      expect(isSignedOutOkPath(path), path).toBe(false);
+      expect(isMarketingPath(path), path).toBe(false);
+    }
   });
 });
 
@@ -90,10 +94,14 @@ describe("shouldBootstrapAuth", () => {
     // The whole point: `/` renders the same signed in or out.
     expect(shouldBootstrapAuth("/")).toBe(false);
     expect(shouldBootstrapAuth("/pricing")).toBe(false);
-    expect(shouldBootstrapAuth("/study/mathematics/ol")).toBe(false);
   });
 
   it("boots when the page needs to know who is signed in", () => {
+    // Content routes are gated now, so the redirect has to know the answer
+    // before it can decide to send the visitor to /auth.
+    expect(shouldBootstrapAuth("/study/mathematics/ol")).toBe(true);
+    expect(shouldBootstrapAuth("/subjects")).toBe(true);
+    expect(shouldBootstrapAuth("/past-papers")).toBe(true);
     expect(shouldBootstrapAuth("/dashboard")).toBe(true);
     expect(shouldBootstrapAuth("/auth")).toBe(true);
     expect(shouldBootstrapAuth("/admin/content-integrity")).toBe(true);

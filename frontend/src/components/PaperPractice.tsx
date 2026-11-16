@@ -10,7 +10,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { useAuth } from "@/lib/auth";
 import { useToast } from "@/hooks/useToast";
-import { callPaperCorrector, type AiCorrectionOutput } from "@/lib/ai";
+import { callPaperCorrector, isPlanRequiredError, type AiCorrectionOutput } from "@/lib/ai";
+import { usePlanAccess } from "@/components/PreviewLimit";
+import { Link } from "react-router-dom";
 import { indicativeGradeLabel } from "@/lib/gradeBoundaries";
 import { sanitizeErrorMessage } from "@/lib/net";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -18,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Clock, Sparkles, Loader2, CalendarCheck, Zap, RotateCcw, AlertCircle } from "lucide-react";
+import { Clock, Sparkles, Loader2, CalendarCheck, Zap, RotateCcw, AlertCircle, Lock } from "lucide-react";
 
 export interface PracticePaper {
   id: string;
@@ -125,7 +127,12 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [timedOut, setTimedOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [planBlocked, setPlanBlocked] = useState(false);
   const [result, setResult] = useState<AiCorrectionOutput | null>(null);
+  const { loading: planLoading, isPreview } = usePlanAccess();
+  // Timed practice ends in AI marking, which is plan-gated: warn before the
+  // timer starts, never after it ends.
+  const showUpgrade = !planLoading && (isPreview || planBlocked);
   const [saved, setSaved] = useState<SavedAttempt | null>(null);
 
   const startedAtRef = useRef<number | null>(null);
@@ -145,6 +152,7 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
     setAnswers("");
     setTimedOut(false);
     setError(null);
+    setPlanBlocked(false);
     setResult(null);
     setSaved(null);
     setSecondsLeft(0);
@@ -247,10 +255,16 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
         description: `${out.overall_grade}%${attempt?.xp_earned ? ` · +${attempt.xp_earned} XP` : ""}`,
       });
     } catch (e) {
-      // Keep the answers and return to the running step, so a transient failure
-      // is retryable without losing the sitting.
-      setError(sanitizeErrorMessage(e, "Correction failed — try again."));
-      setStep("running");
+      // A plan refusal swaps the dialog for an upgrade card; anything else
+      // keeps the answers and returns to the running step so a transient
+      // failure is retryable without losing the sitting.
+      if (isPlanRequiredError(e)) {
+        setPlanBlocked(true);
+        setStep("setup");
+      } else {
+        setError(sanitizeErrorMessage(e, "Correction failed — try again."));
+        setStep("running");
+      }
     }
   };
 
@@ -272,7 +286,23 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
           </DialogDescription>
         </DialogHeader>
 
-        {step === "setup" && (
+        {step === "setup" && showUpgrade && (
+          <div className="flex flex-col items-center rounded-xl border border-dashed border-primary/30 bg-primary/5 px-6 py-8 text-center">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
+              <Lock className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="font-semibold">Timed practice with AI marking is part of the full plan</h3>
+            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+              Sit any past paper under exam conditions and have every answer marked
+              against the mark scheme with XP for your score.
+            </p>
+            <Button asChild size="sm" className="mt-4 gap-2">
+              <Link to="/pricing"><Sparkles className="h-4 w-4" /> View plans</Link>
+            </Button>
+          </div>
+        )}
+
+        {step === "setup" && !showUpgrade && (
           <div className="space-y-4">
             <div className="space-y-2">
               <p className="text-sm font-medium">Time limit</p>

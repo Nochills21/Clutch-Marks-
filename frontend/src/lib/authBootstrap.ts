@@ -14,49 +14,34 @@
  */
 
 /**
- * Routes whose content is readable without an account.
+ * The only pages a signed-out visitor may render.
  *
- * Moved from `AppLayout`, which used its own copy to decide whether to bounce a
- * signed-out visitor to /auth: the tables behind these pages allow anonymous
- * SELECT (the app is built to be crawlable), so both rules must agree. Two
- * copies drifting is how a page ends up "public enough to index, private enough
- * to redirect".
- */
-export const PUBLIC_CONTENT_PREFIXES = [
-  "/subjects",
-  "/lessons",
-  "/notes",
-  "/quizzes",
-  "/past-papers",
-  "/study/",
-  "/pseudocode",
-] as const;
-
-/**
- * Marketing and legal pages. They render their own chrome (`PublicShell`) and
- * are prerendered for crawlers, so an anonymous visitor is a first-class case.
- */
-const PUBLIC_STANDALONE_PATHS = ["/", "/pricing", "/privacy", "/terms", "/data-rights", "/downloads"];
-
-/**
- * Pathname → the page's content is readable by a signed-out visitor.
+ * Since 2026-11-16 the app itself requires an account: every study, note, quiz
+ * and past-paper route lives under `AppLayout`, which now bounces a signed-out
+ * visitor to /auth with a `next` back to where they were going. What stays open
+ * is what a visitor needs in order to sign up, pay, install the apps or read the
+ * legal text — no product surface.
  *
- * Matched by whole segment, not by bare prefix: `startsWith` alone made
- * `/past-papers-archive` public content because it starts with `/past-papers`,
- * and would do the same for a future `/notes-old` page. A prefix only extends to
- * a `/`.
+ * This list is the single source of truth for both rules: `AppLayout`'s redirect
+ * and whether auth boots at all. Two copies drifting is how a page ends up
+ * "public enough to serve, private enough to redirect".
  */
-export function isPublicContentPath(pathname: string): boolean {
-  return PUBLIC_CONTENT_PREFIXES.some((prefix) => {
-    const base = prefix.replace(/\/$/, "");
-    return pathname === base || pathname.startsWith(`${base}/`);
-  });
+export const PUBLIC_STANDALONE_PATHS = ["/", "/pricing", "/privacy", "/terms", "/data-rights", "/refunds", "/downloads"];
+
+/** Pathname → one of the few marketing/legal pages, at any trailing slash. */
+export function isMarketingPath(pathname: string): boolean {
+  const normalised = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return PUBLIC_STANDALONE_PATHS.includes(normalised);
 }
 
-/** Pathname → the page renders correctly for a signed-out visitor. */
+/**
+ * Pathname → the page renders correctly for a signed-out visitor.
+ *
+ * Only the marketing/legal/downloads pages qualify; every app route is behind
+ * `AppLayout`'s sign-in redirect (2026-11-16).
+ */
 export function isSignedOutOkPath(pathname: string): boolean {
-  const normalised = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return isPublicContentPath(normalised) || PUBLIC_STANDALONE_PATHS.includes(normalised);
+  return isMarketingPath(pathname);
 }
 
 function browserStorage(): Storage | null {
@@ -97,8 +82,8 @@ export function hasStoredSession(storage: Storage | null = browserStorage()): bo
  *
  * A stored session always boots, even on the landing page: the subject picker
  * there reads the signed-in user, and someone who is signed in expects the app
- * to know it. What this avoids is the anonymous case — which is most landing
- * page traffic — where none of it can affect the render.
+ * to know it. What this avoids is the anonymous case on a marketing page, where
+ * none of it can affect the render.
  */
 export function shouldBootstrapAuth(pathname: string): boolean {
   if (hasStoredSession()) return true;

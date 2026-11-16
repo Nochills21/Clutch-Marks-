@@ -175,7 +175,7 @@ async function planRequiredFrom(error: unknown): Promise<string | null> {
     if (body?.code === PLAN_REQUIRED_CODE) {
       return typeof body.message === "string" && body.message
         ? body.message
-        : "This feature is part of the full plan.";
+        : "AI marking is part of the full plan.";
     }
   } catch {
     // Not JSON, or already consumed — not a plan refusal we can name.

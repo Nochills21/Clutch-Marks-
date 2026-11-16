@@ -274,12 +274,11 @@ const App = () => (
                   </Route>
 
                   <Route element={<AppLayout />}>
-                    {/* Public content pages -- notes, lessons, quizzes, past papers and
-                      the per-topic pages are now openly viewable (the content tables
-                      allow anonymous SELECT; files stay behind private storage).
-                      Students still pick subjects to filter their view, but an
-                      anonymous visitor sees the full content without a login wall so
-                      crawlers can index it. */}
+                    {/* Every study page is behind the sign-in wall (2026-11-16):
+                      notes, lessons, quizzes, past papers and the per-topic pages
+                      all sit under AppLayout, which sends a signed-out visitor to
+                      /auth with a `next` back to the page. Only PublicShell's
+                      marketing/legal pages render without an account. */}
                     <Route element={<ApprovalGate />}>
                       {/* Personal / account pages stay gated -- they are never indexed. */}
                       <Route path="/flashcards" element={<Flashcards />} />
@@ -296,8 +295,8 @@ const App = () => (
                       <Route path="/feedback" element={<FeedbackPage />} />
                       <Route path="/reset-password" element={<ResetPassword />} />
                       <Route path="/announcements" element={<Announcements />} />
-                      {/* Marking a past paper is free — the page is account-gated and
-                          the worker's only limit is 6 markings an hour. */}
+                      {/* AI marking is a paid feature; the page itself is account-gated
+                          and the worker enforces the plan server-side. */}
                       <Route path="/ai-marker" element={<AiMarker />} />
                       <Route path="/lessons/:lessonId/notes" element={<LessonNotes />} />
                       <Route path="/heatmap" element={<RedirectPreservingQuery to="/progress" />} />

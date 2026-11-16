@@ -4,14 +4,12 @@
 // Accepts either typed answers, uploaded photographs/PDF scans of a handwritten
 // script, or both, and returns a mark-scheme breakdown per question.
 //
-// Marking a past paper is free: this worker only ever marks a solved paper, so
-// the feature it implements belongs with the free archive. There is deliberately
-// no plan check here (2026-11-16) — abuse is controlled by the hourly rate limit
-// below, which applies to every account, paying or not.
-//
 // Access, in order:
 //   1. 401 — no bearer token / invalid session.
-//   2. The 6-markings-an-hour rate limit (429 when exhausted).
+//   2. 403 "plan_required" — no active subscription (admins exempt). This is
+//      the paid gate; `has_active_plan()` is the single source of truth and it
+//      is checked *here*, not in the browser, because the browser is not a
+//      security boundary.
 //
 // Then: read the answer scripts out of the private `homework-uploads` bucket
 // (service role, restricted to the caller's own folder), mark them with a
@@ -759,7 +757,36 @@ export async function handler(req: Request): Promise<Response> {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    // ── input ───────────────────────────────────────────────────────────
+    // ── caller role: only the admin plan-exemption matters ────────────────────────────────────────────────
+    const { data: roleRow } = await admin
+      .from("user_roles")
+      .select("is_approved, role")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    const isAdmin = roleRow?.role === "admin" && roleRow?.is_approved === true;
+
+    // ── plan gate ────────────────────────────────────────────────────
+    // Fail closed. If the helper is missing (migration not applied) this is a
+    // 503 rather than a 403 so the failure is not misreported to a paying
+    // student as "you need to upgrade".
+    const { data: hasPlan, error: planError } = await admin.rpc("has_active_plan", {
+      _user_id: user.id,
+    });
+    if (planError) {
+      console.error("ai-correction: plan check failed:", planError.message);
+      return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+    }
+    if (!hasPlan) {
+      return json({
+        error: "AI marking is part of the full plan",
+        message:
+          "Upload a solved past paper and our AI examiner marks it, question by question, against the mark scheme. Upgrade to use it.",
+        code: "plan_required",
+        upgrade: true,
+      }, 403);
+    }
+
+        // ── input ───────────────────────────────────────────────────────────
     const body = await req.json().catch(() => ({}));
     const { paper: rawPaper, model } = body;
     const subjectLevelId = body.subjectLevelId ?? null;

@@ -1,10 +1,11 @@
 // AI Marker: upload a solved past paper (photos or PDFs of your handwriting)
 // and have it marked against the mark scheme, question by question.
 //
-// Free: marking a solved past paper needs no plan. The `ai-correction` worker
-// that does the marking lost its plan gate on 2026-11-16, so there is no
-// client-side gate to mirror; the only limits left are sign-in and the worker's
-// 6-markings-an-hour rate limit.
+// Paid feature. The gate is enforced server-side by the `ai-correction` worker
+// (403 `plan_required`); this component mirrors it so a free student sees an
+// upgrade card instead of a button that can only fail. A stale client — one
+// that thinks it has a plan after it lapsed — is caught too: a
+// `PlanRequiredError` from the worker swaps the form for the same upgrade card.
 //
 // Nothing about the student's script is stored anywhere but the private
 // `homework-uploads` bucket, under their own uid, and the marked script is
@@ -14,6 +15,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { usePlanAccess } from "@/hooks/useSubscription";
 import { sanitizeErrorMessage } from "@/lib/net";
 import { useToast } from "@/hooks/useToast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -31,6 +33,7 @@ import {
 } from "@/lib/answerScripts";
 import {
   callPaperCorrector,
+  isPlanRequiredError,
   type AiCorrectionOutput,
   type CorrectedPaper,
   type PaperRef,
@@ -47,6 +50,7 @@ import {
   CheckCircle2,
   FileText,
   Loader2,
+  Lock,
   RotateCcw,
   Scale,
   ShieldCheck,
@@ -113,6 +117,52 @@ function checklistAvailable(points: { marks?: number }[]): number {
   return points.reduce((sum, point) => sum + pointMarks(point), 0);
 }
 
+/**
+ * The gate card. Shown to free users and to anyone the worker has just refused,
+ * so it never advertises a feature the account cannot use.
+ */
+function UpgradeCard({ lapsed = false }: { lapsed?: boolean }) {
+  return (
+    <Card className="neon-border border-dashed">
+      <CardContent className="flex flex-col items-center px-6 py-12 text-center">
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
+          <Lock className="h-7 w-7 text-primary" />
+        </div>
+        <h2 className="text-xl font-semibold">
+          {lapsed ? "Your plan has ended — AI marking is paused" : "AI marking is part of the full plan"}
+        </h2>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">
+          Solve any past paper on paper, upload it, and our examiner marks each answer
+          question by question before you would have finished checking it yourself.
+        </p>
+        <ul className="mt-6 max-w-md space-y-2 text-left text-sm text-muted-foreground">
+          <li className="flex gap-2">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            Every question marked question by question, with method marks and follow-through, and a note on which source was used.
+          </li>
+          <li className="flex gap-2">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            Works from photographs or PDFs of your handwriting — no typing up first.
+          </li>
+          <li className="flex gap-2">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            Keeps a branded, watermarked marked script you can download and revise from.
+          </li>
+        </ul>
+        <Button
+          asChild
+          size="lg"
+          className="mt-7 gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground"
+        >
+          <Link to="/pricing">
+            <Sparkles className="h-4 w-4" /> View plans
+          </Link>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function SolvedPaperMarker({
   subjectLevelId,
   paperRef,
@@ -122,6 +172,7 @@ export function SolvedPaperMarker({
   onMarked,
 }: SolvedPaperMarkerProps) {
   const { user } = useAuth();
+  const { loading: planLoading, isPreview } = usePlanAccess();
   const { toast } = useToast();
 
   const [queued, setQueued] = useState<QueuedScript[]>([]);
@@ -130,6 +181,7 @@ export function SolvedPaperMarker({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AiCorrectionOutput | null>(null);
   const [markedFileNames, setMarkedFileNames] = useState<string[]>([]);
+  const [planBlocked, setPlanBlocked] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [downloading, setDownloading] = useState(false);
   // Phase 3.2 — a withheld point the student believes they earned. "Award and
@@ -137,6 +189,18 @@ export function SolvedPaperMarker({
   // a row an admin reviews. The marker's own record is never rewritten.
   const [overrides, setOverrides] = useState<Record<string, OverrideEntry>>({});
   const inputRef = useRef<HTMLInputElement>(null);
+
+  if (planLoading) {
+    return (
+      <Card>
+        <CardContent className="flex items-center justify-center py-16">
+          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (isPreview || planBlocked) return <UpgradeCard lapsed={planBlocked} />;
 
   const busy = stage === "uploading" || stage === "marking";
   // A paper-scoped marking grounds each answer against the scheme row for the
@@ -321,6 +385,13 @@ export function SolvedPaperMarker({
       });
       onMarked?.();
     } catch (e: unknown) {
+      if (isPlanRequiredError(e)) {
+        // The plan lapsed while this page was open — the server is the truth.
+        setQueued([]);
+        setStage("idle");
+        setPlanBlocked(true);
+        return;
+      }
       if (uploadPhase) {
         // A page never reached storage: drop what did, so nothing is orphaned.
         void removeAnswerScripts(uploadedNow).catch(() => undefined);
