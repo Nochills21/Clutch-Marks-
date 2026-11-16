@@ -76,7 +76,7 @@ const CARDS = [
     out: "og.png",
     title: "Clutch Marks",
     titleSize: 94,
-    lines: ["Revision material, past papers, questions", "marked by AI, flashcards and a planner."],
+    lines: ["Past papers, mark schemes, topic notes and quizzes", "for IGCSE, AS Level & A2 — marked like an examiner."],
   },
   // No level claim here on purpose: English is IGCSE-only, so "… and English —
   // IGCSE, AS and A2" would put a course that does not exist on the social card.
@@ -85,7 +85,7 @@ const CARDS = [
   { out: "og/lessons.png", title: "Lessons", lines: ["Structured lessons covering the full syllabus,", "with video and text content."] },
   { out: "og/notes.png", title: "Topic Notes", lines: ["Search, filter and download topic notes for", "every subject, level and topic."] },
   { out: "og/quizzes.png", title: "Quizzes", lines: ["Timed topic quizzes with instant AI feedback", "on every answer."] },
-  { out: "og/past-papers.png", title: "Past Papers & Mark Schemes", lines: ["Past exam papers with mark schemes, by year,", "session and paper number."] },
+  { out: "og/past-papers.png", title: "Past Papers & Mark Schemes", lines: ["Every paper with its mark scheme, by year,", "session and paper number — free to read."] },
   { out: "og/flashcards.png", title: "Flashcards", lines: ["Spaced-repetition flashcards for the terms", "and formulas you keep forgetting."] },
   { out: "og/practice.png", title: "Practice", lines: ["Topic questions, weak-area drills and every", "mistake you have saved — one hub."] },
   { out: "og/study-planner.png", title: "AI Study Planner", lines: ["A personalised revision schedule built from", "your quiz results and deadlines."] },

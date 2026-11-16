@@ -90,12 +90,15 @@ export function SEOHead({ path, title, description, noindex, ogImage, jsonLd }: 
     { kind: "meta", attr: "property", key: "og:description", content: head.description },
     { kind: "meta", attr: "property", key: "og:url", content: url },
     { kind: "meta", attr: "property", key: "og:image", content: image },
+    { kind: "meta", attr: "property", key: "og:image:type", content: "image/png" },
     { kind: "meta", attr: "property", key: "og:image:width", content: "1200" },
     { kind: "meta", attr: "property", key: "og:image:height", content: "630" },
+    { kind: "meta", attr: "property", key: "og:image:alt", content: head.title },
     { kind: "meta", attr: "name", key: "twitter:card", content: "summary_large_image" },
     { kind: "meta", attr: "name", key: "twitter:title", content: head.title },
     { kind: "meta", attr: "name", key: "twitter:description", content: head.description },
     { kind: "meta", attr: "name", key: "twitter:image", content: image },
+    { kind: "meta", attr: "name", key: "twitter:image:alt", content: head.title },
   ];
   // The tag list is rebuilt on every render, so key the effect on its contents.
   const tagKey = JSON.stringify(tags);

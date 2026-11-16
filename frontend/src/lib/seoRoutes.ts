@@ -84,9 +84,19 @@ const organization = {
 /** Fallback social card, used by any route without its own ogImage. */
 export const DEFAULT_OG_IMAGE = "/og.png";
 
+/**
+ * Cache-buster on the card URL.
+ *
+ * Slack, WhatsApp, Facebook, LinkedIn and X key their preview on the whole URL
+ * and keep serving the old image for weeks, so a card redrawn at the same URL is
+ * invisible where it matters. Bump this whenever `scripts/make-og-image.mjs`
+ * output changes; both the prerendered HTML and the runtime head read it.
+ */
+export const OG_CARD_VERSION = "3";
+
 /** Absolute social-card URL for a route (og:image / twitter:image). */
 export function ogImageUrl(meta: Pick<RouteMeta, "ogImage">): string {
-  return `${SITE_URL}${meta.ogImage ?? DEFAULT_OG_IMAGE}`;
+  return `${SITE_URL}${meta.ogImage ?? DEFAULT_OG_IMAGE}?v=${OG_CARD_VERSION}`;
 }
 
 /**
