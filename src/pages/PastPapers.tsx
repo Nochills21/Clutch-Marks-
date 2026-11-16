@@ -486,12 +486,6 @@ export default function PastPapers() {
         />
       )}
 
-      {/* AI marking of an uploaded solved paper. The component gates itself:
-          free accounts get an upgrade card, and the worker enforces the plan
-          server-side regardless. */}
-      <div className="max-w-4xl mx-auto">
-        <SolvedPaperMarker title="Mark a solved past paper" />
-      </div>
 
       {/* Filters */}
       <Card>
@@ -780,6 +774,16 @@ export default function PastPapers() {
           )}
         </div>
       )}
+
+      {/* AI marking of an uploaded solved paper. It sits *below* the archive on
+          purpose: the full form (and the upgrade card a free account gets
+          instead) is ~700px tall, and above the grid it pushed the first paper
+          past the fold — the page read as "no past papers here" (measured
+          2026-11-16: first card at y=1041 on a 900px viewport). `compact` keeps
+          the locked case to one strip. */}
+      <div className="max-w-4xl mx-auto">
+        <SolvedPaperMarker title="Mark a solved past paper" compact />
+      </div>
 
       {/* Timed, paper-scoped practice. Saving an attempt awards XP server-side
           and refreshes the per-card best score. */}
