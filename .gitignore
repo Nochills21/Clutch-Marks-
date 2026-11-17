@@ -58,6 +58,10 @@ dist-ssr
 !.freebuff/deploy-functions.cjs
 !.freebuff/apply-migration.cjs
 !.freebuff/apply-mig2.cjs
+# Board-matrix programme (GATES-BOARD-MATRIX.md): the two read-only gates every
+# subject+level cell is verified with.
+!.freebuff/probe-board-matrix.cjs
+!.freebuff/probe-board-truth.cjs
 !.freebuff/get-envkey.cjs
 !.freebuff/auto-sync.cjs
 # Notes-depth pipeline (docs/notes-depth.md): take the pre-edit snapshot, then

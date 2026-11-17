@@ -22,10 +22,10 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, "&quot;");
 
 const BUTTON_CLASS =
-  "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium leading-none ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-4 py-2 md:h-10";
+  "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium leading-none ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-4 py-2 md:h-10";
 
 const INPUT_CLASS =
-  "flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base transition-[border-color,box-shadow] duration-150 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:h-10 md:text-sm";
+  "flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base transition-[border-color,box-shadow] duration-150 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:h-10 md:text-sm";
 
 const DOWNLOAD_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download h-4 w-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>`;
 
@@ -48,7 +48,7 @@ function appCard(app: DownloadApp): string {
     <p class="text-sm leading-relaxed text-muted-foreground">${escapeHtml(app.description)}</p>
     <div class="mt-auto space-y-2">
       ${app.warning ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">${SHIELD_ALERT_ICON}${escapeHtml(app.warning)}</p>` : ""}
-      <a href="${escapeHtml(app.file)}" download="${escapeHtml(app.downloadName)}" class="${BUTTON_CLASS} w-full gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">${DOWNLOAD_ICON} ${escapeHtml(app.action)}</a>
+      <a href="${escapeHtml(app.file)}" download="${escapeHtml(app.downloadName)}" class="${BUTTON_CLASS} w-full gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background">${DOWNLOAD_ICON} ${escapeHtml(app.action)}</a>
       <p class="text-[11px] leading-relaxed text-muted-foreground">${escapeHtml(app.note)}</p>
     </div>
   </div>
@@ -67,7 +67,7 @@ export function downloadsBodyHtml(): string {
   <section id="apps" aria-labelledby="app-downloads-heading" class="scroll-mt-24 space-y-3">
     <div class="flex items-center justify-between gap-3">
       <h2 id="app-downloads-heading" class="text-lg font-semibold">Apps for Android &amp; Windows</h2>
-      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version 2.0.0</div>
+      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version 2.0.0</div>
     </div>
     <p class="text-sm text-muted-foreground">Pick your device — each button downloads that platform's installer straight from this page.</p>
     <div class="grid gap-4 sm:grid-cols-2">

@@ -5,8 +5,10 @@
 // only paid action is the AI marker, which is our own service and still gates
 // itself.
 //
-// The page never reads or renders a stored board file path. Every paper opens on
-// the board's own page, exactly like the archive cards.
+// The question paper opens on the board's own page, exactly like the archive
+// cards. The one stored board file this page can offer is the mark scheme, via a
+// free "Mark scheme" button: `serve-material` streams it unmodified and free to
+// any signed-in reader. `paper_url` is never read here.
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -23,10 +25,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { loadFailureMessage } from "@/lib/net";
 import {
   SCHEME_ABSENT_NOTE,
+  SCHEME_OPEN_LABEL,
+  SCHEME_OPEN_TITLE,
   SCHEME_PRESENT_NOTE,
   schemeButtonTitle,
   schemePresence,
 } from "@/lib/markSchemeState";
+import { openProtectedFile } from "@/lib/contentFiles";
+import { useToast } from "@/hooks/useToast";
 import { levelLabel } from "@/lib/levels";
 import {
   archiveBoard,
@@ -56,6 +62,8 @@ interface PaperPageRow {
   updated_at: string | null;
   /** `mark_scheme_url is not null`, computed by the table (20261114120000). */
   has_mark_scheme: boolean;
+  /** Storage path of the stored scheme, granted to a signed-in reader. */
+  mark_scheme_url: string | null;
   topics: {
     name: string | null;
     slug: string | null;
@@ -74,6 +82,9 @@ export default function PastPaper() {
   const { paperId } = useParams<{ paperId: string }>();
   const [practicePaper, setPracticePaper] = useState<PracticePaper | null>(null);
   const [markPaper, setMarkPaper] = useState<MarkablePaper | null>(null);
+  const { toast } = useToast();
+
+  /** Free to open: any signed-in account, no plan. */
 
   const paperQuery = useQuery({
     queryKey: ["past_paper", paperId],
@@ -81,10 +92,10 @@ export default function PastPaper() {
     queryFn: async (): Promise<PaperPageRow | null> => {
       const { data, error } = await supabase
         .from("past_papers")
-        // Board file paths are deliberately absent: they are private and this
-        // page only needs the discovery fields.
+        // `paper_url` is deliberately absent: this page only needs the discovery
+        // fields plus the mark scheme path the free button opens.
         .select(
-          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, updated_at, has_mark_scheme, topics(name, slug, subject_levels(level, subjects(name, slug)))",
+          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, updated_at, has_mark_scheme, mark_scheme_url, topics(name, slug, subject_levels(level, subjects(name, slug)))",
         )
         .eq("id", paperId!)
         .maybeSingle();
@@ -139,6 +150,20 @@ export default function PastPaper() {
   // succeeds: that page must not be indexable as a soft 404.
   const notFound = !paperQuery.isLoading && !paperQuery.isError && !paper;
   const path = paperId ? paperPath(paperId) : "/past-papers";
+
+  /** Free to open: any signed-in account, no plan. */
+  const openScheme = async () => {
+    if (!paper?.mark_scheme_url) return;
+    try {
+      await openProtectedFile("past-papers", paper.mark_scheme_url);
+    } catch (error) {
+      toast({
+        title: "Could not open the mark scheme",
+        description: error instanceof Error ? error.message : "Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
   const openPractice = () => {
     if (!paper) return;
@@ -310,6 +335,11 @@ export default function PastPaper() {
                 ) : (
                   <Button asChild variant="outline">
                     <Link to="/past-papers">Find it in the archive</Link>
+                  </Button>
+                )}
+                {paper.has_mark_scheme && paper.mark_scheme_url && (
+                  <Button variant="outline" className="gap-1.5" title={SCHEME_OPEN_TITLE} onClick={openScheme}>
+                    <FileText className="h-4 w-4" /> {SCHEME_OPEN_LABEL}
                   </Button>
                 )}
                 <Button variant="outline" className="gap-1.5" onClick={openPractice}>

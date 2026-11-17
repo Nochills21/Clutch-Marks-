@@ -8,9 +8,16 @@ import {
 } from "./questionProvenance";
 
 describe("questionProvenance", () => {
-  it("names the board from the subject slug", () => {
+  it("names the board from the cell, then from the subject slug", () => {
+    // The cell's board wins: `biology` is Cambridge at IGCSE and Edexcel at
+    // A-level, so the slug alone cannot answer for it.
+    expect(boardLabel("biology", "cambridge")).toBe("Cambridge (CAIE)");
+    expect(boardLabel("biology", "edexcel")).toBe("Edexcel");
+    expect(boardLabel("biology-ial", "oxfordaqa")).toBe("OxfordAQA");
     expect(boardLabel("english-as-a-second-language-oxford")).toBe("OxfordAQA");
     expect(boardLabel("physics")).toBe("Cambridge (CAIE)");
+    expect(boardLabel("computer-science-edexcel")).toBe("Edexcel");
+    expect(boardLabel("mathematics-ial")).toBe("OxfordAQA");
     expect(boardLabel(null)).toBe("Cambridge (CAIE)");
   });
 

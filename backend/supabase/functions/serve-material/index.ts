@@ -8,6 +8,12 @@
 // all — the old free-preview slice hid rows in the browser but still served the
 // complete file to anyone who asked.
 //
+// Past papers are the exception, deliberately: that bucket holds only the boards'
+// mark schemes, and a mark scheme is free reading for any signed-in account. No
+// plan check, no admin check. They are also served byte-for-byte and never
+// watermarked — they are third-party documents, so stamping our brand and a
+// "licensed to" line into them would misstate whose file it is.
+//
 // The storage policy calls the same `material_file_entitlement` function, so a
 // caller cannot bypass this route by signing a Storage URL directly.
 //
@@ -79,31 +85,14 @@ Deno.serve(async (req) => {
       return json({ error: "Invalid path" }, 400);
     }
 
-    // ── Past papers are no longer distributed by us ────────────────────────
-    // Every past-paper card links to the board's own page for the qualification
-    // (`officialPaperPage` in frontend/src/lib/pastPaperFiles.ts), because
-    // redistributing board papers is a copyright problem. The copies left in the
-    // bucket are admin-only: refusing the bucket here means a known path cannot
-    // be used to pull a paper back out, even if a button is ever re-added by
-    // mistake.
-    if (bucket === "past-papers") {
-      const { data: adminRow } = await adminClient
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", user.id)
-        .eq("role", "admin")
-        .eq("is_approved", true)
-        .maybeSingle();
-      if (!adminRow) {
-        return json(
-          {
-            error: "Past papers live on the exam board's own website — open the paper from its card.",
-            code: "board_link_only",
-          },
-          403,
-        );
-      }
-    }
+    // ── Mark schemes are free to read ─────────────────────────────────────
+    // The `past-papers` bucket holds nothing but the boards' schemes at
+    // `mark-schemes/…`, and those are open to every signed-in reader: the
+    // question papers themselves still live on the board's own site
+    // (`officialPaperPage` in frontend/src/lib/pastPaperFiles.ts), and the plan
+    // gate sits on the AI marker, which is our own work. Deliberately no plan
+    // check and no admin check on this bucket — a mark scheme is not what the
+    // subscription sells.
 
     // ── Study-material bytes follow the note-body entitlement ──────────────
     // The row metadata stays readable so a locked material can advertise the
@@ -140,15 +129,31 @@ Deno.serve(async (req) => {
     // Non-PDFs are streamed unchanged (images used for previews/thumbnails).
     const buf = new Uint8Array(await fileData.arrayBuffer());
     const isPdf = buf.length > 4 && buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46; // "%PDF"
-    if (!isPdf) {
+
+    // Board mark schemes leave unmodified, for the reason in the header: they
+    // are the boards' documents, not ours to stamp. The audit row is the only
+    // thing we add.
+    const rawLabel = path.split("/").pop() ?? "file";
+    if (!isPdf || bucket === "past-papers") {
+      const { error: auditError } = await adminClient.rpc("audit_admin_action", {
+        p_action: "download",
+        p_entity: bucket,
+        p_entity_id: null,
+        p_entity_label: rawLabel,
+        p_details: { path, user_id: user.id, pages: null, unmodified: true },
+        p_actor_id: user.id,
+        p_actor_username: user.email ?? user.id,
+      });
+      if (auditError) console.error("audit log failed:", auditError.message);
+
       return new Response(buf, {
         headers: {
           // corsHeaders is REQUIRED here: the caller is the app origin, so a
           // response without Access-Control-Allow-Origin is blocked by the
           // browser even after a successful preflight.
           ...corsHeaders,
-          "Content-Type": fileData.type || "application/octet-stream",
-          "Content-Disposition": `inline; filename="${safeFilename(path.split("/").pop() ?? "file")}"`,
+          "Content-Type": isPdf ? "application/pdf" : (fileData.type || "application/octet-stream"),
+          "Content-Disposition": `inline; filename="${safeFilename(rawLabel)}"`,
           "Cache-Control": "private, no-store",
         },
       });

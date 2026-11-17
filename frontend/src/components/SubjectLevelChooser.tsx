@@ -1,8 +1,9 @@
 // Subject cards for the picker dialogs.
 //
-// Each family is one card. Cambridge, OxfordAQA and OxfordAQA IAL are separate
-// rows inside that card, because two rows can both offer "IGCSE" or "AS" while
-// being different syllabi. The chips toggle the underlying subject_level ids.
+// Each family is one card with one row per board: Cambridge, Edexcel and
+// OxfordAQA. Two rows can both offer "IGCSE" or "AS" while being different
+// syllabi, so the row label is what tells them apart. The chips toggle the
+// underlying subject_level ids.
 import { useMemo } from "react";
 import { Check } from "lucide-react";
 import type { SubjectLevelOption } from "@/hooks/useSubjectLevelOptions";
@@ -37,13 +38,13 @@ export function SubjectLevelChooser({
           <div className="mt-2 space-y-1.5">
             {family.qualifications.map((qualification) => (
               <div
-                key={qualification.subjectSlug}
+                key={qualification.board}
                 className="flex flex-wrap items-center gap-2"
               >
                 {family.qualifications.length > 1 ? (
                   <span
                     className="w-24 shrink-0 text-[11px] leading-tight text-muted-foreground"
-                    title={qualification.subjectName}
+                    title={`${family.label} ${qualification.boardLabel}`}
                   >
                     {qualification.boardLabel}
                   </span>
@@ -61,14 +62,14 @@ export function SubjectLevelChooser({
                         type="button"
                         aria-pressed={active}
                         onClick={() => onToggle(level.id)}
-                        className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+                        className={`inline-flex cursor-pointer items-center gap-1 rounded-md border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                           active
-                            ? "border-primary/50 bg-primary/10 font-medium text-primary"
+                            ? "border-primary/50 bg-primary/10 font-medium text-foreground"
                             : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                         }`}
                       >
                         {level.levelLabel}
-                        {active && <Check className="h-3 w-3" aria-hidden="true" />}
+                        {active && <Check className="h-3 w-3 text-primary" aria-hidden="true" />}
                       </button>
                     );
                   })}

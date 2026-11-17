@@ -181,13 +181,13 @@ export default function Subjects() {
                   <div className="space-y-1.5">
                     {card.qualifications.map((qualification) => (
                       <div
-                        key={qualification.subjectSlug}
+                        key={qualification.board}
                         className="flex flex-wrap items-center gap-2"
                       >
                         {card.qualifications.length > 1 && (
                           <span
                             className="w-24 shrink-0 text-[11px] leading-tight text-muted-foreground"
-                            title={qualification.subjectName}
+                            title={`${card.label} ${qualification.boardLabel}`}
                           >
                             {qualification.boardLabel}
                           </span>
@@ -207,9 +207,9 @@ export default function Subjects() {
                                 onClick={() =>
                                   setChosenLevel((prev) => ({ ...prev, [card.family]: level.id }))
                                 }
-                                className={`rounded-md border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+                                className={`cursor-pointer rounded-md border px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                                   active
-                                    ? "border-primary/50 bg-primary/10 font-medium text-primary"
+                                    ? "border-primary/50 bg-primary/10 font-medium text-foreground"
                                     : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                                 }`}
                               >

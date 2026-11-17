@@ -35,17 +35,48 @@ can never be linked.
 
 Two consequences, both deliberate:
 
-- There is **no view and no download button**, and no watermarking path for a
-  paper. `paper_url` / `mark_scheme_url` stay in the table because admin tooling
-  and the AI marker's grounding read them, but `serve-material` now **refuses the
-  `past-papers` bucket to anyone who is not an admin** (`403 board_link_only`),
-  so the copies in storage are admin-only even if a button were re-added.
+- There is **no view and no download button for the question paper**, and no
+  watermarking path for one. `paper_url` stays in the table because admin tooling
+  reads it; the marker grounds on the *scheme*, not the paper.
+- **The mark scheme is served, free, and unmodified** (2026-11-16). The
+  `past-papers` bucket holds nothing but schemes at `mark-schemes/…`, and
+  `serve-material` hands them to any signed-in account with no plan check and no
+  admin check. The bytes are streamed exactly as stored — no tiled brand, no
+  "licensed to" footer — because the scheme is the board's document, not ours;
+  the audit row is the only thing we add. `mark_scheme_url` is column-granted to
+  `authenticated`, and the archive, topic and paper pages each expose a "Mark
+  scheme" button when `has_mark_scheme` is true.
 - The **plan gate sits entirely on the AI marker** ("Submit for marking"), which
   is our own work. `serve-external-paper` is no longer called by the app.
 
 Don't reintroduce a hosted copy of a board paper: not into the bucket, not into
 a `study_materials` row, and not as a link to a mirror. If a card needs a paper,
 it points at the board.
+
+## Coverage fill (2026-11-16)
+
+The archive went from 1,636 to **2,003 rows** by filling the qualifications that
+had been seeded thinly. The rule is narrow on purpose: a family keeps its **own**
+paper groups (nothing is invented about what a qualification examines) and borrows
+only the **series calendar** from a sibling qualification from the same board at
+the same level. Inserted rows are catalogue entries — they carry the board's own
+qualification page and no hosted file.
+
+`node .freebuff/seed-more-past-papers.cjs [--apply]` is idempotent on
+`(subject_slug, level, year, session, paper_number)`.
+
+| Qualification | Before | After |
+|---|---|---|
+| Cambridge IGCSE Biology 0610 | 21 | 108 (6 papers × 18 series) |
+| Cambridge IGCSE Chemistry 0620 | 15 | 108 |
+| Edexcel IAL Biology AS / A2 | 24 / 24 | 57 / 57 |
+| Edexcel IAL Chemistry AS / A2 | 24 / 24 | 57 / 57 |
+| OxfordAQA IAL Chemistry 9620 AS / A2 | 2 / 3 | 24 / 36 |
+
+The Cambridge sciences had arrived with only the extended variants (Paper 2 / 4 /
+6); the core papers and the practical (Paper 1 / 3 / 5) are now in the archive
+too, with one representative variant per paper, which is the convention the rest
+of the archive already used.
 
 ## Which rows have a stored file
 
@@ -151,16 +182,16 @@ skipped — the tool never guesses.
 
 Both slots upload to the private `past-papers` bucket (`papers/…` and
 `mark-schemes/…`, UUID filenames) and the row keeps only the storage path — as do
-the bulk-ingested sourced papers. **No student route reads these any more** — see
-"Papers are linked, never served" above. `serve-material` answers
-`403 board_link_only` for the `past-papers` bucket unless the caller is an
-approved admin, and the storage read policy stays `auth.uid() is not null`, so the
-only remaining reader is admin tooling (the row's Paper / MS badge in the console
-and the AI marker's server-side grounding, both service-role).
+the bulk-ingested sourced papers. The **question papers** have no student route
+(see "Papers are linked, never served" above); the **mark schemes** do —
+`serve-material` serves the `past-papers` bucket to any signed-in account, free
+and byte-for-byte, and the archive, topic and paper pages carry the button.
 
-The refusal lives in `supabase/functions/serve-material` — the tree that ships —
-and not in the older `backend/` copy, so redeploying from `backend/` would drop
-it. Check for the `board_link_only` response after any redeploy of that function.
+The bucket itself has no SELECT policy, so a Storage signed URL still 400s for a
+student and the edge function is the only reader; keep it that way, because the
+function is where the audit row is written. Both function copies (`backend/` and
+`supabase/`, the tree that ships) must stay identical — `diff` them after any
+edit.
 
 ## OxfordAQA International A-level: papers are filed by unit
 

@@ -1,5 +1,16 @@
 [
  {
+  "id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "subject_id": "111372a5-cdf0-4458-b5f3-f0c7ffa82d34",
+  "level": "A2",
+  "description": "Edexcel International A Level Computer Science (YCP01) — A2",
+  "is_active": true,
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:33:27.726759+00",
+  "updated_at": "2026-11-17 06:33:37.577285+00",
+  "board": "edexcel"
+ },
+ {
   "id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
   "subject_id": "403ce537-1fa0-4945-8648-c31e85ea6b57",
   "level": "A2",
@@ -7,7 +18,8 @@
   "is_active": true,
   "sort_order": 3,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "18ce36c5-b756-4bd2-927b-71ac1c3b422f",
@@ -17,7 +29,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-01 04:13:47.252875+00",
-  "updated_at": "2026-11-01 05:55:20.433884+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "195a9658-066d-433a-a29a-3d167cfe2b34",
@@ -27,7 +40,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "267ba725-44a9-409f-abc5-244dd7b49812",
@@ -37,7 +51,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-30 19:08:20.174536+00",
-  "updated_at": "2026-11-01 05:55:20.433884+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "29e567f3-db13-4257-b019-716ad479d808",
@@ -47,7 +62,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-11 11:18:19.144175+00",
-  "updated_at": "2026-11-11 11:18:19.144175+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
@@ -57,7 +73,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-01 04:13:48.780575+00",
-  "updated_at": "2026-11-01 05:55:20.433884+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "4804abb1-5cfb-4238-8f43-8988f2434e98",
@@ -67,7 +84,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-30 19:08:19.066404+00",
-  "updated_at": "2026-11-01 05:55:20.433884+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "482a57b0-1993-416d-bb51-b4ec97825d5e",
@@ -77,7 +95,30 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-30 12:38:15.353967+00",
-  "updated_at": "2026-11-01 05:55:20.433884+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
+ },
+ {
+  "id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "subject_id": "111372a5-cdf0-4458-b5f3-f0c7ffa82d34",
+  "level": "AS",
+  "description": "Edexcel International A Level Computer Science (YCP01) — AS",
+  "is_active": true,
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:31:35.047317+00",
+  "updated_at": "2026-11-17 06:31:56.037927+00",
+  "board": "edexcel"
+ },
+ {
+  "id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "subject_id": "f74a82c0-72f8-4af1-aaf2-5a44ade50a39",
+  "level": "A2",
+  "description": "Edexcel International A Level Physics (YPH01) — A2",
+  "is_active": true,
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:29:27.392274+00",
+  "updated_at": "2026-11-17 06:29:49.5704+00",
+  "board": "edexcel"
  },
  {
   "id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
@@ -87,7 +128,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-02 13:42:11.821264+00",
-  "updated_at": "2026-11-06 10:24:48.497248+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
@@ -97,7 +139,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
@@ -107,7 +150,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "73e2d52b-f9c5-4958-93d6-eb1f362f1e8e",
@@ -117,7 +161,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-18 05:27:55.845031+00",
-  "updated_at": "2026-10-22 07:07:46.163354+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "edexcel"
  },
  {
   "id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
@@ -127,7 +172,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:00:40.867084+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
@@ -137,7 +183,19 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-18 05:27:55.845031+00",
-  "updated_at": "2026-10-22 07:07:46.163354+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "edexcel"
+ },
+ {
+  "id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
+  "subject_id": "3c8fb20d-4d3f-4db6-919b-0b022e47cf8a",
+  "level": "IGCSE",
+  "description": "Edexcel International GCSE English Language A (4EA1)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:02:46.687728+00",
+  "board": "edexcel"
  },
  {
   "id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
@@ -147,7 +205,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-17 10:32:52.350219+00",
-  "updated_at": "2026-10-22 06:18:34.248972+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "931c584e-142b-4487-9e64-71a5887d8bfd",
@@ -157,7 +216,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-11-02 13:42:11.821264+00",
-  "updated_at": "2026-11-06 10:24:48.497248+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "94178b69-9872-4e61-b32b-60a71b953e81",
@@ -167,7 +227,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-10-18 05:27:55.845031+00",
-  "updated_at": "2026-10-22 07:07:46.163354+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "edexcel"
  },
  {
   "id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
@@ -177,7 +238,19 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-21 05:43:57.755532+00",
-  "updated_at": "2026-10-21 05:43:57.755532+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
+ },
+ {
+  "id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "subject_id": "48937e9d-30b1-43c6-92f5-b43765690b35",
+  "level": "IGCSE",
+  "description": "Edexcel International GCSE Biology (4BI1)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:52:35.08161+00",
+  "updated_at": "2026-11-17 05:54:45.712245+00",
+  "board": "edexcel"
  },
  {
   "id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
@@ -187,7 +260,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-10-18 05:27:55.845031+00",
-  "updated_at": "2026-10-22 07:07:46.163354+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "edexcel"
  },
  {
   "id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
@@ -197,7 +271,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-11-11 11:18:19.475719+00",
-  "updated_at": "2026-11-11 11:18:19.475719+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
@@ -207,7 +282,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-11-03 07:45:14.331762+00",
-  "updated_at": "2026-11-03 13:17:11.972284+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "b8100a48-b4f7-414b-a796-528259b28a84",
@@ -217,7 +293,30 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
+ },
+ {
+  "id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "subject_id": "f74a82c0-72f8-4af1-aaf2-5a44ade50a39",
+  "level": "AS",
+  "description": "Edexcel International A Level Physics (YPH01) — AS",
+  "is_active": true,
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:26:58.421016+00",
+  "updated_at": "2026-11-17 06:27:23.359732+00",
+  "board": "edexcel"
+ },
+ {
+  "id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "subject_id": "ad508383-df09-427b-9f31-71a6f9e15b01",
+  "level": "A2",
+  "description": "Edexcel International A Level Mathematics (YMA01) — A2",
+  "is_active": true,
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:24:36.449997+00",
+  "updated_at": "2026-11-17 06:24:56.738381+00",
+  "board": "edexcel"
  },
  {
   "id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
@@ -227,7 +326,8 @@
   "is_active": true,
   "sort_order": 2,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:00:40.867084+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
  },
  {
   "id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
@@ -237,7 +337,19 @@
   "is_active": true,
   "sort_order": 3,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
+ },
+ {
+  "id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "subject_id": "ad508383-df09-427b-9f31-71a6f9e15b01",
+  "level": "IGCSE",
+  "description": "Edexcel International GCSE Mathematics A (4MA1)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:45:17.841452+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "board": "edexcel"
  },
  {
   "id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
@@ -247,7 +359,8 @@
   "is_active": true,
   "sort_order": 3,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
@@ -257,7 +370,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-21 05:43:57.755532+00",
-  "updated_at": "2026-10-21 05:43:57.755532+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
@@ -267,7 +381,30 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-11-03 07:45:14.331762+00",
-  "updated_at": "2026-11-03 13:17:11.972284+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "oxfordaqa"
+ },
+ {
+  "id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "subject_id": "66507374-12d9-4849-8f93-e69127bcc214",
+  "level": "IGCSE",
+  "description": "Edexcel International GCSE Chemistry (4CH1)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:50:25.946829+00",
+  "updated_at": "2026-11-17 05:52:24.056622+00",
+  "board": "edexcel"
+ },
+ {
+  "id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "subject_id": "111372a5-cdf0-4458-b5f3-f0c7ffa82d34",
+  "level": "IGCSE",
+  "description": "Edexcel International GCSE Computer Science (4CP0)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:54:59.448039+00",
+  "updated_at": "2026-11-17 05:55:22.156267+00",
+  "board": "edexcel"
  },
  {
   "id": "f83b5d62-2fd4-4313-a7b6-d34f53ffb88c",
@@ -277,7 +414,8 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
  },
  {
   "id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",
@@ -287,7 +425,19 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-08-22 11:25:30.590181+00",
-  "updated_at": "2026-08-22 11:25:30.590181+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
+ },
+ {
+  "id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "subject_id": "ad508383-df09-427b-9f31-71a6f9e15b01",
+  "level": "AS",
+  "description": "Edexcel International A Level Mathematics (YMA01) — AS",
+  "is_active": true,
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:19:30.871922+00",
+  "updated_at": "2026-11-17 06:20:26.476569+00",
+  "board": "edexcel"
  },
  {
   "id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
@@ -297,6 +447,18 @@
   "is_active": true,
   "sort_order": 1,
   "created_at": "2026-10-17 10:32:42.283914+00",
-  "updated_at": "2026-10-22 06:18:34.248972+00"
+  "updated_at": "2026-11-17 04:56:14.080391+00",
+  "board": "cambridge"
+ },
+ {
+  "id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "subject_id": "f74a82c0-72f8-4af1-aaf2-5a44ade50a39",
+  "level": "IGCSE",
+  "description": "Edexcel International GCSE Physics (4PH1)",
+  "is_active": true,
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:47:56.997147+00",
+  "updated_at": "2026-11-17 05:48:11.709344+00",
+  "board": "edexcel"
  }
 ]

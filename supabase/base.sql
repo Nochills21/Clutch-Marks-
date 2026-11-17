@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-14T13:18:46.660Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-17T05:03:00.992Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -467,6 +467,8 @@ create table if not exists public."subject_levels" (
   "sort_order" integer default 0 not null,
   "created_at" timestamp with time zone default now() not null,
   "updated_at" timestamp with time zone default now() not null,
+  "board" text,
+  constraint "subject_levels_board_check" CHECK (board IS NULL OR (board = ANY (ARRAY['cambridge'::text, 'edexcel'::text, 'oxfordaqa'::text]))),
   constraint "subject_levels_pkey" PRIMARY KEY (id),
   constraint "subject_levels_subject_id_level_key" UNIQUE (subject_id, level)
 );

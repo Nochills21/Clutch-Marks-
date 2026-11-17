@@ -204,6 +204,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "02bbbd7c-51da-4a28-b6be-0f073c63e48e",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "E1",
+  "title": "Charge, current and potential difference",
+  "area": "Electricity and Circuits",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "02c55327-7fd0-4f5c-a630-1d01dd581db1",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -408,6 +425,23 @@
   "updated_at": "2026-10-30 19:08:19.066404+00"
  },
  {
+  "id": "04867fdf-c5ba-44c8-b47e-b0d020020953",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "R4",
+  "title": "Electrolysis",
+  "area": "Chemical Reactions and Energy",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "871933ae-9e63-4eef-b7f2-92594631ff3f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "04920524-8543-4c70-9c2e-3650492ba196",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -508,6 +542,23 @@
   "sort_order": 165,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "0598b228-b518-46bb-b6a7-b80bef425462",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DR2",
+  "title": "Hexadecimal and binary arithmetic",
+  "area": "Data Representation",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "059da7b0-bb25-4717-a8b1-9420626f4420",
@@ -833,6 +884,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "089e216a-d425-4576-8674-584ff93de5f1",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DR4",
+  "title": "Images and sound",
+  "area": "Data Representation",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "08a875ed-ff45-47ff-8ecf-020bbdcf9ec7",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -967,6 +1035,23 @@
   "sort_order": 2,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "096e57b9-dbc4-41bd-8a67-39082a03c418",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DB4",
+  "title": "Cyber threats and defences",
+  "area": "Databases and Cyber Security",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 20,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "097b8189-dd6e-4055-adb8-096c75b91dae",
@@ -2006,6 +2091,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "12ac94c3-abab-49d4-81b4-c1361498bde8",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "S3",
+  "title": "Cumulative frequency and box plots",
+  "area": "Statistics and Probability",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 18,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "12b6efb9-acc4-4411-8c4b-13ddd37e7aa3",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -2140,6 +2242,23 @@
   "sort_order": 22,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "13ab1d6d-6591-41f2-a3c2-a75a10a62da8",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "EC2",
+  "title": "Food chains, webs and energy transfer",
+  "area": "Ecology and Human Impact",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "93ea9165-98fd-407f-9c36-26f93f8cbc04",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 16,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "13d4fb96-f91e-4274-864b-521aad5000f3",
@@ -2446,6 +2565,23 @@
   "sort_order": 32,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "1730ecc2-40d3-4c46-9623-020baa158715",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "F5",
+  "title": "Moments, pressure and springs",
+  "area": "Forces and Motion",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "174803e2-1952-445b-a35a-898c9fe47d14",
@@ -2907,6 +3043,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "1b42845e-322b-42fd-906b-7a4341afaa65",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "Q1",
+  "title": "Relative formula mass and the mole",
+  "area": "Quantitative Chemistry",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "8b855302-8568-406a-a6e9-2c29fb6f9f90",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "1b525d6d-ded4-45e6-8c0c-3f65369b0958",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -3026,6 +3179,23 @@
   "updated_at": "2026-11-11 11:03:55.201477+00"
  },
  {
+  "id": "1ba454fc-b770-4822-9e6a-6c08e6c70efc",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "R3",
+  "title": "Acids, bases and salts",
+  "area": "Chemical Reactions and Energy",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "871933ae-9e63-4eef-b7f2-92594631ff3f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "1bb84935-0ec3-4309-8dd3-91fa8135cd60",
   "board": "CAIE",
   "spec_code": "9702",
@@ -3041,6 +3211,23 @@
   "sort_order": 33,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "1bc04114-fc6c-409b-add1-daef909770cb",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "A4",
+  "title": "Sequences",
+  "area": "Algebra and Sequences",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "1bd3e74c-0dca-4867-9956-721250169b31",
@@ -3162,6 +3349,23 @@
   "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
+  "id": "1d6ede06-977a-4967-aa74-81a1f5b638dd",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "EC3",
+  "title": "The carbon, nitrogen and water cycles",
+  "area": "Ecology and Human Impact",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "93ea9165-98fd-407f-9c36-26f93f8cbc04",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 17,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "1db8a9c7-8b1e-4ce4-bc04-fdd21aab5f6c",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -3177,6 +3381,23 @@
   "sort_order": 32,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "1dca634a-3942-4a9a-9f68-e9869307d3b1",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "N5",
+  "title": "A balanced diet and energy requirements",
+  "area": "Enzymes and Nutrition",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "d6c43195-70ed-418b-9fe8-1cf71a443055",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "1dd00127-5068-41ae-aab6-6786ec76770d",
@@ -3466,6 +3687,23 @@
   "sort_order": 24,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "20e7c84e-f012-4d2b-8a03-aeeb95e70721",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DR5",
+  "title": "Compression and storage",
+  "area": "Data Representation",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "217539e0-d2dc-4450-9f62-38807f8ef9ce",
@@ -4131,6 +4369,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "2836cf53-03b3-4bf8-891d-23e052a33786",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "A2",
+  "title": "Linear equations and inequalities",
+  "area": "Algebra and Sequences",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "28439fee-33be-4da6-a1de-05479f43454d",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -4180,6 +4435,23 @@
   "sort_order": 3,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "2966ca7d-a3f1-4913-a883-16e5b50d5131",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "EN6",
+  "title": "Gas pressure and the gas laws",
+  "area": "Energy, Solids, Liquids and Gases",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 21,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "296b4be5-89c4-4ae2-9708-4d9c034b9314",
@@ -4437,6 +4709,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "2c112340-8a4c-4dd7-b04b-9cf9e9d69c02",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "CS3",
+  "title": "Operating systems",
+  "area": "Computer Systems and Networks",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "2c7bd8e9-7138-42e0-9f7d-0f006864588f",
   "board": "OxfordAQA",
   "spec_code": "9620",
@@ -4607,6 +4896,23 @@
   "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
+  "id": "2dbc427a-1a4d-4689-a5cd-169c5da2c373",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DR1",
+  "title": "Units and binary place values",
+  "area": "Data Representation",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "2dc19ed6-207f-46b1-bdaf-de86317140a7",
   "board": "CAIE",
   "spec_code": "0580",
@@ -4656,6 +4962,23 @@
   "sort_order": 170,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "2e1525b8-b690-4c9e-b47b-3949a262f8c6",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "R2",
+  "title": "Reversible reactions and equilibrium",
+  "area": "Chemical Reactions and Energy",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "871933ae-9e63-4eef-b7f2-92594631ff3f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "2e375f17-790c-44b6-a416-ca1ae1170625",
@@ -4843,6 +5166,23 @@
   "sort_order": 2,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "309e0ce8-5be2-488f-bc43-cd9424cf1ddc",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "R1",
+  "title": "Rates and collision theory",
+  "area": "Chemical Reactions and Energy",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "871933ae-9e63-4eef-b7f2-92594631ff3f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "30b2c163-d45b-43d5-a5b9-d7d4c456452f",
@@ -5236,6 +5576,23 @@
   "updated_at": "2026-11-11 11:18:20.792254+00"
  },
  {
+  "id": "3400506b-87c9-4b47-bd06-477a1d958081",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "C3",
+  "title": "Diffusion, osmosis and active transport",
+  "area": "Cells and Transport",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "4189400f-1ee9-41f5-a59c-53dd7c619651",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "34421b25-ae53-4fd0-b9ca-517484a91f72",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -5268,6 +5625,23 @@
   "sort_order": 19,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "346955dd-3c57-4ffd-a187-92379a3680d9",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "S4",
+  "title": "Histograms and scatter graphs",
+  "area": "Statistics and Probability",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 19,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "348efa38-f55a-45e2-b808-78d94eb380b1",
@@ -5387,6 +5761,23 @@
   "sort_order": 3,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "35b01414-323c-41ea-b27f-60e77105f68c",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "S2",
+  "title": "Averages, spread and frequency tables",
+  "area": "Statistics and Probability",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 17,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "35c5fd53-208a-4858-a77d-a3b8517e25db",
@@ -5984,6 +6375,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "3d11500e-591e-40e0-b755-c9b1ddaccdf7",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "C2",
+  "title": "Microscopy and magnification",
+  "area": "Cells and Transport",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "4189400f-1ee9-41f5-a59c-53dd7c619651",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "3d227360-99c3-484b-a38d-79188bb98756",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -6016,6 +6424,23 @@
   "sort_order": 247,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "3d6e8464-c25f-4f8f-96e3-e2c0b218b3ad",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "N1",
+  "title": "Rounding, estimation and bounds",
+  "area": "Number and Ratio",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73",
@@ -6273,6 +6698,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "40e3b97e-c854-44d8-b4c5-3d882a87a6ac",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "O5",
+  "title": "Condensation polymerisation and plastics",
+  "area": "Organic Chemistry and Polymers",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 19,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "40f9db35-1e81-4236-80d9-8507f8b533bd",
   "board": "CAIE",
   "spec_code": "0610",
@@ -6305,6 +6747,23 @@
   "sort_order": 4,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "416a83a1-3265-4a8f-bd98-fc91ca228359",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "CS4",
+  "title": "Networks, hardware and transmission",
+  "area": "Computer Systems and Networks",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "416c8d2c-a30f-4c00-91cf-da3f8ce11476",
@@ -6390,6 +6849,23 @@
   "sort_order": 2,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "4207331d-3696-4c3a-b302-0d0d8e78122f",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "G1",
+  "title": "DNA, genes and chromosomes",
+  "area": "Genetics and Reproduction",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "df5b4c4c-b4ec-47cd-a305-aa2ad056c269",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "420d55a2-d546-44c8-837e-87c43299b6e1",
@@ -6613,6 +7089,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "44245c68-9263-4189-9cc2-0261dc347833",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "EN2",
+  "title": "Specific heat capacity",
+  "area": "Energy, Solids, Liquids and Gases",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 17,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2",
   "board": "OxfordAQA",
   "spec_code": "9630",
@@ -6747,6 +7240,23 @@
   "sort_order": 253,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "44ed5e17-445e-4c09-a5a5-559fb488eaff",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "E4",
+  "title": "Electrical power and energy",
+  "area": "Electricity and Circuits",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "45128b4e-255e-4db6-a708-f9c9cb3f9834",
@@ -6917,6 +7427,23 @@
   "sort_order": 97,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "48456dd0-b1cf-4790-a248-970d745c232f",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DB1",
+  "title": "Relational databases",
+  "area": "Databases and Cyber Security",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 17,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "48aacf94-b819-4a50-a520-431b5e6d4568",
@@ -7208,6 +7735,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "4d53fdfd-7892-4596-94a9-469308f265af",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DB2",
+  "title": "SQL queries",
+  "area": "Databases and Cyber Security",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 18,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "4d6cc935-292c-4f29-b2bf-0fcc00356142",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -7429,6 +7973,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "50c8f930-b4db-4125-ad0e-7021a531de63",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "W1",
+  "title": "Wave properties and the wave equation",
+  "area": "Waves and Light",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "50e47561-68dd-4a8f-8858-94ea81901096",
   "board": "OxfordAQA",
   "spec_code": "9202",
@@ -7444,6 +8005,23 @@
   "sort_order": 1,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "51555a55-4c95-4dd8-9aee-4e906f370024",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "A1",
+  "title": "Expressions, brackets and factorising",
+  "area": "Algebra and Sequences",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "51646a61-3555-4236-984d-3324ed5c105c",
@@ -7546,6 +8124,23 @@
   "sort_order": 143,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "52365fa3-b14d-4018-a05a-3701f7b92a07",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "G4",
+  "title": "Sine rule, cosine rule and area",
+  "area": "Geometry and Trigonometry",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "5259f9dc-9393-4dd0-b037-455687c578da",
@@ -8517,6 +9112,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "5d68c20a-01e6-452d-af57-ec5b0129957d",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "AP1",
+  "title": "Computational thinking and the three constructs",
+  "area": "Algorithms and Programming",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "5dd4e7ae-92af-40da-86fa-618bf2912bfd",
   "board": "OxfordAQA",
   "spec_code": "9202",
@@ -8772,6 +9384,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "606e62e4-2173-436e-956d-bac43a675ecb",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "EN1",
+  "title": "Energy stores and conservation",
+  "area": "Energy, Solids, Liquids and Gases",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 16,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "6071e588-35c2-4fc2-98dd-939e347df9fa",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -8923,6 +9552,23 @@
   "sort_order": 2,
   "created_at": "2026-10-30 12:38:15.353967+00",
   "updated_at": "2026-10-30 12:38:15.353967+00"
+ },
+ {
+  "id": "6116082e-9715-42bb-bc97-8e3ae18c957d",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "EN4",
+  "title": "Density and states of matter",
+  "area": "Energy, Solids, Liquids and Gases",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 19,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "61617f96-1aa0-478b-861d-7fc7028c7673",
@@ -9197,6 +9843,40 @@
   "updated_at": "2026-10-19 11:43:02.354416+00"
  },
  {
+  "id": "6443b4e1-e62b-4d2b-89ef-eaf470e7162f",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "EC1",
+  "title": "Ecosystems and their components",
+  "area": "Ecology and Human Impact",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "93ea9165-98fd-407f-9c36-26f93f8cbc04",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 15,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
+  "id": "644f89ee-cf50-4587-b67e-234d56dd6ead",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "F1",
+  "title": "Scalars, vectors and motion graphs",
+  "area": "Forces and Motion",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "64cdfcf3-8889-4816-861e-91b7be84de45",
   "board": "CAIE",
   "spec_code": "9709",
@@ -9229,6 +9909,23 @@
   "sort_order": 16,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "65023479-2915-4446-93e1-9c91b258b373",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "O6",
+  "title": "Fuels and air pollution",
+  "area": "Organic Chemistry and Polymers",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 20,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "6555eec2-de20-41f5-a840-aa4a463d9704",
@@ -9382,6 +10079,23 @@
   "sort_order": 137,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "67dd9c32-9e2f-42c1-b6fc-4320c22485bd",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "G5",
+  "title": "Variation, selection and reproduction",
+  "area": "Genetics and Reproduction",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "df5b4c4c-b4ec-47cd-a305-aa2ad056c269",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "67f3bd37-ceed-4484-85ce-28ccf8a98d61",
@@ -9588,6 +10302,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "6a381130-019c-44c5-b73e-ce6d4137ff08",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "N2",
+  "title": "Fractions, decimals and percentages",
+  "area": "Number and Ratio",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "6a5caae1-7bbf-4f13-956c-ccbdf2f21159",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -9639,6 +10370,40 @@
   "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
+  "id": "6b247725-1a4c-4ef7-bec4-3239c6952a8c",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "CS1",
+  "title": "The CPU and the fetch-decode-execute cycle",
+  "area": "Computer Systems and Networks",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
+  "id": "6b544acd-8ceb-44f1-b75b-e32d7f31c4e9",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "A3",
+  "title": "Simultaneous and quadratic equations",
+  "area": "Algebra and Sequences",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "6b6ae221-7cb4-43a1-b9c4-efd735fed533",
   "board": "OxfordAQA",
   "spec_code": "9203",
@@ -9671,6 +10436,23 @@
   "sort_order": 17,
   "created_at": "2026-10-19 11:43:08.568492+00",
   "updated_at": "2026-10-19 11:43:08.568492+00"
+ },
+ {
+  "id": "6b9c6d1b-09d7-4eab-977d-5c15adccc68e",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "O4",
+  "title": "Addition polymerisation",
+  "area": "Organic Chemistry and Polymers",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 18,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "6c32c28f-86d5-4a5a-b7dd-ccd55133be4b",
@@ -9758,6 +10540,23 @@
   "updated_at": "2026-10-09 20:18:55.083222+00"
  },
  {
+  "id": "6d4fb13a-1b41-47b0-a3c9-a5740b951aa3",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "N3",
+  "title": "Digestion and digestive enzymes",
+  "area": "Enzymes and Nutrition",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "d6c43195-70ed-418b-9fe8-1cf71a443055",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "6d8438bf-59ad-45cd-a2f0-0fbdceea022f",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -9773,6 +10572,23 @@
   "sort_order": 154,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "6d994edc-e40f-47f3-be78-e8731d686d53",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "E5",
+  "title": "Mains electricity and static electricity",
+  "area": "Electricity and Circuits",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb",
@@ -9960,6 +10776,23 @@
   "sort_order": 297,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "710e14ad-5ef2-4efe-965e-8cf155426f52",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "AS1",
+  "title": "Subatomic particles and atomic number",
+  "area": "Atomic Structure and Bonding",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "e46e2032-81e3-4cfe-a1fc-e90d202bdee1",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "713ae063-85be-449c-9aed-2502d15cee76",
@@ -10285,6 +11118,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "753f285a-118f-4d4d-ad63-79dd12cc00f3",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "W2",
+  "title": "Reflection and refraction",
+  "area": "Waves and Light",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "75766fbd-b842-4140-abba-3ac756606efa",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -10300,6 +11150,23 @@
   "sort_order": 155,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "75ecb598-8a54-4fe7-a1e3-fddc3ef8223b",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "F2",
+  "title": "Acceleration and the equations of motion",
+  "area": "Forces and Motion",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "760f5d51-0813-462e-9264-b2487331e5d5",
@@ -10829,6 +11696,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "7b52884c-59ca-4d76-b9d0-950bd15309d7",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "O1",
+  "title": "Crude oil and fractional distillation",
+  "area": "Organic Chemistry and Polymers",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 15,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "7b626ee1-b7dd-47c0-8a2b-999d63d1f7e5",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -11237,6 +12121,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "7f277005-8ade-499f-b6dd-78425ad3e368",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "A5",
+  "title": "Functions and iteration",
+  "area": "Algebra and Sequences",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "7f288b69-d68f-4954-aa6d-0353c5f64d2d",
   "board": "CAIE",
   "spec_code": "9702",
@@ -11407,6 +12308,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "818d25bc-e09e-4b40-8023-1aa47ce21d3b",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "G4",
+  "title": "Sex determination, codominance and mutation",
+  "area": "Genetics and Reproduction",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "df5b4c4c-b4ec-47cd-a305-aa2ad056c269",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "81d889f2-d0e5-4ce1-87ba-58c3a4add140",
   "board": "CAIE",
   "spec_code": "9702",
@@ -11558,6 +12476,23 @@
   "sort_order": 29,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "83678ea0-bbc4-4566-aedc-931287b3198d",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "N4",
+  "title": "Ratio and proportion",
+  "area": "Number and Ratio",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "83922444-2b4b-4674-8d36-31c3dc3e25c5",
@@ -12357,6 +13292,23 @@
   "sort_order": 105,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "8b0cc6cd-288c-4c89-952c-9ec9c3fbd4ec",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "AS2",
+  "title": "Electronic configuration and the periodic table",
+  "area": "Atomic Structure and Bonding",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "e46e2032-81e3-4cfe-a1fc-e90d202bdee1",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "8b3377b6-7b16-4ddd-bf3b-ef2e92e07213",
@@ -13345,6 +14297,40 @@
   "updated_at": "2026-10-20 04:48:13.341831+00"
  },
  {
+  "id": "956f1506-91f7-4f79-ac78-582a721e656f",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "N3",
+  "title": "Percentage change and compound interest",
+  "area": "Number and Ratio",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
+  "id": "957202c4-fee8-4b6c-b2ec-9b16cec77443",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "W3",
+  "title": "Lenses and ray diagrams",
+  "area": "Waves and Light",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "95eab996-a60e-4aa6-9c6c-dcb0083331dc",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -13379,6 +14365,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "963a7d15-be73-4564-8995-cc4d3f0d87c8",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "E2",
+  "title": "Resistance and current-voltage graphs",
+  "area": "Electricity and Circuits",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "9662eacf-9325-48e8-a318-d9e993c4a0c6",
   "board": "OxfordAQA",
   "spec_code": "9210",
@@ -13394,6 +14397,23 @@
   "sort_order": 8,
   "created_at": "2026-11-01 04:13:48.780575+00",
   "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "96911900-f5c3-4eb3-98ff-34341ad5c3b7",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "EN3",
+  "title": "Specific latent heat",
+  "area": "Energy, Solids, Liquids and Gases",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 18,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "96dc1bfc-70d4-4bd5-9663-f152b61a0c83",
@@ -13564,6 +14584,23 @@
   "sort_order": 5,
   "created_at": "2026-10-30 19:08:19.066404+00",
   "updated_at": "2026-10-30 19:08:19.066404+00"
+ },
+ {
+  "id": "993cf1cf-f205-4e0e-9e5d-42254e1e192f",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "Q2",
+  "title": "Gases and solutions",
+  "area": "Quantitative Chemistry",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "8b855302-8568-406a-a6e9-2c29fb6f9f90",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "99937dcc-03de-421f-80ee-2f4d2505cb58",
@@ -13974,6 +15011,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "9d2ea3c0-636b-48df-9cae-c2d10a59a46a",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "G2",
+  "title": "Mitosis and meiosis",
+  "area": "Genetics and Reproduction",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "df5b4c4c-b4ec-47cd-a305-aa2ad056c269",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "9d3f6b8e-337e-43a3-a1c8-2921b978c894",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -14280,6 +15334,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "a047f80e-7bc0-4930-8119-e4bf20db306d",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "W4",
+  "title": "The electromagnetic spectrum",
+  "area": "Waves and Light",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "a0675d18-75f0-4849-ba44-4080714f0a65",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -14414,6 +15485,23 @@
   "sort_order": 2,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "a15bb6f7-26fd-46b1-83f5-9b6965ea8a7e",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "CS5",
+  "title": "The internet, packets and protocols",
+  "area": "Computer Systems and Networks",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 15,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "a1e57f34-0a05-461a-8a57-8594abf858d0",
@@ -14637,6 +15725,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "a5b555cf-d95c-4b5f-8afe-940e92cc99eb",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "N2",
+  "title": "pH and enzyme activity",
+  "area": "Enzymes and Nutrition",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "d6c43195-70ed-418b-9fe8-1cf71a443055",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "a5e53b20-b28c-4188-8cc9-3efebb15241c",
   "board": "CAIE",
   "spec_code": "0580",
@@ -14771,6 +15876,23 @@
   "sort_order": 4,
   "created_at": "2026-10-09 20:17:50.437744+00",
   "updated_at": "2026-10-09 20:18:55.083222+00"
+ },
+ {
+  "id": "a696ec6c-1e0c-4550-84c2-7c04cad151de",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "F4",
+  "title": "Momentum and collisions",
+  "area": "Forces and Motion",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "a6b89ac8-eaaf-4bb8-96b2-2818037ae3ca",
@@ -14943,6 +16065,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "a7c766c1-33b5-4459-9676-23f695fbcacf",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "O2",
+  "title": "Alkanes and alkenes",
+  "area": "Organic Chemistry and Polymers",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 16,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "a7d3d618-9d40-4a98-b7b3-3c888331cd66",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -15009,6 +16148,23 @@
   "sort_order": 3,
   "created_at": "2026-11-03 06:12:38.063587+00",
   "updated_at": "2026-11-11 11:03:55.201477+00"
+ },
+ {
+  "id": "a8bfe985-cbc9-4475-a3e7-ca94e2bd40a2",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "G5",
+  "title": "Mensuration, transformations and vectors",
+  "area": "Geometry and Trigonometry",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 15,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "a8c14b1a-3768-4fc6-b62d-f374dafaf24c",
@@ -15283,6 +16439,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "ab6fe927-0bbf-48a8-81ac-ef7398177892",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "AS3",
+  "title": "Ionic bonding",
+  "area": "Atomic Structure and Bonding",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "e46e2032-81e3-4cfe-a1fc-e90d202bdee1",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "aba5e5a1-dbe9-462b-aaad-677ed511e576",
   "board": "CAIE",
   "spec_code": "9702",
@@ -15349,6 +16522,23 @@
   "sort_order": 28,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "ac1543b0-b231-40c7-91f6-39481ee50b27",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "AP4",
+  "title": "Data types, variables and subprograms",
+  "area": "Algorithms and Programming",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "ac38c91e-1819-435a-bb75-75d84817d98a",
@@ -15791,6 +16981,40 @@
   "sort_order": 1,
   "created_at": "2026-11-03 07:45:14.331762+00",
   "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "b0c2204d-9ced-4e71-ac0b-d9e9f9e8e640",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "AP5",
+  "title": "Validation, verification and testing",
+  "area": "Algorithms and Programming",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
+  "id": "b0eb8714-a77a-46d7-ba7e-0a4f95817f9a",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "S5",
+  "title": "Probability, tree diagrams and Venn diagrams",
+  "area": "Statistics and Probability",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 20,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "b0ebd20f-1d9b-47e7-9ae5-d1db464f0137",
@@ -16422,6 +17646,23 @@
   "updated_at": "2026-10-09 20:19:02.282153+00"
  },
  {
+  "id": "b8111537-a944-4ba3-9e06-a0437dfb8beb",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DR3",
+  "title": "Character sets",
+  "area": "Data Representation",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "b8373777-14d0-4235-9b0f-670befab0f43",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -16762,6 +18003,23 @@
   "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
+  "id": "bbe6a2ca-c4f3-46e4-86ff-c87d4998ccd1",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DB3",
+  "title": "Validation and verification",
+  "area": "Databases and Cyber Security",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 19,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "bc17b951-b1b9-4725-bbe9-452778bf19fb",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -16998,6 +18256,23 @@
   "sort_order": 3,
   "created_at": "2026-11-03 07:45:14.331762+00",
   "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "be7e3874-920d-4620-95fc-dddcad16a920",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "AS4",
+  "title": "Covalent bonding",
+  "area": "Atomic Structure and Bonding",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "e46e2032-81e3-4cfe-a1fc-e90d202bdee1",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "beb19568-9966-423b-8f0f-c53a75e194bc",
@@ -17238,6 +18513,23 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "c1e2f6ed-f449-432f-84f9-4fea80560388",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "AS5",
+  "title": "Metallic bonding and alloys",
+  "area": "Atomic Structure and Bonding",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "e46e2032-81e3-4cfe-a1fc-e90d202bdee1",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "c28bf27d-297f-46a0-8dbc-8614bd6d0d89",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -17304,6 +18596,23 @@
   "sort_order": 96,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "c2ae90ef-ded8-4610-9b38-d59c2aa7b664",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "Q4",
+  "title": "Percentage yield and atom economy",
+  "area": "Quantitative Chemistry",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "8b855302-8568-406a-a6e9-2c29fb6f9f90",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "c2bccf91-de9f-44b3-84ca-5d24226d5400",
@@ -17510,6 +18819,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "c420f052-c01f-43bb-ae0b-04ec167a084d",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "N5",
+  "title": "Standard form and surds",
+  "area": "Number and Ratio",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "c43d5fe9-2d11-443e-94a4-07e87e13c443",
   "board": "CAIE",
   "spec_code": "0580",
@@ -17697,6 +19023,23 @@
   "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
+  "id": "c6503a1c-150b-4bf5-81fb-7597ededbbab",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "R5",
+  "title": "Energy changes",
+  "area": "Chemical Reactions and Energy",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "871933ae-9e63-4eef-b7f2-92594631ff3f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "c689fc42-6c18-4778-8e1c-35bce2f66f69",
   "board": "OxfordAQA",
   "spec_code": "9202",
@@ -17882,6 +19225,23 @@
   "sort_order": 101,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "c836d0d0-aa35-470d-82ec-7f1bdc77ea94",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "S1",
+  "title": "Collecting data and sampling",
+  "area": "Statistics and Probability",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 16,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01",
@@ -18154,6 +19514,23 @@
   "sort_order": 1,
   "created_at": "2026-11-11 11:18:20.041918+00",
   "updated_at": "2026-11-11 11:18:20.041918+00"
+ },
+ {
+  "id": "cbc2b118-bf0c-4a03-a373-8f2098869940",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "C4",
+  "title": "Mitosis and organisation",
+  "area": "Cells and Transport",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "4189400f-1ee9-41f5-a59c-53dd7c619651",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "cbe812fc-8934-4e76-a406-386437375349",
@@ -18477,6 +19854,23 @@
   "sort_order": 35,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "cfc3f254-62c0-4459-ac84-a13f48fce032",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "N4",
+  "title": "Food tests",
+  "area": "Enzymes and Nutrition",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "d6c43195-70ed-418b-9fe8-1cf71a443055",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "cfebd7f3-e472-44a2-897f-de0ef93909e5",
@@ -19057,6 +20451,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "d54cf3b4-a18f-4d56-ac7c-c5e546ff8c74",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "O3",
+  "title": "Cracking, alcohols and carboxylic acids",
+  "area": "Organic Chemistry and Polymers",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 17,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "d5571d6e-8db0-4ad5-9262-9f2646072e3f",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -19414,6 +20825,23 @@
   "updated_at": "2026-11-11 11:03:55.201477+00"
  },
  {
+  "id": "d8881808-c25c-4a9a-91ec-7cf55c672f70",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "G3",
+  "title": "Monohybrid inheritance",
+  "area": "Genetics and Reproduction",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "df5b4c4c-b4ec-47cd-a305-aa2ad056c269",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "d8887a0c-25d0-4ce4-bd9b-79492c5143f2",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -19499,6 +20927,23 @@
   "updated_at": "2026-11-11 11:18:20.428517+00"
  },
  {
+  "id": "d97a2c05-7497-4708-a047-4b04696733dc",
+  "board": "Edexcel",
+  "spec_code": "4CH1",
+  "level": "IGCSE",
+  "code": "Q3",
+  "title": "Reacting masses",
+  "area": "Quantitative Chemistry",
+  "tier": "both",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "topic_id": "8b855302-8568-406a-a6e9-2c29fb6f9f90",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "d9ac70d2-5a89-4070-86d5-1108867026ef",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -19565,6 +21010,23 @@
   "sort_order": 48,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "da2c3139-36f6-4999-9cd7-7202b18abf52",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "AP3",
+  "title": "Searching and sorting algorithms",
+  "area": "Algorithms and Programming",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "da38a823-67cc-46b1-a70d-d65604489a84",
@@ -20092,6 +21554,23 @@
   "sort_order": 1,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "de22ae9c-198e-49e2-81ff-a1109050aeda",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "G1",
+  "title": "Angle rules and polygons",
+  "area": "Geometry and Trigonometry",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "de3570a1-242e-4b43-854d-c97bd84e5e91",
@@ -20655,6 +22134,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "e3f6baeb-a31e-4e5d-96cc-123754eb0ba3",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "G3",
+  "title": "Pythagoras and right-angled trigonometry",
+  "area": "Geometry and Trigonometry",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "e4146fb0-5124-4e30-8f1d-a87466baf158",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -20721,6 +22217,23 @@
   "sort_order": 6,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "e4a4d9a3-f553-44e4-9138-a2990b26daea",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "W5",
+  "title": "Sound and ultrasound",
+  "area": "Waves and Light",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 15,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "e4e19ee1-248f-459c-9559-66069f82727c",
@@ -20823,6 +22336,23 @@
   "sort_order": 2,
   "created_at": "2026-11-03 06:12:38.063587+00",
   "updated_at": "2026-11-11 11:03:55.201477+00"
+ },
+ {
+  "id": "e5c0fca0-2401-45a9-9f39-e1fde7a269df",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "AP2",
+  "title": "Flowcharts and pseudocode",
+  "area": "Algorithms and Programming",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "e5c2b7a2-47d5-4f43-bcf2-570504bfc1fd",
@@ -20942,6 +22472,23 @@
   "sort_order": 171,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "e7263fda-d3a3-46b5-bd6d-6e33088fda1c",
+  "board": "Edexcel",
+  "spec_code": "4MA1",
+  "level": "IGCSE",
+  "code": "G2",
+  "title": "Circle theorems",
+  "area": "Geometry and Trigonometry",
+  "tier": "both",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "e72e93c8-ea10-42f9-a71b-dfce07ef19ac",
@@ -21250,6 +22797,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "ea2b7405-151d-41fc-b35d-70b6bbb6b3d4",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "E3",
+  "title": "Series and parallel circuits",
+  "area": "Electricity and Circuits",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "ea7dcdd4-7681-4f87-aae9-531f3e5538f4",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -21420,6 +22984,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "ebd73a25-5015-4369-b40b-c63bcdbe3716",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "C1",
+  "title": "Cell structure and function",
+  "area": "Cells and Transport",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "4189400f-1ee9-41f5-a59c-53dd7c619651",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "ebe0c4e8-f941-4975-af08-cfccc4d52e0d",
   "board": "CAIE",
   "spec_code": "0625",
@@ -21486,6 +23067,23 @@
   "sort_order": 6,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "ecebc6ee-9bef-4237-b3c6-7e02d7270825",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "DB5",
+  "title": "Legal and ethical responsibilities",
+  "area": "Databases and Cyber Security",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 21,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "ed3cc4db-bf36-4289-b4fc-7d02227f9ec7",
@@ -22253,6 +23851,40 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "f5e21a68-b5f0-4b6c-8d3f-89befdf68f01",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "N1",
+  "title": "Enzyme action and the active site",
+  "area": "Enzymes and Nutrition",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "d6c43195-70ed-418b-9fe8-1cf71a443055",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
+  "id": "f5ee7cdd-023c-44a0-a0b4-86130abe8609",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "EC5",
+  "title": "Human impact and conservation",
+  "area": "Ecology and Human Impact",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "93ea9165-98fd-407f-9c36-26f93f8cbc04",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 19,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "f5f84d99-166c-4241-b031-949781124519",
   "board": "CAIE",
   "spec_code": "0610",
@@ -22302,6 +23934,23 @@
   "sort_order": 159,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "f6f94169-cb98-4c3d-aeed-325d29e42241",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "F3",
+  "title": "Newton's laws and terminal velocity",
+  "area": "Forces and Motion",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "f7294d6b-d63c-4984-9e0d-7c86b6f279c2",
@@ -22574,6 +24223,40 @@
   "sort_order": 50,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "f9586247-301a-4c26-b4a4-5a4537c3f6a9",
+  "board": "Edexcel",
+  "spec_code": "4PH1",
+  "level": "IGCSE",
+  "code": "EN5",
+  "title": "Conduction, convection and radiation",
+  "area": "Energy, Solids, Liquids and Gases",
+  "tier": "both",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 20,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
+  "id": "f9678ccd-8953-4f47-a56a-41d78df83a50",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "CS6",
+  "title": "Factors affecting network performance",
+  "area": "Computer Systems and Networks",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 16,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "f9febc25-91bf-4d24-ab7c-0ae5e30f8062",
@@ -23120,6 +24803,23 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "fe217d9f-6a08-44f4-a063-4780f14d2cf7",
+  "board": "Edexcel",
+  "spec_code": "4CP0",
+  "level": "IGCSE",
+  "code": "CS2",
+  "title": "Memory and storage",
+  "area": "Computer Systems and Networks",
+  "tier": "both",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
+ },
+ {
   "id": "fe283261-9725-4620-9548-a871e821e5be",
   "board": "OxfordAQA",
   "spec_code": "9620",
@@ -23169,6 +24869,23 @@
   "sort_order": 5,
   "created_at": "2026-10-30 19:08:20.174536+00",
   "updated_at": "2026-10-30 19:08:20.174536+00"
+ },
+ {
+  "id": "ff322434-a93b-4fa8-92b5-223c737ff9e8",
+  "board": "Edexcel",
+  "spec_code": "4BI1",
+  "level": "IGCSE",
+  "code": "EC4",
+  "title": "Decomposition and eutrophication",
+  "area": "Ecology and Human Impact",
+  "tier": "both",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "topic_id": "93ea9165-98fd-407f-9c36-26f93f8cbc04",
+  "source_url": null,
+  "syllabus_years": null,
+  "sort_order": 18,
+  "created_at": "2026-11-17 07:40:11.665779+00",
+  "updated_at": "2026-11-17 07:40:11.665779+00"
  },
  {
   "id": "ff4bc6b8-f48b-4a9e-bb14-1efd9635c280",

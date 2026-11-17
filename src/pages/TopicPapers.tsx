@@ -1,9 +1,11 @@
 // Per-topic past-paper list.
 //
 // Free to read: every row links out to the board's own page for the
-// qualification (see `officialPaperPage`). Nothing here serves a board PDF — we
-// do not host or distribute papers — and nothing is behind the plan. The one
-// paid action is "Submit for marking", our own AI marker.
+// qualification (see `officialPaperPage`), because we do not host or distribute
+// board question papers. The mark scheme is the exception — it is stored, and
+// open to any signed-in reader without a plan — so a row that has one offers a
+// "Mark scheme" button. The one paid action is "Submit for marking", our own AI
+// marker.
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -40,9 +42,13 @@ import { relatedTopicPapers } from "@/lib/topicPapers";
 import {
   SCHEME_ABSENT_BADGE,
   SCHEME_ABSENT_NOTE,
+  SCHEME_OPEN_LABEL,
+  SCHEME_OPEN_TITLE,
   schemeButtonTitle,
   schemePresence,
 } from "@/lib/markSchemeState";
+import { openProtectedFile } from "@/lib/contentFiles";
+import { useToast } from "@/hooks/useToast";
 import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { SubjectGate } from "@/components/SubjectGate";
@@ -94,6 +100,7 @@ export default function TopicPapers() {
   // The row the student tapped “Submit for marking” on — marking is scoped
   // to that paper's own mark scheme.
   const [markPaper, setMarkPaper] = useState<TopicPaper | null>(null);
+  const { toast } = useToast();
   const { loaded: prefsLoaded, isAdmin: isAdminRole, needsSubjectPick } = useMySubjects();
   const unpicked = useSubjectUnpicked(subjectLevel?.id);
 
@@ -189,12 +196,12 @@ export default function TopicPapers() {
             // board instead of serving them.
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, created_at, updated_at")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, created_at, updated_at")
               .eq("topic_id", topicRow.id)
               .order("year", { ascending: false }),
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, created_at, updated_at")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, created_at, updated_at")
               .in("topic_id", levelTopicIds)
               .order("year", { ascending: false }),
           ]);
@@ -393,6 +400,19 @@ export default function TopicPapers() {
               const boardPage = officialPaperPage(linkable);
               const access = boardPaperAccess(linkable);
               const accessNote = paperAccessNote(access);
+              const schemePath = paper.mark_scheme_url;
+              const openScheme = async () => {
+                if (!schemePath) return;
+                try {
+                  await openProtectedFile("past-papers", schemePath);
+                } catch (err) {
+                  toast({
+                    title: "Could not open the mark scheme",
+                    description: err instanceof Error ? err.message : "Please try again.",
+                    variant: "destructive",
+                  });
+                }
+              };
               return (
                 <div className="space-y-3">
                   <div>
@@ -415,6 +435,17 @@ export default function TopicPapers() {
                         >
                           {paperLinkLabel(access)} <ExternalLink className="h-3.5 w-3.5" />
                         </a>
+                      </Button>
+                    )}
+                    {paper.has_mark_scheme && schemePath && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-1.5"
+                        title={SCHEME_OPEN_TITLE}
+                        onClick={openScheme}
+                      >
+                        <Archive className="h-3.5 w-3.5" /> {SCHEME_OPEN_LABEL}
                       </Button>
                     )}
                     <Button

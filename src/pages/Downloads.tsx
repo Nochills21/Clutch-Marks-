@@ -107,7 +107,7 @@ export default function Downloads() {
                         href={app.file}
                         download={app.downloadName}
                         onClick={() => track("app_download", { platform: app.platform.toLowerCase() })}
-                        className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
                         <Download className="h-4 w-4" aria-hidden="true" />{` ${app.action}`}
                       </a>
@@ -188,7 +188,7 @@ export default function Downloads() {
                         href={s.file}
                         download
                         onClick={() => track("formula_sheet_download", { sheet: s.file })}
-                        className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
                         <Download className="h-4 w-4" /> Download PDF ({s.pages} page{s.pages === 1 ? "" : "s"})
                       </a>

@@ -2,9 +2,14 @@
 //
 // Reading a past paper costs nothing: the archive is open to everyone and every
 // card links out to the board's own page for that qualification. We do not host,
-// mirror or distribute board papers — that is a copyright decision, not a
-// paywall — so there is deliberately no view or download button here. What is
-// paid is the AI marker ("Submit for marking"), which is our own work.
+// mirror or distribute board question papers — that is a copyright decision, not
+// a paywall — so there is deliberately no view or download button for the paper
+// itself.
+//
+// The mark scheme is the one board file we do serve, and it is free: a card whose
+// `has_mark_scheme` is true carries a "Mark scheme" button that streams the
+// stored PDF through `serve-material` (unwatermarked, unmodified, audit-logged).
+// No plan check. What is paid is the AI marker ("Submit for marking").
 //
 // Nothing here filters by the student's picked subjects. The archive is a
 // catalogue, not a personal dashboard: anonymous, free, student, teacher, parent
@@ -41,9 +46,13 @@ import { levelLabel } from "@/lib/levels";
 import {
   SCHEME_ABSENT_BADGE,
   SCHEME_ABSENT_NOTE,
+  SCHEME_OPEN_LABEL,
+  SCHEME_OPEN_TITLE,
   schemeButtonTitle,
   schemePresence,
 } from "@/lib/markSchemeState";
+import { openProtectedFile } from "@/lib/contentFiles";
+import { useToast } from "@/hooks/useToast";
 import { filterPapersBySearch } from "@/lib/pastPaperSearch";
 import { relatedTopicPapers } from "@/lib/topicPapers";
 import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
@@ -113,12 +122,11 @@ function levelFilterFromParam(raw: string | null): string {
 const archivePapersPage = (from: number) =>
   supabase
     .from("past_papers")
-    // Board file paths (`paper_url`, `mark_scheme_url`) are not granted to an
-    // anonymous caller (`20261103130000`); the archive links the board's own page
-    // and never needed them.
-    // `has_mark_scheme` is the table's own yes/no about the stored scheme; the
-    // path it is generated from stays unreadable here.
-    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, topics(name, subject_levels(level, subjects(name, slug)))")
+    // `paper_url` is not granted to an anonymous caller (`20261103130000`) and is
+    // not needed: the card links the board's own page. `mark_scheme_url` is
+    // granted to a signed-in reader and is what the "Mark scheme" button opens;
+    // `has_mark_scheme` stays the table's own yes/no about it.
+    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, topics(name, subject_levels(level, subjects(name, slug)))")
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);
@@ -139,6 +147,7 @@ const INITIAL_VISIBLE = 60;
 export default function PastPapers() {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const { toast } = useToast();
   const { data: subjectLevels } = useQuery({
     queryKey: ["archive_subject_levels"],
     queryFn: async () => {
@@ -654,6 +663,23 @@ export default function PastPapers() {
               // three, and only Cambridge keeps that promise.
               const access = boardPaperAccess(p);
               const accessNote = paperAccessNote(access);
+              const schemePath = p.mark_scheme_url;
+
+              // A mark scheme is free reading, so this is a plain open, not an
+              // upgrade prompt. The server does the entitlement (any signed-in
+              // account) and the audit row.
+              const openScheme = async () => {
+                if (!schemePath) return;
+                try {
+                  await openProtectedFile("past-papers", schemePath);
+                } catch (error) {
+                  toast({
+                    title: "Could not open the mark scheme",
+                    description: error instanceof Error ? error.message : "Please try again.",
+                    variant: "destructive",
+                  });
+                }
+              };
               return (
               <Card key={p.id} className="hover:shadow-md transition-shadow group">
                 <CardHeader className="pb-2">
@@ -718,6 +744,17 @@ export default function PastPapers() {
                           >
                             {paperLinkLabel(access)} <ExternalLink className="h-3.5 w-3.5" />
                           </a>
+                        </Button>
+                      )}
+                      {p.has_mark_scheme && schemePath && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-1.5"
+                          title={SCHEME_OPEN_TITLE}
+                          onClick={openScheme}
+                        >
+                          <FileText className="h-3.5 w-3.5" /> {SCHEME_OPEN_LABEL}
                         </Button>
                       )}
                       <Button

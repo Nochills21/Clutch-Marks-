@@ -31,9 +31,24 @@ export interface ProvenanceBadge {
   tone?: "board" | "spec" | "level" | "current" | "legacy";
 }
 
-/** Which board teaches a subject. Only the ESL subject is OxfordAQA today. */
-export function boardLabel(subjectSlug: string | null | undefined): string {
-  return subjectSlug && /oxford/i.test(subjectSlug) ? "OxfordAQA" : "Cambridge (CAIE)";
+/**
+ * Which board teaches a subject.
+ *
+ * The board is a property of the subject+level cell, not of the subject: the
+ * `biology` and `chemistry` rows are Cambridge at IGCSE and Edexcel at
+ * A-level. Callers that have the cell's board should pass it; the slug fallback
+ * exists for the places that only carry a subject slug.
+ */
+export function boardLabel(
+  subjectSlug: string | null | undefined,
+  board?: string | null,
+): string {
+  if (board === "cambridge") return "Cambridge (CAIE)";
+  if (board === "edexcel") return "Edexcel";
+  if (board === "oxfordaqa") return "OxfordAQA";
+  if (subjectSlug && /-edexcel$/i.test(subjectSlug)) return "Edexcel";
+  if (subjectSlug && /(?:oxford|-ial$|-oxfordaqa$)/i.test(subjectSlug)) return "OxfordAQA";
+  return "Cambridge (CAIE)";
 }
 
 const DIFFICULTY_LABEL: Record<string, string> = {

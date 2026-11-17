@@ -12,6 +12,7 @@
 // Each test below encodes one of the rules so the same class of bug cannot come
 // back without failing the suite.
 import { existsSync, readFileSync, readdirSync } from "fs";
+import { readFile } from "fs/promises";
 import { describe, it, expect } from "vitest";
 import { FAQ_ITEMS, ROUTE_META, ROBOTS_INDEX, SITE_URL, getRouteMeta, headFor } from "./seoRoutes";
 import { liveSocials } from "./socials";
@@ -320,26 +321,52 @@ describe("study pages", () => {
     expect(fill(levelMeta!.description), "level description template").toBe(level.description);
   });
 
-  // Reads 2,759 prerendered files; the 5 s default flakes when the full suite
-  // runs in parallel on Windows, so this one gets room for its I/O.
-  it("prerenders every study page with its own head", { timeout: 15_000 }, () => {
+  // Reads every prerendered study page (1,233 today, ~260 MB). The reads used
+  // to be synchronous, which blocked the worker for the whole loop: when the
+  // full suite loaded the disk after a build, this test ran for 79 s while
+  // Vitest's 15 s timer waited for the event loop and then reported a timeout.
+  // Bounded-concurrency async reads yield between files, so the I/O overlaps and
+  // the timer can fire. 30 s is a hang guard, not a budget: cold-cache reads of
+  // all 1,233 pages measure under 1 s at this concurrency.
+  it("prerenders every study page with its own head", { timeout: 30_000 }, async () => {
     const levels = new Set(levelPaths());
     const heads = [
       ...LEVEL_MANIFEST.map((level) => levelHead(level)),
       ...TOPIC_MANIFEST.flatMap((topic) => TOPIC_PAGE_KINDS.map((kind) => topicHead(topic, kind))),
     ];
-    for (const head of heads) {
-      {
-        const file = `dist${head.path}/index.html`;
-        expect(existsSync(`${root}/${file}`), `${file} was not prerendered`).toBe(true);
-        const html = read(`/${file}`);
+    const problemsByPage: string[][] = heads.map(() => []);
+    const readConcurrency = 24;
+    let next = 0;
 
-        expect(html, `${head.path} title`).toContain(`<title>${attr(head.title)}</title>`);
-        expect(html, `${head.path} description`).toContain(`content="${attr(head.description)}"`);
+    const workers = Array.from({ length: Math.min(readConcurrency, heads.length) }, async () => {
+      for (;;) {
+        const index = next++;
+        const head = heads[index];
+        if (!head) return;
+        const problems = problemsByPage[index];
+        const file = `dist${head.path}/index.html`;
+
+        let html: string;
+        try {
+          html = await readFile(`${root}/${file}`, "utf8");
+        } catch (error) {
+          problems.push(`${file} was not prerendered (${(error as Error).message})`);
+          continue;
+        }
+
+        if (!html.includes(`<title>${attr(head.title)}</title>`)) {
+          problems.push(`${head.path} title does not match the manifest`);
+        }
+        if (!html.includes(`content="${attr(head.description)}"`)) {
+          problems.push(`${head.path} description does not match the manifest`);
+        }
 
         const canonicals = html.match(/<link[^>]+rel="canonical"[^>]*>/gi) ?? [];
-        expect(canonicals.length, `${head.path} should have one canonical`).toBe(1);
-        expect(canonicals[0], `${head.path} canonical`).toContain(`href="${SITE_URL}${head.path}"`);
+        if (canonicals.length !== 1) {
+          problems.push(`${head.path} should have one canonical, found ${canonicals.length}`);
+        } else if (!canonicals[0].includes(`href="${SITE_URL}${head.path}"`)) {
+          problems.push(`${head.path} canonical does not point at ${SITE_URL}${head.path}`);
+        }
 
         // Per-route structured data is what differs from the homepage shell; the
         // level page uses a Course node + BreadcrumbList, the topic pages use a
@@ -347,18 +374,30 @@ describe("study pages", () => {
         // the path prefix rather than one node name.
         const structured = /<script[^>]+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi;
         const jsonld = html.match(structured) ?? [];
-        expect(jsonld.length, `${head.path} structured data count`).toBeGreaterThanOrEqual(1);
-        const json = jsonld.join("\n");
-        expect(
-          levels.has(head.path) ? json.includes('"Course"') : json.includes('"LearningResource"'),
-          `${head.path} structured data`,
-        ).toBe(true);
-        expect(json, `${head.path} structured data`).toContain('"BreadcrumbList"');
+        if (jsonld.length < 1) {
+          problems.push(`${head.path} has no structured data`);
+        } else {
+          const json = jsonld.join("\n");
+          const expectedType = levels.has(head.path) ? '"Course"' : '"LearningResource"';
+          if (!json.includes(expectedType)) {
+            problems.push(`${head.path} structured data is missing ${expectedType}`);
+          }
+          if (!json.includes('"BreadcrumbList"')) {
+            problems.push(`${head.path} structured data is missing "BreadcrumbList"`);
+          }
+        }
 
         const unmarked = perRouteUnmarked(html);
-        expect(unmarked, `${head.path} has per-route tags the app cannot remove`).toEqual([]);
+        if (unmarked.length > 0) {
+          problems.push(
+            `${head.path} has per-route tags the app cannot remove: ${unmarked.join(", ")}`,
+          );
+        }
       }
-    }
+    });
+
+    await Promise.all(workers);
+    expect(problemsByPage.flat()).toEqual([]);
   });
 
   it("gives every paper a unique permanent page and a LearningResource head", () => {

@@ -1654,6 +1654,7 @@ export type Database = {
       }
       subject_levels: {
         Row: {
+          board: string | null
           created_at: string
           description: string | null
           id: string
@@ -1664,6 +1665,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          board?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -1674,6 +1676,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          board?: string | null
           created_at?: string
           description?: string | null
           id?: string

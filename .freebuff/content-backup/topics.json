@@ -140,6 +140,26 @@
   "slug": "mensuration-bearings-and-loci"
  },
  {
+  "id": "0a3b2e70-ac7f-4eb8-a87b-030d633f29d0",
+  "name": "Pure Mathematics 1",
+  "description": "WMA11: algebra and surds, quadratics, functions and graphs, coordinate geometry, sequences, differentiation and integration.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 06:19:30.871922+00",
+  "updated_at": "2026-11-17 06:19:30.871922+00",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "slug": "pure-mathematics-1"
+ },
+ {
+  "id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "name": "Advanced Principles of Computer Science",
+  "description": "WCP03: programming languages and paradigms, abstract data types, graph algorithms, assembly language and advanced problem solving.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 06:33:27.726759+00",
+  "updated_at": "2026-11-17 06:33:27.726759+00",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "slug": "advanced-principles"
+ },
+ {
   "id": "0b809531-c8fc-41ee-bed7-62407acb52c4",
   "name": "AS Biology (OxfordAQA International A-level): SPECIES AND TAXONOMY",
   "description": null,
@@ -360,6 +380,16 @@
   "slug": "persuasive-and-argumentative-writing"
  },
  {
+  "id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "name": "Statistics and Probability",
+  "description": "4MA1 Topic 6: data collection and presentation, averages, cumulative frequency, histograms, scatter graphs and probability.",
+  "sort_order": 6,
+  "created_at": "2026-11-17 05:45:17.841452+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "slug": "statistics-and-probability"
+ },
+ {
   "id": "18e17d6b-0380-4047-bd29-8da387589e7c",
   "name": "AS Physics (OxfordAQA International A-level): Practical electric circuits",
   "description": null,
@@ -378,6 +408,16 @@
   "updated_at": "2026-11-03 07:45:14.331762+00",
   "subject_level_id": "e9a38c8b-29c7-4b72-bd54-f4e5ea601435",
   "slug": "3-2-6"
+ },
+ {
+  "id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "name": "Statistics 1",
+  "description": "WST01: representing data, averages and spread, probability, correlation and regression, discrete random variables and the normal distribution.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:19:30.871922+00",
+  "updated_at": "2026-11-17 06:19:30.871922+00",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "slug": "statistics-1"
  },
  {
   "id": "1b6d51a7-a379-4b4a-9d3b-b461c1cf291a",
@@ -408,6 +448,16 @@
   "updated_at": "2026-10-21 07:39:31.356574+00",
   "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
   "slug": "ethics-and-ai"
+ },
+ {
+  "id": "1c6f8bba-b796-4a5f-a89e-efc802938593",
+  "name": "Reading the Non-fiction Anthology",
+  "description": "Paper 1 Section A: reading the Edexcel 4EA1 non-fiction anthology for meaning, technique and effect, and writing point-evidence-effect answers.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:01:47.836089+00",
+  "subject_level_id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
+  "slug": "non-fiction-anthology-reading"
  },
  {
   "id": "1d0129c2-9a1e-4cb0-ad16-a58bc3fcdd43",
@@ -448,6 +498,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
   "slug": "organic-chemistry"
+ },
+ {
+  "id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "name": "Waves and Light",
+  "description": "4PH1 waves: wave properties, reflection and refraction, the electromagnetic spectrum, lenses and sound.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 05:47:56.997147+00",
+  "updated_at": "2026-11-17 05:47:56.997147+00",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "slug": "waves-and-light"
  },
  {
   "id": "1fb446d5-10eb-407d-9d60-e5ca030eeb1c",
@@ -500,6 +560,26 @@
   "slug": "characteristics-and-classification-of-living-organisms"
  },
  {
+  "id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "name": "Pure Mathematics 2",
+  "description": "WMA12: proof, factor and remainder theorems, functions, exponentials and logarithms, trigonometry, differentiation and integration.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:19:30.871922+00",
+  "updated_at": "2026-11-17 06:19:30.871922+00",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "slug": "pure-mathematics-2"
+ },
+ {
+  "id": "2315d539-17f4-4ce4-a766-7cab8b73b36a",
+  "name": "Mechanics and Materials",
+  "description": "WPH11: motion, forces, momentum, energy, stress, strain and the Young modulus, with the practical skills the unit assesses.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 06:26:58.421016+00",
+  "updated_at": "2026-11-17 06:26:58.421016+00",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "slug": "mechanics-and-materials"
+ },
+ {
   "id": "23861578-dacc-4654-992b-b7ae20456cf5",
   "name": "A2 Biology (OxfordAQA International A-level): RECEPTORS",
   "description": null,
@@ -530,6 +610,16 @@
   "slug": "coordinate-geometry"
  },
  {
+  "id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "name": "Sequences, Functions and Graphs",
+  "description": "4MA1 Topic 3: sequences, function notation, straight-line and quadratic graphs, graph transformations and kinematics.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 08:14:05.097211+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "slug": "sequences-functions-and-graphs"
+ },
+ {
   "id": "287b832d-04c8-4157-b017-05dc30c42306",
   "name": "Algorithms",
   "description": null,
@@ -558,6 +648,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "e82f2c94-404c-4d02-8c9f-9a160f3c9971",
   "slug": "human-nutrition"
+ },
+ {
+  "id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "name": "Pure Mathematics 4",
+  "description": "WMA14: proof, partial fractions, parametric equations, sequences and series, implicit differentiation, integration and vectors.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:24:36.449997+00",
+  "updated_at": "2026-11-17 06:24:36.449997+00",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "slug": "pure-mathematics-4"
  },
  {
   "id": "2b13a089-f76f-4c35-8d52-aa3971a85103",
@@ -900,6 +1000,16 @@
   "slug": "trigonometry"
  },
  {
+  "id": "4189400f-1ee9-41f5-a59c-53dd7c619651",
+  "name": "Cells and Transport",
+  "description": "4BI1 cells: cell structure, microscopy, diffusion, osmosis, active transport, mitosis and the organisation of organisms.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:52:35.08161+00",
+  "updated_at": "2026-11-17 05:52:35.08161+00",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "slug": "cells-and-transport"
+ },
+ {
   "id": "421d5614-397c-4247-a3a3-6ae3a5b9c1e5",
   "name": "3.3.8 Aldehydes and ketones",
   "description": null,
@@ -928,6 +1038,16 @@
   "updated_at": "2026-11-01 04:13:48.780575+00",
   "subject_level_id": "3ab68810-175a-4f5f-a40d-5f142f9a1367",
   "slug": "programming"
+ },
+ {
+  "id": "43c9149b-d46b-426d-96d0-050cb8d42622",
+  "name": "Organic Chemistry and Polymers",
+  "description": "4CH1 organic chemistry: alkanes, alkenes, alcohols, carboxylic acids, polymers, crude oil and the atmosphere.",
+  "sort_order": 4,
+  "created_at": "2026-11-17 05:50:25.946829+00",
+  "updated_at": "2026-11-17 05:50:25.946829+00",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "slug": "organic-chemistry-and-polymers"
  },
  {
   "id": "43ca4b50-83b4-4542-a818-4db33ac901fb",
@@ -1060,6 +1180,16 @@
   "slug": "complex-numbers"
  },
  {
+  "id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "name": "Numbers and the Number System",
+  "description": "4MA1 Topic 1: integers, fractions, decimals, percentages, ratio, proportion, powers, roots, standard form and bounds.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:45:17.841452+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "slug": "numbers-and-the-number-system"
+ },
+ {
   "id": "4b882cb4-6e6e-4f2a-82e8-4e004eaf5af8",
   "name": "Speaking Skills",
   "description": "OxfordAQA International GCSE ESL Paper 4: photo-card discussion, general conversation and the spoken assessment criteria.",
@@ -1138,6 +1268,16 @@
   "updated_at": "2026-11-02 13:42:11.821264+00",
   "subject_level_id": "6dd233b8-ad87-436b-bcd2-57e48837229e",
   "slug": "3-2-9"
+ },
+ {
+  "id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "name": "Principles of Computer Science",
+  "description": "WCP01: computer systems, data representation, networks and encryption, structuring data, problem solving, enabling technologies and AI.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 06:31:35.047317+00",
+  "updated_at": "2026-11-17 06:31:35.047317+00",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "slug": "principles-of-computer-science"
  },
  {
   "id": "4ee8687b-e42e-46e9-98e0-3e84db785f2a",
@@ -1308,6 +1448,26 @@
   "updated_at": "2026-10-30 19:08:20.174536+00",
   "subject_level_id": "267ba725-44a9-409f-abc5-244dd7b49812",
   "slug": "particle-model-of-matter"
+ },
+ {
+  "id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "name": "Practical Programming and Problem-solving",
+  "description": "WCP02: Python 3 programming, organising and handling data, best practice, computational thinking and algorithms.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:31:35.047317+00",
+  "updated_at": "2026-11-17 06:31:35.047317+00",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "slug": "practical-programming"
+ },
+ {
+  "id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "name": "Forces and Motion",
+  "description": "4PH1 forces and motion: vectors, Newton's laws, stopping distances, momentum and the equations of motion.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:47:56.997147+00",
+  "updated_at": "2026-11-17 05:47:56.997147+00",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "slug": "forces-and-motion"
  },
  {
   "id": "580136d1-5758-460e-8f79-7a04e39b9899",
@@ -1520,6 +1680,16 @@
   "slug": "trigonometry-right-angled-triangles"
  },
  {
+  "id": "617d865b-b7e8-4afc-a8c1-b3808246640d",
+  "name": "Further Mechanics, Fields and Particles",
+  "description": "WPH14: circular motion, electric and magnetic fields, electromagnetic induction, and nuclear and particle physics.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 06:29:27.392274+00",
+  "updated_at": "2026-11-17 06:29:27.392274+00",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "slug": "further-mechanics-and-fields"
+ },
+ {
   "id": "61884cee-8b39-43f1-a7db-dde38e429534",
   "name": "States of Matter",
   "description": "States of Matter (Cambridge IGCSE)",
@@ -1580,6 +1750,16 @@
   "slug": "the-periodic-table"
  },
  {
+  "id": "6570d0e8-7d35-4ede-be18-ffc529592a2d",
+  "name": "Transactional Writing",
+  "description": "Paper 1 Section B: letters, articles, speeches, reviews, guides and reports, planned around audience, purpose and form.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:01:47.836089+00",
+  "subject_level_id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
+  "slug": "transactional-writing"
+ },
+ {
   "id": "65c11360-ec39-4f07-a8aa-5f457914a650",
   "name": "A2 Biology (OxfordAQA International A-level): CONTROL SYSTEMS IN PLANTS",
   "description": null,
@@ -1620,6 +1800,16 @@
   "slug": "astronomy-and-cosmology"
  },
  {
+  "id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "name": "Poetry and Prose Analysis",
+  "description": "Paper 2 Section A: voice, imagery, form and structure in the anthology's poems and short prose, with a comparison method and worked answers.",
+  "sort_order": 4,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:01:47.836089+00",
+  "subject_level_id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
+  "slug": "poetry-and-prose-analysis"
+ },
+ {
   "id": "6a0960d6-4cdd-4eb9-b326-635e26fb0b1c",
   "name": "Acids, Bases and Salts",
   "description": "Acids, Bases and Salts (Cambridge IGCSE)",
@@ -1628,6 +1818,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
   "slug": "acids-bases-and-salts"
+ },
+ {
+  "id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "name": "Pure Mathematics 3",
+  "description": "WMA13: advanced functions, trigonometry, exponentials and logarithms, differentiation techniques, integration techniques and numerical methods.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 06:24:36.449997+00",
+  "updated_at": "2026-11-17 06:24:36.449997+00",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "slug": "pure-mathematics-3"
  },
  {
   "id": "6a38845d-5f89-4e36-8bc1-5998acdc01ff",
@@ -1708,6 +1908,16 @@
   "updated_at": "2026-11-11 11:18:20.041918+00",
   "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
   "slug": "3-1-5"
+ },
+ {
+  "id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "name": "Energy, Solids, Liquids and Gases",
+  "description": "4PH1 energy and particles: energy stores and transfers, specific heat capacity, states of matter and gas pressure.",
+  "sort_order": 4,
+  "created_at": "2026-11-17 05:47:56.997147+00",
+  "updated_at": "2026-11-17 05:47:56.997147+00",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "slug": "energy-and-particles"
  },
  {
   "id": "6fad4983-f0cf-47b7-8bb1-f02724d77800",
@@ -1830,6 +2040,26 @@
   "slug": "databases-and-data-definition"
  },
  {
+  "id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "name": "Vectors and Transformation Geometry",
+  "description": "4MA1 Topic 5: vectors, vector geometry and proofs, translations, reflections, rotations and enlargements.",
+  "sort_order": 5,
+  "created_at": "2026-11-17 08:14:05.097211+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "slug": "vectors-and-transformation-geometry"
+ },
+ {
+  "id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "name": "Advanced Practical Programming and Problem-solving",
+  "description": "WCP04: Python 3 solutions, hash tables and graphs, object-oriented and functional code, testing and evaluation.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:33:27.726759+00",
+  "updated_at": "2026-11-17 06:33:27.726759+00",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "slug": "advanced-practical-programming"
+ },
+ {
   "id": "786d1694-9f44-4f8f-98d9-5ec1ce06f2ba",
   "name": "Ethics, Security & Impact",
   "description": "Ethics, Security & Impact — IGCSE Computer Science",
@@ -1848,6 +2078,16 @@
   "updated_at": "2026-11-02 13:42:11.821264+00",
   "subject_level_id": "931c584e-142b-4487-9e64-71a5887d8bfd",
   "slug": "3-4-4"
+ },
+ {
+  "id": "7980b30e-d965-4217-9867-14d7723521ca",
+  "name": "Practical Skills in Physics II",
+  "description": "WPH16: advanced experimental design, uncertainty analysis, evaluating evidence and the A2 core practicals.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:29:27.392274+00",
+  "updated_at": "2026-11-17 06:29:27.392274+00",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "slug": "practical-skills-2"
  },
  {
   "id": "7b80c6e6-d761-4ea0-bd86-14f4f39f5b5d",
@@ -2050,6 +2290,16 @@
   "slug": "diseases-and-immunity"
  },
  {
+  "id": "871933ae-9e63-4eef-b7f2-92594631ff3f",
+  "name": "Chemical Reactions and Energy",
+  "description": "4CH1 reactions: rates, reversible reactions and equilibrium, acids and bases, electrolysis, and energy changes.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 05:50:25.946829+00",
+  "updated_at": "2026-11-17 05:50:25.946829+00",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "slug": "chemical-reactions-and-energy"
+ },
+ {
   "id": "87cf1ec5-bd34-4f37-9a40-a18f51d9b64b",
   "name": "Stoichiometry",
   "description": "Stoichiometry (Cambridge IGCSE)",
@@ -2058,6 +2308,16 @@
   "updated_at": "2026-10-21 05:43:57.755532+00",
   "subject_level_id": "9b3131f1-e89d-46b6-9a16-98ea88f100df",
   "slug": "stoichiometry"
+ },
+ {
+  "id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "name": "Computer Systems and Networks",
+  "description": "4CP0 systems: the CPU, memory and storage, operating systems, networks, protocols and the internet.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 05:54:59.448039+00",
+  "updated_at": "2026-11-17 05:54:59.448039+00",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "slug": "computer-systems-and-networks"
  },
  {
   "id": "8979d094-7614-4975-af24-ac5af93146aa",
@@ -2070,6 +2330,16 @@
   "slug": "3-3-5"
  },
  {
+  "id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "name": "Databases and Cyber Security",
+  "description": "4CP0 databases and security: relational tables, SQL, threats, social engineering and defensive measures.",
+  "sort_order": 4,
+  "created_at": "2026-11-17 05:54:59.448039+00",
+  "updated_at": "2026-11-17 05:54:59.448039+00",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "slug": "databases-and-cyber-security"
+ },
+ {
   "id": "8b43e484-881b-4fdd-8135-225e05fb82dd",
   "name": "3.3.2 Alkanes",
   "description": null,
@@ -2078,6 +2348,16 @@
   "updated_at": "2026-11-11 11:18:20.428517+00",
   "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
   "slug": "3-3-2"
+ },
+ {
+  "id": "8b855302-8568-406a-a6e9-2c29fb6f9f90",
+  "name": "Quantitative Chemistry",
+  "description": "4CH1 calculations: relative formula mass, moles, reacting masses, concentration, percentage yield and atom economy.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 05:50:25.946829+00",
+  "updated_at": "2026-11-17 05:50:25.946829+00",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "slug": "quantitative-chemistry"
  },
  {
   "id": "8b9545f6-944a-46c4-948c-245a1b9dbd02",
@@ -2250,6 +2530,16 @@
   "slug": "ecology"
  },
  {
+  "id": "93ea9165-98fd-407f-9c36-26f93f8cbc04",
+  "name": "Ecology and Human Impact",
+  "description": "4BI1 ecology: ecosystems, food chains, the carbon and nitrogen cycles, biodiversity and human effects on the environment.",
+  "sort_order": 4,
+  "created_at": "2026-11-17 05:52:35.08161+00",
+  "updated_at": "2026-11-17 05:52:35.08161+00",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "slug": "ecology-and-human-impact"
+ },
+ {
   "id": "94867d6e-8967-4c1f-bc67-df2af140104a",
   "name": "3.1.3 Bonding",
   "description": null,
@@ -2268,6 +2558,16 @@
   "updated_at": "2026-10-23 20:19:02.821335+00",
   "subject_level_id": "9029c6e0-495a-4e7d-a4ec-ac3a61bde90b",
   "slug": "writing-tasks-and-themes"
+ },
+ {
+  "id": "951a9f6d-eb5f-432b-96ae-e03865028af1",
+  "name": "Thermodynamics, Radiation, Oscillations and Cosmology",
+  "description": "WPH15: thermal energy, radioactive decay, simple harmonic motion, gravitational fields and the expanding universe.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:29:27.392274+00",
+  "updated_at": "2026-11-17 06:29:27.392274+00",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "slug": "thermodynamics-and-cosmology"
  },
  {
   "id": "95591ce6-a270-4b09-b12e-bd4ec21ca1a0",
@@ -2420,6 +2720,16 @@
   "slug": "3-3-16"
  },
  {
+  "id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "name": "Algorithms and Programming",
+  "description": "4CP0 algorithms: decomposition, flowcharts and pseudocode, searching and sorting, programming constructs and validation.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:54:59.448039+00",
+  "updated_at": "2026-11-17 05:54:59.448039+00",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "slug": "algorithms-and-programming"
+ },
+ {
   "id": "a04297c9-75a7-430e-9b76-3204d5c59fe0",
   "name": "The Rate and Extent of Chemical Change",
   "description": null,
@@ -2448,6 +2758,16 @@
   "updated_at": "2026-11-03 07:45:14.331762+00",
   "subject_level_id": "aba1ad86-46d5-476e-a1e5-1ca6e8ef386d",
   "slug": "3-3-10"
+ },
+ {
+  "id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "name": "Data Representation",
+  "description": "4CP0 data: binary, denary and hexadecimal, units, character sets, images, sound, compression and data storage.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 05:54:59.448039+00",
+  "updated_at": "2026-11-17 05:54:59.448039+00",
+  "subject_level_id": "f45c0b77-3a69-419e-8412-939592e4416c",
+  "slug": "data-representation"
  },
  {
   "id": "a5c1e2b2-8e0f-4d70-80fc-8d0297577d2b",
@@ -2498,6 +2818,16 @@
   "updated_at": "2026-10-18 05:27:55.845031+00",
   "subject_level_id": "9fd0f7e4-5d94-49ea-98af-b83e465534e4",
   "slug": "organic-nitrogen-compounds"
+ },
+ {
+  "id": "a9965e05-6635-48f3-bae9-59bfc0f452da",
+  "name": "Imaginative Writing",
+  "description": "Paper 2 Section B: description and narrative, openings that begin inside the scene, showing rather than telling, and deliberate structure.",
+  "sort_order": 5,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:01:47.836089+00",
+  "subject_level_id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
+  "slug": "imaginative-writing"
  },
  {
   "id": "aaf10859-fd35-43b2-9c10-581ee9ddb33c",
@@ -2590,6 +2920,16 @@
   "slug": "3-3-8"
  },
  {
+  "id": "b38a35d3-b563-47b2-836a-92eecaee94a5",
+  "name": "Practical Skills in Physics I",
+  "description": "WPH13: experimental design, measurement uncertainty, graphical analysis and the core practicals assessed in the AS year.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:26:58.421016+00",
+  "updated_at": "2026-11-17 06:26:58.421016+00",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "slug": "practical-skills-1"
+ },
+ {
   "id": "b4116d8b-d07d-4d1a-8175-5f32278abfcb",
   "name": "A2 Biology (OxfordAQA International A-level): PHOTOSYNTHESIS",
   "description": "Life depends on the continuous transfer of energy. Photosynthesis is the main route by which energy enters",
@@ -2638,6 +2978,16 @@
   "updated_at": "2026-10-17 10:32:48.815733+00",
   "subject_level_id": "febbe4a9-72ff-4cd6-85cd-9dbf5b016245",
   "slug": "narrative-writing"
+ },
+ {
+  "id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "name": "Equations, Formulae and Identities",
+  "description": "4MA1 Topic 2: algebraic manipulation, equations, formulae, identities, inequalities and algebraic proof.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 05:45:17.841452+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "slug": "equations-formulae-and-identities"
  },
  {
   "id": "b777d569-655f-4776-95fd-ef3be62361e9",
@@ -2720,6 +3070,16 @@
   "slug": "3-1-1"
  },
  {
+  "id": "bdddcff6-2cba-4e37-adea-1a4f49aac75e",
+  "name": "Waves and Electricity",
+  "description": "WPH12: wave properties, superposition, optics, electric current, circuits and electrical energy.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 06:26:58.421016+00",
+  "updated_at": "2026-11-17 06:26:58.421016+00",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "slug": "waves-and-electricity"
+ },
+ {
   "id": "be041537-e876-4d99-a3be-52f32b22bb92",
   "name": "Space physics",
   "description": "Space physics uses ideas about forces and motion, energy transfer, atomic structure and fields to develop explanations about the start and end of the universe and about how the Earth receives energy from the Sun. Space was one of the first challenges that civilisation tried to explain in its attempts to account for day, season, year and the appearance of the night sky and remains one of the most challenging due to its scale and complexity.",
@@ -2798,6 +3158,16 @@
   "updated_at": "2026-10-21 07:39:31.356574+00",
   "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
   "slug": "artificial-intelligence"
+ },
+ {
+  "id": "c3c13b90-16bd-4ed6-aa03-d0aaccc8b34e",
+  "name": "Comparing Two Non-fiction Texts",
+  "description": "Paper 1 Section A comparison: holding two anthology texts under one idea, comparing language and structure, and planning a symmetrical answer.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:01:47.836089+00",
+  "subject_level_id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
+  "slug": "comparing-non-fiction-texts"
  },
  {
   "id": "c734d063-1522-483b-8e98-2a760aa45833",
@@ -2888,6 +3258,16 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
   "slug": "scatter-diagrams-and-correlation"
+ },
+ {
+  "id": "ce998fb7-ef00-465e-8bac-479ba57570c4",
+  "name": "Statistics 2",
+  "description": "WST02: the binomial and Poisson distributions, the normal distribution, hypothesis testing, chi-squared tests and continuous distributions.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 06:24:36.449997+00",
+  "updated_at": "2026-11-17 06:24:36.449997+00",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "slug": "statistics-2"
  },
  {
   "id": "ced121cb-433c-4a2a-bc15-d33098a610eb",
@@ -3020,6 +3400,16 @@
   "slug": "materials-deformation"
  },
  {
+  "id": "d6c43195-70ed-418b-9fe8-1cf71a443055",
+  "name": "Enzymes and Nutrition",
+  "description": "4BI1 enzymes and nutrition: enzyme action, digestion, balanced diets, energy requirements and the effects of deficiency.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 05:52:35.08161+00",
+  "updated_at": "2026-11-17 05:52:35.08161+00",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "slug": "enzymes-and-nutrition"
+ },
+ {
   "id": "d6fd6679-f7e6-48aa-af64-75b0b1e368cf",
   "name": "A2 Biology (OxfordAQA International A-level): NERVE IMPULSES AND SYNAPTIC TRANSMISSION",
   "description": null,
@@ -3100,6 +3490,16 @@
   "slug": "bioenergetics"
  },
  {
+  "id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "name": "Electricity and Circuits",
+  "description": "4PH1 electricity: charge and current, potential difference, resistance, series and parallel circuits, and electrical power.",
+  "sort_order": 2,
+  "created_at": "2026-11-17 05:47:56.997147+00",
+  "updated_at": "2026-11-17 05:47:56.997147+00",
+  "subject_level_id": "fedae1ea-db03-41bb-996b-28bbf76ddbff",
+  "slug": "electricity-and-circuits"
+ },
+ {
   "id": "de471938-e394-4993-a556-636b219d90f0",
   "name": "A2 Biology (OxfordAQA International A-level): HORMONES AND THE CONTROL OF BLOOD GLUCOSE",
   "description": null,
@@ -3128,6 +3528,16 @@
   "updated_at": "2026-09-29 18:45:57.046967+00",
   "subject_level_id": "b8100a48-b4f7-414b-a796-528259b28a84",
   "slug": "statistics-data-handling"
+ },
+ {
+  "id": "df5b4c4c-b4ec-47cd-a305-aa2ad056c269",
+  "name": "Genetics and Reproduction",
+  "description": "4BI1 genetics: DNA, inheritance, genetic diagrams, mutation, reproduction, variation and selection.",
+  "sort_order": 3,
+  "created_at": "2026-11-17 05:52:35.08161+00",
+  "updated_at": "2026-11-17 05:52:35.08161+00",
+  "subject_level_id": "9e6159a1-8724-4a96-bb0c-eedb7a3e74b3",
+  "slug": "genetics-and-reproduction"
  },
  {
   "id": "e055bd65-106b-4a9d-b5e0-04ed87615bcb",
@@ -3168,6 +3578,16 @@
   "updated_at": "2026-11-11 11:18:20.428517+00",
   "subject_level_id": "29e567f3-db13-4257-b019-716ad479d808",
   "slug": "3-3-6"
+ },
+ {
+  "id": "e46e2032-81e3-4cfe-a1fc-e90d202bdee1",
+  "name": "Atomic Structure and Bonding",
+  "description": "4CH1 atomic structure: subatomic particles, isotopes, the periodic table, ionic, covalent and metallic bonding, and giant structures.",
+  "sort_order": 1,
+  "created_at": "2026-11-17 05:50:25.946829+00",
+  "updated_at": "2026-11-17 05:50:25.946829+00",
+  "subject_level_id": "eefa5719-bfe4-44d9-82ea-a16ef7604203",
+  "slug": "atomic-structure-and-bonding"
  },
  {
   "id": "e4d88675-d59a-4dd2-acb2-6f303472b868",
@@ -3238,6 +3658,16 @@
   "updated_at": "2026-11-11 11:18:21.233432+00",
   "subject_level_id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
   "slug": "3-3-10"
+ },
+ {
+  "id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "name": "Geometry and Trigonometry",
+  "description": "4MA1 Topic 4: angles, polygons, congruence, similarity, circle geometry, mensuration, Pythagoras and trigonometry.",
+  "sort_order": 4,
+  "created_at": "2026-11-17 05:45:17.841452+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00",
+  "subject_level_id": "db927f17-8114-47c0-a928-e3df08c9e6bc",
+  "slug": "geometry-and-trigonometry"
  },
  {
   "id": "ebe3caea-37e6-47ae-ba8e-1a5cb713196b",

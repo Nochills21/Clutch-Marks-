@@ -69,7 +69,7 @@ export function PaperDesk<T extends DeskPaper>({
                 aria-expanded={isSelected}
                 className={cn(
                   "flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors",
-                  "hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  "hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   isSelected ? "bg-primary/10" : "bg-transparent",
                 )}
               >

@@ -24,6 +24,18 @@
   "updated_at": "2026-10-17 10:32:41.618079+00"
  },
  {
+  "id": "111372a5-cdf0-4458-b5f3-f0c7ffa82d34",
+  "name": "Computer Science (Edexcel)",
+  "slug": "computer-science-edexcel",
+  "description": "Edexcel International GCSE Computer Science (4CP0): algorithms and programming, data representation, computer systems and networks, and databases and cyber security.",
+  "icon": "Cpu",
+  "color": "cyan",
+  "sort_order": 33,
+  "is_active": true,
+  "created_at": "2026-11-17 05:54:59.448039+00",
+  "updated_at": "2026-11-17 05:54:59.448039+00"
+ },
+ {
   "id": "15d04f50-cdab-4c8e-835d-6f88f9f22a63",
   "name": "Biology (OxfordAQA International A-Level)",
   "slug": "biology-ial",
@@ -34,6 +46,18 @@
   "is_active": true,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-06 10:24:48.18807+00"
+ },
+ {
+  "id": "3c8fb20d-4d3f-4db6-919b-0b022e47cf8a",
+  "name": "English Language A (Edexcel)",
+  "slug": "english-edexcel",
+  "description": "Edexcel International GCSE English Language A (4EA1): reading the non-fiction anthology, comparison, transactional writing, poetry and prose analysis, and imaginative writing.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 6,
+  "is_active": true,
+  "created_at": "2026-11-17 05:01:47.836089+00",
+  "updated_at": "2026-11-17 05:01:47.836089+00"
  },
  {
   "id": "3e9fe43e-ccce-4e41-8b4f-b600d370f0b6",
@@ -168,6 +192,18 @@
   "updated_at": "2026-11-03 13:17:11.386316+00"
  },
  {
+  "id": "ad508383-df09-427b-9f31-71a6f9e15b01",
+  "name": "Mathematics A (Edexcel)",
+  "slug": "mathematics-edexcel",
+  "description": "Edexcel International GCSE Mathematics A (4MA1): number and ratio, algebra and sequences, geometry and trigonometry, and statistics and probability.",
+  "icon": "Sigma",
+  "color": "primary",
+  "sort_order": 31,
+  "is_active": true,
+  "created_at": "2026-11-17 05:45:17.841452+00",
+  "updated_at": "2026-11-17 08:14:05.097211+00"
+ },
+ {
   "id": "b97ece66-cb60-4b13-8c2d-3fc0c6c6e578",
   "name": "English as a Second Language (Oxford)",
   "slug": "english-as-a-second-language-oxford",
@@ -190,5 +226,17 @@
   "is_active": true,
   "created_at": "2026-08-22 11:25:30.590181+00",
   "updated_at": "2026-08-22 11:25:30.590181+00"
+ },
+ {
+  "id": "f74a82c0-72f8-4af1-aaf2-5a44ade50a39",
+  "name": "Physics (Edexcel)",
+  "slug": "physics-edexcel",
+  "description": "Edexcel International GCSE Physics (4PH1): forces and motion, electricity, waves and light, and energy, solids, liquids and gases.",
+  "icon": "Atom",
+  "color": "purple",
+  "sort_order": 32,
+  "is_active": true,
+  "created_at": "2026-11-17 05:47:56.997147+00",
+  "updated_at": "2026-11-17 05:47:56.997147+00"
  }
 ]

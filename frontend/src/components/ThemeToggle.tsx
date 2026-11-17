@@ -46,7 +46,7 @@ export function ThemeToggle() {
               // hold; the desktop header is denser.
               "flex h-11 w-10 items-center justify-center rounded-full transition-colors",
               "md:h-8 md:w-8",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               selected
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",

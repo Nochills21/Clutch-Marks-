@@ -1,7 +1,7 @@
 // What the interface may claim about a paper's mark scheme.
 //
-// 588 of the archive's 1,636 papers have no stored scheme, and every one of them
-// used to say "marked against this paper's mark scheme" on the button anyway. The
+// Most of the archive has no stored scheme (955 of 2,003 on 2026-11-16), and every
+// one of them used to say "marked against this paper's mark scheme" anyway. The
 // marker answered `mark_scheme.status = "missing"` after the student had already
 // uploaded a script, which reads as a bug rather than as a fact about the paper.
 //
@@ -36,6 +36,16 @@ export const SCHEME_PRESENT_BUTTON_TITLE =
   "Submit your solved script — marked against this paper's mark scheme";
 
 export const SCHEME_UNKNOWN_BUTTON_TITLE = "Submit your solved script for AI marking";
+
+/**
+ * The action that opens the stored scheme.
+ *
+ * Free to every signed-in reader — the scheme is the board's document and is
+ * not what the plan sells — so this label never mentions an upgrade.
+ */
+export const SCHEME_OPEN_LABEL = "Mark scheme";
+
+export const SCHEME_OPEN_TITLE = "Open this paper's mark scheme — free";
 
 export function schemeButtonTitle(has: boolean | null | undefined): string {
   const presence = schemePresence(has);

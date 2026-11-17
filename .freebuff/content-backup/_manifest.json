@@ -1,5 +1,5 @@
 {
- "dumped_at": "2026-11-16T17:38:32.899Z",
+ "dumped_at": "2026-11-17T08:17:17.969Z",
  "project_ref": "zzliiazovezhxbmfeqco",
  "tables": [
   "subjects",
@@ -20,20 +20,20 @@
   "plans"
  ],
  "row_counts": {
-  "subjects": 16,
-  "subject_levels": 30,
-  "topics": 356,
+  "subjects": 20,
+  "subject_levels": 42,
+  "topics": 399,
   "lessons": 356,
   "questions": 7133,
   "quizzes": 497,
-  "study_materials": 827,
-  "past_papers": 1636,
-  "flashcard_sets": 387,
-  "flashcards": 7862,
+  "study_materials": 870,
+  "past_papers": 2003,
+  "flashcard_sets": 388,
+  "flashcards": 7863,
   "announcements": 1,
-  "content_revisions": 2169,
+  "content_revisions": 2174,
   "content_file_versions": 0,
-  "syllabus_statements": 1367,
+  "syllabus_statements": 1468,
   "learning_objectives": 160,
   "plans": 4
  }

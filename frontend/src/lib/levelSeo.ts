@@ -116,7 +116,7 @@ export function levelBodyHtml(input: LevelSeoInput): string {
 ${topics
   .map(
     (topic) =>
-      `      <li style="margin:0 0 .35rem"><a href="${escapeHtml(topicPath(topic, "notes"))}" style="color:inherit">${escapeHtml(topic.topicName)}</a>${topic.questions ? ` <span style="opacity:.65">— ${topic.questions} questions</span>` : ""}</li>`,
+      `      <li style="margin:0 0 .35rem"><a href="${escapeHtml(topicPath(topic, "notes"))}" style="color:inherit">${escapeHtml(topic.topicName)}</a>${topic.description ? ` <span style="opacity:.75">— ${escapeHtml(topic.description.slice(0, 180))}</span>` : ""}${topic.questions ? ` <span style="opacity:.65">— ${topic.questions} questions</span>` : ""}</li>`,
   )
   .join("\n")}
     </ul>

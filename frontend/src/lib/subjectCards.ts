@@ -1,11 +1,17 @@
-// The subject catalogue and picker, grouped by subject.
+// The subject catalogue and picker, grouped by subject and board.
 //
 // A qualification row (`mathematics`, `mathematics-oxfordaqa`,
 // `mathematics-ial`) is not a separate thing to choose: a student studies a
-// subject and a level. Grouping by family puts one "Maths" card on screen, with
-// the board rows inside it, because the same level can be offered by Cambridge
-// and OxfordAQA and those are different syllabi. The board is a label under the
-// subject, not a second subject card.
+// subject and a level. The board is a property of that cell, not of the subject
+// row — `biology` and `chemistry` carry Cambridge IGCSE topics beside Edexcel
+// A-level topics, and labelling the whole row either way was wrong for half its
+// levels. `subject_levels.board` is the source; the slug fallback below only
+// keeps a row seeded before that column existed renderable.
+//
+// The three rows a card shows are Cambridge, Edexcel and OxfordAQA. OxfordAQA's
+// International GCSE and International A-level arrive as two subject slugs
+// (`-oxfordaqa` and `-ial`); they are one board, so one row, with the levels
+// inside it.
 import type { SubjectLevelOption } from "@/hooks/useSubjectLevelOptions";
 import { LEVELS } from "./levels";
 
@@ -14,6 +20,8 @@ export interface SubjectLevelChoice {
   id: string;
   level: string;
   levelLabel: string;
+  /** subjects.slug for this level, used to build the study link. */
+  subjectSlug: string;
   /** Canonical, lower-case study URL for this level. */
   href: string;
   /** Whether this level is already one of the reader's subjects. */
@@ -21,10 +29,9 @@ export interface SubjectLevelChoice {
 }
 
 export interface SubjectQualification {
-  /** subjects.slug, as used by the /study/:slug/:level route. */
-  subjectSlug: string;
-  subjectName: string;
-  /** The board or qualification label shown beside its level chips. */
+  /** Board key: `cambridge`, `edexcel` or `oxfordaqa`. */
+  board: string;
+  /** The board label shown beside its level chips. */
   boardLabel: string;
   levels: SubjectLevelChoice[];
 }
@@ -34,9 +41,9 @@ export interface SubjectFamily {
   family: string;
   /** The name used on the card, e.g. `Maths`. */
   label: string;
-  /** Cambridge, OxfordAQA and OxfordAQA IAL stay separate rows here. */
+  /** One row per board, in Cambridge/Edexcel/OxfordAQA order. */
   qualifications: SubjectQualification[];
-  /** Every level in every qualification, for defaulting and picked checks. */
+  /** Every level in every board, for defaulting and picked checks. */
   levels: SubjectLevelChoice[];
 }
 
@@ -55,25 +62,16 @@ const FAMILY_ORDER = [
   "english",
 ];
 
+const BOARD_LABELS: Record<string, string> = {
+  cambridge: "Cambridge",
+  edexcel: "Edexcel",
+  oxfordaqa: "OxfordAQA",
+};
+
 const BOARD_RANK: Record<string, number> = {
   Cambridge: 0,
   Edexcel: 1,
   OxfordAQA: 2,
-  "OxfordAQA IAL": 3,
-};
-
-/**
- * The board a base subject is taught under. The slug does not carry it for the
- * original rows: `mathematics`, `physics`, `biology` and `chemistry` are the
- * Edexcel International A-levels, while `computer-science` is Cambridge 9618.
- * The suffix rows (`-cambridge`, `-edexcel`, `-oxfordaqa`, `-ial`) name their own.
- */
-const BASE_BOARD: Record<string, string> = {
-  biology: "Edexcel",
-  chemistry: "Edexcel",
-  mathematics: "Edexcel",
-  physics: "Edexcel",
-  "computer-science": "Cambridge",
 };
 
 const titleCaseSlug = (slug: string) =>
@@ -81,9 +79,8 @@ const titleCaseSlug = (slug: string) =>
 
 /**
  * The bucket a qualification belongs to. A board suffix does not make a second
- * subject; English is a special case because its two qualifications have
- * unrelated slugs (`english-first-language-cambridge` and
- * `english-as-a-second-language-oxford`).
+ * subject; English is a special case because its qualifications have unrelated
+ * slugs (`english-first-language-cambridge`, `english-as-a-second-language-oxford`).
  */
 function familyOf(slug: string): string {
   if (slug.startsWith("english-")) return "english";
@@ -94,20 +91,22 @@ function familyLabel(family: string): string {
   return FAMILY_LABELS[family] ?? (family ? titleCaseSlug(family) : "Subject");
 }
 
-function boardLabel(option: SubjectLevelOption): string {
-  if (/-edexcel$/i.test(option.subjectSlug) || /edexcel/i.test(option.subjectName)) {
-    return "Edexcel";
+/**
+ * The board of one level row.
+ *
+ * `subject_levels.board` is authoritative. The slug/name rules are the fallback
+ * for a row seeded before that column existed (and for unit fixtures), and they
+ * fold `-ial` into the same OxfordAQA board as `-oxfordaqa` because that is what
+ * the student chooses between: three boards, not four qualifications.
+ */
+function boardKey(option: SubjectLevelOption): string {
+  const explicit = (option.board ?? "").toLowerCase();
+  if (BOARD_LABELS[explicit]) return explicit;
+  if (/-edexcel$/i.test(option.subjectSlug) || /edexcel/i.test(option.subjectName)) return "edexcel";
+  if (/(?:-oxfordaqa|-ial|-oxford)$/i.test(option.subjectSlug) || /oxford/i.test(option.subjectName)) {
+    return "oxfordaqa";
   }
-  if (/-cambridge$/i.test(option.subjectSlug) || /cambridge/i.test(option.subjectName)) {
-    return "Cambridge";
-  }
-  if (/-ial$/i.test(option.subjectSlug) || /international a-level/i.test(option.subjectName)) {
-    return "OxfordAQA IAL";
-  }
-  if (/-oxfordaqa$/i.test(option.subjectSlug) || /oxford/i.test(option.subjectName)) {
-    return "OxfordAQA";
-  }
-  return BASE_BOARD[option.subjectSlug] ?? "Cambridge";
+  return "cambridge";
 }
 
 const familyRank = (family: string) => {
@@ -123,10 +122,10 @@ const levelRank = (level: string) => {
 /**
  * Build one card per subject, with a row for each board that teaches it.
  *
- * The level rows stay separate on purpose: a Cambridge AS and an OxfordAQA IAL
- * AS are different syllabi, even though both read "AS". A card's `levels` array
- * is the flattened set used for "is anything picked?" and the default level;
- * the rows are what the UI renders.
+ * A Cambridge AS and an OxfordAQA AS are different syllabi, even though both
+ * read "AS" — so the rows stay separate and each level chip keeps its own
+ * subject slug for its link. A card's `levels` array is the flattened set used
+ * for "is anything picked?" and the default level.
  */
 export function subjectFamilies(
   options: SubjectLevelOption[],
@@ -147,12 +146,12 @@ export function subjectFamilies(
       families.set(familyKey, family);
     }
 
-    let qualification = family.qualifications.find((row) => row.subjectSlug === option.subjectSlug);
+    const board = boardKey(option);
+    let qualification = family.qualifications.find((row) => row.board === board);
     if (!qualification) {
       qualification = {
-        subjectSlug: option.subjectSlug,
-        subjectName: option.subjectName,
-        boardLabel: boardLabel(option),
+        board,
+        boardLabel: BOARD_LABELS[board] ?? titleCaseSlug(board),
         levels: [],
       };
       family.qualifications.push(qualification);
@@ -162,6 +161,7 @@ export function subjectFamilies(
       id: option.id,
       level: option.level,
       levelLabel: option.levelLabel,
+      subjectSlug: option.subjectSlug,
       href: `/study/${option.subjectSlug}/${option.level.toLowerCase()}`,
       picked: pickedIds.has(option.id),
     };
@@ -171,9 +171,8 @@ export function subjectFamilies(
 
   for (const family of families.values()) {
     family.qualifications.sort(
-      (a, b) =>
-        (BOARD_RANK[a.boardLabel] ?? 99) - (BOARD_RANK[b.boardLabel] ?? 99) ||
-        a.subjectName.localeCompare(b.subjectName),
+      (a, b) => (BOARD_RANK[a.boardLabel] ?? 99) - (BOARD_RANK[b.boardLabel] ?? 99) ||
+        a.boardLabel.localeCompare(b.boardLabel),
     );
     for (const qualification of family.qualifications) {
       qualification.levels.sort((a, b) => levelRank(a.level) - levelRank(b.level));
