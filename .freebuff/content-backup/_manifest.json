@@ -1,5 +1,5 @@
 {
- "dumped_at": "2026-11-17T08:38:23.352Z",
+ "dumped_at": "2026-11-17T13:49:25.696Z",
  "project_ref": "zzliiazovezhxbmfeqco",
  "tables": [
   "subjects",
@@ -33,7 +33,7 @@
   "announcements": 1,
   "content_revisions": 2189,
   "content_file_versions": 0,
-  "syllabus_statements": 1468,
+  "syllabus_statements": 1928,
   "learning_objectives": 160,
   "plans": 4
  }
