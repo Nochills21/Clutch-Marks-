@@ -42,6 +42,7 @@ dist-ssr
 .freebuff/*
 !.freebuff/*.sql
 !.freebuff/content-*.cjs
+!.freebuff/edexcel-igcse-spec.cjs
 !.freebuff/seed-*.cjs
 !.freebuff/notes-*.cjs
 !.freebuff/mark-schemes-*.cjs

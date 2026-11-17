@@ -308,9 +308,13 @@
      `focus-visible:outline-none` plus a ring, and a utility class outranks this
      element selector, so those are untouched — this is the safety net for the
      plain links, nav rows, cards and summary elements that had no visible focus
-     at all, which made the keyboard path unusable. */
+     at all, which made the keyboard path unusable.
+
+     Use foreground, not the brand `--ring`: classic-light gold is only 2.80:1
+     against paper, below the 3:1 non-text threshold. Foreground is theme-aware,
+     matches the component rings, and measures 17.91:1 on classic light. */
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid hsl(var(--foreground));
     outline-offset: 2px;
   }
 
