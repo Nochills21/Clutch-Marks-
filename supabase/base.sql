@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-17T05:03:00.992Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-18T09:21:32.201Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -5466,7 +5466,7 @@ create policy "xp read own" on public."xp_events" for select using (((user_id = 
 -- ============ views ============
 create or replace view public."leaderboard_public" as
 SELECT p.user_id,
-    COALESCE(p.full_name, split_part(p.email, '@'::text, 1)) AS display_name,
+    COALESCE(NULLIF(btrim(p.full_name), ''::text), NULLIF(btrim(p.username), ''::text), 'Student'::text) AS display_name,
     COALESCE(sum(e.points), 0::bigint)::integer AS xp_all_time,
     COALESCE(sum(
         CASE
@@ -5475,8 +5475,10 @@ SELECT p.user_id,
         END), 0::bigint)::integer AS xp_30d
    FROM profiles p
      JOIN user_roles r ON r.user_id = p.user_id AND (r.role = ANY (ARRAY['student'::app_role, 'parent'::app_role])) AND r.is_approved
+     LEFT JOIN student_prefs sp ON sp.user_id = p.user_id
      LEFT JOIN xp_events e ON e.user_id = p.user_id
-  GROUP BY p.user_id, (COALESCE(p.full_name, split_part(p.email, '@'::text, 1)))
+  WHERE COALESCE(sp.leaderboard_visible, true) AND (p.email IS NULL OR p.email !~~* '%@igcse-platform.local'::text AND p.email !~~* '%@clutchmarks.test'::text)
+  GROUP BY p.user_id, (COALESCE(NULLIF(btrim(p.full_name), ''::text), NULLIF(btrim(p.username), ''::text), 'Student'::text))
  HAVING COALESCE(sum(e.points), 0::bigint) > 0;
 
 -- ============ grants ============
