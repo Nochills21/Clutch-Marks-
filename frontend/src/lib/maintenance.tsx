@@ -1,4 +1,5 @@
-// Maintenance mode switch — the release build is UP.
+// Maintenance mode switch — the Cloudflare Pages cutover (2026-11-18) is done,
+// so the app is back up; the switch stays for the next planned outage.
 //
 // While MAINTENANCE_MODE is true, App renders ONLY the maintenance page: the
 // router tree, AuthProvider (session restore), and every Supabase query are

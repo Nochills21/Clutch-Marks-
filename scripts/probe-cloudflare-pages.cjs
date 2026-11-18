@@ -248,7 +248,11 @@ async function main() {
     for (const [name, expected] of [
       ["x-content-type-options", "nosniff"],
       ["referrer-policy", "strict-origin-when-cross-origin"],
-      ["x-frame-options", "SAMEORIGIN"],
+      // DENY, not SAMEORIGIN: vercel.json and cloudflare/_worker.js both ship
+      // DENY (with CSP frame-ancestors 'none'), and the parity check keeps them
+      // equal. The old expectation here said SAMEORIGIN and failed against a
+      // worker that was correctly stricter.
+      ["x-frame-options", "DENY"],
       ["strict-transport-security", "max-age=31536000; includeSubDomains"],
       ["cross-origin-opener-policy", "same-origin-allow-popups"],
       ["access-control-allow-origin", "https://clutchmarks.study"],

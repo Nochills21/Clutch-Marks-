@@ -57,6 +57,20 @@ describe("cloudflare pages worker", () => {
     expect(redirectFor("/homework/extra")).toBeNull();
   });
 
+  it("sends www to the apex with the path and query preserved", async () => {
+    const { apexRedirectFor } = await worker();
+    expect(apexRedirectFor("www.clutchmarks.study", "/study/mathematics/ol", "")).toBe(
+      "https://clutchmarks.study/study/mathematics/ol",
+    );
+    expect(apexRedirectFor("WWW.ClutchMarks.Study", "/", "?tab=mastery")).toBe(
+      "https://clutchmarks.study/?tab=mastery",
+    );
+    // The apex and the pages.dev host must not redirect to themselves.
+    expect(apexRedirectFor("clutchmarks.study", "/", "")).toBeNull();
+    expect(apexRedirectFor("clutchmarks.pages.dev", "/", "")).toBeNull();
+    expect(apexRedirectFor("www.", "/", "")).toBeNull();
+  });
+
   it("matches only the declared file-less route shapes", async () => {
     const { isFallbackPath } = await worker();
     expect(isFallbackPath("/admin/accounts")).toBe(true);

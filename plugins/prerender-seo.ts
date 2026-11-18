@@ -287,6 +287,9 @@ export function prerenderSeo(): Plugin {
       // about the same) and there is no CSS request to block on. Every page
       // written below inherits it from this shell, so the change is one place.
       // Dev is untouched: this plugin runs on `build` only.
+      // Keep the pristine shell: it still links the app stylesheet instead of
+      // carrying a copy of it (see `shellFor` below).
+      const linkedShell = shell;
       const cssLink = shell.match(/<link\s+rel="stylesheet"[^>]*href="(\/[^"]+\.css)"[^>]*>/);
       if (cssLink) {
         const cssPath = resolve(outDir, cssLink[1].replace(/^\//, ""));
@@ -313,6 +316,18 @@ export function prerenderSeo(): Plugin {
       // Same list the runtime routes live in, minus the parameterised ones:
       // those are written below, one real file per topic instead of one
       // placeholder (a colon path is not a directory name on Windows either).
+      // Deployment size: the inlined stylesheet is ~200 KiB of *every*
+      // document, so the ~2,900 prerendered pages made one build 588 MB of HTML
+      // (measured 2026-11-18). Vercel's Hobby plan includes 10 GB of retained
+      // deployment storage, about seventeen deploys of that size, and it blocks
+      // new deploys once the limit is reached. So only an indexable page — one a
+      // signed-out visitor can actually land on — keeps the inlined copy. The
+      // study, topic, paper and quiz pages are noindex and behind the sign-in
+      // wall (2026-11-16), and they link the same immutable /assets/index-*.css
+      // the rest of the app uses, which the browser has cached by the time a
+      // student reaches a deep link.
+      const shellFor = (meta: RouteMeta) => (meta.noindex ? linkedShell : shell);
+
       let prerendered = 0;
       for (const meta of ROUTE_META) {
         if (meta.path.includes(":")) continue;
@@ -322,7 +337,7 @@ export function prerenderSeo(): Plugin {
             : resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`);
         writeRoute(
           target,
-          shell,
+          shellFor(meta),
           meta,
           meta.path === "/subjects" ? subjectHubIndexHtml() : staticBodyHtml(meta.path),
           meta.path === "/downloads",
@@ -353,7 +368,7 @@ export function prerenderSeo(): Plugin {
         const meta = levelHead(level);
         writeRoute(
           resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`),
-          shell,
+          shellFor(meta),
           meta,
           levelBodyHtml(level),
         );
@@ -364,7 +379,7 @@ export function prerenderSeo(): Plugin {
           const meta = topicHead(topic, kind);
           writeRoute(
             resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`),
-            shell,
+            shellFor(meta),
             meta,
             topicBodyHtml(topic, kind, topic),
           );
@@ -386,7 +401,7 @@ export function prerenderSeo(): Plugin {
         ).slice(0, 8);
         writeRoute(
           resolve(outDir, `${meta.path.replace(/^\//, "")}/index.html`),
-          shell,
+          shellFor(meta),
           meta,
           paperBodyHtml(paper, related),
         );
