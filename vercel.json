@@ -14,6 +14,7 @@
     { "source": "/lessons/:lessonId/notes", "destination": "/spa-fallback.html" },
     { "source": "/study/:slug/:level/:topic/notes", "destination": "/spa-fallback.html" },
     { "source": "/study/:slug/:level/:topic/papers", "destination": "/spa-fallback.html" },
+    { "source": "/study/:slug/:level/paper/:paper", "destination": "/spa-fallback.html" },
     { "source": "/study/:slug/:level/:topic/quiz", "destination": "/spa-fallback.html" },
     { "source": "/study/:slug/:level", "destination": "/spa-fallback.html" }
   ],

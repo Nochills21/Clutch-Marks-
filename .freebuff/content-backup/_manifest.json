@@ -1,5 +1,5 @@
 {
- "dumped_at": "2026-11-21T08:38:19.502Z",
+ "dumped_at": "2026-11-21T09:38:37.857Z",
  "project_ref": "zzliiazovezhxbmfeqco",
  "tables": [
   "subjects",
@@ -26,12 +26,12 @@
   "lessons": 356,
   "questions": 7133,
   "quizzes": 497,
-  "study_materials": 904,
+  "study_materials": 916,
   "past_papers": 2003,
   "flashcard_sets": 388,
   "flashcards": 7863,
   "announcements": 1,
-  "content_revisions": 2189,
+  "content_revisions": 2198,
   "content_file_versions": 0,
   "syllabus_statements": 2086,
   "learning_objectives": 160,

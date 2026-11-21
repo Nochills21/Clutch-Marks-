@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-20T14:52:59.430Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-21T08:45:43.305Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -622,7 +622,7 @@ create table if not exists public."spec_papers" (
   "duration_minutes" integer,
   "marks" integer,
   "weight_percent" numeric(5,2),
-  "spec_url" text not null,
+  "spec_url" text,
   "syllabus_years" text,
   "sort_order" integer default 0 not null,
   "created_at" timestamp with time zone default now() not null,
@@ -1985,9 +1985,11 @@ AS $function$
     JOIN public.quizzes z ON z.topic_id = sc.topic_id AND z.is_published
     LEFT JOIN public.questions q ON q.quiz_id = z.id
   ),
-  -- "Notes" counts the same two types the /notes library lists. It used to
-  -- count material_type = 'notes' only, so the tile read "0/30" while the page
-  -- it links to said "0 of 60" (the library deliberately includes summaries).
+  -- "Notes" counts the same rows the /notes library lists: the two types it
+  -- shows, and topic notes only. A paper note belongs to its paper's page, not
+  -- to the shelf this tile links to. It used to count material_type = 'notes'
+  -- only, so the tile read "0/30" while the page it links to said "0 of 60"
+  -- (the library deliberately includes summaries).
   mt AS (
     SELECT COUNT(*) FILTER (WHERE m.material_type IN ('notes', 'summary'))::int AS notes,
            COUNT(*)::int AS materials,
@@ -1995,6 +1997,7 @@ AS $function$
     FROM scope sc
     JOIN public.study_materials m ON m.topic_id = sc.topic_id
     LEFT JOIN public.material_progress mp ON mp.material_id = m.id AND mp.user_id = auth.uid()
+    WHERE (m.paper_id IS NULL OR public.is_admin(auth.uid()))
   )
   SELECT (SELECT COUNT(*)::int FROM scope),
          les.total, les.done,
@@ -2191,12 +2194,17 @@ AS $function$
     LEFT JOIN public.lesson_progress lp ON lp.lesson_id = l.id AND lp.user_id = auth.uid()
     GROUP BY 1
   ),
+  -- Topic notes and summaries only, the same shelf the subject hub lists: a
+  -- paper note is reachable from its paper's page, not from the hub, so counting
+  -- it here promised material the hub does not contain. A bookmark on one is
+  -- likewise not a bookmark of a hub material.
   mat AS (
     SELECT tp.subject_level_id,
            COUNT(m.id) AS total,
            COUNT(b.id) AS saved
     FROM tp JOIN public.study_materials m ON m.topic_id = tp.topic_id
     LEFT JOIN public.bookmarks b ON b.material_id = m.id AND b.user_id = auth.uid()
+    WHERE (m.paper_id IS NULL OR public.is_admin(auth.uid()))
     GROUP BY 1
   ),
   qz AS (
