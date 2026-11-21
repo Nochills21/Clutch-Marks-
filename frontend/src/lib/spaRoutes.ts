@@ -57,6 +57,11 @@ export const SPA_ONLY_ROUTES: SpaOnlyRoute[] = [
       "the admin console — one screen per segment, none of them a page for a crawler; public/robots.txt Disallows /admin as well, so the fallback is a second line of defence rather than the only one",
   },
   {
+    pattern: "/study/:slug/:level/paper/:paper",
+    reason:
+      "one URL per spec_papers row: the rows are database content, not a build manifest, so the prerenderer cannot enumerate them; the page sits behind the sign-in wall and gets the noindex fallback",
+  },
+  {
     pattern: "/lessons/:lessonId/notes",
     reason:
       "one URL per lesson row, so there is no list to enumerate; the page sits behind the approval gate and a crawler only ever reaches the sign-in redirect",

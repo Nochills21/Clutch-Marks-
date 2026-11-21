@@ -56,6 +56,9 @@ const Notes = lazy(() => import("./pages/Notes"));
 // A note opened as its own page, so the HTML renders with the manuscript design
 // instead of inside the library's generic dialog.
 const NoteView = lazy(() => import("./pages/NoteView"));
+// One page per specification paper: paper notes carry `paper_id` and a null
+// `topic_id`, so no topic surface lists them (see frontend/src/lib/specPaperUrls.ts).
+const SpecPaper = lazy(() => import("./pages/SpecPaper"));
 const LessonNotes = lazy(() => import("./pages/LessonNotes"));
 const Quizzes = lazy(() => import("./pages/Quizzes"));
 const Practice = lazy(() => import("./pages/Practice"));
@@ -313,6 +316,7 @@ const App = () => (
                     <Route path="/study/:slug/:level/:topic/notes" element={<TopicNotes />} />
                     <Route path="/study/:slug/:level/:topic/quiz" element={<TopicQuiz />} />
                     <Route path="/study/:slug/:level/:topic/papers" element={<TopicPapers />} />
+                    <Route path="/study/:slug/:level/paper/:paper" element={<SpecPaper />} />
                     <Route path="/lessons" element={<Lessons />} />
                     <Route path="/notes" element={<Notes />} />
                     <Route path="/notes/:materialId" element={<NoteView />} />

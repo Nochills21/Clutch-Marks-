@@ -17,6 +17,7 @@ import { subjectIcon, subjectAccent, LEVEL_LABELS, type SubjectLevelCode } from 
 import { levelHead } from "@/lib/levelSeo";
 import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
 import { topicNotesPath, topicQuizPath, topicSlugOf } from "@/lib/topicUrls";
+import { specPaperPath } from "@/lib/specPaperUrls";
 import { usePreviewSlice, PreviewLimit, usePlanAccess } from "@/components/PreviewLimit";
 import { openableNoteIds, isLockedNote } from "@/lib/noteAccess";
 import { openableLessonIds, isLockedLesson, courseOrder, rankTopics } from "@/lib/lessonAccess";
@@ -73,6 +74,11 @@ export default function Subject() {
   const [materials, setMaterials] = useState<Pick<Tables<"study_materials">, "id" | "title" | "topic_id" | "material_type" | "file_url" | "created_at">[]>([]);
   const [quizzes, setQuizzes] = useState<Pick<Tables<"quizzes">, "id" | "title" | "topic_id" | "description" | "is_published" | "exam_type" | "is_ai_generated">[]>([]);
   const [questions, setQuestions] = useState<BankQuestion[]>([]);
+  // Specification papers (one page each) and how many notes each owns. Paper
+  // notes are filtered out of the material list above, so without this card a
+  // level whose notes were written per paper shows no way to reach them.
+  const [papers, setPapers] = useState<Pick<Tables<"spec_papers">, "id" | "code" | "name" | "scope">[]>([]);
+  const [paperNoteCounts, setPaperNoteCounts] = useState<Map<string, number>>(new Map());
   // AI-bank questions get their own query: browse_questions caps pages at 200
   // rows ordered by quiz title, so a client-side filter on the first page can
   // never reach the AI rows on large subjects. _ai_only filters server-side.
@@ -145,6 +151,28 @@ export default function Subject() {
       } else {
         setLessons([]); setMaterials([]); setQuizzes([]);
       }
+
+      // A failure here must not take the hub down: the papers card is an extra
+      // route into the same content, not the page's reason to exist.
+      const { data: paperRows } = await supabase
+        .from("spec_papers")
+        .select("id, code, name, scope")
+        .eq("subject_level_id", levelRow.id)
+        .order("sort_order");
+      const paperIds = (paperRows ?? []).map((p) => p.id);
+      const counts = new Map<string, number>();
+      if (paperIds.length) {
+        const { data: paperNoteRows } = await supabase
+          .from("study_materials")
+          .select("paper_id")
+          .in("paper_id", paperIds);
+        for (const row of paperNoteRows ?? []) {
+          if (row.paper_id) counts.set(row.paper_id, (counts.get(row.paper_id) ?? 0) + 1);
+        }
+      }
+      if (!active) return;
+      setPapers(paperRows ?? []);
+      setPaperNoteCounts(counts);
       setLoading(false);
     })();
     return () => { active = false; };
@@ -392,6 +420,39 @@ export default function Subject() {
           </Card>
         ))}
       </div>
+
+      {papers.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <FileText className="h-5 w-5 text-primary" /> Specification papers
+            </CardTitle>
+            <CardDescription>
+              One page per paper, listing the notes written for that paper alone.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {papers.map((paper) => {
+              const count = paperNoteCounts.get(paper.id) ?? 0;
+              return (
+                <Link
+                  key={paper.id}
+                  to={specPaperPath(slug, subjectLevel.level, paper.code)}
+                  className="flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors hover:border-primary/40"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium truncate">{paper.code}</p>
+                    <p className="text-xs text-muted-foreground truncate">{paper.name}</p>
+                  </div>
+                  <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
+                    {count} note{count === 1 ? "" : "s"} <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardContent className="flex flex-wrap items-center gap-3 p-4">

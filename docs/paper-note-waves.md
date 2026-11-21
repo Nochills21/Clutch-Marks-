@@ -12,14 +12,14 @@ A blocked cell's unit count is provisional: duplicate paper links inflate it, an
 number will fall once the map is repaired. It is shown rather than hidden so the shape of
 the work is visible, not so it can be added to a total and called progress.
 
-**330 units across 48 cells: 11 done, 319 remaining. Of the remainder, 300 can start from an existing topic note, 7 need authoring fresh, and 12 are practical papers. 17 cells are blocked.**
+**330 units across 48 cells: 18 done, 312 remaining. Of the remainder, 296 can start from an existing topic note, 7 need authoring fresh, and 9 are practical papers. 17 cells are blocked.**
 
 ## Waves
 
 | Wave | Batch | Cells | Units | Done | Remaining | From a topic note | Fresh | Practical |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Finish the exemplar cell | 1 | 11 | 11 | 0 | 0 | 0 | 0 |
-| 2 | Edexcel International A Level sciences with an exact unit map | 3 | 21 | 0 | 21 | 18 | 0 | 3 |
+| 2 | Edexcel International A Level sciences with an exact unit map | 3 | 21 | 7 | 14 | 14 | 0 | 0 |
 | 3 | OxfordAQA International A Level with an exact unit map | 6 | 92 | 0 | 92 | 92 | 0 | 0 |
 | 4 | Edexcel IAL Mathematics modules | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 5 | Cambridge IGCSE: whole specification on every paper | 5 | 80 | 0 | 80 | 74 | 0 | 6 |
@@ -42,9 +42,9 @@ paper-units.cjs maps every topic to its unit, so the paper boundary is already d
 
 | Cell | Board | Level | Papers | Topics | Statements | Units | Done | From a topic note | Fresh | Practical | Remaining | Blocked by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| biology | edexcel | A2 | 3 | 4 | 90 | 5 | 0 | 4 | 0 | 1 | 5 |  |
-| biology | edexcel | AS | 3 | 4 | 80 | 5 | 0 | 4 | 0 | 1 | 5 |  |
-| chemistry | edexcel | A2 | 3 | 10 | 162 | 11 | 0 | 10 | 0 | 1 | 11 |  |
+| biology | edexcel | A2 | 3 | 4 | 90 | 5 | 5 | 0 | 0 | 0 | 0 |  |
+| biology | edexcel | AS | 3 | 4 | 80 | 5 | 1 | 4 | 0 | 0 | 4 |  |
+| chemistry | edexcel | A2 | 3 | 10 | 162 | 11 | 1 | 10 | 0 | 0 | 10 |  |
 
 ## Wave 3: OxfordAQA International A Level with an exact unit map
 
