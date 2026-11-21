@@ -203,6 +203,11 @@ export default function TopicNotes() {
             .from("study_materials")
             .select("id, title, material_type, file_url, preview_url, page_count, source_range, topic_id, created_at, topics(name)")
             .eq("topic_id", topicId)
+            // A paper note is filed against a topic only so the paper map can
+            // reach it (`study_materials.paper_id`, `20261120120000`). Listing it
+            // beside the topic's own note showed the same topic to the student
+            // twice, so every topic surface asks for `paper_id is null`.
+            .is("paper_id", null)
             .order("created_at", { ascending: false }),
           supabase
             .from("quizzes")

@@ -61,7 +61,7 @@ export default function AdminMaterials() {
     const [materialsRes, topicsRes] = await Promise.all([
       supabase
         .from("study_materials")
-        .select("id, title, material_type, topic_id, file_url, preview_url, page_count, source_range, created_at, updated_at, topics(name)")
+        .select("id, title, material_type, topic_id, paper_id, file_url, preview_url, page_count, source_range, created_at, updated_at, topics(name)")
         .order("created_at", { ascending: false }),
       supabase.from("topics").select("id, name, subject_level_id").order("name"),
     ]);

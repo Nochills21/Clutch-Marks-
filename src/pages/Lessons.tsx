@@ -107,7 +107,9 @@ export default function Lessons() {
       let notesQuery = supabase
         .from("study_materials")
         .select("id, title, file_url, topic_id")
-        .eq("material_type", "notes");
+        .eq("material_type", "notes")
+        // The lessons index counts topic notes; a paper note would inflate it.
+        .is("paper_id", null);
       if (scopeToPicks) {
         lessonQuery = lessonQuery.in("topic_id", topicIds);
         notesQuery = notesQuery.in("topic_id", topicIds);

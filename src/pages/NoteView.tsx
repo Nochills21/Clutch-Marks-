@@ -328,6 +328,9 @@ export default function NoteView() {
       .from("study_materials")
       .select("id, title, topic_id, topics!inner(subject_level_id, sort_order)")
       .eq("topics.subject_level_id", levelId)
+      // Next/previous walks the topic notes a student can reach from the library;
+      // a paper note would be a stop the library never offers.
+      .is("paper_id", null)
       .order("created_at", { ascending: false })
       // Notes seeded in one statement share a timestamp; the id tie-break is
       // what makes "next" stable (and it is the same tie-break noteAccess uses).

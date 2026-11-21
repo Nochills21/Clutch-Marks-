@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-18T09:21:32.201Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-20T14:52:59.430Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -612,6 +612,30 @@ create table if not exists public."quizzes" (
   constraint "quizzes_no_replacement_character" CHECK (POSITION((chr(65533)) IN (title)) = 0 AND POSITION((chr(65533)) IN (COALESCE(description, ''::text))) = 0),
   constraint "quizzes_pkey" PRIMARY KEY (id)
 );
+create table if not exists public."spec_papers" (
+  "id" uuid default gen_random_uuid() not null,
+  "subject_level_id" uuid not null,
+  "code" text not null,
+  "name" text not null,
+  "scope" text not null,
+  "tier" text,
+  "duration_minutes" integer,
+  "marks" integer,
+  "weight_percent" numeric(5,2),
+  "spec_url" text not null,
+  "syllabus_years" text,
+  "sort_order" integer default 0 not null,
+  "created_at" timestamp with time zone default now() not null,
+  "updated_at" timestamp with time zone default now() not null,
+  constraint "spec_papers_code_not_blank" CHECK (length(btrim(code)) > 0),
+  constraint "spec_papers_duration_positive" CHECK (duration_minutes IS NULL OR duration_minutes > 0),
+  constraint "spec_papers_marks_positive" CHECK (marks IS NULL OR marks > 0),
+  constraint "spec_papers_name_not_blank" CHECK (length(btrim(name)) > 0),
+  constraint "spec_papers_pkey" PRIMARY KEY (id),
+  constraint "spec_papers_scope_check" CHECK (scope = ANY (ARRAY['partition'::text, 'whole-spec'::text, 'practical'::text])),
+  constraint "spec_papers_subject_level_id_code_key" UNIQUE (subject_level_id, code),
+  constraint "spec_papers_weight_range" CHECK (weight_percent IS NULL OR weight_percent > 0::numeric AND weight_percent <= 100::numeric)
+);
 create table if not exists public."student_subject_prefs" (
   "user_id" uuid not null,
   "subject_level_id" uuid not null,
@@ -630,6 +654,7 @@ create table if not exists public."study_materials" (
   "preview_url" text,
   "page_count" integer,
   "source_range" text,
+  "paper_id" uuid,
   constraint "study_materials_material_type_check" CHECK (material_type = ANY (ARRAY['notes'::text, 'summary'::text, 'flashcard'::text, 'note'::text, 'exam-technique'::text, 'exam_technique'::text])),
   constraint "study_materials_no_replacement_character" CHECK (POSITION((chr(65533)) IN (title)) = 0 AND POSITION((chr(65533)) IN (COALESCE(content, ''::text))) = 0),
   constraint "study_materials_pkey" PRIMARY KEY (id)
@@ -694,6 +719,14 @@ create table if not exists public."material_progress" (
   "review_later" boolean default false not null,
   constraint "material_progress_pkey" PRIMARY KEY (id),
   constraint "material_progress_user_id_material_id_key" UNIQUE (user_id, material_id)
+);
+create table if not exists public."paper_statements" (
+  "paper_id" uuid not null,
+  "statement_id" uuid not null,
+  "role" text not null,
+  "created_at" timestamp with time zone default now() not null,
+  constraint "paper_statements_pkey" PRIMARY KEY (paper_id, statement_id),
+  constraint "paper_statements_role_check" CHECK (role = ANY (ARRAY['owns'::text, 'whole-spec'::text]))
 );
 create table if not exists public."past_paper_attempts" (
   "id" uuid default gen_random_uuid() not null,
@@ -845,6 +878,7 @@ create index if not exists idx_objective_evidence_user_question_time ON public.o
 create index if not exists idx_objective_evidence_user_time ON public.objective_evidence USING btree (user_id, occurred_at DESC);
 create UNIQUE index if not exists objective_evidence_quiz_question_key ON public.objective_evidence USING btree (quiz_attempt_id, question_id) WHERE (quiz_attempt_id IS NOT NULL);
 create index if not exists idx_objective_reviews_due ON public.objective_reviews USING btree (user_id, due_at);
+create index if not exists paper_statements_statement_idx ON public.paper_statements USING btree (statement_id);
 create index if not exists past_paper_attempts_paper_idx ON public.past_paper_attempts USING btree (paper_id, created_at DESC);
 create index if not exists past_paper_attempts_user_idx ON public.past_paper_attempts USING btree (user_id, created_at DESC);
 create index if not exists past_paper_link_checks_ok_idx ON public.past_paper_link_checks USING btree (ok);
@@ -862,8 +896,10 @@ create index if not exists question_timings_user_quiz_idx ON public.question_tim
 create index if not exists idx_questions_objective ON public.questions USING btree (objective_id);
 create index if not exists idx_questions_statement ON public.questions USING btree (statement_id);
 create index if not exists rate_limit_events_lookup_idx ON public.rate_limit_events USING btree (bucket, subject, created_at DESC);
+create index if not exists spec_papers_subject_level_idx ON public.spec_papers USING btree (subject_level_id, sort_order);
 create index if not exists stripe_events_received_idx ON public.stripe_events USING btree (received_at DESC);
 create index if not exists idx_student_subject_prefs_user ON public.student_subject_prefs USING btree (user_id);
+create index if not exists study_materials_paper_idx ON public.study_materials USING btree (paper_id) WHERE (paper_id IS NOT NULL);
 create UNIQUE index if not exists study_sessions_one_active ON public.study_sessions USING btree (user_id) WHERE (status = 'active'::text);
 create index if not exists study_sessions_user_time ON public.study_sessions USING btree (user_id, started_at DESC);
 create index if not exists idx_subscriptions_status ON public.subscriptions USING btree (status);
@@ -951,6 +987,10 @@ alter table public."objective_reviews" drop constraint if exists "objective_revi
 alter table public."objective_reviews" add constraint "objective_reviews_objective_id_fkey" FOREIGN KEY (objective_id) REFERENCES learning_objectives(id) ON DELETE CASCADE;
 alter table public."objective_reviews" drop constraint if exists "objective_reviews_user_id_fkey";
 alter table public."objective_reviews" add constraint "objective_reviews_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+alter table public."paper_statements" drop constraint if exists "paper_statements_paper_id_fkey";
+alter table public."paper_statements" add constraint "paper_statements_paper_id_fkey" FOREIGN KEY (paper_id) REFERENCES spec_papers(id) ON DELETE CASCADE;
+alter table public."paper_statements" drop constraint if exists "paper_statements_statement_id_fkey";
+alter table public."paper_statements" add constraint "paper_statements_statement_id_fkey" FOREIGN KEY (statement_id) REFERENCES syllabus_statements(id) ON DELETE CASCADE;
 alter table public."parent_link_invites" drop constraint if exists "parent_link_invites_student_user_id_fkey";
 alter table public."parent_link_invites" add constraint "parent_link_invites_student_user_id_fkey" FOREIGN KEY (student_user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."parent_student_links" drop constraint if exists "parent_student_links_parent_fk";
@@ -993,6 +1033,8 @@ alter table public."quiz_attempts" drop constraint if exists "quiz_attempts_user
 alter table public."quiz_attempts" add constraint "quiz_attempts_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."quizzes" drop constraint if exists "quizzes_topic_id_fkey";
 alter table public."quizzes" add constraint "quizzes_topic_id_fkey" FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE;
+alter table public."spec_papers" drop constraint if exists "spec_papers_subject_level_id_fkey";
+alter table public."spec_papers" add constraint "spec_papers_subject_level_id_fkey" FOREIGN KEY (subject_level_id) REFERENCES subject_levels(id) ON DELETE CASCADE;
 alter table public."streaks" drop constraint if exists "streaks_user_id_fkey";
 alter table public."streaks" add constraint "streaks_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."student_prefs" drop constraint if exists "student_prefs_user_id_fkey";
@@ -1001,6 +1043,8 @@ alter table public."student_subject_prefs" drop constraint if exists "student_su
 alter table public."student_subject_prefs" add constraint "student_subject_prefs_subject_level_id_fkey" FOREIGN KEY (subject_level_id) REFERENCES subject_levels(id) ON DELETE CASCADE;
 alter table public."student_subject_prefs" drop constraint if exists "student_subject_prefs_user_id_fkey";
 alter table public."student_subject_prefs" add constraint "student_subject_prefs_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+alter table public."study_materials" drop constraint if exists "study_materials_paper_id_fkey";
+alter table public."study_materials" add constraint "study_materials_paper_id_fkey" FOREIGN KEY (paper_id) REFERENCES spec_papers(id) ON DELETE SET NULL;
 alter table public."study_materials" drop constraint if exists "study_materials_topic_id_fkey";
 alter table public."study_materials" add constraint "study_materials_topic_id_fkey" FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE;
 alter table public."study_sessions" drop constraint if exists "study_sessions_user_id_fkey";
@@ -5038,6 +5082,8 @@ drop trigger if exists "audit_quizzes_changes" on public."quizzes";
 CREATE TRIGGER audit_quizzes_changes AFTER INSERT OR DELETE OR UPDATE ON quizzes FOR EACH ROW EXECUTE FUNCTION write_admin_audit_log();
 drop trigger if exists "update_quizzes_updated_at" on public."quizzes";
 CREATE TRIGGER update_quizzes_updated_at BEFORE UPDATE ON quizzes FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+drop trigger if exists "update_spec_papers_updated_at" on public."spec_papers";
+CREATE TRIGGER update_spec_papers_updated_at BEFORE UPDATE ON spec_papers FOR EACH ROW EXECUTE FUNCTION update_updated_at();
 drop trigger if exists "audit_study_materials_changes" on public."study_materials";
 CREATE TRIGGER audit_study_materials_changes AFTER INSERT OR DELETE OR UPDATE ON study_materials FOR EACH ROW EXECUTE FUNCTION write_admin_audit_log();
 drop trigger if exists "trg_materials_revision" on public."study_materials";
@@ -5071,7 +5117,6 @@ alter table public."exam_dates" enable row level security;
 alter table public."xp_events" enable row level security;
 alter table public."email_suppressions" enable row level security;
 alter table public."admin_audit_log_archive" enable row level security;
-alter table public."study_materials" enable row level security;
 alter table public."admin_audit_log" enable row level security;
 alter table public."syllabus_statements" enable row level security;
 alter table public."question_timings" enable row level security;
@@ -5079,6 +5124,7 @@ alter table public."notifications" enable row level security;
 alter table public."bookmarks" enable row level security;
 alter table public."announcements" enable row level security;
 alter table public."user_roles" enable row level security;
+alter table public."study_materials" enable row level security;
 alter table public."ai_audit_log" enable row level security;
 alter table public."homework_submissions" enable row level security;
 alter table public."questions" enable row level security;
@@ -5129,6 +5175,10 @@ alter table public."learning_objectives" enable row level security;
 alter table public."stripe_events" enable row level security;
 alter table public."rate_limit_events" enable row level security;
 alter table public."objective_evidence" enable row level security;
+alter table public."paper_statements" enable row level security;
+alter table public."paper_statements" force row level security;
+alter table public."spec_papers" enable row level security;
+alter table public."spec_papers" force row level security;
 
 drop policy if exists "Admin audit log read - approved admins only" on public."admin_audit_log";
 create policy "Admin audit log read - approved admins only" on public."admin_audit_log" for select using ((EXISTS ( SELECT 1
@@ -5296,6 +5346,10 @@ drop policy if exists "Admins can manage review schedules" on public."objective_
 create policy "Admins can manage review schedules" on public."objective_reviews" for all to "authenticated" using (is_admin(auth.uid())) with check (is_admin(auth.uid()));
 drop policy if exists "Students can view their own review schedule" on public."objective_reviews";
 create policy "Students can view their own review schedule" on public."objective_reviews" for select to "authenticated" using ((auth.uid() = user_id));
+drop policy if exists "Admins manage paper statements" on public."paper_statements";
+create policy "Admins manage paper statements" on public."paper_statements" for all to "authenticated" using (is_admin(auth.uid())) with check (is_admin(auth.uid()));
+drop policy if exists "Anyone can view paper statements" on public."paper_statements";
+create policy "Anyone can view paper statements" on public."paper_statements" for select using (true);
 drop policy if exists "Service role only" on public."parent_link_invites";
 create policy "Service role only" on public."parent_link_invites" for all to "anon", "authenticated" using (false) with check (false);
 drop policy if exists "Admins can manage all links" on public."parent_student_links";
@@ -5366,6 +5420,10 @@ drop policy if exists "Anyone authenticated can view published quizzes" on publi
 create policy "Anyone authenticated can view published quizzes" on public."quizzes" for select to "authenticated" using (((is_published = true) OR is_admin(auth.uid())));
 drop policy if exists "Anyone can view published quizzes" on public."quizzes";
 create policy "Anyone can view published quizzes" on public."quizzes" for select to "anon" using (((is_published = true) OR is_admin(auth.uid())));
+drop policy if exists "Admins manage spec papers" on public."spec_papers";
+create policy "Admins manage spec papers" on public."spec_papers" for all to "authenticated" using (is_admin(auth.uid())) with check (is_admin(auth.uid()));
+drop policy if exists "Anyone can view spec papers" on public."spec_papers";
+create policy "Anyone can view spec papers" on public."spec_papers" for select using (true);
 drop policy if exists "streaks read own" on public."streaks";
 create policy "streaks read own" on public."streaks" for select using (((user_id = auth.uid()) OR is_admin(auth.uid())));
 drop policy if exists "prefs read own" on public."student_prefs";
@@ -5567,6 +5625,9 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."o
 grant SELECT on public."objective_reviews" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."objective_reviews" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."objective_reviews" to service_role;
+grant SELECT on public."paper_statements" to anon;
+grant DELETE, INSERT, SELECT, UPDATE on public."paper_statements" to authenticated;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."paper_statements" to service_role;
 grant SELECT on public."parent_link_invites" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."parent_link_invites" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."parent_link_invites" to service_role;
@@ -5602,6 +5663,9 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."q
 grant DELETE, INSERT, SELECT, UPDATE on public."quizzes" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."quizzes" to service_role;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."rate_limit_events" to service_role;
+grant SELECT on public."spec_papers" to anon;
+grant DELETE, INSERT, SELECT, UPDATE on public."spec_papers" to authenticated;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."spec_papers" to service_role;
 grant SELECT on public."streaks" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."streaks" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."streaks" to service_role;

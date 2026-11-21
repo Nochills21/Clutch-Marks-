@@ -128,12 +128,12 @@
   "area": "16",
   "tier": "both",
   "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
-  "topic_id": "f0bd23ea-3593-4a9c-a1a3-9a080043db6e",
+  "topic_id": "d9ffb2f5-ea89-4bc7-97cd-2354145da46a",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 36,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:14.661242+00"
  },
  {
   "id": "019c1e21-5c9f-4783-a1b2-b3d325a5acad",
@@ -383,12 +383,12 @@
   "area": "5",
   "tier": "both",
   "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": "51150c0c-c3dd-4edd-b870-5eba0ce9ffd0",
+  "topic_id": "25102c23-0a3f-4364-b4e2-528fc077a24c",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 29,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:20.529783+00"
  },
  {
   "id": "0337233e-edfb-41e8-b5e3-c61ce55847b0",
@@ -10617,12 +10617,12 @@
   "area": "10",
   "tier": "both",
   "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
-  "topic_id": "d731e71c-1bcb-47b4-8837-644b3fd97e29",
+  "topic_id": "372710b0-fcac-4f55-af62-67b9bec5940c",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 22,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:08.377359+00"
  },
  {
   "id": "4ada433d-357f-410b-95cc-517a1d74ea01",
@@ -10821,12 +10821,12 @@
   "area": "2",
   "tier": "both",
   "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": "7ea1e393-fa84-4b4d-8673-86465d48e9c4",
+  "topic_id": "4149e92f-7b66-43ee-af8a-cab08f65524a",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 10,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:17.48126+00"
  },
  {
   "id": "4c15ea53-5b1c-4aa9-8be7-e317fa6d52b7",
@@ -10923,12 +10923,12 @@
   "area": "6",
   "tier": "both",
   "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
-  "topic_id": "9a277064-37cf-40c5-a484-34372e2f058b",
+  "topic_id": "faad8420-1f3d-41b2-a083-711ff34883d5",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 34,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:21.593089+00"
  },
  {
   "id": "4e00136d-d4aa-4b18-b813-81f7756c80c8",
@@ -10990,13 +10990,13 @@
   "title": "PET scanning",
   "area": "24",
   "tier": "both",
-  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "topic_id": "7c02291a-b2f0-48e9-998f-24b0c2d673e2",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 72,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-21 06:54:29.097403+00"
  },
  {
   "id": "4e8b4a8c-0b47-4adb-95ec-6797cd2db3fa",
@@ -12283,12 +12283,12 @@
   "area": "18",
   "tier": "both",
   "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
-  "topic_id": "1bdc4fd6-0627-40d3-a8e4-bbe5827c51e0",
+  "topic_id": "c2c5db34-d333-4417-851e-4ef3121f0b35",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 39,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:15.695204+00"
  },
  {
   "id": "587ee818-1a32-4eba-a63f-beb029c65089",
@@ -13914,13 +13914,13 @@
   "title": "Numerical solution of equations",
   "area": "3",
   "tier": "both",
-  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": null,
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "topic_id": "d39ed54e-1d60-4f30-a7a7-2da8a04558fa",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 19,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:25.264454+00"
  },
  {
   "id": "64e60321-fa9d-4372-8621-7e98cd4d6bee",
@@ -16940,13 +16940,13 @@
   "title": "Logarithmic and exponential functions",
   "area": "3",
   "tier": "both",
-  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": null,
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "topic_id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 15,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:24.278531+00"
  },
  {
   "id": "7dfc81f0-29c8-4751-b7ac-8bd766f596a3",
@@ -17416,13 +17416,13 @@
   "title": "Production and use of X-rays",
   "area": "24",
   "tier": "both",
-  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "topic_id": "7c02291a-b2f0-48e9-998f-24b0c2d673e2",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 71,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-21 06:54:28.162256+00"
  },
  {
   "id": "81d8b36a-eadc-4b1d-ae44-87af7b82feec",
@@ -18046,12 +18046,12 @@
   "area": "2",
   "tier": "both",
   "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": "b7daf14f-974d-4ad7-a848-07dd64176630",
+  "topic_id": "cd7deaf4-1e3a-42af-9f1d-19aa44a2bb36",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 11,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:18.44566+00"
  },
  {
   "id": "85b6c011-b413-4e49-a680-a7bf2cee9b04",
@@ -18709,12 +18709,12 @@
   "area": "10",
   "tier": "both",
   "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
-  "topic_id": "ec102c32-7550-40e8-91ec-985ec72ff83c",
+  "topic_id": "372710b0-fcac-4f55-af62-67b9bec5940c",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 21,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:07.377422+00"
  },
  {
   "id": "8a589334-85b1-4c2b-8bd2-58991391e71a",
@@ -19134,12 +19134,12 @@
   "area": "11",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": "9c985dc8-bbb0-4506-9dfc-2f49b774fc24",
+  "topic_id": "e80eaaac-5cef-42b0-9957-f574944c5a62",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 30,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-21 06:54:23.327294+00"
  },
  {
   "id": "8c8a9963-a00e-4639-b9f9-0ec3c48e531f",
@@ -19168,12 +19168,12 @@
   "area": "2",
   "tier": "both",
   "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": "cd2ded77-54dc-4b5f-8f4f-a066f9b40184",
+  "topic_id": "709316d0-b389-4120-85ae-67a82d869c06",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 8,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:16.59957+00"
  },
  {
   "id": "8cb99c98-d782-450a-8e62-b2caa99e430e",
@@ -19321,12 +19321,12 @@
   "area": "8",
   "tier": "both",
   "subject_level_id": "195a9658-066d-433a-a29a-3d167cfe2b34",
-  "topic_id": "76639184-3968-4dca-92f4-c5b52f558d8e",
+  "topic_id": "f52cc259-2b6e-4aca-818b-56556bf68950",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 16,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:06.329539+00"
  },
  {
   "id": "8da06623-f034-4144-8422-65eaae048f4b",
@@ -19542,12 +19542,12 @@
   "area": "2",
   "tier": "both",
   "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": "f1b2a357-bf31-42e4-bd85-5d0dc790bb69",
+  "topic_id": "5fa07820-06cf-4f42-85a4-74f5a3da9bde",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 12,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:19.434831+00"
  },
  {
   "id": "8fc58826-7348-4ed8-80c9-76ba226d4cc2",
@@ -20034,13 +20034,13 @@
   "title": "Differential equations",
   "area": "3",
   "tier": "both",
-  "subject_level_id": "6eae9fbd-6cf1-4ecb-adaa-d3d9f1cfea5b",
-  "topic_id": null,
+  "subject_level_id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
+  "topic_id": "dee533c8-388e-453f-836c-e22b73a58bbc",
   "source_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf",
   "syllabus_years": "2026-2027",
   "sort_order": 21,
   "created_at": "2026-10-19 11:43:02.354416+00",
-  "updated_at": "2026-10-19 11:43:02.354416+00"
+  "updated_at": "2026-11-21 06:54:26.144001+00"
  },
  {
   "id": "92aba071-b1fe-4167-bb8f-b1260d805607",
@@ -25508,13 +25508,13 @@
   "title": "Production and use of ultrasound",
   "area": "24",
   "tier": "both",
-  "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "subject_level_id": "0c990ae9-64ef-45a9-8a9c-388b12af3fa8",
+  "topic_id": "7c02291a-b2f0-48e9-998f-24b0c2d673e2",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 70,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-21 06:54:27.080432+00"
  },
  {
   "id": "b9e781f3-de41-4d40-8af3-73f16a34d850",
@@ -30388,12 +30388,12 @@
   "area": "15",
   "tier": "both",
   "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
-  "topic_id": "3bad18f7-9041-4bd4-a193-e0da6c10b770",
+  "topic_id": "70ebc488-6a30-4bee-ab9d-fadc46e3c530",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 34,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:12.545163+00"
  },
  {
   "id": "dbf66c77-f100-4efd-824c-1996539b613f",
@@ -34893,12 +34893,12 @@
   "area": "15",
   "tier": "both",
   "subject_level_id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
-  "topic_id": "532f32af-de30-4ad5-a9be-33e0d552a831",
+  "topic_id": "b8632510-d900-4afc-9155-1bb8289f04c2",
   "source_url": "https://www.cambridgeinternational.org/Images/697372-2026-syllabus.pdf",
   "syllabus_years": "2026",
   "sort_order": 35,
   "created_at": "2026-10-09 16:49:54.823404+00",
-  "updated_at": "2026-10-20 04:48:13.341831+00"
+  "updated_at": "2026-11-21 06:54:13.653843+00"
  },
  {
   "id": "fb7d1c05-019d-4f28-a427-75f7e54afb77",

@@ -128,7 +128,9 @@ export default function Subject() {
       if (ids.length) {
         const [ls, ms, qz] = await Promise.all([
           supabase.from("lessons").select("id, title, topic_id, sort_order").in("topic_id", ids).order("sort_order"),
-          supabase.from("study_materials").select("id, title, topic_id, material_type, file_url, created_at").in("topic_id", ids),
+          // Topic notes only: a paper note (`paper_id` set) would show this hub a
+          // second note for a topic that already has one. See `Notes.fetchNotes`.
+          supabase.from("study_materials").select("id, title, topic_id, material_type, file_url, created_at").in("topic_id", ids).is("paper_id", null),
           supabase.from("quizzes").select("id, title, topic_id, description, is_published, exam_type, is_ai_generated").in("topic_id", ids),
         ]);
         if (!active) return;

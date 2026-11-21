@@ -1,5 +1,5 @@
 {
- "dumped_at": "2026-11-18T14:38:08.792Z",
+ "dumped_at": "2026-11-21T07:37:38.358Z",
  "project_ref": "zzliiazovezhxbmfeqco",
  "tables": [
   "subjects",
@@ -22,11 +22,11 @@
  "row_counts": {
   "subjects": 20,
   "subject_levels": 42,
-  "topics": 406,
+  "topics": 413,
   "lessons": 356,
   "questions": 7133,
   "quizzes": 497,
-  "study_materials": 877,
+  "study_materials": 897,
   "past_papers": 2003,
   "flashcard_sets": 388,
   "flashcards": 7863,

@@ -90,6 +90,8 @@ export default function LessonNotes() {
           .select("id, title, file_url, topic_id, material_type")
           .eq("material_type", "notes")
           .eq("topic_id", l.topic_id)
+          // Topic notes only — a paper note would read as a second note here too.
+          .is("paper_id", null)
           .order("title");
         if (notesError) { report(notesError); setLoading(false); return; }
         const bodies = await fetchNoteBodies((data ?? []).map((m) => m.id), cache);

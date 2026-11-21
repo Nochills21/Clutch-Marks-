@@ -1113,6 +1113,42 @@ export type Database = {
         }
         Relationships: []
       }
+      paper_statements: {
+        Row: {
+          created_at: string
+          paper_id: string
+          role: string
+          statement_id: string
+        }
+        Insert: {
+          created_at?: string
+          paper_id: string
+          role: string
+          statement_id: string
+        }
+        Update: {
+          created_at?: string
+          paper_id?: string
+          role?: string
+          statement_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paper_statements_paper_id_fkey"
+            columns: ["paper_id"]
+            isOneToOne: false
+            referencedRelation: "spec_papers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paper_statements_statement_id_fkey"
+            columns: ["statement_id"]
+            isOneToOne: false
+            referencedRelation: "syllabus_statements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       past_papers: {
         Row: {
           created_at: string
@@ -1484,6 +1520,65 @@ export type Database = {
           },
         ]
       }
+      spec_papers: {
+        Row: {
+          code: string
+          created_at: string
+          duration_minutes: number | null
+          id: string
+          marks: number | null
+          name: string
+          scope: string
+          sort_order: number
+          spec_url: string
+          subject_level_id: string
+          syllabus_years: string | null
+          tier: string | null
+          updated_at: string
+          weight_percent: number | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          marks?: number | null
+          name: string
+          scope: string
+          sort_order?: number
+          spec_url: string
+          subject_level_id: string
+          syllabus_years?: string | null
+          tier?: string | null
+          updated_at?: string
+          weight_percent?: number | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          marks?: number | null
+          name?: string
+          scope?: string
+          sort_order?: number
+          spec_url?: string
+          subject_level_id?: string
+          syllabus_years?: string | null
+          tier?: string | null
+          updated_at?: string
+          weight_percent?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spec_papers_subject_level_id_fkey"
+            columns: ["subject_level_id"]
+            isOneToOne: false
+            referencedRelation: "subject_levels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       study_materials: {
         Row: {
           content: string | null
@@ -1493,6 +1588,8 @@ export type Database = {
           material_type: string
           preview_url: string | null
           page_count: number | null
+          /** Set on a note written for one paper; null on the 406 topic notes. */
+          paper_id: string | null
           source_range: string | null
           title: string
           topic_id: string | null
@@ -1506,6 +1603,7 @@ export type Database = {
           material_type?: string
           preview_url?: string | null
           page_count?: number | null
+          paper_id?: string | null
           source_range?: string | null
           title: string
           topic_id?: string | null
@@ -1519,12 +1617,20 @@ export type Database = {
           material_type?: string
           preview_url?: string | null
           page_count?: number | null
+          paper_id?: string | null
           source_range?: string | null
           title?: string
           topic_id?: string | null
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "study_materials_paper_id_fkey"
+            columns: ["paper_id"]
+            isOneToOne: false
+            referencedRelation: "spec_papers"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "study_materials_topic_id_fkey"
             columns: ["topic_id"]

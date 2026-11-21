@@ -76,6 +76,10 @@ export async function fetchNotes(opts: { levelIds?: string[]; withContent?: bool
     // Previously pinned to "notes", which hid every "summary" material from the
     // library — half the content was only reachable from a topic page.
     .in("material_type", LIBRARY_TYPES as unknown as string[])
+    // The shelf is the topics' own notes. A paper note carries a `paper_id`
+    // because it was written for one paper, not for the topic, and listing it
+    // here would put a second entry beside the topic note it was split from.
+    .is("paper_id", null)
     .order("title")
     .limit(LIBRARY_LIMIT);
   const levels = opts.levelIds ?? [];
@@ -217,8 +221,10 @@ export default function Notes() {
 
   // The shelf is narrowed in the query itself, so the picks have to be known
   // first — fetching before they resolve is what made every student download
-  // the whole estate. An admin (or a signed-out visitor, who has no picks)
-  // fetches the library unfiltered.
+  // the whole estate. An admin (who has no picks) fetches the library unfiltered.
+  // A signed-out visitor never gets here: `/notes` sits behind AppLayout's
+  // redirect, which is also what makes `fetchNotes` free to filter on
+  // `paper_id` — that column is granted to `authenticated` only.
   const scopeLevelIds = useMemo(
     () => (!isAdminRole && pickedIds.size > 0 ? [...pickedIds] : []),
     [isAdminRole, pickedIds],
