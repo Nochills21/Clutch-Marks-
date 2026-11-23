@@ -25,6 +25,24 @@ function run(cmd, args) {
   execFileSync(cmd, args, { stdio: "inherit", cwd: root });
 }
 
+// ---- 0. Shelf-note HTML gate (cheap: one query) -----------------------------
+// A bare "<" in a note (`d^2y/dx^2 < 0`, `total <- 0`) is read as an element
+// and swallows the rest of the sentence. It is a content defect, not a local
+// environment problem, so it blocks the dev server the same way a broken tree
+// does. `--allow-unavailable` only tolerates an unreadable corpus (an expired
+// Management API token), and says so loudly.
+console.log("[predev] checking shelf notes for a bare '<'…");
+try {
+  run(BUN, [path.join(root, ".freebuff", "escape-bare-angles-in-notes.cjs"), "--check", "--allow-unavailable"]);
+} catch {
+  console.error(
+    "\n[predev] SHELF NOTES CARRY A BARE '<' — a browser and every text\n" +
+    "[predev] extractor read it as an element and lose the rest of the line.\n" +
+    "[predev] Repair with: node .freebuff/escape-bare-angles-in-notes.cjs --apply\n",
+  );
+  process.exit(1);
+}
+
 // ---- 1. Typecheck gate ------------------------------------------------------
 if (!FAST) {
   const tsc = path.join(root, "node_modules", "typescript", "bin", "tsc");

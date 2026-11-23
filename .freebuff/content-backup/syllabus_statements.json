@@ -14918,12 +14918,12 @@
   "area": "1",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "topic_id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 1,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-23 12:08:38.230658+00"
  },
  {
   "id": "6edc0dfd-7e0b-4540-8aba-fd8745aeea66",
@@ -17340,23 +17340,6 @@
   "updated_at": "2026-11-11 11:18:20.792254+00"
  },
  {
-  "id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce",
-  "board": "OxfordAQA",
-  "spec_code": "9630",
-  "level": "A2",
-  "code": "5.2.2.4",
-  "title": "Operational amplifiers",
-  "area": "5.2.2",
-  "tier": "both",
-  "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
-  "topic_id": "fae92db7-e1d2-4675-a536-caf213a2bd83",
-  "source_url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf",
-  "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
-  "sort_order": 4,
-  "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:03:55.201477+00"
- },
- {
   "id": "8134e105-1948-4cdd-b3f1-89c06c0d9546",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -19270,12 +19253,12 @@
   "area": "1",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "topic_id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 3,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-23 12:08:39.630486+00"
  },
  {
   "id": "8d6e5cb1-fcea-4f28-a253-b496196ccc11",
@@ -19899,12 +19882,12 @@
   "area": "11",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "topic_id": "e80eaaac-5cef-42b0-9957-f574944c5a62",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 31,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-23 12:08:41.420694+00"
  },
  {
   "id": "91f7d7f3-ebbf-4006-b34f-e5b33a4f601a",
@@ -22785,7 +22768,7 @@
   "spec_code": "9630",
   "level": "AS",
   "code": "4.3.2.1",
-  "title": "Ultrasound",
+  "title": "Ultrasound: production, coupling and echo timing",
   "area": "4.3.2",
   "tier": "both",
   "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
@@ -22794,7 +22777,7 @@
   "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
   "sort_order": 1,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:03:55.201477+00"
+  "updated_at": "2026-11-23 12:33:42.571756+00"
  },
  {
   "id": "a777ddd1-2633-4208-94cc-b5207c3f754b",
@@ -26172,12 +26155,12 @@
   "area": "1",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "topic_id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 2,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-23 12:08:38.891603+00"
  },
  {
   "id": "bf080ea2-a7ec-4581-8cef-9ce50754a549",
@@ -26831,7 +26814,7 @@
   "spec_code": "9630",
   "level": "AS",
   "code": "4.3.2.3",
-  "title": "Ultrasound",
+  "title": "Ultrasound: A-scans, B-scans, resolution and Doppler",
   "area": "4.3.2",
   "tier": "both",
   "subject_level_id": "74718f8b-d900-480f-bd0a-a64cce3e24e5",
@@ -26840,7 +26823,7 @@
   "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
   "sort_order": 3,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:03:55.201477+00"
+  "updated_at": "2026-11-23 12:33:42.571756+00"
  },
  {
   "id": "c3dc3b5c-764d-47b8-bf62-a05f00ec8e3d",
@@ -26916,7 +26899,7 @@
   "spec_code": "9630",
   "level": "A2",
   "code": "5.2.1.2",
-  "title": "Electric potential",
+  "title": "Electric field strength",
   "area": "5.2.1",
   "tier": "both",
   "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
@@ -26925,7 +26908,7 @@
   "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
   "sort_order": 2,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:03:55.201477+00"
+  "updated_at": "2026-11-23 10:38:47.683791+00"
  },
  {
   "id": "c4d01cca-a134-4f83-8292-a2c5fdd2e495",
@@ -30014,12 +29997,12 @@
   "area": "1",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "topic_id": "6d2a6e0e-6f51-42b0-ab7e-04b2ab930eb4",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 0,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-23 12:08:37.527852+00"
  },
  {
   "id": "da637914-83d6-44fc-ab62-e4457870cd99",
@@ -32526,7 +32509,7 @@
   "spec_code": "9630",
   "level": "A2",
   "code": "5.2.1.1",
-  "title": "Electric fields",
+  "title": "Coulomb's law",
   "area": "5.2.1",
   "tier": "both",
   "subject_level_id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
@@ -32535,7 +32518,7 @@
   "syllabus_years": "2017 (AS) / 2018 (A-level) onwards",
   "sort_order": 1,
   "created_at": "2026-11-03 06:12:38.063587+00",
-  "updated_at": "2026-11-11 11:03:55.201477+00"
+  "updated_at": "2026-11-23 10:38:47.322109+00"
  },
  {
   "id": "eacc644b-9133-4e3c-b40a-125bd1e3c8d7",
@@ -34791,12 +34774,12 @@
   "area": "4",
   "tier": "both",
   "subject_level_id": "70fb9c0c-35bf-4036-b265-1833f594f3f6",
-  "topic_id": null,
+  "topic_id": "3688b9a5-187f-429d-b812-7b76fc6010ad",
   "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
   "syllabus_years": "2025-2027",
   "sort_order": 10,
   "created_at": "2026-10-19 11:43:08.568492+00",
-  "updated_at": "2026-10-19 11:43:08.568492+00"
+  "updated_at": "2026-11-23 12:08:40.833531+00"
  },
  {
   "id": "fab97451-fb57-4088-bec4-949c3692a849",

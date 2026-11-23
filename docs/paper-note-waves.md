@@ -1,6 +1,6 @@
 # Paper-note waves
 
-Generated 2026-11-21 by `node .freebuff/plan-paper-waves.cjs --write` from the live
+Generated 2026-11-23 by `node .freebuff/plan-paper-waves.cjs --write` from the live
 database. Regenerate it rather than editing it: a count nobody produced is a count nobody can trust.
 
 A note unit is one authoring pass. It is one note per (paper, topic) where a paper owns
@@ -12,7 +12,7 @@ A blocked cell's unit count is provisional: duplicate paper links inflate it, an
 number will fall once the map is repaired. It is shown rather than hidden so the shape of
 the work is visible, not so it can be added to a total and called progress.
 
-**330 units across 48 cells: 32 done, 298 remaining. Of the remainder, 282 can start from an existing topic note, 7 need authoring fresh, and 9 are practical papers. 17 cells are blocked.**
+**330 units across 48 cells: 114 done, 216 remaining. Of the remainder, 200 can start from an existing topic note, 7 need authoring fresh, and 9 are practical papers. 17 cells are blocked.**
 
 ## Waves
 
@@ -20,7 +20,7 @@ the work is visible, not so it can be added to a total and called progress.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Finish the exemplar cell | 1 | 11 | 11 | 0 | 0 | 0 | 0 |
 | 2 | Edexcel International A Level sciences with an exact unit map | 3 | 21 | 21 | 0 | 0 | 0 | 0 |
-| 3 | OxfordAQA International A Level with an exact unit map | 6 | 92 | 0 | 92 | 92 | 0 | 0 |
+| 3 | OxfordAQA International A Level with an exact unit map | 6 | 92 | 82 | 10 | 10 | 0 | 0 |
 | 4 | Edexcel IAL Mathematics modules | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 5 | Cambridge IGCSE: whole specification on every paper | 5 | 80 | 0 | 80 | 74 | 0 | 6 |
 | 6 | Edexcel IGCSE: whole specification on every paper | 5 | 20 | 0 | 20 | 20 | 0 | 0 |
@@ -52,11 +52,11 @@ ial-units.cjs maps topic sections to Paper 1, 2 and the synoptic 3 for Biology, 
 
 | Cell | Board | Level | Papers | Topics | Statements | Units | Done | From a topic note | Fresh | Practical | Remaining | Blocked by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| biology-ial | oxfordaqa | A2 | 3 | 18 | 43 | 16 | 0 | 16 | 0 | 0 | 16 |  |
-| biology-ial | oxfordaqa | AS | 2 | 22 | 50 | 21 | 0 | 21 | 0 | 0 | 21 |  |
-| mathematics-ial | oxfordaqa | A2 | 3 | 21 | 59 | 21 | 0 | 21 | 0 | 0 | 21 |  |
-| mathematics-ial | oxfordaqa | AS | 2 | 17 | 46 | 17 | 0 | 17 | 0 | 0 | 17 |  |
-| physics-ial | oxfordaqa | A2 | 3 | 7 | 26 | 7 | 0 | 7 | 0 | 0 | 7 |  |
+| biology-ial | oxfordaqa | A2 | 3 | 18 | 43 | 16 | 16 | 0 | 0 | 0 | 0 |  |
+| biology-ial | oxfordaqa | AS | 2 | 22 | 50 | 21 | 21 | 0 | 0 | 0 | 0 |  |
+| mathematics-ial | oxfordaqa | A2 | 3 | 21 | 59 | 21 | 21 | 0 | 0 | 0 | 0 |  |
+| mathematics-ial | oxfordaqa | AS | 2 | 17 | 46 | 17 | 17 | 0 | 0 | 0 | 0 |  |
+| physics-ial | oxfordaqa | A2 | 3 | 7 | 26 | 7 | 7 | 0 | 0 | 0 | 0 |  |
 | physics-ial | oxfordaqa | AS | 2 | 10 | 38 | 10 | 0 | 10 | 0 | 0 | 10 |  |
 
 ## Wave 4: Edexcel IAL Mathematics modules

@@ -1288,6 +1288,14 @@
   "created_at": "2026-11-03 10:30:17.87828+00"
  },
  {
+  "id": "04cfef7c-31f5-442c-8220-468b9e2de1c6",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Two principles a vertical-circle problem combines",
+  "back": "Problems often use both Newton's second law and energy conservation.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 46,
+  "created_at": "2026-11-23 13:32:58.047391+00"
+ },
+ {
   "id": "04f24863-a7f8-4946-9fb1-ee9052b1049a",
   "set_id": "84807873-e960-47b3-89af-15e40bdfb548",
   "front": "What a point of inflection looks like",
@@ -4616,6 +4624,14 @@
   "created_at": "2026-11-05 09:45:57.450793+00"
  },
  {
+  "id": "12c77105-1984-437c-80b1-f8687726fd99",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Whether half-life depends on the amount of sample",
+  "back": "Half-life is constant for a given isotope.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 48,
+  "created_at": "2026-11-23 13:32:53.410585+00"
+ },
+ {
   "id": "12ce8b9d-dbdc-41a0-a224-79d17a18cbd2",
   "set_id": "ccb833ef-fb00-45d1-81e0-70f59ba41415",
   "front": "y = x^2 from 0 to 2 with 2 strips",
@@ -4990,6 +5006,14 @@
   "back": "Beyond it, stress is no longer proportional to strain.<br><strong>Tag:</strong> 4.1.3.3 · 9630",
   "sort_order": 30,
   "created_at": "2026-11-03 13:44:55.956111+00"
+ },
+ {
+  "id": "144813e4-c750-4e4d-8833-6ec74010682c",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Are the forces and the speed constant in a vertical circle?",
+  "back": "When an object moves in a vertical circle, the forces and the speed are not constant in the same way as in a horizontal circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 41,
+  "created_at": "2026-11-23 13:32:56.22688+00"
  },
  {
   "id": "14495b5a-f1de-462c-928d-4e914492e48d",
@@ -5462,14 +5486,6 @@
   "back": "Long thin fibre carrying electrical impulses, with branched endings to connect to other cells.<br><strong>Tag:</strong> 2.1 · 0610/4",
   "sort_order": 12,
   "created_at": "2026-10-24 09:37:39.672476+00"
- },
- {
-  "id": "16753e34-acf2-43ef-9ad0-bc8224b2319c",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "Gain of a non-inverting amplifier",
-  "back": "One plus the feedback resistance divided by the input resistance.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 31,
-  "created_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "1677ccc1-3806-402e-854e-f19cadaf6570",
@@ -9856,6 +9872,14 @@
   "created_at": "2026-11-11 15:39:04.121124+00"
  },
  {
+  "id": "27fcde0b-621a-4e65-93be-7856c9866681",
+  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
+  "front": "How an oscilloscope trace gives the frequency",
+  "back": "The time base turns a horizontal division into a time, so the period is read from one complete cycle and f = 1 / T.<br><strong>Tag:</strong> 5.2.2.3 · 9630",
+  "sort_order": 0,
+  "created_at": "2026-11-23 10:54:51.444997+00"
+ },
+ {
   "id": "28015e8d-f62d-4c14-a548-5c868144c4ab",
   "set_id": "84807873-e960-47b3-89af-15e40bdfb548",
   "front": "End behaviour of a cubic with positive leading coefficient",
@@ -9902,6 +9926,14 @@
   "back": "Symmetric about the line through the turning point.",
   "sort_order": 14,
   "created_at": "2026-10-19 10:43:51.208625+00"
+ },
+ {
+  "id": "281cba78-3ef7-4733-aaba-6051dea67734",
+  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
+  "front": "What an oscilloscope displays for an alternating supply",
+  "back": "The waveform, with voltage on the vertical axis and time on the horizontal.<br><strong>Tag:</strong> 5.2.2.3 · 9630",
+  "sort_order": 0,
+  "created_at": "2026-11-23 10:54:50.564538+00"
  },
  {
   "id": "281d07f0-aff0-4dfa-8064-dd860ef4c95e",
@@ -12214,14 +12246,6 @@
   "back": "0.35, from 0.7 times 0.5.<br><strong>Tag:</strong> 3.2.4.2 · 9660",
   "sort_order": 32,
   "created_at": "2026-11-03 12:36:48.244445+00"
- },
- {
-  "id": "30eb7359-a48b-490e-af92-2fbe2bd0812b",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "Output for a 0.2 V input to an amplifier of gain -10",
-  "back": "-2 V, inverted and amplified.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 28,
-  "created_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "30f6df9d-c161-49ba-91d4-1686bb21cbbf",
@@ -17296,14 +17320,6 @@
   "created_at": "2026-10-13 14:35:09.159928+00"
  },
  {
-  "id": "453dbb7e-1d78-4ff1-ab89-09920459c4c4",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "What happens when an op-amp output saturates",
-  "back": "It stops following the input and sits near one of the supply voltages.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 30,
-  "created_at": "2026-11-03 13:58:46.498286+00"
- },
- {
   "id": "45443797-bb7a-47ec-b221-ae566e2f81f8",
   "set_id": "18bcb7bd-97f0-4ed1-9fa0-8a9aac7c3e7f",
   "front": "Effect of burning fossil fuels on the carbon cycle",
@@ -17454,6 +17470,14 @@
   "back": "Atria contract to fill the ventricles, then ventricles contract to push blood into the arteries, then the heart relaxes.<br><strong>Tag:</strong> 9.1 · 0610/4",
   "sort_order": 14,
   "created_at": "2026-10-24 09:45:46.959566+00"
+ },
+ {
+  "id": "45d9607f-24a9-4bdd-aa2c-64869117f9bc",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Why the speed changes in a vertical circle",
+  "back": "Gravity has a component along the radial direction at different points, so the speed usually changes unless energy is supplied.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 43,
+  "created_at": "2026-11-23 13:32:56.966136+00"
  },
  {
   "id": "45e13f3b-b58b-49c8-84c1-673d3da45317",
@@ -17622,6 +17646,14 @@
   "back": "Add the matching components separately.<br><strong>Tag:</strong> 3.3.12.1 · 9660",
   "sort_order": 7,
   "created_at": "2026-11-03 12:58:43.975105+00"
+ },
+ {
+  "id": "46b21bff-ef9e-4ede-a4fb-214161396e31",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Activity and the number of undecayed nuclei",
+  "back": "The activity is proportional to the number of undecayed nuclei present.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 42,
+  "created_at": "2026-11-23 13:32:51.481862+00"
  },
  {
   "id": "46b33c68-40b5-4608-8330-0ffa3eb6dcf2",
@@ -28968,6 +29000,14 @@
   "created_at": "2026-10-30 20:39:42.134737+00"
  },
  {
+  "id": "74ba45d2-1b90-40a9-8135-21b7ff1c54cc",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Shape of the decay curve",
+  "back": "For a radioactive sample, the decay is exponential, and the half-life is constant.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 45,
+  "created_at": "2026-11-23 13:32:52.447621+00"
+ },
+ {
   "id": "74bda26c-45aa-4670-add5-749dbc22b3b8",
   "set_id": "b4eea3df-32fb-4df7-a0aa-dc364eaa37bc",
   "front": "What determines image contrast",
@@ -29470,6 +29510,14 @@
   "back": "P(A or B) = P(A) + P(B) - P(A and B).",
   "sort_order": 102,
   "created_at": "2026-10-19 10:43:51.208625+00"
+ },
+ {
+  "id": "76e1f4d6-91af-46d3-b1d3-a1f0ce01f19c",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Condition for the minimum speed at the top",
+  "back": "The minimum speed at the top is when the centripetal force is just enough to keep the object on the circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 45,
+  "created_at": "2026-11-23 13:32:57.707725+00"
  },
  {
   "id": "76e43387-edb3-4dd4-b269-e51b7eac839d",
@@ -31720,6 +31768,14 @@
   "created_at": "2026-10-19 10:17:40.897405+00"
  },
  {
+  "id": "7f1fa9f6-3de0-4e45-b8e7-f7e23ecddd2e",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Relation between the decay constant and the half-life",
+  "back": "The decay constant λ is related to the half-life T_1/2 by T_1/2 = ln 2 / λ.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 44,
+  "created_at": "2026-11-23 13:32:52.086993+00"
+ },
+ {
   "id": "7f229e4d-a7e3-4d27-bd98-368a5431a0fc",
   "set_id": "455e704e-95e1-4823-816d-1b2d5ff53510",
   "front": "Digital currency",
@@ -33960,6 +34016,14 @@
   "created_at": "2026-10-24 10:17:46.810394+00"
  },
  {
+  "id": "885657bb-9e90-48a0-988b-385ef876cd72",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Nuclei remaining after two half-lives",
+  "back": "After one half-life, half the nuclei remain; after two half-lives, a quarter remain, and so on.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 46,
+  "created_at": "2026-11-23 13:32:52.731526+00"
+ },
+ {
   "id": "8866403e-8aa8-4819-bd88-6ba8a08003bb",
   "set_id": "710df944-f531-477b-80b9-2ba65dba0648",
   "front": "Vector magnitude",
@@ -35806,14 +35870,6 @@
   "back": "3.0 × 10⁸ m/s, the same for every region of the spectrum.<br><strong>Tag:</strong> 3.3.2 · 9203",
   "sort_order": 12,
   "created_at": "2026-10-30 20:16:57.841733+00"
- },
- {
-  "id": "8f43962a-c0a7-429e-8163-a4bfb2be3fd2",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "What a virtual earth means",
-  "back": "The inverting input sits at almost zero volts without being earthed.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 29,
-  "created_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "8f53e5ad-cb27-4aea-bbd5-eff95708be0b",
@@ -44760,6 +44816,14 @@
   "created_at": "2026-10-16 07:27:40.245948+00"
  },
  {
+  "id": "b393ab66-ac83-4e2d-970e-4b30c03d3110",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Definition of activity",
+  "back": "The activity of a radioactive sample is the number of decays per unit time.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 41,
+  "created_at": "2026-11-23 13:32:51.119494+00"
+ },
+ {
   "id": "b3aeb4ca-7e4a-4712-9d82-7df8498d2e1f",
   "set_id": "10f2b7d3-5228-4d2a-9aea-7f282cff2c6b",
   "front": "Newton's third law",
@@ -46446,14 +46510,6 @@
   "back": "Sum of the relative atomic masses of all atoms in the formula.<br><strong>Tag:</strong> 2.7 · 0620/4",
   "sort_order": 43,
   "created_at": "2026-10-24 10:28:27.670328+00"
- },
- {
-  "id": "b9d4b610-12a6-484e-8860-82f33904ddd9",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "Gain with a 100 kilo-ohm feedback and 10 kilo-ohm input resistor",
-  "back": "-10, with the minus sign showing inversion.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 27,
-  "created_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "b9e001a9-5dbd-46c4-8ef8-28706c8be294",
@@ -49152,6 +49208,14 @@
   "created_at": "2026-10-19 10:43:51.208625+00"
  },
  {
+  "id": "c521ca05-40e2-44fe-ac25-ae9eb67be1cd",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Definition of half-life",
+  "back": "The half-life is the time for the activity, or the number of undecayed nuclei, to fall to half its previous value.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 43,
+  "created_at": "2026-11-23 13:32:51.76917+00"
+ },
+ {
   "id": "c53b3776-3a36-4466-9fff-09116c81a5a7",
   "set_id": "59913bd1-a83c-4c68-ad6b-cc63e01e8245",
   "front": "Style marks",
@@ -49262,6 +49326,14 @@
   "back": "Acidify with nitric acid and add silver nitrate: white precipitate.<br><strong>Tag:</strong> 12.5 · 0620/6",
   "sort_order": 26,
   "created_at": "2026-10-24 10:44:00.463403+00"
+ },
+ {
+  "id": "c5ba310b-d35a-4348-8fc5-98aafd39a999",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Classic example of motion in a vertical circle",
+  "back": "A \"loop the loop\" problem is a classic example of motion in a vertical circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 47,
+  "created_at": "2026-11-23 13:33:42.576584+00"
  },
  {
   "id": "c5c11b83-52fd-413a-acb2-b9b1a526188f",
@@ -50960,6 +51032,14 @@
   "created_at": "2026-11-03 13:06:19.299756+00"
  },
  {
+  "id": "ccb7f5f7-1851-4479-8588-f7eeaee37fdd",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Forces at the top of a vertical circle",
+  "back": "At the top, the weight and the tension or normal reaction can both act towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 44,
+  "created_at": "2026-11-23 13:32:57.364172+00"
+ },
+ {
   "id": "cccc965e-d726-44d4-863e-0651e330a00f",
   "set_id": "14c3119c-9d4e-46bc-ba3f-4e631e085e69",
   "front": "Why a catalyst does not raise yield",
@@ -51944,14 +52024,6 @@
   "created_at": "2026-11-03 13:44:55.956111+00"
  },
  {
-  "id": "d08f521b-6302-450e-870e-0a8382a9c102",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "Properties of an ideal operational amplifier",
-  "back": "Infinite open-loop gain, infinite input impedance and zero output impedance.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 25,
-  "created_at": "2026-11-03 13:58:46.498286+00"
- },
- {
   "id": "d09f2bf8-2db5-4e49-ad98-4fd7aa56a0cd",
   "set_id": "b78643ec-3922-49e6-90b7-0315d88893b7",
   "front": "Derivative of x squared e to the x",
@@ -52000,6 +52072,14 @@
   "created_at": "2026-10-12 07:34:28.341167+00"
  },
  {
+  "id": "d0c19cfa-050c-4cbd-9524-b6c386152e73",
+  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
+  "front": "Peak voltage against peak-to-peak voltage",
+  "back": "The peak is the height from the centre line to the top of the trace; peak to peak is twice that.<br><strong>Tag:</strong> 5.2.2.3 · 9630",
+  "sort_order": 0,
+  "created_at": "2026-11-23 10:54:52.310172+00"
+ },
+ {
   "id": "d0c95ad2-2420-4d1e-9f72-7de459cbc7f6",
   "set_id": "27f89bdb-48f9-4513-85b2-03b06376df10",
   "front": "Forms and inputs",
@@ -52046,14 +52126,6 @@
   "back": "From the positive terminal to the negative terminal, opposite to the electron flow.<br><strong>Tag:</strong> 3.5.1 · 9203",
   "sort_order": 19,
   "created_at": "2026-10-30 20:16:57.841733+00"
- },
- {
-  "id": "d126646a-bac8-4983-9e6f-dc90decee701",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "Why negative feedback is used",
-  "back": "It stabilises the gain and widens the range over which the amplifier behaves linearly.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 32,
-  "created_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "d12980bf-4d37-48b6-9acf-7eaecb9a3f2e",
@@ -53352,6 +53424,14 @@
   "created_at": "2026-10-24 09:43:27.393292+00"
  },
  {
+  "id": "d6782bf6-fc3f-4c5f-b153-ce72de5b36e6",
+  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
+  "front": "Why a smoothing capacitor reduces ripple",
+  "back": "It charges at the peaks and discharges between them, filling in the dips of the rectified output.<br><strong>Tag:</strong> 5.2.2.3 · 9630",
+  "sort_order": 0,
+  "created_at": "2026-11-23 10:54:54.30692+00"
+ },
+ {
   "id": "d67a5477-0f8b-4f07-843f-f0eafc7ea7ee",
   "set_id": "a5d175b9-b8e7-4a65-b2e9-f9734813d3e3",
   "front": "Small drops within a period are…",
@@ -53486,14 +53566,6 @@
   "back": "It slides the point along the line, one value per point.<br><strong>Tag:</strong> 3.3.12.2 · 9660",
   "sort_order": 17,
   "created_at": "2026-11-03 12:58:43.975105+00"
- },
- {
-  "id": "d709a643-132f-45da-bb03-bda5f8c9d871",
-  "set_id": "5d72c459-c07f-4822-a653-d46ea56d78b3",
-  "front": "Gain of an inverting amplifier",
-  "back": "Minus the feedback resistance divided by the input resistance.<br><strong>Tag:</strong> 5.2.2.4 · 9630",
-  "sort_order": 26,
-  "created_at": "2026-11-03 13:58:46.498286+00"
  },
  {
   "id": "d70ae9eb-e100-434d-8e79-f37238a5de6e",
@@ -56856,6 +56928,14 @@
   "created_at": "2026-09-30 05:35:34.091917+00"
  },
  {
+  "id": "e640435b-ee49-40a6-84a5-6409f84438f7",
+  "set_id": "fb5bf6ac-e9a4-45ea-8386-585d23fa4c6e",
+  "front": "Number of undecayed nuclei after time t",
+  "back": "The decay is exponential: N = N0 e^{-λ t}.<br><strong>Tag:</strong> 5.3.1.3 · 9630",
+  "sort_order": 47,
+  "created_at": "2026-11-23 13:32:53.094401+00"
+ },
+ {
   "id": "e64568a0-4155-48b5-962b-828f57d25886",
   "set_id": "7ea07b4a-ecd4-4035-8d85-80a80f0158a1",
   "front": "Electron shells",
@@ -58766,6 +58846,14 @@
   "back": "Data splits into packets with header (addresses, sequence) and trailer (checksum). A protocol is an agreed rule set — without one, devices cannot interpret signals.",
   "sort_order": 1,
   "created_at": "2026-09-29 18:46:41.1524+00"
+ },
+ {
+  "id": "eeac6281-4f72-445c-9042-4f06a1a29814",
+  "set_id": "5fd15743-3f57-478a-be06-d0a46e46054e",
+  "front": "Direction of gravity in a vertical circle",
+  "back": "In a vertical circle, gravity has a component along the radius.<br><strong>Tag:</strong> 5.1.1.1 · 9630",
+  "sort_order": 42,
+  "created_at": "2026-11-23 13:32:56.575321+00"
  },
  {
   "id": "eeae07c5-f5bb-4f77-b49f-88707343c369",

@@ -21129,7 +21129,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": "eabbfe57-ee21-4476-b833-4a1021f21160"
+  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
  },
  {
   "id": "2b108dda-90b4-4fa8-b028-da97c33f2751",
@@ -21831,7 +21831,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
+  "statement_id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2"
  },
  {
   "id": "2cc518ab-383f-4d25-8b79-5faf0fe7a4e3",
@@ -24693,7 +24693,7 @@
   "created_at": "2026-11-03 13:57:47.346941+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce"
+  "statement_id": null
  },
  {
   "id": "32a6e60c-b5d0-47d9-87ba-10e27e204ba9",
@@ -26709,7 +26709,7 @@
   "created_at": "2026-11-03 13:57:47.346941+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce"
+  "statement_id": null
  },
  {
   "id": "36a363e6-109f-44d8-8e27-9db781f73b4b",
@@ -33369,7 +33369,7 @@
   "created_at": "2026-11-03 13:57:47.346941+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce"
+  "statement_id": null
  },
  {
   "id": "42f938c9-d956-4f6b-9011-5a2e783978b0",
@@ -36771,7 +36771,7 @@
   "created_at": "2026-11-03 13:57:47.346941+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce"
+  "statement_id": null
  },
  {
   "id": "48a0bf20-c483-4904-a61e-be90542a3d10",
@@ -38715,7 +38715,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
+  "statement_id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2"
  },
  {
   "id": "4c6600a8-35bf-4076-b589-2cf9772033f7",
@@ -52593,7 +52593,7 @@
   "created_at": "2026-11-03 13:57:47.346941+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "80c3e141-59fa-4934-9ff4-96d59f8b46ce"
+  "statement_id": null
  },
  {
   "id": "68568664-5a76-4afa-a9c1-70d1a1edcfa5",
@@ -54447,7 +54447,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "eabbfe57-ee21-4476-b833-4a1021f21160"
+  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
  },
  {
   "id": "6b79b18e-1a3d-44ba-bf23-e33d9e7f6968",
@@ -63339,7 +63339,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
+  "statement_id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2"
  },
  {
   "id": "7c305fcf-75c9-4b83-883f-8349ae0049a1",
@@ -65607,7 +65607,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "eabbfe57-ee21-4476-b833-4a1021f21160"
+  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
  },
  {
   "id": "809dbc7b-c2e9-4e91-addf-d01e5cbf0cce",
@@ -74715,7 +74715,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": "eabbfe57-ee21-4476-b833-4a1021f21160"
+  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
  },
  {
   "id": "935ef666-4a3f-4ada-94a2-75cacff62285",
@@ -80871,7 +80871,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
+  "statement_id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2"
  },
  {
   "id": "a08dd4a6-2145-478a-9ced-bb5aeef98f4f",
@@ -94533,7 +94533,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "eabbfe57-ee21-4476-b833-4a1021f21160"
+  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
  },
  {
   "id": "bcd45c0e-2737-4489-a5aa-3bf1ce1d0d97",
@@ -108429,7 +108429,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
+  "statement_id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2"
  },
  {
   "id": "d92e8434-892c-40d1-a511-17101771350c",
@@ -121263,7 +121263,7 @@
   "created_at": "2026-11-03 13:55:47.811487+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "c4be7444-d201-44a7-b6f9-3b7a25889374"
+  "statement_id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2"
  },
  {
   "id": "f1b044a1-1254-46e0-ac66-b33a396162bd",
