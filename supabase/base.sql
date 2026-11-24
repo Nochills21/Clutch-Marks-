@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-21T08:45:43.305Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-24T13:16:28.867Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -870,9 +870,14 @@ create index if not exists content_revisions_entity_idx ON public.content_revisi
 create index if not exists idx_data_requests_open ON public.data_requests USING btree (status, requested_at DESC);
 create index if not exists exam_dates_user_when_idx ON public.exam_dates USING btree (user_id, exam_at);
 create index if not exists idx_feedback_messages_thread ON public.feedback_messages USING btree (feedback_id, created_at);
+create index if not exists flashcard_progress_card_idx ON public.flashcard_progress USING btree (flashcard_id);
+create index if not exists flashcard_sets_topic_idx ON public.flashcard_sets USING btree (topic_id);
+create index if not exists flashcards_set_order_idx ON public.flashcards USING btree (set_id, sort_order);
 create index if not exists idx_learning_objectives_topic ON public.learning_objectives USING btree (topic_id, sort_order);
+create index if not exists lessons_topic_order_idx ON public.lessons USING btree (topic_id, sort_order);
 create UNIQUE index if not exists mark_disputes_once_per_point ON public.mark_disputes USING btree (user_id, audit_ref, md5(question), md5(point));
 create index if not exists mark_disputes_pending_idx ON public.mark_disputes USING btree (created_at DESC) WHERE (status = 'pending'::text);
+create index if not exists notifications_user_created_idx ON public.notifications USING btree (user_id, created_at DESC);
 create index if not exists idx_objective_evidence_user_objective_time ON public.objective_evidence USING btree (user_id, objective_id, occurred_at DESC);
 create index if not exists idx_objective_evidence_user_question_time ON public.objective_evidence USING btree (user_id, question_id, occurred_at DESC);
 create index if not exists idx_objective_evidence_user_time ON public.objective_evidence USING btree (user_id, occurred_at DESC);
@@ -881,7 +886,9 @@ create index if not exists idx_objective_reviews_due ON public.objective_reviews
 create index if not exists paper_statements_statement_idx ON public.paper_statements USING btree (statement_id);
 create index if not exists past_paper_attempts_paper_idx ON public.past_paper_attempts USING btree (paper_id, created_at DESC);
 create index if not exists past_paper_attempts_user_idx ON public.past_paper_attempts USING btree (user_id, created_at DESC);
+create index if not exists past_paper_link_checks_created_paper_idx ON public.past_paper_link_checks USING btree (created_paper_id);
 create index if not exists past_paper_link_checks_ok_idx ON public.past_paper_link_checks USING btree (ok);
+create index if not exists past_paper_link_checks_paper_idx ON public.past_paper_link_checks USING btree (paper_id);
 create index if not exists past_paper_link_checks_review_idx ON public.past_paper_link_checks USING btree (review_status, slot, ok);
 create UNIQUE index if not exists past_paper_link_checks_url_slot_key ON public.past_paper_link_checks USING btree (slot, url);
 create index if not exists past_papers_level_idx ON public.past_papers USING btree (level);
@@ -895,11 +902,15 @@ create index if not exists idx_question_bookmarks_user ON public.question_bookma
 create index if not exists question_timings_user_quiz_idx ON public.question_timings USING btree (user_id, quiz_id);
 create index if not exists idx_questions_objective ON public.questions USING btree (objective_id);
 create index if not exists idx_questions_statement ON public.questions USING btree (statement_id);
+create index if not exists questions_quiz_order_idx ON public.questions USING btree (quiz_id, sort_order);
+create index if not exists quizzes_topic_idx ON public.quizzes USING btree (topic_id);
 create index if not exists rate_limit_events_lookup_idx ON public.rate_limit_events USING btree (bucket, subject, created_at DESC);
 create index if not exists spec_papers_subject_level_idx ON public.spec_papers USING btree (subject_level_id, sort_order);
 create index if not exists stripe_events_received_idx ON public.stripe_events USING btree (received_at DESC);
 create index if not exists idx_student_subject_prefs_user ON public.student_subject_prefs USING btree (user_id);
+create index if not exists student_subject_prefs_level_idx ON public.student_subject_prefs USING btree (subject_level_id);
 create index if not exists study_materials_paper_idx ON public.study_materials USING btree (paper_id) WHERE (paper_id IS NOT NULL);
+create index if not exists study_materials_topic_type_idx ON public.study_materials USING btree (topic_id, material_type);
 create UNIQUE index if not exists study_sessions_one_active ON public.study_sessions USING btree (user_id) WHERE (status = 'active'::text);
 create index if not exists study_sessions_user_time ON public.study_sessions USING btree (user_id, started_at DESC);
 create index if not exists idx_subscriptions_status ON public.subscriptions USING btree (status);
@@ -908,6 +919,7 @@ create index if not exists subscriptions_stripe_customer_idx ON public.subscript
 create UNIQUE index if not exists subscriptions_stripe_subscription_idx ON public.subscriptions USING btree (stripe_subscription_id) WHERE (stripe_subscription_id IS NOT NULL);
 create index if not exists idx_syllabus_statements_spec ON public.syllabus_statements USING btree (spec_code, level, sort_order);
 create index if not exists idx_syllabus_statements_topic ON public.syllabus_statements USING btree (topic_id);
+create index if not exists syllabus_statements_level_order_idx ON public.syllabus_statements USING btree (subject_level_id, sort_order);
 create index if not exists teacher_subjects_subject_id_idx ON public.teacher_subjects USING btree (subject_id);
 create index if not exists topics_subject_level_id_idx ON public.topics USING btree (subject_level_id);
 create UNIQUE index if not exists topics_subject_level_slug_key ON public.topics USING btree (subject_level_id, slug);

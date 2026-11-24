@@ -19,9 +19,9 @@
   "id": "013fbae9-00d2-4610-bbd9-ed023bb0b253",
   "topic_id": "ee479e5f-ac19-4cfd-a777-4a9624343af7",
   "title": "Binomial Expansion — Key Terms & Definitions",
-  "description": "Rapid-recall cards for Binomial Expansion.",
+  "description": "Recall cards for Binomial Expansion, each tagged with the specification statement it covers.",
   "created_at": "2026-10-19 09:39:56.147114+00",
-  "updated_at": "2026-10-19 09:39:56.147114+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "017b1915-beff-48c4-b2f5-ab338626cf67",
@@ -107,9 +107,9 @@
   "id": "0649e869-6bcb-4247-a462-a6228d37357b",
   "topic_id": "346acb48-363d-495f-bf45-5170082e4abb",
   "title": "Networks and the Internet",
-  "description": "Key terms and facts from the Networks and the Internet study notes.",
+  "description": "Recall cards for Networks and the Internet, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "069b2ebd-c2aa-4bf8-89fa-aca49970108a",
@@ -203,9 +203,9 @@
   "id": "0dc5b35e-44f8-494e-a6ed-26c37937308b",
   "topic_id": "7ea1e393-fa84-4b4d-8673-86465d48e9c4",
   "title": "Further Trigonometry",
-  "description": "Key terms and facts from the Further Trigonometry study notes.",
+  "description": "Recall cards for Further Trigonometry, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "0f29bd0b-6f05-4f41-a378-7fa1f38fc3c6",
@@ -323,9 +323,9 @@
   "id": "1a78959e-6b0c-49ce-80df-37299230fc86",
   "topic_id": "baa2f4b9-e4de-4c14-a6ec-9ad2a7a2ced8",
   "title": "Sequences and Series — Key Terms & Definitions",
-  "description": "Rapid-recall cards for Sequences and Series.",
+  "description": "Recall cards for Sequences and Series, each tagged with the specification statement it covers.",
   "created_at": "2026-10-19 09:39:56.147114+00",
-  "updated_at": "2026-10-19 09:39:56.147114+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "1acb0ca9-cc3a-4b8e-ba34-09e00cc16dd8",
@@ -379,9 +379,9 @@
   "id": "1cce5929-18d9-4949-a25e-bd61766e7016",
   "topic_id": "cd2ded77-54dc-4b5f-8f4f-a066f9b40184",
   "title": "Further Algebra",
-  "description": "Key terms and facts from the Further Algebra study notes.",
+  "description": "Recall cards for Further Algebra, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 08:59:40.614499+00"
  },
  {
   "id": "1ce6db4b-f232-4278-bd11-5f6f13344436",
@@ -763,9 +763,9 @@
   "id": "45b4d5b2-e0cd-4b82-888e-1589fb3193f9",
   "topic_id": "51150c0c-c3dd-4edd-b870-5eba0ce9ffd0",
   "title": "Permutations and Combinations",
-  "description": "Key terms and facts from the Permutations and Combinations study notes.",
+  "description": "Recall cards for Permutations and Combinations, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:50.23248+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "46e60145-ffb5-4ae9-bff0-b50aabdc5d9b",
@@ -787,9 +787,9 @@
   "id": "48261bff-def2-4348-92a3-6ae100d7bf31",
   "topic_id": "b7daf14f-974d-4ad7-a848-07dd64176630",
   "title": "Differentiation II",
-  "description": "Key terms and facts from the Differentiation II study notes.",
+  "description": "Recall cards for Differentiation II, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "4863ea99-2a3b-473f-a7b8-3a40d336ccb8",
@@ -827,9 +827,9 @@
   "id": "4a11ccc3-5da7-46df-a620-fe2f3d361b36",
   "topic_id": "1323a228-279d-4364-a21f-b07cff9db871",
   "title": "Web Technologies and Security",
-  "description": "Key terms and facts from the Web Technologies and Security study notes.",
+  "description": "Recall cards for Web Technologies and Security, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "4a3c9adf-a2fa-4830-a459-ee4e8a6148a0",
@@ -899,9 +899,9 @@
   "id": "4f973854-1af0-40b2-9dfb-3bedc8f864fb",
   "topic_id": "2232b534-eded-4d6f-8ca5-54ad3a4a7ba4",
   "title": "Simulation, Sensors and Real Data",
-  "description": "Key terms and facts from the Simulation, Sensors and Real Data study notes.",
+  "description": "Recall cards for Simulation, Sensors and Real Data, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "51e50d0b-cb08-4d54-9ea3-8d88d5b6c918",
@@ -1037,7 +1037,7 @@
   "title": "Magnetic Fields — Key Terms & Definitions",
   "description": "Recall cards for Magnetic Fields, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:58:46.498286+00",
-  "updated_at": "2026-11-03 14:00:59.836097+00"
+  "updated_at": "2026-11-24 08:28:55.43944+00"
  },
  {
   "id": "5db1369f-c506-41d8-b345-37b312e1e8c2",
@@ -1248,6 +1248,14 @@
   "updated_at": "2026-10-13 14:08:56.63165+00"
  },
  {
+  "id": "670c2209-480d-4b3b-b3fa-23fb67e0efb6",
+  "topic_id": "faad8420-1f3d-41b2-a083-711ff34883d5",
+  "title": "Linear Combinations of Random Variables",
+  "description": "Recall cards for Linear Combinations of Random Variables, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-23 17:43:46.961258+00",
+  "updated_at": "2026-11-23 17:46:40.649173+00"
+ },
+ {
   "id": "672f0d91-07bb-4cbc-99b6-73f34cd9e6be",
   "topic_id": "1b6d51a7-a379-4b4a-9d3b-b461c1cf291a",
   "title": "Key terms: Oscillations and waves II",
@@ -1371,9 +1379,9 @@
   "id": "710df944-f531-477b-80b9-2ba65dba0648",
   "topic_id": "33c4669d-3ed3-4432-9bb5-8e96aa3beb01",
   "title": "Vectors",
-  "description": "Key terms and facts from the Vectors study notes.",
+  "description": "Recall cards for Vectors, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "726dad66-b04d-4c46-be52-5025389991f4",
@@ -1395,9 +1403,9 @@
   "id": "7463d2f4-4f0a-4029-b8a0-5bb48c68384c",
   "topic_id": "84ddf7e9-d4cd-41f6-878b-938dc1a098ca",
   "title": "Coordinate Geometry — Key Terms & Definitions",
-  "description": "Rapid-recall cards for Coordinate Geometry.",
+  "description": "Recall cards for Coordinate Geometry, each tagged with the specification statement it covers.",
   "created_at": "2026-10-19 09:39:56.147114+00",
-  "updated_at": "2026-10-19 09:39:56.147114+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "748d9c38-d6c2-4176-88ae-42abb6741cc5",
@@ -1411,9 +1419,9 @@
   "id": "7498d09d-4d73-4e92-a60f-2f0f76c99193",
   "topic_id": "f1b2a357-bf31-42e4-bd85-5d0dc790bb69",
   "title": "Integration II",
-  "description": "Key terms and facts from the Integration II study notes.",
+  "description": "Recall cards for Integration II, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "75e23a9f-6953-4d9b-a2c6-6db249ef6d40",
@@ -1451,9 +1459,9 @@
   "id": "79119282-c5be-42e0-8b0f-43ad890e4099",
   "topic_id": "580136d1-5758-460e-8f79-7a04e39b9899",
   "title": "Programming Paradigms and Low-Level",
-  "description": "Key terms and facts from the Programming Paradigms and Low-Level study notes.",
+  "description": "Recall cards for Programming Paradigms and Low-Level, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "7bb517c2-34d5-4ad9-a9e2-bea6f0d6d6c4",
@@ -1483,9 +1491,9 @@
   "id": "7d3ca0b8-2428-4f24-8f0f-6d0845f3d9f6",
   "topic_id": "0d304099-312f-4f88-8a91-09ff16f5c605",
   "title": "Continuous Random Variables",
-  "description": "Key terms and facts from the Continuous Random Variables study notes.",
+  "description": "Recall cards for Continuous Random Variables, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "7dca9627-469f-4de1-a4e5-d7baa2b72480",
@@ -1728,6 +1736,14 @@
   "updated_at": "2026-10-19 10:13:23.382937+00"
  },
  {
+  "id": "8ee83ce4-0015-4f87-832d-2c2ef5d4802a",
+  "topic_id": "70ebc488-6a30-4bee-ab9d-fadc46e3c530",
+  "title": "Processors, Parallel Processing and Virtual Machines",
+  "description": "Recall cards for Processors, Parallel Processing and Virtual Machines, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-23 17:43:46.961258+00",
+  "updated_at": "2026-11-23 17:46:40.649173+00"
+ },
+ {
   "id": "9048243c-8098-447b-99ba-dfb350c2dd20",
   "topic_id": "295188ea-695e-4f5b-b9d1-4eec5a9a3655",
   "title": "Number — Indices and Standard Form",
@@ -1755,9 +1771,9 @@
   "id": "9208273b-f094-4206-ac74-80ae8627d539",
   "topic_id": "d39ed54e-1d60-4f30-a7a7-2da8a04558fa",
   "title": "Numerical Methods — Key Terms & Definitions",
-  "description": "Rapid-recall cards for Numerical Methods.",
+  "description": "Recall cards for Numerical Methods, each tagged with the specification statement it covers.",
   "created_at": "2026-10-19 09:39:56.147114+00",
-  "updated_at": "2026-10-19 09:39:56.147114+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "92387581-4543-4202-a676-648503f0e332",
@@ -1840,6 +1856,14 @@
   "updated_at": "2026-10-19 10:05:40.927242+00"
  },
  {
+  "id": "97de2695-c1ba-451f-ad4c-7e5b4f681bbd",
+  "topic_id": "d9ffb2f5-ea89-4bc7-97cd-2354145da46a",
+  "title": "Operating Systems",
+  "description": "Recall cards for Operating Systems, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-23 17:43:46.961258+00",
+  "updated_at": "2026-11-23 17:46:40.649173+00"
+ },
+ {
   "id": "998aae8e-16b3-4dca-862d-71182787ddc8",
   "topic_id": "20d64be5-43a9-4dd4-95c3-d57c2fdc4962",
   "title": "3.2.6 Reactions of ions in aqueous solution — Key Terms & Definitions",
@@ -1867,9 +1891,9 @@
   "id": "9b378e2f-83f6-427f-9158-3f5014c14443",
   "topic_id": "d731e71c-1bcb-47b4-8837-644b3fd97e29",
   "title": "Abstract Data Types",
-  "description": "Key terms and facts from the Abstract Data Types study notes.",
+  "description": "Recall cards for Abstract Data Types, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "9c6efa79-24ec-4d37-bf1d-51d03d9a6f89",
@@ -1907,9 +1931,9 @@
   "id": "9dfd43c1-5218-4cd4-a67b-fc1d83d38b26",
   "topic_id": "bebaa1ac-0640-4b08-8f4e-425b352daaa7",
   "title": "Sampling and Estimation",
-  "description": "Key terms and facts from the Sampling and Estimation study notes.",
+  "description": "Recall cards for Sampling and Estimation, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "9e07c540-95f5-4674-81c8-0e32c590b106",
@@ -1963,9 +1987,9 @@
   "id": "a2716338-f90a-4b86-a124-c0ac1cdfa3c4",
   "topic_id": "494eb848-7ffb-489b-9a2c-948fbc58a33c",
   "title": "Exponentials and Logarithms — Key Terms & Definitions",
-  "description": "Rapid-recall cards for Exponentials and Logarithms.",
+  "description": "Recall cards for Exponentials and Logarithms, each tagged with the specification statement it covers.",
   "created_at": "2026-10-19 09:39:56.147114+00",
-  "updated_at": "2026-10-19 09:39:56.147114+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "a3c88f72-637a-48d5-b5f9-fcbfc5d2e5fa",
@@ -2259,9 +2283,9 @@
   "id": "b6d38ab4-e653-4ed5-88d1-f5edf9f032e2",
   "topic_id": "90dafb5f-a72e-400e-ba6f-27981acaf6c3",
   "title": "Proof — Key Terms & Definitions",
-  "description": "Rapid-recall cards for Proof.",
+  "description": "Recall cards for Proof, each tagged with the specification statement it covers.",
   "created_at": "2026-10-19 09:39:56.147114+00",
-  "updated_at": "2026-10-19 09:39:56.147114+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "b6ea80ff-b5c0-47c0-8b81-62e0f417a644",
@@ -2315,9 +2339,9 @@
   "id": "bb3238c1-81b4-4781-8a78-d32a39be7103",
   "topic_id": "628446d9-f59a-4542-a298-a0cd8234fc25",
   "title": "Hypothesis Testing",
-  "description": "Key terms and facts from the Hypothesis Testing study notes.",
+  "description": "Recall cards for Hypothesis Testing, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "bc4c5792-6fad-42fe-8877-5af4c0abe675",
@@ -2411,9 +2435,9 @@
   "id": "c115ca1d-68eb-42df-b051-3dccc761a1d5",
   "topic_id": "965f1ced-091e-4f23-8f27-57fdb3db0b24",
   "title": "Computational Thinking and Problem-Solving",
-  "description": "Key terms and facts from the Computational Thinking and Problem-Solving study notes.",
+  "description": "Recall cards for Computational Thinking and Problem-Solving, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "c1168837-b68d-4489-8a0d-5053e9f0f9d7",
@@ -2605,7 +2629,7 @@
   "title": "Artificial Intelligence — Key Terms & Definitions",
   "description": "Recall cards for Artificial Intelligence, each tagged with the specification statement it covers.",
   "created_at": "2026-11-01 05:45:35.147427+00",
-  "updated_at": "2026-11-01 05:45:35.147427+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "d074747c-17a7-4364-ac94-9157ded15a1b",
@@ -2630,6 +2654,14 @@
   "description": "Rapid-recall cards for Metals.",
   "created_at": "2026-10-24 10:41:57.168372+00",
   "updated_at": "2026-10-24 10:41:57.168372+00"
+ },
+ {
+  "id": "d1a1be09-e35d-4a03-9597-4dc8ffe5f05e",
+  "topic_id": "b8632510-d900-4afc-9155-1bb8289f04c2",
+  "title": "Boolean Algebra and Logic Circuits",
+  "description": "Recall cards for Boolean Algebra and Logic Circuits, each tagged with the specification statement it covers.",
+  "created_at": "2026-11-23 17:43:46.961258+00",
+  "updated_at": "2026-11-23 17:46:40.649173+00"
  },
  {
   "id": "d1a3f043-5a37-452c-b4f8-d82ff94607d2",
@@ -2685,7 +2717,7 @@
   "title": "Electric Circuits — Key Terms & Definitions",
   "description": "Recall cards for Electric Circuits, each tagged with the specification statement it covers.",
   "created_at": "2026-11-03 13:49:05.741909+00",
-  "updated_at": "2026-11-03 13:49:05.741909+00"
+  "updated_at": "2026-11-24 08:28:57.172828+00"
  },
  {
   "id": "d967e4d0-9f86-4014-bcaf-224d8b69d907",
@@ -2851,9 +2883,9 @@
   "id": "e551bfc9-96bf-48fa-8002-4ce1e4309572",
   "topic_id": "9b5eb0a4-aa5e-48cb-9dda-3af34851da61",
   "title": "Poisson Distribution",
-  "description": "Key terms and facts from the Poisson Distribution study notes.",
+  "description": "Recall cards for Poisson Distribution, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "e5de042c-6fec-43a7-ab28-c1a7f5875bf2",
@@ -2955,9 +2987,9 @@
   "id": "f236c551-2062-4dd7-831b-779f826c9e72",
   "topic_id": "ec102c32-7550-40e8-91ec-985ec72ff83c",
   "title": "Data Types and File Organisation",
-  "description": "Key terms and facts from the Data Types and File Organisation study notes.",
+  "description": "Recall cards for Data Types and File Organisation, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.76339+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "f2a9c893-a88f-4738-bb6b-c62ff3a1f554",
@@ -3059,9 +3091,9 @@
   "id": "fb66f416-0798-4f20-8857-210ec9889b83",
   "topic_id": "76639184-3968-4dca-92f4-c5b52f558d8e",
   "title": "Databases and Data Definition",
-  "description": "Key terms and facts from the Databases and Data Definition study notes.",
+  "description": "Recall cards for Databases and Data Definition, each tagged with the specification statement it covers.",
   "created_at": "2026-09-29 18:46:40.165437+00",
-  "updated_at": "2026-09-30 17:20:49.128336+00"
+  "updated_at": "2026-11-24 11:02:54.82189+00"
  },
  {
   "id": "fd41cdf7-c32e-4775-9c05-2ff92f96d9b0",

@@ -858,6 +858,32 @@
     max-width: 620px;
   }
 
+  /* A figure that declares its own width/height is drawn at its design size.
+     The 620px cap above stretched a 380-unit figure by 1.63x, which turned 13px
+     labels into 21px ones and a five-row panel into a 935px poster. Older rows
+     carry no width attribute and keep the cap; a narrow phone still shrinks a
+     declared figure through max-width. */
+  .cm-study figure svg[width] {
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* On a phone the section card's own padding was taking ~22px off each side
+     of an already 379px viewport, so a 380-unit figure was drawn at 302px and
+     its 13px labels arrived at 10px. Tighten the card gutter and let the figure
+     use that gutter; prose keeps a 12px margin from the card edge. */
+  @media (max-width: 640px) {
+    .cm-study .cm-m-section {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .cm-study .cm-notes figure {
+      margin-left: -0.75rem;
+      margin-right: -0.75rem;
+    }
+  }
+
   .cm-study figcaption {
     max-width: 620px;
     margin-top: 0.5rem;
