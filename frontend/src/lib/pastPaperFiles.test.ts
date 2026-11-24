@@ -12,6 +12,7 @@ import {
   paperFileName,
   paperSortKey,
   SESSION_ORDER,
+  sessionOptionsFor,
   sortSessions,
   type ArchivePaper,
 } from "./pastPaperFiles";
@@ -190,6 +191,30 @@ describe("paperSortKey / sortSessions", () => {
   it("knows January as a canonical session, not an unknown extra", () => {
     expect(ALL_SESSIONS).toContain("January");
     expect(SESSION_ORDER).toContain("January");
+  });
+});
+
+describe("sessionOptionsFor", () => {
+  const row = (session: string | null) => ({ title: "paper", session });
+
+  it("lists only the sessions the scoped papers have", () => {
+    // A Cambridge maths AS scope has no January sitting, so the option must not
+    // appear: every selection of it used to empty the archive.
+    const cambridge = [row("May/June"), row("Oct/Nov"), row("Feb/Mar"), row("Specimen")];
+    expect(sessionOptionsFor(cambridge)).toEqual(["Feb/Mar", "May/June", "Oct/Nov", "Specimen"]);
+  });
+
+  it("offers January where the papers actually have it", () => {
+    expect(sessionOptionsFor([row("May/June"), row("January")])).toEqual(["January", "May/June"]);
+  });
+
+  it("ignores rows with no session, de-duplicates, and handles an empty scope", () => {
+    expect(sessionOptionsFor([row(null), row("May/June"), row("May/June")])).toEqual(["May/June"]);
+    expect(sessionOptionsFor([])).toEqual([]);
+  });
+
+  it("keeps a session the calendar does not know, ordered last", () => {
+    expect(sessionOptionsFor([row("Winter"), row("Oct/Nov")])).toEqual(["Oct/Nov", "Winter"]);
   });
 });
 

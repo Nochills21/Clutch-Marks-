@@ -439,6 +439,21 @@ export function sortSessions(a: string, b: string): number {
   return a.localeCompare(b);
 }
 
+/**
+ * The sessions the given papers actually use, in board-calendar order.
+ *
+ * The archive filter used to seed its option list with the whole calendar, which
+ * was harmless while every session existed somewhere and became wrong once
+ * `January` was added: it is OxfordAQA's series, so a Cambridge or IGCSE student
+ * was offered an option whose every selection empties the list. Rows with no
+ * session contribute nothing, and an empty list means "no choice to offer".
+ */
+export function sessionOptionsFor(papers: readonly ArchiveFilterablePaper[]): string[] {
+  const set = new Set<string>();
+  for (const paper of papers) if (paper?.session) set.add(paper.session);
+  return [...set].sort(sortSessions);
+}
+
 /** Anything the archive filter needs from a row. The row may carry more. */
 export interface ArchiveFilterablePaper {
   title: string;

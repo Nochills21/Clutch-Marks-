@@ -38,8 +38,7 @@ import {
   paperLinkLabel,
   paperSortKey,
   officialPaperPage,
-  sortSessions,
-  SESSION_ORDER,
+  sessionOptionsFor,
   filterArchivePapers,
 } from "@/lib/pastPaperFiles";
 import { levelLabel } from "@/lib/levels";
@@ -363,9 +362,9 @@ export default function PastPapers() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [scopedPapers, topics, subjectLevels, subjectFilter, levelFilter, unitPaperByTopic, levelPaperKeys]);
 
-  // Filter options come from the whole archive, so a student can see (and reach)
-  // every board / paper / session on offer. Sessions always include the full
-  // board calendar, `Specimen` included.
+  // Board and paper options come from the whole archive, so a student can reach
+  // every board and paper on offer. Sessions are the exception — see
+  // `sessionOptions` below, which lists only the sittings the scope contains.
   const boardOptions = useMemo(() => {
     const set = new Set<string>();
     (scopedPapers ?? []).forEach((p) => set.add(archiveBoard(p)));
@@ -376,12 +375,6 @@ export default function PastPapers() {
     const set = new Set<string>();
     (scopedPapers ?? []).forEach((p) => set.add(archivePaperGroup(p)));
     return [...set].sort((a, b) => paperSortKey(a).localeCompare(paperSortKey(b)));
-  }, [scopedPapers]);
-
-  const sessionOptions = useMemo(() => {
-    const set = new Set<string>(SESSION_ORDER);
-    (scopedPapers ?? []).forEach((p) => { if (p.session) set.add(p.session); });
-    return [...set].sort(sortSessions);
   }, [scopedPapers]);
 
   // Every filter — search included — runs BEFORE the free-preview slice. It used
@@ -434,6 +427,13 @@ export default function PastPapers() {
     return subjectScoped.filter((p) => codes.includes(String(p.level ?? "").toUpperCase()));
   }, [subjectScoped, levelFilter]);
 
+  // Sessions the papers in scope actually have. Seeding this with the whole board
+  // calendar put `January` — an OxfordAQA series — in front of Cambridge and
+  // IGCSE students, where selecting it could only empty the list. `Specimen`
+  // still appears wherever the scope holds a specimen paper, because it is a
+  // value on the rows like any other.
+  const sessionOptions = useMemo(() => sessionOptionsFor(levelScoped), [levelScoped]);
+
   const matchedPapers = useMemo(() => {
     const base = filterArchivePapers(levelScoped, {
       board: boardFilter,
@@ -473,6 +473,13 @@ export default function PastPapers() {
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE);
   }, [search, yearFilter, subjectFilter, topicFilter, levelFilter, boardFilter, paperFilter, sessionFilter]);
+
+  // A chosen session that the scope no longer has (switching from an OxfordAQA
+  // subject to a Cambridge one) would keep filtering the archive down to nothing
+  // while the option itself has gone from the list, so drop back to all.
+  useEffect(() => {
+    if (sessionFilter !== "all" && !sessionOptions.includes(sessionFilter)) setSessionFilter("all");
+  }, [sessionFilter, sessionOptions]);
 
   return (
     <div className="space-y-8">

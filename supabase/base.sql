@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-24T13:16:28.867Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-24T13:52:50.912Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -957,6 +957,8 @@ alter table public."feedback_messages" drop constraint if exists "feedback_messa
 alter table public."feedback_messages" add constraint "feedback_messages_sender_id_fkey" FOREIGN KEY (sender_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."flashcard_progress" drop constraint if exists "flashcard_progress_flashcard_id_fkey";
 alter table public."flashcard_progress" add constraint "flashcard_progress_flashcard_id_fkey" FOREIGN KEY (flashcard_id) REFERENCES flashcards(id) ON DELETE CASCADE;
+alter table public."flashcard_progress" drop constraint if exists "flashcard_progress_user_id_fkey";
+alter table public."flashcard_progress" add constraint "flashcard_progress_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."flashcard_sets" drop constraint if exists "flashcard_sets_topic_id_fkey";
 alter table public."flashcard_sets" add constraint "flashcard_sets_topic_id_fkey" FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE SET NULL;
 alter table public."flashcards" drop constraint if exists "flashcards_set_id_fkey";
@@ -1023,10 +1025,14 @@ alter table public."past_paper_link_checks" drop constraint if exists "past_pape
 alter table public."past_paper_link_checks" add constraint "past_paper_link_checks_paper_id_fkey" FOREIGN KEY (paper_id) REFERENCES past_papers(id) ON DELETE CASCADE;
 alter table public."past_papers" drop constraint if exists "past_papers_topic_id_fkey";
 alter table public."past_papers" add constraint "past_papers_topic_id_fkey" FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE SET NULL;
+alter table public."practice_attempts" drop constraint if exists "practice_attempts_user_id_fkey";
+alter table public."practice_attempts" add constraint "practice_attempts_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."profiles" drop constraint if exists "profiles_user_id_fkey";
 alter table public."profiles" add constraint "profiles_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."question_bookmarks" drop constraint if exists "question_bookmarks_question_id_fkey";
 alter table public."question_bookmarks" add constraint "question_bookmarks_question_id_fkey" FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+alter table public."question_bookmarks" drop constraint if exists "question_bookmarks_user_id_fkey";
+alter table public."question_bookmarks" add constraint "question_bookmarks_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."question_timings" drop constraint if exists "question_timings_question_id_fkey";
 alter table public."question_timings" add constraint "question_timings_question_id_fkey" FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE SET NULL;
 alter table public."question_timings" drop constraint if exists "question_timings_quiz_id_fkey";
@@ -1059,6 +1065,8 @@ alter table public."study_materials" drop constraint if exists "study_materials_
 alter table public."study_materials" add constraint "study_materials_paper_id_fkey" FOREIGN KEY (paper_id) REFERENCES spec_papers(id) ON DELETE SET NULL;
 alter table public."study_materials" drop constraint if exists "study_materials_topic_id_fkey";
 alter table public."study_materials" add constraint "study_materials_topic_id_fkey" FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE;
+alter table public."study_plans" drop constraint if exists "study_plans_user_id_fkey";
+alter table public."study_plans" add constraint "study_plans_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."study_sessions" drop constraint if exists "study_sessions_user_id_fkey";
 alter table public."study_sessions" add constraint "study_sessions_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public."subject_levels" drop constraint if exists "subject_levels_subject_id_fkey";
