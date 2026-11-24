@@ -20,6 +20,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "2.0.1",
+    title: "The right papers, the honest counts",
+    changes: [
+      "The past-paper filter offers only the sittings your qualification actually has, so a Cambridge subject no longer shows an empty January option, and OxfordAQA's January papers sort with the other sittings instead of after the specimen papers.",
+      "Physics practice links follow your level: fourteen AS papers were filed against the A2 Quantum Physics topic, so a missed AS question queued A2 revision. Those sittings now point at a paper from their own level, and Quantum Physics keeps the A2 papers that belong to it.",
+      "Progress counts real students only. Leftover history from deleted test accounts was cleared — 574 rows of card reviews, practice attempts, bookmarks and study plans — so your figures reflect work done by accounts that exist.",
+    ],
+  },
+  {
     version: "2.0.0",
     title: "Every topic, fully taught",
     changes: [

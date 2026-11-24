@@ -9,7 +9,7 @@ export const DOWNLOAD_GATE_KEY = "cm-download-email";
 // prerelease, not the auto-update latest release. Keep the version in the
 // filename: a new build must use a new asset URL.
 export const RELEASE_BASE =
-  "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download/v2.0.0-downloads";
+  "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download/v2.0.1-downloads";
 
 export type DownloadApp = {
   platform: "Android" | "Windows";
@@ -35,8 +35,8 @@ export const DOWNLOAD_APPS: readonly DownloadApp[] = [
     meta: "APK, 113 MB, Android 7.0+",
     description:
       "The same Clutch Marks in a phone-sized app: notes, quizzes and past papers, with your account and progress in sync.",
-    file: `${RELEASE_BASE}/clutchmarks-2.0.0-release.apk`,
-    downloadName: "clutchmarks-2.0.0-release.apk",
+    file: `${RELEASE_BASE}/clutchmarks-2.0.1-release.apk`,
+    downloadName: "clutchmarks-2.0.1-release.apk",
     action: "Download APK",
     note: "Not on Google Play yet — install the APK directly.",
     warning: null,
@@ -47,8 +47,8 @@ export const DOWNLOAD_APPS: readonly DownloadApp[] = [
     meta: "Installer, 114 MB, Windows 10 & 11",
     description:
       "The full app in its own window, with the desktop shell and the same account, notes and progress as the site.",
-    file: `${RELEASE_BASE}/Clutch-Marks-Setup-2.0.0.exe`,
-    downloadName: "Clutch-Marks-Setup-2.0.0.exe",
+    file: `${RELEASE_BASE}/Clutch-Marks-Setup-2.0.1.exe`,
+    downloadName: "Clutch-Marks-Setup-2.0.1.exe",
     action: "Download for Windows",
     note: "Installs for your user account; no admin rights needed.",
     warning: "This build is not code-signed, so Windows may show a SmartScreen warning.",

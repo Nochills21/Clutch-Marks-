@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Download, FileText, Monitor, ShieldAlert, ShieldCheck, Smartphone } from "lucide-react";
 import { captureAttribution, track } from "@/lib/analytics";
+import { APP_VERSION } from "@/lib/changelog";
 import {
   DOWNLOAD_APPS,
   DOWNLOAD_GATE_KEY,
@@ -77,7 +78,7 @@ export default function Downloads() {
           <h2 id="app-downloads-heading" className="text-lg font-semibold">
             Apps for Android &amp; Windows
           </h2>
-          <Badge variant="secondary" className="text-xs">Version 2.0.0</Badge>
+          <Badge variant="secondary" className="text-xs">{`Version ${APP_VERSION}`}</Badge>
         </div>
         <p className="text-sm text-muted-foreground">
           Pick your device — each button downloads that platform's installer straight from this page.

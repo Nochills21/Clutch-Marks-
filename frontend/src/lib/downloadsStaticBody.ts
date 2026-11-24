@@ -12,6 +12,7 @@
  * already in localStorage still sees the gate for the same brief moment the React
  * page shows it while its effect reads storage.
  */
+import { APP_VERSION } from "./changelog";
 import { DOWNLOAD_APPS, type DownloadApp } from "./downloadsContent";
 
 const escapeHtml = (value: string) =>
@@ -67,7 +68,7 @@ export function downloadsBodyHtml(): string {
   <section id="apps" aria-labelledby="app-downloads-heading" class="scroll-mt-24 space-y-3">
     <div class="flex items-center justify-between gap-3">
       <h2 id="app-downloads-heading" class="text-lg font-semibold">Apps for Android &amp; Windows</h2>
-      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version 2.0.0</div>
+      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version ${APP_VERSION}</div>
     </div>
     <p class="text-sm text-muted-foreground">Pick your device — each button downloads that platform's installer straight from this page.</p>
     <div class="grid gap-4 sm:grid-cols-2">

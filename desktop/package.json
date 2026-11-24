@@ -1,7 +1,7 @@
 {
   "name": "clutchmarks-desktop",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Windows desktop shell for Clutch Marks. The web app lives at the repo root and is untouched by this package.",
   "main": "main.cjs",
   "scripts": {
