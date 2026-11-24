@@ -140,7 +140,12 @@ function parseFileName(file: string): { kind: "paper" | "mark_scheme"; session: 
     year = Number(m[2]);
     if (mon === "june" || mon === "may") session = "May/June";
     else if (mon === "october" || mon === "november") session = "Oct/Nov";
-    else if (mon === "march" || mon === "february" || mon === "january") session = "Feb/Mar";
+    // January is its own series (OxfordAQA runs one and titles its pages that
+    // way), so it is not folded into Cambridge's February/March sitting. This
+    // used to map january → "Feb/Mar", which disagreed with the 130 archive
+    // rows that say "January" and could never score a match against them.
+    else if (mon === "january") session = "January";
+    else if (mon === "march" || mon === "february") session = "Feb/Mar";
   }
   return { kind, session, year };
 }

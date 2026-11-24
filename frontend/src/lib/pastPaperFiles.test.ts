@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALL_SESSIONS,
   archiveBoard,
   archivePaperGroup,
   archivePaperKeys,
@@ -10,6 +11,7 @@ import {
   parsePaperFileName,
   paperFileName,
   paperSortKey,
+  SESSION_ORDER,
   sortSessions,
   type ArchivePaper,
 } from "./pastPaperFiles";
@@ -179,8 +181,15 @@ describe("paperSortKey / sortSessions", () => {
   });
 
   it("orders sessions by the board calendar with specimens last", () => {
-    const sessions = ["Specimen", "Oct/Nov", "May/June", "Feb/Mar", "Other"];
-    expect([...sessions].sort(sortSessions)).toEqual(["Feb/Mar", "May/June", "Oct/Nov", "Specimen", "Other"]);
+    // January leads because it is the first sitting of a calendar year, and 130
+    // OxfordAQA rows use it (measured 2026-11-24); it used to sort after Specimen.
+    const sessions = ["Specimen", "Oct/Nov", "May/June", "Feb/Mar", "January", "Other"];
+    expect([...sessions].sort(sortSessions)).toEqual(["January", "Feb/Mar", "May/June", "Oct/Nov", "Specimen", "Other"]);
+  });
+
+  it("knows January as a canonical session, not an unknown extra", () => {
+    expect(ALL_SESSIONS).toContain("January");
+    expect(SESSION_ORDER).toContain("January");
   });
 });
 

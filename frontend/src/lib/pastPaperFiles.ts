@@ -45,7 +45,17 @@ export interface PaperFileMatch {
   reason: string;
 }
 
-const SESSIONS = ["Feb/Mar", "May/June", "Oct/Nov"];
+/**
+ * The sittings the archive files papers into.
+ *
+ * `January` is its own series, not a variant of Cambridge's February/March one:
+ * OxfordAQA International A-level runs it, and its resource pages are titled
+ * "January 2026 past papers". Measured 2026-11-24, 130 archive rows carry it and
+ * every one is OxfordAQA AS/A2 (biology, chemistry, physics, mathematics). It
+ * was missing from this list, so `sortSessions` ranked those papers after the
+ * specimen papers — the year's first sitting listed last.
+ */
+const SESSIONS = ["January", "Feb/Mar", "May/June", "Oct/Nov"];
 
 /** `(0478/12)` or `(WMA12/01)` — the board's code + paper number. */
 const TITLE_CODE_RE = /\(([A-Z]{2,4}\d{2,4}|\d{4})\s*\/\s*(\d{1,3})\)/i;
@@ -98,7 +108,15 @@ function sessionFromLetter(letter: string): string | null {
   return null;
 }
 
-/** Month of an Edexcel-style yyyymmdd date → the session the archive uses. */
+/**
+ * Month of an Edexcel-style yyyymmdd date → the session the archive uses.
+ *
+ * A January *date* stays `Feb/Mar` here on purpose: Edexcel's January IAL
+ * sitting is filed under Feb/Mar across the archive (docs/past-papers.md, the
+ * 2026-10-31 calendar pass), so a `…_20240118` file must keep matching those
+ * rows. The `January` series label belongs to the OxfordAQA rows and to the
+ * month-name filenames the harvester reads, not to this date form.
+ */
 function sessionFromMonth(month: number): string | null {
   if (month >= 1 && month <= 3) return "Feb/Mar";
   if (month >= 5 && month <= 6) return "May/June";
@@ -411,7 +429,7 @@ export const ALL_SESSIONS = SESSIONS;
 
 /** Sessions the boards run, in calendar order. `Specimen` is included so the
  *  sample papers (which carry their own session) are always reachable. */
-export const SESSION_ORDER = ["Feb/Mar", "May/June", "Oct/Nov", "Specimen"];
+export const SESSION_ORDER = ["January", "Feb/Mar", "May/June", "Oct/Nov", "Specimen"];
 
 /** Order sessions by the board calendar, extras last. */
 export function sortSessions(a: string, b: string): number {
