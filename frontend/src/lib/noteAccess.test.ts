@@ -1,7 +1,8 @@
-// Notes are paid content. These assertions exist because several surfaces
-// resolve note locks independently; a change here that only some of them honour
-// shows up as a note that opens from the subject hub and is refused on its own
-// page.
+// Notes are paid content, with one preview note per subject-level. These
+// assertions exist because several surfaces resolve note locks independently; a
+// change here that only some of them honour shows up as a note that opens from
+// the subject hub and is refused on its own page. The pick must also match
+// `public.note_is_free()` in SQL, or the row marked open has no body.
 import { describe, expect, it } from "vitest";
 import {
   FREE_NOTE_PREVIEW_LIMIT,
@@ -10,21 +11,35 @@ import {
   newestFirst,
   openableIdsAcrossLevels,
   openableNoteIds,
+  previewNoteId,
 } from "./noteAccess";
 
 const note = (id: string, created_at: string, material_type = "notes") => ({ id, created_at, material_type });
 
 describe("noteAccess", () => {
-  it("has no free note preview", () => {
-    expect(FREE_NOTE_PREVIEW_LIMIT).toBe(0);
+  it("previews exactly one note per level", () => {
+    expect(FREE_NOTE_PREVIEW_LIMIT).toBe(1);
   });
 
-  it("locks every note on the free plan", () => {
+  it("opens the level's preview note on the free plan", () => {
     const level = [
       note("old", "2026-01-01T00:00:00Z"),
       note("new", "2026-03-01T00:00:00Z"),
     ];
-    expect(openableNoteIds(level, false).size).toBe(0);
+    expect([...openableNoteIds(level, false)]).toEqual(["new"]);
+  });
+
+  it("prefers a full note over a newer summary, as the SQL picker does", () => {
+    const level = [
+      note("note", "2026-01-01T00:00:00Z", "notes"),
+      note("summary", "2026-06-01T00:00:00Z", "summary"),
+    ];
+    expect(previewNoteId(level)).toBe("note");
+    expect([...openableNoteIds(level, false)]).toEqual(["note"]);
+  });
+
+  it("locks a level with no readable notes", () => {
+    expect(openableNoteIds([], false).size).toBe(0);
   });
 
   it("gives a paid reader everything", () => {
@@ -32,16 +47,18 @@ describe("noteAccess", () => {
     expect([...openableNoteIds(level, true)].sort()).toEqual(["a", "b"]);
   });
 
-  it("locks a mixed-level library for free readers", () => {
+  it("opens one preview in each level of a mixed-level library", () => {
     const library = [
-      note("ol", "2026-05-01T00:00:00Z"),
-      note("as", "2026-04-01T00:00:00Z"),
-    ].map((n, i) => ({ ...n, subject_level_id: i === 0 ? "ol-bio" : "as-bio" }));
+      note("ol-new", "2026-05-01T00:00:00Z"),
+      note("ol-old", "2026-01-01T00:00:00Z"),
+      note("as-new", "2026-04-01T00:00:00Z"),
+      note("as-old", "2026-02-01T00:00:00Z"),
+    ].map((n, i) => ({ ...n, subject_level_id: i < 2 ? "ol-bio" : "as-bio" }));
 
-    expect(openableIdsAcrossLevels(library, false).size).toBe(0);
+    expect([...openableIdsAcrossLevels(library, false)].sort()).toEqual(["as-new", "ol-new"]);
   });
 
-  it("opens only the teacher's level, not the whole library", () => {
+  it("opens the teacher's whole level and only a preview elsewhere", () => {
     const library = [
       note("ol-new", "2026-05-01T00:00:00Z"),
       note("ol-old", "2026-01-01T00:00:00Z"),
@@ -50,6 +67,7 @@ describe("noteAccess", () => {
     ].map((n, i) => ({ ...n, subject_level_id: i < 2 ? "ol-bio" : "as-bio" }));
 
     expect([...openableIdsAcrossLevels(library, false, new Set(["ol-bio"]))].sort()).toEqual([
+      "as-new",
       "ol-new",
       "ol-old",
     ]);
@@ -72,10 +90,23 @@ describe("noteAccess", () => {
     expect(isLockedNote("open", new Set(["open"]))).toBe(false);
   });
 
-  it("returns an empty set for a known free level and null when unresolved", async () => {
-    await expect(fetchOpenableNoteIdsForLevel("some-level", false)).resolves.toEqual(new Set());
-    await expect(fetchOpenableNoteIdsForLevel(undefined, false)).resolves.toBeNull();
+  it("resolves a free level to its preview, and null when unresolved or paid", async () => {
+    const load = async () => [
+      note("old", "2026-01-01T00:00:00Z"),
+      note("new", "2026-02-01T00:00:00Z"),
+    ];
+    await expect(fetchOpenableNoteIdsForLevel("some-level", false, load)).resolves.toEqual(
+      new Set(["new"]),
+    );
+    await expect(fetchOpenableNoteIdsForLevel(undefined, false, load)).resolves.toBeNull();
     // A paid reader skips the query entirely: null means nothing is locked.
     await expect(fetchOpenableNoteIdsForLevel("some-level", true)).resolves.toBeNull();
+  });
+
+  it("fails closed when the level's notes cannot be read", async () => {
+    const load = async () => {
+      throw new Error("offline");
+    };
+    await expect(fetchOpenableNoteIdsForLevel("some-level", false, load)).resolves.toEqual(new Set());
   });
 });

@@ -8,8 +8,9 @@
 //
 // The entitlement is now decided in SQL, twice — `lesson_bodies()` and
 // `note_bodies()` — re-implementing the same rule the two access modules apply
-// (admin, active plan, or teacher of that subject). Notes and lessons are paid
-// content; past papers are the free resource. This module is only the transport.
+// (admin, active plan, teacher of that subject, or the level's one preview note
+// for `note_bodies`). Otherwise notes and lessons are paid content; past papers
+// are the free resource. This module is only the transport.
 //
 // A body the caller may not read comes back as **no row**, not as an error, so a
 // locked page renders its lock instead of a failure card. That is deliberate:

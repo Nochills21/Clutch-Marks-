@@ -76,7 +76,7 @@ ${rows}
     <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
 ${PLAN_FEATURES.map((feature) => `      <li style="margin:0 0 .25rem">${escapeHtml(feature)}</li>`).join("\n")}
     </ul>
-    <p style="margin:0 0 1rem">Every paid plan starts with a ${TRIAL_DAYS}-day free trial with full access: nothing is charged during it, and cancelling before it ends costs nothing. Payment is handled by Stripe by card or Apple Pay; the free plan (past papers and browsing every level) needs no card. See the <a href="/refunds" style="color:inherit">refund policy</a> for what happens when a payment is taken at the end of a trial.</p>
+    <p style="margin:0 0 1rem">Every paid plan starts with a ${TRIAL_DAYS}-day free trial with full access: nothing is charged during it, and cancelling before it ends costs nothing. Payment is handled by Stripe by card or Apple Pay; the free plan (past papers, one preview note per level and browsing every level) needs no card. See the <a href="/refunds" style="color:inherit">refund policy</a> for what happens when a payment is taken at the end of a trial.</p>
     <h2 style="font-size:1.15rem;margin:1.5rem 0 .5rem">Frequently asked questions</h2>
 ${faq}
     <p style="margin:1.5rem 0 0">Prices are in US dollars. Read the <a href="/terms" style="color:inherit">terms of service</a> and the <a href="/privacy" style="color:inherit">privacy policy</a>, or browse <a href="/subjects" style="color:inherit">every subject and level</a>.</p>`;

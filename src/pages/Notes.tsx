@@ -27,7 +27,13 @@ import { usePlanAccess } from "@/components/PreviewLimit";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { isLockedNote, openableIdsAcrossLevels } from "@/lib/noteAccess";
 import { fetchNoteBodies } from "@/lib/contentBodies";
-import { ALL_PAPERS, filterNotesByPaper, paperCounts, paperOptions, papersForNotes } from "@/lib/paperFilter";
+import {
+  ALL_PAPERS,
+  filterNotesByPaperChoice,
+  paperChoiceCounts,
+  paperChoicesFor,
+  papersForNotesAcrossLevels,
+} from "@/lib/paperFilter";
 import { PAPER_MANIFEST } from "@/lib/paperManifest.generated";
 
 export interface NoteRow {
@@ -306,49 +312,61 @@ export default function Notes() {
 
   // ---- paper filter --------------------------------------------------------
   // A paper label is level-specific — "Paper 1" is a different examination in
-  // Physics than in Maths — so the selector only appears when exactly one
-  // subject+level is in scope. Membership is derived from `past_papers`: a note
-  // belongs to a paper when its topic has one for it (see lib/paperFilter and
-  // the generated paperManifest). Nothing is tagged by hand.
-  const paperScopeLevelId = useMemo(() => {
-    const ids = new Set(visible.map((n) => n.subject_level_id).filter(Boolean));
-    return ids.size === 1 ? [...ids][0] : null;
+  // Physics than in Maths — so every option names its level: "Mathematics AS ·
+  // Paper 1". The selector no longer waits for the shelf to be narrowed to one
+  // subject+level; it offers the papers of every level currently on screen,
+  // which is what the default (all picked subjects) view shows. Membership is
+  // derived from `past_papers`: a note belongs to a paper when its topic has one
+  // for it (see lib/paperFilter and the generated paperManifest). Nothing is
+  // tagged by hand.
+  const paperLevels = useMemo(() => {
+    const visibleLevels = new Set(visible.map((n) => n.subject_level_id).filter(Boolean));
+    return PAPER_MANIFEST.filter((entry) => visibleLevels.has(entry.levelId));
   }, [visible]);
-  const paperScope = useMemo(
-    () =>
-      paperScopeLevelId
-        ? PAPER_MANIFEST.find((entry) => entry.levelId === paperScopeLevelId) ?? null
-        : null,
-    [paperScopeLevelId],
+  const paperChoices = useMemo(() => paperChoicesFor(paperLevels), [paperLevels]);
+  const selectedPaper = useMemo(
+    () => (paper === ALL_PAPERS ? null : paperChoices.find((choice) => choice.value === paper) ?? null),
+    [paper, paperChoices],
   );
-  // A level can be fully in scope and still have no papers on file — every
-  // Edexcel level today. The selector cannot offer anything there, and the
-  // "choose a single subject and level" hint would be false advice, because the
-  // student already did. Say what is actually missing instead.
-  const paperScopeEmpty = !!paperScopeLevelId && !paperScope;
-  const paperScopeEmptyLabel =
-    paperScopeEmpty && visible[0]
-      ? `${visible[0].subject_name} ${levelLabel(visible[0].level)}`
-      : null;
-  const countsByPaper = useMemo(() => paperCounts(visible, paperScope), [visible, paperScope]);
+  // Levels on screen with no papers at all — every Edexcel level today. The
+  // selector cannot offer anything for them, but it must not stay silent: a
+  // mixed shelf would otherwise filter only half of what the student can see.
+  const levelsWithoutPapers = useMemo(() => {
+    const named = new Map<string, string>();
+    for (const n of visible) {
+      if (!n.subject_level_id || n.subject_id === "none") continue;
+      if (paperLevels.some((entry) => entry.levelId === n.subject_level_id)) continue;
+      named.set(n.subject_level_id, `${n.subject_name} ${levelLabel(n.level)}`);
+    }
+    return [...named.values()];
+  }, [visible, paperLevels]);
+  const countsByPaper = useMemo(
+    () => paperChoiceCounts(visible, paperLevels),
+    [visible, paperLevels],
+  );
   // The filter's inverse: which papers each row is examined in. Shown only on an
   // unfiltered shelf — once a paper is selected every row carries the same label,
   // which is noise, and the shelf is already narrowed to it.
-  const showPaperTags = !!paperScope && paper === ALL_PAPERS;
+  const showPaperTags = paperChoices.length > 0 && paper === ALL_PAPERS;
   const notePapers = useMemo(
     // Skipped while a paper is selected: every row would carry the same label.
-    () => (showPaperTags ? papersForNotes(visible, paperScope) : new Map<string, string[]>()),
-    [visible, paperScope, showPaperTags],
+    () =>
+      showPaperTags
+        ? papersForNotesAcrossLevels(visible, paperLevels)
+        : new Map<string, string[]>(),
+    [visible, paperLevels, showPaperTags],
   );
-  // Changing subject or level can leave a paper selected that the new level does
-  // not examine; clearing it beats filtering by a paper that does not exist here
+  // Changing subject, level or search can leave a paper selected that is no
+  // longer offered; clearing it beats filtering by an option that is not there
   // (which would show an empty shelf with no explanation).
   useEffect(() => {
-    if (paper !== ALL_PAPERS && !paperOptions(paperScope).includes(paper)) setPaper(ALL_PAPERS);
-  }, [paper, paperScope]);
+    if (paper !== ALL_PAPERS && !paperChoices.some((choice) => choice.value === paper)) {
+      setPaper(ALL_PAPERS);
+    }
+  }, [paper, paperChoices]);
   const paperFiltered = useMemo(
-    () => filterNotesByPaper(visible, paperScope, paper),
-    [visible, paperScope, paper],
+    () => filterNotesByPaperChoice(visible, paperLevels, selectedPaper),
+    [visible, paperLevels, selectedPaper],
   );
 
   // Notes are paid content. Computed from the whole library, not the filtered
@@ -413,10 +431,10 @@ export default function Notes() {
         <p className="mt-3 text-sm text-muted-foreground">
           {loading
             ? "Loading notes…"
-            : paperFiltered.length === 0
-              ? paper === ALL_PAPERS
-                ? "No notes in this view"
-                : `No notes for ${paper} in this view`
+                          : paperFiltered.length === 0
+                ? paper === ALL_PAPERS
+                  ? "No notes in this view"
+                  : `No notes for ${selectedPaper?.label ?? "this paper"} in this view`
               : // Study ticks are per-account: promising a progress figure to a
                 // visitor who has no account to record it against was a number
                 // that could never move.
@@ -463,21 +481,21 @@ export default function Notes() {
             <SelectItem value="summary">Summaries</SelectItem>
           </SelectContent>
         </Select>
-        {!paperScopeEmpty && (
-          <Select value={paper} onValueChange={setPaper} disabled={!paperScope}>
+        {paperChoices.length > 0 && (
+          <Select value={paper} onValueChange={setPaper}>
             <SelectTrigger
-              className="w-full sm:w-[170px]"
-              aria-label={`Exam paper: ${paperScope ? (paper === ALL_PAPERS ? "All papers" : paper) : "Paper"}`}
-              title={paperScope ? `Filter by paper — ${paperScope.subjectName} ${paperScope.level}` : "Choose one subject and level to filter by paper"}
+              className="w-full sm:w-[300px]"
+              aria-label={`Exam paper: ${selectedPaper ? selectedPaper.label : "All papers"}`}
+              title="Filter by paper — every subject and level on screen is offered"
             >
               <SelectValue placeholder="Paper" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL_PAPERS}>All papers</SelectItem>
-              {paperOptions(paperScope).map((label) => (
-                <SelectItem key={label} value={label}>
-                  {label}
-                  {countsByPaper[label] ? ` · ${countsByPaper[label]}` : ""}
+              {paperChoices.map((choice) => (
+                <SelectItem key={choice.value} value={choice.value}>
+                  {choice.label}
+                  {countsByPaper[choice.value] ? ` · ${countsByPaper[choice.value]}` : ""}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -485,14 +503,13 @@ export default function Notes() {
         )}
       </div>
 
-      {paperScopeEmpty ? (
+      {paperChoices.length === 0 && visible.length > 0 ? (
         <p className="text-xs text-muted-foreground">
-          No past papers are on file for {paperScopeEmptyLabel ?? "this level"} yet, so these
-          notes can't be filtered by paper.
-        </p>
-      ) : !paperScope && paper === ALL_PAPERS && visible.length > 0 ? (
-        <p className="text-xs text-muted-foreground">
-          To filter notes by exam paper, choose a single subject and level above.
+          {levelsWithoutPapers.length > 0
+            ? `No past papers are on file for ${
+                levelsWithoutPapers.length === 1 ? levelsWithoutPapers[0] : "these levels"
+              } yet, so these notes can't be filtered by paper.`
+            : "No past papers are on file for this view yet, so these notes can't be filtered by paper."}
         </p>
       ) : null}
       {topicFilter && (
@@ -520,7 +537,7 @@ export default function Notes() {
             <FileText className="h-9 w-9 text-muted-foreground/30 mb-3" />
             <p className="text-sm text-muted-foreground">
               {paper !== ALL_PAPERS
-                ? `No notes in ${paper} for this view — this level's notes sit on other papers.`
+                ? `No notes in ${selectedPaper?.label ?? "this paper"} for this view — this level's notes sit on other papers.`
                 : "No notes match your search."}
             </p>
           </CardContent>

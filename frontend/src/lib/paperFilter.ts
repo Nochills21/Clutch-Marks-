@@ -150,3 +150,130 @@ export function paperCounts<T extends NoteLike>(
   }
   return counts;
 }
+
+/* --- Level-qualified choices ------------------------------------------- */
+
+/**
+ * One selectable paper, named with its level: "Mathematics AS · Paper 1".
+ *
+ * A bare label is not an option. "Paper 1" means a different examination in
+ * Physics than in Mathematics, and the previous selector could only offer a
+ * label once the shelf had been narrowed to one subject+level — so the default
+ * view (every picked subject) had a dead control. The level is part of the
+ * choice, and part of the value, so two levels' "Paper 1" cannot collide.
+ */
+export interface PaperChoice {
+  /** Stable select value: `<levelId>::<paper>`. Never shown. */
+  value: string;
+  levelId: string;
+  subjectName: string;
+  /** Raw level code (`OL`, `IGCSE`, `AS`, `A2`). */
+  level: string;
+  paper: string;
+  /** "Mathematics AS · Paper 1" — what the option says. */
+  label: string;
+}
+
+/** Codes a student reads in one word; "AS Level" is a heading, not a qualifier. */
+const SHORT_LEVEL: Record<string, string> = {
+  OL: "IGCSE",
+  IGCSE: "IGCSE",
+  AS: "AS",
+  A2: "A2",
+};
+
+const LEVEL_ORDER = ["OL", "IGCSE", "AS", "A2"];
+
+const levelRank = (level: string) => {
+  const at = LEVEL_ORDER.indexOf(level.toUpperCase());
+  return at === -1 ? LEVEL_ORDER.length : at;
+};
+
+export function paperChoiceValue(levelId: string, paper: string): string {
+  return `${levelId}::${paper}`;
+}
+
+/**
+ * Every paper examined in any of these levels, qualified and ordered.
+ * Subject alphabetically, then level from the lowest a student meets, then
+ * paper number. Levels with no manifest entry contribute nothing — the caller
+ * names them instead of pretending the filter covers them.
+ */
+export function paperChoicesFor(levels: readonly PaperLevel[]): PaperChoice[] {
+  const choices: PaperChoice[] = [];
+  for (const level of levels) {
+    const short = SHORT_LEVEL[level.level.toUpperCase()] ?? level.level;
+    for (const paper of paperOptions(level)) {
+      choices.push({
+        value: paperChoiceValue(level.levelId, paper),
+        levelId: level.levelId,
+        subjectName: level.subjectName,
+        level: level.level,
+        paper,
+        label: `${level.subjectName} ${short} · ${paper}`,
+      });
+    }
+  }
+  return choices.sort(
+    (a, b) =>
+      a.subjectName.localeCompare(b.subjectName) ||
+      levelRank(a.level) - levelRank(b.level) ||
+      comparePapers(a.paper, b.paper) ||
+      a.levelId.localeCompare(b.levelId),
+  );
+}
+
+/**
+ * Note ids that survive one choice. The level is matched too: the same topic id
+ * cannot leak in from a different level, and a choice for a level no longer on
+ * screen matches nothing rather than widening to the whole shelf.
+ */
+export function filterNotesByPaperChoice<T extends NoteLike>(
+  notes: readonly T[],
+  levels: readonly PaperLevel[],
+  choice: PaperChoice | null | undefined,
+): T[] {
+  if (!choice) return [...notes];
+  const level = levels.find((entry) => entry.levelId === choice.levelId);
+  if (!level) return [];
+  const topics = paperTopicSet(level, choice.paper);
+  if (!topics) return [];
+  return notes.filter(
+    (note) =>
+      note.subject_level_id === choice.levelId &&
+      note.topic_id !== null &&
+      topics.has(note.topic_id),
+  );
+}
+
+/** Notes per choice, keyed by its `value` — for the option copy. */
+export function paperChoiceCounts<T extends NoteLike>(
+  notes: readonly T[],
+  levels: readonly PaperLevel[],
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const level of levels) {
+    const inLevel = notes.filter((note) => note.subject_level_id === level.levelId);
+    for (const paper of paperOptions(level)) {
+      counts[paperChoiceValue(level.levelId, paper)] = filterNotesByPaper(inLevel, level, paper).length;
+    }
+  }
+  return counts;
+}
+
+/**
+ * Topic → papers for a shelf spanning several levels. Labels are unqualified
+ * here because a row already prints its subject and level beside the title;
+ * qualifying every badge would repeat that line.
+ */
+export function papersForNotesAcrossLevels<T extends NoteLike & { id: string }>(
+  notes: readonly T[],
+  levels: readonly PaperLevel[],
+): Map<string, string[]> {
+  const labels = new Map<string, string[]>();
+  for (const level of levels) {
+    const inLevel = notes.filter((note) => note.subject_level_id === level.levelId);
+    for (const [id, papers] of papersForNotes(inLevel, level)) labels.set(id, papers);
+  }
+  return labels;
+}

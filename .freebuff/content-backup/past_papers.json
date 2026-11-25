@@ -336,6 +336,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "022d637c-6b5e-4102-9a8a-e3b5f7e0fded",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2016,
+  "session": "Specimen",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "025eaf19-eda7-405e-a5b0-193abfc8f42e",
   "title": "Edexcel IAL Maths — Pure Mathematics P3 (WMA13/01)",
   "year": 2017,
@@ -430,6 +446,38 @@
   "subject_slug": "mathematics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "0340e3cd-fafe-419e-a2b6-fc1be1238e1d",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1P",
+  "topic_id": "f0c1b680-8b9e-4005-bab9-8cddac445829",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "034d4d09-4d4c-46ed-bd73-26210a94001a",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1F",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "03708068-425f-4e90-bdd9-23a7b254d8c8",
@@ -960,6 +1008,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "080189ba-64b5-4bba-a3e4-b7786d3c7245",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2P",
+  "topic_id": "c1d42ba6-3a23-4987-b086-047c9431a4c2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "0819576c-352c-4193-a48e-e9a5a606aa73",
   "title": "Edexcel IAL Biology — Unit 3: Practical Biology and Research Skills (WBI13/01)",
   "year": 2026,
@@ -1328,6 +1392,38 @@
   "has_mark_scheme": false
  },
  {
+  "id": "0accba2f-dcbb-4951-9e0c-f208cb053e55",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1F",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "0aeddc2f-1b52-420a-b4ff-f46060e7392d",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1F",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "0b0b6b1a-d42d-4d7e-861f-f0934b43d7bd",
   "title": "Cambridge International AS Level Computer Science 9618 — Paper 1",
   "year": 2019,
@@ -1389,6 +1485,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "0bb34766-5baf-46b6-8cc4-4c543b481fbf",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1P",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -1646,6 +1758,22 @@
   "subject_slug": "physics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "0d4fca45-1ae9-47c4-80b1-e7cd7eb18576",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "a9965e05-6635-48f3-bae9-59bfc0f452da",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "0d9b135d-24eb-4590-a3ee-48029aae1d24",
@@ -1968,6 +2096,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "0fbf0188-1cc1-4fca-89c5-044302eb4001",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1H",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "0fcef31e-e6b2-4eca-8eb4-594c3754b637",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3",
   "year": 2026,
@@ -2208,6 +2352,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "117c1aaf-9b2a-4cf7-8432-eab90ad9a651",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2P",
+  "topic_id": "c1d42ba6-3a23-4987-b086-047c9431a4c2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "11a4b73e-d7c5-4e86-95c8-c019e6651ce6",
   "title": "Cambridge International AS Level Mathematics 9709 — Paper 1: Pure Mathematics 1",
   "year": 2020,
@@ -2398,6 +2558,22 @@
   "subject_slug": "physics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "130aadd7-8ff0-4de2-ac02-b8ea937c5bd7",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1P",
+  "topic_id": "f0c1b680-8b9e-4005-bab9-8cddac445829",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "130b8e70-e9cc-4fc3-bf88-ed24daeb6b7d",
@@ -3005,6 +3181,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "17a6e3a2-907f-48fc-9ebe-ccb3ed136f38",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1P",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -3792,6 +3984,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "1d8dfe18-1dee-4426-87ba-6c97aceb0b4f",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1H",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "1d9eeb61-ec17-4370-9ceb-1ded6c0189e0",
   "title": "Computer Science 9618 — Paper 4: Practical",
   "year": 2023,
@@ -4221,6 +4429,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "20b052de-e5fe-4aa7-9ff5-759f4252dcab",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -4816,6 +5040,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "2598e861-53af-47d0-95cf-c24f0297ec78",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1H",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "25b9dd25-8229-4bfc-9e07-004d7c02b15e",
   "title": "Edexcel IAL Maths — Pure Mathematics P1 (WMA11/01)",
   "year": 2020,
@@ -5136,6 +5376,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "27a8e819-595f-4022-92eb-4c851cd6e245",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2016,
+  "session": "Specimen",
+  "paper_number": "Paper 1F",
+  "topic_id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "27aa2b3d-c96d-4a9f-8de6-a42087ac184f",
   "title": "Cambridge IGCSE Physics 0625 — Paper 4: Theory Extended (0625/42)",
   "year": 2026,
@@ -5200,6 +5456,38 @@
   "has_mark_scheme": true
  },
  {
+  "id": "284cdbb6-df93-4858-a47f-f62e87a29765",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "2855ea6d-77aa-40ad-96c9-a2fa94962f85",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "2862daff-2cc2-40e2-b58b-54a84abce9d8",
   "title": "Computer Science 9618 — Paper 1: Theory Fundamentals",
   "year": 2025,
@@ -5262,6 +5550,22 @@
   "subject_slug": "mathematics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "28eaa4b2-70fd-46fd-bba4-970ec67bbc48",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "28f38894-80a4-4114-b125-7ed3769b79b8",
@@ -5760,6 +6064,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "2d59845d-0c3b-46b6-ad01-028229d7b2d5",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1H",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "2d6f8c44-372e-418f-8fb5-8be449e12e06",
   "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E",
   "year": 2025,
@@ -5824,6 +6144,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "2e3ac049-0df7-4a94-b4f8-7226033c450e",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "2e4a68a4-a91a-4128-9bbe-e308e0aeb4c9",
   "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 1E",
   "year": 2023,
@@ -5886,6 +6222,38 @@
   "subject_slug": "mathematics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "2efe1159-ad1a-4605-ba36-608731c89558",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "2f511b84-a191-45b3-b37b-bdb0d1ed7b02",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6ac52a85-eded-4f70-a63b-0c581b119694",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "2f9b3a35-21b2-41ee-9aef-32577131359f",
@@ -6256,6 +6624,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "32518c67-4680-4b20-9a03-d24272feb07c",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "326f22b4-4c07-4656-9423-15043876c018",
   "title": "Edexcel IAL Physics — Unit 4: Further Mechanics, Fields and Particles (WPH14/01)",
   "year": 2020,
@@ -6320,6 +6704,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "32b62f7c-5182-4048-9479-aff9c55cb15e",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2017,
+  "session": "Specimen",
+  "paper_number": "Paper 1",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "32ea2df6-74c9-4254-adbf-80781c9591ae",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2020,
@@ -6334,6 +6734,22 @@
   "subject_slug": "mathematics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "32ebe50b-dd6f-4de4-b580-2aab182b8566",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "3304aa14-3967-45db-a4b0-352ce1c0fba7",
@@ -6544,6 +6960,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "341ba1ca-5423-4c55-83e9-16ff9d384c84",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "342041ed-7b2a-4084-a528-7148723d432f",
   "title": "Cambridge IGCSE Maths 0580 — Paper 3 (0580/32)",
   "year": 2023,
@@ -6748,6 +7180,22 @@
   "updated_at": "2026-11-11 09:45:13.763139+00",
   "source_url": "https://www.oxfordaqa.com/resources/may-june-2024-past-papers-mark-schemes-and-examiners-reports-17/",
   "subject_slug": "english-as-a-second-language-oxford",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "368baed8-9c9e-4167-938b-054063368f2a",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
   "level": "IGCSE",
   "has_mark_scheme": false
  },
@@ -7102,6 +7550,22 @@
   "subject_slug": "mathematics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "39241be7-3419-43fa-8d60-1fe1a6353b4c",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "392d7fcf-8bcb-4d67-b2d0-0899c5725dbd",
@@ -7568,6 +8032,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "3bd911f0-e198-4997-9ebc-66292f96bc35",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "3bdd7c14-0668-44b6-8225-812a2265de0e",
   "title": "Edexcel IAL Biology — Unit 1: Molecules, Diet, Transport and Health (WBI11/01)",
   "year": 2020,
@@ -7792,6 +8272,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "3dc86a6f-53e0-4964-ae55-16c143eaa716",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1F",
+  "topic_id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "3dcec468-4cc6-40d9-94a5-06977e49f1aa",
   "title": "Cambridge International AS Level Physics 9702 — Paper 1",
   "year": 2017,
@@ -7854,6 +8350,22 @@
   "subject_slug": "physics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "3ded8be8-cbe1-4edd-b35e-de1fbe9dc972",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1P",
+  "topic_id": "6f7d07aa-3503-4fb4-a353-3e5927cdf937",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "3e02c280-1c6a-4752-a2ff-35723e65889f",
@@ -8304,6 +8816,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "4254d95d-21a2-41d2-a3bd-ce1fc06325de",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "425f483d-0aeb-462e-9a7d-247194010e18",
   "title": "Computer Science 9618 — Paper 2: Fundamental Problem-solving and Programming",
   "year": 2021,
@@ -8318,6 +8846,22 @@
   "subject_slug": "computer-science",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "427a28e6-8b78-4a78-89d8-63673f1b446e",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "427e2604-3a04-4075-801f-0d82dc0e8e33",
@@ -8414,6 +8958,22 @@
   "subject_slug": "mathematics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "43858e3c-ec7b-4618-bf81-e08ebeb3521b",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1",
+  "topic_id": "a1586140-7581-440d-bf7a-075533d235cd",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "43958b26-ee06-4fd2-bbed-1874816ba778",
@@ -9248,6 +9808,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "4a23e738-8d3e-4a60-8939-be4bf11a4b1a",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2P",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "4a560d19-44ca-4e02-ae13-d0fe3c8f84ef",
   "title": "Cambridge International AS Level Physics 9702 — Paper 2",
   "year": 2024,
@@ -9294,6 +9870,22 @@
   "subject_slug": "computer-science",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "4ac09a97-7e2e-468b-a874-a82535b73699",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1F",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "4ad0f647-5a35-4a9d-8d93-10f54df57d1c",
@@ -9550,6 +10142,38 @@
   "subject_slug": "physics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "4c971d71-178c-4168-8f44-d74ee0b64c5c",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1H",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "4cc5692d-d8aa-4db2-a63e-50173abc15e7",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2016,
+  "session": "Specimen",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "4cf304ee-113e-43d6-b5ae-d992489b38a2",
@@ -10288,6 +10912,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "529e8679-56ce-4fa6-9c02-9e56af87001d",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "52fedd69-6821-4bb0-ab78-ac9ee6ccb9ab",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 5: Probability & Statistics 1",
   "year": 2019,
@@ -10414,6 +11054,22 @@
   "subject_slug": "physics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "53c02c3b-e6c9-4406-811e-cb39e218621a",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2P",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "54060874-78bf-4a43-a2ae-ab8df6535cfd",
@@ -10640,6 +11296,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "557187f3-a27f-42db-9a71-c9cb849b042d",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "558eb269-781d-42f7-8f0c-27e502242af5",
   "title": "Computer Science 9618 — Paper 3: Advanced Theory",
   "year": 2020,
@@ -10864,6 +11536,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "5795ece4-86e2-4f7d-a013-a95831259fda",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2P",
+  "topic_id": "068bfb92-c98e-4bee-beb5-87e582dd7b79",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "57965878-5193-443d-adf2-4e92cbb57cda",
   "title": "Cambridge IGCSE Physics 0625 — Paper 3 (0625/32)",
   "year": 2024,
@@ -10958,6 +11646,22 @@
   "subject_slug": "mathematics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "57f559a2-39f1-47ab-9417-a1337345a42a",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "582a8ac1-681a-4523-9905-41e792a7bc7c",
@@ -11133,6 +11837,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "AS",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "593babe6-3dce-4781-b840-36edb955ed85",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1P",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -11662,6 +12382,22 @@
   "subject_slug": "physics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "5d26d31e-1021-4377-bab2-4df1fa88272f",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2P",
+  "topic_id": "49e80906-f5dc-4595-8f9b-eda5e47948c0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "5d377c96-5333-4c20-8c77-0f81d1815267",
@@ -12221,6 +12957,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
   "level": "A2",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "619f5d8b-c401-4a19-b2ce-ba61ec52e839",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2016,
+  "session": "Specimen",
+  "paper_number": "Paper 1H",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -13072,6 +13824,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "69c55edb-bb96-4833-9ffb-428f4d43b5ef",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1F",
+  "topic_id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "69d35747-5013-4392-b674-0bf3fbcbeeb5",
   "title": "Cambridge International AS Level Physics 9702 — Paper 1",
   "year": 2026,
@@ -13408,6 +14176,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "6c923260-a6b8-4f82-bfe6-e2e5dc32832e",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "6570d0e8-7d35-4ede-be18-ffc529592a2d",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "6cad0fb2-766c-4247-9947-71103063fbb3",
   "title": "OxfordAQA International GCSE Biology 9201 — Paper 2",
   "year": 2020,
@@ -13420,6 +14204,22 @@
   "updated_at": "2026-10-30 20:28:06.577923+00",
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-biology-9201/",
   "subject_slug": "biology-oxfordaqa",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "6cc84f98-1d2a-4fb2-ade3-a3b564ec5f41",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "a9965e05-6635-48f3-bae9-59bfc0f452da",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
   "level": "IGCSE",
   "has_mark_scheme": false
  },
@@ -13452,6 +14252,22 @@
   "updated_at": "2026-11-11 09:45:13.763139+00",
   "source_url": "https://www.oxfordaqa.com/resources/may-june-2022-past-papers-mark-schemes-and-examiners-reports-14/",
   "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "6cf56853-c9b9-4015-99c1-cbac06e2ba03",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
   "level": "IGCSE",
   "has_mark_scheme": false
  },
@@ -13629,6 +14445,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
   "level": "A2",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "6dafac2c-7081-4c22-8a76-6dfcdea48b16",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1F",
+  "topic_id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -13934,6 +14766,22 @@
   "subject_slug": "physics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "6ef01bdd-6f95-481e-a53d-7c38cebcb31b",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "6f622bc6-c030-4aa9-80bc-a0b381a1bdbe",
@@ -15456,6 +16304,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "7a47fc06-ab0c-4ec9-9050-6177b6db9457",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "7a566f1d-6372-48b1-a4d9-5ea09438a216",
   "title": "OxfordAQA International A-level Mathematics 9660 — Paper 1: Unit P1",
   "year": 2021,
@@ -15678,6 +16542,22 @@
   "subject_slug": "computer-science",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "7c0d3dc7-4a70-4e9d-8653-9e3447b2c212",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6ac52a85-eded-4f70-a63b-0c581b119694",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "7c1d7e92-075d-4578-9a3a-6040ffd8901c",
@@ -16013,6 +16893,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/",
   "subject_slug": "physics",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "7ecd4688-8245-4e8e-890b-19ac486df015",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2017,
+  "session": "Specimen",
+  "paper_number": "Paper 1P",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -16768,6 +17664,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "840c1e54-2ff8-4d45-8da2-c66adf7824d1",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1H",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "843277c4-adfc-49ac-adf3-b3ed0071af87",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2020,
@@ -17325,6 +18237,22 @@
   "source_url": "https://www.oxfordaqa.com/resources/january-2022-past-papers-mark-schemes-and-examiners-reports-6/",
   "subject_slug": "biology-ial",
   "level": "A2",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "8998960f-4bf4-499b-b071-aec3a59685b8",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 2",
+  "topic_id": "a9965e05-6635-48f3-bae9-59bfc0f452da",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -17968,6 +18896,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "8d829309-64f4-4e77-99f6-466c42f21f57",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "09eb6182-009d-4bf0-bae4-830b61135dc2",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "8dc4067c-babe-4a1f-b40d-888fa13fedc1",
   "title": "OxfordAQA International A-level Biology 9610 — Paper 3: Synoptic Paper",
   "year": 2023,
@@ -18448,6 +19392,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "9191be1a-43bb-4bef-9ac6-cd90c15df730",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2022,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "c3c13b90-16bd-4ed6-aa03-d0aaccc8b34e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "9197de66-5f82-4235-a324-9c8f2e6a43b3",
   "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
   "year": 2018,
@@ -18749,6 +19709,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
   "subject_slug": "biology",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "94460a50-cd71-46b4-9422-2378a58082b7",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1H",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -19069,6 +20045,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.html",
   "subject_slug": "biology",
   "level": "AS",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "9662049c-07a4-4506-b986-53dc969398ac",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2P",
+  "topic_id": "068bfb92-c98e-4bee-beb5-87e582dd7b79",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -19552,6 +20544,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "9a05337a-3f56-4856-9f1e-27a0a354020b",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2016,
+  "session": "Specimen",
+  "paper_number": "Paper 1",
+  "topic_id": "c3c13b90-16bd-4ed6-aa03-d0aaccc8b34e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "9a08388c-a087-4231-9d9d-c7ebe5f0196e",
   "title": "OxfordAQA International A-level Physics 9630 — Paper 2: Energy and Energy Resources",
   "year": 2025,
@@ -19676,6 +20684,22 @@
   "updated_at": "2026-11-01 05:55:17.842258+00",
   "source_url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
   "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "9b6c4d1b-b4c6-4396-8d6d-19b5ca8459a7",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
   "level": "IGCSE",
   "has_mark_scheme": false
  },
@@ -19888,6 +20912,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "9d064957-5c87-4d90-a887-6c0001fda5f1",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "9d0b7af4-ceea-4acd-b783-d45b7d137894",
   "title": "Edexcel IAL Biology — Unit 4: Energy, Environment, Microbiology and Immunity (WBI14/01)",
   "year": 2019,
@@ -20096,6 +21136,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "9e764de9-43be-43ce-9490-9cb6ad605615",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "9e80451d-f10c-4be2-a059-3e937bae35de",
   "title": "Cambridge IGCSE Maths 0580 — Paper 1 (0580/12)",
   "year": 2022,
@@ -20254,6 +21310,22 @@
   "subject_slug": "computer-science",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "a0388ed8-e439-4f02-bddc-994952b9e936",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1F",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "a08600b2-5eb6-4a0b-ac45-e3e54b2d5c7c",
@@ -21984,6 +23056,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "ae9bdc53-85df-485e-90f2-bfdf202c19d6",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2",
+  "topic_id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "aecd8e7d-74d5-4826-9fd0-452df16a8a5c",
   "title": "Cambridge International A Level Mathematics 9709 — Paper 2: Pure Mathematics 2",
   "year": 2019,
@@ -22253,6 +23341,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/",
   "subject_slug": "chemistry",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "b125d888-263e-4bbf-8e84-3f44a40f9b59",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2017,
+  "session": "Specimen",
+  "paper_number": "Paper 2",
+  "topic_id": "9fa3d86e-b3a4-42a1-a65b-838e3c07e60a",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -23936,6 +25040,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "be74a7ba-a17c-45a7-bb1a-61c8473038cf",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "be9f0549-6117-4b20-aa53-f5db2bba293f",
   "title": "Edexcel IAL Maths — Pure Mathematics P1 (WMA11/01)",
   "year": 2021,
@@ -24528,6 +25648,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "c1dccd10-acfd-4dc7-899e-9e4b30bf49e8",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1",
+  "topic_id": "1c6f8bba-b796-4a5f-a89e-efc802938593",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "c1e72aac-ac75-4012-96a6-48207157fd7c",
   "title": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)",
   "year": 2022,
@@ -24670,6 +25806,22 @@
   "subject_slug": "physics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "c37cf3e3-07de-4c9b-9c8d-48083c334e27",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2P",
+  "topic_id": "49e80906-f5dc-4595-8f9b-eda5e47948c0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "c3a7834b-ec2c-4998-a4fa-6326ddc8ac23",
@@ -25072,6 +26224,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "c6b05dc4-0427-452f-ac84-4aca32510620",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "c7134ef0-dc91-4ef4-82eb-81a582b1a2c3",
   "title": "Cambridge International A Level Computer Science 9618 — Paper 4",
   "year": 2022,
@@ -25214,6 +26382,22 @@
   "subject_slug": "physics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "c8483898-a055-469c-94d4-b8c08e730d2f",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1F",
+  "topic_id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "c8689c47-051c-4601-a879-36e153f3d918",
@@ -25534,6 +26718,22 @@
   "subject_slug": "computer-science",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "ca60017e-52f2-410b-bcc5-fd6533c21cd7",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "ca64ffe8-4ae5-45ed-b48d-e29cd41a23fe",
@@ -26064,6 +27264,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "ce1afa5f-c972-4379-a3b1-504855e8b09d",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1",
+  "topic_id": "6570d0e8-7d35-4ede-be18-ffc529592a2d",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "ce1d726e-9312-4ab9-8cab-9d6afb302a87",
   "title": "Cambridge IGCSE Chemistry 0620 — Paper 3 (0620/32)",
   "year": 2023,
@@ -26142,6 +27358,22 @@
   "subject_slug": "physics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "ce6ba390-611d-4a9c-bb40-83c8bc99474a",
+  "title": "Edexcel International GCSE Computer Science — Paper 2 (4CP0/02)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2",
+  "topic_id": "6ac52a85-eded-4f70-a63b-0c581b119694",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "ce9cac57-80fb-4a09-a43d-01f4cf9b2a53",
@@ -26333,6 +27565,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "A2",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "d015ac78-a360-42bb-b1bb-d9f5ae00cf29",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1F",
+  "topic_id": "772cceb2-2781-47d6-8bf9-7b601c8a32d0",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -26749,6 +27997,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "AS",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "d278228f-2ed7-4465-8dc8-c3f17a9f8edb",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "1c6f8bba-b796-4a5f-a89e-efc802938593",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -27456,6 +28720,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "d70dc55e-a953-4064-a785-4b23b24a92e0",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "d71571cd-d8bd-4943-b7dc-50e5edf14605",
   "title": "Cambridge IGCSE Chemistry 0620 — Paper 1 (0620/12)",
   "year": 2023,
@@ -27550,6 +28830,22 @@
   "subject_slug": "physics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "d7cb7ba2-d4af-4248-9077-4d22091bbd10",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1P",
+  "topic_id": "56b67e9d-f25b-4fff-a2cf-9cc3669e7252",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "d8243a50-5825-4f23-9177-30753c9f9c13",
@@ -27694,6 +28990,22 @@
   "subject_slug": "mathematics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "d97b697b-66aa-4a02-a081-3cf2cb850085",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "d9b22e81-2a25-41a0-8fa0-749d92100db4",
@@ -28160,6 +29472,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "ddfce81e-bd87-42e8-a0b6-10843d24bae8",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2",
+  "topic_id": "a9965e05-6635-48f3-bae9-59bfc0f452da",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "ddfdba44-40b4-4235-bc73-80a9085657eb",
   "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
   "year": 2020,
@@ -28512,6 +29840,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "e07c80e4-04c5-4107-9d3e-492244cf500b",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2F (4MA1/2F)",
+  "year": 2021,
+  "session": "May/June",
+  "paper_number": "Paper 2F",
+  "topic_id": "2652fb70-d4fd-434f-a3b2-6f46dcdfb7d6",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "e092edc1-42b0-424e-bd4e-5996fba8e1dd",
   "title": "Edexcel IAL Physics — Unit 6 (WPH16/01)",
   "year": 2026,
@@ -28688,6 +30032,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "e163863d-2e9b-4d56-a365-67f4c641fe1b",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "c3c13b90-16bd-4ed6-aa03-d0aaccc8b34e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "e16a8393-1ba5-4acb-9730-df73d0a28138",
   "title": "Cambridge IGCSE Physics 0625 — Paper 1 (0625/12)",
   "year": 2018,
@@ -28782,6 +30142,22 @@
   "subject_slug": "mathematics",
   "level": "OL",
   "has_mark_scheme": true
+ },
+ {
+  "id": "e27748e9-986c-4f20-b229-1abcc9c52674",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1H",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "e29b3f9b-c6d9-4443-9903-986cf9b50218",
@@ -28896,6 +30272,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "e33f23d0-9251-4d25-a691-b679f2c22841",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2023,
+  "session": "January",
+  "paper_number": "Paper 1H",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "e3421ad0-095d-4fe1-8c2a-9bf43bac2558",
   "title": "Cambridge IGCSE Maths 0580 — Paper 4: Extended (0580/42)",
   "year": 2019,
@@ -28973,6 +30365,22 @@
   "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-chemistry-0620/",
   "subject_slug": "chemistry",
   "level": "OL",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "e3920d21-19a2-445a-bb57-7da52810bd3e",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1F (4MA1/1F)",
+  "year": 2021,
+  "session": "January",
+  "paper_number": "Paper 1F",
+  "topic_id": "4b5f0183-15e8-457c-ad04-1138811310d9",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -29440,6 +30848,22 @@
   "has_mark_scheme": true
  },
  {
+  "id": "e868ef83-18d8-4509-94c6-b8b986d7488a",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "e87d57d0-81e3-417f-989a-7b54edd61177",
   "title": "Cambridge International AS Level Physics 9702 — Paper 3",
   "year": 2021,
@@ -29520,6 +30944,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "e8ef882a-1db1-4965-b2e2-eb3fe176ba3e",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1",
+  "topic_id": "c3c13b90-16bd-4ed6-aa03-d0aaccc8b34e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "e8f17ddf-c0b4-48d8-9a76-202e61d75062",
   "title": "OxfordAQA International GCSE Mathematics 9260 — Paper 2C",
   "year": 2025,
@@ -29532,6 +30972,38 @@
   "updated_at": "2026-11-11 09:45:13.763139+00",
   "source_url": "https://www.oxfordaqa.com/resources/may-june-2025-past-papers-mark-schemes-and-examiners-reports-24/",
   "subject_slug": "mathematics-oxfordaqa",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "e9519483-84cc-4181-97d7-965fe0352295",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2024,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2",
+  "topic_id": "a9965e05-6635-48f3-bae9-59bfc0f452da",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "e994958a-e195-4c45-9169-25e027a958d6",
+  "title": "Edexcel International GCSE Mathematics A — Paper 2H (4MA1/2H)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 2H",
+  "topic_id": "ea1d36b4-b105-4c92-8755-42dab24b8088",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
   "level": "IGCSE",
   "has_mark_scheme": false
  },
@@ -29600,6 +31072,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "ea0b6f86-e0e6-45b3-9a88-52be3f666995",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1",
+  "topic_id": "6570d0e8-7d35-4ede-be18-ffc529592a2d",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "ea1753cb-27d6-4290-8fff-f756e4359121",
   "title": "Edexcel IAL Physics — Unit 4: Further Mechanics, Fields and Particles (WPH14/01)",
   "year": 2018,
@@ -29614,6 +31102,22 @@
   "subject_slug": "physics",
   "level": "A2",
   "has_mark_scheme": true
+ },
+ {
+  "id": "ea4fec87-01f4-4ac3-9237-6bce5c6cbfc7",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "1c6f8bba-b796-4a5f-a89e-efc802938593",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  },
  {
   "id": "ea5c3a3e-faa1-4bad-bea1-3d215a0020a2",
@@ -30032,6 +31536,38 @@
   "has_mark_scheme": true
  },
  {
+  "id": "eda39a98-e896-4887-b239-74823602c5f5",
+  "title": "Edexcel International GCSE Physics — Paper 1P (4PH1/1P)",
+  "year": 2022,
+  "session": "May/June",
+  "paper_number": "Paper 1P",
+  "topic_id": "1eab250c-09e7-4315-886a-06a6c520d397",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "eda88aea-937d-4205-9f25-96a9ce1e45bf",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2024,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "87da037b-e9a6-4ba0-8b41-2869ddffb095",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "edc9799e-0a92-4be3-b306-c7bc9dc714bb",
   "title": "Edexcel IAL Maths — Pure Mathematics P2 (WMA12/01)",
   "year": 2025,
@@ -30125,6 +31661,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "AS",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "ee5339fe-babb-4b2a-8de5-90f48d21ea10",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2021,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1H",
+  "topic_id": "b6d73c77-23db-4c88-844c-ef4789227b4e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -30525,6 +32077,22 @@
   "source_url": "https://www.oxfordaqa.com/resources/may-june-2024-past-papers-mark-schemes-and-examiners-reports-8/",
   "subject_slug": "physics-ial",
   "level": "A2",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "f2508abc-4fe9-4958-bc84-15da8d3d4642",
+  "title": "Edexcel International GCSE English Language A — Paper 2 (4EA1/02)",
+  "year": 2016,
+  "session": "Specimen",
+  "paper_number": "Paper 2",
+  "topic_id": "6a0594a2-9c02-4161-8e70-263349eed018",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -30973,6 +32541,22 @@
   "source_url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/",
   "subject_slug": "mathematics-ial",
   "level": "A2",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "f612008b-8028-4dc1-badb-b2fac34e12d7",
+  "title": "Edexcel International GCSE English Language A — Paper 1 (4EA1/01)",
+  "year": 2025,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "1c6f8bba-b796-4a5f-a89e-efc802938593",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-english-language-a-2016.html",
+  "subject_slug": "english-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -31984,6 +33568,22 @@
   "has_mark_scheme": false
  },
  {
+  "id": "fe373313-b2ff-42ff-8081-ee2371c80789",
+  "title": "Edexcel International GCSE Physics — Paper 2P (4PH1/2P)",
+  "year": 2017,
+  "session": "Specimen",
+  "paper_number": "Paper 2P",
+  "topic_id": "ddcbdec4-ece1-4631-a130-40339ab92d5f",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-physics-2017.html",
+  "subject_slug": "physics-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
+ },
+ {
   "id": "fe7d3a00-668a-4d44-afc2-7ab3aae8e3ab",
   "title": "Edexcel IAL Chemistry — Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols (WCH12/01)",
   "year": 2024,
@@ -31997,6 +33597,22 @@
   "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.html",
   "subject_slug": "chemistry",
   "level": "AS",
+  "has_mark_scheme": false
+ },
+ {
+  "id": "fe9839b6-02d0-49d8-a49b-67dc33a1649c",
+  "title": "Edexcel International GCSE Mathematics A — Paper 1H (4MA1/1H)",
+  "year": 2023,
+  "session": "Oct/Nov",
+  "paper_number": "Paper 1H",
+  "topic_id": "18bf9010-1aaa-458f-8cce-575ef291ef1e",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:27:43.874348+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-a-2016.html",
+  "subject_slug": "mathematics-edexcel",
+  "level": "IGCSE",
   "has_mark_scheme": false
  },
  {
@@ -32046,5 +33662,21 @@
   "subject_slug": "physics",
   "level": "AS",
   "has_mark_scheme": true
+ },
+ {
+  "id": "fff74c2e-f3a0-4fa6-b877-c4dc34cfd607",
+  "title": "Edexcel International GCSE Computer Science — Paper 1 (4CP0/01)",
+  "year": 2023,
+  "session": "May/June",
+  "paper_number": "Paper 1",
+  "topic_id": "8aaff2a3-1588-45cf-a16a-38aecf077868",
+  "paper_url": null,
+  "mark_scheme_url": null,
+  "created_at": "2026-11-25 09:25:25.538945+00",
+  "updated_at": "2026-11-25 09:25:25.538945+00",
+  "source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-computer-science-2017.html",
+  "subject_slug": "computer-science-edexcel",
+  "level": "IGCSE",
+  "has_mark_scheme": false
  }
 ]

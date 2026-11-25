@@ -23,7 +23,7 @@ export function PreviewBanner() {
           </div>
           <p className="text-sm text-gold-deep">
             <Sparkles className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-            Free plan: past papers only. Notes, lessons, quizzes and flashcards need a paid plan.
+            Free plan: past papers and one preview note per subject and level. Lessons, quizzes and flashcards need a paid plan.
           </p>
         </div>
       </div>

@@ -16,11 +16,15 @@ import {
   ALL_PAPERS,
   comparePapers,
   filterNotesByPaper,
+  filterNotesByPaperChoice,
   normalisePaper,
+  paperChoiceCounts,
+  paperChoicesFor,
   paperCounts,
   paperOptions,
   paperTopicSet,
   papersForNotes,
+  papersForNotesAcrossLevels,
   papersForTopic,
   type PaperLevel,
 } from "./paperFilter";
@@ -225,5 +229,110 @@ describe("the generated manifest", () => {
     expect(papers.every((paper) => /^(Paper \d+[A-Z]?|Unit \d+)$/.test(paper))).toBe(true);
     expect(papers).not.toContain("U6");
     expect(papers).toContain("Unit 6");
+  });
+});
+
+describe("level-qualified choices", () => {
+  const paperLevel = (
+    levelId: string,
+    subjectName: string,
+    levelCode: string,
+    papers: Record<string, string[]>,
+  ): PaperLevel => ({ levelId, subjectSlug: subjectName.toLowerCase(), subjectName, level: levelCode, papers });
+
+  const mathsIGCSE = paperLevel("lvl-maths-igcse", "Mathematics", "OL", {
+    "Paper 1": ["t1"],
+    "Paper 2": ["t2"],
+  });
+  const mathsAS = paperLevel("lvl-maths-as", "Mathematics", "AS", {
+    "Paper 1": ["t3"],
+    "Paper 4": ["t4"],
+  });
+  const physicsAS = paperLevel("lvl-physics-as", "Physics", "AS", { "Paper 2": ["p1"] });
+
+  const noteAt = (topicId: string, levelId: string) => ({
+    id: `${levelId}-${topicId}`,
+    topic_id: topicId,
+    subject_level_id: levelId,
+  });
+
+  it("names the level in the option, so Paper 1 is never ambiguous", () => {
+    const choices = paperChoicesFor([mathsAS]);
+    expect(choices.map((choice) => choice.label)).toEqual([
+      "Mathematics AS · Paper 1",
+      "Mathematics AS · Paper 4",
+    ]);
+  });
+
+  it("gives two levels' same-named paper distinct values and labels", () => {
+    const choices = paperChoicesFor([mathsIGCSE, mathsAS]);
+    const paperOnes = choices.filter((choice) => choice.paper === "Paper 1");
+    expect(paperOnes).toHaveLength(2);
+    expect(new Set(paperOnes.map((choice) => choice.value)).size).toBe(2);
+    expect(paperOnes.map((choice) => choice.label).sort()).toEqual([
+      "Mathematics AS · Paper 1",
+      "Mathematics IGCSE · Paper 1",
+    ]);
+  });
+
+  it("orders by subject, then level, then paper", () => {
+    const labels = paperChoicesFor([physicsAS, mathsAS, mathsIGCSE]).map((choice) => choice.label);
+    expect(labels).toEqual([
+      "Mathematics IGCSE · Paper 1",
+      "Mathematics IGCSE · Paper 2",
+      "Mathematics AS · Paper 1",
+      "Mathematics AS · Paper 4",
+      "Physics AS · Paper 2",
+    ]);
+  });
+
+  it("filters within the chosen level, even when another level shares the topic id", () => {
+    const shelf = [noteAt("t1", "lvl-maths-igcse"), noteAt("t3", "lvl-maths-as"), noteAt("t3", "lvl-maths-igcse")];
+    const asPaperOne = paperChoicesFor([mathsIGCSE, mathsAS]).find(
+      (choice) => choice.value === "lvl-maths-as::Paper 1",
+    );
+    expect(filterNotesByPaperChoice(shelf, [mathsIGCSE, mathsAS], asPaperOne).map((n) => n.id)).toEqual([
+      "lvl-maths-as-t3",
+    ]);
+  });
+
+  it("returns the whole shelf for no choice", () => {
+    const shelf = [noteAt("t1", "lvl-maths-igcse"), noteAt("t3", "lvl-maths-as")];
+    expect(filterNotesByPaperChoice(shelf, [mathsIGCSE, mathsAS], null)).toHaveLength(2);
+  });
+
+  it("fails closed when the chosen level is no longer on screen", () => {
+    const shelf = [noteAt("t3", "lvl-maths-as")];
+    const igcsePaperOne = paperChoicesFor([mathsIGCSE])[0];
+    expect(filterNotesByPaperChoice(shelf, [mathsAS], igcsePaperOne)).toEqual([]);
+  });
+
+  it("counts each choice against the shelf, per level", () => {
+    const shelf = [
+      noteAt("t1", "lvl-maths-igcse"),
+      noteAt("t2", "lvl-maths-igcse"),
+      noteAt("t3", "lvl-maths-as"),
+    ];
+    expect(paperChoiceCounts(shelf, [mathsIGCSE, mathsAS])).toEqual({
+      "lvl-maths-igcse::Paper 1": 1,
+      "lvl-maths-igcse::Paper 2": 1,
+      "lvl-maths-as::Paper 1": 1,
+      "lvl-maths-as::Paper 4": 0,
+    });
+  });
+
+  it("tags a multi-level shelf from each note's own level, without repeating the level", () => {
+    const shelf = [
+      { ...noteAt("t1", "lvl-maths-igcse"), id: "a" },
+      { ...noteAt("t3", "lvl-maths-as"), id: "b" },
+    ];
+    const tags = papersForNotesAcrossLevels(shelf, [mathsIGCSE, mathsAS]);
+    expect(tags.get("a")).toEqual(["Paper 1"]);
+    expect(tags.get("b")).toEqual(["Paper 1"]);
+    expect(tags.has("c")).toBe(false);
+  });
+
+  it("offers nothing for no levels", () => {
+    expect(paperChoicesFor([])).toEqual([]);
   });
 });
