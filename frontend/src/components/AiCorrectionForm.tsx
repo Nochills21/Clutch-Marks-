@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/useToast";
 import { Link } from "react-router-dom";
-import { Loader2, Sparkles, Wand2, AlertCircle, CheckCircle, XCircle, Lock } from "lucide-react";
+import { Loader2, Sparkles, Wand2, AlertCircle, CheckCircle, XCircle, Lock, RotateCcw } from "lucide-react";
 import { callPaperCorrector, CorrectedPaper, CorrectedPaperInput, AiCorrectionOutput, isPlanRequiredError } from "@/lib/ai";
 import DOMPurify from "dompurify";
 import { inlineMarkdownToHtml } from "@/lib/objectiveTeach";
@@ -101,7 +101,7 @@ export function AiCorrectionForm({
             </Button>
           </div>
         ) : error && (
-          <div className="flex items-center gap-2 rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600">
+          <div role="alert" className="flex items-center gap-2 rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -218,6 +218,8 @@ Q2: (student answer)"
         <Button onClick={handleCorrect} disabled={loading || (!paper && !Array.isArray(paper))} className="w-full sm:w-auto">
           {loading ? (
             <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Correcting…</>
+          ) : error ? (
+            <><RotateCcw className="mr-2 h-4 w-4" /> Try again</>
           ) : (
             <><Sparkles className="mr-2 h-4 w-4" /> Correct with AI</>
           )}

@@ -356,13 +356,13 @@ export function PaperPractice({ paper, open, onOpenChange, onSaved }: PaperPract
               placeholder={"Write your answers as you go, one line per question:\nQ1: …\nQ2: …\n\nQuestion numbers help the examiner match each answer to the mark scheme."}
             />
             {error && (
-              <div className="flex items-center gap-2 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              <div role="alert" className="flex items-center gap-2 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
                 <AlertCircle className="h-4 w-4 shrink-0" /> {error}
               </div>
             )}
             <div className="flex flex-wrap gap-2">
               <Button className="flex-1 gap-2" onClick={submit} disabled={!answers.trim()}>
-                <Sparkles className="h-4 w-4" /> Submit for marking
+                <Sparkles className="h-4 w-4" /> {error ? "Try again" : "Submit for marking"}
               </Button>
               <Button variant="ghost" className="gap-2" onClick={() => setStep("setup")}>
                 <RotateCcw className="h-4 w-4" /> Restart

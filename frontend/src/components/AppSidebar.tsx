@@ -5,7 +5,7 @@ import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
   Layers, Library, BookMarked, Archive, Sparkles, Database,
   Target, Eye, EyeOff, History, CreditCard, MessageSquareHeart, Trophy, MailX,
   ShieldCheck, Wand2, ShieldAlert, ListChecks, Gauge, PenLine, CalendarDays, LogIn, Scale, Terminal,
-  Settings as SettingsIcon, Instagram,
+  Settings as SettingsIcon, Instagram, Smartphone, ArrowRight,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth, enterStudentPreview } from "@/lib/auth";
@@ -266,7 +266,10 @@ export function AppSidebar() {
       </SidebarContent>
 
 
-      <SidebarFooter className="p-4 space-y-2">
+      {/* The base footer carries gap-2 and p-2; `space-y-2` used to stack on
+          top of that gap, doubling every step to 16px. One gap, one padding,
+          so the apps entry pays for itself in height. */}
+      <SidebarFooter className="gap-1 px-3 pt-2 pb-3">
         {isAdmin && (
           studentPreview ? (
             <Button
@@ -289,7 +292,23 @@ export function AppSidebar() {
           )
         )}
         <Separator className="bg-sidebar-border/50" />
-        <div className="flex items-center justify-end gap-2">
+        {/* The sidebar is on every signed-in page, so this is where "we have
+            apps" is unmissable — the public /downloads page alone was only
+            found by readers who already knew it existed. */}
+        <Link
+          to="/downloads"
+          className="group flex items-center gap-2.5 rounded-lg border border-primary/30 bg-primary/[0.07] px-2.5 py-1.5 text-sidebar-foreground transition-colors hover:border-primary/60 hover:bg-primary/10"
+        >
+          <Smartphone className="h-4 w-4 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] font-semibold leading-tight">Get the apps</span>
+            <span className="block truncate text-[10px] leading-tight text-sidebar-foreground/55">
+              Android APK · Windows
+            </span>
+          </span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-sidebar-foreground/40 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+        </Link>
+        <div className="flex items-center justify-end gap-3">
           {/* Signed-out visitors reach this shell through the public study
               pages, where an unconditional "Sign Out" offered to sign out of
               nothing and there was no way in. */}
@@ -309,6 +328,13 @@ export function AppSidebar() {
               </Link>
             </Button>
           )}
+          {/* The version used to own a full row; it rides beside Sign Out now. */}
+          <span
+            className="pr-1 text-[10px] tabular-nums text-sidebar-foreground/45"
+            title={`Version ${APP_VERSION}`}
+          >
+            v{APP_VERSION}
+          </span>
         </div>
         <div className="flex items-center justify-center gap-1">
             <a
@@ -360,10 +386,7 @@ export function AppSidebar() {
             })}
           </div>
         )}
-        <SiteCopyright className="pt-1 text-center text-[11px] md:text-[10px] text-sidebar-foreground/55" />
-        <p className="pt-1 text-center text-[11px] md:text-[10px] tabular-nums text-sidebar-foreground/55">
-          v{APP_VERSION}
-        </p>
+        <SiteCopyright className="text-center text-[11px] md:text-[10px] text-sidebar-foreground/55" />
       </SidebarFooter>
     </Sidebar>
   );

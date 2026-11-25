@@ -310,12 +310,26 @@ export default function Notes() {
   // subject+level is in scope. Membership is derived from `past_papers`: a note
   // belongs to a paper when its topic has one for it (see lib/paperFilter and
   // the generated paperManifest). Nothing is tagged by hand.
-  const paperScope = useMemo(() => {
+  const paperScopeLevelId = useMemo(() => {
     const ids = new Set(visible.map((n) => n.subject_level_id).filter(Boolean));
-    if (ids.size !== 1) return null;
-    const [only] = [...ids];
-    return PAPER_MANIFEST.find((entry) => entry.levelId === only) ?? null;
+    return ids.size === 1 ? [...ids][0] : null;
   }, [visible]);
+  const paperScope = useMemo(
+    () =>
+      paperScopeLevelId
+        ? PAPER_MANIFEST.find((entry) => entry.levelId === paperScopeLevelId) ?? null
+        : null,
+    [paperScopeLevelId],
+  );
+  // A level can be fully in scope and still have no papers on file — every
+  // Edexcel level today. The selector cannot offer anything there, and the
+  // "choose a single subject and level" hint would be false advice, because the
+  // student already did. Say what is actually missing instead.
+  const paperScopeEmpty = !!paperScopeLevelId && !paperScope;
+  const paperScopeEmptyLabel =
+    paperScopeEmpty && visible[0]
+      ? `${visible[0].subject_name} ${levelLabel(visible[0].level)}`
+      : null;
   const countsByPaper = useMemo(() => paperCounts(visible, paperScope), [visible, paperScope]);
   // The filter's inverse: which papers each row is examined in. Shown only on an
   // unfiltered shelf — once a paper is selected every row carries the same label,
@@ -449,31 +463,38 @@ export default function Notes() {
             <SelectItem value="summary">Summaries</SelectItem>
           </SelectContent>
         </Select>
-        <Select value={paper} onValueChange={setPaper} disabled={!paperScope}>
-          <SelectTrigger
-            className="w-full sm:w-[170px]"
-            aria-label={`Exam paper: ${paperScope ? (paper === ALL_PAPERS ? "All papers" : paper) : "Paper"}`}
-            title={paperScope ? `Filter by paper — ${paperScope.subjectName} ${paperScope.level}` : "Choose one subject and level to filter by paper"}
-          >
-            <SelectValue placeholder="Paper" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL_PAPERS}>All papers</SelectItem>
-            {paperOptions(paperScope).map((label) => (
-              <SelectItem key={label} value={label}>
-                {label}
-                {countsByPaper[label] ? ` · ${countsByPaper[label]}` : ""}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        {!paperScopeEmpty && (
+          <Select value={paper} onValueChange={setPaper} disabled={!paperScope}>
+            <SelectTrigger
+              className="w-full sm:w-[170px]"
+              aria-label={`Exam paper: ${paperScope ? (paper === ALL_PAPERS ? "All papers" : paper) : "Paper"}`}
+              title={paperScope ? `Filter by paper — ${paperScope.subjectName} ${paperScope.level}` : "Choose one subject and level to filter by paper"}
+            >
+              <SelectValue placeholder="Paper" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_PAPERS}>All papers</SelectItem>
+              {paperOptions(paperScope).map((label) => (
+                <SelectItem key={label} value={label}>
+                  {label}
+                  {countsByPaper[label] ? ` · ${countsByPaper[label]}` : ""}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </div>
 
-      {!paperScope && paper === ALL_PAPERS && visible.length > 0 && (
+      {paperScopeEmpty ? (
+        <p className="text-xs text-muted-foreground">
+          No past papers are on file for {paperScopeEmptyLabel ?? "this level"} yet, so these
+          notes can't be filtered by paper.
+        </p>
+      ) : !paperScope && paper === ALL_PAPERS && visible.length > 0 ? (
         <p className="text-xs text-muted-foreground">
           To filter notes by exam paper, choose a single subject and level above.
         </p>
-      )}
+      ) : null}
       {topicFilter && (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-primary/25 bg-primary/5 px-4 py-2.5 text-sm">
           <span>Showing notes for <span className="font-medium">{topicFilterName ?? "this topic"}</span></span>

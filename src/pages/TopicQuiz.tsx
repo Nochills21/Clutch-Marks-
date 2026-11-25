@@ -40,6 +40,7 @@ import { StudyLoadError } from "@/components/StudyLoadError";
 import { gradeBand } from "@/lib/gradeBand";
 import { ProvenanceBadges, QuestionSolution } from "@/components/QuestionSolution";
 import { boardLabel, isCurrentSyllabus, syllabusFilterCount } from "@/lib/questionProvenance";
+import { fetchAllTopicQuestions } from "@/lib/topicQuizQuestions";
 
 interface TopicQuestion {
   id: string;
@@ -153,19 +154,24 @@ export default function TopicQuiz() {
         setTopicId(topicRow.id);
 
         if (active) {
-          const { data, error: questionsError } = await supabase.rpc("browse_questions", {
-            _topic_id: topicRow.id,
-            _subject_level_id: levelRow.id,
-            _difficulty: null,
-            _exam_type: null,
-            _search: null,
-            _limit: 200,
-            _offset: 0,
-          });
-          if (questionsError) throw questionsError;
-          if (active && data) {
-            setQuestions((data as unknown as TopicQuestion[]) ?? []);
-            setBookmarkedQuestions((data as unknown as TopicQuestion[]).filter((q) => q.bookmarked));
+          // `browse_questions` caps one call at 200 rows, so a single request
+          // lost the tail of any larger bank without saying so. Page it until
+          // the RPC returns a short page; the count on the page is then the
+          // real bank, not the first 200.
+          const rows = await fetchAllTopicQuestions<TopicQuestion>((limit, offset) =>
+            supabase.rpc("browse_questions", {
+              _topic_id: topicRow.id,
+              _subject_level_id: levelRow.id,
+              _difficulty: null,
+              _exam_type: null,
+              _search: null,
+              _limit: limit,
+              _offset: offset,
+            }),
+          );
+          if (active) {
+            setQuestions(rows);
+            setBookmarkedQuestions(rows.filter((q) => q.bookmarked));
           }
         }
       } catch (e) {

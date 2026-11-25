@@ -1360,7 +1360,7 @@ Mark scheme style:
     // so; the student can retry instead of assuming their upload was lost.
     if (isAiCapacityError(message)) {
       return json({
-        error: "The AI marker is at capacity right now. Nothing was lost — please try again in a little while.",
+        error: "The AI marker is briefly rate-limited. Nothing was lost — wait a few seconds, then try again.",
         code: "ai_busy",
       }, 503);
     }
