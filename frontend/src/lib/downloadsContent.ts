@@ -4,6 +4,9 @@
 
 import { APP_VERSION } from "./changelog";
 
+// Device-local "already unlocked" flag (value "1"). The address itself goes to
+// `download_leads` on the server, which is why the privacy notice no longer
+// lists an email among the things kept on your device.
 export const DOWNLOAD_GATE_KEY = "cm-download-email";
 
 // The binaries are hosted as GitHub release assets so a normal Vercel deploy
@@ -25,10 +28,20 @@ const WINDOWS_INSTALLER_VERSION = "2.0.1";
 
 export type DownloadApp = {
   platform: "Android" | "Windows";
-  /** The build this card downloads, which is not always the site's version. */
+  /**
+   * The build this card downloads, which is not always the site's version, and
+   * is the number the card must print: the page used to show APP_VERSION for
+   * both cards, so a 2.0.1 installer sat under a 2.0.2 label.
+   */
   version: string;
   icon: "smartphone" | "monitor";
   meta: string;
+  /**
+   * SVG QR that encodes this card's own `file` URL, or null for a build with no
+   * asset. Versioned filename: a release that forgets to regenerate it leaves no
+   * code for the new file, which `downloadsContent.test.ts` fails on.
+   */
+  qr: string | null;
   description: string;
   file: string;
   downloadName: string;
@@ -47,6 +60,7 @@ export const DOWNLOAD_APPS: readonly DownloadApp[] = [
     // copy of the stylesheet in every prerendered page, so the download is a
     // normal app size again.
     meta: "APK, 24 MB, Android 7.0+",
+    qr: `/downloads/qr-android-${APP_VERSION}.svg`,
     description:
       "The same Clutch Marks in a phone-sized app: notes, quizzes and past papers, with your account and progress in sync.",
     file: `${releaseBase(APP_VERSION)}/clutchmarks-${APP_VERSION}-release.apk`,
@@ -60,12 +74,15 @@ export const DOWNLOAD_APPS: readonly DownloadApp[] = [
     version: WINDOWS_INSTALLER_VERSION,
     icon: "monitor",
     meta: "Installer, 114 MB, Windows 10 & 11",
+    qr: null,
     description:
       "The full app in its own window, with the desktop shell and the same account, notes and progress as the site.",
     file: `${releaseBase(WINDOWS_INSTALLER_VERSION)}/Clutch-Marks-Setup-${WINDOWS_INSTALLER_VERSION}.exe`,
     downloadName: `Clutch-Marks-Setup-${WINDOWS_INSTALLER_VERSION}.exe`,
     action: "Download for Windows",
-    note: `Version ${WINDOWS_INSTALLER_VERSION} — installs for your user account; no admin rights needed.`,
+    // The version is the card's meta line now, so this note says only what it
+    // adds: the installer needs no administrator rights.
+    note: "Installs for your user account; no admin rights needed.",
     warning: "This build is not code-signed, so Windows may show a SmartScreen warning.",
   },
 ] as const;

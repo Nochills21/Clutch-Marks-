@@ -1211,6 +1211,31 @@ export type Database = {
           },
         ]
       }
+      download_leads: {
+        Row: {
+          consented_at: string
+          email: string
+          /** `lower(btrim(email))`, generated — see `20261125190000`. */
+          email_normalized: string | null
+          id: string
+          source: string
+        }
+        Insert: {
+          consented_at?: string
+          email: string
+          email_normalized?: string | null
+          id?: string
+          source?: string
+        }
+        Update: {
+          consented_at?: string
+          email?: string
+          email_normalized?: string | null
+          id?: string
+          source?: string
+        }
+        Relationships: []
+      }
       exam_dates: {
         Row: {
           created_at: string
@@ -2480,6 +2505,15 @@ export type Database = {
         Args: {
           _answers: Json
           _quiz_id: string
+          _submission_file_url?: string
+        }
+        Returns: Json
+      }
+      // Every quiz of one submission in a single call, so marking is atomic.
+      grade_quizzes: {
+        Args: {
+          _answers: Json
+          _quiz_ids: string[]
           _submission_file_url?: string
         }
         Returns: Json

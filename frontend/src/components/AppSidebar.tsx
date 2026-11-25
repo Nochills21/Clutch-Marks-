@@ -222,6 +222,30 @@ export function AppSidebar() {
         <hr className="rule-gold" />
       </div>
 
+      {/* Phone only. The apps entry otherwise lives in the footer, which in the
+          slide-over sheet is below the fold of a menu the reader had to open
+          first — so it was reachable only by opening the hamburger and
+          scrolling. This compact row sits above the nav, outside
+          `SidebarContent`, so it cannot scroll away. Desktop keeps the footer
+          card (the whole list fits there) via `md:hidden`. */}
+      <div className="px-3 pt-3 md:hidden">
+        <Link
+          to="/downloads"
+          className="group flex min-h-10 items-center gap-2.5 rounded-lg border border-primary/30 bg-primary/[0.07] px-3 py-2 text-sidebar-foreground transition-colors hover:border-primary/60 hover:bg-primary/10"
+        >
+          <Smartphone className="h-4 w-4 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-tight">
+            Get the apps
+          </span>
+          {/* Shorter than the footer's "Android APK · Windows": the sheet is
+              288px wide and this line must not wrap at 10px. */}
+          <span className="shrink-0 text-[10px] uppercase tracking-wide text-sidebar-foreground/50">
+            APK · Windows
+          </span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-sidebar-foreground/40 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+        </Link>
+      </div>
+
       <SidebarContent className="px-3">
         {studentPreview && (
           <div className="mx-1 mt-3 flex items-center justify-between gap-2 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2">

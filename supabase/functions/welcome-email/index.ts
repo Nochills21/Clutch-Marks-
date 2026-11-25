@@ -29,6 +29,16 @@ const FROM = Deno.env.get("WELCOME_FROM_EMAIL") ?? "Clutch Marks <onboarding@res
 const SUPPORT_EMAIL = Deno.env.get("SUPPORT_EMAIL") ?? "clutchmarks.support@gmail.com";
 // The signature. One line to change if the letter should come from "the team".
 const SIGNER = "Zaid";
+// The two installers, as direct links. The function cannot import the web
+// bundle, so these mirror `frontend/src/lib/downloadsContent.ts`; a release that
+// moves a version edits both, and email-config.test.ts compares them so the
+// letter cannot send a link the downloads page has already moved past. The tags
+// differ because the Windows build trails Android by a version.
+const RELEASES = "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download";
+const ANDROID_APP_VERSION = "2.0.2";
+const WINDOWS_APP_VERSION = "2.0.1";
+const ANDROID_APP_URL = `${RELEASES}/v${ANDROID_APP_VERSION}-downloads/clutchmarks-${ANDROID_APP_VERSION}-release.apk`;
+const WINDOWS_APP_URL = `${RELEASES}/v${WINDOWS_APP_VERSION}-downloads/Clutch-Marks-Setup-${WINDOWS_APP_VERSION}.exe`;
 
 interface Recipient {
   email: string;
@@ -164,7 +174,7 @@ function studentHtml(first) {
 
   ${cta("Open Clutch Marks", "/dashboard")}
 
-  <p style="margin:18px 0 0 0;font-size:14px;color:#3f4350;">Two small things worth doing now: set a username in <a href="${SITE_URL}/settings" style="color:#5b21b6;text-decoration:underline;">Settings</a> so you can sign in with a handle instead of typing your email, and add the site to your phone's home screen so a five-minute session is actually five minutes.</p>
+  <p style="margin:18px 0 0 0;font-size:14px;color:#3f4350;">Two small things worth doing now: set a username in <a href="${SITE_URL}/settings" style="color:#5b21b6;text-decoration:underline;">Settings</a> so you can sign in with a handle instead of typing your email, and install the app rather than keeping the site in a browser tab — the <a href="${ANDROID_APP_URL}" style="color:#5b21b6;text-decoration:underline;">Android app</a> and the <a href="${WINDOWS_APP_URL}" style="color:#5b21b6;text-decoration:underline;">Windows installer</a> use the same account as the site, so a five-minute session is actually five minutes.</p>
 
   <p style="margin:16px 0 0 0;font-size:14px;color:#3f4350;">The free plan covers IGCSE lessons, notes and quizzes, which is enough to start today. A paid plan opens every level, AS and A2 included, together with the AI Marker — <a href="${SITE_URL}/pricing" style="color:#5b21b6;text-decoration:underline;">the pricing page</a> lists exactly what is in each, so upgrade only when you actually need it.</p>
 
@@ -208,6 +218,10 @@ Read the note once, answer the quiz without notes, mark what you got wrong, re-r
 Open Clutch Marks: ${SITE_URL}/dashboard
 
 Set a username in Settings so you can sign in with a handle: ${SITE_URL}/settings
+
+Install the app instead of keeping the site in a browser tab (same account as the site):
+Android: ${ANDROID_APP_URL}
+Windows: ${WINDOWS_APP_URL}
 
 The free plan covers IGCSE lessons, notes and quizzes. A paid plan opens every level, AS and A2 included, plus the AI Marker; the pricing page lists what is in each: ${SITE_URL}/pricing
 

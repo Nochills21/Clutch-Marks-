@@ -8,11 +8,10 @@
  * page's own utility classes, so the browser paints the real content from the
  * document response. `src/main.tsx` removes it immediately before React mounts.
  *
- * Only the initial (locked) state is rendered. A returning visitor whose email is
- * already in localStorage still sees the gate for the same brief moment the React
+ * Only the initial (locked) state is rendered. A returning visitor whose device
+ * already unlocked the gate still sees it for the same brief moment the React
  * page shows it while its effect reads storage.
  */
-import { APP_VERSION } from "./changelog";
 import { DOWNLOAD_APPS, type DownloadApp } from "./downloadsContent";
 
 const escapeHtml = (value: string) =>
@@ -43,13 +42,20 @@ function appCard(app: DownloadApp): string {
   return `<div class="min-w-0 rounded-lg border bg-card text-card-foreground shadow-sm flex flex-col">
   <div class="flex flex-col space-y-1.5 p-6">
     <h3 class="font-semibold tracking-tight flex items-center gap-2 text-base">${APP_ICONS[app.icon]} ${escapeHtml(app.platform)}</h3>
-    <p class="text-sm text-muted-foreground">${escapeHtml(app.meta)}</p>
+    <p class="text-sm text-muted-foreground">v${escapeHtml(app.version)} · ${escapeHtml(app.meta)}</p>
   </div>
   <div class="p-6 pt-0 flex flex-1 flex-col gap-4">
     <p class="text-sm leading-relaxed text-muted-foreground">${escapeHtml(app.description)}</p>
     <div class="mt-auto space-y-2">
       ${app.warning ? `<p class="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">${SHIELD_ALERT_ICON}${escapeHtml(app.warning)}</p>` : ""}
       <a href="${escapeHtml(app.file)}" download="${escapeHtml(app.downloadName)}" class="${BUTTON_CLASS} w-full gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background">${DOWNLOAD_ICON} ${escapeHtml(app.action)}</a>
+      ${app.qr ? `<div class="flex items-start gap-3 rounded-lg border border-border/70 bg-muted/40 p-3">
+        <img src="${escapeHtml(app.qr)}" alt="QR code that opens the Android download" width="96" height="96" class="h-24 w-24 shrink-0 rounded bg-white p-1">
+        <div class="min-w-0 space-y-1 text-[11px] leading-relaxed text-muted-foreground">
+          <p class="text-xs font-medium text-foreground">Scan to install on your phone</p>
+          <p>Android asks you to allow installs from this source the first time — tap <strong>Allow</strong> in that prompt, then open the APK again.</p>
+        </div>
+      </div>` : ""}
       <p class="text-[11px] leading-relaxed text-muted-foreground">${escapeHtml(app.note)}</p>
     </div>
   </div>
@@ -68,7 +74,6 @@ export function downloadsBodyHtml(): string {
   <section id="apps" aria-labelledby="app-downloads-heading" class="scroll-mt-24 space-y-3">
     <div class="flex items-center justify-between gap-3">
       <h2 id="app-downloads-heading" class="text-lg font-semibold">Apps for Android &amp; Windows</h2>
-      <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs">Version ${APP_VERSION}</div>
     </div>
     <p class="text-sm text-muted-foreground">Pick your device — each button downloads that platform's installer straight from this page.</p>
     <div class="grid gap-4 sm:grid-cols-2">
@@ -87,7 +92,7 @@ ${DOWNLOAD_APPS.map(appCard).join("\n")}
   <div class="min-w-0 rounded-lg border bg-card text-card-foreground shadow-sm">
     <div class="flex flex-col space-y-1.5 p-6">
       <h3 class="font-semibold tracking-tight text-lg">Get all 9 sheets</h3>
-      <p class="text-sm text-muted-foreground">Enter your email to get all 9 sheets. We'll never spam you, and if you sign up later, your progress tracking and streak start right where this leaves off.</p>
+      <p class="text-sm text-muted-foreground">Enter your email to unlock all 9 sheets. We'll save the address and use it only to tell you when these sheets change — nothing else, and replying to any of those emails stops them.</p>
     </div>
     <div class="p-6 pt-0 space-y-3">
       <div class="space-y-1.5">
@@ -95,7 +100,7 @@ ${DOWNLOAD_APPS.map(appCard).join("\n")}
         <input type="email" class="${INPUT_CLASS}" id="dl-email" placeholder="you@example.com" value="">
       </div>
       <button class="${BUTTON_CLASS} w-full gap-2">${DOWNLOAD_ICON} Show all 9 sheets</button>
-      <p class="flex items-center gap-1.5 text-xs text-muted-foreground">${SHIELD_CHECK_ICON} No card, no spam, unsubscribe anytime.</p>
+      <p class="flex items-center gap-1.5 text-xs text-muted-foreground">${SHIELD_CHECK_ICON} No card, no marketing list, no third parties — see the <a href="/privacy" class="underline">privacy policy</a>.</p>
     </div>
   </div>
 </main>`;

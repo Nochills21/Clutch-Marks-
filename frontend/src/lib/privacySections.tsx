@@ -73,6 +73,11 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
               <td>Contract</td>
             </tr>
             <tr>
+              <td>The email address you type to unlock a formula sheet on the downloads page</td>
+              <td>To send you the sheet updates you asked for, and nothing else</td>
+              <td>Consent — ask us to delete it at any time</td>
+            </tr>
+            <tr>
               <td>The email address of a parent or guardian you choose to link</td>
               <td>To let that person follow your progress, and to send them a weekly summary</td>
               <td>Consent — unlink at any time from your dashboard</td>
@@ -264,7 +269,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Your sign-in session</strong>, so you stay signed in between visits.</li>
           <li><strong>Your theme and sidebar state</strong>, so the site looks the way you left it.</li>
-          <li><strong>The address you used to unlock a download</strong>, so the gate does not ask twice on your own device.</li>
+          <li><strong>Whether you have unlocked a download</strong> — a flag, not the address — so the gate does not ask twice on your own device.</li>
           <li><strong>Dismissed prompts and first-touch attribution</strong> (which link brought you here), which we use to know what is worth publishing.</li>
           <li><strong>Your analytics choice</strong> — if you opt out, we remember that too.</li>
         </ul>

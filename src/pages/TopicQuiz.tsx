@@ -243,44 +243,45 @@ export default function TopicQuiz() {
 
   const submit = async () => {
     if (!user || !topicId || !subjectLevel) return;
-    const unanswered = activeQuestions.filter((q) => answers[q.id] === undefined).length;
-    if (unanswered > 0) {
-      toast({ title: "Not ready", description: `Answer ${unanswered} more question${unanswered > 1 ? "s" : ""} before submitting.`, variant: "destructive" });
+    // Only the questions actually answered are submitted. Requiring all of a
+    // forty-question bank meant a five-minute session could not be marked at
+    // all; a skipped question is now shown as a blank in the result instead.
+    const answeredQuestions = activeQuestions.filter((q) => answers[q.id] !== undefined);
+    if (answeredQuestions.length === 0) {
+      toast({ title: "Nothing to mark", description: "Answer at least one question, then submit.", variant: "destructive" });
       return;
     }
 
     try {
       // A topic's bank is spread across several quizzes (the paper, checkpoints,
-      // drills), and grade_quiz marks one quiz per call. Submitting only
-      // questions[0].quiz_id scored 10 of the 41 questions on screen and left
-      // the other 31 out of the attempt history and the review ledger, so the
-      // groups are graded separately and merged here.
-      const groups = new Map<string, TopicQuestion[]>();
-      for (const q of activeQuestions) {
-        const group = groups.get(q.quiz_id);
-        if (group) group.push(q);
-        else groups.set(q.quiz_id, [q]);
-      }
-
-      const resultsData: GradeRow[] = [];
-      let correctCount = 0;
-      for (const [quizId, group] of groups) {
-        const { data, error: rpcError } = await supabase.rpc("grade_quiz", {
-          _quiz_id: quizId,
-          _answers: Object.fromEntries(group.map((q) => [q.id, answers[q.id] ?? -1])),
-        });
-        if (rpcError) throw rpcError;
-        const gradePayload = data as { results?: GradeRow[]; correct?: number } | null;
-        resultsData.push(...(gradePayload?.results ?? []));
-        correctCount += gradePayload?.correct ?? 0;
-      }
+      // drills), and submitting only questions[0].quiz_id scored 10 of the 41
+      // questions on screen. All of them go in ONE call: grade_quiz used to be
+      // called once per quiz, so a failure on the third call left the first two
+      // quizzes' attempts, practice rows and XP committed while the page said
+      // "Submission failed" — and the retry marked those quizzes a second time.
+      // One RPC call is one transaction, so the submission is all-or-nothing.
+      const quizIds = [...new Set(answeredQuestions.map((q) => q.quiz_id))];
+      const { data, error: rpcError } = await supabase.rpc("grade_quizzes", {
+        _quiz_ids: quizIds,
+        // Answered only: a skipped question is not sent at all, so the server
+        // marks it blank rather than reading it as a wrong answer.
+        _answers: Object.fromEntries(answeredQuestions.map((q) => [q.id, answers[q.id]])),
+      });
+      if (rpcError) throw rpcError;
+      const gradePayload = data as { results?: GradeRow[]; correct?: number } | null;
+      const resultsData = gradePayload?.results ?? [];
+      const correctCount = gradePayload?.correct ?? 0;
       if (resultsData.length === 0) throw new Error("No answers were marked — please try again.");
 
       setResults(resultsData);
-      setScore({ correct: correctCount, total: activeQuestions.length });
+      // Out of what was marked, not the whole bank: "2/41" over five attempted
+      // questions reads as thirty-nine wrong answers. Blanks are counted on
+      // their own below.
+      const blanks = activeQuestions.length - answeredQuestions.length;
+      setScore({ correct: correctCount, total: answeredQuestions.length });
       setSubmitted(true);
       setReviewOnly(false);
-      toast({ title: "Answers submitted", description: `You got ${correctCount}/${activeQuestions.length} correct.`, variant: "default" });
+      toast({ title: "Answers submitted", description: `You got ${correctCount}/${answeredQuestions.length} correct${blanks ? `, ${blanks} left blank` : ""}.`, variant: "default" });
     } catch (e) {
       toast({ title: "Submission failed", description: e.message, variant: "destructive" });
     }
@@ -378,6 +379,9 @@ export default function TopicQuiz() {
   );
 
   const topicQuestions = activeQuestions.length;
+  // Cheap enough to derive each render; a hook here would sit after an early
+  // return and violate the rules of hooks.
+  const answeredCount = activeQuestions.filter((q) => answers[q.id] !== undefined).length;
   const board = boardLabel(subjectMeta.slug);
   const percent = (score?.correct ?? 0) / Math.max(1, score?.total ?? 1) * 100;
   const visibleRows = reviewOnly
@@ -466,7 +470,7 @@ export default function TopicQuiz() {
               <p className="text-sm text-muted-foreground">
                 {submitted
                   ? `${counts.correct} correct · ${counts.incorrect} incorrect${counts.unanswered ? ` · ${counts.unanswered} blank` : ""}`
-                  : `${topicQuestions} question${topicQuestions === 1 ? "" : "s"} · tap each to answer`}
+                  : `${topicQuestions} question${topicQuestions === 1 ? "" : "s"} · answer any of them, then submit`}
               </p>
               {/* Offered only when part of this bank is mapped to a statement:
                   on an unmapped topic the control could only empty the page.
@@ -492,9 +496,9 @@ export default function TopicQuiz() {
                 size="lg"
                 className="bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground"
                 onClick={submit}
-                disabled={topicQuestions === 0}
+                disabled={answeredCount === 0}
               >
-                {topicQuestions === 0 ? "No questions yet" : `Submit ${topicQuestions} answer${topicQuestions === 1 ? "" : "s"}`}
+                {topicQuestions === 0 ? "No questions yet" : answeredCount === 0 ? "Answer a question to submit" : `Submit ${answeredCount} answer${answeredCount === 1 ? "" : "s"}`}
               </Button>
             )}
             {!submitted && !user && questions.length > 0 && (
@@ -510,7 +514,7 @@ export default function TopicQuiz() {
               <div className="flex flex-wrap items-center gap-3">
                 <div className="text-center">
                   <p className="font-mono text-3xl font-bold neon-text">{score?.correct ?? 0}</p>
-                  <p className="text-sm text-muted-foreground">{score?.total ?? 0} questions</p>
+                  <p className="text-sm text-muted-foreground">{score?.total ?? 0} answered</p>
                 </div>
                 <Badge variant="secondary">{percent.toFixed(0)}% · {gradeBand(percent)}</Badge>
                 <Button

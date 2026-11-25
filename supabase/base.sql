@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-25T12:12:30.873Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-25T12:52:58.611Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -185,6 +185,17 @@ create table if not exists public."data_requests" (
   constraint "data_requests_kind_check" CHECK (kind = ANY (ARRAY['access'::text, 'correction'::text, 'deletion'::text, 'portability'::text, 'objection'::text])),
   constraint "data_requests_pkey" PRIMARY KEY (id),
   constraint "data_requests_status_check" CHECK (status = ANY (ARRAY['pending'::text, 'in_progress'::text, 'completed'::text, 'refused'::text]))
+);
+create table if not exists public."download_leads" (
+  "id" uuid default gen_random_uuid() not null,
+  "email" text not null,
+  "email_normalized" text,
+  "source" text default 'formula-sheets'::text not null,
+  "consented_at" timestamp with time zone default now() not null,
+  constraint "download_leads_email_length" CHECK (char_length(email) >= 3 AND char_length(email) <= 254),
+  constraint "download_leads_email_no_replacement_character" CHECK (POSITION((chr(65533)) IN (email)) = 0),
+  constraint "download_leads_email_shape" CHECK (email_normalized ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'::text),
+  constraint "download_leads_pkey" PRIMARY KEY (id)
 );
 create table if not exists public."email_suppressions" (
   "email" text not null,
@@ -869,6 +880,7 @@ create index if not exists content_file_versions_entity_idx ON public.content_fi
 create index if not exists content_revisions_created_at_idx ON public.content_revisions USING btree (created_at DESC);
 create index if not exists content_revisions_entity_idx ON public.content_revisions USING btree (entity_type, entity_id, version DESC);
 create index if not exists idx_data_requests_open ON public.data_requests USING btree (status, requested_at DESC);
+create UNIQUE index if not exists download_leads_email_source_key ON public.download_leads USING btree (email_normalized, source);
 create index if not exists exam_dates_user_when_idx ON public.exam_dates USING btree (user_id, exam_at);
 create index if not exists idx_feedback_messages_thread ON public.feedback_messages USING btree (feedback_id, created_at);
 create index if not exists flashcard_progress_card_idx ON public.flashcard_progress USING btree (flashcard_id);
@@ -5201,6 +5213,7 @@ alter table public."consent_records" enable row level security;
 alter table public."blocked_signup_domains" enable row level security;
 alter table public."teacher_subjects" enable row level security;
 alter table public."data_requests" enable row level security;
+alter table public."download_leads" enable row level security;
 alter table public."user_sessions" enable row level security;
 alter table public."learning_objectives" enable row level security;
 alter table public."stripe_events" enable row level security;
@@ -5275,6 +5288,10 @@ drop policy if exists "Users read own data requests" on public."data_requests";
 create policy "Users read own data requests" on public."data_requests" for select to "authenticated" using ((user_id = auth.uid()));
 drop policy if exists "Users withdraw own pending request" on public."data_requests";
 create policy "Users withdraw own pending request" on public."data_requests" for delete to "authenticated" using (((user_id = auth.uid()) AND (status = 'pending'::text)));
+drop policy if exists "download_leads_admin_read" on public."download_leads";
+create policy "download_leads_admin_read" on public."download_leads" for select to "authenticated" using (is_admin(auth.uid()));
+drop policy if exists "download_leads_public_insert" on public."download_leads";
+create policy "download_leads_public_insert" on public."download_leads" for insert to "anon", "authenticated" with check (true);
 drop policy if exists "admins_clear_suppressions" on public."email_suppressions";
 create policy "admins_clear_suppressions" on public."email_suppressions" for delete to "authenticated" using ((EXISTS ( SELECT 1
    FROM user_roles r
@@ -5606,6 +5623,8 @@ grant SELECT on public."content_revisions" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."content_revisions" to service_role;
 grant DELETE, INSERT, SELECT, UPDATE on public."data_requests" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."data_requests" to service_role;
+grant SELECT on public."download_leads" to authenticated;
+grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."download_leads" to service_role;
 grant DELETE, SELECT on public."email_suppressions" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."email_suppressions" to service_role;
 grant SELECT on public."exam_dates" to anon;
@@ -5798,6 +5817,7 @@ comment on table public."content_revisions" is $dd$Version history for lessons a
 comment on table public."mark_disputes" is $dd$Phase 3.2 self-override claims: a student asserts a missed mark-scheme point was actually earned. Awarded in the marker panel immediately; reviewed here. Never rewrites ai_correction.$dd$;
 comment on table public."blocked_signup_domains" is $dd$Disposable signup domains refused by reject_blocked_signup_domain(). A speed bump, not a signup allowlist.$dd$;
 comment on table public."teacher_subjects" is $dd$One row per teacher account: the single subject it may open in full. Written only by manage-accounts (service role).$dd$;
+comment on table public."download_leads" is $dd$Addresses entered on /downloads to unlock the formula sheets. Public INSERT, admin-only SELECT; used only for sheet updates.$dd$;
 comment on table public."user_sessions" is $dd$One live session per account. claim_live_session()/my_session_state() terminate displaced or expired GoTrue sessions; see 20261109210000.$dd$;
 comment on table public."learning_objectives" is $dd$Per-topic syllabus objectives: the micro-lesson and the unit of mastery.$dd$;
 comment on table public."stripe_events" is $dd$Claimed Stripe event ids. A row with processed_at set was handled; a row without it is being retried, and the webhook deletes it on failure so Stripe's next attempt can run.$dd$;

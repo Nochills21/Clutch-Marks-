@@ -150,6 +150,14 @@ export function ManuscriptQuestion({
         {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </div>
       <p className="cm-m-qtext"><MathText text={question} /></p>
+      {/* A revealed question with nothing picked says so. The option states
+          alone only mark the correct letter, which looks like a question the
+          student never saw rather than one they chose to skip. */}
+      {revealed && (selected === null || selected < 0) && (
+        <p className="mb-3 inline-block rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium tracking-wide uppercase opacity-70">
+          Left blank
+        </p>
+      )}
       <div className="cm-m-options" role={onSelect ? "radiogroup" : undefined}>
         {options.map((option, i) => {
           const state = stateFor(i);

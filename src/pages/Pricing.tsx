@@ -47,7 +47,10 @@ const PLANS = [
     price: "$0",
     per: "forever",
     blurb: "Past papers, one preview note per level and a look around.",
-    features: ["Past papers and mark schemes", "One preview note per subject and level", "Browse every subject and level (IGCSE, AS Level & A2 Level)", "Progress tracking", "Upgrade any time for full access"],
+    // The apps are part of the free tier, not a paid extra: they sign in to the
+    // same account, so a student who never pays still gets them. It is the one
+    // purchase argument on this card, so it sits last before the upgrade line.
+    features: ["Past papers and mark schemes", "One preview note per subject and level", "Browse every subject and level (IGCSE, AS Level & A2 Level)", "Progress tracking", "Android and Windows apps, same account", "Upgrade any time for full access"],
     cta: null as string | null,
     highlight: false,
   },

@@ -3,6 +3,9 @@
 import { existsSync, readdirSync, readFileSync } from "fs";
 import path from "path";
 import { describe, it, expect } from "vitest";
+import { DOWNLOAD_APPS } from "./downloadsContent";
+
+const RELEASE_ROOT = "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download";
 
 // The test runs from the repo root — use process.cwd() as the base.
 const root = process.cwd();
@@ -95,6 +98,33 @@ describe("Email configuration changes", () => {
 
     const legalContent = read("/src/pages/Legal.tsx");
     expect(legalContent).not.toMatch(/href="mailto:support@clutchmarks\.com"/);
+  });
+
+  it("welcome-email links the installers the downloads page ships", () => {
+    const welcomeContent = read("/supabase/functions/welcome-email/index.ts");
+    // The letter is built in Deno and cannot import the web bundle, so the two
+    // versions are literals there and in `downloadsContent.ts`. This is the check
+    // that keeps them together: a release that moves one and not the other sends
+    // every new student a link that 404s.
+    for (const app of DOWNLOAD_APPS) {
+      // The page composes its URL from `version`; the letter keeps the number in
+      // a literal beside the same release tag. Same version in both is the whole
+      // invariant — the filenames and the tag are the ones this repo publishes.
+      expect(app.file.startsWith(`${RELEASE_ROOT}/v${app.version}-downloads/`)).toBe(true);
+      const constant = app.platform === "Android" ? "ANDROID_APP_VERSION" : "WINDOWS_APP_VERSION";
+      expect(welcomeContent).toContain(`const ${constant} = "${app.version}"`);
+    }
+    // The URL shapes the letter builds from those versions, so the tag and
+    // filename cannot drift while the number agrees.
+    expect(welcomeContent).toContain(
+      "/v${ANDROID_APP_VERSION}-downloads/clutchmarks-${ANDROID_APP_VERSION}-release.apk",
+    );
+    expect(welcomeContent).toContain(
+      "/v${WINDOWS_APP_VERSION}-downloads/Clutch-Marks-Setup-${WINDOWS_APP_VERSION}.exe",
+    );
+    // The old line sent new students to the PWA ("add the site to your phone's
+    // home screen"), which installs a browser shortcut rather than the app.
+    expect(welcomeContent.toLowerCase()).not.toContain("home screen");
   });
 
   it("welcome-email function reads WELCOME_FROM_EMAIL env var", () => {

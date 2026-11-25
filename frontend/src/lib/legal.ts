@@ -25,7 +25,9 @@ export const PRIVACY_CONTACT_EMAIL = SUPPORT_EMAIL;
  * Document versions, stored verbatim with each acceptance. Date-shaped so the
  * audit trail reads as a timeline; change them when the text changes.
  */
-export const PRIVACY_POLICY_VERSION = "2026-10-25.1";
+// 2026-11-25: the downloads gate now stores the address on the server with an
+// explicit purpose, and the device keeps only an "unlocked" flag.
+export const PRIVACY_POLICY_VERSION = "2026-11-25.1";
 export const TERMS_VERSION = "2026-11-09.1";
 
 /**

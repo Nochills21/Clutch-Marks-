@@ -21,7 +21,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { format } from "date-fns";
-import { ArrowRight, Check, Clock, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Clock, Loader2, Monitor, ShieldCheck, Smartphone, Sparkles } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,6 +29,8 @@ import { useAuth } from "@/lib/auth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { planById, totalOf } from "@/lib/plans";
 import { TRIAL_DAYS } from "@/lib/legal";
+import { DOWNLOAD_APPS } from "@/lib/downloadsContent";
+import { track } from "@/lib/analytics";
 
 /** Seconds on this page before the student is taken on to the dashboard. */
 const REDIRECT_SECONDS = 8;
@@ -183,6 +185,35 @@ export default function CheckoutSuccess() {
               Go to dashboard <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* The apps before the receipt: someone who has just paid is the one reader
+          most likely to install them, and they were nowhere on the buying path. */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-lg">Take it with you</CardTitle>
+          <CardDescription>
+            The Android and Windows apps sign in to the same account, so the plan you just started is already
+            there — including on the bus, where a five-minute session is the point.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 sm:flex-row">
+          {DOWNLOAD_APPS.map((app) => {
+            const Icon = app.icon === "smartphone" ? Smartphone : Monitor;
+            return (
+              <Button key={app.platform} asChild variant="outline" className="gap-2">
+                <a
+                  href={app.file}
+                  download={app.downloadName}
+                  onClick={() => track("app_download", { platform: app.platform.toLowerCase(), page: "checkout_success" })}
+                  className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" /> {app.action}
+                </a>
+              </Button>
+            );
+          })}
         </CardContent>
       </Card>
 

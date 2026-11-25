@@ -2,8 +2,9 @@
 // IGCSE Maths, Physics and Computer Science, then Edexcel IAL Maths and Physics at
 // AS and A2 — so the page says that plainly rather than implying a sheet per
 // subject; Chemistry, Biology and English are pointed at the notes, which is where
-// their worked formulas live. Entering an email reveals the direct PDF links; the
-// email is stored in localStorage so returning visitors skip the gate.
+// their worked formulas live. Entering an email reveals the direct PDF links and
+// stores the address server-side (`download_leads`), and the device only keeps a
+// "unlocked" flag so a returning visitor skips the gate.
 import { useEffect, useState } from "react";
 import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Download, FileText, Monitor, ShieldAlert, ShieldCheck, Smartphone } from "lucide-react";
 import { captureAttribution, track } from "@/lib/analytics";
-import { APP_VERSION } from "@/lib/changelog";
+import { normalizeLeadEmail, saveDownloadLead } from "@/lib/downloadLeads";
 import {
   DOWNLOAD_APPS,
   DOWNLOAD_GATE_KEY,
@@ -32,7 +33,11 @@ export default function Downloads() {
 
   useEffect(() => {
     captureAttribution();
-    setUnlocked(!!localStorage.getItem(DOWNLOAD_GATE_KEY));
+    const stored = localStorage.getItem(DOWNLOAD_GATE_KEY);
+    // Older builds kept the address itself here; the flag is all this needs, so
+    // a returning device stops carrying an email it no longer uses.
+    if (stored && stored.includes("@")) localStorage.setItem(DOWNLOAD_GATE_KEY, "1");
+    setUnlocked(!!stored);
   }, []);
 
   // A router navigation does not trigger the browser's own hash scroll, so the
@@ -45,10 +50,14 @@ export default function Downloads() {
   }, []);
 
   const unlock = () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
-    localStorage.setItem(DOWNLOAD_GATE_KEY, email.toLowerCase());
+    const address = normalizeLeadEmail(email);
+    if (!address) return;
+    localStorage.setItem(DOWNLOAD_GATE_KEY, "1");
     setUnlocked(true);
     track("formula_sheet_unlock", { page: window.location.pathname });
+    // Storing the lead must not gate the sheets: if the insert fails the visitor
+    // still gets what the page just promised them.
+    void saveDownloadLead(address).catch(() => false);
   };
 
   return (
@@ -78,7 +87,6 @@ export default function Downloads() {
           <h2 id="app-downloads-heading" className="text-lg font-semibold">
             Apps for Android &amp; Windows
           </h2>
-          <Badge variant="secondary" className="text-xs">{`Version ${APP_VERSION}`}</Badge>
         </div>
         <p className="text-sm text-muted-foreground">
           Pick your device — each button downloads that platform's installer straight from this page.
@@ -92,7 +100,10 @@ export default function Downloads() {
                   <CardTitle className="flex items-center gap-2 text-base">
                     <Icon className="h-5 w-5 shrink-0 text-primary" />{` ${app.platform}`}
                   </CardTitle>
-                  <CardDescription>{app.meta}</CardDescription>
+                  {/* Each card prints its own build. The section badge used to
+                      carry APP_VERSION for both, so the Windows card said 2.0.2
+                      while its button fetched 2.0.1. */}
+                  <CardDescription>{`v${app.version} · ${app.meta}`}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col gap-4">
                   <p className="text-sm leading-relaxed text-muted-foreground">{app.description}</p>
@@ -113,6 +124,25 @@ export default function Downloads() {
                         <Download className="h-4 w-4" aria-hidden="true" />{` ${app.action}`}
                       </a>
                     </Button>
+                    {app.qr && (
+                      <div className="flex items-start gap-3 rounded-lg border border-border/70 bg-muted/40 p-3">
+                        <img
+                          src={app.qr}
+                          alt="QR code that opens the Android download"
+                          width={96}
+                          height={96}
+                          className="h-24 w-24 shrink-0 rounded bg-white p-1"
+                        />
+                        <div className="min-w-0 space-y-1 text-[11px] leading-relaxed text-muted-foreground">
+                          <p className="text-xs font-medium text-foreground">Scan to install on your phone</p>
+                          {/* One line, so the space before <strong> belongs to
+                              the same text node as the static body's — a JSX
+                              `{" "}` split hydrates as a different node and
+                              React replaces the whole subtree. */}
+                          <p>Android asks you to allow installs from this source the first time — tap <strong>Allow</strong> in that prompt, then open the APK again.</p>
+                        </div>
+                      </div>
+                    )}
                     <p className="text-[11px] leading-relaxed text-muted-foreground">{app.note}</p>
                   </div>
                 </CardContent>
@@ -142,9 +172,9 @@ export default function Downloads() {
           <CardHeader>
             <CardTitle className="text-lg">Get all 9 sheets</CardTitle>
             <CardDescription>
-              Enter your email to get all 9 sheets. We'll never spam you, and if you
-              sign up later, your progress tracking and streak start right where this
-              leaves off.
+              Enter your email to unlock all 9 sheets. We'll save the address and use
+              it only to tell you when these sheets change — nothing else, and
+              replying to any of those emails stops them.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -163,7 +193,8 @@ export default function Downloads() {
               <Download className="h-4 w-4" aria-hidden="true" /> Show all 9 sheets
             </Button>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <ShieldCheck className="h-3.5 w-3.5" /> No card, no spam, unsubscribe anytime.
+              <ShieldCheck className="h-3.5 w-3.5" /> No card, no marketing list, no third
+              parties — see the <a href="/privacy" className="underline">privacy policy</a>.
             </p>
           </CardContent>
         </Card>

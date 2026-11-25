@@ -101,6 +101,35 @@ describe("StudyManuscript", () => {
     expect(revealed).toContain("A half turn is 180°.");
   });
 
+  it("says a revealed question was left blank instead of looking answered", () => {
+    const skipped = renderToStaticMarkup(
+      <ManuscriptQuestion
+        eyebrow="Question 2 · check"
+        question="What is π radians in degrees?"
+        options={["90°", "180°", "270°", "360°"]}
+        selected={null}
+        correctOption={1}
+        explanation="A half turn is 180°."
+      />,
+    );
+    // The key still goes green — a blank is marked, not unmarked — but the card
+    // has to say no option was picked, so it is not read as a wrong answer.
+    expect(skipped).toContain('data-state="correct"');
+    expect(skipped).toContain("Left blank");
+
+    const answered = renderToStaticMarkup(
+      <ManuscriptQuestion
+        eyebrow="Question 2 · check"
+        question="What is π radians in degrees?"
+        options={["90°", "180°", "270°", "360°"]}
+        selected={2}
+        correctOption={1}
+        explanation="A half turn is 180°."
+      />,
+    );
+    expect(answered).not.toContain("Left blank");
+  });
+
   it("calls back when an option or the flashcard is clicked", () => {
     const onSelect = vi.fn();
     const q = mount(
