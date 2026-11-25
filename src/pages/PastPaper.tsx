@@ -37,11 +37,12 @@ import { levelLabel } from "@/lib/levels";
 import {
   archiveBoard,
   boardPaperAccess,
+  EXACT_PAPER_LABEL,
   paperAccessNote,
   paperLinkLabel,
 } from "@/lib/pastPaperFiles";
 import {
-  paperBoardPage,
+  paperDestinationFor,
   paperHead,
   paperPath,
   paperSubjectPath,
@@ -59,6 +60,8 @@ interface PaperPageRow {
   subject_slug: string | null;
   level: string | null;
   source_url: string | null;
+  /** Board's own URL for this exact paper, when it publishes one. */
+  official_paper_url: string | null;
   updated_at: string | null;
   /** `mark_scheme_url is not null`, computed by the table (20261114120000). */
   has_mark_scheme: boolean;
@@ -92,10 +95,10 @@ export default function PastPaper() {
     queryFn: async (): Promise<PaperPageRow | null> => {
       const { data, error } = await supabase
         .from("past_papers")
-        // `paper_url` is deliberately absent: this page only needs the discovery
-        // fields plus the mark scheme path the free button opens.
+        // `paper_url` is deliberately absent (private bucket path);
+        // `official_paper_url` is the board's own public file for the paper.
         .select(
-          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, updated_at, has_mark_scheme, mark_scheme_url, topics(name, slug, subject_levels(level, subjects(name, slug)))",
+          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, official_paper_url, updated_at, has_mark_scheme, mark_scheme_url, topics(name, slug, subject_levels(level, subjects(name, slug)))",
         )
         .eq("id", paperId!)
         .maybeSingle();
@@ -121,12 +124,14 @@ export default function PastPaper() {
       topicName: paper.topics?.name ?? null,
       topicSlug: paper.topics?.slug ?? null,
       sourceUrl: paper.source_url,
+      officialPaperUrl: paper.official_paper_url,
       updated: paper.updated_at ? String(paper.updated_at).slice(0, 10) : null,
     };
   }, [paper]);
 
   const head = seoInput ? paperHead(seoInput) : null;
-  const boardPage = seoInput ? paperBoardPage(seoInput) : null;
+  const destination = seoInput ? paperDestinationFor(seoInput) : null;
+  const exact = destination?.exact === true;
   const access = seoInput
     ? boardPaperAccess({
         title: seoInput.title,
@@ -135,7 +140,8 @@ export default function PastPaper() {
         source_url: seoInput.sourceUrl,
       })
     : null;
-  const accessNote = access ? paperAccessNote(access) : null;
+  // The sign-in note describes the board's page; the paper itself needs none.
+  const accessNote = access && !exact ? paperAccessNote(access) : null;
   const board = seoInput
     ? archiveBoard({
         title: seoInput.title,
@@ -320,15 +326,19 @@ export default function PastPaper() {
               )}
 
               <div className="flex flex-wrap gap-2">
-                {boardPage ? (
+                {destination ? (
                   <Button asChild className="gap-1.5">
                     <a
-                      href={boardPage}
+                      href={destination.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       title={`Open ${seoInput.title} on the board's own site`}
                     >
-                      {access ? paperLinkLabel(access) : "Open on the board's site"}
+                      {exact
+                        ? EXACT_PAPER_LABEL
+                        : access
+                          ? paperLinkLabel(access)
+                          : "Open on the board's site"}
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   </Button>

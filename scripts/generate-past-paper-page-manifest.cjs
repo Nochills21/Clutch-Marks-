@@ -37,6 +37,7 @@ from (
          coalesce(p.subject_slug, s.slug) as subject_slug,
          coalesce(p.level::text, sl.level::text) as level,
          p.source_url,
+         p.official_paper_url,
          to_char(p.updated_at, 'YYYY-MM-DD') as updated,
          t.name as topic_name,
          t.slug as topic_slug,
@@ -116,6 +117,7 @@ function serialise(rows) {
       topicName: row.topic_name ? tidy(row.topic_name) : null,
       topicSlug: row.topic_slug ? tidy(row.topic_slug).toLowerCase() : null,
       sourceUrl: row.source_url ? String(row.source_url).trim() : null,
+      officialPaperUrl: row.official_paper_url ? String(row.official_paper_url).trim() : null,
       updated: row.updated ?? new Date().toISOString().slice(0, 10),
     }))
     .filter((row) => row.id && row.title)
@@ -143,6 +145,7 @@ function serialise(rows) {
       `topicName: ${JSON.stringify(entry.topicName)}, ` +
       `topicSlug: ${JSON.stringify(entry.topicSlug)}, ` +
       `sourceUrl: ${JSON.stringify(entry.sourceUrl)}, ` +
+      `officialPaperUrl: ${JSON.stringify(entry.officialPaperUrl)}, ` +
       `updated: ${JSON.stringify(entry.updated)} },`,
   );
 
@@ -156,7 +159,9 @@ function serialise(rows) {
 //
 // Run \`node scripts/generate-past-paper-page-manifest.cjs\` after adding or renaming papers.
 // The stored board file paths (paper_url, mark_scheme_url) are deliberately not
-// in this file: they are private, and every page links to the board's own page.
+// in this file: they are private. officialPaperUrl is the board's own public
+// file for the paper (null when the board publishes no per-paper URL), and a
+// page links it when it is present.
 
 export interface PastPaperPageManifestEntry {
   id: string;
@@ -170,6 +175,7 @@ export interface PastPaperPageManifestEntry {
   topicName: string | null;
   topicSlug: string | null;
   sourceUrl: string | null;
+  officialPaperUrl: string | null;
   updated: string;
 }
 

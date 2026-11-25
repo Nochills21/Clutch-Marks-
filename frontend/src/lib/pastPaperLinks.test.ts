@@ -3,6 +3,7 @@ import {
   boardPaperAccess,
   officialPaperPage,
   paperAccessNote,
+  paperDestination,
   paperLinkLabel,
   type BoardLinkablePaper,
 } from "./pastPaperFiles";
@@ -58,6 +59,34 @@ describe("officialPaperPage", () => {
     // No board page for that combination and no official URL to fall back on, so
     // the card is honest and has no outbound link instead of pointing at a mirror.
     expect(officialPaperPage(mirrored)).toBeNull();
+  });
+});
+
+describe("paperDestination", () => {
+  // Verified Pearson file for WMA12/01 January 2024; the harvester stores only
+  // URLs that answered PDF bytes.
+  const paperFile =
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Exam-materials/WMA12-01-que-20240118.pdf";
+  const withFile: BoardLinkablePaper = { ...edexcel, official_paper_url: paperFile };
+
+  it("opens the board's own file when the archive stores one", () => {
+    expect(paperDestination(withFile)).toEqual({ url: paperFile, exact: true });
+  });
+
+  it("falls back to the qualification page when no file is stored", () => {
+    const page = paperDestination({ ...edexcel, official_paper_url: null });
+    expect(page?.exact).toBe(false);
+    expect(page?.url).toBe(officialPaperPage(edexcel));
+  });
+
+  it("never treats a stored mirror URL as the paper", () => {
+    const mirrored = { ...withFile, official_paper_url: "https://pmt.physicsandmathstutor.com/download/WMA12.pdf" };
+    expect(paperDestination(mirrored)?.exact).toBe(false);
+    expect(paperDestination(mirrored)?.url).not.toContain("physicsandmathstutor");
+  });
+
+  it("has no destination when neither a file nor a board page exists", () => {
+    expect(paperDestination({ ...cambridge("history", "OL") })).toBeNull();
   });
 });
 

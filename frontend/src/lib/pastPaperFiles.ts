@@ -330,6 +330,40 @@ export function isOfficialBoardUrl(url: string | null | undefined): boolean {
 export interface BoardLinkablePaper extends ArchiveFilterablePaper {
   subject_slug?: string | null;
   level?: string | null;
+  /** The board's own file for this exact paper, when it publishes one. */
+  official_paper_url?: string | null;
+}
+
+/** Button text when the destination is the paper itself, not the board's page. */
+export const EXACT_PAPER_LABEL = "Open the paper";
+
+/** A card's outbound destination and whether it is the paper itself. */
+export interface PaperDestination {
+  url: string;
+  /**
+   * `true` only when `url` is the board's own file for this exact paper. The
+   * copy depends on it: a qualification page cannot promise a paper, and a
+   * paper link should not warn about a sign-in it does not need.
+   */
+  exact: boolean;
+}
+
+/**
+ * Where a paper card opens.
+ *
+ * `official_paper_url` is the board's file for that paper — harvested from the
+ * board and stored only after it answered PDF bytes
+ * (`.freebuff/harvest-official-paper-urls.cjs`). It wins over the
+ * qualification page whenever it is present and on a board domain. Everything
+ * else keeps the page the archive already used: a paper the board does not
+ * publish publicly has no exact URL, and pointing at a mirror instead is the
+ * one thing this module must never do.
+ */
+export function paperDestination(paper: BoardLinkablePaper): PaperDestination | null {
+  const exact = typeof paper.official_paper_url === "string" ? paper.official_paper_url : null;
+  if (exact && isOfficialBoardUrl(exact)) return { url: exact, exact: true };
+  const page = officialPaperPage(paper);
+  return page ? { url: page, exact: false } : null;
 }
 
 /**
@@ -342,6 +376,8 @@ export interface BoardLinkablePaper extends ArchiveFilterablePaper {
  */
 export function officialPaperPage(paper: BoardLinkablePaper): string | null {
   const source = isOfficialBoardUrl(paper.source_url) ? (paper.source_url as string) : null;
+  // `paperDestination` starts here, so this stays the one place that decides
+  // which board page a qualification maps to.
   // OxfordAQA's per-series resource page is deeper than the qualification
   // page. Once a row has been linked to its own sitting, that link is the one
   // that lists the papers for that sitting, so keep it.

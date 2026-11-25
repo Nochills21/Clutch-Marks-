@@ -1157,6 +1157,8 @@ export type Database = {
           id: string
           level: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url: string | null
+          /** Board's own URL for this exact paper — see 20261125170000. */
+          official_paper_url: string | null
           paper_number: string | null
           paper_url: string | null
           session: string | null
@@ -1172,6 +1174,7 @@ export type Database = {
           id?: string
           level?: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url?: string | null
+          official_paper_url?: string | null
           paper_number?: string | null
           paper_url?: string | null
           session?: string | null
@@ -1187,6 +1190,7 @@ export type Database = {
           id?: string
           level?: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url?: string | null
+          official_paper_url?: string | null
           paper_number?: string | null
           paper_url?: string | null
           session?: string | null

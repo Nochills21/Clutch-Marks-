@@ -24,14 +24,14 @@ that downloaded the sourced PDFs (see below).
 **The archive does not distribute board papers, and that is a legal position
 rather than a paywall.** Reading a past paper is free to everyone, signed in or
 not, and every card — on `/past-papers` and on each per-topic papers page —
-links to the **board's own page** for that qualification: Cambridge
-International's `/past-papers/` page, Pearson Edexcel's course-materials page,
-or the OxfordAQA qualification page. `officialPaperPage` in
-`frontend/src/lib/pastPaperFiles.ts` owns that mapping (keyed
-`subject/LEVEL/board`, because Physics AS is Cambridge 9702 for some rows and
-Edexcel IAL for others). It only ever returns a board domain — a row's
-`source_url` is used solely when it is already official, so a third-party mirror
-can never be linked.
+opens **the board's own copy of that exact paper** when the board publishes one,
+and the board's page for the qualification otherwise. `paperDestination` in
+`frontend/src/lib/pastPaperFiles.ts` decides: `official_paper_url` (the board's
+file for the paper, column-granted to `anon`) wins, and `officialPaperPage` — the
+older mapping, keyed `subject/LEVEL/board` because Physics AS is Cambridge 9702
+for some rows and Edexcel IAL for others — is the fallback. Neither ever returns
+a non-board domain: a row's `source_url` is used only when it is already
+official, so a third-party mirror can never be linked.
 
 Two consequences, both deliberate:
 
@@ -52,6 +52,36 @@ Two consequences, both deliberate:
 Don't reintroduce a hosted copy of a board paper: not into the bucket, not into
 a `study_materials` row, and not as a link to a mirror. If a card needs a paper,
 it points at the board.
+
+## Exact board URLs (2026-11-25)
+
+`official_paper_url` (`20261125170000`) holds the board's own per-paper link. It
+is set on **298 of 2,105 rows** — 266 Pearson Edexcel, 32 Cambridge
+International. Every URL was read from the board and stored only after it
+answered `%PDF-`: Pearson from the public index behind its own past-paper search
+(`qualifications-uk_LIVE_master-content`, question papers only, filenames shaped
+`<code>-<variant>-que-<yyyymmdd>.pdf`), Cambridge by parsing each qualification's
+`/past-papers/` page for
+`/Images/<id>-<session>-question-paper-<paper>.pdf`.
+`.freebuff/harvest-official-paper-urls.cjs` repeats the sweep (dry run prints
+coverage per board; `--apply` writes, in 150-row batches).
+
+The other 1,807 rows keep the qualification page because the board publishes no
+public per-paper file, not because the sweep stopped early:
+
+- **Cambridge, 1,017 rows** — the public `/past-papers/` page lists only the
+  current sitting and specimens (0625 showed June 2024 and the 2023 specimens on
+two cache-busted fetches); older sessions have no public URL.
+- **OxfordAQA, 372 rows** — past papers are behind a teacher login; public
+  resource pages answer 403 to non-browser clients and derived file URLs 404
+  except for the current series.
+- **Pearson, 418 rows** — that qualification/series is absent from the public
+  index (generally a retired sitting).
+
+Never close those gaps with a mirror or a guessed filename. The label follows
+the destination: "Open the paper" only when the stored URL is the board's file,
+the board-page label and access note otherwise, and the access note is dropped
+when the reader is opening the paper itself.
 
 ## Coverage fill (2026-11-16)
 

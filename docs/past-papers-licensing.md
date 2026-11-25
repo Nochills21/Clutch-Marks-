@@ -12,6 +12,7 @@ Measured against the live database on 2026-11-16:
 | `past_papers` rows | 1,636 |
 | Rows with a mark scheme | 1,048 |
 | `paper_url` (board PDF link) set | **0** — every paper card links to the board's own page instead |
+| `official_paper_url` (board's own per-paper link) set | **298 of 2,105** on 2026-11-25 — link-out only; no board bytes are stored |
 | Mark schemes stored in our private `past-papers` bucket | 1,054 objects |
 | Of those, files named `mark-schemes/pmt/…` (taken from the PhysicsAndMathsTutor mirror) | 768 objects, cited by 762 rows |
 | Remaining stored schemes (UUID-named, origin unrecorded) | 286 |

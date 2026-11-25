@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-25T09:45:53.477Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-25T12:12:30.873Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -593,6 +593,7 @@ create table if not exists public."past_papers" (
   "subject_slug" text,
   "level" public."subject_level",
   "has_mark_scheme" boolean,
+  "official_paper_url" text,
   constraint "past_papers_no_replacement_character" CHECK (POSITION((chr(65533)) IN (title)) = 0),
   constraint "past_papers_pkey" PRIMARY KEY (id)
 );
@@ -5178,8 +5179,8 @@ alter table public."weekly_reports" enable row level security;
 alter table public."parent_student_links" enable row level security;
 alter table public."ai_correction" enable row level security;
 alter table public."_seed_fixes" enable row level security;
-alter table public."material_progress" enable row level security;
 alter table public."past_papers" enable row level security;
+alter table public."material_progress" enable row level security;
 alter table public."flashcard_sets" enable row level security;
 alter table public."practice_attempts" enable row level security;
 alter table public."content_feedback" enable row level security;

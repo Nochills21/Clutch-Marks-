@@ -13,9 +13,12 @@ import { levelLabel } from "./levels";
 import {
   archiveBoard,
   boardPaperAccess,
+  EXACT_PAPER_LABEL,
   officialPaperPage,
   paperAccessNote,
+  paperDestination,
   paperLinkLabel,
+  type PaperDestination,
 } from "./pastPaperFiles";
 import { SITE_NAME, SITE_URL, breadcrumbJsonLd, type RouteMeta } from "./seoRoutes";
 
@@ -31,6 +34,8 @@ export interface PaperSeoInput {
   topicName: string | null;
   topicSlug: string | null;
   sourceUrl: string | null;
+  /** The board's own file for this exact paper, when the archive has one. */
+  officialPaperUrl?: string | null;
   updated?: string | null;
 }
 
@@ -48,6 +53,24 @@ export function paperBoardPage(input: PaperSeoInput): string | null {
     level: input.level,
     subject_slug: input.subjectSlug,
     source_url: input.sourceUrl,
+  });
+}
+
+/**
+ * Where this paper opens: the board's own file when one is stored, else its
+ * qualification page. The crawler body and the page button both use this, so a
+ * static page cannot promise a different destination from the React one.
+ */
+export function paperDestinationFor(input: PaperSeoInput): PaperDestination | null {
+  return paperDestination({
+    title: input.title,
+    year: input.year,
+    session: input.session,
+    paper_number: input.paperNumber,
+    level: input.level,
+    subject_slug: input.subjectSlug,
+    source_url: input.sourceUrl,
+    official_paper_url: input.officialPaperUrl ?? null,
   });
 }
 
@@ -158,14 +181,16 @@ export function paperBodyHtml(input: PaperSeoInput, related: PaperSeoInput[] = [
     year: input.year,
     source_url: input.sourceUrl,
   });
-  const boardPage = paperBoardPage(input);
+  const destination = paperDestinationFor(input);
   const access = boardPaperAccess({
     title: input.title,
     session: input.session,
     year: input.year,
     source_url: input.sourceUrl,
   });
-  const accessNote = paperAccessNote(access) ?? `Free to open on the ${board} site.`;
+  const accessNote = destination?.exact
+    ? `The board publishes this paper itself on the ${board} site.`
+    : paperAccessNote(access) ?? `Free to open on the ${board} site.`;
   const subjectPath = paperSubjectPath(input);
   const topicPath = paperTopicPath(input);
   const sitting = sittingOf(input);
@@ -204,7 +229,7 @@ export function paperBodyHtml(input: PaperSeoInput, related: PaperSeoInput[] = [
     <p style="margin:0 0 .75rem;font-size:.9rem;opacity:.7">${escapeHtml([sitting, qualification].filter(Boolean).join(" · "))}</p>
     <p style="margin:0 0 1rem">${escapeHtml(input.title)} is a past exam paper${qualification ? ` for ${qualification}` : ""}${sitting ? `, sat in ${sitting}` : ""}. The paper and its mark scheme are published by the exam board, and this page sends you to the board's own copy rather than hosting or mirroring it.</p>
     <p style="margin:0 0 1rem">${escapeHtml(accessNote)} Clutch Marks does not charge for reading past papers or for finding them: the archive is open to everyone, and this paper has its own permanent page here.</p>
-    <p style="margin:0 0 1.5rem">${boardPage ? `<a href="${escapeAttr(boardPage)}" target="_blank" rel="noopener noreferrer" style="color:#0b5cad">${escapeHtml(paperLinkLabel(access))} on the ${escapeHtml(board)} site</a>` : `<a href="/past-papers" style="color:#0b5cad">Find this paper in the archive</a>`}</p>
+    <p style="margin:0 0 1.5rem">${destination ? `<a href="${escapeAttr(destination.url)}" target="_blank" rel="noopener noreferrer" style="color:#0b5cad">${escapeHtml(destination.exact ? EXACT_PAPER_LABEL : paperLinkLabel(access))} on the ${escapeHtml(board)} site</a>` : `<a href="/past-papers" style="color:#0b5cad">Find this paper in the archive</a>`}</p>
     <h2 style="font-size:1.15rem;margin:1.5rem 0 .5rem">Read more</h2>
     <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
       <li style="margin:0 0 .3rem"><a href="/past-papers" style="color:inherit">Every past paper in the archive</a></li>

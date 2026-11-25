@@ -8122,12 +8122,12 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "What is the difference between passing an argument by value and passing it by reference?",
   "options": [
-   "By value passes a copy, so the original cannot be changed; by reference passes access to the original, so it can be changed",
-   "By value passes the original variable; by reference passes a copy",
+   "They behave identically in every programming language",
    "By value can pass only numbers; by reference can pass only strings",
-   "They behave identically in every programming language"
+   "By value passes the original variable; by reference passes a copy",
+   "By value passes a copy, so the original cannot be changed; by reference passes access to the original, so it can be changed"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "A parameter passed by value is a local copy, so assignments inside the subprogram leave the caller's variable unchanged. Passing by reference gives the subprogram the original storage location, so changes are visible to the caller.",
   "sort_order": 2,
   "created_at": "2026-11-24 19:52:46.050284+00",
@@ -12677,11 +12677,11 @@
   "question_text": "Which protocol translates a domain name such as example.com into an IP address?",
   "options": [
    "DHCP",
-   "DNS",
+   "TCP",
    "FTP",
-   "TCP"
+   "DNS"
   ],
-  "correct_option": 1,
+  "correct_option": 3,
   "explanation": "The Domain Name System resolves human-readable names to IP addresses. DHCP assigns addresses, FTP transfers files and TCP manages reliable delivery.",
   "sort_order": 7,
   "created_at": "2026-11-24 19:52:54.272655+00",
@@ -15376,12 +15376,12 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "An array scores contains the values [3, 7, 2, 9] at indices 0 to 3. What is scores[2]?",
   "options": [
+   "9",
    "7",
    "2",
-   "3",
-   "9"
+   "3"
   ],
-  "correct_option": 1,
+  "correct_option": 2,
   "explanation": "Index 0 holds 3, index 1 holds 7 and index 2 holds 2. The index counts from zero, so scores[2] is the third element, not the second.",
   "sort_order": 3,
   "created_at": "2026-11-24 19:52:46.578422+00",
@@ -19733,11 +19733,11 @@
   "question_text": "A spring extends by 4.0 cm when a force of 6.0 N is applied. What is its spring constant?",
   "options": [
    "24 N m^-1",
-   "1.5 N m^-1",
    "240 N m^-1",
-   "150 N m^-1"
+   "150 N m^-1",
+   "1.5 N m^-1"
   ],
-  "correct_option": 3,
+  "correct_option": 2,
   "explanation": "Hooke's law gives k = F/x. The extension must be in metres: 4.0 cm = 0.040 m, so k = 6.0 / 0.040 = 150 N m^-1.",
   "sort_order": 3,
   "created_at": "2026-11-24 20:03:13.24026+00",
@@ -20182,10 +20182,10 @@
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
   "question_text": "In a transverse wave travelling horizontally to the right, in which direction do the particles of the medium oscillate?",
   "options": [
-   "Horizontally to the right, along the direction of travel",
-   "Vertically, perpendicular to the direction of travel",
    "Horizontally to the left, opposite the direction of travel",
-   "In circles around the direction of travel"
+   "Vertically, perpendicular to the direction of travel",
+   "In circles around the direction of travel",
+   "Horizontally to the right, along the direction of travel"
   ],
   "correct_option": 1,
   "explanation": "By definition, the particles of a transverse wave oscillate at right angles to the direction in which energy travels. Sound is longitudinal because its particles oscillate parallel to the direction of travel.",
@@ -27562,12 +27562,12 @@
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
   "question_text": "Which pair contains only vector quantities?",
   "options": [
-   "Speed and mass",
    "Velocity and displacement",
+   "Distance and acceleration",
    "Force and energy",
-   "Distance and acceleration"
+   "Speed and mass"
   ],
-  "correct_option": 1,
+  "correct_option": 0,
   "explanation": "Velocity and displacement both need a direction as well as a size. Speed, mass, energy and distance are scalars, so any pair containing one of them is not all vectors.",
   "sort_order": 1,
   "created_at": "2026-11-24 20:03:12.194785+00",
@@ -32656,12 +32656,12 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "A linear search is used on a list of 40 items. What is the maximum number of comparisons it may need?",
   "options": [
-   "20",
-   "40",
    "6",
-   "1"
+   "20",
+   "1",
+   "40"
   ],
-  "correct_option": 1,
+  "correct_option": 3,
   "explanation": "In the worst case the search checks every item before concluding that the target is absent or last. A binary search needs far fewer comparisons, but only on sorted data.",
   "sort_order": 7,
   "created_at": "2026-11-24 19:52:48.667124+00",
@@ -41314,12 +41314,12 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "A program is rejected before it runs because a closing bracket is missing. Which type of error is this?",
   "options": [
-   "A logic error",
    "A runtime error",
    "A syntax error",
-   "An input error"
+   "An input error",
+   "A logic error"
   ],
-  "correct_option": 2,
+  "correct_option": 1,
   "explanation": "A missing bracket breaks the grammar of the language, so the translator cannot produce executable code. A logic error, by contrast, still runs and produces the wrong result.",
   "sort_order": 4,
   "created_at": "2026-11-24 19:52:47.144978+00",
@@ -50314,12 +50314,12 @@
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
   "question_text": "Light travelling in air strikes a glass surface at an angle of incidence of 40 degrees. The refractive index of the glass is 1.5. What is the angle of refraction?",
   "options": [
-   "27 degrees",
    "40 degrees",
-   "25 degrees",
-   "62 degrees"
+   "62 degrees",
+   "27 degrees",
+   "25 degrees"
   ],
-  "correct_option": 2,
+  "correct_option": 3,
   "explanation": "Snell's law gives sin r = sin 40 / 1.5 = 0.643 / 1.5 = 0.429, so r = 25 degrees. The ray bends towards the normal because glass is optically denser than air.",
   "sort_order": 2,
   "created_at": "2026-11-24 20:03:24.506304+00",
@@ -51107,8 +51107,8 @@
   "question_text": "A program calculates an average as total * count instead of total / count. It runs and prints a wrong value. Which type of error is this?",
   "options": [
    "A syntax error",
-   "A compilation error",
    "A file error",
+   "A compilation error",
    "A logic error"
   ],
   "correct_option": 3,
@@ -53788,12 +53788,12 @@
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
   "question_text": "Which device forwards packets between two different networks?",
   "options": [
-   "A router",
+   "A repeater",
    "A switch",
    "A hub",
-   "A repeater"
+   "A router"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "A router reads the destination network address in each packet and forwards it towards the correct network. Switches and hubs connect devices within one network and do not choose a path between networks.",
   "sort_order": 6,
   "created_at": "2026-11-24 19:52:53.685183+00",
@@ -54760,9 +54760,9 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "What is printed by: total <- 0; FOR i <- 1 TO 4; total <- total + i; NEXT i; OUTPUT total?",
   "options": [
-   "4",
    "6",
    "24",
+   "4",
    "10"
   ],
   "correct_option": 3,
@@ -62034,10 +62034,10 @@
   "options": [
    "4.5 ohms",
    "9.0 ohms",
-   "2.0 ohms",
-   "18 ohms"
+   "18 ohms",
+   "2.0 ohms"
   ],
-  "correct_option": 2,
+  "correct_option": 3,
   "explanation": "For parallel resistors 1/R = 1/6.0 + 1/3.0 = 0.50, so R = 2.0 ohms. The combined resistance is less than the smaller resistor, as it must be.",
   "sort_order": 6,
   "created_at": "2026-11-24 20:03:26.573665+00",
@@ -62302,12 +62302,12 @@
   "quiz_id": "00c8f88c-2db9-4cb8-b4ee-aab0ffafa0f0",
   "question_text": "A fixed mass of gas at 27 degrees Celsius is heated to 327 degrees Celsius at constant pressure. By what factor does its volume increase?",
   "options": [
-   "2",
-   "12",
    "1.1",
-   "4"
+   "4",
+   "12",
+   "2"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "Convert to kelvin first: 27 C = 300 K and 327 C = 600 K. At constant pressure the volume is proportional to absolute temperature, so the volume doubles.",
   "sort_order": 1,
   "created_at": "2026-11-24 20:04:15.140569+00",
@@ -64624,12 +64624,12 @@
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
   "question_text": "A potential difference of 12 V is applied across a resistor of resistance 8.0 ohms. What current flows through it?",
   "options": [
-   "1.5 A",
-   "96 A",
    "0.67 A",
+   "96 A",
+   "1.5 A",
    "20 A"
   ],
-  "correct_option": 0,
+  "correct_option": 2,
   "explanation": "Ohm's law rearranges to I = V/R = 12 / 8.0 = 1.5 A. The resistance is constant, so the current is proportional to the potential difference.",
   "sort_order": 4,
   "created_at": "2026-11-24 20:03:25.519128+00",
@@ -67540,12 +67540,12 @@
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
   "question_text": "What is the denary value of the two's complement byte 1111 0110?",
   "options": [
-   "246",
+   "-10",
    "-9",
-   "10",
-   "-10"
+   "246",
+   "10"
   ],
-  "correct_option": 3,
+  "correct_option": 0,
   "explanation": "The leading 1 means the value is negative. Invert the bits to get 0000 1001, add 1 to get 0000 1010 (10), and apply the negative sign: -10.",
   "sort_order": 1,
   "created_at": "2026-11-24 19:52:50.862242+00",
@@ -74290,12 +74290,12 @@
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
   "question_text": "A 6.0 ohm resistor and a 3.0 ohm resistor are connected in series to a 9.0 V supply. What current flows in the circuit?",
   "options": [
-   "1.5 A",
    "1.0 A",
-   "3.0 A",
-   "0.33 A"
+   "0.33 A",
+   "1.5 A",
+   "3.0 A"
   ],
-  "correct_option": 1,
+  "correct_option": 0,
   "explanation": "In series the resistances add: 6.0 + 3.0 = 9.0 ohms. The current is I = V/R = 9.0 / 9.0 = 1.0 A, and it is the same through both resistors.",
   "sort_order": 5,
   "created_at": "2026-11-24 20:03:26.044478+00",
@@ -74974,12 +74974,12 @@
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
   "question_text": "A driver travelling at 20 m/s has a reaction time of 0.60 s. The brakes then decelerate the car at 5.0 m/s^2. What is the total stopping distance?",
   "options": [
-   "40 m",
    "12 m",
-   "52 m",
-   "64 m"
+   "64 m",
+   "40 m",
+   "52 m"
   ],
-  "correct_option": 2,
+  "correct_option": 3,
   "explanation": "Thinking distance is 20 x 0.60 = 12 m. Braking distance is v^2/(2a) = 400/(2 x 5.0) = 40 m, so the total is 12 + 40 = 52 m.",
   "sort_order": 2,
   "created_at": "2026-11-24 20:03:12.73526+00",
@@ -75136,9 +75136,9 @@
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
   "question_text": "The critical angle for a glass-air boundary is 42 degrees. A ray inside the glass strikes the boundary at 50 degrees. What happens to the ray?",
   "options": [
+   "It is absorbed at the boundary",
    "It refracts into the air at 50 degrees",
    "It refracts into the air at 42 degrees",
-   "It is absorbed at the boundary",
    "It is totally internally reflected back into the glass"
   ],
   "correct_option": 3,
@@ -86478,10 +86478,10 @@
   "options": [
    "4.8 W",
    "14.5 W",
-   "0.21 W",
-   "30 W"
+   "30 W",
+   "0.21 W"
   ],
-  "correct_option": 3,
+  "correct_option": 2,
   "explanation": "Electrical power is P = VI = 12 x 2.5 = 30 W. Power is the rate of energy transfer, so 30 J of electrical energy is supplied each second.",
   "sort_order": 7,
   "created_at": "2026-11-24 20:03:27.167649+00",
@@ -89608,12 +89608,12 @@
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
   "question_text": "A car of mass 1200 kg experiences a resultant forward force of 3.6 kN. What is its acceleration?",
   "options": [
-   "3.0 m s^-2",
    "0.33 m s^-2",
+   "4.3 x 10^3 m s^-2",
    "4.3 m s^-2",
-   "4.3 x 10^3 m s^-2"
+   "3.0 m s^-2"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "Newton's second law gives a = F/m = 3600 N / 1200 kg = 3.0 m s^-2. The 3.6 kN force must be converted to newtons before dividing.",
   "sort_order": 0,
   "created_at": "2026-11-24 20:03:11.664332+00",
@@ -100498,12 +100498,12 @@
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
   "question_text": "How many different values can be represented with 12 bits?",
   "options": [
-   "4096",
    "2048",
    "144",
-   "12"
+   "12",
+   "4096"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "Each bit doubles the number of combinations, so 12 bits give 2^12 = 4096 values, from 0 to 4095. Adding one bit would double the range again.",
   "sort_order": 2,
   "created_at": "2026-11-24 19:52:51.427931+00",
@@ -107483,11 +107483,11 @@
   "question_text": "Why is virtual memory slower than physical RAM?",
   "options": [
    "Virtual memory has a lower clock speed than RAM",
-   "Virtual memory cannot store program instructions",
    "Virtual memory is read-only",
-   "Pages must be transferred between RAM and secondary storage"
+   "Pages must be transferred between RAM and secondary storage",
+   "Virtual memory cannot store program instructions"
   ],
-  "correct_option": 3,
+  "correct_option": 2,
   "explanation": "When the required page is not in RAM, the operating system must swap it in from disk, and disk access is far slower than memory access. This is why thrashing degrades performance so sharply.",
   "sort_order": 5,
   "created_at": "2026-11-24 19:52:53.09163+00",
@@ -110182,12 +110182,12 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "A program contains the statements x <- 5, then x <- x + 3, then OUTPUT x. What is printed?",
   "options": [
-   "5",
-   "3",
    "8",
-   "53"
+   "53",
+   "5",
+   "3"
   ],
-  "correct_option": 2,
+  "correct_option": 0,
   "explanation": "The variable x starts at 5, then the assignment replaces it with 5 + 3 = 8. OUTPUT prints the current value, not the original one.",
   "sort_order": 0,
   "created_at": "2026-11-24 19:52:45.000166+00",
@@ -111586,12 +111586,12 @@
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
   "question_text": "What is the 8-bit binary representation of the denary number 45?",
   "options": [
+   "00101101",
    "00110101",
    "01010101",
-   "00101101",
    "10110100"
   ],
-  "correct_option": 2,
+  "correct_option": 0,
   "explanation": "45 = 32 + 8 + 4 + 1, so bits 5, 3, 2 and 0 are set in an 8-bit value. That gives 00101101.",
   "sort_order": 0,
   "created_at": "2026-11-24 19:52:50.317008+00",
@@ -117562,12 +117562,12 @@
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
   "question_text": "A wave has a frequency of 250 Hz and a wavelength of 1.2 m. What is its speed?",
   "options": [
-   "300 m s^-1",
    "208 m s^-1",
+   "3.0 x 10^5 m s^-1",
    "0.0048 m s^-1",
-   "3.0 x 10^5 m s^-1"
+   "300 m s^-1"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "Wave speed is v = f lambda = 250 x 1.2 = 300 m s^-1. Frequency is in hertz and wavelength in metres, so the answer is in metres per second.",
   "sort_order": 0,
   "created_at": "2026-11-24 20:03:23.529243+00",
@@ -123664,12 +123664,12 @@
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
   "question_text": "Which register holds the address of the next instruction to be fetched?",
   "options": [
-   "The accumulator",
+   "The current instruction register",
    "The memory address register",
-   "The program counter",
-   "The current instruction register"
+   "The accumulator",
+   "The program counter"
   ],
-  "correct_option": 2,
+  "correct_option": 3,
   "explanation": "The program counter stores the address of the next instruction and is incremented after each fetch. The memory address register holds the address currently being accessed, which may be data rather than the next instruction.",
   "sort_order": 4,
   "created_at": "2026-11-24 19:52:52.5312+00",
@@ -128236,12 +128236,12 @@
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
   "question_text": "An array words contains ['cat', 'dog', 'bird']. What does LENGTH(words) return?",
   "options": [
-   "3",
-   "2",
+   "The last element",
    "4",
-   "The last element"
+   "2",
+   "3"
   ],
-  "correct_option": 0,
+  "correct_option": 3,
   "explanation": "LENGTH returns the number of elements in the array. There are three strings, so the result is 3; the indices themselves run from 1 to 3 or 0 to 2 depending on the language.",
   "sort_order": 6,
   "created_at": "2026-11-24 19:52:48.15698+00",

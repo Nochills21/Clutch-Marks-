@@ -37,7 +37,8 @@ import {
   paperAccessNote,
   paperLinkLabel,
   paperSortKey,
-  officialPaperPage,
+  EXACT_PAPER_LABEL,
+  paperDestination,
   sessionOptionsFor,
   filterArchivePapers,
 } from "@/lib/pastPaperFiles";
@@ -70,6 +71,8 @@ interface PastPaper {
   title: string;
   topic_id: string | null;
   paper_url: string | null;
+  /** Board's own URL for this exact paper, when it publishes one. */
+  official_paper_url: string | null;
   mark_scheme_url: string | null;
   has_mark_scheme: boolean;
   topic_name: string | null;
@@ -122,10 +125,10 @@ const archivePapersPage = (from: number) =>
   supabase
     .from("past_papers")
     // `paper_url` is not granted to an anonymous caller (`20261103130000`) and is
-    // not needed: the card links the board's own page. `mark_scheme_url` is
+    // not needed: `official_paper_url` is the public per-paper link. `mark_scheme_url` is
     // granted to a signed-in reader and is what the "Mark scheme" button opens;
     // `has_mark_scheme` stays the table's own yes/no about it.
-    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, topics(name, subject_levels(level, subjects(name, slug)))")
+    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, official_paper_url, topics(name, subject_levels(level, subjects(name, slug)))")
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);
@@ -661,9 +664,10 @@ export default function PastPapers() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visiblePapers.map((p) => {
-              // The board's own page for this qualification — the only place a
-              // paper is opened from now on.
-              const boardPage = officialPaperPage(p);
+              // The board's own file for this paper when it publishes one, and
+              // its qualification page otherwise.
+              const destination = paperDestination(p);
+              const exact = destination?.exact === true;
               const boardName = archiveBoard(p);
               // What the destination really offers: a paper, a sign-in, or a
               // schools-only release. The card used to promise a download for all
@@ -737,19 +741,27 @@ export default function PastPapers() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-xs text-muted-foreground">
-                    {paperLabel(p.paper_number)} · {accessNote ?? `Free to read on the ${boardName} site`}
+                    {paperLabel(p.paper_number)} ·{" "}
+                    {exact
+                      ? `Full paper on the ${boardName} site`
+                      : accessNote ?? `Free to read on the ${boardName} site`}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      {boardPage && (
+                      {destination && (
                         <Button asChild size="sm" className="gap-1.5">
                           <a
-                            href={boardPage}
+                            href={destination.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            title={`Open ${p.title} on the board's own site`}
+                            title={
+                              exact
+                                ? `Open ${p.title} on ${boardName}'s own site`
+                                : `Open ${p.title} on the board's own site`
+                            }
                           >
-                            {paperLinkLabel(access)} <ExternalLink className="h-3.5 w-3.5" />
+                            {exact ? EXACT_PAPER_LABEL : paperLinkLabel(access)}{" "}
+                            <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         </Button>
                       )}

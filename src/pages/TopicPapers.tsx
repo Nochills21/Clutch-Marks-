@@ -33,7 +33,8 @@ import { MarkPaperDialog } from "@/components/MarkPaperDialog";
 import {
   archivePaperGroup,
   boardPaperAccess,
-  officialPaperPage,
+  EXACT_PAPER_LABEL,
+  paperDestination,
   paperAccessNote,
   paperLinkLabel,
   sortSessions,
@@ -62,6 +63,8 @@ interface TopicPaper {
   session: string | null;
   paper_number: string | null;
   paper_url: string | null;
+  /** Board's own URL for this exact paper, when it publishes one. */
+  official_paper_url: string | null;
   mark_scheme_url: string | null;
   /** `mark_scheme_url is not null`, computed by the table (20261114120000). */
   has_mark_scheme: boolean;
@@ -196,12 +199,12 @@ export default function TopicPapers() {
             // board instead of serving them.
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, created_at, updated_at")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, official_paper_url, created_at, updated_at")
               .eq("topic_id", topicRow.id)
               .order("year", { ascending: false }),
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, created_at, updated_at")
+              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, official_paper_url, created_at, updated_at")
               .in("topic_id", levelTopicIds)
               .order("year", { ascending: false }),
           ]);
@@ -397,7 +400,8 @@ export default function TopicPapers() {
                 subject_slug: paper.subject_slug ?? subjectMeta.slug,
                 level: paper.level ?? subjectLevel.level,
               };
-              const boardPage = officialPaperPage(linkable);
+              const destination = paperDestination(linkable);
+              const exact = destination?.exact === true;
               const access = boardPaperAccess(linkable);
               const accessNote = paperAccessNote(access);
               const schemePath = paper.mark_scheme_url;
@@ -425,15 +429,16 @@ export default function TopicPapers() {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {boardPage && (
+                    {destination && (
                       <Button asChild size="sm" className="gap-1.5">
                         <a
-                          href={boardPage}
+                          href={destination.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           title={`Open ${paper.title} on the board's own site`}
                         >
-                          {paperLinkLabel(access)} <ExternalLink className="h-3.5 w-3.5" />
+                          {exact ? EXACT_PAPER_LABEL : paperLinkLabel(access)}{" "}
+                          <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       </Button>
                     )}
