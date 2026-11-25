@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-24T13:52:50.912Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-25T09:45:53.477Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -3487,6 +3487,7 @@ AS $function$
           where t.id = m.topic_id
             and public.teacher_covers_level(auth.uid(), t.subject_level_id)
        )
+       or public.note_is_free(m.id)
      );
 $function$;
 
@@ -3519,8 +3520,8 @@ AS $function$
       from target x
       join public.topics t on t.subject_level_id = x.subject_level_id
       join public.study_materials m on m.topic_id = t.id
-     where m.material_type is null
-        or m.material_type in ('notes', 'summary')
+     where m.material_type in ('notes', 'summary')
+       and m.paper_id is null
      order by (case when m.material_type = 'notes' then 0 else 1 end),
               m.created_at desc nulls last,
               m.id::text
@@ -4339,6 +4340,7 @@ AS $function$
        public.has_active_plan(auth.uid())
        or public.is_admin(auth.uid())
        or public.teacher_covers_level(auth.uid(), t.subject_level_id)
+       or public.note_is_free(m.id)
      )
    limit 500;
 $function$;

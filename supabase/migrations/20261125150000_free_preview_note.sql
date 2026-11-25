@@ -41,8 +41,7 @@ as $$
       from target x
       join public.topics t on t.subject_level_id = x.subject_level_id
       join public.study_materials m on m.topic_id = t.id
-     where (m.material_type is null
-        or m.material_type in ('notes', 'summary'))
+     where m.material_type in ('notes', 'summary')
        and m.paper_id is null
      order by (case when m.material_type = 'notes' then 0 else 1 end),
               m.created_at desc nulls last,

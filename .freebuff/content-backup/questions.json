@@ -8120,15 +8120,15 @@
  {
   "id": "0f575b3d-6fe6-42ae-8cbb-24f799cb348c",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "What is a function?",
+  "question_text": "What is the difference between passing an argument by value and passing it by reference?",
   "options": [
-   "A reusable block of code that performs a task and may return a value",
-   "A list of variables",
-   "A type of error",
-   "A storage device"
+   "By value passes a copy, so the original cannot be changed; by reference passes access to the original, so it can be changed",
+   "By value passes the original variable; by reference passes a copy",
+   "By value can pass only numbers; by reference can pass only strings",
+   "They behave identically in every programming language"
   ],
   "correct_option": 0,
-  "explanation": "A function groups instructions under a name so they can be called whenever needed. It can take parameters and return a result, which avoids repeating the same code.",
+  "explanation": "A parameter passed by value is a local copy, so assignments inside the subprogram leave the caller's variable unchanged. Passing by reference gives the subprogram the original storage location, so changes are visible to the caller.",
   "sort_order": 2,
   "created_at": "2026-11-24 19:52:46.050284+00",
   "difficulty": "medium",
@@ -12674,15 +12674,15 @@
  {
   "id": "177b7499-04fb-4593-8a1e-367ea9876d58",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What is a protocol?",
+  "question_text": "Which protocol translates a domain name such as example.com into an IP address?",
   "options": [
-   "A set of rules for communication between devices",
-   "A physical cable",
-   "A programming language",
-   "A storage format"
+   "DHCP",
+   "DNS",
+   "FTP",
+   "TCP"
   ],
-  "correct_option": 0,
-  "explanation": "A protocol defines how data is formatted, addressed, transmitted and received, so devices from different manufacturers can communicate. TCP, IP and HTTP are examples.",
+  "correct_option": 1,
+  "explanation": "The Domain Name System resolves human-readable names to IP addresses. DHCP assigns addresses, FTP transfers files and TCP manages reliable delivery.",
   "sort_order": 7,
   "created_at": "2026-11-24 19:52:54.272655+00",
   "difficulty": "medium",
@@ -15374,15 +15374,15 @@
  {
   "id": "1c98b01f-9ee1-4ce0-9108-e9d54d7545e9",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "What is an array?",
+  "question_text": "An array scores contains the values [3, 7, 2, 9] at indices 0 to 3. What is scores[2]?",
   "options": [
-   "A collection of elements of the same type accessed by an index",
-   "A file on disk",
-   "A single value stored in memory",
-   "A loop that never ends"
+   "7",
+   "2",
+   "3",
+   "9"
   ],
-  "correct_option": 0,
-  "explanation": "An array stores several values under one name, and each element is reached by its index. The elements are normally the same data type and occupy consecutive positions.",
+  "correct_option": 1,
+  "explanation": "Index 0 holds 3, index 1 holds 7 and index 2 holds 2. The index counts from zero, so scores[2] is the third element, not the second.",
   "sort_order": 3,
   "created_at": "2026-11-24 19:52:46.578422+00",
   "difficulty": "medium",
@@ -18974,15 +18974,15 @@
  {
   "id": "244829d9-71f1-4e89-8cc9-2d18eae741b6",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What is ASCII?",
+  "question_text": "The ASCII code for the letter A is 65. What is the ASCII code for the letter D?",
   "options": [
-   "A type of processor",
-   "A character set that maps characters to numeric codes",
-   "A network protocol",
-   "A storage device"
+   "66",
+   "68",
+   "71",
+   "100"
   ],
   "correct_option": 1,
-  "explanation": "ASCII assigns a number to letters, digits and punctuation so they can be stored and transmitted as binary. It is limited to a relatively small set of characters.",
+  "explanation": "Uppercase letters are assigned consecutive codes, so A = 65, B = 66, C = 67 and D = 68. The position of the letter in the alphabet is added to the base code.",
   "sort_order": 3,
   "created_at": "2026-11-24 19:52:51.984281+00",
   "difficulty": "medium",
@@ -19730,15 +19730,15 @@
  {
   "id": "25acc9d3-0b5e-4e3f-900f-4ed56f424b1b",
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
-  "question_text": "Which equation states Hooke's law for a spring?",
+  "question_text": "A spring extends by 4.0 cm when a force of 6.0 N is applied. What is its spring constant?",
   "options": [
-   "F = k/x",
-   "F = kx",
-   "F = x/k",
-   "F = kx^2"
+   "24 N m^-1",
+   "1.5 N m^-1",
+   "240 N m^-1",
+   "150 N m^-1"
   ],
-  "correct_option": 1,
-  "explanation": "Hooke's law says the extension is directly proportional to the applied force, up to the limit of proportionality. The spring constant k measures the stiffness.",
+  "correct_option": 3,
+  "explanation": "Hooke's law gives k = F/x. The extension must be in metres: 4.0 cm = 0.040 m, so k = 6.0 / 0.040 = 150 N m^-1.",
   "sort_order": 3,
   "created_at": "2026-11-24 20:03:13.24026+00",
   "difficulty": "medium",
@@ -20180,15 +20180,15 @@
  {
   "id": "26e05d32-da44-4b62-96be-0700579a2b13",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "What is a transverse wave?",
+  "question_text": "In a transverse wave travelling horizontally to the right, in which direction do the particles of the medium oscillate?",
   "options": [
-   "A wave that travels only through a vacuum",
-   "A wave whose oscillations are perpendicular to the direction of travel",
-   "A wave that carries no energy",
-   "A wave whose oscillations are parallel to the direction of travel"
+   "Horizontally to the right, along the direction of travel",
+   "Vertically, perpendicular to the direction of travel",
+   "Horizontally to the left, opposite the direction of travel",
+   "In circles around the direction of travel"
   ],
   "correct_option": 1,
-  "explanation": "In a transverse wave, such as light or a wave on a string, the disturbance is at right angles to the direction the wave moves. Sound is longitudinal.",
+  "explanation": "By definition, the particles of a transverse wave oscillate at right angles to the direction in which energy travels. Sound is longitudinal because its particles oscillate parallel to the direction of travel.",
   "sort_order": 1,
   "created_at": "2026-11-24 20:03:23.982058+00",
   "difficulty": "medium",
@@ -27560,15 +27560,15 @@
  {
   "id": "354219f3-6422-4739-9a39-ee6c04b8a4dd",
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
-  "question_text": "What is a scalar quantity?",
+  "question_text": "Which pair contains only vector quantities?",
   "options": [
-   "A quantity with both magnitude and direction",
-   "A quantity that is always negative",
-   "A quantity with magnitude but no direction",
-   "A quantity measured only in newtons"
+   "Speed and mass",
+   "Velocity and displacement",
+   "Force and energy",
+   "Distance and acceleration"
   ],
-  "correct_option": 2,
-  "explanation": "Scalars such as speed, mass and energy have magnitude only. Vectors such as velocity, force and displacement also have a direction.",
+  "correct_option": 1,
+  "explanation": "Velocity and displacement both need a direction as well as a size. Speed, mass, energy and distance are scalars, so any pair containing one of them is not all vectors.",
   "sort_order": 1,
   "created_at": "2026-11-24 20:03:12.194785+00",
   "difficulty": "medium",
@@ -32654,15 +32654,15 @@
  {
   "id": "3dc20e66-65cf-4ac8-895f-2824e767cf19",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "How does a linear search find a value?",
+  "question_text": "A linear search is used on a list of 40 items. What is the maximum number of comparisons it may need?",
   "options": [
-   "It checks each item in turn until it finds the value or reaches the end",
-   "It sorts the list first",
-   "It uses a hash function",
-   "It repeatedly halves the list"
+   "20",
+   "40",
+   "6",
+   "1"
   ],
-  "correct_option": 0,
-  "explanation": "A linear search starts at the first item and compares every element until it finds a match or exhausts the list. It works on unsorted data but can be slow for large lists.",
+  "correct_option": 1,
+  "explanation": "In the worst case the search checks every item before concluding that the target is absent or last. A binary search needs far fewer comparisons, but only on sorted data.",
   "sort_order": 7,
   "created_at": "2026-11-24 19:52:48.667124+00",
   "difficulty": "medium",
@@ -41312,15 +41312,15 @@
  {
   "id": "4c9e7371-a2e8-4d61-9516-490cf4c28804",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "What is a syntax error?",
+  "question_text": "A program is rejected before it runs because a closing bracket is missing. Which type of error is this?",
   "options": [
-   "A runtime crash caused by invalid input",
-   "Code that produces the wrong output but still runs",
-   "Code that breaks the grammar rules of the language",
-   "A comment placed at the end of a line"
+   "A logic error",
+   "A runtime error",
+   "A syntax error",
+   "An input error"
   ],
   "correct_option": 2,
-  "explanation": "A syntax error violates the language's rules, such as a missing bracket or misspelled keyword. The program cannot be translated until the error is fixed.",
+  "explanation": "A missing bracket breaks the grammar of the language, so the translator cannot produce executable code. A logic error, by contrast, still runs and produces the wrong result.",
   "sort_order": 4,
   "created_at": "2026-11-24 19:52:47.144978+00",
   "difficulty": "medium",
@@ -50312,15 +50312,15 @@
  {
   "id": "5d78b63d-41ee-4185-ab66-e4105a067bc8",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "What causes a wave to refract at a boundary?",
+  "question_text": "Light travelling in air strikes a glass surface at an angle of incidence of 40 degrees. The refractive index of the glass is 1.5. What is the angle of refraction?",
   "options": [
-   "The frequency becoming zero",
-   "The wave being absorbed completely",
-   "A change in wave speed between the two media",
-   "The wave reflecting back along its path"
+   "27 degrees",
+   "40 degrees",
+   "25 degrees",
+   "62 degrees"
   ],
   "correct_option": 2,
-  "explanation": "Refraction occurs because the wave speed changes in a new medium, which bends the wavefront. The frequency stays the same, while wavelength and speed change.",
+  "explanation": "Snell's law gives sin r = sin 40 / 1.5 = 0.643 / 1.5 = 0.429, so r = 25 degrees. The ray bends towards the normal because glass is optically denser than air.",
   "sort_order": 2,
   "created_at": "2026-11-24 20:03:24.506304+00",
   "difficulty": "medium",
@@ -51104,15 +51104,15 @@
  {
   "id": "5f4902dd-b330-4f72-a995-1e401e51dbe9",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "What is a logic error?",
+  "question_text": "A program calculates an average as total * count instead of total / count. It runs and prints a wrong value. Which type of error is this?",
   "options": [
-   "The program runs but produces the wrong result",
-   "The computer has no power",
-   "The program will not compile",
-   "A file cannot be opened"
+   "A syntax error",
+   "A compilation error",
+   "A file error",
+   "A logic error"
   ],
-  "correct_option": 0,
-  "explanation": "A logic error is a mistake in the algorithm or its implementation, so the code executes but gives an incorrect answer. It cannot be found by the compiler alone.",
+  "correct_option": 3,
+  "explanation": "The code is grammatically valid, so it compiles and runs, but the algorithm is wrong. Testing with known values, such as an average of 2 and 4, exposes it.",
   "sort_order": 5,
   "created_at": "2026-11-24 19:52:47.651491+00",
   "difficulty": "medium",
@@ -53786,15 +53786,15 @@
  {
   "id": "63ef3bd6-6c48-477b-b7f9-2b8e9efd4b30",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What is a LAN?",
+  "question_text": "Which device forwards packets between two different networks?",
   "options": [
-   "A type of software",
-   "A network spanning several countries",
-   "A network covering a small area such as one building",
-   "A single computer"
+   "A router",
+   "A switch",
+   "A hub",
+   "A repeater"
   ],
-  "correct_option": 2,
-  "explanation": "A local area network connects devices within a limited area, such as a school or office. A wide area network covers a much larger geographical area.",
+  "correct_option": 0,
+  "explanation": "A router reads the destination network address in each packet and forwards it towards the correct network. Switches and hubs connect devices within one network and do not choose a path between networks.",
   "sort_order": 6,
   "created_at": "2026-11-24 19:52:53.685183+00",
   "difficulty": "medium",
@@ -54758,15 +54758,15 @@
  {
   "id": "65f4c9fc-edab-4acb-9f14-7c8f80718561",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "Which programming construct repeats a block of code?",
+  "question_text": "What is printed by: total <- 0; FOR i <- 1 TO 4; total <- total + i; NEXT i; OUTPUT total?",
   "options": [
-   "A loop",
-   "A constant",
-   "A comment",
-   "A variable"
+   "4",
+   "6",
+   "24",
+   "10"
   ],
-  "correct_option": 0,
-  "explanation": "A loop repeats instructions either a fixed number of times or until a condition changes. Variables and constants store values, while comments are ignored by the program.",
+  "correct_option": 3,
+  "explanation": "The loop adds 1, 2, 3 and 4 in turn, giving 1 + 2 + 3 + 4 = 10. The counter i controls the loop and is not itself added to the total.",
   "sort_order": 1,
   "created_at": "2026-11-24 19:52:45.551726+00",
   "difficulty": "medium",
@@ -62030,15 +62030,15 @@
  {
   "id": "72bd3776-f007-4b67-83ce-a60fc6b258e3",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "How is total resistance calculated for two resistors in parallel?",
+  "question_text": "A 6.0 ohm resistor and a 3.0 ohm resistor are connected in parallel. What is their combined resistance?",
   "options": [
-   "1/R = 1/R1 + 1/R2",
-   "R = R1 + R2",
-   "R = R1 x R2",
-   "R = (R1 + R2)/2"
+   "4.5 ohms",
+   "9.0 ohms",
+   "2.0 ohms",
+   "18 ohms"
   ],
-  "correct_option": 0,
-  "explanation": "In parallel, the voltage across each branch is the same, and the currents add. Taking reciprocals gives 1/R = 1/R1 + 1/R2, so the total resistance is less than either resistor.",
+  "correct_option": 2,
+  "explanation": "For parallel resistors 1/R = 1/6.0 + 1/3.0 = 0.50, so R = 2.0 ohms. The combined resistance is less than the smaller resistor, as it must be.",
   "sort_order": 6,
   "created_at": "2026-11-24 20:03:26.573665+00",
   "difficulty": "medium",
@@ -62300,15 +62300,15 @@
  {
   "id": "730bd488-9906-48a5-8d2a-2372689ef03f",
   "quiz_id": "00c8f88c-2db9-4cb8-b4ee-aab0ffafa0f0",
-  "question_text": "What is absolute zero on the Celsius scale?",
+  "question_text": "A fixed mass of gas at 27 degrees Celsius is heated to 327 degrees Celsius at constant pressure. By what factor does its volume increase?",
   "options": [
-   "0 degrees Celsius",
-   "273 degrees Celsius",
-   "-273 degrees Celsius",
-   "-100 degrees Celsius"
+   "2",
+   "12",
+   "1.1",
+   "4"
   ],
-  "correct_option": 2,
-  "explanation": "Absolute zero is 0 K, which is approximately -273 degrees Celsius. At this temperature, particles have the minimum possible kinetic energy.",
+  "correct_option": 0,
+  "explanation": "Convert to kelvin first: 27 C = 300 K and 327 C = 600 K. At constant pressure the volume is proportional to absolute temperature, so the volume doubles.",
   "sort_order": 1,
   "created_at": "2026-11-24 20:04:15.140569+00",
   "difficulty": "medium",
@@ -64622,15 +64622,15 @@
  {
   "id": "772142de-0bd1-41b2-a1b2-dd4d099c258d",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "Which equation represents Ohm's law?",
+  "question_text": "A potential difference of 12 V is applied across a resistor of resistance 8.0 ohms. What current flows through it?",
   "options": [
-   "V = R/I",
-   "V = I^2 R",
-   "V = I/R",
-   "V = IR"
+   "1.5 A",
+   "96 A",
+   "0.67 A",
+   "20 A"
   ],
-  "correct_option": 3,
-  "explanation": "Ohm's law states that voltage equals current times resistance for a conductor at constant temperature. It can be rearranged to find current or resistance.",
+  "correct_option": 0,
+  "explanation": "Ohm's law rearranges to I = V/R = 12 / 8.0 = 1.5 A. The resistance is constant, so the current is proportional to the potential difference.",
   "sort_order": 4,
   "created_at": "2026-11-24 20:03:25.519128+00",
   "difficulty": "medium",
@@ -67538,15 +67538,15 @@
  {
   "id": "7c4fa79c-47f7-42be-9dea-f9fc1ed9bcd4",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What is the decimal value of the binary number 1011?",
+  "question_text": "What is the denary value of the two's complement byte 1111 0110?",
   "options": [
-   "9",
-   "11",
-   "15",
-   "13"
+   "246",
+   "-9",
+   "10",
+   "-10"
   ],
-  "correct_option": 1,
-  "explanation": "1011 has an 8, a 2 and a 1 set, so its decimal value is 8 + 2 + 1 = 11. The zero in the fours column contributes nothing.",
+  "correct_option": 3,
+  "explanation": "The leading 1 means the value is negative. Invert the bits to get 0000 1001, add 1 to get 0000 1010 (10), and apply the negative sign: -10.",
   "sort_order": 1,
   "created_at": "2026-11-24 19:52:50.862242+00",
   "difficulty": "medium",
@@ -74288,15 +74288,15 @@
  {
   "id": "886999c1-c9f3-410b-88d8-5957eb85fbe1",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "How is total resistance calculated for two resistors in series?",
+  "question_text": "A 6.0 ohm resistor and a 3.0 ohm resistor are connected in series to a 9.0 V supply. What current flows in the circuit?",
   "options": [
-   "1/R = 1/R1 + 1/R2",
-   "R = R1 + R2",
-   "R = R1 - R2",
-   "R = R1 x R2"
+   "1.5 A",
+   "1.0 A",
+   "3.0 A",
+   "0.33 A"
   ],
   "correct_option": 1,
-  "explanation": "In series, the same current passes through both resistors, so their resistances add. The reciprocal rule applies to resistors in parallel.",
+  "explanation": "In series the resistances add: 6.0 + 3.0 = 9.0 ohms. The current is I = V/R = 9.0 / 9.0 = 1.0 A, and it is the same through both resistors.",
   "sort_order": 5,
   "created_at": "2026-11-24 20:03:26.044478+00",
   "difficulty": "medium",
@@ -74972,15 +74972,15 @@
  {
   "id": "89fd6878-edde-4fb8-97fb-5561fd992534",
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
-  "question_text": "What makes up a vehicle's stopping distance?",
+  "question_text": "A driver travelling at 20 m/s has a reaction time of 0.60 s. The brakes then decelerate the car at 5.0 m/s^2. What is the total stopping distance?",
   "options": [
-   "The distance travelled in one second",
-   "Thinking distance minus braking distance",
-   "Thinking distance plus braking distance",
-   "Braking distance only"
+   "40 m",
+   "12 m",
+   "52 m",
+   "64 m"
   ],
   "correct_option": 2,
-  "explanation": "Stopping distance is the distance covered while the driver reacts plus the distance covered while braking. Both increase with speed, and thinking distance also depends on reaction time.",
+  "explanation": "Thinking distance is 20 x 0.60 = 12 m. Braking distance is v^2/(2a) = 400/(2 x 5.0) = 40 m, so the total is 12 + 40 = 52 m.",
   "sort_order": 2,
   "created_at": "2026-11-24 20:03:12.73526+00",
   "difficulty": "medium",
@@ -75134,15 +75134,15 @@
  {
   "id": "8a1c0d8c-156e-4a7b-aff5-491acb774896",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "What conditions are needed for total internal reflection?",
+  "question_text": "The critical angle for a glass-air boundary is 42 degrees. A ray inside the glass strikes the boundary at 50 degrees. What happens to the ray?",
   "options": [
-   "Light travels from a denser to a less dense medium and the angle exceeds the critical angle",
-   "The angle of incidence is zero",
-   "Light travels from a less dense to a denser medium at any angle",
-   "The light is travelling in a vacuum"
+   "It refracts into the air at 50 degrees",
+   "It refracts into the air at 42 degrees",
+   "It is absorbed at the boundary",
+   "It is totally internally reflected back into the glass"
   ],
-  "correct_option": 0,
-  "explanation": "Total internal reflection happens only when light moves towards a less optically dense medium and strikes the boundary beyond the critical angle. Then no light is refracted out.",
+  "correct_option": 3,
+  "explanation": "Beyond the critical angle no light can refract out, so the boundary reflects all of it back into the glass. The reflected ray obeys the law of reflection, leaving at 50 degrees.",
   "sort_order": 3,
   "created_at": "2026-11-24 20:03:25.030939+00",
   "difficulty": "medium",
@@ -86474,15 +86474,15 @@
  {
   "id": "a1253439-4472-4b6d-87d9-1ab3feec705e",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "Which equation gives electrical power in terms of voltage and current?",
+  "question_text": "An electric motor operates on a 12 V supply and draws a current of 2.5 A. What is its input power?",
   "options": [
-   "P = I/V",
-   "P = V + I",
-   "P = VI",
-   "P = V/I"
+   "4.8 W",
+   "14.5 W",
+   "0.21 W",
+   "30 W"
   ],
-  "correct_option": 2,
-  "explanation": "Power equals voltage multiplied by current. Combining this with V = IR gives other forms such as P = I^2 R and P = V^2/R.",
+  "correct_option": 3,
+  "explanation": "Electrical power is P = VI = 12 x 2.5 = 30 W. Power is the rate of energy transfer, so 30 J of electrical energy is supplied each second.",
   "sort_order": 7,
   "created_at": "2026-11-24 20:03:27.167649+00",
   "difficulty": "medium",
@@ -89606,15 +89606,15 @@
  {
   "id": "a75d03ca-1ec1-4dd3-929b-9beb0b38e9bc",
   "quiz_id": "d6906a47-c424-4a44-8aef-38ca72b48c2b",
-  "question_text": "Which equation represents Newton's second law for a constant mass?",
+  "question_text": "A car of mass 1200 kg experiences a resultant forward force of 3.6 kN. What is its acceleration?",
   "options": [
-   "F = mv",
-   "F = m/a",
-   "F = ma",
-   "F = mgh"
+   "3.0 m s^-2",
+   "0.33 m s^-2",
+   "4.3 m s^-2",
+   "4.3 x 10^3 m s^-2"
   ],
-  "correct_option": 2,
-  "explanation": "The resultant force equals mass times acceleration. A larger force produces a larger acceleration, and a larger mass resists the same force more strongly.",
+  "correct_option": 0,
+  "explanation": "Newton's second law gives a = F/m = 3600 N / 1200 kg = 3.0 m s^-2. The 3.6 kN force must be converted to newtons before dividing.",
   "sort_order": 0,
   "created_at": "2026-11-24 20:03:11.664332+00",
   "difficulty": "medium",
@@ -100496,15 +100496,15 @@
  {
   "id": "bc8d5298-3f02-4fc9-b2ee-587ec2a9d52f",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "How many bits are in a byte?",
+  "question_text": "How many different values can be represented with 12 bits?",
   "options": [
-   "32",
-   "4",
-   "16",
-   "8"
+   "4096",
+   "2048",
+   "144",
+   "12"
   ],
-  "correct_option": 3,
-  "explanation": "One byte is made up of eight bits. A byte can therefore represent 2 to the power 8, or 256, different values.",
+  "correct_option": 0,
+  "explanation": "Each bit doubles the number of combinations, so 12 bits give 2^12 = 4096 values, from 0 to 4095. Adding one bit would double the range again.",
   "sort_order": 2,
   "created_at": "2026-11-24 19:52:51.427931+00",
   "difficulty": "medium",
@@ -107480,15 +107480,15 @@
  {
   "id": "ca52ca56-adad-488b-9c78-34aadf0c447b",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What is RAM?",
+  "question_text": "Why is virtual memory slower than physical RAM?",
   "options": [
-   "A type of processor",
-   "A network cable",
-   "Permanent storage that keeps data when power is off",
-   "Volatile working memory that holds programs and data while they are in use"
+   "Virtual memory has a lower clock speed than RAM",
+   "Virtual memory cannot store program instructions",
+   "Virtual memory is read-only",
+   "Pages must be transferred between RAM and secondary storage"
   ],
   "correct_option": 3,
-  "explanation": "RAM holds the instructions and data of running programs, but its contents are lost when power is removed. Secondary storage keeps files permanently.",
+  "explanation": "When the required page is not in RAM, the operating system must swap it in from disk, and disk access is far slower than memory access. This is why thrashing degrades performance so sharply.",
   "sort_order": 5,
   "created_at": "2026-11-24 19:52:53.09163+00",
   "difficulty": "medium",
@@ -110180,15 +110180,15 @@
  {
   "id": "cf9ffdcd-edff-4927-bd21-1362ff2bd0cb",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "What is a variable in a program?",
+  "question_text": "A program contains the statements x <- 5, then x <- x + 3, then OUTPUT x. What is printed?",
   "options": [
-   "A named storage location whose value can change",
-   "A syntax error",
-   "A type of loop",
-   "A fixed value that cannot change"
+   "5",
+   "3",
+   "8",
+   "53"
   ],
-  "correct_option": 0,
-  "explanation": "A variable gives a name to a value stored in memory, and the program can read or replace that value while it runs. A constant is the version whose value cannot change.",
+  "correct_option": 2,
+  "explanation": "The variable x starts at 5, then the assignment replaces it with 5 + 3 = 8. OUTPUT prints the current value, not the original one.",
   "sort_order": 0,
   "created_at": "2026-11-24 19:52:45.000166+00",
   "difficulty": "medium",
@@ -111584,15 +111584,15 @@
  {
   "id": "d2073f8b-d37c-41c5-90f8-e9bd52afdad0",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What is binary?",
+  "question_text": "What is the 8-bit binary representation of the denary number 45?",
   "options": [
-   "A base-10 number system",
-   "A way of storing text only",
-   "A base-2 number system using only 0 and 1",
-   "A type of network"
+   "00110101",
+   "01010101",
+   "00101101",
+   "10110100"
   ],
   "correct_option": 2,
-  "explanation": "Binary uses two digits, 0 and 1, which correspond to the off and on states of a digital circuit. Each position represents a power of two.",
+  "explanation": "45 = 32 + 8 + 4 + 1, so bits 5, 3, 2 and 0 are set in an 8-bit value. That gives 00101101.",
   "sort_order": 0,
   "created_at": "2026-11-24 19:52:50.317008+00",
   "difficulty": "medium",
@@ -117560,15 +117560,15 @@
  {
   "id": "dcef4c95-c263-44be-8a2b-46c7afa615c5",
   "quiz_id": "ac7c970a-0262-4c89-844b-2b9429c68d40",
-  "question_text": "Which equation relates wave speed, frequency and wavelength?",
+  "question_text": "A wave has a frequency of 250 Hz and a wavelength of 1.2 m. What is its speed?",
   "options": [
-   "v = f / lambda",
-   "v = f lambda",
-   "v = f + lambda",
-   "v = lambda / f"
+   "300 m s^-1",
+   "208 m s^-1",
+   "0.0048 m s^-1",
+   "3.0 x 10^5 m s^-1"
   ],
-  "correct_option": 1,
-  "explanation": "Wave speed equals frequency multiplied by wavelength. One wave passes a point each period, so the speed is the wavelength divided by the period, which is the same relationship.",
+  "correct_option": 0,
+  "explanation": "Wave speed is v = f lambda = 250 x 1.2 = 300 m s^-1. Frequency is in hertz and wavelength in metres, so the answer is in metres per second.",
   "sort_order": 0,
   "created_at": "2026-11-24 20:03:23.529243+00",
   "difficulty": "medium",
@@ -123662,15 +123662,15 @@
  {
   "id": "e7641068-5243-4bd9-a47d-c072243d70aa",
   "quiz_id": "fbf7ffc7-d8bf-4dfe-ab15-1574054ef4eb",
-  "question_text": "What does the CPU do?",
+  "question_text": "Which register holds the address of the next instruction to be fetched?",
   "options": [
-   "It displays images",
-   "It stores files permanently",
-   "It connects to the internet",
-   "It fetches, decodes and executes instructions"
+   "The accumulator",
+   "The memory address register",
+   "The program counter",
+   "The current instruction register"
   ],
-  "correct_option": 3,
-  "explanation": "The central processing unit runs the fetch-decode-execute cycle, performing calculations and controlling the other components. Storage and display are handled by other devices.",
+  "correct_option": 2,
+  "explanation": "The program counter stores the address of the next instruction and is incremented after each fetch. The memory address register holds the address currently being accessed, which may be data rather than the next instruction.",
   "sort_order": 4,
   "created_at": "2026-11-24 19:52:52.5312+00",
   "difficulty": "medium",
@@ -128234,15 +128234,15 @@
  {
   "id": "efc12283-6371-4df1-8fd1-011d79b4b043",
   "quiz_id": "f58a2758-22a7-47c3-a035-88dcb2d93f82",
-  "question_text": "What is pseudocode?",
+  "question_text": "An array words contains ['cat', 'dog', 'bird']. What does LENGTH(words) return?",
   "options": [
-   "A programming language used only by browsers",
-   "A structured English description of an algorithm",
-   "A type of database",
-   "A machine-code listing"
+   "3",
+   "2",
+   "4",
+   "The last element"
   ],
-  "correct_option": 1,
-  "explanation": "Pseudocode expresses the steps of an algorithm clearly without the strict syntax of a particular language. It can then be translated into any programming language.",
+  "correct_option": 0,
+  "explanation": "LENGTH returns the number of elements in the array. There are three strings, so the result is 3; the indices themselves run from 1 to 3 or 0 to 2 depending on the language.",
   "sort_order": 6,
   "created_at": "2026-11-24 19:52:48.15698+00",
   "difficulty": "medium",
@@ -128504,15 +128504,15 @@
  {
   "id": "f09da45b-b7e8-46bf-9e6a-522a003e9dce",
   "quiz_id": "00c8f88c-2db9-4cb8-b4ee-aab0ffafa0f0",
-  "question_text": "What is the half-life of a radioactive isotope?",
+  "question_text": "A radioactive source has an activity of 640 Bq and a half-life of 5.0 days. What is its activity after 15 days?",
   "options": [
-   "The time for half of the unstable nuclei in a sample to decay",
-   "The time for the activity to double",
-   "Half the time the sample has existed",
-   "The time for all the nuclei to decay"
+   "213 Bq",
+   "80 Bq",
+   "160 Bq",
+   "40 Bq"
   ],
-  "correct_option": 0,
-  "explanation": "Half-life is the time taken for half the radioactive nuclei present to decay. After each half-life, the number of remaining nuclei and the activity halve.",
+  "correct_option": 1,
+  "explanation": "Fifteen days is three half-lives, so the activity halves three times: 640 -> 320 -> 160 -> 80 Bq. Decay is exponential, not a straight-line fall.",
   "sort_order": 7,
   "created_at": "2026-11-24 20:04:18.210715+00",
   "difficulty": "medium",
