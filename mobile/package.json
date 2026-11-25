@@ -1,7 +1,7 @@
 {
   "name": "clutchmarks-mobile",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.0.2",
   "type": "module",
   "description": "Android shell for Clutch Marks (Capacitor). The web app itself lives at the repo root and is untouched by this package.",
   "scripts": {

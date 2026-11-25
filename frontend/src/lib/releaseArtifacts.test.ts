@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DOWNLOAD_APPS, RELEASE_BASE } from "./downloadsContent";
+import { DOWNLOAD_APPS, RELEASE_BASE, releaseBase } from "./downloadsContent";
 
 // The Downloads page links to release assets that a workflow creates in a
 // *different* repository. Nothing type-checks across that boundary, and it has
@@ -33,15 +33,21 @@ describe("release artifacts contract", () => {
     );
   });
 
-  it("names every asset for this version, hyphenated, under the release base", () => {
+  it("names every asset for the version it downloads, under that version's release", () => {
+    // An app's version can trail the site's — 2.0.2 rebuilt Android only — but
+    // its tag and its filename still have to agree with each other, or the
+    // button points at a release nobody created.
     for (const app of DOWNLOAD_APPS) {
-      expect(app.downloadName, `${app.platform} asset name`).toContain(version);
+      expect(app.downloadName, `${app.platform} asset name`).toContain(app.version);
       // A space becomes a dot in the asset URL, which breaks the link.
       expect(app.downloadName, `${app.platform} asset name`).not.toMatch(/\s/);
-      expect(app.file).toBe(`${RELEASE_BASE}/${app.downloadName}`);
+      expect(app.file).toBe(`${releaseBase(app.version)}/${app.downloadName}`);
     }
-    expect(byPlatform("Windows").downloadName).toBe(`Clutch-Marks-Setup-${version}.exe`);
+    expect(byPlatform("Android").version).toBe(version);
     expect(byPlatform("Android").downloadName).toBe(`clutchmarks-${version}-release.apk`);
+    expect(byPlatform("Windows").downloadName).toBe(
+      `Clutch-Marks-Setup-${byPlatform("Windows").version}.exe`,
+    );
   });
 
   it("keeps the desktop and mobile packages on the same version", () => {
@@ -77,7 +83,8 @@ describe("release artifacts contract", () => {
     });
 
     it("renames the installer to the name the page links to", () => {
-      const installer = byPlatform("Windows").downloadName.replace(version, "${VERSION}");
+      const windows = byPlatform("Windows");
+      const installer = windows.downloadName.replace(windows.version, "${VERSION}");
       expect(workflow()).toContain(`upload/${installer}`);
     });
 

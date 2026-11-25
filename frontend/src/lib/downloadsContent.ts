@@ -2,17 +2,31 @@
 // Keeping one source means a version bump cannot leave the installer links in the
 // pre-rendered HTML pointing at the previous release.
 
+import { APP_VERSION } from "./changelog";
+
 export const DOWNLOAD_GATE_KEY = "cm-download-email";
 
 // The binaries are hosted as GitHub release assets so a normal Vercel deploy
 // does not need to carry ~148 MB of installers. The release is a download-only
 // prerelease, not the auto-update latest release. Keep the version in the
 // filename: a new build must use a new asset URL.
-export const RELEASE_BASE =
-  "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download/v2.0.1-downloads";
+const RELEASES = "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download";
+
+/** The download-only release tag that carries one app version's builds. */
+export const releaseBase = (version: string) => `${RELEASES}/v${version}-downloads`;
+
+/** The release this build's own version ships in. */
+export const RELEASE_BASE = releaseBase(APP_VERSION);
+
+// 2.0.2 rebuilt the Android app only, so the Windows installer is still the
+// 2.0.1 build. Pointing it at the 2.0.2 tag would be a button that 404s, which
+// is exactly how this page has broken before.
+const WINDOWS_INSTALLER_VERSION = "2.0.1";
 
 export type DownloadApp = {
   platform: "Android" | "Windows";
+  /** The build this card downloads, which is not always the site's version. */
+  version: string;
   icon: "smartphone" | "monitor";
   meta: string;
   description: string;
@@ -26,30 +40,32 @@ export type DownloadApp = {
 export const DOWNLOAD_APPS: readonly DownloadApp[] = [
   {
     platform: "Android",
+    version: APP_VERSION,
     icon: "smartphone",
-    // Decimal MB of the published asset (22,039,243 B for 2.0.1), the same
-    // convention as the Windows line below. The previous 2.0.0 APK was 113 MB;
-    // 2.0.1 no longer carries a copy of the stylesheet in every prerendered
-    // page, so the download is a normal app size again.
-    meta: "APK, 22 MB, Android 7.0+",
+    // Decimal MB of the published asset, the same convention as the Windows
+    // line below. The previous 2.0.0 APK was 113 MB; 2.0.1 stopped carrying a
+    // copy of the stylesheet in every prerendered page, so the download is a
+    // normal app size again.
+    meta: "APK, 24 MB, Android 7.0+",
     description:
       "The same Clutch Marks in a phone-sized app: notes, quizzes and past papers, with your account and progress in sync.",
-    file: `${RELEASE_BASE}/clutchmarks-2.0.1-release.apk`,
-    downloadName: "clutchmarks-2.0.1-release.apk",
+    file: `${releaseBase(APP_VERSION)}/clutchmarks-${APP_VERSION}-release.apk`,
+    downloadName: `clutchmarks-${APP_VERSION}-release.apk`,
     action: "Download APK",
     note: "Not on Google Play yet — install the APK directly.",
     warning: null,
   },
   {
     platform: "Windows",
+    version: WINDOWS_INSTALLER_VERSION,
     icon: "monitor",
     meta: "Installer, 114 MB, Windows 10 & 11",
     description:
       "The full app in its own window, with the desktop shell and the same account, notes and progress as the site.",
-    file: `${RELEASE_BASE}/Clutch-Marks-Setup-2.0.1.exe`,
-    downloadName: "Clutch-Marks-Setup-2.0.1.exe",
+    file: `${releaseBase(WINDOWS_INSTALLER_VERSION)}/Clutch-Marks-Setup-${WINDOWS_INSTALLER_VERSION}.exe`,
+    downloadName: `Clutch-Marks-Setup-${WINDOWS_INSTALLER_VERSION}.exe`,
     action: "Download for Windows",
-    note: "Installs for your user account; no admin rights needed.",
+    note: `Version ${WINDOWS_INSTALLER_VERSION} — installs for your user account; no admin rights needed.`,
     warning: "This build is not code-signed, so Windows may show a SmartScreen warning.",
   },
 ] as const;

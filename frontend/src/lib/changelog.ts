@@ -20,6 +20,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "2.0.2",
+    title: "A busy marker no longer costs you a marking",
+    changes: [
+      "When the AI marker is briefly at capacity, the app now waits a moment and retries once, so a single refusal in a burst becomes a mark instead of an error.",
+      "The Android app is rebuilt as 2.0.2 with that retry built in; it bundles its own copy of the app, so the previous APK could not pick it up from the site.",
+    ],
+  },
+  {
     version: "2.0.1",
     title: "The right papers, the honest counts",
     changes: [
