@@ -203,6 +203,29 @@ async function workerErrorMessage(error: unknown): Promise<string | null> {
   return null;
 }
 
+/** The worker's `code` when its AI provider is briefly out of capacity. */
+const AI_BUSY_CODE = "ai_busy";
+
+/** A 503 `ai_busy` refusal, distinguishable from every other marking failure. */
+class AiBusyError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AiBusyError";
+  }
+}
+
+/** Whether a failed invoke was the worker's capacity refusal, not a bad script. */
+async function isAiBusyError(error: unknown): Promise<boolean> {
+  const response: Response | undefined = (error as { context?: Response } | null)?.context;
+  if (!response || response.status !== 503) return false;
+  try {
+    const body = await response.clone().json();
+    return body?.code === AI_BUSY_CODE;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Call the study-planner Edge worker. Falls back to a deterministic
  * offline plan if AI_PROVIDER is unset or the worker returns an error.
@@ -279,6 +302,16 @@ export async function callPaperCorrector(
   /** Uploaded answer scripts (photos or PDFs) already in the private bucket. */
   answerFiles?: AnswerFileRef[],
 ): Promise<AiCorrectionOutput> {
+  /**
+   * One short retry when the marker answers 503 `ai_busy`.
+   *
+   * Measured on 2026-11-24: three back-to-back markings of the same script
+   * returned 200, 503, 200. The provider's capacity refusal is a burst, not a
+   * broken request, so one retry a moment later turns that middle failure into
+   * a mark without making a genuinely overloaded marker wait.
+   */
+  const CAPACITY_RETRY_DELAY_MS = 1_500;
+  const CAPACITY_RETRIES = 1;
   // A paper-scoped marking sends the typed script as the question. If it opens
   // with "Question 3 (a)", the marker looks that number up in the paper and
   // marks against a different question's marks (0/6 for a correct answer, five
@@ -314,6 +347,12 @@ export async function callPaperCorrector(
       // since this is a separate deployment and an undeployed function
       // otherwise surfaces only as "non-2xx status code".
       const workerMessage = await workerErrorMessage(error);
+      if (await isAiBusyError(error)) {
+        throw new AiBusyError(
+          workerMessage ??
+            "The AI marker is briefly rate-limited. Nothing was lost — wait a few seconds, then try again.",
+        );
+      }
       throw new Error(
         workerMessage ??
           `AI marking is unavailable right now (ai-correction): ${(error as Error)?.message ?? "no data"}`,
@@ -322,8 +361,20 @@ export async function callPaperCorrector(
     return payload;
   };
 
+  /** Invoke the worker, retrying once only for a capacity refusal. */
+  const invokeAndUnwrap = async () => {
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        return await unwrap(await invoke());
+      } catch (error) {
+        if (!(error instanceof AiBusyError) || attempt >= CAPACITY_RETRIES) throw error;
+        await new Promise((resolve) => setTimeout(resolve, CAPACITY_RETRY_DELAY_MS));
+      }
+    }
+  };
+
   type WorkerData = Awaited<ReturnType<typeof invoke>>["data"];
-  let data = (await unwrap(await invoke())) as WorkerData;
+  let data = (await invokeAndUnwrap()) as WorkerData;
   // A marking with no total against it is not a verdict, it is a marking that
   // failed to read a question out of a terse submission (measured: "Question 3
   // (a): Solve 2x + 3 = 11 -> x = 4" came back 0/0 once in five, 1/1 the rest).
@@ -333,7 +384,7 @@ export async function callPaperCorrector(
     !answerFiles?.length &&
     Boolean(paperRef || structured)
   ) {
-    data = (await unwrap(await invoke())) as WorkerData;
+    data = (await invokeAndUnwrap()) as WorkerData;
     // Still nothing to mark: the second attempt is not a verdict either, and
     // returning it would save a 0/0 script — a paper Progress counts that has
     // no percentage against it and an XP award for a marking that never
