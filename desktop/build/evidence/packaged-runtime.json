@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "packaged": true,
+  "exe": "C:\\Users\\zaidt\\Downloads\\top-67-master\\desktop\\release\\win-unpacked\\Clutch Marks.exe",
+  "profileTemporary": true,
+  "port": 56128,
+  "window": {
+    "Id": 31596,
+    "MainWindowHandle": 4720532,
+    "MainWindowTitle": "Log In or Sign Up - Clutch Marks",
+    "Responding": true,
+    "Path": "C:\\Users\\zaidt\\Downloads\\top-67-master\\desktop\\release\\win-unpacked\\Clutch Marks.exe"
+  },
+  "dom": {
+    "title": "Log In or Sign Up — Clutch Marks",
+    "url": "app://clutchmarks/auth",
+    "pathname": "/auth",
+    "readyState": "complete",
+    "shell": true,
+    "rail": true,
+    "dock": true,
+    "titlebar": true,
+    "heading": "Welcome back",
+    "titlebarText": "Clutch Marks/Sign inSearchCtrl K",
+    "bodyText": "!function(){try{var d=document.documentElement,c=d.classList;c.remove('light','dark');var e=localStorage.getItem('theme');if(e){c.add(e|| '')}else{c.add('dark');}if(e==='light'||e==='dark'||!e)d.style.colorScheme=e||'dark'}catch(t){}}();Clutch Marks/Sign inSearchCtrl KDashboardSubjectsNotesFlashcardsQuizzesPast PapersProgressSettings BackWelcome backSign in to continue your studiesLog InSign UpEmail or usernameUse the email you signed up with, or your Clutch Marks username.PasswordSign InForgot password? Powered by Clutch Marks© 2026 Clutch Marks LLC. All rights reserved.Sign in to keep your progress, streak and saved cards.Sign in",
+    "brand": {
+      "titleHasBrand": true,
+      "bodyHasBrand": true,
+      "titlebarHasBrand": true
+    },
+    "glassCount": 4,
+    "blurredGlassCount": 3,
+    "glass": [
+      {
+        "tag": "HEADER",
+        "className": "fixed inset-x-0 top-0 z-50 flex h-[var(--desk-titlebar-height)] items-center gap-3 border-b border-[hsl(var(--desk-bar-edge))] bg-[hsl(var(--desk-glass))] pl-3 ",
+        "backdropFilter": "blur(24px)",
+        "backgroundColor": "rgba(14, 14, 17, 0.82)",
+        "borderColor": "rgb(38, 38, 44)",
+        "ariaLabel": null,
+        "text": "Clutch Marks/Sign inSearchCtrl K"
+      },
+      {
+        "tag": "NAV",
+        "className": "fixed bottom-[var(--desk-dock-height)] left-0 top-[var(--desk-titlebar-height)] z-40 flex w-[var(--desk-rail-width)] flex-col items-center gap-1 border-r border",
+        "backdropFilter": "blur(24px)",
+        "backgroundColor": "rgba(14, 14, 17, 0.82)",
+        "borderColor": "rgb(38, 38, 44)",
+        "ariaLabel": "Main",
+        "text": "DashboardSubjectsNotesFlashcardsQuizzesPast PapersProgressSettings"
+      },
+      {
+        "tag": "DIV",
+        "className": "min-w-0 rounded-lg border text-card-foreground exam-cover neon-border bg-card/80 backdrop-blur-xl shadow-2xl",
+        "backdropFilter": "none",
+        "backgroundColor": "rgb(21, 30, 28)",
+        "borderColor": "rgb(56, 67, 65)",
+        "ariaLabel": null,
+        "text": "Log InSign UpEmail or usernameUse the email you signed up with, or your Clutch Marks username.PasswordSign InForgot pass"
+      },
+      {
+        "tag": "DIV",
+        "className": "fixed inset-x-0 bottom-0 z-40 flex h-[var(--desk-dock-height)] items-center gap-4 border-t border-[hsl(var(--desk-bar-edge))] bg-[hsl(var(--desk-glass))] px-3 b",
+        "backdropFilter": "blur(24px)",
+        "backgroundColor": "rgba(14, 14, 17, 0.82)",
+        "borderColor": "rgb(38, 38, 44)",
+        "ariaLabel": "Now studying",
+        "text": "Sign in to keep your progress, streak and saved cards.Sign in"
+      }
+    ],
+    "cards": 0,
+    "viewport": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "devicePixelRatio": 1.5,
+      "visibilityState": "visible"
+    },
+    "injectedErrors": [],
+    "injectedRejections": []
+  },
+  "rendererErrors": [],
+  "mainUncaught": [],
+  "consoleErrors": [],
+  "consoleMessages": [],
+  "failedRequests": [],
+  "screenshot": "C:\\Users\\zaidt\\Downloads\\top-67-master\\desktop\\build\\evidence\\packaged-window.png",
+  "domFile": "C:\\Users\\zaidt\\Downloads\\top-67-master\\desktop\\build\\evidence\\packaged-dom.html",
+  "mainLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:56128/devtools/browser/0b61c41c-f3a6-42d0-96bf-b18cdd4ae7e4\r\n"
+}

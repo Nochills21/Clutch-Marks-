@@ -11,7 +11,9 @@
     "dist:release": "node scripts/require-release-env.cjs && node scripts/clean-installer.cjs && node scripts/prepare-renderer.cjs && electron-builder --win nsis --x64 --publish never -c.win.forceCodeSigning=true && npm run verify:signature && npm run verify:update-metadata",
     "dist:store": "node scripts/build-store.cjs && node scripts/verify-store.cjs",
     "verify:store": "node scripts/verify-store.cjs",
-    "verify": "node scripts/verify-desktop.cjs",
+    "verify": "node scripts/verify-desktop.cjs && node scripts/verify-update-manifest.cjs && node scripts/verify-icon.cjs",
+    "verify:update-manifest": "node scripts/verify-update-manifest.cjs",
+    "verify:icon": "node scripts/verify-icon.cjs",
     "verify:release-config": "node scripts/check-release-config.cjs",
     "verify:signature": "node scripts/verify-signature.cjs",
     "verify:update-metadata": "node scripts/verify-update-metadata.cjs"
@@ -29,9 +31,16 @@
     "directories": {
       "output": "release"
     },
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
     "files": [
       "main.cjs",
       "preload.cjs",
+      "update-manifest.cjs",
       "package.json",
       "!node_modules/**/*.map",
       {

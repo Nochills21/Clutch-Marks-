@@ -1,0 +1,72 @@
+# Weekly security pass.
+#
+# `scripts/security-weekly.cjs` already existed and was never scheduled: the
+# pre-commit hook only sees the staged diff, and nothing looked at dependency
+# advisories at all. This runs it every Monday, on demand, and on the first push
+# to main after a change to the script or this file.
+#
+# It needs no secrets: the history scan classifies JWT findings by role (the
+# public anon key is accepted, a non-anon token fails) and the dependency audit
+# reads the committed lockfile.
+#
+# Expected first state: RED. History still holds six `role=service_role` tokens
+# inside `.cloud-attachments/imported-conversation-6c40…json`; they are inert
+# (proven 401 "Legacy API keys are disabled"), but a service-role key is not
+# something to allowlist, so the run stays red until that object is evicted from
+# the repository. Red here is the reminder, not a broken workflow.
+name: Security weekly
+
+on:
+  schedule:
+    # 04:23 UTC Monday, deliberately off the hour: GitHub queues the top of the
+    # hour, and nightly-drift already sits at 03:17.
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/security-weekly.cjs"
+      - ".github/workflows/security-weekly.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the history scan needs every ref, not a shallow clone
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # The script resolves gitleaks from PATH and reports "skipped" when it is
+      # absent, by design (it must not fail a scheduler because a tool is
+      # missing). A schedule that silently skips is worse than a red run, so the
+      # next step turns a missing scanner into a failure here.
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          VERSION=8.30.1
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Verify the scanner is present
+        run: |
+          command -v gitleaks || { echo "gitleaks missing: refusing to report a clean run"; exit 1; }
+
+      - name: Weekly security pass
+        run: node scripts/security-weekly.cjs
+
+      - name: Keep the report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-weekly-report
+          path: .freebuff-tmp/gitleaks-weekly.json
+          if-no-files-found: ignore
+          retention-days: 30

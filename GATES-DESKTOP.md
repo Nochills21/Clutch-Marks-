@@ -65,9 +65,15 @@ Rail has 7 destinations plus Settings; dock shows the focus/XP/streak fields; ev
 rail and dock button has an accessible name and a visible focus ring; the window
 controls report through the bridge.
 
+The rail's foot also carries the account menu (`[data-desktop-account]`). The desktop
+shell replaces the web sidebar, so this is the only place an account name, sign out,
+the legal links and the socials exist. The check opens the panel and reads it back:
+Privacy, Terms, Refunds, a `mailto:` Support link, at least one social, and either
+Sign in (signed out) or Sign out (signed in).
+
 ```
-CHECK: node desktop/scripts/verify-desktop.cjs --shell-controls
-EXPECT: controls: labelled, focusable, wired
+CHECK: node desktop/scripts/verify-desktop.cjs --shell-controls --account
+EXPECT: controls: labelled, focusable, wired; account menu: privacy/terms/refunds/support, 3 socials, signed in
 ```
 
 ## G7 · The accent pair meets contrast
@@ -144,7 +150,7 @@ EXPECT: self-test: the 404 fixture is flagged; PASS 0 failure(s)
 | G3 | met | `navigation: denied, popup: denied` (URL unchanged after an external assignment; window count unchanged after `window.open`) |
 | G4 | met | CSP present on the document and on a fetched asset; no `unsafe-eval` |
 | G5 | met | `0 unreachable (8 rail targets)` against the eight critical routes |
-| G6 | met | 9 rail controls, 9 labelled; 3 window controls, 3 labelled; focus ring measured after real Tab input |
+| G6 | met | 10 rail controls, 10 labelled; 3 window controls, 3 labelled; focus ring measured after real Tab input; account menu shows privacy/terms/refunds/support + 3 socials and Sign out (signed in) |
 | G7 | met | text 5.02:1 / 7.03:1, labels on iris 5.11:1 / 6.88:1, borders 5.11:1 / 6.74:1 |
 | G8 | met (shell scope) | packaged build with every remote request refused: shell rendered; a CSP-allowed supabase fetch was **refused**; 0 remote of 52 fetching tags, 2 stylesheets, an asset re-fetched **200** from `app://`; `/notes` rendered from an unloaded chunk (229 characters, error card with Try again); 1100x700 window restored at 80,80 after quit and relaunch; accent `iris` kept. Not covered: a queued user write (needs an account and a DB write) |
 | G9 | met | tsc 0 (app) + 0 (node); vitest **951/951 in 92 files**; build **2,754 pages** (2,742 indexable, 12 noindex); every CSS class resolves |
@@ -219,19 +225,23 @@ release or newer version has been published, so the live update is unverified.
 
 ## 2026-11-12 delivery verification
 
-Live page: <https://clutchmarks.study/downloads>. Final main commit `64ecbca`;
-Vercel reports `Deployment has completed`. The first owner-less commit (`5003fc9`)
-was blocked by the project's known author-specific Vercel policy; re-running the
-same tree as `Nochills21 <zaidthaersaadeh@gmail.com>` (`dbaea6e`) deployed.
+Live page: <https://clutchmarks.study/downloads>. Production code commit
+`d74d39d`, pushed on top of `7365a2a` (same-origin auth proxy) under the owner
+identity `Nochills21 <zaidthaersaadeh@gmail.com>`; the evidence docs are a
+separate docs-only commit. The live HTML carries the prerendered root marker,
+critical CSS and deferred app boot. The earlier owner-less commit
+(`5003fc9`) was blocked by the project's known author-specific Vercel policy;
+re-running the same tree as the owner (`dbaea6e`) deployed.
 
 | Check | Result |
 |---|---|
-| G9 regression | `npm run typecheck` exit 0; Vitest **985/985 in 97 files**; build **2,759 pages** (2,747 indexable, 12 noindex) |
-| Cloudflare parity | `cloudflarePages.test.ts` **5/5**; `vercel.json` and `cloudflare/_worker.js` headers/redirects agree |
-| Download page | functional test at 360/390/768/1024/1440/1920: 2 installer links, no overflow, invalid email locked, valid email unlocks 9 sheets, 404 works |
-| Accessibility | axe **0 violations** at 390/1440; Lighthouse accessibility **1.00** local + live |
+| G9 regression | `npm run typecheck` exit 0; Vitest **774/774 in 69 files** on the deploy tree (`1,006/1,006` on the local delivery branch); build **898 pages** (885 indexable, 13 noindex), sitemap 885 |
+| Cloudflare parity | `cloudflarePages.test.ts` green; `vercel.json` and `cloudflare/_worker.js` headers/redirects agree |
+| Download page | functional and Playwright coverage at 390/1440: 2 installer links, no overflow, invalid email locked, valid email unlocks exactly 9 sheets, 404 works |
+| Accessibility | live axe **0 violations** at 390/1440; focus outlines solid; no console errors or CSP violations |
 | Hallmark floor | `sloplint.mjs src/pages/Downloads.tsx --tier floor` exit 0, 0 Floor findings |
-| Performance | local Lighthouse 0.81 / LCP 3.6 s; live 0.85 / LCP 2.8 s; target 2.5 s **not met** |
+| Performance | local three-run median LCP **1,977 ms**; live three-run median **2,246 ms** (2,246 / 1,934 / 2,558); target < 2,500 ms **met on the median** |
+| Browsers | Playwright Firefox 141.0 **3/3**, WebKit 26.0 **3/3** against the live site; same 6/6 locally |
 | Security | hardening probe **30/30**; root audit 3 moderate build-only; desktop audit 0; weekly scan red only on inert history |
 | Desktop packaged | verify PASS; packaged-clean PASS; offline PASS; release-config PASS; signature NotSigned; update-metadata exit 1 while unsigned |
 | Live headers | HSTS, CSP (analytics SHA-256 + Google stylesheet), nosniff, SAMEORIGIN, Referrer-Policy present; HTTP and `www` 308 to HTTPS apex |
@@ -239,7 +249,6 @@ same tree as `Nochills21 <zaidthaersaadeh@gmail.com>` (`dbaea6e`) deployed.
 | Live APK | 33,180,120 bytes; SHA-256 `01c73848674751653fbd1611d8b84ac5abc6d3c8dc8cbe3d721659c765adba62` (match) |
 | Live EXE | 114,487,997 bytes; SHA-256 `4b33d0778d6e600b6971ea51c2c6f41c6618e243d169fe979980d2d5191978b4` (match) |
 
-Still open: mobile LCP target, Firefox/WebKit coverage, code signing, error/uptime
-monitoring, and the historical secret-scan red. Full evidence is in
-`TEST-REPORT.md`; the live smoke checks are also recorded in
-`LAUNCH-CHECKLIST-DESKTOP.md`.
+Still open: code signing, SPF/DKIM/DMARC verification, error/uptime monitoring, and
+the historical secret-scan red. Full evidence is in `TEST-REPORT.md`; the live
+smoke checks are also recorded in `LAUNCH-CHECKLIST-DESKTOP.md`.

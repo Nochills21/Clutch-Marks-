@@ -188,6 +188,18 @@ for (const s of series([
   }
 }
 
+// Cambridge publishes one session publicly: June 2024 (measured 2026-11-26 —
+// the 0610, 0620 and 0500 /past-papers/ pages all stop there). A Cambridge row
+// for a newer sitting links a page that has never held the paper, so the series
+// lists above are trimmed to what can actually be opened. Pearson IAL and
+// OxfordAQA rows are untouched: Pearson's own index publishes through 2026.
+const CAMBRIDGE_PUBLISHED_THROUGH = 2024;
+for (let i = ROWS.length - 1; i >= 0; i -= 1) {
+  const row = ROWS[i];
+  const cambridge = /cambridgeinternational\.org/.test(row.source_url || "");
+  if (cambridge && row.year > CAMBRIDGE_PUBLISHED_THROUGH) ROWS.splice(i, 1);
+}
+
 /* ── SQL ─────────────────────────────────────────────────────────────────── */
 const dq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 

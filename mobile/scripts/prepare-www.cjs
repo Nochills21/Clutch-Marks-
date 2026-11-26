@@ -7,12 +7,16 @@
  * Because the outDir comes from Vite's resolved config, plugins/prerender-seo.ts
  * writes its 597 prerendered pages into mobile/www next to the bundle.
  *
- * Then three native-only edits, applied here rather than in app source so the
+ * Then four native-only edits, applied here rather than in app source so the
  * web build stays byte-identical:
  *   1. `viewport-fit=cover` -> `contain`, so Capacitor's SystemBars can inset
  *      the WebView instead of Android 16 drawing the header under the status bar.
- *   2. inject native-bridge.js (outbound links, back button) before app code.
- *   3. inject native.css (overscroll / tap highlight).
+ *   2. replace the prerenderer's per-page inlined stylesheet with one shared
+ *      local `/assets/index-*.css`. Every one of the 2,700+ documents otherwise
+ *      carries a copy of the same 188 KiB stylesheet, which inflated the APK to
+ *      106 MB. The local file is just as available offline as the inline copy.
+ *   3. inject native-bridge.js (outbound links, back button) before app code.
+ *   4. inject native.css (overscroll / tap highlight).
  *
  * Usage: node scripts/prepare-www.cjs
  */
@@ -58,12 +62,26 @@ if (build.status !== 0) {
 const indexPath = path.join(WWW, "index.html");
 if (!fs.existsSync(indexPath)) fail("vite build produced no www/index.html");
 
-/** Rewrite one HTML document: viewport, then the two overlay tags once. */
+const cssFile = fs
+  .readdirSync(path.join(WWW, "assets"))
+  .filter((name) => /^index-.+\.css$/.test(name))
+  .sort()[0];
+if (!cssFile) fail("vite build produced no main index CSS file");
+const appCssTag = `<link rel="stylesheet" href="/assets/${cssFile}" />`;
+let cssExternalized = 0;
+
+/** Rewrite one HTML document: viewport, shared CSS, then the overlay tags once. */
 function patchHtml(file) {
   let html = fs.readFileSync(file, "utf8");
   if (html.includes("native-bridge.js")) {
     fail(`${path.relative(WWW, file)} already carries the bridge — stale www/`);
   }
+  // `/downloads` has its own critical-CSS treatment, not the generic inlined
+  // app stylesheet, so this only touches the documents that duplicate it.
+  html = html.replace(/<style data-inlined="app-css">[\s\S]*?<\/style>/, () => {
+    cssExternalized += 1;
+    return appCssTag;
+  });
   const viewport = /(<meta[^>]*name="viewport"[^>]*content=")([^"]*)(")/i;
   if (viewport.test(html)) {
     html = html.replace(viewport, (match, open, content, close) => {
@@ -87,6 +105,8 @@ const patched = patchHtml(indexPath);
 if (!patched.includes(BRIDGE_TAG) || !patched.includes(CSS_TAG)) {
   fail("overlay injection did not take");
 }
+if (!patched.includes(appCssTag)) fail("the shared app stylesheet was not linked");
+if (patched.includes('data-inlined="app-css"')) fail("the app stylesheet is still inlined");
 if (/viewport-fit\s*=\s*cover/i.test(patched)) fail("viewport-fit=cover survived");
 
 // Every prerendered document needs the shell too, not just index.html. A hard
@@ -124,5 +144,6 @@ function sizeOf(dir) {
 const bytes = sizeOf(WWW);
 console.log(
   `prepare-www: ok — ${(bytes / 1024 / 1024).toFixed(1)} MB in mobile/www, ` +
-    `${patchedCount} HTML documents patched, ${htmlFiles.length - patchedCount} skipped (bridge + native.css, viewport-fit=contain)`
+    `${patchedCount} HTML documents patched, ${htmlFiles.length - patchedCount} skipped (bridge + native.css, viewport-fit=contain), ` +
+    `${cssExternalized} share /assets/${cssFile}`
 );

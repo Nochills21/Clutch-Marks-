@@ -48,6 +48,21 @@ const SYLLABUS_YEARS = "2017 (AS) / 2018 (A-level) onwards";
 // AS = units 3.1 and 3.2; A2 = units 3.3 and 3.4.
 const LEVEL_FOR_UNIT = { "1": "AS", "2": "AS", "3": "A2", "4": "A2" };
 
+// A section heading that wraps across two lines in the spec PDF was extracted
+// as its first line only, so these topics were stored cut mid-phrase ("… ARE
+// CONTROLLED BY", and 3.2.1 lost its opening "TH"). Full headings from the
+// specification, v5.1; .freebuff/fix-ial-biology-topic-names.cjs repaired the
+// live rows, and this map keeps a re-extract from putting the truncation back.
+const TITLE_FIXES = {
+  "AS/3.1.3": "BIOCHEMICAL REACTIONS IN CELLS ARE CONTROLLED BY ENZYMES",
+  "AS/3.1.5": "GAS EXCHANGE AND THE TRANSPORT OF OXYGEN IN LIVING ORGANISMS",
+  "AS/3.2.1": "THE CAUSES OF DISEASE: PATHOGENS, LIFESTYLE AND GENES",
+  "AS/3.2.4": "HIV AS AN EXAMPLE OF A HUMAN DISEASE CAUSED BY A VIRUS",
+  "AS/3.2.6": "THE CIRCULATION OF BLOOD AND THE STRUCTURE OF THE MAMMALIAN HEART",
+  "AS/3.2.7": "HEART DISEASE MAY BE ASSOCIATED WITH SPECIFIC RISK FACTORS",
+  "A2/3.3.1": "THE EFFECT OF BIOTIC AND ABIOTIC FACTORS ON POPULATIONS",
+};
+
 const slugify = (s) =>
   String(s)
     .toLowerCase()
@@ -140,7 +155,8 @@ for (const unit of units) {
   for (const sub of unit.subs) {
     topicIndex += 1;
     const topicSlug = slugify(sub.code); // "3.1.1" -> "3-1-1"
-    const topicTitle = `${level} Biology (OxfordAQA International A-level): ${sub.title}`;
+    const heading = TITLE_FIXES[`${level}/${sub.code}`] ?? sub.title;
+    const topicTitle = `${level} Biology (OxfordAQA International A-level): ${heading}`;
     const statementArea = sub.code; // e.g. "3.1.1"
     const description = sub.proseIntro || sub.intro || null;
 

@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2023"],
+    /* The Vite plugins import the page-body builders, which touch DOM types
+       (`window`, `Storage`) behind runtime guards. Type-check them against the
+       same DOM lib the app uses instead of failing on names that never run in
+       Node. */
+    "lib": ["ES2023", "DOM"],
     "module": "ESNext",
     "jsx": "react-jsx",
     "skipLibCheck": true,

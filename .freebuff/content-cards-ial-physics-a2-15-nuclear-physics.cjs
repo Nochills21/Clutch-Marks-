@@ -1,5 +1,5 @@
 // OxfordAQA International A-Level Physics (9630) — A2, 5.3 Nuclear and particle physics.
-// Topic 5.3.1 "Nuclear physics" — 40 cards.
+// Topic 5.3.1 "Nuclear physics" — 48 cards (section 3 "Activity and half-life").
 module.exports = {
   subject: "physics-ial",
   level: "A2",
@@ -50,5 +50,14 @@ module.exports = {
     { t: "5.3.1.4", f: "Why a photon has no rest mass", b: "It exists only travelling at the speed of light and carries energy through its frequency." },
     { t: "5.3.1.4", f: "What ionisation by a photon requires", b: "Photon energy at least equal to the ionisation energy of the atom." },
     { t: "5.3.1.4", f: "How photon energy is quoted in atomic physics", b: "In electronvolts, where one electronvolt is 1.6 × 10^-19 J." },
+
+    { t: "5.3.1.3", f: "Definition of activity", b: "The activity of a radioactive sample is the number of decays per unit time." },
+    { t: "5.3.1.3", f: "Activity and the number of undecayed nuclei", b: "The activity is proportional to the number of undecayed nuclei present." },
+    { t: "5.3.1.3", f: "Definition of half-life", b: "The half-life is the time for the activity, or the number of undecayed nuclei, to fall to half its previous value." },
+    { t: "5.3.1.3", f: "Relation between the decay constant and the half-life", b: "The decay constant λ is related to the half-life T_1/2 by T_1/2 = ln 2 / λ." },
+    { t: "5.3.1.3", f: "Shape of the decay curve", b: "For a radioactive sample, the decay is exponential, and the half-life is constant." },
+    { t: "5.3.1.3", f: "Nuclei remaining after two half-lives", b: "After one half-life, half the nuclei remain; after two half-lives, a quarter remain, and so on." },
+    { t: "5.3.1.3", f: "Number of undecayed nuclei after time t", b: "The decay is exponential: N = N0 e^{-λ t}." },
+    { t: "5.3.1.3", f: "Whether half-life depends on the amount of sample", b: "Half-life is constant for a given isotope." },
   ],
 };

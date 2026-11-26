@@ -53,4 +53,9 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The in-app updater (ApkUpdatePlugin) hands a verified APK to the system
+         installer. Android still asks the student once for "install unknown
+         apps" on Android 8+; without this declaration that intent is refused
+         before the prompt can be shown. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 </manifest>

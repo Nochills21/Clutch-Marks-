@@ -1,4 +1,4 @@
--- OxfordAQA International A-level Physics (9610) — specification
+-- OxfordAQA International A-level Physics (9630) — specification
 --
 -- Physics IAL topics written this session cover AS (Units 4.1-4.4) and A2
 -- (Units 5.1-5.4). Syllabus statements are seeded from the physics IAL
@@ -8,7 +8,7 @@
 
 insert into public.subjects (name, slug, description, icon, color, sort_order, is_active)
 values ($lit$Physics (OxfordAQA International A-Level)$lit$, $lit$physics-ial$lit$,
-        $lit$OxfordAQA International A-level Physics (9610): motion, forces and energy, electricity, materials and medical physics, waves and quantum phenomena, further mechanics, fields, and nuclear and particle physics.$lit$,
+        $lit$OxfordAQA International A-level Physics (9630): motion, forces and energy, electricity, materials and medical physics, waves and quantum phenomena, further mechanics, fields, and nuclear and particle physics.$lit$,
         'BookOpen', 'primary', 30, false)
 on conflict (slug) do update set
   name = excluded.name,
@@ -17,14 +17,14 @@ on conflict (slug) do update set
 
 -- AS level (Units 4.1-4.4)
 insert into public.subject_levels (subject_id, level, description, sort_order, is_active)
-select s.id, $lit$AS$lit$, $lit$OxfordAQA International AS Physics (9610)$lit$, 1, false
+select s.id, $lit$AS$lit$, $lit$OxfordAQA International AS Physics (9630)$lit$, 1, false
 from public.subjects s where s.slug = $lit$physics-ial$lit$
 on conflict (subject_id, level) do update set
   description = excluded.description, updated_at = now();
 
 -- A2 level (Units 5.1-5.4)
 insert into public.subject_levels (subject_id, level, description, sort_order, is_active)
-select s.id, $lit$A2$lit$, $lit$OxfordAQA International A2 Physics (9610)$lit$, 2, false
+select s.id, $lit$A2$lit$, $lit$OxfordAQA International A2 Physics (9630)$lit$, 2, false
 from public.subjects s where s.slug = $lit$physics-ial$lit$
 on conflict (subject_id, level) do update set
   description = excluded.description, updated_at = now();
@@ -42,7 +42,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -68,7 +68,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -92,7 +92,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -117,7 +117,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -144,7 +144,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -174,7 +174,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -201,7 +201,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -225,7 +225,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -251,7 +251,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -278,7 +278,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -304,7 +304,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -328,7 +328,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -355,7 +355,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -380,7 +380,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -408,7 +408,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -435,7 +435,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values
@@ -463,7 +463,7 @@ with l as (
   returning id
 )
 insert into public.syllabus_statements (board, spec_code, level, code, title, area, tier, subject_level_id, topic_id, source_url, syllabus_years, sort_order)
-select $lit$OxfordAQA$lit$, $lit$9610$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
+select $lit$OxfordAQA$lit$, $lit$9630$lit$, v.level, v.code, v.title, v.area, 'both', l.id, t.id,
        $lit$https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-physics-specification.pdf$lit$,
        $lit$2017 (AS) / 2018 (A-level) onwards$lit$, v.sort_order
 from l, t, (values

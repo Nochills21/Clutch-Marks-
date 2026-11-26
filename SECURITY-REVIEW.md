@@ -1,5 +1,65 @@
 # Security review — Clutch Marks
 
+## 2026-11-13 — desktop and Android production review
+
+Scope: the Windows Electron 45 shell, the Capacitor 8 Android shell, their release
+artifacts and the new offline-cache lifecycle. The Supabase schema, RLS, edge
+functions and paid-content predicates were not changed by this pass.
+
+### Result
+
+**No critical or high finding is open.** Release blockers are owner actions (Windows
+code signing, Play upload) and are listed separately from vulnerabilities.
+
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| D-1 | Owner blocker | Windows installer is unsigned; SmartScreen shows an unknown publisher, and this machine's Application Control policy refuses to launch the new binary | **Open** — no `WIN_CSC_LINK` / password / release token on this machine; `require-release-env.cjs` fails closed; source gates still pass |
+| D-2 | Medium | The WebView keeps the Supabase session in localStorage, protected by the app sandbox but not the Android Keystore | **Accepted** — `allowBackup=false`; moving sessions to a Keystore-backed plugin is a native dependency change for a later pass |
+| D-3 | Medium | Google sign-in returns through the custom scheme `study.clutchmarks.app://auth-callback`; a malicious app could register the same scheme | **Accepted** — the scheme is the package id and the exchange uses PKCE; verifying an App Link needs the Google console / domain asset, an owner action |
+| D-4 | Low | Root `npm audit` reports 3 moderate, build-only advisories (`glob`, `minimatch`, `sucrase`) | **Accepted** — transitive via the build toolchain; 0 high/critical; no runtime path in either app |
+| D-5 | Low | Full git history still contains inert legacy `service_role` tokens in old attachments | **Known** — 96 findings across 571 commits, legacy keys disabled (401), current tree clean; removing them needs a destructive history rewrite, so the weekly history scan stays red by design |
+| D-6 | Info | One publishable Supabase key is inside built artifacts | **Accepted** — it is served to every browser by design; `--packaged-clean` rejects service keys, JWTs and private keys |
+
+### Checks run
+
+- `gitleaks dir .` — 0 findings in the working tree.
+- `gitleaks git --log-opts=--all` — 96 historical findings across 571 commits
+  (legacy/inert keys and old build artifacts); none are in the current tree and the
+  legacy keys answer 401. The full classification is in the delivery addendum.
+- `npm audit --omit=dev` — 3 moderate / 0 high / 0 critical; desktop `--omit=dev` — 0.
+- `node desktop/scripts/verify-desktop.cjs` (source) — shell, 7/7 bridge keys,
+navigation/popup denial, CSP without `unsafe-eval`, 8 routes, labelled controls and
+focus ring all pass.
+- `node desktop/scripts/verify-offline.cjs --source` (two launches) — every remote
+request refused, local `app://` assets served, `/notes` rendered, window and accent
+restored.
+- `--packaged` cannot run the installer's unsigned exe here: Application Control
+refuses it before launch. The packaged payload passes the same gates through
+Electron's signed binary with `CM_PACKAGED_PAYLOAD=1`; `--packaged-clean` scans the
+tree and passes.
+- `node desktop/scripts/verify-desktop.cjs --packaged-clean` — no secret, source map
+or `.env` in the packaged tree.
+- APK manifest: only `android.permission.INTERNET`; `allowBackup=false`; the launcher
+and `study.clutchmarks.app://auth-callback` activity is exported (required), the
+FileProvider is not; cleartext HTTP is not enabled (target SDK 36).
+- `aapt2`/`apksigner` — package `study.clutchmarks.app`, v1.5.0/10500, min 24,
+target 36, APK Signature Scheme v2 `CN=Clutch Marks`.
+- `jarsigner` on the Play AAB — 2,762 HTML pages and `CN=Clutch Marks`; the upload
+  bundle is ready locally and has not been sent to Play.
+- `bundletool validate` accepts the AAB, and byte scans of both APK and AAB are
+  clean for `sb_secret_`, `service_role`, JWT and private-key markers.
+- Offline cache: only server-returned bodies are stored; sign-out, a rejected refresh
+token and a displaced live session now clear `content`, `decks`, `outbox` and `meta`.
+
+### Not run
+
+`semgrep`, `osv-scanner`, MobSF and OWASP ZAP are not installed on this machine.
+The equivalent release checks were done with the repository's typed tests, the
+Electron gates, `aapt2`/`apksigner`, npm audit and gitleaks. A MobSF/ZAP pass against
+a hosted preview remains a useful second opinion; it is not claimed here.
+
+## 2026-10-30 review
+
 Date: 30 October 2026 (round 2; round 1 was 29 October 2026). Scope: the `clutchmarks.study`
 SPA (Vite + React + TypeScript), the live Supabase project it talks to, its deployed edge
 functions, and the Stripe integration.

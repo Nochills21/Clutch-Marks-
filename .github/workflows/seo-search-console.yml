@@ -1,0 +1,66 @@
+# Search Console monitor.
+#
+# Every other SEO guard here reads the build. This is the only job that reads
+# what Google actually did: impressions, clicks, sitemap status and an inspected
+# sample of indexed URLs. See scripts/search-console-snapshot.cjs and
+# docs/search-console-monitoring.md.
+#
+# It needs one credential secret — a service account with access to the
+# property (GSC_SERVICE_ACCOUNT_JSON), or the OAuth trio — and hard-fails (exit
+# 2) without one, on purpose: a scheduled check that silently skips is worse
+# than a red run, which is the same rule nightly-drift.yml follows.
+#
+# The snapshot is uploaded as an artifact so the history survives the run; the
+# numbers also land in the job summary, so a regression is visible without
+# opening the artifact.
+
+name: Search Console monitor
+
+on:
+  schedule:
+    # 05:41 UTC. Search Console data lags 2–3 days, so the run is late enough to
+    # catch a full day, and off the hour because GitHub queues the hour heavily.
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-console
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Prove the rules still fire before trusting a green run: a monitor that
+      # can only ever print PASS is indistinguishable from one that checks nothing.
+      - name: Self-test the regression rules
+        run: node scripts/search-console-snapshot.cjs --self-test
+
+      - name: Record snapshot and check for regressions
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        # 25 inspections a day: enough to notice a coverage collapse, well inside
+        # the 2,000/day URL Inspection quota.
+        run: node scripts/search-console-snapshot.cjs --check --inspect 25
+
+      - name: Upload the snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-console-${{ github.run_id }}
+          path: seo/search-console/
+          retention-days: 400
+          if-no-files-found: warn

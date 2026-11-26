@@ -160,6 +160,23 @@ function scoreStatements(text, statements, stemTokens) {
   });
 }
 
+/**
+ * The syllabus statement code inside a learning objective's code.
+ *
+ * Objectives are keyed by board and sub-code (`0478 1.3b`, `0580 1.5a`), while
+ * `syllabus_statements` carries the section code (`1.3`, `1.5`). The trailing
+ * letter identifies the objective within that section, so removing it is a
+ * mapping the repository already states, not an inference from the wording.
+ */
+function statementCodeFromObjective(code) {
+  const parts = String(code || "").trim().split(/\s+/);
+  // A bare board code names no section. Requiring the board prefix and a second
+  // token is what keeps `0478` itself from being mistaken for statement 0478.
+  if (parts.length < 2) return null;
+  const base = parts[parts.length - 1].replace(/[a-z]+$/i, "");
+  return /^\d+(?:\.\d+)*$/.test(base) ? base : null;
+}
+
 /** The statement whose title appears verbatim, longest phrase first; null if 0 or 2+ tie at top. */
 function phraseMatch(haystack, statements) {
   const text = String(haystack || "").toLowerCase();
@@ -180,6 +197,19 @@ function phraseMatch(haystack, statements) {
 function proposalFor(question, statements) {
   const stemTokens = new Set(tokens(question.question_text));
   const text = [question.question_text, (question.options || []).join(" "), question.explanation || ""].join(" ");
+
+  // A question tagged to an objective inherits that objective's section. This is
+  // stronger than the lexical rules below because both rows already live in the
+  // same topic and the objective's code names its statement; no phrase match is
+  // being reinterpreted. It is checked first so a lucky title collision cannot
+  // override the objective's own section.
+  if (question.objective_code) {
+    const code = statementCodeFromObjective(question.objective_code);
+    const matches = code ? statements.filter((s) => s.code === code) : [];
+    if (matches.length === 1) {
+      return { code: matches[0].code, rule: "objective code", score: 1, margin: Infinity, matched: [question.objective_code] };
+    }
+  }
 
   if (statements.length === 1) {
     return { code: statements[0].code, rule: "single-statement topic", score: 1, margin: Infinity, matched: [] };
@@ -220,12 +250,14 @@ async function loadBank(scope = {}) {
   if (scope.subject) where.push(`sub.slug = '${String(scope.subject).replace(/'/g, "''")}'`);
   if (scope.level) where.push(`sl.level = '${String(scope.level).replace(/'/g, "''")}'`);
   const rows = await query(`select q.id, q.question_text, q.options::text as options, q.explanation,
+      o.code as objective_code,
       t.slug as topic, t.id as topic_id, sub.slug as subject, sl.level
     from public.questions q
     join public.quizzes z on z.id = q.quiz_id
     join public.topics t on t.id = z.topic_id
     join public.subject_levels sl on sl.id = t.subject_level_id
     join public.subjects sub on sub.id = sl.subject_id
+    left join public.learning_objectives o on o.id = q.objective_id and o.topic_id = t.id
     where ${where.join(" and ")}
     order by sub.slug, sl.level, t.sort_order, q.sort_order`);
 
@@ -459,7 +491,7 @@ where q.id = v.qid and q.statement_id is null and v.sid is not null;`;
 // Exported so the applied links can be re-derived and checked offline by
 // .freebuff/audit-statement-links.cjs — a link that no longer follows from the
 // rules is either a stale write or a manual edit, and both are worth knowing.
-module.exports = { proposalFor, tokens, scoreStatements };
+module.exports = { proposalFor, statementCodeFromObjective, tokens, scoreStatements };
 
 if (require.main === module) {
   main().catch((e) => {

@@ -299,22 +299,60 @@ for (const g of grants) {
   const privs = g.privs.split(",").join(", ");
   out.push(`grant ${privs} on ${schemaExpr("public", g.table_name)} to ${g.grantee};`);
 }
-// function grants for critical functions (non-default)
-const fnGrants = rows(await sqlq(`
-  select p.proname, p.proacl
-  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-  where n.nspname = 'public' and p.proacl is not null`));
-for (const f of fnGrants) {
-  const acl = f.proacl;
-  for (const a of acl) {
-    const m = a.match(/^(\w+)=(.*)\/\w+$/);
-    if (!m) continue;
-    const [, grantee, privsRaw] = m;
-    if (!["anon", "authenticated", "service_role", "public"].includes(grantee)) continue;
-    if (privsRaw === "X") {
-      out.push(`grant execute on function public.${qid(f.proname)}(${f.args || ""}) to ${grantee};`);
-    }
+// Function EXECUTE grants.
+//
+// This section used to emit nothing at all, for two reasons that hid each
+// other. `proacl` comes back from the Management API as the *text* rendering of
+// an aclitem[] (`{postgres=X/postgres,authenticated=X/postgres,…}`), not as an
+// array, so `for (const a of acl)` iterated characters and no entry ever
+// matched; and the query never selected the argument list, so even a match
+// would have emitted `function public.foo()` — the wrong signature for every
+// function that takes anything. The visible result was a base.sql that granted
+// table rights and said nothing about functions, so a fresh bootstrap ran
+// `CREATE OR REPLACE FUNCTION`, took the default PUBLIC EXECUTE, and handed the
+// internal functions (`snapshot_content_revision`, `write_admin_audit_log`, …)
+// to anon — exactly what 20261110180000_internal_function_grants.sql revoked in
+// the live project.
+//
+// `aclexplode()` parses the acl inside Postgres, and each function is stated in
+// both directions: revoke from the four roles, then grant to the ones that hold
+// EXECUTE. Revoke-then-grant is what makes the file independent of the default
+// it is overriding, and a function that is revoked for everyone emits the
+// revoke and nothing else.
+const fnAcl = rows(await sqlq(`
+  select p.proname,
+         pg_get_function_identity_arguments(p.oid) as args,
+         case when a.grantee = 0 then 'public' else r.rolname end as grantee,
+         a.privilege_type,
+         a.is_grantable
+  from pg_proc p
+  join pg_namespace n on n.oid = p.pronamespace
+  left join lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a on true
+  left join pg_roles r on r.oid = a.grantee
+  where n.nspname = 'public' and p.prokind = 'f'
+  order by p.proname, pg_get_function_identity_arguments(p.oid), 3`));
+
+// A stable role order keeps the file diffable; `public` first because a PUBLIC
+// grant is the dangerous one and reads best at the front of the line.
+const ACL_ROLES = ["public", "anon", "authenticated", "service_role"];
+const aclBySignature = new Map();
+for (const row of fnAcl) {
+  const signature = `${row.proname}(${row.args ?? ""})`;
+  if (!aclBySignature.has(signature)) {
+    aclBySignature.set(signature, { name: row.proname, args: row.args ?? "", holders: new Set(), grantable: new Set() });
   }
+  const entry = aclBySignature.get(signature);
+  if (!ACL_ROLES.includes(row.grantee) || row.privilege_type !== "EXECUTE") continue;
+  entry.holders.add(row.grantee);
+  if (row.is_grantable) entry.grantable.add(row.grantee);
+}
+for (const entry of aclBySignature.values()) {
+  const target = `function public.${qid(entry.name)}(${entry.args})`;
+  out.push(`revoke all on ${target} from ${ACL_ROLES.join(", ")};`);
+  const plain = ACL_ROLES.filter((role) => entry.holders.has(role) && !entry.grantable.has(role));
+  if (plain.length) out.push(`grant execute on ${target} to ${plain.join(", ")};`);
+  const withGrant = ACL_ROLES.filter((role) => entry.grantable.has(role));
+  if (withGrant.length) out.push(`grant execute on ${target} to ${withGrant.join(", ")} with grant option;`);
 }
 out.push(``);
 

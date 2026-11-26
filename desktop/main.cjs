@@ -30,6 +30,30 @@ const DEV_URL = process.env.CM_DEV_URL || "http://localhost:8080";
 // app.asar through Electron's signed binary. It never enables devtools.
 const PACKAGED = app.isPackaged || process.env.CM_PACKAGED_PAYLOAD === "1";
 const DIST = PACKAGED ? path.join(app.getAppPath(), "dist") : path.join(__dirname, "..", "dist");
+
+// The taskbar icon belongs to the app, not to the shortcut that started it.
+//
+// Measured 2026-11-25: the taskbar button and the jump list showed the generic
+// blank-page icon, and it appeared whenever the launch shortcut was moved off
+// the Desktop. Windows takes a taskbar icon from the *shortcut* (via the
+// process's AppUserModelID) before it looks at the window, so a shortcut that
+// was moved, re-created by hand or pointed at a different folder carries no
+// icon to give. Two things fix that, both in this file:
+//   - the AppUserModelID the NSIS shortcut is created with, so the window groups
+//     under the app instead of under whatever launched it,
+//   - an explicit window icon resolved **next to the app** (`resources/icon.ico`,
+//     shipped by `build.extraResources`) so the running window always owns one.
+const APP_ID = "study.clutchmarks.desktop";
+app.setAppUserModelId(APP_ID);
+// Packaged: the copy `build.extraResources` puts next to the exe. Source run:
+// the repo's own `build/icon.ico`, so a local shortcut shows the logo too. The
+// fallback matters for `CM_PACKAGED_PAYLOAD`, which runs a packaged payload
+// through Electron's binary and therefore has Electron's resources directory.
+const WINDOW_ICON_CANDIDATES = PACKAGED
+  ? [path.join(process.resourcesPath, "icon.ico"), path.join(__dirname, "build", "icon.ico")]
+  : [path.join(__dirname, "build", "icon.ico")];
+const WINDOW_ICON_PATH = WINDOW_ICON_CANDIDATES.find((candidate) => fs.existsSync(candidate));
+if (!WINDOW_ICON_PATH) console.warn("shell: no window icon found in", WINDOW_ICON_CANDIDATES.join(", "));
 const APP_SCHEME = "app";
 const APP_HOST = "clutchmarks";
 const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`;
@@ -102,11 +126,27 @@ const EXTERNAL_HOSTS = [
   "stripe.com",
   "accounts.google.com",
   "google.com",
+  // The socials the sidebar has always offered. Without these the links in the
+  // rail's account menu did nothing: a window-open refused by this list is
+  // silently dropped.
+  "instagram.com",
+  "whatsapp.com",
+  "tiktok.com",
 ];
+
+// The one mailbox a `mailto:` may address. Any other one would let the renderer
+// seed a message the app did not write; it is the same address the web footer
+// ships (`frontend/src/lib/support.ts`).
+const SUPPORT_EMAIL = "support@clutchmarks.study";
 
 function isAllowedExternal(raw) {
   try {
     const url = new URL(raw);
+    // A mail client is a system handler too, so Support has to reach it. The
+    // bridge refuses every other mailto.
+    if (url.protocol === "mailto:") {
+      return decodeURIComponent(url.pathname).trim().toLowerCase() === SUPPORT_EMAIL;
+    }
     if (url.protocol !== "https:" && url.protocol !== "http:") return false;
     const host = url.hostname.toLowerCase();
     return EXTERNAL_HOSTS.some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
@@ -225,17 +265,57 @@ function sendWindowState(win) {
 // verify/offline runs must never contact the update feed while measuring the
 // shell. The check is deliberately after first paint: a slow GitHub response
 // must not delay the window.
+/**
+ * The manifest half of the Windows updater.
+ *
+ * electron-updater only reads a published GitHub *release*, and the releases
+ * that carry the unsigned installer are download-only prereleases, so an
+ * installed build would never hear about a newer one until a certificate
+ * exists. This reads the release manifest we serve ourselves and offers the
+ * installer as a browser download — the one update path that works unsigned.
+ * Skipped whenever electron-updater has already offered something, so the
+ * student never sees two prompts for the same version.
+ */
+async function checkManifestUpdate(win) {
+  if (VERIFY || OFFLINE_VERIFY || CAPTURE || process.windowsStore) return;
+  try {
+    const { MANIFEST_URL, windowsUpdateFor } = require("./update-manifest.cjs");
+    const response = await fetch(MANIFEST_URL, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return;
+    const update = windowsUpdateFor(await response.json(), app.getVersion());
+    if (!update || win.isDestroyed()) return;
+    const { response: choice } = await dialog.showMessageBox(win, {
+      type: "info",
+      buttons: ["Download the update", "Later"],
+      defaultId: 0,
+      cancelId: 1,
+      noLink: true,
+      title: "Clutch Marks update available",
+      message: `Version ${update.version} is available — you have ${app.getVersion()}.`,
+      detail: `${String(update.notes || "Bug fixes and content updates.").trim()}\n\nThe installer downloads in your browser and installs over this version when you run it.`,
+    });
+    if (choice === 0) await shell.openExternal(update.url);
+  } catch (error) {
+    console.warn("update: manifest check failed", (error && error.message) || error);
+  }
+}
+
 function setupAutoUpdate(win) {
   if (!PACKAGED || IS_DEV || VERIFY || OFFLINE_VERIFY || CAPTURE) return;
   // A package installed from the Microsoft Store updates through the Store, and
   // Store policy does not allow an app to replace itself outside it.
   if (process.windowsStore) return;
 
+  // `updaterOffered` is the guard that keeps the two update paths from both
+  // prompting: electron-updater first (it can install by itself), the manifest
+  // fallback only if it had nothing to offer or could not load at all.
+  let updaterOffered = false;
   let autoUpdater;
   try {
     ({ autoUpdater } = require("electron-updater"));
   } catch (error) {
     console.warn("update: updater unavailable", (error && error.message) || error);
+    scheduleManifestCheck(win, () => updaterOffered);
     return;
   }
 
@@ -243,6 +323,9 @@ function setupAutoUpdate(win) {
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.allowDowngrade = false;
   autoUpdater.allowPrerelease = false;
+  autoUpdater.on("update-available", () => {
+    updaterOffered = true;
+  });
   autoUpdater.on("error", (error) => {
     console.warn("update: check failed", (error && error.message) || error);
   });
@@ -267,6 +350,15 @@ function setupAutoUpdate(win) {
     });
   }, 10_000);
   timer.unref?.();
+  scheduleManifestCheck(win, () => updaterOffered);
+}
+
+/** Wait longer than the electron-updater check, then fall back to the manifest. */
+function scheduleManifestCheck(win, updaterOffered) {
+  const timer = setTimeout(() => {
+    if (!updaterOffered()) void checkManifestUpdate(win);
+  }, 14_000);
+  timer.unref?.();
 }
 
 function createWindow() {
@@ -276,6 +368,7 @@ function createWindow() {
     height: saved?.height ?? 820,
     x: saved?.x,
     y: saved?.y,
+    icon: WINDOW_ICON_PATH,
     minWidth: 940,
     minHeight: 600,
     show: false,
@@ -446,13 +539,29 @@ async function runVerify(win) {
   result.popup.windowsAfter = BrowserWindow.getAllWindows().length;
   result.popup.denied = result.popup.windowsAfter === windowsBefore;
 
+  // The rail has one variant per role, and a source run uses the real profile,
+  // so the account this machine happens to be signed in with decides which links
+  // exist. Measured 2026-11-25: an admin session renders the Console rail
+  // (`/admin/*`), and expecting the student set there failed a gate on an app
+  // that was simply signed in as an admin. Read the variant off the links and
+  // check that variant.
   result.routes = await run(`(() => {
-    const hrefs = Array.from(document.querySelectorAll('[data-desktop-route]')).map((a) => a.getAttribute('href'));
-    const critical = ['/dashboard','/subjects','/notes','/flashcards','/quizzes','/past-papers','/progress','/settings'];
+    const hrefs = Array.from(document.querySelectorAll('[data-desktop-route]'))
+      .map((a) => a.getAttribute('href'))
+      .filter(Boolean);
     const known = new Set(hrefs);
+    const admin = hrefs.some((href) => href.startsWith('/admin/'));
+    const student = ['/dashboard','/subjects','/notes','/flashcards','/quizzes','/past-papers','/progress','/settings'];
+    const adminTargets = hrefs.filter((href) => href.startsWith('/admin/')).length;
     return {
+      role: admin ? 'admin' : 'student',
       count: known.size,
-      missing: critical.filter((href) => !hrefs.some((candidate) => candidate && candidate.startsWith(href))),
+      missing: admin
+        ? [
+            ...(known.has('/dashboard') ? [] : ['/dashboard']),
+            ...(adminTargets >= 6 ? [] : [\`only \${adminTargets} /admin/* links\`])
+          ]
+        : student.filter((href) => !hrefs.some((candidate) => candidate.startsWith(href))),
       sample: Array.from(known).slice(0, 12)
     };
   })()`);
@@ -499,6 +608,37 @@ async function runVerify(win) {
     return { ok: true, version, maximized };
   })()`);
   result.controls.bridgeRoundTrip = bridgeRoundTrip;
+
+  // The rail's account menu. The desktop shell has no sidebar, and that sidebar
+  // was the only place an account name, sign out, the legal links and the
+  // socials ever rendered — so their absence was invisible until a student
+  // wanted to sign out. Read the panel's own text and links, not the source.
+  result.account = await run(`(async () => {
+    const trigger = document.querySelector('[data-desktop-account]');
+    if (!trigger) return { present: false };
+    trigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const text = (document.body.innerText || '').replace(/\\s+/g, ' ');
+    const links = Array.from(document.querySelectorAll('a')).map((a) => a.getAttribute('href') || '');
+    const socials = document.querySelectorAll('[data-desktop-socials] a').length;
+    trigger.click();
+    // Radix hands focus back to the trigger when the panel closes, and a
+    // programmatic focus does not count as :focus-visible — the keyboard probe
+    // that runs next must start from the document, not from a button the test
+    // itself focused.
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    return {
+      present: true,
+      privacy: /Privacy/.test(text),
+      terms: /Terms/.test(text),
+      refunds: /Refunds/.test(text),
+      support: links.some((href) => href.startsWith('mailto:')),
+      socials,
+      signIn: /Sign in/.test(text),
+      signOut: /Sign out/.test(text)
+    };
+  })()`);
 
   result.windowState = win.isMaximized();
   finishVerify(result);

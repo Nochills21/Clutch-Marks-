@@ -33,23 +33,23 @@ function firstUsable(candidates, probe) {
   return null;
 }
 
+const hasJava = (dir) => fs.existsSync(path.join(dir, "bin", JAVA));
+const hasPlatforms = (dir) => fs.existsSync(path.join(dir, "platforms"));
+
 /** The JDK to build with: mobile/.toolchain, else CM_JAVA_HOME or JAVA_HOME. */
-function jdkDir() {
-  const local = findDir(TOOLCHAIN, "jdk");
-  if (local && fs.existsSync(path.join(local, "bin", JAVA))) return local;
-  return firstUsable([process.env.CM_JAVA_HOME, process.env.JAVA_HOME], (dir) =>
-    fs.existsSync(path.join(dir, "bin", JAVA)),
-  );
-}
+const jdkDir = () =>
+  firstUsable([findDir(TOOLCHAIN, "jdk"), process.env.CM_JAVA_HOME, process.env.JAVA_HOME], hasJava);
 
 /** The Android SDK to build with: mobile/.toolchain, else ANDROID_HOME. */
-function sdkDir() {
-  const local = path.join(TOOLCHAIN, "android-sdk");
-  if (fs.existsSync(path.join(local, "platforms"))) return local;
-  return firstUsable(
-    [process.env.CM_ANDROID_SDK, process.env.ANDROID_HOME, process.env.ANDROID_SDK_ROOT],
-    (dir) => fs.existsSync(path.join(dir, "platforms")),
+const sdkDir = () =>
+  firstUsable(
+    [
+      path.join(TOOLCHAIN, "android-sdk"),
+      process.env.CM_ANDROID_SDK,
+      process.env.ANDROID_HOME,
+      process.env.ANDROID_SDK_ROOT,
+    ],
+    hasPlatforms,
   );
-}
 
 module.exports = { MOBILE, TOOLCHAIN, findDir, jdkDir, sdkDir };

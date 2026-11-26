@@ -1,0 +1,93 @@
+# Nightly drift checks.
+#
+# CI only looks at the live project when something is pushed. Drift does not wait
+# for a push: a migration applied by hand, a row missing from schema_migrations,
+# or the project ref edited in one of the four tracked files stays invisible
+# until someone trips over it. This runs the two live guards on a schedule.
+#
+# Both scripts are dependency-free Node, so there is no install step and the
+# whole job takes seconds.
+#
+# The migration step needs the SUPABASE_ACCESS_TOKEN secret. Without it the
+# script exits 2 ("could not determine") and the run fails; a scheduled check
+# that silently skips is worse than a red one. The repository variables are used
+# as extra copies of the project ref when they are set.
+#
+# The paper-pages job refreshes the committed paper-page manifest from the live
+# papers table. A paper is not discoverable to the build until that manifest is
+# regenerated, so this job commits the generated file; the push is what triggers
+# the existing Vercel deployment of main and therefore the new sitemap pages.
+# It runs only after the drift checks pass and only on main.
+
+name: Nightly drift checks
+
+on:
+  schedule:
+    # 03:17 UTC, deliberately not on the hour: GitHub queues the top of the hour
+    # heavily and a delayed start is the one thing a schedule must avoid.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Project ref copies agree
+        env:
+          VITE_SUPABASE_PROJECT_ID: ${{ vars.VITE_SUPABASE_PROJECT_ID }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: node scripts/check-project-ref.cjs
+
+      - name: Migration history matches the live project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: node scripts/check-migrations.cjs
+
+  paper-pages:
+    needs: drift
+    # A scheduled run is on main; a manual run from a feature branch must not
+    # push generated data there.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Regenerate the paper-page manifest
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: node scripts/generate-past-paper-page-manifest.cjs
+
+      - name: Commit the refreshed manifest
+        run: |
+          set -euo pipefail
+          manifest=frontend/src/lib/pastPaperPageManifest.generated.ts
+          if [ -z "$(git status --porcelain -- "$manifest")" ]; then
+            echo "Paper-page manifest is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$manifest"
+          git commit -m "chore: refresh paper-page manifest"
+          git push origin HEAD:main

@@ -63,6 +63,7 @@ const FALLBACK_SOURCES = [
   "/lessons/:lessonId/notes",
   "/study/:slug/:level/:topic/notes",
   "/study/:slug/:level/:topic/papers",
+  "/study/:slug/:level/paper/:paper",
   "/study/:slug/:level/:topic/quiz",
   "/study/:slug/:level",
 ];
@@ -135,6 +136,23 @@ const HEADER_RULES = [
  */
 export function cloudflarePagesConfig() {
   return { SPA_FALLBACK_PATH, REDIRECTS, FALLBACK_SOURCES, HEADER_RULES };
+}
+
+/**
+ * `www` is a redirect to the apex, path and query preserved.
+ *
+ * Vercel did this with a domain-level redirect. On Pages it belongs here: the
+ * cutover's Cloudflare access cannot edit zone rulesets, and a Pages Function
+ * response ignores `_redirects`, so a host check in the worker is the only
+ * place the rule survives. 301 (not Vercel's 308) is the runbook's choice.
+ */
+export function apexRedirectFor(hostname, pathname, search) {
+  const host = String(hostname || "").toLowerCase();
+  if (!host.startsWith("www.")) return null;
+  const apex = host.slice(4);
+  if (!apex) return null;
+  const path = typeof pathname === "string" && pathname.startsWith("/") ? pathname : "/";
+  return `https://${apex}${path}${search || ""}`;
 }
 
 /** One trailing slash is not a different route for the rules below. */
@@ -246,6 +264,18 @@ export function withHeaders(response, pathname, hostname) {
     for (const header of rule.headers) headers.set(header.key, header.value);
   }
 
+  // A file that does not exist must never be cacheable. `HEADER_RULES` matches
+  // by path and cannot see the status, so the `/assets/(.*)` immutable rule lands
+  // on a 404 as well; Pages' own asset TTL is `public, max-age=14400` (measured
+  // 2026-11-26 on the live bundle), and a 404 carrying a max-age is stored by the
+  // browser (RFC 9111). A visitor whose page was open across a deploy then keeps
+  // "that chunk does not exist" until the entry expires — which is what made a
+  // deploy break open tabs for four hours — and no purge reaches a browser copy.
+  // `no-store` on every 404/410 is the only thing that stops it.
+  if (response.status === 404 || response.status === 410) {
+    headers.set("Cache-Control", "no-store");
+  }
+
   // Pages previews are public and share the production build's noindex logic
   // only when the branch is known. Keep the generated pages.dev host out of the
   // index even if a preview was built from main.
@@ -264,6 +294,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = normalizePath(url.pathname);
+
+    const apex = apexRedirectFor(url.hostname, url.pathname, url.search);
+    if (apex) {
+      return withHeaders(
+        new Response(null, { status: 301, headers: { Location: apex } }),
+        pathname,
+        url.hostname,
+      );
+    }
 
     const redirect = redirectFor(pathname);
     if (redirect) {

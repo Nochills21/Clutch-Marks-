@@ -85,7 +85,10 @@ npm run preview:cloudflare
 npm run deploy:cloudflare
 
 # Deploy an already-built dist (same checks, no rebuild)
-node scripts/deploy-cloudflare-pages.cjs [--host https://clutchmarks.pages.dev]
+node scripts/deploy-cloudflare-pages.cjs
+
+# Re-run the verification alone against the live site
+node scripts/deploy-cloudflare-pages.cjs --verify-only
 ```
 
 `wrangler` is run through `npx` so it is not another runtime dependency. Do not
@@ -130,6 +133,17 @@ with a stale worker, deploys with `--branch main`, and then fetches the live hos
 and fails unless a real asset is immutable, a missing asset is `no-store`, and an
 unknown route is a 404. That last check is the one that would have caught the
 worker-less deployment the project was actually serving.
+
+**The host verified first is `https://clutchmarks.study`**, the origin students
+load: the incident this guards against happened there, and a `pages.dev` pass
+says nothing about the apex (different hostname, its own edge cache).
+`https://clutchmarks.pages.dev` is used only when the custom domain cannot be
+reached at all — a DNS failure, a TLS failure, a timeout or a 5xx — and the log
+says which host it checked. A custom domain that answers but has the wrong
+headers fails the deploy rather than falling back, because "the apex is serving
+cacheable 404s" is the defect, not a reason to look somewhere else. `--host`
+forces one host and disables the fallback; `--verify-only` runs the same check
+without uploading.
 
 ## Maintenance deploys
 

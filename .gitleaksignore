@@ -1,0 +1,4 @@
+
+# False positive: `.freebuff/probe-board-matrix.cjs` compares a gap key against the
+# literal slug "biology/AS/edexcel"; gitleaks reads `key === "..."` as an assignment.
+.freebuff/probe-board-matrix.cjs:generic-api-key:184

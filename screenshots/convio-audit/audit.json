@@ -1,0 +1,3047 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "title": "Clutch Marks — Revision Material, Topic Questions & Past Papers",
+    "h1": "Revise smarter. Score higher.",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Revise smarter. Score higher."
+      },
+      {
+        "tag": "h2",
+        "text": "Three instruments, one way of working."
+      },
+      {
+        "tag": "h3",
+        "text": "Revision material"
+      },
+      {
+        "tag": "h3",
+        "text": "Exam-style questions"
+      },
+      {
+        "tag": "h3",
+        "text": "Past papers"
+      },
+      {
+        "tag": "h2",
+        "text": "Choose your subject"
+      },
+      {
+        "tag": "h2",
+        "text": "Built for the whole exam season."
+      },
+      {
+        "tag": "h2",
+        "text": "Your next exam has a date. Start today."
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 2835,
+    "domNodes": 258,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDY PLATFORM",
+        "size": 10.5
+      },
+      {
+        "text": "IGCSE · AS · A LEVEL — CAMBRIDGE, EDEXCEL & OXFO",
+        "size": 11
+      },
+      {
+        "text": "SUBJECTS",
+        "size": 10.5
+      },
+      {
+        "text": "LEVELS",
+        "size": 10.5
+      },
+      {
+        "text": "QUESTIONS MARKED",
+        "size": 10.5
+      },
+      {
+        "text": "EXAMS COVERED",
+        "size": 10.5
+      },
+      {
+        "text": "THE TOOLKIT",
+        "size": 10.5
+      },
+      {
+        "text": "01",
+        "size": 11
+      },
+      {
+        "text": "02",
+        "size": 11
+      },
+      {
+        "text": "03",
+        "size": 11
+      }
+    ],
+    "controls": 16,
+    "mainTextLength": 2004,
+    "name": "home",
+    "viewport": "desktop",
+    "requestedPath": "/",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/subjects",
+    "title": "Subjects & Levels — Clutch Marks",
+    "h1": "Choose a subject",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Choose a subject"
+      },
+      {
+        "tag": "h2",
+        "text": "Progress and mastery, together"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 1212,
+    "domNodes": 808,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 65,
+    "mainTextLength": 1181,
+    "name": "subjects",
+    "viewport": "desktop",
+    "requestedPath": "/subjects",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/pricing",
+    "title": "Plans & Pricing — Clutch Marks",
+    "h1": "Pick your plan",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Pick your plan"
+      },
+      {
+        "tag": "h3",
+        "text": "Preview"
+      },
+      {
+        "tag": "h3",
+        "text": "Monthly"
+      },
+      {
+        "tag": "h3",
+        "text": "3 Months"
+      },
+      {
+        "tag": "h3",
+        "text": "Annual"
+      },
+      {
+        "tag": "h3",
+        "text": "How payment works"
+      },
+      {
+        "tag": "h3",
+        "text": "Frequently asked questions"
+      },
+      {
+        "tag": "h3",
+        "text": "What subjects and levels does Clutch Marks cover?"
+      },
+      {
+        "tag": "h3",
+        "text": "How much does Clutch Marks cost?"
+      },
+      {
+        "tag": "h3",
+        "text": "How do I pay?"
+      },
+      {
+        "tag": "h3",
+        "text": "Is there a free trial?"
+      },
+      {
+        "tag": "h3",
+        "text": "Can I cancel any time?"
+      },
+      {
+        "tag": "h3",
+        "text": "Do I need a credit card to start?"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 1779,
+    "domNodes": 286,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDY PLATFORM",
+        "size": 10.5
+      },
+      {
+        "text": "Free for 3 days, then $10 per month",
+        "size": 11
+      },
+      {
+        "text": "Free for 3 days, then $25 per term",
+        "size": 11
+      },
+      {
+        "text": "Free for 3 days, then $85 per year",
+        "size": 11
+      }
+    ],
+    "controls": 9,
+    "mainTextLength": 3455,
+    "name": "pricing",
+    "viewport": "desktop",
+    "requestedPath": "/pricing",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/auth",
+    "title": "Log In or Sign Up — Clutch Marks",
+    "h1": "Welcome back",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Welcome back"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "domNodes": 167,
+    "overflow": [
+      {
+        "tag": "div",
+        "cls": "absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-[500px] h-[500px] rounded-full",
+        "text": "",
+        "left": 1065,
+        "right": 1565,
+        "width": 500
+      },
+      {
+        "tag": "div",
+        "cls": "absolute top-1/2 left-0 -translate-x-1/3 w-[400px] h-[400px] rounded-full bg-[hsl(var(--ne",
+        "text": "",
+        "left": -133,
+        "right": 267,
+        "width": 400
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "OR",
+        "size": 11
+      }
+    ],
+    "controls": 10,
+    "mainTextLength": 294,
+    "name": "auth",
+    "viewport": "desktop",
+    "requestedPath": "/auth",
+    "errors": [],
+    "signedIn": false
+  },
+  {
+    "url": "http://localhost:4173/notes",
+    "title": "Topic Notes — Clutch Marks",
+    "h1": "Revision notes",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Revision notes"
+      },
+      {
+        "tag": "h2",
+        "text": "Coordination, Response and Gene Technology"
+      },
+      {
+        "tag": "h2",
+        "text": "Energy Flow, Ecosystems and the Environment"
+      },
+      {
+        "tag": "h2",
+        "text": "Microbiology, Immunity and Forensics"
+      },
+      {
+        "tag": "h2",
+        "text": "Respiration, Muscles and the Internal Environment"
+      },
+      {
+        "tag": "h2",
+        "text": "Cell Structure, Reproduction and Development"
+      },
+      {
+        "tag": "h2",
+        "text": "Membranes, Proteins, DNA and Gene Expression"
+      },
+      {
+        "tag": "h2",
+        "text": "Molecules, Transport and Health"
+      },
+      {
+        "tag": "h2",
+        "text": "Plant Structure and Function, Biodiversity and Conservation"
+      },
+      {
+        "tag": "h2",
+        "text": "Biological Molecules"
+      },
+      {
+        "tag": "h2",
+        "text": "Biotechnology and Genetic Modification"
+      },
+      {
+        "tag": "h2",
+        "text": "Characteristics and Classification of Living Organisms"
+      },
+      {
+        "tag": "h2",
+        "text": "Coordination and Response"
+      },
+      {
+        "tag": "h2",
+        "text": "Diseases and Immunity"
+      },
+      {
+        "tag": "h2",
+        "text": "Drugs"
+      },
+      {
+        "tag": "h2",
+        "text": "Enzymes"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 66339,
+    "domNodes": 12996,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 984,
+    "mainTextLength": 84696,
+    "name": "notes-library",
+    "viewport": "desktop",
+    "requestedPath": "/notes",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/study/mathematics/ol",
+    "title": "Mathematics IGCSE — Clutch Marks",
+    "h1": "Mathematics",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Mathematics"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 7588,
+    "domNodes": 1232,
+    "overflow": [],
+    "unlabeled": [
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "Search this subject…"
+      }
+    ],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 123,
+    "mainTextLength": 8870,
+    "name": "subject-hub",
+    "viewport": "desktop",
+    "requestedPath": "/study/mathematics/ol",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/study/mathematics/ol/number-arithmetic-and-place-value/notes",
+    "title": "Number — Arithmetic and Place Value — Notes | Mathematics IGCSE | Clutch Marks",
+    "h1": "Number — Arithmetic and Place Value",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Number — Arithmetic and Place Value"
+      },
+      {
+        "tag": "h3",
+        "text": "01\nRevision Notes & Study Materials"
+      },
+      {
+        "tag": "h3",
+        "text": "02\nStudy this topic"
+      },
+      {
+        "tag": "h3",
+        "text": "03\nLessons"
+      },
+      {
+        "tag": "h3",
+        "text": "04\nTopic Questions"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 1915,
+    "domNodes": 642,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 50,
+    "mainTextLength": 1635,
+    "name": "topic-notes",
+    "viewport": "desktop",
+    "requestedPath": "/study/mathematics/ol/number-arithmetic-and-place-value/notes",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/study/mathematics/ol/number-arithmetic-and-place-value/quiz",
+    "title": "Clutch Marks — Revision Material, Topic Questions & Past Papers",
+    "h1": null,
+    "h1Count": 0,
+    "headings": [],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "domNodes": 412,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [
+      {
+        "tag": "button",
+        "cls": "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded"
+      }
+    ],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 33,
+    "mainTextLength": 0,
+    "name": "topic-quiz",
+    "viewport": "desktop",
+    "requestedPath": "/study/mathematics/ol/number-arithmetic-and-place-value/quiz",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/practice",
+    "title": "Practice — Clutch Marks",
+    "h1": "Practice",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Practice"
+      },
+      {
+        "tag": "h3",
+        "text": "Saved progress"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 31725,
+    "domNodes": 3766,
+    "overflow": [
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -661,
+        "right": 329,
+        "width": 990
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 372,
+    "mainTextLength": 31556,
+    "name": "practice",
+    "viewport": "desktop",
+    "requestedPath": "/practice",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/flashcards",
+    "title": "Flashcards — Clutch Marks",
+    "h1": "Flashcards",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Flashcards"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "domNodes": 429,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 35,
+    "mainTextLength": 139,
+    "name": "flashcards",
+    "viewport": "desktop",
+    "requestedPath": "/flashcards",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/past-papers",
+    "title": "Clutch Marks — Revision Material, Topic Questions & Past Papers",
+    "h1": null,
+    "h1Count": 0,
+    "headings": [],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "domNodes": 411,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [
+      {
+        "tag": "button",
+        "cls": "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded"
+      }
+    ],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 33,
+    "mainTextLength": 0,
+    "name": "past-papers",
+    "viewport": "desktop",
+    "requestedPath": "/past-papers",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/quizzes",
+    "title": "Quizzes — Clutch Marks",
+    "h1": "Quizzes",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Quizzes"
+      },
+      {
+        "tag": "h3",
+        "text": "Find a quiz"
+      },
+      {
+        "tag": "h2",
+        "text": "Mathematics · IGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Checkpoints — Sine and Cosine Rules"
+      },
+      {
+        "tag": "h3",
+        "text": "Checkpoints — Right-Angled Trigonometry"
+      },
+      {
+        "tag": "h3",
+        "text": "+ 461 more quizzes included in the full plan"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 1197,
+    "domNodes": 511,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 41,
+    "mainTextLength": 1075,
+    "name": "quizzes",
+    "viewport": "desktop",
+    "requestedPath": "/quizzes",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/dashboard",
+    "title": "Dashboard — Clutch Marks",
+    "h1": "Good morning, Verification.",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Good morning, Verification."
+      },
+      {
+        "tag": "h2",
+        "text": "Announcements"
+      },
+      {
+        "tag": "h2",
+        "text": "Where your marks are coming from"
+      },
+      {
+        "tag": "h2",
+        "text": "Quick actions"
+      },
+      {
+        "tag": "h3",
+        "text": "Today's tasks"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 6711,
+    "domNodes": 1203,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 137,
+    "mainTextLength": 3789,
+    "name": "dashboard",
+    "viewport": "desktop",
+    "requestedPath": "/dashboard",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/progress",
+    "title": "Progress — Clutch Marks",
+    "h1": "Progress",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Progress"
+      },
+      {
+        "tag": "h2",
+        "text": "Overview"
+      },
+      {
+        "tag": "h3",
+        "text": "Time per question"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology\nA2 Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology (OxfordAQA International A-Level)\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology (OxfordAQA International A-Level)\nA2 Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology (OxfordAQA)\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry\nA2 Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry (OxfordAQA)\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science\nA2 Level"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 23003,
+    "domNodes": 6341,
+    "overflow": [
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -181,
+        "right": 317,
+        "width": 498
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 93,
+    "mainTextLength": 33608,
+    "name": "progress",
+    "viewport": "desktop",
+    "requestedPath": "/progress",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/settings",
+    "title": "Account settings — Clutch Marks",
+    "h1": "Account settings",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Account settings"
+      },
+      {
+        "tag": "h3",
+        "text": "Username"
+      },
+      {
+        "tag": "h3",
+        "text": "Signing in"
+      },
+      {
+        "tag": "h3",
+        "text": "Appearance"
+      },
+      {
+        "tag": "h3",
+        "text": "Release notes"
+      },
+      {
+        "tag": "h3",
+        "text": "Plan & billing"
+      },
+      {
+        "tag": "h3",
+        "text": "Two-factor authentication"
+      }
+    ],
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "scrollHeight": 2204,
+    "domNodes": 600,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "STUDENT",
+        "size": 10.5
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Light",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Dark",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Vibrant",
+        "size": 11
+      },
+      {
+        "text": "Privacy",
+        "size": 11
+      },
+      {
+        "text": "·",
+        "size": 11
+      },
+      {
+        "text": "Terms",
+        "size": 11
+      }
+    ],
+    "controls": 50,
+    "mainTextLength": 2160,
+    "name": "settings",
+    "viewport": "desktop",
+    "requestedPath": "/settings",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/",
+    "title": "Clutch Marks — Revision Material, Topic Questions & Past Papers",
+    "h1": "Revise smarter. Score higher.",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Revise smarter. Score higher."
+      },
+      {
+        "tag": "h2",
+        "text": "Three instruments, one way of working."
+      },
+      {
+        "tag": "h3",
+        "text": "Revision material"
+      },
+      {
+        "tag": "h3",
+        "text": "Exam-style questions"
+      },
+      {
+        "tag": "h3",
+        "text": "Past papers"
+      },
+      {
+        "tag": "h2",
+        "text": "Choose your subject"
+      },
+      {
+        "tag": "h2",
+        "text": "Built for the whole exam season."
+      },
+      {
+        "tag": "h2",
+        "text": "Your next exam has a date. Start today."
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 4036,
+    "domNodes": 258,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "IGCSE · AS · A LEVEL — CAMBRIDGE, EDEXCEL & OXFO",
+        "size": 11
+      },
+      {
+        "text": "SUBJECTS",
+        "size": 10.5
+      },
+      {
+        "text": "LEVELS",
+        "size": 10.5
+      },
+      {
+        "text": "QUESTIONS MARKED",
+        "size": 10.5
+      },
+      {
+        "text": "EXAMS COVERED",
+        "size": 10.5
+      },
+      {
+        "text": "THE TOOLKIT",
+        "size": 10.5
+      },
+      {
+        "text": "WHERE TO BEGIN",
+        "size": 10.5
+      },
+      {
+        "text": "EVERYTHING INCLUDED",
+        "size": 10.5
+      }
+    ],
+    "controls": 16,
+    "mainTextLength": 2004,
+    "name": "home",
+    "viewport": "mobile",
+    "requestedPath": "/",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/subjects",
+    "title": "Subjects & Levels — Clutch Marks",
+    "h1": "Choose a subject",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Choose a subject"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 3084,
+    "domNodes": 525,
+    "overflow": [
+      {
+        "tag": "a",
+        "cls": "group",
+        "text": "Computer Science (OxfordAQA)\n\nIGCSE\n\nYours",
+        "left": 16,
+        "right": 579,
+        "width": 563
+      },
+      {
+        "tag": "div",
+        "cls": "rounded-lg border bg-card text-card-foreground shadow-sm h-full transition-colors hover:bo",
+        "text": "Computer Science (OxfordAQA)\n\nIGCSE\n\nYours",
+        "left": 16,
+        "right": 579,
+        "width": 563
+      },
+      {
+        "tag": "div",
+        "cls": "p-6 flex items-center gap-3 py-5",
+        "text": "Computer Science (OxfordAQA)\n\nIGCSE\n\nYours",
+        "left": 17,
+        "right": 578,
+        "width": 561
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1 text-left",
+        "text": "Computer Science (OxfordAQA)\n\nIGCSE",
+        "left": 97,
+        "right": 461,
+        "width": 364
+      },
+      {
+        "tag": "p",
+        "cls": "truncate font-medium",
+        "text": "Computer Science (OxfordAQA)",
+        "left": 97,
+        "right": 461,
+        "width": 364
+      },
+      {
+        "tag": "p",
+        "cls": "text-xs text-muted-foreground",
+        "text": "IGCSE",
+        "left": 97,
+        "right": 461,
+        "width": 364
+      },
+      {
+        "tag": "div",
+        "cls": "inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors",
+        "text": "Yours",
+        "left": 473,
+        "right": 526,
+        "width": 53
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "left": 538,
+        "right": 554,
+        "width": 16
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "left": 544,
+        "right": 548,
+        "width": 4
+      },
+      {
+        "tag": "a",
+        "cls": "group",
+        "text": "Biology\n\nIGCSE\n\nYours",
+        "left": 16,
+        "right": 579,
+        "width": 563
+      },
+      {
+        "tag": "div",
+        "cls": "rounded-lg border bg-card text-card-foreground shadow-sm h-full transition-colors hover:bo",
+        "text": "Biology\n\nIGCSE\n\nYours",
+        "left": 16,
+        "right": 579,
+        "width": 563
+      },
+      {
+        "tag": "div",
+        "cls": "p-6 flex items-center gap-3 py-5",
+        "text": "Biology\n\nIGCSE\n\nYours",
+        "left": 17,
+        "right": 578,
+        "width": 561
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      }
+    ],
+    "controls": 33,
+    "mainTextLength": 1181,
+    "name": "subjects",
+    "viewport": "mobile",
+    "requestedPath": "/subjects",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/pricing",
+    "title": "Plans & Pricing — Clutch Marks",
+    "h1": "Pick your plan",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Pick your plan"
+      },
+      {
+        "tag": "h3",
+        "text": "Preview"
+      },
+      {
+        "tag": "h3",
+        "text": "Monthly"
+      },
+      {
+        "tag": "h3",
+        "text": "3 Months"
+      },
+      {
+        "tag": "h3",
+        "text": "Annual"
+      },
+      {
+        "tag": "h3",
+        "text": "How payment works"
+      },
+      {
+        "tag": "h3",
+        "text": "Frequently asked questions"
+      },
+      {
+        "tag": "h3",
+        "text": "What subjects and levels does Clutch Marks cover?"
+      },
+      {
+        "tag": "h3",
+        "text": "How much does Clutch Marks cost?"
+      },
+      {
+        "tag": "h3",
+        "text": "How do I pay?"
+      },
+      {
+        "tag": "h3",
+        "text": "Is there a free trial?"
+      },
+      {
+        "tag": "h3",
+        "text": "Can I cancel any time?"
+      },
+      {
+        "tag": "h3",
+        "text": "Do I need a credit card to start?"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 3578,
+    "domNodes": 286,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [],
+    "controls": 9,
+    "mainTextLength": 3455,
+    "name": "pricing",
+    "viewport": "mobile",
+    "requestedPath": "/pricing",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/auth",
+    "title": "Log In or Sign Up — Clutch Marks",
+    "h1": "Welcome back",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Welcome back"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 844,
+    "domNodes": 167,
+    "overflow": [
+      {
+        "tag": "div",
+        "cls": "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[800px] h-[800px] rounded-full",
+        "text": "",
+        "left": -205,
+        "right": 595,
+        "width": 800
+      },
+      {
+        "tag": "div",
+        "cls": "absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-[500px] h-[500px] rounded-full",
+        "text": "",
+        "left": 15,
+        "right": 515,
+        "width": 500
+      },
+      {
+        "tag": "div",
+        "cls": "absolute top-1/2 left-0 -translate-x-1/3 w-[400px] h-[400px] rounded-full bg-[hsl(var(--ne",
+        "text": "",
+        "left": -133,
+        "right": 267,
+        "width": 400
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [],
+    "controls": 10,
+    "mainTextLength": 294,
+    "name": "auth",
+    "viewport": "mobile",
+    "requestedPath": "/auth",
+    "errors": [
+      "console: [GSI_LOGGER]: The given origin is not allowed for the given client ID."
+    ],
+    "signedIn": false
+  },
+  {
+    "url": "http://localhost:4173/notes",
+    "title": "Topic Notes — Clutch Marks",
+    "h1": "Revision notes",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Revision notes"
+      },
+      {
+        "tag": "h2",
+        "text": "Coordination, Response and Gene Technology"
+      },
+      {
+        "tag": "h2",
+        "text": "Energy Flow, Ecosystems and the Environment"
+      },
+      {
+        "tag": "h2",
+        "text": "Microbiology, Immunity and Forensics"
+      },
+      {
+        "tag": "h2",
+        "text": "Respiration, Muscles and the Internal Environment"
+      },
+      {
+        "tag": "h2",
+        "text": "Cell Structure, Reproduction and Development"
+      },
+      {
+        "tag": "h2",
+        "text": "Membranes, Proteins, DNA and Gene Expression"
+      },
+      {
+        "tag": "h2",
+        "text": "Molecules, Transport and Health"
+      },
+      {
+        "tag": "h2",
+        "text": "Plant Structure and Function, Biodiversity and Conservation"
+      },
+      {
+        "tag": "h2",
+        "text": "Biological Molecules"
+      },
+      {
+        "tag": "h2",
+        "text": "Biotechnology and Genetic Modification"
+      },
+      {
+        "tag": "h2",
+        "text": "Characteristics and Classification of Living Organisms"
+      },
+      {
+        "tag": "h2",
+        "text": "Coordination and Response"
+      },
+      {
+        "tag": "h2",
+        "text": "Diseases and Immunity"
+      },
+      {
+        "tag": "h2",
+        "text": "Drugs"
+      },
+      {
+        "tag": "h2",
+        "text": "Enzymes"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 131513,
+    "domNodes": 12752,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "THE LIBRARY",
+        "size": 10.5
+      },
+      {
+        "text": "BIOLOGY · A2 LEVEL",
+        "size": 10.5
+      },
+      {
+        "text": "BIOLOGY",
+        "size": 10.5
+      },
+      {
+        "text": "A2 LEVEL",
+        "size": 10.5
+      },
+      {
+        "text": "BIOLOGY",
+        "size": 10.5
+      },
+      {
+        "text": "A2 LEVEL",
+        "size": 10.5
+      },
+      {
+        "text": "BIOLOGY",
+        "size": 10.5
+      },
+      {
+        "text": "A2 LEVEL",
+        "size": 10.5
+      },
+      {
+        "text": "BIOLOGY",
+        "size": 10.5
+      }
+    ],
+    "controls": 955,
+    "mainTextLength": 82903,
+    "name": "notes-library",
+    "viewport": "mobile",
+    "requestedPath": "/notes",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/study/mathematics/ol",
+    "title": "Mathematics IGCSE — Clutch Marks",
+    "h1": "Mathematics",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Mathematics"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 9116,
+    "domNodes": 988,
+    "overflow": [],
+    "unlabeled": [
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "",
+        "placeholder": "Search this subject…"
+      }
+    ],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "IGCSE · SUBJECT HUB",
+        "size": 11
+      }
+    ],
+    "controls": 94,
+    "mainTextLength": 8870,
+    "name": "subject-hub",
+    "viewport": "mobile",
+    "requestedPath": "/study/mathematics/ol",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/study/mathematics/ol/number-arithmetic-and-place-value/notes",
+    "title": "Number — Arithmetic and Place Value — Notes | Mathematics IGCSE | Clutch Marks",
+    "h1": "Number — Arithmetic and Place Value",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Number — Arithmetic and Place Value"
+      },
+      {
+        "tag": "h3",
+        "text": "01\nRevision Notes & Study Materials"
+      },
+      {
+        "tag": "h3",
+        "text": "02\nStudy this topic"
+      },
+      {
+        "tag": "h3",
+        "text": "03\nLessons"
+      },
+      {
+        "tag": "h3",
+        "text": "04\nTopic Questions"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 2633,
+    "domNodes": 398,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "MATHEMATICS · IGCSE",
+        "size": 11
+      },
+      {
+        "text": "01",
+        "size": 11
+      },
+      {
+        "text": "02",
+        "size": 11
+      },
+      {
+        "text": "03",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "04",
+        "size": 11
+      }
+    ],
+    "controls": 21,
+    "mainTextLength": 1635,
+    "name": "topic-notes",
+    "viewport": "mobile",
+    "requestedPath": "/study/mathematics/ol/number-arithmetic-and-place-value/notes",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/study/mathematics/ol/number-arithmetic-and-place-value/quiz",
+    "title": "Number — Arithmetic and Place Value — Quiz | Mathematics IGCSE | Clutch Marks",
+    "h1": "Number — Arithmetic and Place Value",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Number — Arithmetic and Place Value"
+      },
+      {
+        "tag": "h2",
+        "text": "Number — Arithmetic and Place Value questions"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 20080,
+    "domNodes": 2394,
+    "overflow": [
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "left": 97,
+        "right": 7368,
+        "width": 7271
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "left": 120,
+        "right": 9038,
+        "width": 8917
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "left": 199,
+        "right": 9116,
+        "width": 8917
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "MATHEMATICS · IGCSE",
+        "size": 11
+      },
+      {
+        "text": "QUESTION 1 · CHECK",
+        "size": 11
+      },
+      {
+        "text": "​",
+        "size": 1
+      },
+      {
+        "text": "​",
+        "size": 1
+      },
+      {
+        "text": "QUESTION 2 · CHECK",
+        "size": 11
+      },
+      {
+        "text": "QUESTION 3 · CHECK",
+        "size": 11
+      },
+      {
+        "text": "QUESTION 4 · CHECK",
+        "size": 11
+      },
+      {
+        "text": "QUESTION 5 · CHECK",
+        "size": 11
+      },
+      {
+        "text": "​",
+        "size": 1
+      }
+    ],
+    "controls": 215,
+    "mainTextLength": 6542,
+    "name": "topic-quiz",
+    "viewport": "mobile",
+    "requestedPath": "/study/mathematics/ol/number-arithmetic-and-place-value/quiz",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/practice",
+    "title": "Practice — Clutch Marks",
+    "h1": "Practice",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Practice"
+      },
+      {
+        "tag": "h3",
+        "text": "Saved progress"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 33265,
+    "domNodes": 3522,
+    "overflow": [
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2",
+        "text": "Bookmarked\nMy subjects",
+        "left": 159,
+        "right": 430,
+        "width": 272
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex shrink-0 items-center justify-center whitespace-nowrap text-sm font-medium lea",
+        "text": "My subjects",
+        "left": 299,
+        "right": 430,
+        "width": 131
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -183,
+        "right": 53,
+        "width": 236
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      },
+      {
+        "text": "0%",
+        "size": 11
+      }
+    ],
+    "controls": 343,
+    "mainTextLength": 31556,
+    "name": "practice",
+    "viewport": "mobile",
+    "requestedPath": "/practice",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/flashcards",
+    "title": "Flashcards — Clutch Marks",
+    "h1": "Flashcards",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Flashcards"
+      },
+      {
+        "tag": "h3",
+        "text": "Marking misses: Electricity & Circuits"
+      },
+      {
+        "tag": "h3",
+        "text": "Recombinant DNA technology — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Regulation of transcription and translation — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Cells divide by binary fission and mitosis — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Mutation and cancer — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Nuclear Physics — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Nuclear Energy — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Quantum Phenomena — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Waves — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Mechanics Foundations — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Work, Energy and Circular Motion — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Probability Distributions — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Mechanics Foundations — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemical Analysis — Key Terms & Definitions"
+      },
+      {
+        "tag": "h3",
+        "text": "The Rate and Extent of Chemical Change — Key Terms & Definitions"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 24121,
+    "domNodes": 1349,
+    "overflow": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Biology (OxfordAQA International A-level): BIOLOGICAL MOL",
+        "left": 20,
+        "right": 526,
+        "width": 506
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "Characteristics and Classification of Living Organisms",
+        "left": 20,
+        "right": 405,
+        "width": 385
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Physics (OxfordAQA International A-level): Kinematics",
+        "left": 20,
+        "right": 429,
+        "width": 409
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Mathematics (OxfordAQA International A-level): P1 Pure Ma",
+        "left": 20,
+        "right": 671,
+        "width": 651
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Biology (OxfordAQA International A-level): CELLS AND CELL",
+        "left": 20,
+        "right": 557,
+        "width": 537
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Mathematics (OxfordAQA International A-level): P1 Pure Ma",
+        "left": 20,
+        "right": 680,
+        "width": 660
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Physics (OxfordAQA International A-level): Work, energy a",
+        "left": 20,
+        "right": 519,
+        "width": 499
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Biology (OxfordAQA International A-level): BIOCHEMICAL RE",
+        "left": 20,
+        "right": 752,
+        "width": 732
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Physics (OxfordAQA International A-level): Materials · AS",
+        "left": 20,
+        "right": 486,
+        "width": 466
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Mathematics (OxfordAQA International A-level): P1 Pure Ma",
+        "left": 20,
+        "right": 651,
+        "width": 631
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Physics (OxfordAQA International A-level): Medical physic",
+        "left": 20,
+        "right": 614,
+        "width": 594
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm f",
+        "text": "AS Mathematics (OxfordAQA International A-level): P1 Pure Ma",
+        "left": 20,
+        "right": 649,
+        "width": 629
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "SPACED REPETITION",
+        "size": 11
+      }
+    ],
+    "controls": 385,
+    "mainTextLength": 24227,
+    "name": "flashcards",
+    "viewport": "mobile",
+    "requestedPath": "/flashcards",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/past-papers",
+    "title": "Past Papers & Mark Schemes — Clutch Marks",
+    "h1": "Past Papers",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Past Papers"
+      },
+      {
+        "tag": "h2",
+        "text": "AI marking is part of the full plan"
+      },
+      {
+        "tag": "h3",
+        "text": "OxfordAQA International GCSE English as a Second Language 9280 — Paper 4: Speaki"
+      },
+      {
+        "tag": "h3",
+        "text": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3"
+      },
+      {
+        "tag": "h3",
+        "text": "OxfordAQA International GCSE Mathematics 9260 — Paper 2E"
+      },
+      {
+        "tag": "h3",
+        "text": "Edexcel IAL Biology — Unit 3: Practical Biology and Research Skills (WBI13/01)"
+      },
+      {
+        "tag": "h3",
+        "text": "Edexcel IAL Physics — Unit 1: Mechanics and Materials (WPH11/01)"
+      },
+      {
+        "tag": "h3",
+        "text": "OxfordAQA International A-level Mathematics 9660 — Paper 2: Unit PSM1"
+      },
+      {
+        "tag": "h3",
+        "text": "Cambridge IGCSE Physics 0625 — Paper 5: Practical Test (0625/52)"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science 9618 — Paper 3: Advanced Theory"
+      },
+      {
+        "tag": "h3",
+        "text": "Edexcel IAL Biology — Unit 6: Practical Biology and Investigative Skills (WBI16/"
+      },
+      {
+        "tag": "h3",
+        "text": "Cambridge International A Level Mathematics 9709 — Paper 3: Pure Mathematics 3"
+      },
+      {
+        "tag": "h3",
+        "text": "Cambridge International A Level Mathematics 9709 — Paper 4: Mechanics"
+      },
+      {
+        "tag": "h3",
+        "text": "Edexcel IAL Biology — Unit 3: Practical Biology and Research Skills (WBI13/01)"
+      },
+      {
+        "tag": "h3",
+        "text": "Cambridge International AS Level Physics 9702 — Paper 1"
+      },
+      {
+        "tag": "h3",
+        "text": "OxfordAQA International GCSE Computer Science 9210 — Paper 2"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 505192,
+    "domNodes": 52446,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      }
+    ],
+    "controls": 4919,
+    "mainTextLength": 404200,
+    "name": "past-papers",
+    "viewport": "mobile",
+    "requestedPath": "/past-papers",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/quizzes",
+    "title": "Quizzes — Clutch Marks",
+    "h1": "Quizzes",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Quizzes"
+      },
+      {
+        "tag": "h3",
+        "text": "Find a quiz"
+      },
+      {
+        "tag": "h2",
+        "text": "Mathematics · IGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Checkpoints — Sine and Cosine Rules"
+      },
+      {
+        "tag": "h3",
+        "text": "Checkpoints — Right-Angled Trigonometry"
+      },
+      {
+        "tag": "h3",
+        "text": "+ 461 more quizzes included in the full plan"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 1723,
+    "domNodes": 267,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      }
+    ],
+    "controls": 12,
+    "mainTextLength": 1075,
+    "name": "quizzes",
+    "viewport": "mobile",
+    "requestedPath": "/quizzes",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/dashboard",
+    "title": "Dashboard — Clutch Marks",
+    "h1": "Good morning, Verification.",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Good morning, Verification."
+      },
+      {
+        "tag": "h2",
+        "text": "Announcements"
+      },
+      {
+        "tag": "h2",
+        "text": "Where your marks are coming from"
+      },
+      {
+        "tag": "h2",
+        "text": "Quick actions"
+      },
+      {
+        "tag": "h3",
+        "text": "Today's tasks"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 8658,
+    "domNodes": 959,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "OVERVIEW",
+        "size": 10.5
+      },
+      {
+        "text": "PLAN",
+        "size": 10.5
+      },
+      {
+        "text": "NOTICES",
+        "size": 10.5
+      },
+      {
+        "text": "COURSE PROGRESS",
+        "size": 10.5
+      },
+      {
+        "text": "LESSONS DONE",
+        "size": 10.5
+      },
+      {
+        "text": "OVERALL PROGRESS",
+        "size": 10.5
+      },
+      {
+        "text": "QUIZZES AVAILABLE",
+        "size": 10.5
+      },
+      {
+        "text": "QUESTIONS IN BANK",
+        "size": 10.5
+      },
+      {
+        "text": "NOTES STUDIED",
+        "size": 10.5
+      }
+    ],
+    "controls": 108,
+    "mainTextLength": 3789,
+    "name": "dashboard",
+    "viewport": "mobile",
+    "requestedPath": "/dashboard",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/progress",
+    "title": "Progress — Clutch Marks",
+    "h1": "Progress",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Progress"
+      },
+      {
+        "tag": "h2",
+        "text": "Overview"
+      },
+      {
+        "tag": "h3",
+        "text": "Time per question"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology\nA2 Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology (OxfordAQA International A-Level)\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology (OxfordAQA International A-Level)\nA2 Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Biology (OxfordAQA)\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry\nA2 Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Chemistry (OxfordAQA)\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science\nIGCSE"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science\nAS Level"
+      },
+      {
+        "tag": "h3",
+        "text": "Computer Science\nA2 Level"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 59705,
+    "domNodes": 6097,
+    "overflow": [
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      },
+      {
+        "tag": "div",
+        "cls": "h-full w-full flex-1 bg-primary transition-all",
+        "text": "",
+        "left": -267,
+        "right": 41,
+        "width": 308
+      }
+    ],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      }
+    ],
+    "controls": 64,
+    "mainTextLength": 33608,
+    "name": "progress",
+    "viewport": "mobile",
+    "requestedPath": "/progress",
+    "errors": [],
+    "signedIn": true
+  },
+  {
+    "url": "http://localhost:4173/settings",
+    "title": "Account settings — Clutch Marks",
+    "h1": "Account settings",
+    "h1Count": 1,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Account settings"
+      },
+      {
+        "tag": "h3",
+        "text": "Username"
+      },
+      {
+        "tag": "h3",
+        "text": "Signing in"
+      },
+      {
+        "tag": "h3",
+        "text": "Appearance"
+      },
+      {
+        "tag": "h3",
+        "text": "Release notes"
+      },
+      {
+        "tag": "h3",
+        "text": "Plan & billing"
+      },
+      {
+        "tag": "h3",
+        "text": "Two-factor authentication"
+      }
+    ],
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 2896,
+    "domNodes": 356,
+    "overflow": [],
+    "unlabeled": [],
+    "emptyInteractive": [],
+    "missingAlt": [],
+    "smallText": [
+      {
+        "text": "1",
+        "size": 11
+      },
+      {
+        "text": "PHYSICS",
+        "size": 10
+      },
+      {
+        "text": "68%",
+        "size": 10
+      },
+      {
+        "text": "Start quiz",
+        "size": 10
+      },
+      {
+        "text": "12 cards",
+        "size": 10
+      },
+      {
+        "text": "3 of 4 statements",
+        "size": 10
+      },
+      {
+        "text": "Continue",
+        "size": 10
+      },
+      {
+        "text": "PHYSICS",
+        "size": 10
+      },
+      {
+        "text": "68%",
+        "size": 10
+      },
+      {
+        "text": "Start quiz",
+        "size": 10
+      }
+    ],
+    "controls": 21,
+    "mainTextLength": 2160,
+    "name": "settings",
+    "viewport": "mobile",
+    "requestedPath": "/settings",
+    "errors": [],
+    "signedIn": true
+  }
+]

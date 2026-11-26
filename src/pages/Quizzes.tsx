@@ -24,6 +24,8 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/useToast";
 import { loadFailureMessage } from "@/lib/net";
+import { materialContentToHtmlPlain } from "@/lib/markdownTeach";
+import DOMPurify from "dompurify";
 import { ToastAction } from "@/components/ui/toast";
 import { SEOHead } from "@/components/SEOHead";
 import { validateUploadFile } from "@/lib/fileValidation";
@@ -749,9 +751,18 @@ export default function Quizzes() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-                    {aiFeedback}
-                  </div>
+                  {/* The function answers in markdown (`###` sections, `####` per
+                      question, `*` bullets, `**bold**`, `---`), which printed as
+                      literal hashes and asterisks when rendered as text. The
+                      converter escapes every line before it emits a tag, so only
+                      its own markup reaches the HTML. */}
+                  <div
+                    className="prose prose-sm dark:prose-invert max-w-none text-sm leading-relaxed text-foreground/90"
+                    data-ai-feedback="markdown"
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(materialContentToHtmlPlain(aiFeedback)),
+                    }}
+                  />
                 </CardContent>
               </Card>
             )}

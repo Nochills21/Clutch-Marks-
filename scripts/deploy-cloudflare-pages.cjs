@@ -24,11 +24,16 @@
  *      names are immutable, so keeping them is safe; the cache holds exactly the
  *      previous build plus this one.
  *   3. After the upload it fetches the live host and fails unless a real asset is
- *      immutable, a missing one is `no-store`, and a bogus route is a 404.
+ *      immutable, a missing one is `no-store`, and a bogus route is a 404. The
+ *      host verified first is the one students actually load — the custom
+ *      domain — because the incident this guards against happened there, and a
+ *      pages.dev pass says nothing about the apex. `pages.dev` is used only
+ *      when the custom domain cannot be reached at all (DNS, TLS, timeout),
+ *      never to turn a failing apex into a pass.
  *
  * Usage:
  *   node scripts/deploy-cloudflare-pages.cjs [--host URL] [--branch main]
- *     [--project clutchmarks] [--skip-verify]
+ *     [--project clutchmarks] [--skip-verify] [--verify-only]
  *
  * `npm run deploy:cloudflare` builds first and then runs this.
  */
@@ -46,10 +51,13 @@ const arg = (name, fallback) => {
   const index = args.indexOf(`--${name}`);
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
-const host = arg("host", "https://clutchmarks.pages.dev").replace(/\/+$/, "");
+/** The student-facing origin first; the generated host only as a fallback. */
+const DEFAULT_HOSTS = ["https://clutchmarks.study", "https://clutchmarks.pages.dev"];
+const explicitHost = arg("host", null);
 const branch = arg("branch", "main");
 const project = arg("project", "clutchmarks");
 const verify = !args.includes("--skip-verify");
+const verifyOnly = args.includes("--verify-only");
 
 function fail(message) {
   console.error(`cloudflare deploy: ${message}`);
@@ -110,7 +118,26 @@ function rememberBuild() {
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-async function verifyDeployment() {
+/**
+ * Can this origin serve anything at all? A 5xx, a DNS failure or a timeout means
+ * the custom domain is down rather than wrong, which is the only case where the
+ * fallback host is the right thing to verify.
+ */
+async function reachable(host) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10_000);
+  try {
+    const response = await fetch(`${host}/`, { cache: "no-store", signal: controller.signal });
+    if (response.status >= 500) return { ok: false, reason: `answered ${response.status}` };
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, reason: error.message };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function verifyDeployment(host) {
   const sample = readdirSync(assetsDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && /\.(js|css)$/.test(entry.name))
     .map((entry) => entry.name)
@@ -163,37 +190,51 @@ async function verifyDeployment() {
 }
 
 async function main() {
-  checkBuild();
-  const carried = carryForwardAssets();
-  if (carried > 0) {
-    console.log(`cloudflare deploy: kept ${carried} asset(s) from the previous deployment`);
+  if (!verifyOnly) {
+    checkBuild();
+    const carried = carryForwardAssets();
+    if (carried > 0) {
+      console.log(`cloudflare deploy: kept ${carried} asset(s) from the previous deployment`);
+    }
+
+    const command = process.platform === "win32" ? "npx.cmd" : "npx";
+    const result = spawnSync(
+      command,
+      [
+        "--yes",
+        "wrangler@4",
+        "pages",
+        "deploy",
+        "dist",
+        "--project-name",
+        project,
+        "--branch",
+        branch,
+        "--commit-dirty=true",
+      ],
+      { cwd: root, stdio: "inherit", shell: process.platform === "win32" },
+    );
+    if (result.status !== 0) fail(`wrangler pages deploy exited with ${result.status}`);
+    rememberBuild();
   }
 
-  const command = process.platform === "win32" ? "npx.cmd" : "npx";
-  const result = spawnSync(
-    command,
-    [
-      "--yes",
-      "wrangler@4",
-      "pages",
-      "deploy",
-      "dist",
-      "--project-name",
-      project,
-      "--branch",
-      branch,
-      "--commit-dirty=true",
-    ],
-    { cwd: root, stdio: "inherit", shell: process.platform === "win32" },
-  );
-  if (result.status !== 0) fail(`wrangler pages deploy exited with ${result.status}`);
-
-  rememberBuild();
   if (!verify) {
     console.log("cloudflare deploy: upload complete (--skip-verify)");
     return;
   }
-  await verifyDeployment();
+
+  const hosts = explicitHost ? [explicitHost.replace(/\/+$/, "")] : DEFAULT_HOSTS;
+  for (const [index, host] of hosts.entries()) {
+    const reach = await reachable(host);
+    if (!reach.ok) {
+      const next = hosts[index + 1];
+      if (!next) fail(`${host} is unreachable (${reach.reason}) and there is no host left to verify`);
+      console.log(`cloudflare deploy: ${host} is unreachable (${reach.reason}); verifying ${next} instead`);
+      continue;
+    }
+    await verifyDeployment(host);
+    return;
+  }
 }
 
 main().catch((error) => {

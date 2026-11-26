@@ -3,7 +3,11 @@ import tailwindAnimate from "tailwindcss-animate";
 import typography from "@tailwindcss/typography";
 
 export default {
-  darkMode: ["class"],
+  // One dark ancestor. The variant form is kept rather than `"class"` because
+  // `selector` cannot take a comma list — it compiles to `:where(.dark, .dark *)`,
+  // which misses descendants of `.dark` and silently kills every dark utility —
+  // so the variant names one ancestor selector.
+  darkMode: ["variant", [".dark &"]],
   // Every tree that renders must be scanned. The app's components, hooks and
   // lib live in frontend/src (the `@` alias points there) while the pages and
   // entry live in ./src — with frontend/src missing, every utility class used

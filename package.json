@@ -37,6 +37,7 @@
     "restore:db": "node scripts/db-restore.cjs",
     "check:note-angles": "node .freebuff/escape-bare-angles-in-notes.cjs --check",
     "release:manifest": "node scripts/write-release-manifest.cjs",
+    "check:paper-availability": "node .freebuff/check-paper-availability.cjs",
     "check:release-manifest": "node scripts/write-release-manifest.cjs --check"
   },
   "dependencies": {

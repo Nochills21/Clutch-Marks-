@@ -1,0 +1,14 @@
+packaged runtime: PASS
+error: none
+profile: C:\Users\zaidt\AppData\Local\Temp\clutch-packaged-evELOP (temporary)
+window: {"Id":31596,"MainWindowHandle":4720532,"MainWindowTitle":"Log In or Sign Up - Clutch Marks","Responding":true,"Path":"C:\\Users\\zaidt\\Downloads\\top-67-master\\desktop\\release\\win-unpacked\\Clutch Marks.exe"}
+route: app://clutchmarks/auth
+document: Log In or Sign Up — Clutch Marks
+heading: Welcome back
+shell: true rail=true dock=true titlebar=true
+glass: 4 surfaces, 3 with a blur
+uncaught-renderer: 0
+uncaught-main: 0
+console-errors: 0
+screenshot: C:\Users\zaidt\Downloads\top-67-master\desktop\build\evidence\packaged-window.png
+dom: C:\Users\zaidt\Downloads\top-67-master\desktop\build\evidence\packaged-dom.html

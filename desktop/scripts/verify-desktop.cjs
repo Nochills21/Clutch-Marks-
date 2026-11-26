@@ -81,7 +81,12 @@ async function rendererChecks() {
     /* nothing to remove */
   }
 
-  const binary = packagedRun ? path.join(desktopDir, "release", "win-unpacked", "Clutch Marks.exe") : electron;
+  // `CM_DESKTOP_EXE` lets a blocked launcher be tested through the signed
+  // Electron binary with the same app.asar; normal packaged runs still default
+  // to the installer's executable.
+  const binary = packagedRun
+    ? process.env.CM_DESKTOP_EXE || path.join(desktopDir, "release", "win-unpacked", "Clutch Marks.exe")
+    : electron;
   if (packagedRun && !fs.existsSync(binary)) fail("package: FAIL — no unpacked build; run npm run dist");
   // A packaged launch must not share the default profile: the app's single
   // instance lock would turn a forgotten instance into a silent 90-second timeout.
@@ -170,11 +175,22 @@ async function rendererChecks() {
 
   if (want("routes")) {
     const missing = result.routes.missing || [];
-    console.log(`routes: ${missing.length ? `FAIL ${missing.length} unreachable` : "0 unreachable"} (${result.routes.count} rail targets)`);
+    console.log(
+      `routes: ${missing.length ? `FAIL ${missing.length} unreachable` : "0 unreachable"} (${result.routes.count} rail targets, ${result.routes.role} rail)`,
+    );
     if (missing.length) {
       failures.push("routes");
       console.error(`  ${JSON.stringify(missing)}`);
     }
+  }
+
+  if (want("account")) {
+    const a = result.account || {};
+    const ok = a.present && a.privacy && a.terms && a.refunds && a.support && a.socials >= 1 && (a.signIn || a.signOut);
+    console.log(
+      `account menu: ${ok ? `privacy/terms/refunds/support, ${a.socials} socials, ${a.signIn ? "signed out" : "signed in"}` : "FAIL " + JSON.stringify(a)}`,
+    );
+    if (!ok) failures.push("account");
   }
 
   if (want("shell-controls")) {

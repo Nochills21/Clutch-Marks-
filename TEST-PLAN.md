@@ -1,5 +1,103 @@
 # Test plan — Windows desktop delivery and downloads
 
+## 2026-11-13 desktop + Android production
+
+Scope: the Windows 1.5.0 source shell (900 and 1440 px windows; the packaged
+launcher is refused by this machine's Application Control policy), the Android
+1.5.0 APK (390 px phone and 1440 px tablet/desktop web), the shared web journeys,
+offline behaviour, and the public `/downloads` surface. Authentication, paid
+content, practice and flashcard storage stay on the existing Supabase backend.
+
+### Platforms and sizes
+
+| Platform | Small | Large |
+| --- | --- | --- |
+| Windows Electron | 900×720 (minimum usable window) | 1440×900 |
+| Android WebView | 390×844 phone | 1440×900 tablet/web |
+| Chromium / Firefox / WebKit | 360, 390 | 1440, 1920 |
+
+Android has no runtime permission prompt: the manifest declares only `INTERNET`,
+which is granted at install. The Google sign-in consent sheet is the only account
+prompt and needs the owner's physical phone.
+
+### Journeys
+
+**J1 — Cold launch and shell.** Windows exe opens without a blank frame; app://
+assets load; the 8 rail routes render; external navigation and `window.open` are
+refused; no Node globals in the renderer. Android launches `MainActivity`, loads
+the packaged `index.html` and restores its last route.
+
+**J2 — Sign in and session failure.** `/auth` renders the email/username form; a
+malformed email is rejected; signed-out protected routes redirect; a signed-out
+visitor can read `/downloads`; a rejected refresh token or displaced session signs
+out, shows a notice and clears offline data. Google sign-in is owner-blocked on a
+physical phone and is recorded as not run.
+
+**J3 — Notes and lessons with the paid gate.** A free account sees the lock/plan
+card, never an empty "not found" page; admin/teacher/paid readers see the body; the
+lesson body caches under the same scope; a refused body writes nothing offline.
+
+**J4 — Practice and flashcards offline.** A drill submits online; a review made
+offline is queued in `outbox`; reconnecting flushes it once; the queue does not
+duplicate; signing out clears the queue and decks.
+
+**J5 — Focus, planner and dashboard.** A focus session starts, heartbeats while the
+tab is visible, survives a route change and restores; the planner renders a saved
+plan; the dashboard shows the single `my_xp_summary` payload, including wins only
+for the encouragement setting.
+
+**J6 — Public downloads.** Both installer links, version badge, unsigned notice and
+formula-sheet email gate at 390 and 1440; invalid email stays locked; valid email
+unlocks exactly nine sheets; unknown route is 404.
+
+**J7 — Offline and network failure.** With all remote requests refused, the shell
+and `/notes` still render from local assets; cached content reads; a cold offline
+start does not show a raw exception; a failed remote request does not blank the
+shell. Online again, the app recovers without a restart.
+
+**J8 — Windows-specific controls.** Bridge exposes exactly seven methods; the
+custom window controls have accessible names; focus ring visible; Escape closes
+dialogs; 200% zoom keeps content inside the window.
+
+**J9 — Accessibility.** axe on `/downloads` and `/auth` at 390/1440: no serious or
+critical violation. Keyboard-only tab order has no trap; fields are labelled;
+reduced-motion does not hide content. Contrast checker passes text and non-text.
+
+**J10 — Performance.** Lighthouse mobile on `/downloads` (local production build):
+LCP < 2.5 s median, CLS < 0.1, performance recorded; no console errors or failed
+requests.
+
+**J11 — Responsive and links.** No horizontal overflow at 360, 390, 768, 1024, 1440
+and 1920; tap targets at least 44 px where the page is touch; internal links on the
+changed page resolve; unknown route is 404 not catch-all 200.
+
+**J12 — Design floor.** Hallmark sloplint on the changed page has zero Floor
+findings. Reflex findings are fixed or kept with a written reason.
+
+**J13 — Release artifacts.** APK identity/signature/deep link and installer hash;
+the signed-release path still fails closed without owner material.
+
+### Failure cases included
+
+- malformed email; invalid/expired session; offline mid-action; a refused paid body;
+offline cold start; repeated queued review; unknown route; unsigned installer.
+
+### Out of scope / blocked
+
+Real Stripe checkout and AI marking spend money/live credits, so the existing
+security review and unit tests cover them; no payment is run. The AAB is built
+locally; Play upload and the physical-phone Google consent need the owner's
+account/device.
+No test creates or deletes production data except a throwaway test student, and
+none is created in this pass.
+
+### Exit criteria
+
+Every automated journey above has a recorded result in `TEST-REPORT.md`; any
+unavailable device or account is named as a limitation, never marked as passed.
+
+## 2026-11-12 delivery
+
 Date: 2026-11-12. Scope: the changed public `/downloads` page, the packaged Windows
 1.5.0 shell, the public installer assets, and the existing auth/permission boundaries
 that the desktop renderer uses. The rest of the web app is unchanged and already has
@@ -41,9 +139,10 @@ the route and unit coverage recorded in `GATES-DESKTOP.md`.
 
 ### J3 — Packaged Windows shell
 
-1. `verify-desktop --packaged`: shell renders, 7/7 bridge keys, navigation and popup
-   denied, CSP present, 8 rail routes reachable, controls labelled.
-2. `verify-offline`: two launches with every remote request refused;
+1. `verify-desktop` (source): shell renders, 7/7 bridge keys, navigation and popup
+   denied, CSP present, 8 rail routes reachable, controls labelled. The `--packaged`
+   variant is blocked here by Application Control.
+2. `verify-offline --source`: two launches with every remote request refused;
    local assets load from `app://`; `/notes` still renders; window and accent restore.
 3. `--packaged-clean`: no secrets, source maps or `.env` in the packaged tree.
 4. Edge: an external navigation and `window.open` are refused; a missing remote

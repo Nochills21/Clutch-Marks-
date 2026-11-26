@@ -1,5 +1,25 @@
 # Desktop shell — security review
 
+## 2026-11-13 release re-check
+
+- **Source launch passes:** `node desktop/scripts/verify-desktop.cjs` rendered the
+  shell, bridge 7/7, denied navigation/popups, carried the CSP, reached all 8 rail
+  routes, and found the labelled controls and focus ring. The **new packaged exe**
+  is refused by Application Control before launch (`An Application Control policy
+  has blocked this file`); that is the unsigned-binary trust blocker, not a renderer
+  failure, and `--packaged-clean` passes.
+- **Source offline passes:** two launches with every remote request refused, local
+  assets served, `/notes` rendered and window/accent persisted. The packaged offline
+  run is blocked by the same policy.
+- **Package is clean:** `--packaged-clean` reports no secrets, source maps or `.env`.
+- **Installer is still unsigned:** 114,003,347 bytes, sha256
+  `cb060e09e5b13ea0738f0f63336832c51d636445a587e9fefa88e7d4e9ca0081`.
+  `verify:signature` is `NotSigned` and `verify:update-metadata` still fails in
+  `publisherName` because no certificate exists. This is an owner blocker, not a
+  vulnerability, and the release path still fails closed.
+- **Working-tree secrets:** `gitleaks dir .` is clean; root audit has 3 moderate
+  build-only advisories and 0 high/critical; desktop audit is 0.
+
 Scope: `desktop/` only. The web app's own controls (RLS, the revoked `anon` grants,
 the answer-key column revoke, the AAL2 admin gate, the paid-feature predicates) are
 unchanged and were not touched. Nothing here changes the live database.
@@ -34,7 +54,7 @@ worth designing against are:
 | CSP on every response | `protocol.handle` attaches the policy to documents and assets | `--csp`: header present on the document **and** a fetched asset, no `unsafe-eval` |
 | No permission prompts | `setPermissionRequestHandler`/`setPermissionCheckHandler` deny every permission | code path; the app requests none (the marker uploads a chosen file, which needs no permission) |
 | No webviews | `will-attach-webview` prevented | code path |
-| Devtools closed in a release | `devTools: !app.isPackaged` | packaged build only; the verify run is `app.isPackaged === false` in dev |
+| Devtools closed in a release | `devTools: !PACKAGED` | packaged build only; `PACKAGED` is `app.isPackaged` and the test-only `CM_PACKAGED_PAYLOAD=1` path does not enable devtools |
 | No secrets in the package | Only `main.cjs`, `preload.cjs`, `package.json` and the built `dist` are packed | `verify-desktop.cjs --packaged-clean`: no `.env`, no `.map`, no `sb_secret`/`service_role`/JWT/private-key match |
 | Analytics not loaded | Desktop CSP omits `plausible.io`; the injected tag is blocked | policy review; the allow-list is the single source |
 | Single instance | `requestSingleInstanceLock`; a second launch focuses the first window | code path |
@@ -127,9 +147,11 @@ predicates and the web deployment are untouched.
 - `app-update.yml` is written by the NSIS target, so the `--dir` package check cannot
   prove it; the release verifier fails if it is missing.
 
-## Delivery re-run (2026-11-12)
+## Delivery re-run (2026-11-12, historical)
 
-Fresh checks against the current packaged 1.5.0 build:
+Checks against the 2026-11-12 packaged build. The 2026-11-13 unsigned rebuild is
+blocked from launching by this machine's Application Control policy; see the
+current section at the top of this file.
 
 - `node desktop/scripts/verify-desktop.cjs --packaged`: **PASS** — desktop shell, 7/7
   bridge keys, 0 extras/globals, navigation and popup denied, CSP present without

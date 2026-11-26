@@ -6,7 +6,19 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   // Generated output and local tooling/scratch copies are not site code.
-  { ignores: ["dist", "production", ".freebuff", ".freebuff-tmp"] },
+  {
+    ignores: [
+      "dist",
+      "dist-*",
+      "production",
+      ".freebuff",
+      ".freebuff-tmp",
+      ".sanitized-package-tmp",
+      ".wrangler",
+      "test-fixture",
+      "mobile/android/app/build",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

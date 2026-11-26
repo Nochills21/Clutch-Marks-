@@ -1,0 +1,79 @@
+{
+  "appVersion": "1.5.0",
+  "origin": "app://clutchmarks",
+  "shell": {
+    "ready": true,
+    "shell": "desktop",
+    "rail": true,
+    "dock": true,
+    "titlebar": true,
+    "url": "app://clutchmarks/dashboard",
+    "heading": ""
+  },
+  "bridge": {
+    "keys": [
+      "close",
+      "isMaximized",
+      "maximize",
+      "minimize",
+      "onWindowState",
+      "openExternal",
+      "version"
+    ],
+    "hasRequire": false,
+    "hasProcess": false,
+    "hasIpcRenderer": false,
+    "globals": []
+  },
+  "csp": {
+    "document": "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.pwnedpasswords.com; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com",
+    "asset": "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.pwnedpasswords.com; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com",
+    "assetUrl": "app://clutchmarks/assets/index-C3BgfF_W.js"
+  },
+  "navigation": {
+    "before": "app://clutchmarks/auth?next=%2Fdashboard",
+    "after": "app://clutchmarks/auth?next=%2Fdashboard",
+    "blocked": true
+  },
+  "popup": {
+    "returned": false,
+    "url": null,
+    "windowsBefore": 1,
+    "windowsAfter": 1,
+    "denied": true
+  },
+  "routes": {
+    "count": 8,
+    "missing": [],
+    "sample": [
+      "/dashboard",
+      "/subjects",
+      "/notes",
+      "/flashcards",
+      "/quizzes",
+      "/past-papers",
+      "/progress",
+      "/settings"
+    ]
+  },
+  "controls": {
+    "rail": 9,
+    "named": 9,
+    "windowButtons": 3,
+    "windowNamed": 3,
+    "focus": {
+      "tag": "BUTTON",
+      "label": "Search topics, notes, questions and papers (Ctrl K)",
+      "inChrome": true,
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "boxShadow": "rgb(14, 21, 20) 0px 0px 0px 2px, rgb(160, 137, 250) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "bridgeRoundTrip": {
+      "ok": true,
+      "version": "1.5.0",
+      "maximized": false
+    }
+  },
+  "windowState": false
+}

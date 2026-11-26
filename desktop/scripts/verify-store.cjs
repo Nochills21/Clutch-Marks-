@@ -89,7 +89,10 @@ if (expectedPublisher && expectedPublisher !== publisher) {
   fail(`Publisher "${publisher}" does not match STORE_PUBLISHER "${expectedPublisher}"`);
 }
 if (expectedName && expectedPublisher) {
-  ok("matches the reserved Partner Center identity");
+  // Only as good as the environment: a placeholder STORE_PUBLISHER prints this
+  // too (measured 2026-11-25 with CN=00000000-…), so it says what it compared,
+  // not that the values are the account's.
+  ok("matches STORE_IDENTITY_NAME / STORE_PUBLISHER from the environment — check those against Partner Center");
 } else {
   ok("set STORE_PUBLISHER and STORE_IDENTITY_NAME to compare against Partner Center");
 }

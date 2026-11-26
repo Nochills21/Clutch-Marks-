@@ -17,10 +17,25 @@
  *   node .freebuff/seed-oxfordaqa-lessons.cjs            # dry run, prints samples
  *   node .freebuff/seed-oxfordaqa-lessons.cjs --apply    # writes
  *   node .freebuff/seed-oxfordaqa-lessons.cjs --show 3   # inspect N generated lessons
+ *   node .freebuff/seed-oxfordaqa-lessons.cjs --all-boards  # every topic without a
+ *                                                       # lesson, not just OxfordAQA
+ *
+ * `--all-boards` exists because the same gap reappeared elsewhere: measured
+ * 2026-11-26, 57 topics across Biology/Chemistry IGCSE, Computer Science A2, the
+ * Edexcel IGCSE/AS/A2 families, Edexcel English Language A and Mathematics AS/A2
+ * carried notes and a quiz but no lesson, so their hub showed an empty Lessons
+ * section. They are the same shape this script already handles — a topic whose
+ * own note supplies the key ideas — so the composition rules are unchanged.
  */
 const { sql } = require("./lib/supabase.cjs");
 
 const APPLY = process.argv.includes("--apply");
+// Default stays the OxfordAQA pass this script was written for; --all-boards
+// widens it to every topic that has a note and no lesson.
+const ALL_BOARDS = process.argv.includes("--all-boards");
+// --repair revisits the lessons this script already wrote and rewrites the ones
+// whose body is not well-formed, instead of inserting new rows.
+const REPAIR = process.argv.includes("--repair");
 const showFlag = process.argv.indexOf("--show");
 const SHOW = showFlag > -1 ? Number(process.argv[showFlag + 1]) || 2 : 2;
 
@@ -29,6 +44,55 @@ const SHOW = showFlag > -1 ? Number(process.argv[showFlag + 1]) || 2 : 2;
 const MAX_IDEAS = 5;
 const MAX_PARAGRAPH = 400;
 const MAX_BULLETS = 3;
+
+// What a composed lesson may contain. `<sub>`, `<sup>` and `<code>` are here
+// because the note supplies them verbatim (H<sub>2</sub>O, x<sup>2</sup>) — the
+// lesson reuses the note's paragraphs rather than re-typing them.
+const ALLOWED_TAGS = ["h2", "h3", "p", "ul", "li", "strong", "em", "sub", "sup", "code"];
+
+/**
+ * Keep a body well-formed whatever the note looked like.
+ *
+ * Measured 2026-11-26: 9 of 204 composed lessons failed a balance check — the
+ * note's own list had a nested `<ul>` (the non-greedy `<li>.*</li>` match stops at
+ * the inner close, so half a list is copied) and one note opened `<strong>` in a
+ * paragraph it never closed. Composing from someone else's HTML means trusting
+ * it; this drops tags outside the vocabulary, drops a close tag with no open
+ * one, and closes what is still open so a lesson can never ship broken markup.
+ */
+function sanitize(html) {
+  const kept = String(html).replace(/<(\/?)([a-zA-Z0-9]+)\b[^>]*>/g, (tag, closing, name) =>
+    ALLOWED_TAGS.includes(name.toLowerCase()) ? `<${closing}${name.toLowerCase()}>` : "",
+  );
+  const stack = [];
+  const out = kept.replace(/<(\/?)([a-z0-9]+)>/g, (tag, closing, name) => {
+    if (!closing) {
+      stack.push(name);
+      return tag;
+    }
+    const at = stack.lastIndexOf(name);
+    if (at === -1) return "";
+    // Close anything the source left open inside this element first.
+    const tail = stack.splice(at).slice(1).reverse().map((open) => `</${open}>`).join("");
+    return `${tail}</${name}>`;
+  });
+  return out + stack.reverse().map((open) => `</${open}>`).join("");
+}
+
+function isWellFormed(html) {
+  const counts = new Map();
+  let stray = null;
+  for (const match of String(html).matchAll(/<(\/?)([a-zA-Z0-9]+)\b[^>]*>/g)) {
+    const [, closing, raw] = match;
+    const name = raw.toLowerCase();
+    if (!ALLOWED_TAGS.includes(name)) {
+      stray = name;
+      break;
+    }
+    counts.set(name, (counts.get(name) || 0) + (closing ? -1 : 1));
+  }
+  return { stray, unbalanced: [...counts.entries()].filter(([, depth]) => depth !== 0) };
+}
 
 const escapeHtml = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -101,8 +165,12 @@ function extractIdeas(noteHtml) {
     const body = match[2];
     const paragraph = body.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
     const list = body.match(/<ul[^>]*>([\s\S]*?)<\/ul>/i);
+    // A nested list is dropped before the items are read: the non-greedy match
+    // above stops at the inner `</ul>`, and an `<li>` that contains one makes the
+    // item match stop at the inner `</li>` — that is how half a list shipped.
+    const listHtml = list ? list[1].replace(/<ul[^>]*>[\s\S]*?<\/ul>/gi, "") : "";
     const items = list
-      ? [...list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+      ? [...listHtml.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
           .slice(0, MAX_BULLETS)
           .map((m) => `<li>${cleanBlock(truncate(m[1]))}</li>`)
       : [];
@@ -175,7 +243,7 @@ function buildLesson({ topicName, level, statements, noteHtml }) {
     "<p>Open this topic's questions to test the ideas above, then come back to any you miss — the explanation under each question is the same idea seen from a different angle.</p>",
   );
 
-  return { title, content: parts.join("\n") };
+  return { title, content: sanitize(parts.join("\n")) };
 }
 
 async function main() {
@@ -188,8 +256,8 @@ async function main() {
     from topics t
     join subject_levels sl on sl.id = t.subject_level_id
     join subjects s on s.id = sl.subject_id
-    where s.name ilike '%OxfordAQA International A-Level%'
-      and not exists (select 1 from lessons l where l.topic_id = t.id)
+    where ${ALL_BOARDS || REPAIR ? "true" : "s.name ilike '%OxfordAQA International A-Level%'"}
+      and ${REPAIR ? "exists" : "not exists"} (select 1 from lessons l where l.topic_id = t.id)
     order by s.name, sl.level, t.sort_order, t.slug
   `);
 
@@ -204,7 +272,18 @@ async function main() {
     byTopic.get(statement.topic_id).push(statement);
   }
 
-  console.log(`${topics.length} topic(s) without a lesson\n`);
+  // Repair targets are the lessons this script wrote (they carry its frame
+  // sentence — the legacy authored lessons must never be rewritten from a note).
+  const existing = new Map();
+  if (REPAIR) {
+    const rows = await sql(`
+      select id, topic_id, content from lessons
+      where content like '%This lesson covers what the specification asks of you in%'
+    `);
+    for (const row of rows) existing.set(row.topic_id, row);
+  }
+
+  console.log(`${topics.length} topic(s) ${REPAIR ? "with a generated lesson" : "without a lesson"}\n`);
   const prepared = [];
   for (const topic of topics) {
     if (!topic.note) {
@@ -217,6 +296,19 @@ async function main() {
       statements: byTopic.get(topic.id) ?? [],
       noteHtml: topic.note,
     });
+    if (REPAIR) {
+      const current = existing.get(topic.id);
+      if (!current) continue;
+      const state = isWellFormed(current.content);
+      if (!state.stray && state.unbalanced.length === 0) continue;
+      console.log(
+        `REPAIR ${topic.subject} ${topic.level} ${topic.name} — ${state.stray ? `stray <${state.stray}>` : "unbalanced"} ${state.unbalanced
+          .map(([name, depth]) => `${name}:${depth}`)
+          .join(" ")}`,
+      );
+      prepared.push({ topic, ...lesson, lessonId: current.id });
+      continue;
+    }
     prepared.push({ topic, ...lesson });
   }
 
@@ -242,6 +334,15 @@ async function main() {
 
   let inserted = 0;
   for (const lesson of prepared) {
+    if (lesson.lessonId) {
+      const tag = "$lesson$";
+      await sql(`
+      update lessons set content = ${tag}${lesson.content}${tag}, updated_at = now()
+      where id = '${lesson.lessonId}'
+    `);
+      inserted += 1;
+      continue;
+    }
     // One statement per lesson, parameterised by a jsonb literal so a quote in a
     // title cannot break out of the SQL.
     // Dollar-quoted with a named tag: a body is HTML prose and may contain any

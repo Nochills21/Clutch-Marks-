@@ -58,10 +58,12 @@ const q = (t) =>
   }
 
   const rows = await q(`select q.id, q.question_text, q.options::text as options, q.explanation,
+      o.code as objective_code,
       q.statement_id, s.code as live_code, t.id as topic_id, t.slug as topic
     from public.questions q
     join public.quizzes z on z.id = q.quiz_id
     join public.topics t on t.id = z.topic_id
+    left join public.learning_objectives o on o.id = q.objective_id and o.topic_id = t.id
     left join public.syllabus_statements s on s.id = q.statement_id
     where q.statement_id is not null`);
 
@@ -74,7 +76,10 @@ const q = (t) =>
     } catch {
       options = [];
     }
-    const p = proposalFor({ question_text: r.question_text, options, explanation: r.explanation }, byTopic.get(r.topic_id) || []);
+    const p = proposalFor(
+      { question_text: r.question_text, options, explanation: r.explanation, objective_code: r.objective_code },
+      byTopic.get(r.topic_id) || [],
+    );
     if (p.code === r.live_code) agree++;
     else disagree.push({ ...r, proposed: p });
   }

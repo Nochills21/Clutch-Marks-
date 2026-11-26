@@ -28,6 +28,10 @@ import org.json.JSONObject;
  *
  * The hardware back button is owned here too: the JS plugin bridge is not part
  * of this app's bundle, so App.addListener('backButton') never runs.
+ *
+ * `ApkUpdatePlugin` is registered here rather than installed as an npm plugin:
+ * the web layer calls it as `Capacitor.Plugins.ApkUpdate` only from the update
+ * card, and the app's bundle carries no Capacitor plugin packages.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -39,6 +43,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Before super.onCreate: the bridge builds its plugin registry there.
+        registerPlugin(ApkUpdatePlugin.class);
         super.onCreate(savedInstanceState);
 
         captureAuthUrl(getIntent());

@@ -55,7 +55,8 @@ operator strings**, not `data`:
 - `/storage/v1/object/homework-uploads/<other-uid>/...` → 403. The bucket
   policy keys on `storage.foldername(name)[1] = auth.uid()`.
 - `ai-correction` with `answerFiles` pointing outside the caller's folder → 403.
-- `serve-material` for `past-papers` → `403 board_link_only`.
+- `serve-material` for a `study-materials` file without a plan → `403 plan_required`.
+  (A `past-papers` mark scheme is the exception: 200 for any signed-in account.)
 
 ## 6. Rate limits and cost
 

@@ -22,9 +22,12 @@ const SLUGS = [
   { slug: 'quiz-feedback', verifyJwt: true },
   { slug: 'generate-questions', verifyJwt: true },
   { slug: 'billing', verifyJwt: true },
+  { slug: 'stripe-webhook', verifyJwt: false },
   { slug: 'study-planner', verifyJwt: true },
   { slug: 'serve-material', verifyJwt: true },
 ];
+
+module.exports = { SLUGS };
 
 function request(method, apiPath, body, contentType) {
   return new Promise((resolve, reject) => {
@@ -65,7 +68,9 @@ function multipart(slug, verifyJwt, code) {
   return { body: Buffer.concat(chunks.map((c) => (Buffer.isBuffer(c) ? c : Buffer.from(c)))), contentType: `multipart/form-data; boundary=${boundary}` };
 }
 
-(async () => {
+if (require.main === module) main();
+
+async function main() {
   let failed = 0;
   for (const { slug, verifyJwt } of SLUGS) {
     const code = fs.readFileSync(path.join(FUNCS_DIR, slug, 'index.ts'), 'utf8');
@@ -80,4 +85,4 @@ function multipart(slug, verifyJwt, code) {
     for (const f of list.body) console.log(`LIVE ${f.slug} verify_jwt=${f.verify_jwt} status=${f.status}`);
   }
   process.exitCode = failed ? 1 : 0;
-})();
+}

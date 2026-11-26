@@ -1,5 +1,5 @@
-// Upsert the OxfordAQA IAL 9610 Physics notes from .freebuff-tmp/ial-physics-notes/*.html
-// into public.study_materials (material_type = 'notes'), keyed on topic slug + title.
+// Upsert the OxfordAQA IAL 9630 Physics notes from .freebuff-tmp/ial-physics-notes/*.html
+// into public.study_materials (material_type = 'notes'), keyed on topic slug, one note per topic.
 //
 //   node .freebuff/seed-oxfordaqa-ial-physics-notes.cjs            # dry run: SQL to stdout, no writes
 //   node .freebuff/seed-oxfordaqa-ial-physics-notes.cjs --apply    # POST /database/query
@@ -56,7 +56,13 @@ for (const f of files) {
   update public.study_materials sm
   set content = ${lit(note.body)}, title = ${lit(note.title)}, updated_at = now()
   from t
-  where sm.topic_id = t.id and sm.title = ${lit(note.title)}
+  where sm.id = (
+    select sm2.id
+    from public.study_materials sm2
+    where sm2.topic_id = t.id and sm2.material_type = 'notes'
+    order by sm2.created_at, sm2.id
+    limit 1
+  )
   returning sm.id
 )
 insert into public.study_materials (topic_id, title, content, material_type)

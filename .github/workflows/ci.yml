@@ -18,6 +18,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Run on demand from the Actions tab (Run workflow) to confirm the gates
+  # before pushing. A dispatch runs every step, including the credential-gated
+  # live migration check.
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -31,6 +35,33 @@ jobs:
 
       - name: Install
         run: bun install --frozen-lockfile
+
+      # Duplicate timestamps and malformed names, decided from the files alone.
+      # This half needs no credentials, so it is a real gate on every run.
+      - name: Migration file history
+        run: node scripts/check-migrations.cjs --offline
+
+      # Every tracked copy of the project ref must agree: both config.toml files,
+      # .env.production (tracked) and .env when it exists. That makes this a real
+      # gate on every run with no secret — .env.production supplies a ref from
+      # VITE_SUPABASE_URL on its own. The repository variables are extra copies
+      # when they are set, and a disagreement with them fails too.
+      - name: Supabase project ref copies agree
+        env:
+          VITE_SUPABASE_PROJECT_ID: ${{ vars.VITE_SUPABASE_PROJECT_ID }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: node scripts/check-project-ref.cjs
+
+      # Divergence can only be judged against the live project, so this needs the
+      # SUPABASE_ACCESS_TOKEN secret. It is a hard gate: with no token the script
+      # exits 2 ("could not determine") and the run fails, rather than reporting a
+      # clean history it never looked at.
+      - name: Migration history matches the live project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: node scripts/check-migrations.cjs
 
       - name: Typecheck
         run: bun run typecheck

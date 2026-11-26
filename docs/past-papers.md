@@ -53,6 +53,37 @@ Don't reintroduce a hosted copy of a board paper: not into the bucket, not into
 a `study_materials` row, and not as a link to a mirror. If a card needs a paper,
 it points at the board.
 
+## Sittings the board has not published (2026-11-26)
+
+The archive may only list a sitting a student can open at the board. It used to
+list Cambridge rows through June 2026 while **every** Cambridge
+`/past-papers/` page published only June 2024 question papers (checked on 0610,
+0580, 0620 and 9702), so those cards were dead ends. One of them was worse: a
+`2026` row whose own `source_url` named a June 2025 file, because
+`.freebuff/seed-past-papers-calendar.cjs` cloned a unit into `TARGET_YEAR = 2026`
+without asking whether the sitting existed.
+
+`npm run check:paper-availability` reads the boards live — Cambridge from the
+`/Images/<id>-<session>-<year>-question-paper-<n>.pdf` links on each
+qualification page, Pearson from its own exam-materials index (the one behind
+its past-paper search) — and compares each subject-level's **newest published
+sitting** with the rows. Rows that sit after it are printed, and `--sql <file>`
+writes the deletes for `.freebuff/apply-sql-file.cjs`.
+
+The rule is deliberately one-sided: only rows *newer* than the newest published
+sitting are ever removed, because an older sitting was published when it was sat
+and our own copies of it are real. Measured 2026-11-26: **226 Cambridge rows
+removed** (2,105 → 1,879), Pearson untouched (its index publishes through
+Oct/Nov 2026), zero `past_paper_attempts` rows referencing anything deleted;
+the FK is `on delete set null` for attempts and `cascade` for link checks.
+
+OxfordAQA is reported and never deleted: its resource pages answer 403 to a
+non-browser client and its papers sit behind a teacher login, so its 2025/2026
+rows cannot be verified from here. Both seeders that produced the phantom
+sittings now stop at 2024 (`TARGET_YEAR` in the calendar pass, and a Cambridge
+filter in `seed-past-papers-bio-chem-eng.cjs`); raise them only when the board's
+own page shows that sitting, then re-run the check.
+
 ## Exact board URLs (2026-11-25)
 
 `official_paper_url` (`20261125170000`) holds the board's own per-paper link. It

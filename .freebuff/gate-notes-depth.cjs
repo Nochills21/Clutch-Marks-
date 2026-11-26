@@ -225,11 +225,15 @@ function check(row, bar = BAR) {
   const statements = row.statements || [];
   const lower = text.toLowerCase();
   const missing = [];
+  const missingCodes = [];
   for (const st of statements) {
     const words = keywords(st.title);
     if (!words.length) continue;
     const hits = words.filter((w) => lower.includes(w)).length;
-    if (hits < Math.min(2, words.length)) missing.push(`${st.code} ${st.title}`);
+    if (hits < Math.min(2, words.length)) {
+      missing.push(`${st.code} ${st.title}`);
+      missingCodes.push(st.code);
+    }
   }
   if (statements.length && missing.length > statements.length / 2) {
     reasons.push(`covers ${statements.length - missing.length}/${statements.length} statements`);
@@ -249,6 +253,7 @@ function check(row, bar = BAR) {
       paragraphs,
       statements: statements.length,
       missing: missing.length,
+      missingCodes,
     },
   };
 }
@@ -428,9 +433,11 @@ order by s.name, sl.level, t.slug, m.material_type;`);
   let failed = 0;
   for (const row of rows) {
     const key = `${row.subject} ${row.level}`;
-    if (!groups.has(key)) groups.set(key, { pass: 0, fail: 0, below: [] });
+    if (!groups.has(key)) groups.set(key, { pass: 0, fail: 0, below: [], statements: 0, missing: 0 });
     const g = groups.get(key);
     const r = check(row);
+    g.statements += r.stats.statements;
+    g.missing += r.stats.missing;
     if (r.ok) g.pass++;
     else {
       g.fail++;
@@ -440,7 +447,8 @@ order by s.name, sl.level, t.slug, m.material_type;`);
   }
 
   for (const [label, g] of groups) {
-    console.log(`\n${label}  ${g.pass}/${g.pass + g.fail} at the bar`);
+    const coverage = g.missing ? ` · ${g.missing}/${g.statements} statements not evidenced` : g.statements ? " · every statement evidenced" : "";
+    console.log(`\n${label}  ${g.pass}/${g.pass + g.fail} at the bar${coverage}`);
     for (const b of g.below) console.log(`  ✗ ${b.topic} (${b.chars} chars): ${b.reasons.join("; ")}`);
   }
   const total = rows.length;

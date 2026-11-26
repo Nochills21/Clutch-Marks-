@@ -33,7 +33,13 @@ const https = require("https");
 const REF = "zzliiazovezhxbmfeqco";
 const TOKEN = (fs.readFileSync(path.join(__dirname, "get-keys.cjs"), "utf8").match(/sbp_[a-f0-9]+/) || [])[0];
 const OUT = path.join(__dirname, "..", ".freebuff-tmp", "seed-past-papers-calendar.sql");
-const TARGET_YEAR = 2026;
+// The newest sitting the board PUBLISHES, not the newest sitting that was sat.
+// Measured 2026-11-26: every Cambridge /past-papers/ page links June 2024
+// question papers and nothing newer, so cloning a unit into 2026 — which is what
+// this constant used to do — created rows whose only link has never held the
+// paper. Raise it only when the board's own page shows that sitting, and re-run
+// .freebuff/check-paper-availability.cjs afterwards.
+const TARGET_YEAR = 2024;
 
 function query(sql) {
   return new Promise((resolve, reject) => {

@@ -1,5 +1,5 @@
 // OxfordAQA International A-Level Physics (9630) — A2, 5.1 Further mechanics.
-// Topic 5.1.1 "Motion in a circle" — 40 cards.
+// Topic 5.1.1 "Motion in a circle" — 47 cards (section 4 "Motion in a vertical circle").
 module.exports = {
   subject: "physics-ial",
   level: "A2",
@@ -49,5 +49,13 @@ module.exports = {
     { t: "5.1.1.3", f: "What happens to a satellite whose speed drops below the orbital value", b: "The gravitational force exceeds what the orbit needs, so the path curves inward." },
     { t: "5.1.1.3", f: "Why distant orbits take disproportionately longer", b: "The period rises as the three-halves power of the radius." },
     { t: "5.1.1.3", f: "What escape velocity means", b: "The minimum launch speed that lets a body leave the field without falling back." },
+
+    { t: "5.1.1.1", f: "Are the forces and the speed constant in a vertical circle?", b: "When an object moves in a vertical circle, the forces and the speed are not constant in the same way as in a horizontal circle." },
+    { t: "5.1.1.1", f: "Direction of gravity in a vertical circle", b: "In a vertical circle, gravity has a component along the radius." },
+    { t: "5.1.1.1", f: "Why the speed changes in a vertical circle", b: "Gravity has a component along the radial direction at different points, so the speed usually changes unless energy is supplied." },
+    { t: "5.1.1.1", f: "Forces at the top of a vertical circle", b: "At the top, the weight and the tension or normal reaction can both act towards the centre." },
+    { t: "5.1.1.1", f: "Condition for the minimum speed at the top", b: "The minimum speed at the top is when the centripetal force is just enough to keep the object on the circle." },
+    { t: "5.1.1.1", f: "Two principles a vertical-circle problem combines", b: "Problems often use both Newton's second law and energy conservation." },
+    { t: "5.1.1.1", f: "Classic example of motion in a vertical circle", b: "A \"loop the loop\" problem is a classic example of motion in a vertical circle." },
   ],
 };

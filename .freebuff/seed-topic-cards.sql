@@ -2,6 +2,971 @@ with t as (
   select t.id from public.topics t
   join public.subject_levels sl on sl.id = t.subject_level_id
   join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+upd as (
+  update public.flashcard_sets fs
+  set description = $lit$Recall cards for Motion in a Circle, each tagged with the specification statement it covers.$lit$, updated_at = now()
+  from t
+  where fs.topic_id = t.id and fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$
+  returning fs.id
+)
+insert into public.flashcard_sets (topic_id, title, description)
+select t.id, $lit$Motion in a Circle — Key Terms & Definitions$lit$, $lit$Recall cards for Motion in a Circle, each tagged with the specification statement it covers.$lit$
+from t
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The rate at which the angle turned through changes, in radians per second.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 1
+  from s
+  where f.set_id = s.id and f.front = $lit$Definition of angular speed$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Definition of angular speed$lit$, $lit$The rate at which the angle turned through changes, in radians per second.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 1
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Angular speed equals two pi divided by the period.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 2
+  from s
+  where f.set_id = s.id and f.front = $lit$Relation between angular speed and period$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Relation between angular speed and period$lit$, $lit$Angular speed equals two pi divided by the period.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 2
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Linear speed equals radius times angular speed.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 3
+  from s
+  where f.set_id = s.id and f.front = $lit$Relation between linear and angular speed$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Relation between linear and angular speed$lit$, $lit$Linear speed equals radius times angular speed.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 3
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Speed squared divided by the radius, directed towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 4
+  from s
+  where f.set_id = s.id and f.front = $lit$Centripetal acceleration$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Centripetal acceleration$lit$, $lit$Speed squared divided by the radius, directed towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 4
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Mass times speed squared divided by the radius, towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 5
+  from s
+  where f.set_id = s.id and f.front = $lit$Centripetal force$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Centripetal force$lit$, $lit$Mass times speed squared divided by the radius, towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 5
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$2 m/s, from radius times angular speed.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 6
+  from s
+  where f.set_id = s.id and f.front = $lit$Linear speed at 4 rad/s on a 0.5 m radius$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Linear speed at 4 rad/s on a 0.5 m radius$lit$, $lit$2 m/s, from radius times angular speed.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 6
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$18 m/s squared, from 36 divided by 2.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 7
+  from s
+  where f.set_id = s.id and f.front = $lit$Centripetal acceleration at 6 m/s on a 2 m radius$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Centripetal acceleration at 6 m/s on a 2 m radius$lit$, $lit$18 m/s squared, from 36 divided by 2.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 7
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$64 N, from 2 times 16 divided by 0.5.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 8
+  from s
+  where f.set_id = s.id and f.front = $lit$Force on 2 kg at 4 m/s on a 0.5 m radius$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Force on 2 kg at 4 m/s on a 0.5 m radius$lit$, $lit$64 N, from 2 times 16 divided by 0.5.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 8
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$6400 N towards the centre of the bend.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 9
+  from s
+  where f.set_id = s.id and f.front = $lit$Friction needed by an 800 kg car at 20 m/s on a 50 m bend$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Friction needed by an 800 kg car at 20 m/s on a 50 m bend$lit$, $lit$6400 N towards the centre of the bend.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 9
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Its velocity keeps changing direction, and velocity is a vector.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 10
+  from s
+  where f.set_id = s.id and f.front = $lit$Why a body accelerates at constant speed in a circle$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why a body accelerates at constant speed in a circle$lit$, $lit$Its velocity keeps changing direction, and velocity is a vector.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 10
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The body slides outward along a larger radius.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 11
+  from s
+  where f.set_id = s.id and f.front = $lit$What happens if friction is less than the centripetal force needed$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$What happens if friction is less than the centripetal force needed$lit$, $lit$The body slides outward along a larger radius.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 11
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Towards the centre of the circular path, at every instant.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 12
+  from s
+  where f.set_id = s.id and f.front = $lit$Direction of the centripetal force$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Direction of the centripetal force$lit$, $lit$Towards the centre of the circular path, at every instant.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 12
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$About 1.05 s, from two pi divided by the angular speed.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 13
+  from s
+  where f.set_id = s.id and f.front = $lit$Period from an angular speed of 6 rad/s$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Period from an angular speed of 6 rad/s$lit$, $lit$About 1.05 s, from two pi divided by the angular speed.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 13
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The force is G times the product of the masses divided by the square of their separation.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 14
+  from s
+  where f.set_id = s.id and f.front = $lit$Newton's law of gravitation$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Newton's law of gravitation$lit$, $lit$The force is G times the product of the masses divided by the square of their separation.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 14
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$G times the mass divided by r squared.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 15
+  from s
+  where f.set_id = s.id and f.front = $lit$Gravitational field strength at distance r$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Gravitational field strength at distance r$lit$, $lit$G times the mass divided by r squared.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 15
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$About 9.8 N/kg, from G times 6 × 10^24 divided by the square of 6.4 × 10^6.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 16
+  from s
+  where f.set_id = s.id and f.front = $lit$g at the Earth's surface$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$g at the Earth's surface$lit$, $lit$About 9.8 N/kg, from G times 6 × 10^24 divided by the square of 6.4 × 10^6.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 16
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$About 1.7 × 10^-5 N.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 17
+  from s
+  where f.set_id = s.id and f.front = $lit$Force between two 1000 kg masses 2 m apart$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Force between two 1000 kg masses 2 m apart$lit$, $lit$About 1.7 × 10^-5 N.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 17
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$It is one quarter as large, since field strength falls with the square of distance.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 18
+  from s
+  where f.set_id = s.id and f.front = $lit$How g at twice Earth's radius compares with the surface$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$How g at twice Earth's radius compares with the surface$lit$, $lit$It is one quarter as large, since field strength falls with the square of distance.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 18
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The same field is spread over a sphere whose area grows with the square of the radius.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 19
+  from s
+  where f.set_id = s.id and f.front = $lit$Why gravitational field strength follows an inverse-square law$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why gravitational field strength follows an inverse-square law$lit$, $lit$The same field is spread over a sphere whose area grows with the square of the radius.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 19
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$It falls continuously, but its sideways speed carries it past the surface.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 20
+  from s
+  where f.set_id = s.id and f.front = $lit$Why an orbiting satellite does not fall to Earth$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why an orbiting satellite does not fall to Earth$lit$, $lit$It falls continuously, but its sideways speed carries it past the surface.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 20
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Astronaut and spacecraft fall together, so nothing presses on the astronaut.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 21
+  from s
+  where f.set_id = s.id and f.front = $lit$What weightlessness in orbit really means$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$What weightlessness in orbit really means$lit$, $lit$Astronaut and spacecraft fall together, so nothing presses on the astronaut.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 21
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$6.67 × 10^-11 newton metre squared per kilogram squared.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 22
+  from s
+  where f.set_id = s.id and f.front = $lit$Value of the gravitational constant$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Value of the gravitational constant$lit$, $lit$6.67 × 10^-11 newton metre squared per kilogram squared.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 22
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The newton per kilogram, which is the same as metres per second squared.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 23
+  from s
+  where f.set_id = s.id and f.front = $lit$Unit of gravitational field strength$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Unit of gravitational field strength$lit$, $lit$The newton per kilogram, which is the same as metres per second squared.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 23
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Towards the mass creating the field.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 24
+  from s
+  where f.set_id = s.id and f.front = $lit$Direction of gravitational field lines$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Direction of gravitational field lines$lit$, $lit$Towards the mass creating the field.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 24
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The Earth's rotation and its equatorial bulge both reduce the effective field there.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 25
+  from s
+  where f.set_id = s.id and f.front = $lit$Why g is slightly smaller at the equator$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why g is slightly smaller at the equator$lit$, $lit$The Earth's rotation and its equatorial bulge both reduce the effective field there.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 25
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Parallel, equally spaced field lines, as over a small region near the surface.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, sort_order = 26
+  from s
+  where f.set_id = s.id and f.front = $lit$What a uniform gravitational field looks like$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$What a uniform gravitational field looks like$lit$, $lit$Parallel, equally spaced field lines, as over a small region near the surface.<br><strong>Tag:</strong> 5.1.1.2 · 9630$lit$, 26
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The gravitational force supplies exactly the centripetal force needed.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 27
+  from s
+  where f.set_id = s.id and f.front = $lit$Condition for a circular orbit$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Condition for a circular orbit$lit$, $lit$The gravitational force supplies exactly the centripetal force needed.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 27
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The square root of G M divided by r.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 28
+  from s
+  where f.set_id = s.id and f.front = $lit$Orbital speed in terms of G M and r$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Orbital speed in terms of G M and r$lit$, $lit$The square root of G M divided by r.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 28
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$About 7.7 km/s, from the square root of G M over the radius.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 29
+  from s
+  where f.set_id = s.id and f.front = $lit$Orbital speed at 6.8 × 10^6 m from Earth's centre$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Orbital speed at 6.8 × 10^6 m from Earth's centre$lit$, $lit$About 7.7 km/s, from the square root of G M over the radius.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 29
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$About 93 minutes, from the circumference divided by the orbital speed.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 30
+  from s
+  where f.set_id = s.id and f.front = $lit$Period of a low Earth orbit at 7.7 km/s$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Period of a low Earth orbit at 7.7 km/s$lit$, $lit$About 93 minutes, from the circumference divided by the orbital speed.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 30
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$24 hours, matching the Earth's rotation.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 31
+  from s
+  where f.set_id = s.id and f.front = $lit$Period of a geostationary satellite$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Period of a geostationary satellite$lit$, $lit$24 hours, matching the Earth's rotation.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 31
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$About 4.2 × 10^7 m from the Earth's centre.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 32
+  from s
+  where f.set_id = s.id and f.front = $lit$Radius of a geostationary orbit$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Radius of a geostationary orbit$lit$, $lit$About 4.2 × 10^7 m from the Earth's centre.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 32
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Otherwise it would drift north and south through the day.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 33
+  from s
+  where f.set_id = s.id and f.front = $lit$Why a geostationary satellite must orbit over the equator$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why a geostationary satellite must orbit over the equator$lit$, $lit$Otherwise it would drift north and south through the day.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 33
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The speed decreases, so higher orbits are slower.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 34
+  from s
+  where f.set_id = s.id and f.front = $lit$Effect of a larger orbital radius on orbital speed$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Effect of a larger orbital radius on orbital speed$lit$, $lit$The speed decreases, so higher orbits are slower.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 34
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The square of the period is proportional to the cube of the orbital radius.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 35
+  from s
+  where f.set_id = s.id and f.front = $lit$Kepler's third law$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Kepler's third law$lit$, $lit$The square of the period is proportional to the cube of the orbital radius.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 35
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Gravity alone provides the centripetal force once the speed is right.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 36
+  from s
+  where f.set_id = s.id and f.front = $lit$Why an orbit needs no engine$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why an orbit needs no engine$lit$, $lit$Gravity alone provides the centripetal force once the speed is right.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 36
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Divide the circumference, two pi r, by the orbital speed.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 37
+  from s
+  where f.set_id = s.id and f.front = $lit$How to find the period from the orbital radius and speed$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$How to find the period from the orbital radius and speed$lit$, $lit$Divide the circumference, two pi r, by the orbital speed.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 37
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The gravitational force exceeds what the orbit needs, so the path curves inward.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 38
+  from s
+  where f.set_id = s.id and f.front = $lit$What happens to a satellite whose speed drops below the orbital value$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$What happens to a satellite whose speed drops below the orbital value$lit$, $lit$The gravitational force exceeds what the orbit needs, so the path curves inward.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 38
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The period rises as the three-halves power of the radius.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 39
+  from s
+  where f.set_id = s.id and f.front = $lit$Why distant orbits take disproportionately longer$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why distant orbits take disproportionately longer$lit$, $lit$The period rises as the three-halves power of the radius.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 39
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The minimum launch speed that lets a body leave the field without falling back.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, sort_order = 40
+  from s
+  where f.set_id = s.id and f.front = $lit$What escape velocity means$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$What escape velocity means$lit$, $lit$The minimum launch speed that lets a body leave the field without falling back.<br><strong>Tag:</strong> 5.1.1.3 · 9630$lit$, 40
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$When an object moves in a vertical circle, the forces and the speed are not constant in the same way as in a horizontal circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 41
+  from s
+  where f.set_id = s.id and f.front = $lit$Are the forces and the speed constant in a vertical circle?$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Are the forces and the speed constant in a vertical circle?$lit$, $lit$When an object moves in a vertical circle, the forces and the speed are not constant in the same way as in a horizontal circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 41
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$In a vertical circle, gravity has a component along the radius.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 42
+  from s
+  where f.set_id = s.id and f.front = $lit$Direction of gravity in a vertical circle$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Direction of gravity in a vertical circle$lit$, $lit$In a vertical circle, gravity has a component along the radius.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 42
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Gravity has a component along the radial direction at different points, so the speed usually changes unless energy is supplied.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 43
+  from s
+  where f.set_id = s.id and f.front = $lit$Why the speed changes in a vertical circle$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Why the speed changes in a vertical circle$lit$, $lit$Gravity has a component along the radial direction at different points, so the speed usually changes unless energy is supplied.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 43
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$At the top, the weight and the tension or normal reaction can both act towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 44
+  from s
+  where f.set_id = s.id and f.front = $lit$Forces at the top of a vertical circle$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Forces at the top of a vertical circle$lit$, $lit$At the top, the weight and the tension or normal reaction can both act towards the centre.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 44
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The minimum speed at the top is when the centripetal force is just enough to keep the object on the circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 45
+  from s
+  where f.set_id = s.id and f.front = $lit$Condition for the minimum speed at the top$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Condition for the minimum speed at the top$lit$, $lit$The minimum speed at the top is when the centripetal force is just enough to keep the object on the circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 45
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Problems often use both Newton's second law and energy conservation.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 46
+  from s
+  where f.set_id = s.id and f.front = $lit$Two principles a vertical-circle problem combines$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Two principles a vertical-circle problem combines$lit$, $lit$Problems often use both Newton's second law and energy conservation.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 46
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-1-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$A "loop the loop" problem is a classic example of motion in a vertical circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, sort_order = 47
+  from s
+  where f.set_id = s.id and f.front = $lit$Classic example of motion in a vertical circle$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Classic example of motion in a vertical circle$lit$, $lit$A "loop the loop" problem is a classic example of motion in a vertical circle.<br><strong>Tag:</strong> 5.1.1.1 · 9630$lit$, 47
+from s
+where not exists (select 1 from upd);
+
+delete from public.flashcards f
+using public.flashcard_sets fs, public.topics t, public.subject_levels sl, public.subjects s
+where f.set_id = fs.id and fs.topic_id = t.id and sl.id = t.subject_level_id and s.id = sl.subject_id
+  and s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and fs.title = $lit$Motion in a Circle — Key Terms & Definitions$lit$
+  and f.front not in (
+      $lit$Definition of angular speed$lit$,
+      $lit$Relation between angular speed and period$lit$,
+      $lit$Relation between linear and angular speed$lit$,
+      $lit$Centripetal acceleration$lit$,
+      $lit$Centripetal force$lit$,
+      $lit$Linear speed at 4 rad/s on a 0.5 m radius$lit$,
+      $lit$Centripetal acceleration at 6 m/s on a 2 m radius$lit$,
+      $lit$Force on 2 kg at 4 m/s on a 0.5 m radius$lit$,
+      $lit$Friction needed by an 800 kg car at 20 m/s on a 50 m bend$lit$,
+      $lit$Why a body accelerates at constant speed in a circle$lit$,
+      $lit$What happens if friction is less than the centripetal force needed$lit$,
+      $lit$Direction of the centripetal force$lit$,
+      $lit$Period from an angular speed of 6 rad/s$lit$,
+      $lit$Newton's law of gravitation$lit$,
+      $lit$Gravitational field strength at distance r$lit$,
+      $lit$g at the Earth's surface$lit$,
+      $lit$Force between two 1000 kg masses 2 m apart$lit$,
+      $lit$How g at twice Earth's radius compares with the surface$lit$,
+      $lit$Why gravitational field strength follows an inverse-square law$lit$,
+      $lit$Why an orbiting satellite does not fall to Earth$lit$,
+      $lit$What weightlessness in orbit really means$lit$,
+      $lit$Value of the gravitational constant$lit$,
+      $lit$Unit of gravitational field strength$lit$,
+      $lit$Direction of gravitational field lines$lit$,
+      $lit$Why g is slightly smaller at the equator$lit$,
+      $lit$What a uniform gravitational field looks like$lit$,
+      $lit$Condition for a circular orbit$lit$,
+      $lit$Orbital speed in terms of G M and r$lit$,
+      $lit$Orbital speed at 6.8 × 10^6 m from Earth's centre$lit$,
+      $lit$Period of a low Earth orbit at 7.7 km/s$lit$,
+      $lit$Period of a geostationary satellite$lit$,
+      $lit$Radius of a geostationary orbit$lit$,
+      $lit$Why a geostationary satellite must orbit over the equator$lit$,
+      $lit$Effect of a larger orbital radius on orbital speed$lit$,
+      $lit$Kepler's third law$lit$,
+      $lit$Why an orbit needs no engine$lit$,
+      $lit$How to find the period from the orbital radius and speed$lit$,
+      $lit$What happens to a satellite whose speed drops below the orbital value$lit$,
+      $lit$Why distant orbits take disproportionately longer$lit$,
+      $lit$What escape velocity means$lit$,
+      $lit$Are the forces and the speed constant in a vertical circle?$lit$,
+      $lit$Direction of gravity in a vertical circle$lit$,
+      $lit$Why the speed changes in a vertical circle$lit$,
+      $lit$Forces at the top of a vertical circle$lit$,
+      $lit$Condition for the minimum speed at the top$lit$,
+      $lit$Two principles a vertical-circle problem combines$lit$,
+      $lit$Classic example of motion in a vertical circle$lit$)
+  and not exists (select 1 from public.flashcard_progress fp where fp.flashcard_id = f.id);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
   where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
 ),
 upd as (
@@ -776,6 +1741,158 @@ select s.id, $lit$How photon energy is quoted in atomic physics$lit$, $lit$In el
 from s
 where not exists (select 1 from upd);
 
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The activity of a radioactive sample is the number of decays per unit time.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 41
+  from s
+  where f.set_id = s.id and f.front = $lit$Definition of activity$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Definition of activity$lit$, $lit$The activity of a radioactive sample is the number of decays per unit time.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 41
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The activity is proportional to the number of undecayed nuclei present.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 42
+  from s
+  where f.set_id = s.id and f.front = $lit$Activity and the number of undecayed nuclei$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Activity and the number of undecayed nuclei$lit$, $lit$The activity is proportional to the number of undecayed nuclei present.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 42
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The half-life is the time for the activity, or the number of undecayed nuclei, to fall to half its previous value.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 43
+  from s
+  where f.set_id = s.id and f.front = $lit$Definition of half-life$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Definition of half-life$lit$, $lit$The half-life is the time for the activity, or the number of undecayed nuclei, to fall to half its previous value.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 43
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The decay constant λ is related to the half-life T_1/2 by T_1/2 = ln 2 / λ.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 44
+  from s
+  where f.set_id = s.id and f.front = $lit$Relation between the decay constant and the half-life$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Relation between the decay constant and the half-life$lit$, $lit$The decay constant λ is related to the half-life T_1/2 by T_1/2 = ln 2 / λ.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 44
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$For a radioactive sample, the decay is exponential, and the half-life is constant.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 45
+  from s
+  where f.set_id = s.id and f.front = $lit$Shape of the decay curve$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Shape of the decay curve$lit$, $lit$For a radioactive sample, the decay is exponential, and the half-life is constant.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 45
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$After one half-life, half the nuclei remain; after two half-lives, a quarter remain, and so on.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 46
+  from s
+  where f.set_id = s.id and f.front = $lit$Nuclei remaining after two half-lives$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Nuclei remaining after two half-lives$lit$, $lit$After one half-life, half the nuclei remain; after two half-lives, a quarter remain, and so on.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 46
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$The decay is exponential: N = N0 e^{-λ t}.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 47
+  from s
+  where f.set_id = s.id and f.front = $lit$Number of undecayed nuclei after time t$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Number of undecayed nuclei after time t$lit$, $lit$The decay is exponential: N = N0 e^{-λ t}.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 47
+from s
+where not exists (select 1 from upd);
+
+with t as (
+  select t.id from public.topics t
+  join public.subject_levels sl on sl.id = t.subject_level_id
+  join public.subjects s on s.id = sl.subject_id
+  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-3-1$lit$
+),
+s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Physics — Key Terms & Definitions$lit$),
+upd as (
+  update public.flashcards f
+  set "back" = $lit$Half-life is constant for a given isotope.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, sort_order = 48
+  from s
+  where f.set_id = s.id and f.front = $lit$Whether half-life depends on the amount of sample$lit$
+  returning f.id
+)
+insert into public.flashcards (set_id, front, "back", sort_order)
+select s.id, $lit$Whether half-life depends on the amount of sample$lit$, $lit$Half-life is constant for a given isotope.<br><strong>Tag:</strong> 5.3.1.3 · 9630$lit$, 48
+from s
+where not exists (select 1 from upd);
+
 delete from public.flashcards f
 using public.flashcard_sets fs, public.topics t, public.subject_levels sl, public.subjects s
 where f.set_id = fs.id and fs.topic_id = t.id and sl.id = t.subject_level_id and s.id = sl.subject_id
@@ -820,830 +1937,13 @@ where f.set_id = fs.id and fs.topic_id = t.id and sl.id = t.subject_level_id and
       $lit$Photon momentum$lit$,
       $lit$Why a photon has no rest mass$lit$,
       $lit$What ionisation by a photon requires$lit$,
-      $lit$How photon energy is quoted in atomic physics$lit$)
-  and not exists (select 1 from public.flashcard_progress fp where fp.flashcard_id = f.id);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-upd as (
-  update public.flashcard_sets fs
-  set description = $lit$Recall cards for Nuclear Energy, each tagged with the specification statement it covers.$lit$, updated_at = now()
-  from t
-  where fs.topic_id = t.id and fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$
-  returning fs.id
-)
-insert into public.flashcard_sets (topic_id, title, description)
-select t.id, $lit$Nuclear Energy — Key Terms & Definitions$lit$, $lit$Recall cards for Nuclear Energy, each tagged with the specification statement it covers.$lit$
-from t
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The energy needed to separate a nucleus completely into its nucleons.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 1
-  from s
-  where f.set_id = s.id and f.front = $lit$Definition of binding energy$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Definition of binding energy$lit$, $lit$The energy needed to separate a nucleus completely into its nucleons.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 1
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The difference between the mass of the separate nucleons and the mass of the nucleus.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 2
-  from s
-  where f.set_id = s.id and f.front = $lit$Definition of mass defect$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Definition of mass defect$lit$, $lit$The difference between the mass of the separate nucleons and the mass of the nucleus.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 2
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The defect multiplied by the speed of light squared gives the binding energy.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 3
-  from s
-  where f.set_id = s.id and f.front = $lit$Relation between mass defect and energy$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Relation between mass defect and energy$lit$, $lit$The defect multiplied by the speed of light squared gives the binding energy.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 3
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 28 MeV, at 931.5 MeV per atomic mass unit.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 4
-  from s
-  where f.set_id = s.id and f.front = $lit$Energy released by a 0.03 u mass defect$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Energy released by a 0.03 u mass defect$lit$, $lit$About 28 MeV, at 931.5 MeV per atomic mass unit.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 4
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$4 MeV per nucleon, from 480 MeV divided by 120 nucleons.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 5
-  from s
-  where f.set_id = s.id and f.front = $lit$Binding energy per nucleon for 480 MeV over 120 nucleons$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Binding energy per nucleon for 480 MeV over 120 nucleons$lit$, $lit$4 MeV per nucleon, from 480 MeV divided by 120 nucleons.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 5
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Near iron-56, the most tightly bound arrangement.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 6
-  from s
-  where f.set_id = s.id and f.front = $lit$Where the binding energy per nucleon peaks$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Where the binding energy per nucleon peaks$lit$, $lit$Near iron-56, the most tightly bound arrangement.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 6
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The product is more tightly bound per nucleon, so the difference is released.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 7
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fusing light nuclei releases energy$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fusing light nuclei releases energy$lit$, $lit$The product is more tightly bound per nucleon, so the difference is released.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 7
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The fragments are more tightly bound per nucleon than the parent.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 8
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fissioning a heavy nucleus releases energy$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fissioning a heavy nucleus releases energy$lit$, $lit$The fragments are more tightly bound per nucleon than the parent.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 8
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Mass and energy are equivalent, so the defect becomes the energy released.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 9
-  from s
-  where f.set_id = s.id and f.front = $lit$Why the missing mass appears as energy$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why the missing mass appears as energy$lit$, $lit$Mass and energy are equivalent, so the defect becomes the energy released.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 9
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$A curve rising to a peak near iron and falling for heavier nuclei.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 10
-  from s
-  where f.set_id = s.id and f.front = $lit$What a binding energy per nucleon graph shows$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$What a binding energy per nucleon graph shows$lit$, $lit$A curve rising to a peak near iron and falling for heavier nuclei.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 10
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The mega electronvolt, about 1.6 × 10^-13 J.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 11
-  from s
-  where f.set_id = s.id and f.front = $lit$Unit commonly used for nuclear energies$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Unit commonly used for nuclear energies$lit$, $lit$The mega electronvolt, about 1.6 × 10^-13 J.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 11
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$More energy must be supplied to break that nucleus apart.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 12
-  from s
-  where f.set_id = s.id and f.front = $lit$Why a higher binding energy per nucleon means greater stability$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why a higher binding energy per nucleon means greater stability$lit$, $lit$More energy must be supplied to break that nucleus apart.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 12
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Only a single nucleon, which has nothing to be bound to.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, sort_order = 13
-  from s
-  where f.set_id = s.id and f.front = $lit$Whether a nucleus can have zero binding energy$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Whether a nucleus can have zero binding energy$lit$, $lit$Only a single nucleon, which has nothing to be bound to.<br><strong>Tag:</strong> 5.4.1.1 · 9630$lit$, 13
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$A heavy nucleus splitting into two lighter nuclei and releasing energy and neutrons.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 14
-  from s
-  where f.set_id = s.id and f.front = $lit$Definition of nuclear fission$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Definition of nuclear fission$lit$, $lit$A heavy nucleus splitting into two lighter nuclei and releasing energy and neutrons.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 14
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Neutrons from one fission trigger further fissions in nearby nuclei.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 15
-  from s
-  where f.set_id = s.id and f.front = $lit$What a chain reaction is$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$What a chain reaction is$lit$, $lit$Neutrons from one fission trigger further fissions in nearby nuclei.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 15
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$To slow neutrons so they are more likely to be captured by uranium-235.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 16
-  from s
-  where f.set_id = s.id and f.front = $lit$Purpose of a moderator$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Purpose of a moderator$lit$, $lit$To slow neutrons so they are more likely to be captured by uranium-235.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 16
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 3.2 × 10^-11 J, from 200 MeV.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 17
-  from s
-  where f.set_id = s.id and f.front = $lit$Energy of one uranium-235 fission in joules$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Energy of one uranium-235 fission in joules$lit$, $lit$About 3.2 × 10^-11 J, from 200 MeV.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 17
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 3.1 × 10^16, from 10^6 W divided by 3.2 × 10^-11 J.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 18
-  from s
-  where f.set_id = s.id and f.front = $lit$Fissions per second for 1 MW at 3.2 × 10^-11 J each$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Fissions per second for 1 MW at 3.2 × 10^-11 J each$lit$, $lit$About 3.1 × 10^16, from 10^6 W divided by 3.2 × 10^-11 J.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 18
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$To absorb neutrons and so hold the reaction rate steady.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 19
-  from s
-  where f.set_id = s.id and f.front = $lit$Purpose of control rods$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Purpose of control rods$lit$, $lit$To absorb neutrons and so hold the reaction rate steady.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 19
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Natural uranium is mostly uranium-238, which cannot sustain the chain reaction.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 20
-  from s
-  where f.set_id = s.id and f.front = $lit$Why reactor fuel is enriched$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why reactor fuel is enriched$lit$, $lit$Natural uranium is mostly uranium-238, which cannot sustain the chain reaction.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 20
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 200 MeV, or 3.2 × 10^-11 J.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 21
-  from s
-  where f.set_id = s.id and f.front = $lit$Energy released per uranium-235 fission$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Energy released per uranium-235 fission$lit$, $lit$About 200 MeV, or 3.2 × 10^-11 J.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 21
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The smallest mass that can sustain a chain reaction without losing too many neutrons.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 22
-  from s
-  where f.set_id = s.id and f.front = $lit$What critical mass means$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$What critical mass means$lit$, $lit$The smallest mass that can sustain a chain reaction without losing too many neutrons.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 22
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The fragments are neutron-rich, so they shed neutrons as they settle.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 23
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fission releases neutrons$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fission releases neutrons$lit$, $lit$The fragments are neutron-rich, so they shed neutrons as they settle.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 23
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The moderator slows neutrons while the control rod absorbs them.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 24
-  from s
-  where f.set_id = s.id and f.front = $lit$Why the moderator is not the control rod$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why the moderator is not the control rod$lit$, $lit$The moderator slows neutrons while the control rod absorbs them.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 24
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 6.3 × 10^16, from 2 × 10^6 W divided by 3.2 × 10^-11 J.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 25
-  from s
-  where f.set_id = s.id and f.front = $lit$Fissions per second for 2 MW at 3.2 × 10^-11 J each$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Fissions per second for 2 MW at 3.2 × 10^-11 J each$lit$, $lit$About 6.3 × 10^16, from 2 × 10^6 W divided by 3.2 × 10^-11 J.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 25
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Too few neutrons are absorbed and the reaction rate rises dangerously.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, sort_order = 26
-  from s
-  where f.set_id = s.id and f.front = $lit$What happens if the control rods are withdrawn too far$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$What happens if the control rods are withdrawn too far$lit$, $lit$Too few neutrons are absorbed and the reaction rate rises dangerously.<br><strong>Tag:</strong> 5.4.1.2 · 9630$lit$, 26
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Two light nuclei joining to form a heavier one and releasing energy.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 27
-  from s
-  where f.set_id = s.id and f.front = $lit$Definition of nuclear fusion$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Definition of nuclear fusion$lit$, $lit$Two light nuclei joining to form a heavier one and releasing energy.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 27
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The nuclei need enough kinetic energy to overcome their electrostatic repulsion.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 28
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fusion needs very high temperatures$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fusion needs very high temperatures$lit$, $lit$The nuclei need enough kinetic energy to overcome their electrostatic repulsion.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 28
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 2.8 × 10^-12 J, from 17.6 MeV.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 29
-  from s
-  where f.set_id = s.id and f.front = $lit$Energy of the deuterium-tritium reaction in joules$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Energy of the deuterium-tritium reaction in joules$lit$, $lit$About 2.8 × 10^-12 J, from 17.6 MeV.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 29
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Deuterium and tritium.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 30
-  from s
-  where f.set_id = s.id and f.front = $lit$Fuels in the most accessible fusion reaction$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Fuels in the most accessible fusion reaction$lit$, $lit$Deuterium and tritium.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 30
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Abundant fuel and short-lived waste compared with fission.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 31
-  from s
-  where f.set_id = s.id and f.front = $lit$Main advantages of fusion as an energy source$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Main advantages of fusion as an energy source$lit$, $lit$Abundant fuel and short-lived waste compared with fission.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 31
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$The plasma must be held hot and dense long enough for enough reactions.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 32
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fusion is hard to sustain$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fusion is hard to sustain$lit$, $lit$The plasma must be held hot and dense long enough for enough reactions.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 32
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Gravity confines the plasma and quantum tunnelling lets some nuclei fuse.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 33
-  from s
-  where f.set_id = s.id and f.front = $lit$How the Sun fuses hydrogen at lower temperatures$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$How the Sun fuses hydrogen at lower temperatures$lit$, $lit$Gravity confines the plasma and quantum tunnelling lets some nuclei fuse.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 33
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$About 3.5 MeV per nucleon.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 34
-  from s
-  where f.set_id = s.id and f.front = $lit$Energy released per nucleon in a 17.6 MeV five-nucleon reaction$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Energy released per nucleon in a 17.6 MeV five-nucleon reaction$lit$, $lit$About 3.5 MeV per nucleon.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 34
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Its products are light nuclei whose activity dies away quickly.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 35
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fusion produces less long-lived waste$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fusion produces less long-lived waste$lit$, $lit$Its products are light nuclei whose activity dies away quickly.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 35
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Both carry positive charge, so the electrostatic force pushes them apart.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 36
-  from s
-  where f.set_id = s.id and f.front = $lit$Why the nuclei repel before they fuse$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why the nuclei repel before they fuse$lit$, $lit$Both carry positive charge, so the electrostatic force pushes them apart.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 36
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Fusion releases several times more energy per kilogram.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 37
-  from s
-  where f.set_id = s.id and f.front = $lit$How fusion compares with fission per kilogram of fuel$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$How fusion compares with fission per kilogram of fuel$lit$, $lit$Fusion releases several times more energy per kilogram.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 37
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$It confines hot plasma with magnetic fields to allow fusion.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 38
-  from s
-  where f.set_id = s.id and f.front = $lit$What a tokamak does$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$What a tokamak does$lit$, $lit$It confines hot plasma with magnetic fields to allow fusion.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 38
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$A gas so hot that its electrons have been stripped from the nuclei.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 39
-  from s
-  where f.set_id = s.id and f.front = $lit$What plasma is$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$What plasma is$lit$, $lit$A gas so hot that its electrons have been stripped from the nuclei.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 39
-from s
-where not exists (select 1 from upd);
-
-with t as (
-  select t.id from public.topics t
-  join public.subject_levels sl on sl.id = t.subject_level_id
-  join public.subjects s on s.id = sl.subject_id
-  where s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and t.slug = $lit$5-4-1$lit$
-),
-s as (select fs.id from public.flashcard_sets fs join t on t.id = fs.topic_id where fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$),
-upd as (
-  update public.flashcards f
-  set "back" = $lit$Reactions are rare, so many nuclei must meet often and fast.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, sort_order = 40
-  from s
-  where f.set_id = s.id and f.front = $lit$Why fusion needs both high temperature and high density$lit$
-  returning f.id
-)
-insert into public.flashcards (set_id, front, "back", sort_order)
-select s.id, $lit$Why fusion needs both high temperature and high density$lit$, $lit$Reactions are rare, so many nuclei must meet often and fast.<br><strong>Tag:</strong> 5.4.1.3 · 9630$lit$, 40
-from s
-where not exists (select 1 from upd);
-
-delete from public.flashcards f
-using public.flashcard_sets fs, public.topics t, public.subject_levels sl, public.subjects s
-where f.set_id = fs.id and fs.topic_id = t.id and sl.id = t.subject_level_id and s.id = sl.subject_id
-  and s.slug = $lit$physics-ial$lit$ and sl.level = $lit$A2$lit$ and fs.title = $lit$Nuclear Energy — Key Terms & Definitions$lit$
-  and f.front not in (
-      $lit$Definition of binding energy$lit$,
-      $lit$Definition of mass defect$lit$,
-      $lit$Relation between mass defect and energy$lit$,
-      $lit$Energy released by a 0.03 u mass defect$lit$,
-      $lit$Binding energy per nucleon for 480 MeV over 120 nucleons$lit$,
-      $lit$Where the binding energy per nucleon peaks$lit$,
-      $lit$Why fusing light nuclei releases energy$lit$,
-      $lit$Why fissioning a heavy nucleus releases energy$lit$,
-      $lit$Why the missing mass appears as energy$lit$,
-      $lit$What a binding energy per nucleon graph shows$lit$,
-      $lit$Unit commonly used for nuclear energies$lit$,
-      $lit$Why a higher binding energy per nucleon means greater stability$lit$,
-      $lit$Whether a nucleus can have zero binding energy$lit$,
-      $lit$Definition of nuclear fission$lit$,
-      $lit$What a chain reaction is$lit$,
-      $lit$Purpose of a moderator$lit$,
-      $lit$Energy of one uranium-235 fission in joules$lit$,
-      $lit$Fissions per second for 1 MW at 3.2 × 10^-11 J each$lit$,
-      $lit$Purpose of control rods$lit$,
-      $lit$Why reactor fuel is enriched$lit$,
-      $lit$Energy released per uranium-235 fission$lit$,
-      $lit$What critical mass means$lit$,
-      $lit$Why fission releases neutrons$lit$,
-      $lit$Why the moderator is not the control rod$lit$,
-      $lit$Fissions per second for 2 MW at 3.2 × 10^-11 J each$lit$,
-      $lit$What happens if the control rods are withdrawn too far$lit$,
-      $lit$Definition of nuclear fusion$lit$,
-      $lit$Why fusion needs very high temperatures$lit$,
-      $lit$Energy of the deuterium-tritium reaction in joules$lit$,
-      $lit$Fuels in the most accessible fusion reaction$lit$,
-      $lit$Main advantages of fusion as an energy source$lit$,
-      $lit$Why fusion is hard to sustain$lit$,
-      $lit$How the Sun fuses hydrogen at lower temperatures$lit$,
-      $lit$Energy released per nucleon in a 17.6 MeV five-nucleon reaction$lit$,
-      $lit$Why fusion produces less long-lived waste$lit$,
-      $lit$Why the nuclei repel before they fuse$lit$,
-      $lit$How fusion compares with fission per kilogram of fuel$lit$,
-      $lit$What a tokamak does$lit$,
-      $lit$What plasma is$lit$,
-      $lit$Why fusion needs both high temperature and high density$lit$)
+      $lit$How photon energy is quoted in atomic physics$lit$,
+      $lit$Definition of activity$lit$,
+      $lit$Activity and the number of undecayed nuclei$lit$,
+      $lit$Definition of half-life$lit$,
+      $lit$Relation between the decay constant and the half-life$lit$,
+      $lit$Shape of the decay curve$lit$,
+      $lit$Nuclei remaining after two half-lives$lit$,
+      $lit$Number of undecayed nuclei after time t$lit$,
+      $lit$Whether half-life depends on the amount of sample$lit$)
   and not exists (select 1 from public.flashcard_progress fp where fp.flashcard_id = f.id);

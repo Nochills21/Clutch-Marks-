@@ -55,9 +55,22 @@ export function buildTeachHtml(markdown: string, format: (text: string) => strin
       continue;
     }
 
-    if (line.startsWith("### ")) {
+    // `##` through `######`. The original grammar only knew `###`, so a body
+    // written with `#### Question 1:` (the AI quiz feedback does exactly that)
+    // printed the hashes as text. Depth 1–2 becomes h2, 3 is h3, deeper is h4.
+    const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    if (heading) {
       closeList();
-      html.push(`<h3>${format(line.slice(4))}</h3>`);
+      const depth = heading[1].length;
+      const tag = depth <= 2 ? "h2" : depth === 3 ? "h3" : "h4";
+      html.push(`<${tag}>${format(heading[2])}</${tag}>`);
+      continue;
+    }
+    // A line of three or more `-`, `*` or `_` is a rule, not prose. Checked
+    // before the bullet forms so `---` is never read as an empty list item.
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      closeList();
+      html.push("<hr />");
       continue;
     }
     if (/^[-*] /.test(trimmed)) {

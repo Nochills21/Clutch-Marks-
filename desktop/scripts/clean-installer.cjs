@@ -11,7 +11,9 @@ const release = path.join(__dirname, "..", "release");
 if (!fs.existsSync(release)) process.exit(0);
 
 for (const name of fs.readdirSync(release)) {
-  if (/^Clutch Marks Setup .*\.(exe|exe\.blockmap)$/.test(name)) {
+  // The .7z is the NSIS payload. A failed compression leaves a partial archive
+  // that the next run would append to instead of rebuilding.
+  if (/^(Clutch Marks Setup .*\.(exe|exe\.blockmap)|clutchmarks-desktop-.*\.nsis\.7z)$/.test(name)) {
     fs.rmSync(path.join(release, name), { force: true });
     console.log(`removed stale ${name}`);
   }

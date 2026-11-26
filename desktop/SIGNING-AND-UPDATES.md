@@ -1,11 +1,17 @@
 # Signed releases and auto-update
 
-Status at 2026-11-11: the release path is implemented, but **no signed installer
+Status at 2026-11-25: the release path is implemented, and **no signed installer
 has been produced yet**. The owner has chosen a PFX certificate; it is not present
 on this machine and the GitHub secrets are not configured. The existing
 `desktop/release/Clutch Marks Setup 1.5.0.exe` is the older unsigned build and
 still shows the unknown-publisher warning. Nothing in this document changes that
 until the steps below are completed.
+
+Because the signed path cannot ship yet, installed builds get their update
+notice from the release manifest instead — an unsigned-safe browser download
+(`docs/app-updates.md`). It runs 14 s after launch, only when electron-updater
+has offered nothing, so a signed `latest.yml` release takes over automatically
+once one exists.
 
 ## What is wired
 
@@ -16,6 +22,7 @@ until the steps below are completed.
 | Signature proof | `desktop/scripts/verify-signature.cjs` | `Get-AuthenticodeSignature` must report `Valid` for the installer **and** the app exe, with a signer and timestamp |
 | Update runtime | `desktop/main.cjs` | Packaged app checks 10 s after launch, downloads in the background, then offers Restart / Later |
 | Update feed | `Nochills21/Clutch-Marks-Releases` | Public GitHub Releases; the code repo stays private |
+| Unsigned update path | `desktop/main.cjs` + `desktop/update-manifest.cjs` | Reads `https://clutchmarks.study/downloads/releases.json` 14 s after launch and offers the newer installer as a browser download when electron-updater has nothing to offer. This is the path that works before a certificate exists. See `docs/app-updates.md`. |
 | Release workflow | `.github/workflows/desktop-release.yml` | Windows runner; signed build; verifies signature and `latest.yml`; publishes |
 | Artifact metadata | `electron-builder` + `desktop/scripts/verify-update-metadata.cjs` | Requires `app-update.yml`, `publisherName`, `latest.yml`, a matching version and SHA-512 |
 
@@ -173,6 +180,26 @@ is re-signed by Microsoft, so no certificate is bought or managed.
 4. Upload the `.appx` in Partner Center, fill in the listing and age/content
    ratings, and submit. Certification re-signs the package, so the result
    installs with no SmartScreen prompt and updates through the Store.
+
+Measured 2026-11-25 with a placeholder identity (`STORE_PUBLISHER=CN=00000000-…`,
+`STORE_IDENTITY_NAME=TestPublisher.ClutchMarks`): `npm run dist:store` built
+`release-store/Clutch Marks 2.0.2.appx` (160 MB, x64, deliberately unsigned) and
+`verify:store` read `Identity Name`/`Publisher`/`Version 2.0.2.0` and
+`Windows.Desktop 10.0.17763.0 … 10.0.22621.0` back out of the manifest. So the
+pipeline is finished and the only missing input is the real Product identity from
+the account. Partner Center's Packages page accepts a bare `.appx` (it lists
+`.appx`, `.appxbundle`, `.appxupload` alongside the MSIX forms), which is what
+the script produces; a `.appxupload` is a recommendation, not a requirement, for
+a single x64 package.
+
+Until either route lands, the `.exe` on `/downloads` is still unsigned and every
+install hits SmartScreen, so the Windows card says how to continue (More info →
+Run anyway) instead of leaving the reader at the green wall. For signed EXE
+distribution outside the Store, Microsoft's current option is **Azure Artifact
+Signing** (formerly Trusted Signing), about $9.99/month, for organisations in the
+US/Canada/EU/UK and individuals in the US/Canada only; it builds reputation over
+time, so the first installs still warn. An OV/EV certificate has the same
+reputation trade-off, except EV.
 
 Two consequences of shipping through the Store:
 

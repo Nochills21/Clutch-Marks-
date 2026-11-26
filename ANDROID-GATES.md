@@ -40,8 +40,12 @@ Everything lives under `mobile/`; `dist/`, `src/`, `frontend/`, the root
   EXPECT: apk-signature: verified
   EVIDENCE: pending
 
-- [ ] G8: the APK installs and launches on a real Android phone
-  EVIDENCE: pending (manual — owner installs mobile/artifacts/*.apk, signs in, opens a quiz and an external link)
+- [ ] G8: the APK installs and signs in with Google on a real Android phone, through consent and the deep-link return
+  CHECK: node mobile/scripts/verify-google-signin.cjs --apk mobile/.toolchain/clutchmarks-authtest-debug.apk --wait 300
+  EXPECT: google-signin: PASS — provider=google, /dashboard; evidence in mobile/.toolchain/google-signin/<timestamp>/
+  RUNBOOK: docs/android-google-signin.md (maintenance-off build required; only clutchmarks.study is an authorised origin)
+  EVIDENCE: pending (needs the owner's phone and Google account; no credentials belong in this repo or chat)
+  SELF-TEST: PASS 2026-11-07 — mobile/.toolchain/google-signin/2026-11-07T14-28-51/report.txt (deep link + GoTrue exchange; not Google consent)
 
 - [ ] G9: the native sign-in deep-link parser accepts only our scheme and code
   CHECK: node node_modules/vitest/vitest.mjs run frontend/src/lib/nativeAuthUrl.test.ts

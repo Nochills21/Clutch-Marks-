@@ -29,7 +29,13 @@ const https = require("node:https");
 const ROOT = path.join(__dirname, "..");
 const argv = process.argv.slice(2);
 const APPLY = argv.includes("--apply");
-const paths = argv.filter((a) => !a.startsWith("--"));
+// The generated SQL goes to .freebuff-tmp, not to the tracked
+// .freebuff/seed-topic-cards.sql: a dry run used to overwrite the committed
+// file, so merely previewing a deck rewrote a repo artefact. `--out <path>`
+// still writes wherever a caller asks.
+const OUT_AT = argv.indexOf("--out");
+const OUT = path.join(ROOT, OUT_AT === -1 ? ".freebuff-tmp/seed-topic-cards.sql" : argv[OUT_AT + 1]);
+const paths = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--out");
 if (!paths.length) {
   console.error("usage: node .freebuff/seed-topic-cards.cjs <module.cjs> [...] [--apply]");
   process.exit(1);
@@ -80,8 +86,13 @@ function lit(value) {
   return `$${tag}$${value}$${tag}$`;
 }
 
+// Only claim a tag when the deck actually carries one: several subjects have no
+// syllabus statements at all, and a deck whose copy promises a Tag line it does not
+// show is a small lie in the student's face.
 const description = (m) =>
-  `Recall cards for ${m.setTitle.replace(/ — Key Terms & Definitions$/, "")}, each tagged with the specification statement it covers.`;
+  m.cards.some((c) => c.t)
+    ? `Recall cards for ${m.setTitle.replace(/ — Key Terms & Definitions$/, "")}, each tagged with the specification statement it covers.`
+    : `Recall cards for ${m.setTitle.replace(/ — Key Terms & Definitions$/, "")}, drawn from this topic's notes.`;
 
 const topicCte = (m) => `t as (
   select t.id from public.topics t
@@ -133,10 +144,10 @@ where f.set_id = fs.id and fs.topic_id = t.id and sl.id = t.subject_level_id and
 }
 
 const sql = statements.join("\n\n") + "\n";
-const sqlPath = path.join(__dirname, "seed-topic-cards.sql");
-fs.writeFileSync(sqlPath, sql);
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, sql);
 const total = MODULES.reduce((n, m) => n + m.cards.length, 0);
-console.log(`built ${MODULES.length} deck(s), ${total} cards, ${sql.length} chars of SQL`);
+console.log(`built ${MODULES.length} deck(s), ${total} cards, ${sql.length} chars of SQL → ${path.relative(ROOT, OUT) || OUT}`);
 for (const m of MODULES) console.log(`  ${m.subject}/${m.level}/${m.topicSlug}: ${m.cards.length} cards · ${m.setTitle}`);
 
 if (!APPLY) {
