@@ -426,17 +426,29 @@ describe("study pages", () => {
     expect(org?.sameAs).toContain("https://www.tiktok.com/@clutchmarks");
   });
 
-  it("lists every public page in the shipped sitemap, and nothing else", () => {
-    // Since the sign-in wall (2026-11-16) the study, topic and paper pages are
-    // noindex, so the sitemap is the public pages only — a sitemap entry for a
-    // page Google is told not to index is a contradiction it resolves by
+  it("lists every indexable page in the shipped sitemap, and nothing else", () => {
+    // The build writes dist/sitemap.xml from the manifests (2026-11-25), because
+    // a checked-in file cannot name the ~850 hub and topic URLs — while it was
+    // copied through unchanged the site advertised 8 URLs and told Google not to
+    // index the 3,383 pages it had just written. Both directions are asserted:
+    // an indexable page that is missing is a page nobody is told about, and a
+    // listed page that forbids indexing is a contradiction Google resolves by
     // distrusting the whole file.
     const listed = [...read("/dist/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (m) => new URL(m[1]).pathname,
     );
-    const expected = ROUTE_META.filter((m) => !m.noindex && !isPlaceholder(m.path)).map(
-      (m) => m.path,
-    ).sort();
+    const expected = [
+      ...ROUTE_META.filter((m) => !m.noindex && !isPlaceholder(m.path)).map((m) => m.path),
+      ...LEVEL_MANIFEST.filter((level) => !levelHead(level).noindex).map((level) => levelPath(level)),
+      ...TOPIC_MANIFEST.flatMap((topic) =>
+        TOPIC_PAGE_KINDS.filter((kind) => !topicHead(topic, kind).noindex).map((kind) =>
+          topicHead(topic, kind).path,
+        ),
+      ),
+      ...PAST_PAPER_PAGE_MANIFEST.filter((paper) => !paperHead(paper).noindex).map(
+        (paper) => paperHead(paper).path,
+      ),
+    ].sort();
 
     expect([...listed].sort()).toEqual(expected);
     expect(new Set(listed).size, "the sitemap repeats a URL").toBe(listed.length);

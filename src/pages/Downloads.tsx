@@ -6,6 +6,7 @@
 // stores the address server-side (`download_leads`), and the device only keeps a
 // "unlocked" flag so a returning visitor skips the gate.
 import { useEffect, useState } from "react";
+import { PublicFooterLinks } from "@/components/PublicFooterLinks";
 import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -238,6 +239,11 @@ export default function Downloads() {
           </Card>
         </div>
       )}
+      {/* This page sits outside PublicShell, so it carries the footer links
+          itself — /support must be reachable from here too. */}
+      <footer className="border-t border-border/60 pt-5">
+        <PublicFooterLinks />
+      </footer>
     </main>
   );
 }

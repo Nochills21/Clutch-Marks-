@@ -13,7 +13,7 @@ const SITE_URL = Deno.env.get("SITE_URL") ?? "https://clutchmarks.study";
 const FROM = Deno.env.get("WELCOME_FROM_EMAIL") ?? "Clutch Marks <onboarding@resend.dev>";
 // Same monitored inbox as SITE.supportEmail; Reply-To makes a reply reach a
 // person rather than the sending identity, which nobody reads.
-const SUPPORT_EMAIL = Deno.env.get("SUPPORT_EMAIL") ?? "clutchmarks.support@gmail.com";
+const SUPPORT_EMAIL = Deno.env.get("SUPPORT_EMAIL") ?? "support@clutchmarks.study";
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 

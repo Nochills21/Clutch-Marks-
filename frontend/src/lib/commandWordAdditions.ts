@@ -15,20 +15,28 @@ export interface CommandWordNote {
 }
 
 /**
- * Command words observed in live `questions.question_text` rows on 2026-11-12.
- * The list is mostly first words, after punctuation was normalised (`explain,`
- * becomes `explain`), plus `name`, `identify` and `determine`, which appear as
- * imperatives inside scenario-based prompts. `deduce` is kept as an extra
- * because it is a standard command word even though the current bank did not
- * have a question using it.
+ * Command words observed in live `questions.question_text` rows, re-audited
+ * 2026-11-25 across all 7,589 stems.
+ *
+ * The first audit (2026-11-12) read first words only, so it caught the low-
+ * frequency imperatives (`name`, `identify`, `determine`) but missed verbs the
+ * bank uses inside a stem — `list`, `contrast`, `measure`, `predict`, `order`,
+ * `record`, `label`, `plot`, `match` and `analyse` all appear there and had no
+ * page entry, while the page claimed to cover every command word in the bank.
+ * The words below are the ones the re-audit found in real stems (counts: order
+ * 47, list 22, measure 20, predict 17, contrast 10, record 7, label 4, analyse
+ * 3, plot 3, match 2). `deduce` stays as an extra: it is a standard command
+ * word even though the bank has no question using it.
  */
 export const AUDITED_EXAM_COMMAND_WORDS = [
+  "analyse",
   "calculate",
   "choose",
   "classify",
   "compare",
   "complete",
   "construct",
+  "contrast",
   "convert",
   "describe",
   "differentiate",
@@ -45,8 +53,16 @@ export const AUDITED_EXAM_COMMAND_WORDS = [
   "identify",
   "integrate",
   "justify",
+  "label",
+  "list",
+  "match",
+  "measure",
   "name",
+  "order",
+  "plot",
+  "predict",
   "prove",
+  "record",
   "select",
   "show",
   "simplify",
@@ -204,6 +220,46 @@ export const COMMAND_WORD_NOTES: Record<string, CommandWordNote> = {
   determine: {
     example: "Determine the nature of the stationary point of y = x² − 4x at x = 2: d²y/dx² = 2, so it is a minimum.",
     context: "Maths, Physics and Chemistry: establish a value or property from the data, showing the decisive step.",
+  },
+  list: {
+    example: "List two products of the complete combustion of methane: carbon dioxide and water.",
+    context: "Chemistry and Biology: a counted answer, where each correct item is a mark and extra items are not read.",
+  },
+  contrast: {
+    example: "Contrast diffusion and osmosis: diffusion moves any particle down a gradient, whereas osmosis moves only water across a partially permeable membrane.",
+    context: "Biology and Chemistry: two-sided differences, where a one-sided description scores half at best.",
+  },
+  measure: {
+    example: "Measure the length of the block with a ruler: 4.2 cm, read to the nearest millimetre.",
+    context: "Physics and Chemistry practicals: a reading taken from the instrument, quoted to the resolution it can show.",
+  },
+  record: {
+    example: "Record the burette reading before and after the titration in the table, with the volume in the column heading.",
+    context: "Practical papers in Chemistry, Biology and Physics: a table entry, not a sentence about the experiment.",
+  },
+  predict: {
+    example: "Predict the current when the resistance halves at the same voltage: it doubles.",
+    context: "Physics and Maths: an outcome from the stated pattern, where saying what the prediction rests on carries the mark.",
+  },
+  order: {
+    example: "Order the stages of mitosis: prophase, metaphase, anaphase, telophase.",
+    context: "Biology and Physics: a sequence the question defines, where one swapped pair loses the mark.",
+  },
+  label: {
+    example: "Label the part of the leaf where most photosynthesis happens: the palisade mesophyll.",
+    context: "Biology and Physics diagrams: a term written on the right part of the figure, spelled as the syllabus spells it.",
+  },
+  plot: {
+    example: "Plot the (time, temperature) pairs on the axes supplied and draw a smooth curve through them.",
+    context: "Practical analysis in Physics, Chemistry and Biology: points from a table placed on a scaled grid.",
+  },
+  match: {
+    example: "Match each gas to its test: hydrogen — lighted splint pops; oxygen — glowing splint relights.",
+    context: "Chemistry, Biology and Computer Science: one-to-one pairs from two lists, with every item used once.",
+  },
+  analyse: {
+    example: "Analyse the table: the rate doubles every 10 °C up to 40 °C and then falls, so 40 °C is the optimum.",
+    context: "Physics, Chemistry and Biology data questions: the parts of a pattern and what each one shows.",
   },
 };
 
@@ -732,6 +788,186 @@ export const ADDITIONAL_COMMAND_WORDS: CommandWord[] = [
         ],
         answer: 0,
         why: "The mean is the total divided by the number of values: 4 + 7 + 9 + 12 = 32, and 32 ÷ 4 = 8. The other options add without dividing or choose an unrelated value.",
+      },
+    ],
+  },
+  {
+    word: "list",
+    wants: "Give the items the question asks for, one per line, without explaining any of them.",
+    shape: "A short set of named items — as many as the marks or the wording asks for — each one earning its mark.",
+    trap: "Writing a paragraph that mentions the items, so the examiner has to hunt for them, or giving more items than the question allows.",
+    drills: [
+      {
+        prompt: "List two greenhouse gases released by burning fossil fuels. (2 marks)",
+        options: [
+          "Methane and ozone",
+          "Carbon dioxide and methane",
+          "Carbon dioxide and oxygen",
+          "Nitrogen and argon",
+        ],
+        answer: 1,
+        why: "Burning fossil fuels releases carbon dioxide, and methane is the other greenhouse gas on the list. Oxygen and nitrogen are not greenhouse gases, and ozone is not a product of combustion here.",
+      },
+    ],
+  },
+  {
+    word: "contrast",
+    wants: "Say how two things differ, giving both sides of every difference you name.",
+    shape: "Paired statements that name the difference outright: “A is … whereas B is …”.",
+    trap: "Describing each one in turn and leaving the reader to infer the difference — that is a description, and the comparison marks go unearned.",
+    drills: [
+      {
+        prompt: "Contrast ionic and covalent bonding. (2 marks)",
+        options: [
+          "Ionic bonds are strong and covalent bonds are weak",
+          "Ionic compounds conduct electricity and covalent compounds do not",
+          "Ionic bonding transfers electrons between atoms, whereas covalent bonding shares electron pairs",
+          "Ionic bonding happens between non-metals and covalent bonding between metals",
+        ],
+        answer: 2,
+        why: "The contrast is the electron behaviour on both sides: transfer versus sharing. The strength and conduction claims are not true in general, and the last option reverses the usual metal/non-metal pattern.",
+      },
+    ],
+  },
+  {
+    word: "measure",
+    wants: "Take a reading from the apparatus and quote it, rather than working the value out.",
+    shape: "The reading itself, with its unit and no more decimal places than the instrument can show.",
+    trap: "Calculating a value instead of reading the scale, or quoting a precision the instrument does not have.",
+    drills: [
+      {
+        prompt: "A measuring cylinder's scale reads 46 mL with the meniscus at eye level. Measure the volume. (1 mark)",
+        options: [
+          "46 mL",
+          "46.0 mL, read to 0.1 mL",
+          "23 mL, half the cylinder",
+          "About 50 mL",
+        ],
+        answer: 0,
+        why: "The measurement is what the scale shows: 46 mL. A tenth of a millilitre needs a burette, and “about” is not a reading at all.",
+      },
+    ],
+  },
+  {
+    word: "record",
+    wants: "Write down what you observe or measure, in the table or space the question provides.",
+    shape: "The value or observation entered against the right row, with the unit in the heading rather than repeated in every cell.",
+    trap: "Writing the observation as prose when a table is given, or dropping the unit so the number cannot be read.",
+    drills: [
+      {
+        prompt: "A solution cools from 24 °C to 18 °C as a salt dissolves. Record the temperature change. (1 mark)",
+        options: [
+          "-6 °C",
+          "6 °C, the fall from 24 °C to 18 °C",
+          "42 °C, the two readings added",
+          "24 °C, the starting temperature",
+        ],
+        answer: 1,
+        why: "The change is the difference between the readings, 24 − 18 = 6 °C, and “change” is recorded as a fall. Copying both readings records the data, not the change.",
+      },
+    ],
+  },
+  {
+    word: "predict",
+    wants: "State what will happen next, using the pattern or result the question has given you.",
+    shape: "The expected outcome, plus the trend or result it follows from.",
+    trap: "Repeating the observation already given as if it were a prediction, or predicting without saying what it rests on.",
+    drills: [
+      {
+        prompt: "Doubling the length of a wire doubles its resistance. Predict the resistance of 4.0 m of the wire if 2.0 m measures 3.0 Ω. (1 mark)",
+        options: ["3.0 Ω", "1.5 Ω", "6.0 Ω", "12 Ω"],
+        answer: 2,
+        why: "The stated pattern doubles resistance with length, so doubling 2.0 m to 4.0 m gives 6.0 Ω. The others halve it, ignore the change or double it twice.",
+      },
+    ],
+  },
+  {
+    word: "order",
+    wants: "Arrange the items in the sequence the question specifies — size, time, or stage.",
+    shape: "The given items reordered, each used once, in the order the wording asks for.",
+    trap: "Sorting by the wrong criterion, or dropping an item so the list comes out one short.",
+    drills: [
+      {
+        prompt: "Order these stages of mitosis: anaphase, prophase, telophase, metaphase. (1 mark)",
+        options: [
+          "Prophase, metaphase, anaphase, telophase",
+          "Prophase, anaphase, metaphase, telophase",
+          "Metaphase, prophase, anaphase, telophase",
+          "Anaphase, metaphase, telophase, prophase",
+        ],
+        answer: 0,
+        why: "Chromosomes condense (prophase), line up (metaphase), separate (anaphase), then the nuclei re-form (telophase). Every other option swaps two of those stages.",
+      },
+    ],
+  },
+  {
+    word: "label",
+    wants: "Write the name on the diagram at the point the question indicates.",
+    shape: "The correct term on the right part of the figure, spelled the way the syllabus spells it.",
+    trap: "Naming the whole organ when the part is what the mark is for, or putting the label on the wrong structure.",
+    drills: [
+      {
+        prompt: "Label the vessel that carries oxygenated blood from the lungs to the left atrium. (1 mark)",
+        options: ["Pulmonary artery", "Pulmonary vein", "Vena cava", "Aorta"],
+        answer: 1,
+        why: "The pulmonary vein returns oxygenated blood from the lungs. The pulmonary artery carries deoxygenated blood to them, and the vena cava and aorta belong to the body circuit.",
+      },
+    ],
+  },
+  {
+    word: "plot",
+    wants: "Mark the data points on the axes provided and draw the line or curve the question asks for.",
+    shape: "Points placed from the table on labelled axes with a sensible scale, then a line or curve of best fit.",
+    trap: "Joining neighbours with straight segments when a smooth curve is expected, or misreading the scale so the points sit in the wrong place.",
+    drills: [
+      {
+        prompt: "A table gives the points (1, 2), (2, 4), (3, 6) and (4, 8). Plot them and draw the line. (2 marks)",
+        options: [
+          "Plot all four points, then draw one straight line through the origin that passes through them",
+          "Plot the points and join each neighbour with its own straight segment",
+          "Plot only the first and last points and join those two",
+          "Plot the points on axes with no scale marked",
+        ],
+        answer: 0,
+        why: "Every pair has the same ratio, so one straight line through the origin fits all four points. Segment-by-segment joining hides the relationship, and two points are not a plot of the data.",
+      },
+    ],
+  },
+  {
+    word: "match",
+    wants: "Pair each item in one list with the single item in the other that belongs with it.",
+    shape: "Each pair stated, with every item used once: a term and its partner, or a term and its meaning.",
+    trap: "Using one item twice, or pairing on a surface similarity instead of the relationship the question is testing.",
+    drills: [
+      {
+        prompt: "Match each enzyme to the substrate it acts on: amylase, catalase. (2 marks)",
+        options: [
+          "Amylase — hydrogen peroxide; catalase — starch",
+          "Amylase — starch; catalase — hydrogen peroxide",
+          "Amylase — protein; catalase — starch",
+          "Amylase — starch; catalase — starch",
+        ],
+        answer: 1,
+        why: "Amylase digests starch and catalase breaks down hydrogen peroxide. The other pairs swap them, or give substrates those enzymes do not act on.",
+      },
+    ],
+  },
+  {
+    word: "analyse",
+    wants: "Break the data or argument into its parts and say what each part shows.",
+    shape: "Statements about the parts — trend, anomaly, control — tied to the numbers, ending in what they mean together.",
+    trap: "Reading the table row by row without saying what the pattern shows, which is a description rather than an analysis.",
+    drills: [
+      {
+        prompt: "A graph shows reaction rate rising with temperature to 40 °C, then falling sharply. Analyse the pattern. (2 marks)",
+        options: [
+          "The rate rises at first and later falls",
+          "The rate is highest at 40 °C",
+          "The rate is unaffected by temperature until 40 °C",
+          "The rate rises to 40 °C because collisions become more frequent, then falls as the enzyme denatures",
+        ],
+        answer: 3,
+        why: "An analysis names both parts and the cause of each: more frequent collisions up to the optimum, then denaturation. Stating the rise and fall is the description the analysis has to explain.",
       },
     ],
   },

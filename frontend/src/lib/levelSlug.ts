@@ -60,6 +60,33 @@ export function levelAliasCodes(slug: string): SubjectLevelCode[] {
 }
 
 /**
+ * The level row a URL segment names, when a subject has rows for both codes.
+ *
+ * `ol` and `igcse` ask for both `OL` and `IGCSE` (ALIAS_GROUPS), and a subject
+ * can own both rows — chemistry and biology carry a Cambridge `OL` level beside
+ * an Edexcel `IGCSE` one. Asking PostgREST for both with `limit(1)` returned
+ * whichever row the table happened to store first, so `/study/chemistry/ol/
+ * states-of-matter/quiz` resolved the Edexcel row, redirected to `/igcse/…`,
+ * and then answered "Topic not found on this level" — a canonical address in
+ * the sitemap leading to a dead page. Prefer the row whose own segment is the
+ * one in the address; fall back to the first row only when no spelling matches.
+ */
+export function pickLevelRow<T extends { level: string }>(rows: T[] | null | undefined, urlSlug: string): T | null {
+  const list = rows ?? [];
+  if (list.length === 0) return null;
+  const wanted = decodeURIComponent(urlSlug ?? "").trim().toLowerCase();
+  const exact = list.find((row) => canonicalLevelSlug(row.level) === wanted);
+  if (exact) return exact;
+  // A spelled-out alias (`o-level`) matches no canonical segment; resolve it to
+  // its codes in ALIAS_GROUPS order and take the first row that exists.
+  for (const code of levelAliasCodes(wanted)) {
+    const row = list.find((candidate) => candidate.level.trim().toUpperCase() === code);
+    if (row) return row;
+  }
+  return list[0];
+}
+
+/**
  * True when a resolved row is being served at a non-canonical address.
  *
  * The comparison is against the row's own segment, not against the alias table:

@@ -1,68 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Canonical, publicly reachable routes only. The previous sitemap listed
-       client-side redirects (/homework, /revision, /heatmap, /smart-revision),
-       a path with no route at all (/calendar -> 404), and the
-       sign-in page (/auth), which is now noindex. Those are handled by 301
-       redirects in vercel.json instead, so crawlers never index a redirect.
+  <!-- The literal routes only. This file is the fallback a local/static preview
+       serves and the thing seoConsistency.test.ts can check; the build replaces
+       dist/sitemap.xml with every indexable page it wrote (the ~850 topic and
+       hub URLs come from the committed manifests, so a checked-in file could
+       never list them). plugins/seoIndexDirectives.ts fails the build if the two
+       disagree in either direction.
 
-       /flashcards, /practice and /study-planner are deliberately absent too:
-       they sit behind <ApprovalGate>, which redirects a signed-out visitor to
-       /auth, so a crawl of one only ever sees that redirect. They carry
-       noindex in ROUTE_META; seoConsistency.test.ts holds both halves of that
-       rule to the route table.
+       Indexable: these entries, plus /study/:subject/:level and each topic's
+       notes and quiz pages. NOT indexable, so deliberately absent: the
+       past-paper archive and per-paper pages (the owner keeps the archive out of
+       search), and every account-scoped page (/progress, /practice,
+       /study-planner, /settings, /dashboard, /leaderboard, /feedback,
+       /announcements, /auth, /reset-password) — those carry `noindex` instead of
+       a Disallow, because a Disallow would block the fetch and hide the noindex.
 
-       The 300 /study/:subject/:level/:topic/(notes|quiz|papers) URLs are NOT
-       listed here: they depend on which topics the live database holds, and
-       this file is checked in. plugins/prerender-seo.ts appends them at build
-       time from the committed topic manifest, so the sitemap the site serves
-       lists ~310 URLs while this file stays the literal-route fallback that
-       seoConsistency.test.ts can check.
-
-       <lastmod> is a freshness signal that makes Google recrawl the page and
-       replace a stale result title. The prerender plugin refreshes it with the
-       build date, so the checked-in value is only a fallback for local/static
-       previews — either way it must stay a real date (YYYY-MM-DD). -->
+       <lastmod> is a freshness signal, and for these literal routes it is the
+       date the page last changed — the build keeps the value that is checked in
+       here rather than stamping every deploy. -->
   <url>
     <loc>https://clutchmarks.study/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-    <url>
+  <url>
     <loc>https://clutchmarks.study/pricing</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-    <url>
+  <url>
     <loc>https://clutchmarks.study/downloads</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-    <url>
+  <url>
+    <loc>https://clutchmarks.study/subjects</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/notes</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/quizzes</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/flashcards</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/lessons</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/pseudocode</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/support</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://clutchmarks.study/privacy</loc>
     <lastmod>2026-10-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-    <url>
+  <url>
     <loc>https://clutchmarks.study/terms</loc>
     <lastmod>2026-10-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-    <url>
+  <url>
     <loc>https://clutchmarks.study/refunds</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-    <url>
+  <url>
     <loc>https://clutchmarks.study/data-rights</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-  </urlset>
+</urlset>

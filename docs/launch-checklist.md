@@ -35,7 +35,8 @@ you (or the domain) · 🔧 = I can do it on your word (~time estimate).
   needed; it cannot work while the Cloudflare zone is inactive. Set the
   forwarding destination in the Resend dashboard if it isn't already — the
   address published on the site and in the legal notices is
-  `clutchmarks.support@gmail.com` (`SITE.supportEmail`).
+  `support@clutchmarks.study` (`SITE.supportEmail`), which forwards to the
+  monitored mailbox.
 
 ## 2. Pre-launch verification (I run these once the domain is live)
 

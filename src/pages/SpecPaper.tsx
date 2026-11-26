@@ -20,7 +20,7 @@ import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSub
 import { SubjectGate } from "@/components/SubjectGate";
 import { useMySubjects } from "@/hooks/useMySubjects";
 import { LEVEL_LABELS, subjectAccent, subjectIcon, type SubjectLevelCode } from "@/lib/subjects";
-import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
+import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "@/lib/levelSlug";
 import { specPaperSlug } from "@/lib/specPaperUrls";
 import { loadFailureMessage } from "@/lib/net";
 import { ArrowLeft, ArrowRight, BookOpen, FileText } from "lucide-react";
@@ -76,15 +76,14 @@ export default function SpecPaper() {
         .from("subject_levels")
         .select("*")
         .eq("subject_id", subj.id)
-        .in("level", levelAliasCodes(level))
-        .limit(1);
+        .in("level", levelAliasCodes(level));
       if (!active) return;
       if (slError) {
         setLoadError(loadFailureMessage("this paper", slError));
         setLoading(false);
         return;
       }
-      const levelRow = sl?.[0] ?? null;
+      const levelRow = pickLevelRow(sl, level);
       setSubjectLevel(levelRow);
       if (!levelRow) {
         setLoading(false);

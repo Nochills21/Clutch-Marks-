@@ -1,0 +1,18 @@
+{
+  "site": "2.0.2",
+  "generatedAt": "2026-11-25",
+  "android": {
+    "version": "2.0.2",
+    "url": "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download/v2.0.2-downloads/clutchmarks-2.0.2-release.apk",
+    "size": 24150002,
+    "sha256": "a355d6123fc2f5b8fa65b8c3ec4ec67d70ecdfe46e8ca47251520d0caf8e50e4",
+    "notes": "Android 2.0.2 and the Windows installer 2.0.1."
+  },
+  "windows": {
+    "version": "2.0.1",
+    "url": "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download/v2.0.1-downloads/Clutch-Marks-Setup-2.0.1.exe",
+    "size": 113804308,
+    "sha256": null,
+    "notes": "Android 2.0.2 and the Windows installer 2.0.1."
+  }
+}

@@ -82,7 +82,12 @@ export const DOWNLOAD_APPS: readonly DownloadApp[] = [
     action: "Download for Windows",
     // The version is the card's meta line now, so this note says only what it
     // adds: the installer needs no administrator rights.
-    note: "Installs for your user account; no admin rights needed.",
+    // Unsigned until the Microsoft Store submission lands (or a certificate is
+    // bought), so Windows shows its "protected your PC" wall for every install.
+    // Saying how to get past it is the only thing the card can do about that
+    // today; the Store package is what removes the wall.
+    note:
+      'Installs for your user account; no admin rights needed. If Windows shows "Windows protected your PC", choose More info → Run anyway — the installer is not code-signed yet.',
     warning: "This build is not code-signed, so Windows may show a SmartScreen warning.",
   },
 ] as const;

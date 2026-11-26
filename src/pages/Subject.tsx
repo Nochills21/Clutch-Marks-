@@ -15,7 +15,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { BrandBars } from "@/components/BrandBars";
 import { subjectIcon, subjectAccent, LEVEL_LABELS, type SubjectLevelCode } from "@/lib/subjects";
 import { levelHead } from "@/lib/levelSeo";
-import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
+import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "@/lib/levelSlug";
 import { topicNotesPath, topicQuizPath, topicSlugOf } from "@/lib/topicUrls";
 import { specPaperPath } from "@/lib/specPaperUrls";
 import { usePreviewSlice, PreviewLimit, usePlanAccess } from "@/components/PreviewLimit";
@@ -116,10 +116,12 @@ export default function Subject() {
       // canonical address. Before this, /study/chemistry/igcse answered
       // "Level not found" for a page that existed.
       const { data: sl, error: slError } = await supabase
-        .from("subject_levels").select("*").eq("subject_id", subj.id).in("level", levelAliasCodes(level)).limit(1);
+        .from("subject_levels").select("*").eq("subject_id", subj.id).in("level", levelAliasCodes(level));
       if (!active) return;
       if (slError) { setLoadError(loadFailureMessage("this subject", slError)); setLoading(false); return; }
-      const levelRow = sl?.[0] ?? null;
+      // Both `OL` and `IGCSE` rows can exist on one subject; prefer the one the
+      // address spells instead of whichever row the table returns first.
+      const levelRow = pickLevelRow(sl, level);
       setSubjectLevel(levelRow);
       if (!levelRow) { setLoading(false); return; }
 

@@ -9,6 +9,7 @@
 import { Link, Outlet } from "react-router-dom";
 import { ArrowRight, LayoutDashboard, LogOut } from "lucide-react";
 import { BrandLockup } from "@/components/BrandMark";
+import { PublicFooterLinks } from "@/components/PublicFooterLinks";
 import { SiteCopyright } from "@/components/SiteCopyright";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
@@ -62,8 +63,11 @@ export function PublicShell() {
       <main className="container max-w-5xl px-4 py-10">
         <Outlet />
       </main>
+      {/* The footer is the only route a signed-out visitor has to /support: the
+          sidebar's Support link needs an account. */}
       <footer className="border-t border-border/60">
-        <div className="container max-w-5xl px-4 py-5">
+        <div className="container max-w-5xl space-y-3 px-4 py-5">
+          <PublicFooterLinks />
           <SiteCopyright className="text-center text-xs text-muted-foreground" />
         </div>
       </footer>

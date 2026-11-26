@@ -272,7 +272,7 @@ export function StudentDashboard() {
 
   const quickActions = [
     { label: "Continue Lessons", icon: BookOpen, to: "/lessons", desc: "Pick up where you left off" },
-    { label: "Practice Quiz", icon: Brain, to: "/quizzes", desc: "Test your knowledge" },
+    { label: "Practise quiz", icon: Brain, to: "/quizzes", desc: "Test your knowledge" },
     { label: "Revision Materials", icon: Target, to: "/revision", desc: "Review key concepts" },
     { label: "Topic Notes", icon: BookOpen, to: "/notes", desc: "Search notes by subject and level" },
   ];
@@ -489,7 +489,7 @@ export function StudentDashboard() {
                           replace
                           title={
                             Number(r.ai_questions_total) > 0
-                              ? "Practice questions answered"
+                              ? "Practise questions answered"
                               : "No generated practice questions for this subject yet"
                           }
                         >

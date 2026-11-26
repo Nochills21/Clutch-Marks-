@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   hasStoredSession,
   isMarketingPath,
+  isPublicStudyPath,
   isSignedOutOkPath,
   shouldBootstrapAuth,
 } from "./authBootstrap";
@@ -47,30 +48,44 @@ describe("hasStoredSession", () => {
 });
 
 describe("public routes", () => {
-  it("puts every study surface behind a sign-in", () => {
-    // The app is a signed-in product since 2026-11-16. These used to render for
-    // anonymous visitors so crawlers could read them; now AppLayout redirects
-    // them to /auth with a `next` back to the page.
+  it("opens the study surfaces a crawler is given", () => {
+    // 2026-11-25: the build hands Googlebot a full topic page, so a signed-out
+    // reader has to reach the same page — a page only the crawler can read is
+    // cloaking, and it was why those URLs ranked at position 1 with 0 clicks.
     for (const path of [
       "/subjects",
       "/lessons",
       "/notes",
-      "/notes/8b1c",
       "/quizzes",
-      "/past-papers",
-      "/past-papers/8b1c",
-      "/study/mathematics",
+      "/flashcards",
+      "/pseudocode",
+      "/study/mathematics/ol",
       "/study/chemistry/as/titration/notes",
       "/study/chemistry/as/titration/quiz",
       "/study/chemistry/as/titration/papers",
-      "/pseudocode",
     ]) {
-      expect(isSignedOutOkPath(path), path).toBe(false);
+      expect(isSignedOutOkPath(path), path).toBe(true);
+      expect(isPublicStudyPath(path), path).toBe(true);
     }
   });
 
-  it("does not treat account pages as public", () => {
-    for (const path of ["/dashboard", "/practice", "/settings", "/admin/users", "/auth", "/mastery"]) {
+  it("keeps the archive and the personal pages behind a sign-in", () => {
+    // The archive is the owner's exception: noindex, and not a surface a
+    // signed-out reader is offered. Everything personal stays gated too.
+    for (const path of [
+      "/past-papers",
+      "/past-papers/8b1c",
+      // One note's reader loads the note body, which is what a plan buys.
+      "/notes/8b1c",
+      "/dashboard",
+      "/practice",
+      "/progress",
+      "/study-planner",
+      "/settings",
+      "/admin/users",
+      "/auth",
+      "/mastery",
+    ]) {
       expect(isSignedOutOkPath(path), path).toBe(false);
     }
   });
@@ -81,10 +96,13 @@ describe("public routes", () => {
     }
   });
 
-  it("does not widen the marketing list by prefix", () => {
+  it("does not widen either list by prefix", () => {
+    // "/studying" and "/noteworthy" are not study routes; the public prefixes are
+    // the trailing-slash forms for exactly this reason.
     for (const path of ["/studying", "/noteworthy", "/past-papers-archive", "/pricing/extra", "/downloads/foo"]) {
       expect(isSignedOutOkPath(path), path).toBe(false);
       expect(isMarketingPath(path), path).toBe(false);
+      expect(isPublicStudyPath(path), path).toBe(false);
     }
   });
 });
@@ -97,14 +115,21 @@ describe("shouldBootstrapAuth", () => {
   });
 
   it("boots when the page needs to know who is signed in", () => {
-    // Content routes are gated now, so the redirect has to know the answer
-    // before it can decide to send the visitor to /auth.
-    expect(shouldBootstrapAuth("/study/mathematics/ol")).toBe(true);
-    expect(shouldBootstrapAuth("/subjects")).toBe(true);
+    // A gated route has to know the answer before it can redirect, and a public
+    // study page still wants the student's own view when they have one.
     expect(shouldBootstrapAuth("/past-papers")).toBe(true);
     expect(shouldBootstrapAuth("/dashboard")).toBe(true);
     expect(shouldBootstrapAuth("/auth")).toBe(true);
     expect(shouldBootstrapAuth("/admin/content-integrity")).toBe(true);
+  });
+
+  it("stays off for an anonymous reader on a public study page", () => {
+    // The page renders without a session, so there is no reason to pull the
+    // client down for someone who is not signing in (or signing up) yet.
+    expect(shouldBootstrapAuth("/subjects")).toBe(false);
+    expect(shouldBootstrapAuth("/study/mathematics/ol")).toBe(false);
+    expect(shouldBootstrapAuth("/study/chemistry/as/titration/quiz")).toBe(false);
+    expect(shouldBootstrapAuth("/quizzes")).toBe(false);
   });
 
   it("boots for an unknown route rather than guessing", () => {
@@ -119,5 +144,6 @@ describe("shouldBootstrapAuth", () => {
     localStorage.setItem(SESSION_KEY, JSON.stringify({ access_token: "x" }));
     expect(shouldBootstrapAuth("/")).toBe(true);
     expect(shouldBootstrapAuth("/notes")).toBe(true);
+    expect(shouldBootstrapAuth("/study/mathematics/ol")).toBe(true);
   });
 });

@@ -71,6 +71,33 @@ describe("cloudflare pages worker", () => {
     expect(apexRedirectFor("www.", "/", "")).toBeNull();
   });
 
+  it("never lets a missing file be cached", async () => {
+    const { withHeaders } = await worker();
+    // `/assets/(.*)` is immutable and status-blind; a 404 must still be no-store,
+    // or the browser keeps "this chunk does not exist" for its full max-age.
+    const notFound = withHeaders(
+      new Response("missing", { status: 404 }),
+      "/assets/index-DEADBEEF.js",
+      "clutchmarks.study",
+    );
+    expect(notFound.headers.get("Cache-Control")).toBe("no-store");
+    expect(notFound.headers.get("X-Content-Type-Options")).toBe("nosniff");
+
+    const gone = withHeaders(
+      new Response("gone", { status: 410 }),
+      "/assets/retired.js",
+      "clutchmarks.study",
+    );
+    expect(gone.headers.get("Cache-Control")).toBe("no-store");
+
+    const real = withHeaders(
+      new Response("export default 1", { status: 200 }),
+      "/assets/index-DEADBEEF.js",
+      "clutchmarks.study",
+    );
+    expect(real.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
+  });
+
   it("matches only the declared file-less route shapes", async () => {
     const { isFallbackPath } = await worker();
     expect(isFallbackPath("/admin/accounts")).toBe(true);

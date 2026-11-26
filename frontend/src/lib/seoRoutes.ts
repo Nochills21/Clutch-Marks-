@@ -290,20 +290,21 @@ export const ROUTE_META: RouteMeta[] = [
     description: "Completing sign-in.",
     noindex: true,
   },
-  // The app is behind a sign-in wall (2026-11-16), so these pages are noindex:
-  // a signed-out visitor is redirected to /auth, and advertising a page whose
-  // content only a logged-in account can see is cloaking. What a crawler is
-  // allowed to index is exactly what a logged-out visitor can read — see
-  // PUBLIC_STANDALONE_PATHS in authBootstrap.ts and public/sitemap.xml.
+  // The study surfaces are public and indexable since 2026-11-25: `AppLayout`
+  // renders them for a signed-out reader through `PublicShell`, so the page a
+  // crawler reads is the page a visitor gets. Before that the shell bounced every
+  // one of them to /auth while the build handed Googlebot 18 KB of content, which
+  // is cloaking — and Search Console showed the results: those URLs at position 1
+  // with 0 clicks. What stays noindex is account-scoped (progress, practice, the
+  // planner, settings, the dashboard) and the past-paper archive, which the owner
+  // keeps out of search on purpose.
   {
-    noindex: true,
     path: "/subjects",
     ogImage: "/og/subjects.png",
     title: "Subjects & Levels — Clutch Marks",
     description: `${subjectCoverage()}: lessons, revision materials, exams and the AI question bank for every topic.`,
   },
   {
-    noindex: true,
     path: "/lessons",
     ogImage: "/og/lessons.png",
     title: "Lessons — Clutch Marks",
@@ -320,7 +321,6 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
-    noindex: true,
     path: "/notes",
     ogImage: "/og/notes.png",
     title: "Topic Notes — Clutch Marks",
@@ -340,7 +340,6 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
-    noindex: true,
     path: "/quizzes",
     ogImage: "/og/quizzes.png",
     title: "Quizzes — Clutch Marks",
@@ -370,9 +369,8 @@ export const ROUTE_META: RouteMeta[] = [
     },
   },
   {
-    // A free, client-side interpreter for the boards' own pseudocode — but the
-    // page lives under AppLayout, so it is behind the sign-in wall with the rest.
-    noindex: true,
+    // A free, client-side interpreter for the boards' own pseudocode. It runs in
+    // the browser with no account, so it is public and indexable like the notes.
     path: "/pseudocode",
     title: "Pseudocode Interpreter — Clutch Marks",
     description:
@@ -384,15 +382,13 @@ export const ROUTE_META: RouteMeta[] = [
     title: "Flashcards — Clutch Marks",
     description:
       "Study key terms and concepts with spaced-repetition flashcards built for exam recall.",
-    // Behind <ApprovalGate>, which redirects a signed-out visitor to /auth. A
-    // crawler can only ever see that redirect, so the page must not be
-    // advertised as indexable (and stays out of the sitemap).
-    noindex: true,
+    // The deck catalogue renders for a signed-out reader; starting a review
+    // asks them to sign in. Indexable since 2026-11-25.
   },
   {
     path: "/practice",
     ogImage: "/og/practice.png",
-    title: "Practice — Clutch Marks",
+    title: "Practise — Clutch Marks",
     description:
       "Topic questions, smart drills on your weakest areas, and every question you got wrong or saved — one practice hub.",
     noindex: true,
@@ -415,19 +411,16 @@ export const ROUTE_META: RouteMeta[] = [
   // no jsonLd: the LearningResource + BreadcrumbList for a topic page is built
   // only in topicSeo.ts.
   {
-    noindex: true,
     path: "/study/:slug/:level",
     title: ":subject :levelLabel — Clutch Marks",
     description: "Lessons, revision materials, exams and a question bank for :subject :levelLabel.",
   },
   {
-    noindex: true,
     path: "/study/:slug/:level/:topic/notes",
     title: ":topic — Notes | :subject :levelLabel | Clutch Marks",
     description: "Revision notes, topic questions and past papers for :topic in :subject :levelLabel.",
   },
   {
-    noindex: true,
     path: "/study/:slug/:level/:topic/quiz",
     title: ":topic — Quiz | :subject :levelLabel | Clutch Marks",
     description:
@@ -470,6 +463,12 @@ export const ROUTE_META: RouteMeta[] = [
     title: "Refund Policy — Clutch Marks",
     description:
       "How Clutch Marks refunds work around the 3-day free trial: what is charged and when, cancelling during the trial, and how to request a refund.",
+  },
+  {
+    path: "/support",
+    title: "Customer support — Clutch Marks",
+    description:
+      "How to reach Clutch Marks support: email and response times, sign-in help, billing, refunds, app downloads, content reports and data requests.",
   },
   {
     path: "/downloads",

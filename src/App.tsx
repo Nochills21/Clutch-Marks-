@@ -18,6 +18,7 @@ import { AccentProvider } from "@/components/AccentProvider";
 import { UIProvider } from "@/components/UIProvider";
 import { useUI } from "@/components/UIProvider";
 import { AppearanceSync } from "@/components/AppearanceSync";
+import { AppUpdateNotice } from "@/components/AppUpdateNotice";
 import { SessionReplacedNotice } from "@/components/SessionReplacedNotice";
 import { isTransientError } from "@/lib/net";
 import { PublicShell } from "@/components/PublicShell";
@@ -75,6 +76,9 @@ const TermsOfService = lazy(() =>
 // The refund promise that sits alongside the 3-day trial. Public, like the other
 // legal documents: a reader must be able to check it before paying.
 const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
+// Public customer support: the URL the Microsoft Store lists for the Windows
+// app, so it must render without an account.
+const Support = lazy(() => import("./pages/Support"));
 // Where Stripe sends a student after Checkout: thank them, say when the first
 // payment is taken, then carry them to the dashboard. Transactional and
 // account-specific, so it gets no prerendered file (the noindex SPA fallback
@@ -246,6 +250,10 @@ const App = () => (
             <AuthProvider>
               {/* Explains the signed-out tab when a newer sign-in replaced it. */}
               <SessionReplacedNotice />
+              {/* Android only: says when a newer APK is published, downloads and
+                  verifies it, then hands the file to Android's installer (the
+                  system still asks the student to confirm). */}
+              <AppUpdateNotice />
               {/* Reads the account's mode, skin and accent once the session
                   exists, and writes them back when they change. Without this
                   mount the preferences were saved per device only. */}
@@ -271,6 +279,7 @@ const App = () => (
                     <Route path="/privacy" element={<PrivacyPolicy />} />
                     <Route path="/terms" element={<TermsOfService />} />
                     <Route path="/refunds" element={<RefundPolicy />} />
+                    <Route path="/support" element={<Support />} />
                     <Route path="/checkout/success" element={<CheckoutSuccess />} />
                     {/* PDPL: where the privacy notice sends a reader to exercise a right. */}
                     <Route path="/data-rights" element={<DataRights />} />
@@ -284,7 +293,6 @@ const App = () => (
                       marketing/legal pages render without an account. */}
                     <Route element={<ApprovalGate />}>
                       {/* Personal / account pages stay gated -- they are never indexed. */}
-                      <Route path="/flashcards" element={<Flashcards />} />
                       <Route path="/practice" element={<Practice />} />
                       <Route path="/study-planner" element={<StudyPlanner />} />
                       <Route path="/progress" element={<ProgressPage />} />
@@ -321,6 +329,10 @@ const App = () => (
                     <Route path="/notes" element={<Notes />} />
                     <Route path="/notes/:materialId" element={<NoteView />} />
                     <Route path="/quizzes" element={<Quizzes />} />
+                    {/* The deck catalogue is public (2026-11-25) so the indexed
+                        page is one a signed-out reader can actually open; starting
+                        a review still needs an account. */}
+                    <Route path="/flashcards" element={<Flashcards />} />
                     <Route path="/past-papers" element={<PastPapers />} />
                     <Route path="/past-papers/:paperId" element={<PastPaper />} />
                     <Route path="/pseudocode" element={<Pseudocode />} />

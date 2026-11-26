@@ -617,7 +617,7 @@ function ObjectiveReview({
                       </p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-muted-foreground">
                         <span>{new Date(row.occurred_at).toLocaleDateString()}</span>
-                        <span>· {row.source === "practice" ? "Practice" : "Quiz"}</span>
+                        <span>· {row.source === "practice" ? "Practise" : "Quiz"}</span>
                         {row.legacy && <span>· Imported snapshot</span>}
                         {row.delayed && <span>· Delayed</span>}
                         {row.selected_option === null ? (

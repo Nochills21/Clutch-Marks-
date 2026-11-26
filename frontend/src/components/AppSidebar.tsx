@@ -21,7 +21,6 @@ import { useEffect } from "react";
 import { BrandLockup } from "@/components/BrandMark";
 import { SiteCopyright } from "@/components/SiteCopyright";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
-import { SITE } from "@/lib/site";
 import { liveSocials } from "@/lib/socials";
 import { APP_VERSION } from "@/lib/changelog";
 
@@ -43,7 +42,7 @@ export const studentLinkGroups = [
       { title: "Notes", url: "/notes", icon: FileText },
       { title: "Flashcards", url: "/flashcards", icon: Layers },
       { title: "Quizzes", url: "/quizzes", icon: Brain },
-      { title: "Practice", url: "/practice", icon: Target },
+      { title: "Practise", url: "/practice", icon: Target },
       { title: "Past Papers", url: "/past-papers", icon: Archive },
       // The only page that runs code: pseudocode at the student's own level.
       { title: "Pseudocode lab", url: "/pseudocode", icon: Terminal },
@@ -166,7 +165,7 @@ function TikTokIcon({ className }: { className?: string }) {
   );
 }
 
-const SOCIAL_ICONS = {
+export const SOCIAL_ICONS = {
   instagram: Instagram,
   whatsapp: WhatsAppIcon,
   tiktok: TikTokIcon,
@@ -383,8 +382,8 @@ export function AppSidebar() {
             </a>
             <span className="text-sidebar-foreground/20 text-[12px] md:text-[11px]">·</span>
             <a
-              href={`mailto:${SITE.supportEmail}`}
-              title="Contact support"
+              href="/support"
+              title="Customer support"
               className="text-[12px] md:text-[11px] text-sidebar-foreground/65 hover:text-sidebar-foreground px-1"
             >
               Support

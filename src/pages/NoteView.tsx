@@ -16,6 +16,7 @@ import { stackTablesIn } from "@/lib/stackTables";
 import { NoteProgressBar } from "@/components/NoteProgressBar";
 import { WatermarkOverlay } from "@/components/WatermarkOverlay";
 import { ManuscriptHead, ManuscriptSection } from "@/components/StudyManuscript";
+import { KeywordExplainer } from "@/components/KeywordExplainer";
 import { buildCramSheet, describeCramSheet } from "@/lib/cramSheet";
 import { StudyLoadError } from "@/components/StudyLoadError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
@@ -24,13 +25,13 @@ import { useAuth } from "@/lib/auth";
 import { LEVEL_LABELS } from "@/lib/subjects";
 import { materialContentToHtml } from "@/lib/objectiveTeach";
 import { applyMathHtml } from "@/lib/mathText";
-import { topicNotesPath, topicSlugOf } from "@/lib/topicUrls";
+import { topicNotesPath, topicQuizPath, topicSlugOf } from "@/lib/topicUrls";
 import { fetchOpenableNoteIdsForLevel, isLockedNote } from "@/lib/noteAccess";
 import { fetchNoteBodies } from "@/lib/contentBodies";
 import { nextNote, orderLevelNotes, type LevelNote } from "@/lib/noteNavigation";
 import { usePlanAccess } from "@/hooks/useSubscription";
 import { useTeacherScope } from "@/hooks/useTeacherScope";
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, CheckCircle2, Download, Lock, RotateCcw, Sparkles, Timer } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, Brain, CheckCircle2, Download, Lock, RotateCcw, Sparkles, Timer } from "lucide-react";
 
 const CRAM_SECONDS = 5 * 60;
 const cramClock = (seconds: number) =>
@@ -396,6 +397,10 @@ export default function NoteView() {
   const level = topic?.subject_levels?.level ?? "";
   const levelLabel = level ? (LEVEL_LABELS[level as "OL"] ?? level) : "";
   const topicHref = topic && subject && level ? topicNotesPath(subject.slug, level, topicSlugOf(topic)) : null;
+  // Reading ends at next/previous note, which is a dead end for revision: the
+  // quiz on this topic is the next thing to do, so it is offered as an action
+  // rather than left to be found from the subject page.
+  const quizHref = topic && subject && level ? topicQuizPath(subject.slug, level, topicSlugOf(topic)) : null;
 
   // Reaching a locked note by direct URL lands here, so the page offers the
   // upgrade rather than the body the listing page refused to open.
@@ -546,6 +551,13 @@ export default function NoteView() {
         lede={topic?.name ? `Topic · ${topic.name}` : null}
         actions={
           <>
+            {quizHref && (
+              <Button asChild className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground">
+                <Link to={quizHref} title="Test yourself on this topic with marked exam-style questions">
+                  <Brain className="h-4 w-4" /> Test yourself
+                </Link>
+              </Button>
+            )}
             {topicHref && (
               <Button variant="outline" asChild className="gap-2">
                 <Link to={topicHref}>Open topic</Link>
@@ -663,8 +675,12 @@ export default function NoteView() {
           <div
             ref={attachStacking}
             className="cm-notes"
+            data-note-body
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }}
           />
+          {/* Hover, click or keyboard-focus a highlighted keyword and the note's
+              own sentence defining it opens over the term. */}
+          <KeywordExplainer selector="[data-note-body]" contentKey={html} />
           <div className="mt-8 flex flex-col gap-3 border-t border-border/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               {next ? (
@@ -674,6 +690,13 @@ export default function NoteView() {
               )}
             </p>
             <div className="flex flex-wrap items-center gap-2">
+              {quizHref && (
+                <Button size="sm" className="gap-2 bg-gradient-to-r from-primary to-[hsl(var(--neon-purple))] text-primary-foreground" asChild>
+                  <Link to={quizHref}>
+                    <Brain className="h-4 w-4" /> Test yourself on this topic
+                  </Link>
+                </Button>
+              )}
               {user ? (
                 <Button
                   variant="outline"

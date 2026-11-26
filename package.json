@@ -26,7 +26,7 @@
     "backup:content": "node scripts/backup-content.cjs",
     "preview": "vite preview",
     "preview:cloudflare": "npx wrangler pages dev dist --port 8788",
-    "deploy:cloudflare": "npx wrangler pages deploy dist --project-name clutchmarks",
+    "deploy:cloudflare": "npm run build:cloudflare && node scripts/deploy-cloudflare-pages.cjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:browser": "playwright test",
@@ -35,7 +35,9 @@
     "load:test": "node scripts/load-fixture-over-rest.cjs",
     "backup:db": "node scripts/db-backup.cjs",
     "restore:db": "node scripts/db-restore.cjs",
-    "check:note-angles": "node .freebuff/escape-bare-angles-in-notes.cjs --check"
+    "check:note-angles": "node .freebuff/escape-bare-angles-in-notes.cjs --check",
+    "release:manifest": "node scripts/write-release-manifest.cjs",
+    "check:release-manifest": "node scripts/write-release-manifest.cjs --check"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

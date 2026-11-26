@@ -83,11 +83,53 @@ npm run preview:cloudflare
 
 # Deploy; requires `npx wrangler login` or CLOUDFLARE_API_TOKEN in the env
 npm run deploy:cloudflare
+
+# Deploy an already-built dist (same checks, no rebuild)
+node scripts/deploy-cloudflare-pages.cjs [--host https://clutchmarks.pages.dev]
 ```
 
 `wrangler` is run through `npx` so it is not another runtime dependency. Do not
 commit a Cloudflare token; a Git-integrated project can build the same command
 without one, but the current `clutchmarks` project is Direct Upload.
+
+## Asset 404s during a deploy
+
+A deploy must not leave a visitor's browser holding a "this file does not exist"
+answer. Measured on 2026-11-26:
+
+- Pages serves static assets with `Cache-Control: public, max-age=14400,
+  must-revalidate` — the live `/assets/index-DCMv23NB.js` says exactly that. Four
+  hours is the asset TTL, not a 404 header.
+- A missing file already answers `404` with `Cache-Control: no-store`.
+
+The poisoning came from the rewrite layer: `public/_redirects` carried
+`/* /index.html 200`, which any deploy of a plain `npm run build` output shipped
+because it is copied from `public/`. A page that was open across a deploy asked
+for its chunk, the rewrite answered with the homepage as a **200**, and the
+browser stored that document under the `.js` URL for the four-hour asset TTL.
+The reload guard cannot clear a stored entry, and neither can a purge —
+Cloudflare's own documentation states that purging does not affect assets cached
+in a visitor's browser.
+
+Three rules keep this from happening again:
+
+1. **No 200 catch-all in `_redirects`.** `public/_redirects` is deleted, and the
+   generated `dist/_redirects` holds only the 301s. Only the worker rewrites, and
+   only the declared file-less shapes.
+2. **Every 404/410 is `no-store`.** `withHeaders` in `cloudflare/_worker.js`
+   overrides the header rules for those statuses. The `/assets/(.*)` rule is
+   immutable and status-blind, so without this a missing chunk would be cached
+   for a year, not four hours.
+3. **The previous build's chunks stay reachable.** `scripts/deploy-cloudflare-pages.cjs`
+   copies `.cloudflare-assets` (the last deployed `dist/assets`, gitignored) into
+   the new upload before deploying, so a page loaded from the previous build
+   still resolves its hashed chunks. The directory holds exactly two builds.
+
+The script also refuses a `dist` without `_worker.js`/`404.html`/`_redirects` or
+with a stale worker, deploys with `--branch main`, and then fetches the live host
+and fails unless a real asset is immutable, a missing asset is `no-store`, and an
+unknown route is a 404. That last check is the one that would have caught the
+worker-less deployment the project was actually serving.
 
 ## Maintenance deploys
 
@@ -123,6 +165,8 @@ Expected:
 - a real prerendered study URL → `200` with its canonical, not the fallback
 - `/auth` → `X-Robots-Tag: noindex, nofollow`
 - `/assets/<hash>.js` → `Cache-Control: public, max-age=31536000, immutable`
+- `/assets/<missing>.js` → `404` with `Cache-Control: no-store`
+- `/definitely-not-a-route` → `404` with `Cache-Control: no-store`
 
 `node scripts/probe-cloudflare-pages.cjs` runs the same checks through
 `wrangler pages dev` and is the gate to re-run after touching the worker.

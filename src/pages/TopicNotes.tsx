@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SEOHead } from "@/components/SEOHead";
 import { TopicBreadcrumb } from "@/components/TopicBreadcrumb";
 import { subjectAccent, LEVELS, LEVEL_LABELS, type SubjectLevelCode } from "@/lib/subjects";
-import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
+import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "@/lib/levelSlug";
 import { uniqueTopicPrefix } from "@/lib/topicLookup";
 import { ManuscriptHead } from "@/components/StudyManuscript";
 import { topicHead } from "@/lib/topicSeo";
@@ -154,10 +154,10 @@ export default function TopicNotes() {
           .eq("subject_id", subjectRow.id)
           // `igcse` and `ol` are one qualification (see @/lib/levelSlug): ask for
           // both, then redirect to whichever address the row actually lives at.
-          .in("level", levelAliasCodes(level ?? ""))
-          .limit(1);
+          // A subject can own both rows, so the one the address spells wins.
+          .in("level", levelAliasCodes(level ?? ""));
         if (slError) throw slError;
-        const levelRow = sl?.[0] ?? null;
+        const levelRow = pickLevelRow(sl, level ?? "");
         if (!levelRow) {
           setError("Level not found");
           setLoading(false);
@@ -493,7 +493,7 @@ export default function TopicNotes() {
             {
               to: `/practice?level=${subjectLevel.id}&topic=${topicId}&mode=incorrect`,
               icon: Target,
-              label: "Practice questions",
+              label: "Practise questions",
               hint: "Drill the bank, one question at a time",
             },
             {

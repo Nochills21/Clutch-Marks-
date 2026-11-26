@@ -26,9 +26,15 @@ import { loadFailureMessage } from "@/lib/net";
 import { levelLabel } from "@/lib/levels";
 import type { Tables } from "@/integrations/supabase/types";
 
+/** Decks a free plan may open the catalogue for, per subject-level. */
+const FREE_FLASHCARD_PREVIEW = 1;
+
 type FlashcardSetRow = Tables<"flashcard_sets"> & {
   topics?: { name: string } | null;
   flashcards?: { id: string }[];
+  /** Only a signed-out reader sees this: the public catalogue view carries the
+   *  count instead of the card rows. */
+  card_count?: number;
 };
 type ProgressRow = Pick<Tables<"flashcard_progress">, "ease_factor" | "interval_days" | "repetitions" | "next_review_at">;
 
@@ -79,8 +85,18 @@ export default function Flashcards() {
   const [studyComplete, setStudyComplete] = useState(false);
 
   const loadSets = useCallback(async () => {
+    // Signed-out readers get the catalogue view: deck titles, their topic and a
+    // card count. The tables themselves are authenticated-only (a deck's cards
+    // are the study material), and an empty list here is what shipped "No
+    // flashcard sets available" on a page Google is now offered.
+    const setsQuery = user
+      ? supabase.from("flashcard_sets").select("*, topics(name), flashcards(id)").order("created_at", { ascending: false })
+      : supabase
+          .from("flashcard_catalogue")
+          .select("id, topic_id, title, description, created_at, updated_at, topic_name, card_count")
+          .order("created_at", { ascending: false });
     const [setsRes, topicsRes, levelsRes] = await Promise.all([
-      supabase.from("flashcard_sets").select("*, topics(name), flashcards(id)").order("created_at", { ascending: false }),
+      setsQuery,
       supabase.from("topics").select("*").order("sort_order"),
       supabase.from("subject_levels").select("id, level"),
     ]);
@@ -88,13 +104,27 @@ export default function Flashcards() {
       report(setsRes.error ?? topicsRes.error ?? levelsRes.error);
       return;
     }
-    setSets(setsRes.data ?? []);
+    setSets(
+      (setsRes.data ?? []).map((row) => {
+        // The catalogue view flattens the topic join, so put it back in the shape
+        // the rest of the page reads.
+        const catalogue = row as Tables<"flashcard_sets"> & {
+          topic_name?: string | null;
+          card_count?: number;
+        };
+        if (!("topic_name" in catalogue)) return catalogue as FlashcardSetRow;
+        return {
+          ...catalogue,
+          topics: catalogue.topic_name ? { name: catalogue.topic_name } : null,
+        } as FlashcardSetRow;
+      }),
+    );
     setTopics(topicsRes.data ?? []);
     setSetsLoaded(true);
     const lv: Record<string, string> = {};
     (levelsRes.data ?? []).forEach((l) => { lv[l.id] = l.level; });
     setLevelById(lv);
-  }, [report]);
+  }, [user, report]);
 
   // Load due counts per set
   const loadDueCounts = useCallback(async () => {
@@ -138,7 +168,16 @@ export default function Flashcards() {
   useEffect(() => { loadSets(); loadDueCounts(); }, [loadSets, loadDueCounts]);
 
   const startStudy = async (setId: string) => {
-    if (!user) return;
+    // The catalogue is public (2026-11-25) so a signed-out reader can open a deck
+    // card. Saying nothing made the tap look broken; the schedule is the account's,
+    // so a review is exactly where an account starts.
+    if (!user) {
+      toast({
+        title: "Sign in to review these cards",
+        description: "The deck list is public. Spaced repetition keeps a schedule per account.",
+      });
+      return;
+    }
     const { data: cards, error: cardsError } = await supabase.from("flashcards").select("*").eq("set_id", setId).order("sort_order");
     const { data: prog, error: progError } = await supabase.from("flashcard_progress").select("*").eq("user_id", user.id);
     // Without this the deck came back empty and tapping a set did nothing.
@@ -316,14 +355,22 @@ export default function Flashcards() {
     }
     const limited = new Set<string>();
     for (const [, items] of byLevel) {
-      items.slice(0, FREE_PREVIEW_LIMIT).forEach((s) => limited.add(s.id));
+      // One deck per subject-level is the free preview. `FREE_PREVIEW_LIMIT` is 0,
+      // which is why this page used to show "No flashcard sets available" to a
+      // signed-out reader — the catalogue exists to be looked at.
+      items.slice(0, FREE_FLASHCARD_PREVIEW).forEach((s) => limited.add(s.id));
     }
     return scopedSets.filter((s) => limited.has(s.id));
-  }, [scopedSets, isPreview, hasPaid, topics, FREE_PREVIEW_LIMIT]);
+  }, [scopedSets, isPreview, hasPaid, topics]);
 
   // A zero-item plan slice still needs the upgrade card, not an empty catalogue
   // message. Past papers are the only free surface.
-  const planHidesAll = isPreview && !hasPaid && scopedSets.length > 0;
+  // A free plan used to get the upgrade card and nothing else, so the one page
+  // that lists what exists showed none of it — and a signed-out reader (the
+  // indexed version of this page) saw "Unlock 445 flashcard sets" instead of the
+  // catalogue. `filteredSets` already slices to FREE_PREVIEW_LIMIT per level and
+  // the upgrade card follows the grid, so the list renders and the wall sits
+  // where the preview ends.
 
   // Subject & level gate: students must pick at least one subject (and its
   // level) before any flashcard content is shown. While preferences are still
@@ -421,10 +468,6 @@ export default function Flashcards() {
 
       {failure && <QueryError message={failure} onRetry={() => { window.location.reload(); }} />}
 
-      {planHidesAll ? (
-        <PreviewLimit hiddenCount={scopedSets.length} what="flashcard sets" />
-      ) : (
-        <>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <Tabs value={filter === "all" || filter === "due" ? filter : ""} onValueChange={setFilter}>
           <TabsList className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto">
@@ -451,7 +494,7 @@ export default function Flashcards() {
         </Select>
       </div>
       {filteredSets.length === 0 ? (
-        !planHidesAll && (
+        (
           <Card className="border-dashed"><CardContent className="py-12 text-center text-muted-foreground"><Layers className="mx-auto h-10 w-10 mb-3 opacity-40" />{filter === "due"
             ? "No cards due for review. Great job!"
             : filter === "all"
@@ -472,7 +515,7 @@ export default function Flashcards() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">{s.flashcards?.length ?? 0} cards</span>
+                    <span className="text-muted-foreground">{s.flashcards?.length ?? s.card_count ?? 0} cards</span>
                     {(dueCount[s.id] ?? 0) > 0 && (
                       <Badge className="bg-warning text-warning-foreground text-[11px] md:text-[10px] gap-1">
                         <RotateCcw className="h-3 w-3" /> {dueCount[s.id]} due
@@ -530,8 +573,6 @@ export default function Flashcards() {
               what="flashcard sets"
             />
           )}
-        </>
-      )}
         </>
       )}
     </div>

@@ -34,6 +34,7 @@ import {
 } from "./legal";
 import type { LegalSection } from "./legalDocument";
 import { PRIVACY_INTRO, PRIVACY_SECTIONS } from "./privacySections";
+import { protectPublishedEmails } from "./publishedEmailHtml";
 import { REFUND_INTRO, REFUND_SECTIONS } from "./refundSections";
 import { getRouteMeta } from "./seoRoutes";
 import { TERMS_INTRO, TERMS_SECTIONS } from "./termsSections";
@@ -112,19 +113,19 @@ const DOCUMENTS: Record<string, LegalPageContent> = {
     h1: "Privacy Policy",
     meta: `Last updated: ${LEGAL_LAST_UPDATED} · Version ${PRIVACY_POLICY_VERSION}`,
     intro: PRIVACY_INTRO,
-    html: documentHtml(PRIVACY_SECTIONS),
+    html: protectPublishedEmails(documentHtml(PRIVACY_SECTIONS)),
   },
   "/terms": {
     h1: "Terms of Service",
     meta: `Last updated: ${TERMS_LAST_UPDATED} · Version ${TERMS_VERSION}`,
     intro: TERMS_INTRO,
-    html: documentHtml(TERMS_SECTIONS),
+    html: protectPublishedEmails(documentHtml(TERMS_SECTIONS)),
   },
   "/refunds": {
     h1: "Refund Policy",
     meta: `Last updated: ${REFUND_LAST_UPDATED} · Version ${REFUND_POLICY_VERSION}`,
     intro: REFUND_INTRO,
-    html: documentHtml(REFUND_SECTIONS),
+    html: protectPublishedEmails(documentHtml(REFUND_SECTIONS)),
   },
   "/data-rights": {
     h1: "Your data rights",
@@ -132,7 +133,7 @@ const DOCUMENTS: Record<string, LegalPageContent> = {
     // The route's own description, so the page and the snippet that leads to it
     // promise the same thing.
     intro: getRouteMeta("/data-rights")?.description ?? "",
-    html: dataRightsHtml(),
+    html: protectPublishedEmails(dataRightsHtml()),
   },
 };
 

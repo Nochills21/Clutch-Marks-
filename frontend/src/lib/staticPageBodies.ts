@@ -20,10 +20,13 @@
  * qualification appears here without anyone editing this file.
  */
 import { downloadsBodyHtml } from "./downloadsStaticBody";
+import { SUPPORT_INTRO, SUPPORT_LAST_UPDATED } from "./supportPage";
+import { supportBodyHtml } from "./supportStaticBody";
 import { LEVEL_MANIFEST, levelPath } from "./levelSeo";
 import { levelLabel, LEVELS } from "./levels";
 import { LEGAL_PAGE_PATHS, legalPageContent } from "./legalPageBodies";
 import { popularTopicsHtml, type PopularTopicSurface } from "./popularTopics";
+import { publicFooterLinksHtml } from "./publicNav";
 import { PRICING_INTRO, pricingBodyHtml } from "./pricingCopy";
 
 interface PageCopy {
@@ -77,7 +80,13 @@ const COPY: Record<string, PageCopy> = {
 export const COLLECTION_BODY_PATHS: string[] = Object.keys(COPY);
 
 /** Every literal route this module writes a body for — the build audit holds these to it. */
-export const STATIC_BODY_PATHS: string[] = [...COLLECTION_BODY_PATHS, "/pricing", "/downloads", ...LEGAL_PAGE_PATHS];
+export const STATIC_BODY_PATHS: string[] = [
+  ...COLLECTION_BODY_PATHS,
+  "/pricing",
+  "/downloads",
+  "/support",
+  ...LEGAL_PAGE_PATHS,
+];
 
 const escapeHtml = (value: string) =>
   value
@@ -94,6 +103,7 @@ const SIBLINGS: [string, string][] = [
   ["/past-papers", "Past papers"],
   ["/pricing", "Plans & pricing"],
   ["/subjects", "All subjects"],
+  ["/support", "Customer support"],
 ];
 
 /**
@@ -118,12 +128,26 @@ ${inner}
     <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
 ${nav}
     </ul>
+${publicFooterLinksHtml()}
   </main>`;
 }
 
 /** A page's body, or "" for a path this module has no copy for. */
 export function staticBodyHtml(path: string): string {
   if (path === "/downloads") return downloadsBodyHtml();
+
+  // The customer support page: a Store reviewer and a crawler must reach the
+  // contact details without running the app, so the body is written from the
+  // same copy the React page renders.
+  if (path === "/support") {
+    return shell({
+      h1: "Customer support",
+      intro: SUPPORT_INTRO,
+      meta: `Last updated: ${SUPPORT_LAST_UPDATED}`,
+      inner: supportBodyHtml(),
+      path,
+    });
+  }
 
   const legal = legalPageContent(path);
   if (legal) {

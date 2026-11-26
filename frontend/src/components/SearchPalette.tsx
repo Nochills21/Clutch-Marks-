@@ -100,7 +100,7 @@ const PAGE_ROUTES: PageRoute[] = [
   { label: "Notes", path: "/notes", keywords: "notes library revision materials summaries", icon: FileText },
   { label: "Flashcards", path: "/flashcards", keywords: "cards recall decks", icon: Layers },
   { label: "Quizzes", path: "/quizzes", keywords: "quiz test questions", icon: Brain },
-  { label: "Practice", path: "/practice", keywords: "practice drill bank questions", icon: Target },
+  { label: "Practise", path: "/practice", keywords: "practice practise drill bank questions", icon: Target },
   { label: "Past papers", path: "/past-papers", keywords: "archive papers mark schemes", icon: Archive },
   { label: "Progress", path: "/progress", keywords: "stats results mastery objectives reviews strengths", icon: BarChart3, requiresAccount: true },
   { label: "Settings", path: "/settings", keywords: "account two factor username password", icon: SettingsIcon, requiresAccount: true },

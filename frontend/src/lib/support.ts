@@ -7,11 +7,12 @@
  * reads the subject catalogue: the fallback has to render even when an ordinary
  * import is what broke.
  *
- * The mailbox must be one a person actually reads. The domain inbox
- * (support@clutchmarks.study) forwards here — see docs/infrastructure.md — and
- * the sending identity (no-reply@) is a separate thing, never a contact route.
+ * The published address is the domain inbox, which forwards to the mailbox a
+ * person actually reads (docs/infrastructure.md), so publishing the domain does
+ * not add a second inbox to check. The sending identity (no-reply@) is a
+ * separate thing, never a contact route.
  */
-export const SUPPORT_EMAIL = "clutchmarks.support@gmail.com";
+export const SUPPORT_EMAIL = "support@clutchmarks.study";
 
 /** `mailto:` for the support address, with an optional pre-filled subject. */
 export function supportMailto(subject?: string): string {

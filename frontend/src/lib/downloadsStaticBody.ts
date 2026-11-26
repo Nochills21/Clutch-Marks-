@@ -13,6 +13,7 @@
  * page shows it while its effect reads storage.
  */
 import { DOWNLOAD_APPS, type DownloadApp } from "./downloadsContent";
+import { publicFooterLinksHtml } from "./publicNav";
 
 const escapeHtml = (value: string) =>
   value
@@ -103,6 +104,10 @@ ${DOWNLOAD_APPS.map(appCard).join("\n")}
       <p class="flex items-center gap-1.5 text-xs text-muted-foreground">${SHIELD_CHECK_ICON} No card, no marketing list, no third parties — see the <a href="/privacy" class="underline">privacy policy</a>.</p>
     </div>
   </div>
+
+  <footer class="border-t border-border/60 pt-5">
+${publicFooterLinksHtml()}
+  </footer>
 </main>`;
   // React's server output has no whitespace text nodes between block elements;
   // newlines here would make the HTML parser create nodes hydration cannot match.

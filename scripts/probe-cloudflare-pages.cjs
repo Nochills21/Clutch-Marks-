@@ -226,6 +226,20 @@ async function main() {
     const missing = await request("/definitely-not-a-route");
     assert(missing.status === 404, `/definitely-not-a-route answered ${missing.status}, expected 404`, output);
 
+    // 3b. A missing file must never be cacheable. Pages' asset TTL is 4 hours and
+    // the `/assets/(.*)` immutable rule is status-blind, so a 404 that carries a
+    // max-age is stored by the browser and outlives the deploy that caused it.
+    for (const [pathname, response] of [
+      ["/definitely-not-a-route", missing],
+      ["/assets/index-does-not-exist-000000.js", await request("/assets/index-does-not-exist-000000.js")],
+    ]) {
+      assert(
+        (response.headers.get("cache-control") || "").includes("no-store"),
+        `${pathname} is cacheable (${response.headers.get("cache-control")}); a browser would keep the 404`,
+        output,
+      );
+    }
+
     // 4. Permanent redirects run before the asset lookup.
     for (const [from, to] of [
       ["/homework", "/quizzes"],

@@ -378,7 +378,7 @@ export default function IndexExamDesk() {
             <Link to="/downloads#apps">Download apps</Link>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
-            <a href={`mailto:${SITE.supportEmail}`}>Support</a>
+            <Link to="/support">Support</Link>
           </nav>
         </div>
         <div className="exam-wrap exam-footer-bottom">

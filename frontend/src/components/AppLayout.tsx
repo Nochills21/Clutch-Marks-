@@ -13,12 +13,21 @@ import { ChangelogDialog } from "@/components/ChangelogDialog";
 import { SubjectFilterNotice } from "@/components/SubjectFilterNotice";
 import { useDeviceType } from "@/hooks/useDevice";
 import { isDesktopShell } from "@/lib/desktopShell";
+import { isSignedOutOkPath } from "@/lib/authBootstrap";
+import { PublicShell } from "@/components/PublicShell";
 
-// Every route in this shell needs an account (2026-11-16): the site is a
-// signed-in product, and the only pages that render without a session are the
-// marketing/legal/downloads ones in `PublicShell`. A signed-out deep link is
-// sent to /auth with `next`, so signing in returns the visitor to the page they
-// asked for instead of dropping them on the dashboard.
+// Most routes in this shell need an account: progress, practice, the planner,
+// settings, the dashboard, the past-paper archive. A signed-out deep link to one
+// of those is sent to /auth with `next`, so signing in returns the visitor to the
+// page they asked for instead of dropping them on the dashboard.
+//
+// The study pages are the exception (2026-11-25). Notes, quizzes, flashcards and
+// the subject/topic pages render for a signed-out reader through the marketing
+// shell, because the prerendered HTML a crawler reads is the same page a visitor
+// must be able to see — a page only Googlebot could read is cloaking, and it was
+// the reason Search Console showed those URLs ranking with no clicks. The rule
+// lives in `authBootstrap.ts` (`isSignedOutOkPath`) so the redirect and the SEO
+// classification cannot drift.
 
 export function AppLayout() {
   const { user, loading } = useAuth();
@@ -50,7 +59,13 @@ export function AppLayout() {
     );
   }
 
-  if (!user) return <Navigate to={signInHref} replace />;
+  if (!user) {
+    // A public study page keeps the marketing chrome: an anonymous reader gets
+    // the site header (with Log in / Start revising), the page itself and the
+    // footer, rather than a bare content column with no way back into the app.
+    if (isSignedOutOkPath(pathname)) return <PublicShell />;
+    return <Navigate to={signInHref} replace />;
+  }
 
   // In the desktop window the chrome lives above the router (DesktopShell), so
   // this shell keeps only the guards and the page surface. Rendering the

@@ -20,6 +20,26 @@ interface State {
   error: Error | null;
 }
 
+/** Set while an automatic reload for a failed chunk is in flight. */
+const CHUNK_RELOAD_KEY = "cm-chunk-reload-at";
+/** One automatic reload per 30 s: a second failure is a real error, not a deploy. */
+const CHUNK_RELOAD_COOLDOWN_MS = 30_000;
+
+/**
+ * A code-split page whose file is not on the server (yet).
+ *
+ * A deploy uploads the new chunks while visitors already hold the previous
+ * document, so for a minute or two a lazy route asks for a file the edge does
+ * not have. The fix is a reload of the new document, not an error page — and a
+ * second failure inside the cooldown is a real error that keeps the page.
+ */
+function isChunkLoadFailure(error: Error): boolean {
+  const message = `${error?.name ?? ""} ${error?.message ?? ""}`;
+  return /dynamically imported module|Importing a module script failed|ChunkLoadError|Loading chunk \d+ failed/i.test(
+    message,
+  );
+}
+
 export class AppErrorBoundary extends Component<Props, State> {
   state: State = { error: null };
 
@@ -31,6 +51,22 @@ export class AppErrorBoundary extends Component<Props, State> {
     // Keep the component stack: it is the only clue in production where there is
     // no dev overlay.
     console.error("Unhandled UI error:", error, info.componentStack);
+    if (isChunkLoadFailure(error) && this.reloadForNewChunks()) return;
+  }
+
+  /** True when a reload was started, so the error page should not render. */
+  private reloadForNewChunks(): boolean {
+    try {
+      const last = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) ?? 0);
+      if (Number.isFinite(last) && Date.now() - last < CHUNK_RELOAD_COOLDOWN_MS) {
+        return false;
+      }
+      sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+    } catch {
+      // Storage disabled: treat it as the first failure and reload anyway.
+    }
+    window.location.reload();
+    return true;
   }
 
   private handleRetry = () => {

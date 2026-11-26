@@ -8,6 +8,7 @@
 // marker.
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
+import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -17,7 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SEOHead } from "@/components/SEOHead";
 import { TopicBreadcrumb } from "@/components/TopicBreadcrumb";
 import { LEVELS, LEVEL_LABELS, subjectIcon, subjectAccent, type SubjectLevelCode } from "@/lib/subjects";
-import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
+import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "@/lib/levelSlug";
 import { uniqueTopicPrefix } from "@/lib/topicLookup";
 import {
   topicNotesPath,
@@ -104,6 +105,19 @@ export default function TopicPapers() {
   // to that paper's own mark scheme.
   const [markPaper, setMarkPaper] = useState<TopicPaper | null>(null);
   const { toast } = useToast();
+  const { user } = useAuth();
+  // `past_papers.mark_scheme_url` is not granted to `anon` (20261103130000), so
+  // a signed-out reader asking for it before the archive did got
+  // `401 permission denied for table past_papers` and every `/papers` topic page
+  // answered "Couldn't load these past papers". The badge comes from
+  // `has_mark_scheme`, which anon can read; only the path is withheld.
+  const paperColumns = useMemo(
+    () =>
+      "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme" +
+      (user ? ", mark_scheme_url" : "") +
+      ", official_paper_url, created_at, updated_at",
+    [user],
+  );
   const { loaded: prefsLoaded, isAdmin: isAdminRole, needsSubjectPick } = useMySubjects();
   const unpicked = useSubjectUnpicked(subjectLevel?.id);
 
@@ -159,10 +173,16 @@ export default function TopicPapers() {
         setSubjectMeta(subjectRow);
 
         // `igcse` and `ol` resolve to the same level; the canonical redirect
-        // below keeps one address for it (see @/lib/levelSlug).
-        const { data: sl, error: slError } = await supabase.from("subject_levels").select("*").eq("subject_id", subjectRow.id).in("level", levelAliasCodes(level ?? "")).limit(1);
+        // below keeps one address for it (see @/lib/levelSlug). Both rows can
+        // exist on one subject (chemistry, biology), so the row whose own
+        // segment is the one in the address wins.
+        const { data: sl, error: slError } = await supabase
+          .from("subject_levels")
+          .select("*")
+          .eq("subject_id", subjectRow.id)
+          .in("level", levelAliasCodes(level ?? ""));
         if (slError) throw slError;
-        const levelRow = sl?.[0] ?? null;
+        const levelRow = pickLevelRow(sl, level ?? "");
         if (!levelRow) {
           setError("Level not found");
           setLoading(false);
@@ -199,12 +219,12 @@ export default function TopicPapers() {
             // board instead of serving them.
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, official_paper_url, created_at, updated_at")
+              .select(paperColumns)
               .eq("topic_id", topicRow.id)
               .order("year", { ascending: false }),
             supabase
               .from("past_papers")
-              .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, official_paper_url, created_at, updated_at")
+              .select(paperColumns)
               .in("topic_id", levelTopicIds)
               .order("year", { ascending: false }),
           ]);
@@ -222,7 +242,7 @@ export default function TopicPapers() {
       }
     })();
     return () => { active = false; };
-  }, [subject, level, topic, topicSlug, retryKey]);
+  }, [subject, level, topic, topicSlug, retryKey, paperColumns]);
 
   if (!isAdminRole && !prefsLoaded) {
     return (
@@ -406,7 +426,12 @@ export default function TopicPapers() {
               const accessNote = paperAccessNote(access);
               const schemePath = paper.mark_scheme_url;
               const openScheme = async () => {
-                if (!schemePath) return;
+                if (!schemePath) {
+                  // Signed out: the path is not granted to anon, so this is a
+                  // sign-in prompt rather than a button that does nothing.
+                  toast({ title: "Sign in to open mark schemes", description: "Mark schemes are free with any account." });
+                  return;
+                }
                 try {
                   await openProtectedFile("past-papers", schemePath);
                 } catch (err) {

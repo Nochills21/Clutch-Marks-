@@ -2152,6 +2152,22 @@ export type Database = {
       }
     }
     Views: {
+      // Deck titles and card counts for the public /flashcards catalogue
+      // (supabase/migrations/20261125220000_public_flashcard_catalogue.sql).
+      // Deliberately contains no card text; the base tables stay authenticated.
+      flashcard_catalogue: {
+        Row: {
+          id: string
+          topic_id: string | null
+          title: string
+          description: string | null
+          created_at: string
+          updated_at: string
+          topic_name: string | null
+          card_count: number
+        }
+        Relationships: []
+      }
       leaderboard_public: {
         Row: {
           user_id: string

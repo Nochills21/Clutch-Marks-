@@ -72,7 +72,9 @@ export function LegalShell({
         Questions about this page, or a request we can act on? Contact us at{" "}
         <a href={PRIVACY_CONTACT_HREF} className="text-primary underline">{PRIVACY_CONTACT_EMAIL}</a>, use the{" "}
         <Link to="/data-rights" className="text-primary underline">data rights page</Link>, or send a message
-        through the <Link to="/feedback" className="text-primary underline">Feedback tab</Link>.
+        through the <Link to="/feedback" className="text-primary underline">Feedback tab</Link>. How quickly we
+        answer, and what to include, is on the <Link to="/support" className="text-primary underline">customer
+        support page</Link>.
       </p>
     </div>
   );

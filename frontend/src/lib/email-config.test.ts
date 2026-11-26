@@ -4,6 +4,9 @@ import { existsSync, readdirSync, readFileSync } from "fs";
 import path from "path";
 import { describe, it, expect } from "vitest";
 import { DOWNLOAD_APPS } from "./downloadsContent";
+import { protectPublishedEmails } from "./publishedEmailHtml";
+import { staticBodyHtml } from "./staticPageBodies";
+import { supportBodyHtml } from "./supportStaticBody";
 
 const RELEASE_ROOT = "https://github.com/Nochills21/Clutch-Marks-Releases/releases/download";
 
@@ -34,11 +37,11 @@ describe("Email configuration changes", () => {
     // without importing site.ts (which builds strings from the subject
     // catalogue). The invariant is unchanged: one literal, one mailbox.
     const supportContent = read("/frontend/src/lib/support.ts");
-    expect(supportContent).toContain('SUPPORT_EMAIL = "clutchmarks.support@gmail.com"');
+    expect(supportContent).toContain('SUPPORT_EMAIL = "support@clutchmarks.study"');
 
     const siteContent = read("/frontend/src/lib/site.ts");
     expect(siteContent).toContain("supportEmail: SUPPORT_EMAIL");
-    expect(siteContent).not.toContain("clutchmarks.support@gmail.com");
+    expect(siteContent).not.toContain("support@clutchmarks.study");
   });
 
   it("only support.ts hard-codes the address", () => {
@@ -57,7 +60,7 @@ describe("Email configuration changes", () => {
         }
         if (!/\.(tsx?|jsx?)$/.test(entry.name) || /\.test\./.test(entry.name)) continue;
         if (allowed.has(p)) continue;
-        if (read(p).includes("clutchmarks.support@gmail.com")) offenders.push(p);
+        if (read(p).includes("support@clutchmarks.study")) offenders.push(p);
       }
     };
     for (const dir of roots) walk("/" + dir);
@@ -83,13 +86,71 @@ describe("Email configuration changes", () => {
     expect(rightsContent).toMatch(/PRIVACY_CONTACT_(EMAIL|HREF)/);
   });
 
-  it("AppSidebar.tsx builds its mailto from SITE.supportEmail, not a literal", () => {
+  it("AppSidebar.tsx opens the support page rather than a bare mailto", () => {
+    // The shell used to fire a `mailto:` straight from the postage-stamp footer;
+    // a student on a phone with no mail client got nothing. Support opens
+    // /support, which carries the address and the answers — and no second
+    // hard-coded address lives in the shell.
     const sidebarContent = read("/frontend/src/components/AppSidebar.tsx");
-    const mailtoMatches = sidebarContent.match(/mailto:\$\{SITE\.supportEmail\}/g);
-    expect(mailtoMatches).not.toBeNull();
-    expect(mailtoMatches!.length).toBe(1);
-    // A second, hard-coded address is how the shell and the legal pages drift apart.
-    expect(sidebarContent).not.toMatch(/mailto:support@[a-z0-9.-]+/i);
+    expect(sidebarContent).toContain('href="/support"');
+    expect(sidebarContent).not.toMatch(/mailto:[a-z0-9._%+-]+@/i);
+  });
+
+  it("a signed-out visitor can reach /support from every public page", () => {
+    // The page used to be linked only from the signed-in sidebar, so a reviewer
+    // reading /pricing or /downloads had no route to it at all.
+    for (const path of ["/", "/pricing", "/privacy", "/terms", "/refunds", "/downloads"]) {
+      expect(staticBodyHtml(path), path).toContain('href="/support"');
+    }
+  });
+
+  it("no public page's static HTML leaves an address for Cloudflare to obfuscate", () => {
+    // Measured live 2026-11-25: /privacy, /terms, /refunds and /data-rights
+    // served "[email protected]" because Scrape Shield rewrote the address in
+    // their prerendered bodies. The support page had the treatment; these did
+    // not.
+    for (const path of ["/support", "/pricing", "/privacy", "/terms", "/refunds", "/data-rights"]) {
+      const html = staticBodyHtml(path);
+      expect(html, `${path} still contains the plain address`).not.toContain("support@clutchmarks.study");
+      expect(html, `${path} still contains a literal mailto:`).not.toMatch(/mailto:support/i);
+    }
+    // The two documents that actually name the mailbox keep it, readable.
+    for (const path of ["/privacy", "/terms", "/refunds", "/data-rights"]) {
+      expect(staticBodyHtml(path), `${path} lost the address`).toContain("support&#64;clutchmarks.study");
+    }
+  });
+
+  it("protects the published address and nothing else", () => {
+    // A blanket `@` rewrite would corrupt inline CSS and any address-shaped text
+    // that is not ours, so the helper only touches the addresses we publish.
+    expect(protectPublishedEmails("@media (min-width: 40rem) { .x { color: red } }")).toBe(
+      "@media (min-width: 40rem) { .x { color: red } }",
+    );
+    expect(protectPublishedEmails("someone@example.com")).toBe("someone@example.com");
+    const protectedOnce = protectPublishedEmails(
+      '<a href="mailto:support@clutchmarks.study?subject=Hi">support@clutchmarks.study</a>',
+    );
+    expect(protectedOnce).toBe(
+      '<a href="&#109;ailto:support&#64;clutchmarks.study?subject=Hi">support&#64;clutchmarks.study</a>',
+    );
+    // Idempotent: the support body is built with the same helpers and then
+    // passes through the page shell.
+    expect(protectPublishedEmails(protectedOnce)).toBe(protectedOnce);
+  });
+
+  it("the support page's static body writes the address so Cloudflare cannot obfuscate it", () => {
+    // Cloudflare's Scrape Shield rewrites a plain address on the way out into a
+    // `__cf_email__` span reading "[email protected]" — measured on the deployed
+    // /support page on 2026-11-25. The prerendered body therefore writes the
+    // `@` as an entity: the browser still renders the address (and decodes the
+    // mailto), while the rewriter's text pattern does not match.
+    const html = supportBodyHtml();
+    expect(html).toContain("support&#64;clutchmarks.study");
+    // The scheme is entity-written too: Cloudflare rewrites an href that says
+    // `mailto:` even when the address inside is an entity.
+    expect(html).toContain('href="&#109;ailto:support&#64;clutchmarks.study"');
+    expect(html).not.toContain("support@clutchmarks.study");
+    expect(html).not.toMatch(/mailto:support/);
   });
 
   it("No clutchmarks.com support email in frontend", () => {
@@ -169,7 +230,7 @@ describe("Email configuration changes", () => {
       if (seen.has(file)) continue;
       seen.add(file);
       const code = readFileSync(file, "utf8");
-      if (code.includes("clutchmarks.support@gmail.com")) {
+      if (code.includes("support@clutchmarks.study")) {
         reachable = true;
         break;
       }

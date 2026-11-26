@@ -48,7 +48,7 @@ export function levelHead(input: LevelSeoInput): {
   title: string;
   description: string;
   jsonLd: Record<string, unknown>[];
-  /** Behind the sign-in wall (2026-11-16), so the page is not offered to Google. */
+  /** Public since 2026-11-25 — the hub renders for a signed-out reader. */
   noindex: boolean;
 } {
   const label = levelLabel(input.level);
@@ -57,7 +57,9 @@ export function levelHead(input: LevelSeoInput): {
 
   return {
     path,
-    noindex: true,
+    // A hub is a list of topics that anyone can open: index it. Its children's
+    // notes and quiz pages are indexable too; only the paper lists are not.
+    noindex: false,
     title: `${name} — ${SITE_NAME}`,
     description: `Lessons, revision materials, exams and a question bank for ${name}.`,
     jsonLd: [

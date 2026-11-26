@@ -665,7 +665,7 @@ function ProgressOverview() {
                     <Link to={`/study/${r.subject_slug}/${r.level.toLowerCase()}`}>Open hub <ArrowRight className="h-3.5 w-3.5" /></Link>
                   </Button>
                   <Button asChild size="sm" className="gap-1">
-                    <Link to={`/practice?level=${r.subject_level_id}&mode=incorrect`}>Practice <ArrowRight className="h-3.5 w-3.5" /></Link>
+                    <Link to={`/practice?level=${r.subject_level_id}&mode=incorrect`}>Practise <ArrowRight className="h-3.5 w-3.5" /></Link>
                   </Button>
                 </div>
               </CardContent>

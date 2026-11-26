@@ -958,6 +958,23 @@
     font-weight: 600;
   }
 
+  /* A keyword the reader can explain: hover, click or keyboard-focus opens the
+     note's own definition (see components/KeywordExplainer.tsx). The dotted
+     underline is the affordance the gold alone does not give — before this the
+     terms looked like links and did nothing. */
+  .cm-notes strong.cm-keyword {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .cm-notes strong.cm-keyword:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
   .cm-notes ul,
   .cm-notes ol {
     margin: 0.6em 0;

@@ -24,7 +24,7 @@ const SECTION_LABELS: Record<string, string> = {
   lessons: "Lessons",
   flashcards: "Flashcards",
   quizzes: "Quizzes",
-  practice: "Practice",
+  practice: "Practise",
   "past-papers": "Past papers",
   progress: "Progress",
   leaderboard: "Leaderboard",

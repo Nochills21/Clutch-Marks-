@@ -1,6 +1,6 @@
 -- ============================================================
 -- Clutch Marks — golden base schema
--- Generated 2026-11-25T12:52:58.611Z from the live project (ref zzliiazovezhxbmfeqco).
+-- Generated 2026-11-25T18:50:53.554Z from the live project (ref zzliiazovezhxbmfeqco).
 -- Bootstraps a brand-new Supabase project to the identical schema:
 --   structure, constraints, functions, triggers, RLS, grants, storage buckets.
 -- NO row data (student records, content) is included by design.
@@ -2281,6 +2281,15 @@ $function$;
 
 CREATE OR REPLACE FUNCTION public.grade_quiz(_quiz_id uuid, _answers jsonb, _submission_file_url text DEFAULT NULL::text)
  RETURNS jsonb
+ LANGUAGE sql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select public.grade_quizzes(array[_quiz_id], _answers, _submission_file_url);
+$function$;
+
+CREATE OR REPLACE FUNCTION public.grade_quizzes(_quiz_ids uuid[], _answers jsonb, _submission_file_url text DEFAULT NULL::text)
+ RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -2289,15 +2298,23 @@ declare
   _user_id uuid := auth.uid();
   _correct integer := 0;
   _total integer := 0;
+  _quiz_correct integer;
+  _quiz_total integer;
+  _quiz_id uuid;
   _q record;
   _selected integer;
-  _attempt_id uuid;
+  _attempt_id uuid := null;
   _results jsonb := '[]'::jsonb;
   _xp integer := 0;
   _rl record;
 begin
   if _user_id is null then raise exception 'Not authenticated'; end if;
+  if _quiz_ids is null or coalesce(array_length(_quiz_ids, 1), 0) = 0 then
+    raise exception 'No quizzes to mark';
+  end if;
 
+  -- One submission is one submission: the whole thing costs one unit of the
+  -- hourly budget, not one per quiz.
   select * into _rl
     from public.consume_rate_limit('quiz_grade', _user_id, 60, 3600);
   if not _rl.allowed then
@@ -2306,75 +2323,87 @@ begin
       using errcode = '53400';
   end if;
 
-  -- First pass: grade and build the response. The submission row is inserted
-  -- before any evidence so every quiz evidence row can point at it.
-  for _q in
-    select q.id, q.correct_option, q.explanation, q.options, q.objective_id
-    from public.questions q
-    join public.quizzes z on z.id = q.quiz_id
-    where q.quiz_id = _quiz_id
-      and (z.is_published = true or public.has_role(_user_id, 'admin'))
-    order by q.sort_order
-  loop
-    _total := _total + 1;
-    _selected := (_answers->>(_q.id::text))::integer;
-    if _selected = _q.correct_option then
-      _correct := _correct + 1;
-      if public.award_xp(_user_id, 'quiz', _q.id::text, 20, 200) then
-        _xp := _xp + 20;
-      end if;
-    end if;
-    _results := _results || jsonb_build_object(
-      'question_id', _q.id,
-      'selected', _selected,
-      'correct_option', _q.correct_option,
-      'explanation', _q.explanation,
-      'options', _q.options
-    );
-  end loop;
+  -- `distinct` because a caller that passes one id twice must not be charged
+  -- twice or write two attempt rows for the same quiz.
+  for _quiz_id in select distinct t.qid from unnest(_quiz_ids) as t(qid) loop
+    _quiz_correct := 0;
+    _quiz_total := 0;
 
-  if _total > 0 then
-    insert into public.quiz_attempts (
-      quiz_id, user_id, score, total_questions, submission_file_url, answers, completed_at
-    )
-    values (
-      _quiz_id, _user_id, _correct, _total, _submission_file_url,
-      (select jsonb_agg(jsonb_build_object('question_id', k, 'selected', (_answers->>k)::integer))
-         from jsonb_object_keys(_answers) k),
-      now()
-    )
-    returning id into _attempt_id;
-    perform public.touch_streak(_user_id);
-
-    -- Second pass: write the review projection for every answered question, and
-    -- the mastery ledger only for answered questions in a published quiz. A
-    -- blank (-1) remains in practice_attempts but produces no evidence.
+    -- First pass: grade this quiz and collect its results.
     for _q in
-      select q.id, q.correct_option, q.objective_id
+      select q.id, q.correct_option, q.explanation, q.options, q.objective_id
       from public.questions q
       join public.quizzes z on z.id = q.quiz_id
       where q.quiz_id = _quiz_id
         and (z.is_published = true or public.has_role(_user_id, 'admin'))
       order by q.sort_order
     loop
+      _quiz_total := _quiz_total + 1;
       _selected := (_answers->>(_q.id::text))::integer;
-      if _selected is not null then
-        insert into public.practice_attempts (user_id, question_id, last_correct, attempts_count, last_attempt_at)
-        values (_user_id, _q.id, (_selected = _q.correct_option), 1, now())
-        on conflict (user_id, question_id) do update
-          set last_correct = excluded.last_correct,
-              attempts_count = public.practice_attempts.attempts_count + 1,
-              last_attempt_at = now();
-
-        if _selected >= 0 then
-          perform public.record_objective_evidence(
-            _user_id, _q.id, (_selected = _q.correct_option), 'quiz',
-            _selected, true, _attempt_id, now()
-          );
+      if _selected = _q.correct_option then
+        _quiz_correct := _quiz_correct + 1;
+        if public.award_xp(_user_id, 'quiz', _q.id::text, 20, 200) then
+          _xp := _xp + 20;
         end if;
       end if;
+      _results := _results || jsonb_build_object(
+        'question_id', _q.id,
+        'selected', _selected,
+        'correct_option', _q.correct_option,
+        'explanation', _q.explanation,
+        'options', _q.options
+      );
     end loop;
-  end if;
+
+    _correct := _correct + _quiz_correct;
+    _total := _total + _quiz_total;
+
+    if _quiz_total > 0 then
+      insert into public.quiz_attempts (
+        quiz_id, user_id, score, total_questions, submission_file_url, answers, completed_at
+      )
+      values (
+        _quiz_id, _user_id, _quiz_correct, _quiz_total, _submission_file_url,
+        -- This quiz's own submitted keys, so a multi-quiz submission does not
+        -- copy the other quizzes' answers into every attempt row.
+        (select jsonb_agg(jsonb_build_object('question_id', k, 'selected', (_answers->>k)::integer))
+           from jsonb_object_keys(_answers) k
+          where k in (select q.id::text from public.questions q where q.quiz_id = _quiz_id)),
+        now()
+      )
+      returning id into _attempt_id;
+      perform public.touch_streak(_user_id);
+
+      -- Second pass: write the review projection for every answered question,
+      -- and the mastery ledger only for answered questions in a published quiz.
+      -- A blank (-1) remains in practice_attempts but produces no evidence.
+      for _q in
+        select q.id, q.correct_option, q.objective_id
+        from public.questions q
+        join public.quizzes z on z.id = q.quiz_id
+        where q.quiz_id = _quiz_id
+          and (z.is_published = true or public.has_role(_user_id, 'admin'))
+        order by q.sort_order
+      loop
+        _selected := (_answers->>(_q.id::text))::integer;
+        if _selected is not null then
+          insert into public.practice_attempts (user_id, question_id, last_correct, attempts_count, last_attempt_at)
+          values (_user_id, _q.id, (_selected = _q.correct_option), 1, now())
+          on conflict (user_id, question_id) do update
+            set last_correct = excluded.last_correct,
+                attempts_count = public.practice_attempts.attempts_count + 1,
+                last_attempt_at = now();
+
+          if _selected >= 0 then
+            perform public.record_objective_evidence(
+              _user_id, _q.id, (_selected = _q.correct_option), 'quiz',
+              _selected, true, _attempt_id, now()
+            );
+          end if;
+        end if;
+      end loop;
+    end if;
+  end loop;
 
   return jsonb_build_object(
     'correct', _correct,
@@ -5765,6 +5794,212 @@ grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."x
 grant SELECT on public."xp_events" to anon;
 grant DELETE, INSERT, SELECT, UPDATE on public."xp_events" to authenticated;
 grant DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on public."xp_events" to service_role;
+revoke all on function public."admin_question_bank"(_limit integer) from public, anon, authenticated, service_role;
+grant execute on function public."admin_question_bank"(_limit integer) to authenticated, service_role;
+revoke all on function public."admin_quiz_questions"(_quiz_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."admin_quiz_questions"(_quiz_id uuid) to authenticated, service_role;
+revoke all on function public."admin_reauth_valid"(_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."admin_reauth_valid"(_user_id uuid) to service_role;
+revoke all on function public."ai_marker_quota_today"() from public, anon, authenticated, service_role;
+grant execute on function public."ai_marker_quota_today"() to authenticated, service_role;
+revoke all on function public."approve_paper_candidate"(p_check_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."approve_paper_candidate"(p_check_id uuid) to authenticated, service_role;
+revoke all on function public."archive_old_audit_entries"(p_batch integer) from public, anon, authenticated, service_role;
+grant execute on function public."archive_old_audit_entries"(p_batch integer) to service_role;
+revoke all on function public."audit_admin_action"(p_action text, p_entity text, p_entity_id uuid, p_entity_label text, p_details jsonb, p_actor_id uuid, p_actor_username text) from public, anon, authenticated, service_role;
+grant execute on function public."audit_admin_action"(p_action text, p_entity text, p_entity_id uuid, p_entity_label text, p_details jsonb, p_actor_id uuid, p_actor_username text) to service_role;
+revoke all on function public."award_xp"(p_user_id uuid, p_tool text, p_ref text, p_points integer, p_daily_cap integer, p_min_gap_seconds integer) from public, anon, authenticated, service_role;
+grant execute on function public."award_xp"(p_user_id uuid, p_tool text, p_ref text, p_points integer, p_daily_cap integer, p_min_gap_seconds integer) to service_role;
+revoke all on function public."browse_questions"(_topic_id uuid, _subject_level_id uuid, _difficulty text, _exam_type text, _search text, _limit integer, _offset integer, _ai_only boolean) from public, anon, authenticated, service_role;
+grant execute on function public."browse_questions"(_topic_id uuid, _subject_level_id uuid, _difficulty text, _exam_type text, _search text, _limit integer, _offset integer, _ai_only boolean) to public, anon, authenticated, service_role;
+revoke all on function public."can_read_study_material"(_path text) from public, anon, authenticated, service_role;
+grant execute on function public."can_read_study_material"(_path text) to authenticated, service_role;
+revoke all on function public."check_practice_answer"(_question_id uuid, _selected integer) from public, anon, authenticated, service_role;
+grant execute on function public."check_practice_answer"(_question_id uuid, _selected integer) to authenticated, service_role;
+revoke all on function public."claim_live_session"() from public, anon, authenticated, service_role;
+grant execute on function public."claim_live_session"() to authenticated, service_role;
+revoke all on function public."consume_rate_limit"(_bucket text, _subject uuid, _limit integer, _window_seconds integer) from public, anon, authenticated, service_role;
+grant execute on function public."consume_rate_limit"(_bucket text, _subject uuid, _limit integer, _window_seconds integer) to authenticated, service_role;
+revoke all on function public."content_integrity_findings"() from public, anon, authenticated, service_role;
+grant execute on function public."content_integrity_findings"() to authenticated, service_role;
+revoke all on function public."current_session_id"() from public, anon, authenticated, service_role;
+grant execute on function public."current_session_id"() to authenticated, service_role;
+revoke all on function public."dismiss_paper_candidate"(p_check_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."dismiss_paper_candidate"(p_check_id uuid) to authenticated, service_role;
+revoke all on function public."enforce_user_roles_writer"() from public, anon, authenticated, service_role;
+grant execute on function public."enforce_user_roles_writer"() to service_role;
+revoke all on function public."export_my_data"() from public, anon, authenticated, service_role;
+grant execute on function public."export_my_data"() to authenticated, service_role;
+revoke all on function public."finish_study_session"(_session_id uuid, _completed boolean) from public, anon, authenticated, service_role;
+grant execute on function public."finish_study_session"(_session_id uuid, _completed boolean) to authenticated, service_role;
+revoke all on function public."get_dashboard_counts"(_level_ids uuid[]) from public, anon, authenticated, service_role;
+grant execute on function public."get_dashboard_counts"(_level_ids uuid[]) to public, anon, authenticated, service_role;
+revoke all on function public."get_free_preview"(_subject_level_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."get_free_preview"(_subject_level_id uuid) to authenticated, service_role;
+revoke all on function public."get_practice_questions"(_topic_id uuid, _limit integer) from public, anon, authenticated, service_role;
+grant execute on function public."get_practice_questions"(_topic_id uuid, _limit integer) to authenticated, service_role;
+revoke all on function public."get_practice_summary"() from public, anon, authenticated, service_role;
+grant execute on function public."get_practice_summary"() to authenticated, service_role;
+revoke all on function public."get_profile_id"(_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."get_profile_id"(_user_id uuid) to service_role;
+revoke all on function public."get_review_questions"(_subject_level_id uuid, _mode text, _limit integer) from public, anon, authenticated, service_role;
+grant execute on function public."get_review_questions"(_subject_level_id uuid, _mode text, _limit integer) to authenticated, service_role;
+revoke all on function public."get_student_questions"(_quiz_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."get_student_questions"(_quiz_id uuid) to authenticated, service_role;
+revoke all on function public."get_subject_progress"() from public, anon, authenticated, service_role;
+grant execute on function public."get_subject_progress"() to authenticated, service_role;
+revoke all on function public."grade_quiz"(_quiz_id uuid, _answers jsonb, _submission_file_url text) from public, anon, authenticated, service_role;
+grant execute on function public."grade_quiz"(_quiz_id uuid, _answers jsonb, _submission_file_url text) to authenticated, service_role;
+revoke all on function public."grade_quizzes"(_quiz_ids uuid[], _answers jsonb, _submission_file_url text) from public, anon, authenticated, service_role;
+grant execute on function public."grade_quizzes"(_quiz_ids uuid[], _answers jsonb, _submission_file_url text) to authenticated, service_role;
+revoke all on function public."handle_new_user"() from public, anon, authenticated, service_role;
+grant execute on function public."handle_new_user"() to service_role;
+revoke all on function public."has_active_plan"(_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."has_active_plan"(_user_id uuid) to service_role;
+revoke all on function public."has_active_subscription"(p_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."has_active_subscription"(p_user_id uuid) to service_role;
+revoke all on function public."has_role"(_user_id uuid, _role app_role) from public, anon, authenticated, service_role;
+grant execute on function public."has_role"(_user_id uuid, _role app_role) to public, anon, authenticated, service_role;
+revoke all on function public."heartbeat_study_session"() from public, anon, authenticated, service_role;
+grant execute on function public."heartbeat_study_session"() to authenticated, service_role;
+revoke all on function public."i_am_parent"() from public, anon, authenticated, service_role;
+grant execute on function public."i_am_parent"() to public, anon, authenticated, service_role;
+revoke all on function public."is_aal2"() from public, anon, authenticated, service_role;
+grant execute on function public."is_aal2"() to public, anon, authenticated, service_role;
+revoke all on function public."is_admin"(_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."is_admin"(_user_id uuid) to public, anon, authenticated, service_role;
+revoke all on function public."is_linked_parent"(_parent_auth_id uuid, _student_auth_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."is_linked_parent"(_parent_auth_id uuid, _student_auth_id uuid) to public, anon, authenticated, service_role;
+revoke all on function public."is_live_session"() from public, anon, authenticated, service_role;
+grant execute on function public."is_live_session"() to authenticated, service_role;
+revoke all on function public."lesson_bodies"(_ids uuid[]) from public, anon, authenticated, service_role;
+grant execute on function public."lesson_bodies"(_ids uuid[]) to anon, authenticated, service_role;
+revoke all on function public."lesson_is_free"(_lesson_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."lesson_is_free"(_lesson_id uuid) to service_role;
+revoke all on function public."link_student_by_email"(p_email text) from public, anon, authenticated, service_role;
+grant execute on function public."link_student_by_email"(p_email text) to authenticated, service_role;
+revoke all on function public."log_student_activity"() from public, anon, authenticated, service_role;
+grant execute on function public."log_student_activity"() to service_role;
+revoke all on function public."lookup_student_for_linking"(p_email text) from public, anon, authenticated, service_role;
+grant execute on function public."lookup_student_for_linking"(p_email text) to authenticated, service_role;
+revoke all on function public."material_file_entitlement"(_user_id uuid, _path text) from public, anon, authenticated, service_role;
+grant execute on function public."material_file_entitlement"(_user_id uuid, _path text) to service_role;
+revoke all on function public."my_next_objective"() from public, anon, authenticated, service_role;
+grant execute on function public."my_next_objective"() to authenticated, service_role;
+revoke all on function public."my_objective_evidence"(_objective_id uuid, _limit integer) from public, anon, authenticated, service_role;
+grant execute on function public."my_objective_evidence"(_objective_id uuid, _limit integer) to authenticated, service_role;
+revoke all on function public."my_objective_evidence_stats"() from public, anon, authenticated, service_role;
+grant execute on function public."my_objective_evidence_stats"() to authenticated, service_role;
+revoke all on function public."my_objective_mastery"() from public, anon, authenticated, service_role;
+grant execute on function public."my_objective_mastery"() to authenticated, service_role;
+revoke all on function public."my_session_state"() from public, anon, authenticated, service_role;
+grant execute on function public."my_session_state"() to authenticated, service_role;
+revoke all on function public."my_statement_mastery"(_subject_level_ids uuid[]) from public, anon, authenticated, service_role;
+grant execute on function public."my_statement_mastery"(_subject_level_ids uuid[]) to authenticated, service_role;
+revoke all on function public."my_study_prefs"() from public, anon, authenticated, service_role;
+grant execute on function public."my_study_prefs"() to authenticated, service_role;
+revoke all on function public."my_wins"(_days integer) from public, anon, authenticated, service_role;
+grant execute on function public."my_wins"(_days integer) to authenticated, service_role;
+revoke all on function public."my_xp_summary"() from public, anon, authenticated, service_role;
+grant execute on function public."my_xp_summary"() to authenticated, service_role;
+revoke all on function public."my_xp_summary_base"() from public, anon, authenticated, service_role;
+grant execute on function public."my_xp_summary_base"() to service_role;
+revoke all on function public."note_bodies"(_ids uuid[]) from public, anon, authenticated, service_role;
+grant execute on function public."note_bodies"(_ids uuid[]) to anon, authenticated, service_role;
+revoke all on function public."note_body_presence"(_ids uuid[]) from public, anon, authenticated, service_role;
+grant execute on function public."note_body_presence"(_ids uuid[]) to anon, authenticated, service_role;
+revoke all on function public."note_is_free"(_material_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."note_is_free"(_material_id uuid) to service_role;
+revoke all on function public."notify_admins_error_feedback"() from public, anon, authenticated, service_role;
+grant execute on function public."notify_admins_error_feedback"() to service_role;
+revoke all on function public."notify_admins_new_feedback"() from public, anon, authenticated, service_role;
+grant execute on function public."notify_admins_new_feedback"() to service_role;
+revoke all on function public."notify_admins_of_sensitive_event"(p_action text, p_entity text, p_label text, p_actor text) from public, anon, authenticated, service_role;
+grant execute on function public."notify_admins_of_sensitive_event"(p_action text, p_entity text, p_label text, p_actor text) to service_role;
+revoke all on function public."notify_feedback_reply"() from public, anon, authenticated, service_role;
+grant execute on function public."notify_feedback_reply"() to service_role;
+revoke all on function public."objective_review_interval"(_stage integer) from public, anon, authenticated, service_role;
+grant execute on function public."objective_review_interval"(_stage integer) to public, anon, authenticated, service_role;
+revoke all on function public."objective_review_questions"(_objective_id uuid, _limit integer) from public, anon, authenticated, service_role;
+grant execute on function public."objective_review_questions"(_objective_id uuid, _limit integer) to authenticated, service_role;
+revoke all on function public."pdpl_notify_admins_of_request"() from public, anon, authenticated, service_role;
+grant execute on function public."pdpl_notify_admins_of_request"() to service_role;
+revoke all on function public."pdpl_snapshot_request_email"() from public, anon, authenticated, service_role;
+grant execute on function public."pdpl_snapshot_request_email"() to service_role;
+revoke all on function public."protect_profile_identity_fields"() from public, anon, authenticated, service_role;
+grant execute on function public."protect_profile_identity_fields"() to service_role;
+revoke all on function public."purge_expired_personal_data"() from public, anon, authenticated, service_role;
+grant execute on function public."purge_expired_personal_data"() to service_role;
+revoke all on function public."quiz_files"(_quiz_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."quiz_files"(_quiz_id uuid) to anon, authenticated, service_role;
+revoke all on function public."rate_limit_status"(_bucket text, _limit integer, _window_seconds integer) from public, anon, authenticated, service_role;
+grant execute on function public."rate_limit_status"(_bucket text, _limit integer, _window_seconds integer) to authenticated, service_role;
+revoke all on function public."record_objective_evidence"(_user_id uuid, _question_id uuid, _is_correct boolean, _source text, _selected_option integer, _answered boolean, _quiz_attempt_id uuid, _occurred_at timestamp with time zone) from public, anon, authenticated, service_role;
+grant execute on function public."record_objective_evidence"(_user_id uuid, _question_id uuid, _is_correct boolean, _source text, _selected_option integer, _answered boolean, _quiz_attempt_id uuid, _occurred_at timestamp with time zone) to service_role;
+revoke all on function public."record_paper_attempt"(p_paper_id uuid, p_paper_title text, p_score integer, p_total_marks integer, p_session text, p_year integer, p_paper_number text, p_duration_seconds integer, p_time_limit_seconds integer, p_corrected_papers jsonb) from public, anon, authenticated, service_role;
+grant execute on function public."record_paper_attempt"(p_paper_id uuid, p_paper_title text, p_score integer, p_total_marks integer, p_session text, p_year integer, p_paper_number text, p_duration_seconds integer, p_time_limit_seconds integer, p_corrected_papers jsonb) to authenticated, service_role;
+revoke all on function public."register_login_lookup"(_client_key text, _max integer, _window_seconds integer) from public, anon, authenticated, service_role;
+grant execute on function public."register_login_lookup"(_client_key text, _max integer, _window_seconds integer) to service_role;
+revoke all on function public."reject_blocked_signup_domain"() from public, anon, authenticated, service_role;
+grant execute on function public."reject_blocked_signup_domain"() to service_role;
+revoke all on function public."request_aal"() from public, anon, authenticated, service_role;
+grant execute on function public."request_aal"() to public, anon, authenticated, service_role;
+revoke all on function public."resolve_paper_link"(p_check_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."resolve_paper_link"(p_check_id uuid) to authenticated, service_role;
+revoke all on function public."restore_content_revision"(p_revision_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."restore_content_revision"(p_revision_id uuid) to authenticated, service_role;
+revoke all on function public."resume_study_session"(_session_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."resume_study_session"(_session_id uuid) to authenticated, service_role;
+revoke all on function public."revoke_auth_sessions"(_uid uuid, _keep_session_id uuid, _only_session_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."revoke_auth_sessions"(_uid uuid, _keep_session_id uuid, _only_session_id uuid) to service_role;
+revoke all on function public."rls_auto_enable"() from public, anon, authenticated, service_role;
+grant execute on function public."rls_auto_enable"() to service_role;
+revoke all on function public."search_note_ids"(_term text, _level_ids uuid[]) from public, anon, authenticated, service_role;
+grant execute on function public."search_note_ids"(_term text, _level_ids uuid[]) to anon, authenticated, service_role;
+revoke all on function public."security_signals"() from public, anon, authenticated, service_role;
+grant execute on function public."security_signals"() to authenticated, service_role;
+revoke all on function public."send_welcome_email"() from public, anon, authenticated, service_role;
+grant execute on function public."send_welcome_email"() to service_role;
+revoke all on function public."set_aside_stale_study_sessions"(_uid uuid) from public, anon, authenticated, service_role;
+grant execute on function public."set_aside_stale_study_sessions"(_uid uuid) to service_role;
+revoke all on function public."set_my_username"(_username text) from public, anon, authenticated, service_role;
+grant execute on function public."set_my_username"(_username text) to authenticated, service_role;
+revoke all on function public."set_study_prefs"(_patch jsonb) from public, anon, authenticated, service_role;
+grant execute on function public."set_study_prefs"(_patch jsonb) to authenticated, service_role;
+revoke all on function public."slugify_topic_name"(txt text) from public, anon, authenticated, service_role;
+grant execute on function public."slugify_topic_name"(txt text) to public, anon, authenticated, service_role;
+revoke all on function public."snapshot_content_revision"() from public, anon, authenticated, service_role;
+grant execute on function public."snapshot_content_revision"() to service_role;
+revoke all on function public."start_study_session"(_minutes integer) from public, anon, authenticated, service_role;
+grant execute on function public."start_study_session"(_minutes integer) to authenticated, service_role;
+revoke all on function public."syllabus_coverage"() from public, anon, authenticated, service_role;
+grant execute on function public."syllabus_coverage"() to authenticated, service_role;
+revoke all on function public."teacher_covers_level"(_user_id uuid, _subject_level_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."teacher_covers_level"(_user_id uuid, _subject_level_id uuid) to service_role;
+revoke all on function public."today_goal_met"(p_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."today_goal_met"(p_user_id uuid) to service_role;
+revoke all on function public."topic_objective_mastery"(_topic_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."topic_objective_mastery"(_topic_id uuid) to authenticated, service_role;
+revoke all on function public."topics_set_slug"() from public, anon, authenticated, service_role;
+grant execute on function public."topics_set_slug"() to public, anon, authenticated, service_role;
+revoke all on function public."touch_streak"(p_user_id uuid) from public, anon, authenticated, service_role;
+grant execute on function public."touch_streak"(p_user_id uuid) to service_role;
+revoke all on function public."update_updated_at"() from public, anon, authenticated, service_role;
+grant execute on function public."update_updated_at"() to public, anon, authenticated, service_role;
+revoke all on function public."username_is_canonical"(raw text) from public, anon, authenticated, service_role;
+grant execute on function public."username_is_canonical"(raw text) to public, anon, authenticated, service_role;
+revoke all on function public."username_sanitize"(raw text) from public, anon, authenticated, service_role;
+grant execute on function public."username_sanitize"(raw text) to public, anon, authenticated, service_role;
+revoke all on function public."write_admin_audit_log"() from public, anon, authenticated, service_role;
+grant execute on function public."write_admin_audit_log"() to service_role;
+revoke all on function public."xp_ledger_integrity"() from public, anon, authenticated, service_role;
+grant execute on function public."xp_ledger_integrity"() to service_role;
+revoke all on function public."xp_on_flashcard_review"() from public, anon, authenticated, service_role;
+grant execute on function public."xp_on_flashcard_review"() to service_role;
+revoke all on function public."xp_on_lesson_complete"() from public, anon, authenticated, service_role;
+grant execute on function public."xp_on_lesson_complete"() to service_role;
+revoke all on function public."xp_on_material_complete"() from public, anon, authenticated, service_role;
+grant execute on function public."xp_on_material_complete"() to service_role;
 
 -- ============ storage buckets ============
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

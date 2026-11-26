@@ -16,7 +16,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { ManuscriptHead, ManuscriptQuestion } from "@/components/StudyManuscript";
 import { FeedbackNudge } from "@/components/FeedbackNudge";
 import { LEVELS, LEVEL_LABELS, subjectIcon, subjectAccent, type SubjectLevelCode } from "@/lib/subjects";
-import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "@/lib/levelSlug";
+import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "@/lib/levelSlug";
 import { uniqueTopicPrefix } from "@/lib/topicLookup";
 import {
   topicNotesPath,
@@ -41,6 +41,13 @@ import { gradeBand } from "@/lib/gradeBand";
 import { ProvenanceBadges, QuestionSolution } from "@/components/QuestionSolution";
 import { boardLabel, isCurrentSyllabus, syllabusFilterCount } from "@/lib/questionProvenance";
 import { fetchAllTopicQuestions } from "@/lib/topicQuizQuestions";
+import {
+  attemptDay,
+  attemptPercent,
+  bestAttempt as highestAttempt,
+  summariseAttempts,
+  type TopicAttempt,
+} from "@/lib/quizHistory";
 
 interface TopicQuestion {
   id: string;
@@ -97,6 +104,11 @@ export default function TopicQuiz() {
   const [exporting, setExporting] = useState(false);
   // Bumped by "Try again" to re-run the load effect.
   const [retryKey, setRetryKey] = useState(0);
+  // Previous submissions on this topic, newest first (the page never read the
+  // attempts the marking stores, so a student could not see their own history).
+  const [history, setHistory] = useState<TopicAttempt[]>([]);
+  // Bumped after a successful submission so the new attempt is included.
+  const [historyKey, setHistoryKey] = useState(0);
 
   const { user } = useAuth();
   const { loaded: prefsLoaded, isAdmin: isAdminRole, needsSubjectPick } = useMySubjects();
@@ -123,10 +135,15 @@ export default function TopicQuiz() {
         setSubjectMeta(subjectRow);
 
         // `igcse` and `ol` resolve to the same level; the canonical redirect
-        // below keeps one address for it (see @/lib/levelSlug).
-        const { data: sl, error: slError } = await supabase.from("subject_levels").select("*").eq("subject_id", subjectRow.id).in("level", levelAliasCodes(level ?? "")).limit(1);
+        // below keeps one address for it (see @/lib/levelSlug). A subject can
+        // own both rows, so the one the address spells wins.
+        const { data: sl, error: slError } = await supabase
+          .from("subject_levels")
+          .select("*")
+          .eq("subject_id", subjectRow.id)
+          .in("level", levelAliasCodes(level ?? ""));
         if (slError) throw slError;
-        const levelRow = sl?.[0] ?? null;
+        const levelRow = pickLevelRow(sl, level ?? "");
         if (!levelRow) {
           setError("Level not found");
           setLoading(false);
@@ -182,6 +199,29 @@ export default function TopicQuiz() {
     })();
     return () => { active = false; };
   }, [subject, level, topic, topicSlug, retryKey]);
+
+  const quizIdsForHistory = useMemo(() => [...new Set(questions.map((q) => q.quiz_id))], [questions]);
+
+  // `quiz_attempts` is the ledger the marking already writes; this page just
+  // never read it back. Grouping by `completed_at` turns the per-quiz rows of
+  // one submission back into one result (and leaves a pre-atomic submission,
+  // which was graded quiz by quiz, as the separate calls it really was).
+  useEffect(() => {
+    if (!user || quizIdsForHistory.length === 0) { setHistory([]); return; }
+    let active = true;
+    supabase
+      .from("quiz_attempts")
+      .select("score, total_questions, completed_at")
+      .eq("user_id", user.id)
+      .in("quiz_id", quizIdsForHistory)
+      .order("completed_at", { ascending: false })
+      .then(({ data, error: historyError }) => {
+        if (!active) return;
+        if (historyError) { setHistory([]); return; }
+        setHistory(summariseAttempts(data ?? []));
+      });
+    return () => { active = false; };
+  }, [user, quizIdsForHistory, historyKey]);
 
   const topicSourceLink = useMemo(() => {
     if (!subjectMeta || !subjectLevel) return "#";
@@ -280,6 +320,9 @@ export default function TopicQuiz() {
       const blanks = activeQuestions.length - answeredQuestions.length;
       setScore({ correct: correctCount, total: answeredQuestions.length });
       setSubmitted(true);
+      // The marking just wrote this attempt; re-read the ledger instead of
+      // reconstructing it from local state, so page and database agree.
+      setHistoryKey((k) => k + 1);
       setReviewOnly(false);
       toast({ title: "Answers submitted", description: `You got ${correctCount}/${answeredQuestions.length} correct${blanks ? `, ${blanks} left blank` : ""}.`, variant: "default" });
     } catch (e) {
@@ -382,6 +425,10 @@ export default function TopicQuiz() {
   // Cheap enough to derive each render; a hook here would sit after an early
   // return and violate the rules of hooks.
   const answeredCount = activeQuestions.filter((q) => answers[q.id] !== undefined).length;
+  // Newest first, so the head is the last submission (including one just made,
+  // via historyKey) and the best is the highest percentage in the same list.
+  const lastAttempt = history[0] ?? null;
+  const bestAttempt = highestAttempt(history);
   const board = boardLabel(subjectMeta.slug);
   const percent = (score?.correct ?? 0) / Math.max(1, score?.total ?? 1) * 100;
   const visibleRows = reviewOnly
@@ -461,6 +508,41 @@ export default function TopicQuiz() {
           </Card>
         ))}
       </div>
+
+      {user && questions.length > 0 && (
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-lg font-semibold">Your history on this topic</h2>
+                {lastAttempt ? (
+                  <p className="text-sm text-muted-foreground">
+                    Last:{" "}
+                    <span className="font-medium text-foreground">
+                      {attemptPercent(lastAttempt)}% ({lastAttempt.score}/{lastAttempt.total})
+                    </span>{" "}
+                    on {attemptDay(lastAttempt.at)}
+                    {bestAttempt && bestAttempt.at !== lastAttempt.at && (
+                      <>
+                        {" · "}Best:{" "}
+                        <span className="font-medium text-foreground">{attemptPercent(bestAttempt)}%</span>{" "}
+                        on {attemptDay(bestAttempt.at)}
+                      </>
+                    )}
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    No attempts yet — your last and best score appear here once you submit.
+                  </p>
+                )}
+              </div>
+              <Badge variant="secondary">
+                {history.length} attempt{history.length === 1 ? "" : "s"}
+              </Badge>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardContent className="p-4">

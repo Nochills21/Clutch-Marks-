@@ -9,6 +9,10 @@ lerna-debug.log*
 
 node_modules
 dist
+# Previous Pages deployment's hashed chunks, kept so a page loaded from the last
+# build still finds its assets during the next deploy. See
+# scripts/deploy-cloudflare-pages.cjs.
+.cloudflare-assets
 # Legacy single-file build output. `npm run build:single` regenerates it; it was
 # purged from history on 2026-10-30 because a committed bundle bakes the
 # publishable anon key into every commit.
@@ -217,3 +221,6 @@ desktop/.probe.json
 *.p12
 *.cer
 desktop/secrets/
+!.freebuff/audit-cross-board-content.cjs
+!.freebuff/fix-cross-board-notes.cjs
+!.freebuff/board-match.cjs

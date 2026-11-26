@@ -25,7 +25,7 @@ import { loadFailureMessage } from "@/lib/net";
 import { SubjectPicker } from "@/components/SubjectPicker";
 import { SubjectGate } from "@/components/SubjectGate";
 import { FeedbackNudge } from "@/components/FeedbackNudge";
-import { PreviewLimit, usePlanAccess } from "@/components/PreviewLimit";
+import { FREE_PREVIEW_LIMIT, PreviewLimit, usePlanAccess } from "@/components/PreviewLimit";
 import { QuestionList, SavedProgressPanel, type Attempt, type TopicSummary } from "@/components/practice/QuestionBankParts";
 import { cn } from "@/lib/utils";
 import {
@@ -457,10 +457,20 @@ export default function Practice() {
   // Practice is paid content, like notes and flashcards. The question count is
   // the scoped bank total; use the loaded lists as a fallback so the upgrade
   // card still has real copy while the summary request is in flight.
-  const planHidesAll = !planLoading && isPreview && !hasPaid;
-  const unlockableQuestions = visibleBankSummary.reduce((n, s) => n + s.total_questions, 0)
-    || questions.length
-    || bankQuestions.length;
+  // A free plan used to hit an upgrade card and nothing else, which made Practise
+  // the one nav item that opened onto no content at all. It now behaves like the
+  // rest of the app: the first questions are open (the same FREE_PREVIEW_LIMIT a
+  // note or a deck gives), and the upgrade card sits after them.
+  // `FREE_PREVIEW_LIMIT` is 0 — the plan's global preview is "none", which is why
+  // a free account reached this page and found nothing at all. Five questions is
+  // the same allowance the free five-question diagnostic on /quizzes gives, and it
+  // is what makes "Practise" do something for a plan that has not paid yet.
+  const FREE_PRACTISE_QUESTIONS = 5;
+  const previewOnly = !planLoading && isPreview && !hasPaid;
+  const bankShown = previewOnly ? filteredBank.slice(0, FREE_PRACTISE_QUESTIONS) : filteredBank;
+  const hiddenBank = filteredBank.length - bankShown.length;
+  const reviewShown = previewOnly ? filteredReview.slice(0, FREE_PRACTISE_QUESTIONS) : filteredReview;
+  const hiddenReview = filteredReview.length - reviewShown.length;
 
   // Keep the topic picker showing something real. It defaults to the first
   // topic in the whole bank, which for a student is usually NOT one of their
@@ -496,26 +506,6 @@ export default function Practice() {
       <div className="space-y-6">
         <SEOHead path="/practice" />
         <SubjectGate />
-      </div>
-    );
-  }
-
-  // Free accounts get the upgrade card instead of the bank. Every route into
-  // Practice (subject question cards, topic links, review links) lands here, so
-  // a paid-only Practise action can no longer open onto working content.
-  if (planHidesAll) {
-    return (
-      <div className="space-y-6">
-        <SEOHead path="/practice" />
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Target className="h-6 w-6 text-primary" /> Practice
-          </h1>
-          <p className="text-muted-foreground">Every question in one place: browse by topic, revisit the ones you're less sure of, and fix mistakes.</p>
-        </div>
-        {unlockableQuestions > 0
-          ? <PreviewLimit hiddenCount={unlockableQuestions} what="questions" />
-          : <Skeleton className="h-64 rounded-2xl" />}
       </div>
     );
   }
@@ -615,7 +605,7 @@ export default function Practice() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Target className="h-6 w-6 text-primary" /> Practice
+            <Target className="h-6 w-6 text-primary" /> Practise
           </h1>
           <p className="text-muted-foreground">Every question in one place: browse by topic, revisit the ones you're less sure of, and fix mistakes.</p>
         </div>
@@ -687,12 +677,13 @@ export default function Practice() {
             </CardContent>
           </Card>
           <QuestionList
-            items={filteredBank}
+            items={bankShown}
             attempts={bankAttempts}
             onStart={startBankQuestion}
             onBookmark={(id, next) => setBankQuestions((prev) => prev.map((q) => q.id === id ? { ...q, bookmarked: next } : q))}
             loading={false}
           />
+          {hiddenBank > 0 && <PreviewLimit hiddenCount={hiddenBank} what="questions" />}
         </TabsContent>
 
         {/* Review (incorrect/bookmarked) */}
@@ -820,7 +811,7 @@ export default function Practice() {
             </Card>
           ) : (
             <div className="space-y-3">
-              {filteredReview.map((q) => (
+              {reviewShown.map((q) => (
                 <Card key={q.id}>
                   <CardContent className="flex items-center justify-between gap-3 p-4">
                     <div className="min-w-0">
@@ -841,6 +832,7 @@ export default function Practice() {
                   </CardContent>
                 </Card>
               ))}
+              {hiddenReview > 0 && <PreviewLimit hiddenCount={hiddenReview} what="questions" />}
             </div>
           )}
         </TabsContent>

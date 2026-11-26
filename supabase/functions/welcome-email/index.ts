@@ -26,7 +26,7 @@ const FROM = Deno.env.get("WELCOME_FROM_EMAIL") ?? "Clutch Marks <onboarding@res
 // The monitored inbox, the same one SITE.supportEmail publishes in the app.
 // Reply-To points here so hitting reply reaches a person rather than the
 // sending identity (no-reply@ / onboarding@resend.dev), which nobody reads.
-const SUPPORT_EMAIL = Deno.env.get("SUPPORT_EMAIL") ?? "clutchmarks.support@gmail.com";
+const SUPPORT_EMAIL = Deno.env.get("SUPPORT_EMAIL") ?? "support@clutchmarks.study";
 // The signature. One line to change if the letter should come from "the team".
 const SIGNER = "Zaid";
 // The two installers, as direct links. The function cannot import the web

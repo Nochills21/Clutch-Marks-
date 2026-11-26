@@ -122,7 +122,7 @@ export function topicHead(
   title: string;
   description: string;
   jsonLd: Record<string, unknown>[];
-  /** Behind the sign-in wall (2026-11-16), so the page is not offered to Google. */
+  /** True for the paper list only — see the note on the returned value. */
   noindex: boolean;
 } {
   const copy = KIND_COPY[kind];
@@ -131,7 +131,11 @@ export function topicHead(
   const path = topicPath(input, kind);
 
   return {
-    noindex: true,
+    // Notes and the topic quiz are public pages (2026-11-25): a signed-out
+    // reader gets the topic, its questions and its options through the marketing
+    // shell, so they belong in the index. The paper list is the owner's
+    // exception — the archive is not a search surface, so it stays noindex.
+    noindex: kind === "papers",
     path,
     // "| Clutch Marks" is dropped from neither the brand nor the topic: the topic
     // name leads (that is what a search matched), the level label qualifies it

@@ -23,7 +23,7 @@ import {
   SPA_FALLBACK_PATH,
   SPA_FALLBACK_ROBOTS,
 } from "../frontend/src/lib/spaRoutes";
-import { verifyIndexDirectives } from "./seoIndexDirectives";
+import { expectedPages, verifyIndexDirectives } from "./seoIndexDirectives";
 import { criticalCssFor } from "./criticalCss";
 import { deploymentEnvironment } from "../frontend/src/lib/deploymentEnv";
 
@@ -252,6 +252,37 @@ function countSitemapEntries(path: string): number {
   }
 }
 
+/** `&<>` and the quotes, for an XML text node. */
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+/**
+ * The sitemap this build serves: every page the audit says may be indexed, and
+ * nothing else.
+ *
+ * Generated rather than copied from `public/sitemap.xml`, because a checked-in
+ * file cannot name the ~850 topic pages the manifests produce. While it was
+ * copied through unchanged the site advertised 8 URLs and told Google not to
+ * index the 3,383 pages it had just written. The order is sorted so two builds
+ * of the same tree produce the same bytes.
+ */
+function renderSitemap(entries: { path: string; lastmod: string }[]): string {
+  const body = [...entries]
+    .sort((a, b) => a.path.localeCompare(b.path))
+    .map(
+      (entry) =>
+        `  <url>\n    <loc>${escapeXml(SITE_URL + entry.path)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
 export function prerenderSeo(): Plugin {
   let config: ResolvedConfig;
   let appCss: { href: string; css: string } | undefined;
@@ -409,20 +440,37 @@ export function prerenderSeo(): Plugin {
         paperPages += 1;
       }
 
-      // The sitemap lists only what a logged-out visitor can read. Study pages,
-      // topic pages and the per-paper pages are all noindex since the sign-in
-      // wall (2026-11-16), and a sitemap must not advertise a page it forbids —
-      // `verifyIndexDirectives` fails the build when the two disagree.
+      // The sitemap lists exactly the pages this build allows Google to index —
+      // `verifyIndexDirectives` compares it against the emitted directives in both
+      // directions and fails the build on either mismatch, so a flip of one
+      // `noindex` cannot ship without its URL following along.
+      //
+      // A literal route keeps the `<lastmod>` checked in for it in
+      // public/sitemap.xml: rewriting it to the build date was the same lie in a
+      // smaller place, and those pages did not change because a deploy ran. A
+      // generated page carries the build date, because its manifest entry is what
+      // produced it.
       const sitemapPath = resolve(outDir, "sitemap.xml");
+      const checkedIn = new Map<string, string>();
       try {
-        const sitemap = readFileSync(sitemapPath, "utf8");
-        // The literal routes in public/sitemap.xml keep the date that is checked
-        // in for them: rewriting them to the build date was the same lie in a
-        // smaller place, and those pages did not change because a deploy ran.
-        writeFileSync(sitemapPath, sitemap);
+        const xml = readFileSync(resolve(config.root, "public/sitemap.xml"), "utf8");
+        for (const entry of xml.match(/<url>[\s\S]*?<\/url>/g) ?? []) {
+          const loc = /<loc>([^<]+)<\/loc>/.exec(entry)?.[1];
+          const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(entry)?.[1];
+          if (loc && lastmod) checkedIn.set(new URL(loc).pathname, lastmod);
+        }
       } catch {
-        // No sitemap in this build — nothing to refresh.
+        // No checked-in sitemap: every entry then carries the build date.
       }
+      const buildDate = new Date().toISOString().slice(0, 10);
+      writeFileSync(
+        sitemapPath,
+        renderSitemap(
+          expectedPages()
+            .filter((page) => page.indexable)
+            .map((page) => ({ path: page.path, lastmod: checkedIn.get(page.path) ?? buildDate })),
+        ),
+      );
 
       console.log(
         `prerender-seo: wrote ${prerendered} route HTML files + ${contentPages} content pages (${paperPages} paper pages), a noindex fallback at ${SPA_FALLBACK_PATH}, sitemap has ${countSitemapEntries(sitemapPath)} URLs`,

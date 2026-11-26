@@ -393,7 +393,7 @@
   "created_at": "2026-11-14 12:43:54.25841+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "83fdb3b8-b93b-4fac-afae-6988e6dd5b03"
  },
  {
   "id": "00ae5052-1775-4f9f-8a07-9622708d3ab0",
@@ -429,7 +429,7 @@
   "created_at": "2026-11-24 19:53:12.482271+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "29ee9c96-a45b-417b-9ec7-f57cfbec00d7"
  },
  {
   "id": "00be318b-5c36-45a5-ae8f-44a2061bc5f7",
@@ -861,7 +861,7 @@
   "created_at": "2026-11-14 12:38:59.35956+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9d833633-7378-4bac-a76a-d14d730a7a8f"
  },
  {
   "id": "01850bc9-0a28-4214-b06f-af46e5539f5d",
@@ -933,7 +933,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "0198eb40-d292-497e-b71d-50a693d2bc4b",
@@ -1005,7 +1005,7 @@
   "created_at": "2026-11-14 12:38:57.810426+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "399aae82-6490-4795-9bd0-4aa4381466ea"
  },
  {
   "id": "01ce7eb8-bd82-427f-8079-0d357ebc88a1",
@@ -1563,7 +1563,7 @@
   "created_at": "2026-10-13 13:59:37.872525+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "02dc0eb5-aa3e-42d1-8c65-b263c02aced0",
@@ -1959,7 +1959,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "038855da-ea70-4f1b-99a5-ab9188693aeb",
@@ -2445,7 +2445,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "0493ffe5-cae9-4fef-84f2-5db2694e6cc5",
@@ -2571,7 +2571,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "04fdd484-1703-4ff2-bad7-3ffa040374fe",
@@ -2913,7 +2913,7 @@
   "created_at": "2026-11-24 19:51:16.773293+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "05a24f92-db77-4e8d-a4cc-1a6b5ff2603d",
@@ -3507,7 +3507,7 @@
   "created_at": "2026-11-14 12:55:28.188058+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "53209f60-9416-4437-88eb-1b88c278df78"
  },
  {
   "id": "06af6c04-8a69-4226-a6c0-1a9f9cc411f4",
@@ -3561,7 +3561,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "06cbfb46-868a-4890-8a1b-6507714fe6e0",
@@ -4191,7 +4191,7 @@
   "created_at": "2026-11-14 12:39:08.068647+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3f1bfff8-33c9-40de-b5ff-542d35abc7c1"
  },
  {
   "id": "07e0fedf-fb3f-4834-af47-e8b765653d5b",
@@ -5559,7 +5559,7 @@
   "created_at": "2026-11-14 12:44:11.138587+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "071e2926-35bb-4ee7-bcb3-b3370d88efbf"
  },
  {
   "id": "0aa5b904-b667-40f8-a57c-9b949124ec57",
@@ -5577,7 +5577,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "0aa70c48-add4-4606-8dcb-e8ee4b21a5e8",
@@ -5973,7 +5973,7 @@
   "created_at": "2026-11-14 12:49:27.049793+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "be57ff94-008e-41af-90f3-bab78ada18d1"
  },
  {
   "id": "0b3c98ca-d87d-413a-adfe-d3785699b834",
@@ -6135,7 +6135,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "0ba4319c-191d-401c-8020-d5b4b28d98b3",
@@ -6189,7 +6189,7 @@
   "created_at": "2026-11-24 20:01:29.824452+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "a9f70f7f-507a-4bab-8a98-095088953f63"
  },
  {
   "id": "0bc9bf16-475b-4d96-ade6-dee90b00dcb0",
@@ -6315,7 +6315,7 @@
   "created_at": "2026-11-14 12:44:10.433724+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "071e2926-35bb-4ee7-bcb3-b3370d88efbf"
  },
  {
   "id": "0bfe7fcb-a364-4046-b324-e4e2ccc5306e",
@@ -6423,7 +6423,7 @@
   "created_at": "2026-11-14 12:44:26.319601+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ef7623a5-39ed-417a-aebc-e6297c35d372"
  },
  {
   "id": "0c642339-f458-41b0-b02e-c96d4c702e84",
@@ -6441,7 +6441,7 @@
   "created_at": "2026-11-24 19:51:02.932758+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "0c68141c-0b77-41c2-8bdf-bf3d59f01b64",
@@ -6657,7 +6657,7 @@
   "created_at": "2026-11-14 12:50:32.205986+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "174b9ff8-404d-437d-ab5f-9d685544eabf"
  },
  {
   "id": "0cc41b81-929b-4f81-8df5-833901f4b76c",
@@ -6891,7 +6891,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "0d28076b-8cc1-41b9-a1cd-0b9332e102db",
@@ -7287,7 +7287,7 @@
   "created_at": "2026-11-14 12:54:53.136398+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "85e8c134-2925-40b2-9f10-cb783c7d1d98"
  },
  {
   "id": "0df73d87-bc5e-45e1-b1de-0870315ba7dc",
@@ -7557,7 +7557,7 @@
   "created_at": "2026-11-24 19:58:38.79372+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "0e433022-3b50-4e63-aedc-b3249846861f",
@@ -7755,7 +7755,7 @@
   "created_at": "2026-11-24 19:51:00.539969+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "0ea8cb06-1c7a-429e-907d-44a15ba3e3c0",
@@ -8187,7 +8187,7 @@
   "created_at": "2026-10-12 07:57:20.797039+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "0f74080f-eab6-41ea-83a3-9a4a405eed25",
@@ -8313,7 +8313,7 @@
   "created_at": "2026-11-24 19:51:08.268148+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "0fbee8e5-196e-4b24-b504-e186e95ea32f",
@@ -8655,7 +8655,7 @@
   "created_at": "2026-11-24 19:51:15.246155+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "104fb10a-a12b-48dd-a689-5e4f711caeb7",
@@ -8763,7 +8763,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "107c4109-adf7-4b5d-8476-25e53280a2c1",
@@ -9231,7 +9231,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "1139ffa3-6460-47c8-95cc-0c1161b009f3",
@@ -11175,7 +11175,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "152e758f-19a3-4ec4-a8f6-90e0c5dbebf6",
@@ -11301,7 +11301,7 @@
   "created_at": "2026-11-14 12:50:03.712484+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c01c2219-d739-4dd7-a52c-3c1768fb3ad3"
  },
  {
   "id": "1576838b-fd53-4bdb-98d2-4c53b7d9003b",
@@ -11697,7 +11697,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "160804d9-c91d-491c-90ca-4be7b175cda0",
@@ -11913,7 +11913,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "1653d650-6fd6-4b38-9db3-156c359d9c8c",
@@ -11967,7 +11967,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "bee6be62-2ab6-4227-b52e-91f127a952c8"
  },
  {
   "id": "16608172-a97b-4eb8-ae06-0626dc9299e6",
@@ -12579,7 +12579,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "1750898d-9a75-4a51-90bd-5c04bea81b0a",
@@ -12651,7 +12651,7 @@
   "created_at": "2026-11-14 12:43:50.821842+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "e485d177-b9dd-4cf7-bf7f-593a650d5e2f"
  },
  {
   "id": "177491f9-3a42-419e-b92a-9edbadc5c412",
@@ -12669,7 +12669,7 @@
   "created_at": "2026-11-14 12:55:34.896952+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b3900dda-530e-4670-ba10-92149a7f46d7"
  },
  {
   "id": "177b7499-04fb-4593-8a1e-367ea9876d58",
@@ -12705,7 +12705,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "177e3aad-59cd-43af-bff3-c51c5a0616b0",
@@ -12813,7 +12813,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "17a2ef3e-32d8-4cdf-ac0f-e905bd49213f",
@@ -12939,7 +12939,7 @@
   "created_at": "2026-11-24 19:48:15.013996+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9af2d754-6804-4964-bf0e-0ba3c840ea15"
  },
  {
   "id": "17e77c8f-ad7f-40fc-8f93-dbb4654650cc",
@@ -13713,7 +13713,7 @@
   "created_at": "2026-11-14 12:50:36.102408+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "5d354e50-5505-44bd-a51b-73a1c78fbf2d"
  },
  {
   "id": "1904aa12-f705-4ae5-a34f-29a11d8d4ac3",
@@ -13749,7 +13749,7 @@
   "created_at": "2026-11-24 20:03:07.356157+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "91f4c72a-98b9-497e-80e4-c0aee387f0b9"
  },
  {
   "id": "1911fe17-409a-484a-ab17-ad7b4d7a7b6c",
@@ -13839,7 +13839,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "193513f3-8235-4728-94be-9d62ae80575d",
@@ -14001,7 +14001,7 @@
   "created_at": "2026-11-14 12:38:48.407628+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "51b5eba6-d34a-4728-8e6e-c621b52e8883"
  },
  {
   "id": "19910444-dda3-486e-a8f0-88d472d469c2",
@@ -14199,7 +14199,7 @@
   "created_at": "2026-11-24 20:05:20.403372+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f4137de6-510a-440e-9170-114d8bd8f3a1"
  },
  {
   "id": "19d8828e-bfd7-4f6f-9d67-42faa6dcecf9",
@@ -14829,7 +14829,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "1b95be80-ddbe-48a7-a576-7d24a24cb97d",
@@ -14937,7 +14937,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "1bcbdad1-cde5-44a1-9ebe-e1d97621a1a4",
@@ -15603,7 +15603,7 @@
   "created_at": "2026-11-14 12:50:14.831968+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7b888775-5c63-449c-9911-361022bce664"
  },
  {
   "id": "1d0e8d62-3799-4342-86a9-1c319315c1c6",
@@ -15657,7 +15657,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "1d3c1433-d44c-4e31-9faf-1b99fced357c",
@@ -16017,7 +16017,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "1e1070a5-9e38-4edc-9d0f-6bae037573af",
@@ -16899,7 +16899,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "1f7c80da-62f9-446e-8997-3a3ccc45cfec",
@@ -16917,7 +16917,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "1f852f3f-fb25-4aa5-8490-2a7ad39d4e72",
@@ -17007,7 +17007,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "1fc938df-a7b3-4613-b21c-46a81b5afb73",
@@ -17259,7 +17259,7 @@
   "created_at": "2026-11-14 12:49:32.171773+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "71e9380b-7f61-46cf-b6ef-1c7e16ba11b0"
  },
  {
   "id": "206e3e9c-287b-4ed4-a83b-2c1fc3861c08",
@@ -17565,7 +17565,7 @@
   "created_at": "2026-11-14 12:50:21.180937+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f21ccc18-abaa-491c-ab5d-8b4366e38ecc"
  },
  {
   "id": "212a3354-2a4a-40af-868f-25436026236e",
@@ -18591,7 +18591,7 @@
   "created_at": "2026-11-14 12:43:43.33156+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "33fe0837-fcb3-4788-8bb0-04339866db91"
  },
  {
   "id": "234188a3-781f-4505-bc0e-20a13825fa34",
@@ -18933,7 +18933,7 @@
   "created_at": "2026-11-14 12:55:16.079853+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "aee94e18-6728-4373-919c-98d9e66dda9b"
  },
  {
   "id": "2426f511-fa88-49ea-b942-cee444f25b1f",
@@ -19113,7 +19113,7 @@
   "created_at": "2026-11-24 19:58:38.33748+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "2474b2b9-0174-46c3-a4fd-8c5b26fd5c58",
@@ -19653,7 +19653,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "25730b26-b336-4370-8f57-0151bf2aa15c",
@@ -19833,7 +19833,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "25d87da9-2bfc-4231-8201-03a779188f3f",
@@ -20427,7 +20427,7 @@
   "created_at": "2026-11-24 19:58:13.987917+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "274bc421-7a39-44eb-9796-307aa897d99a",
@@ -20481,7 +20481,7 @@
   "created_at": "2026-11-14 12:55:31.875998+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b006b13d-7c9f-4aae-af2e-d935ff3149af"
  },
  {
   "id": "2755b4f3-0958-4900-8920-e3bee12671ff",
@@ -20913,7 +20913,7 @@
   "created_at": "2026-11-24 20:05:22.03881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d72f532a-d1ed-4836-af17-dc8d816282a7"
  },
  {
   "id": "2863633d-6d2a-4d64-bd7f-4d123abf0193",
@@ -21273,7 +21273,7 @@
   "created_at": "2026-11-14 12:55:52.720376+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "76cfde48-524f-4226-8acd-3b9f10d3e117"
  },
  {
   "id": "28ddefd9-1555-4a70-9532-bd89a385a051",
@@ -21921,7 +21921,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "29e47e7e-66f6-4c54-b505-add341456ff2",
@@ -22533,7 +22533,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "2b1f8ead-0eb7-4ce6-9291-3a7df5b9120e",
@@ -22695,7 +22695,7 @@
   "created_at": "2026-11-14 12:49:29.294899+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8932d714-7fd6-4077-b2de-1979958e3af4"
  },
  {
   "id": "2b94cc9f-4cbf-458e-ae56-9adb56aab330",
@@ -22857,7 +22857,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "2bdbc5f8-3e57-425a-ad8c-d241a64fc6d7",
@@ -23001,7 +23001,7 @@
   "created_at": "2026-11-14 12:55:21.125594+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "47dcca93-1320-4724-8906-78ff71f0993e"
  },
  {
   "id": "2c189934-bc8a-4700-af67-08928113b2eb",
@@ -23091,7 +23091,7 @@
   "created_at": "2026-11-14 12:43:58.884754+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0c0e6011-de4e-4f70-8c7a-3f7e6dc3522a"
  },
  {
   "id": "2c55e9db-0922-41e1-91fe-1397fff5108d",
@@ -23109,7 +23109,7 @@
   "created_at": "2026-10-12 08:16:18.877979+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "2c5bb331-a107-42ce-9ba3-a3f4d0d6800f",
@@ -23145,7 +23145,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "2c723a98-8abb-4f9e-89fd-cd5dca901bc8",
@@ -23991,7 +23991,7 @@
   "created_at": "2026-11-24 19:58:15.623476+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "2e12d916-77ef-4c30-9a8f-c1d4cd6b486b",
@@ -24009,7 +24009,7 @@
   "created_at": "2026-11-24 19:51:04.112788+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "2e2042bd-3bbb-4e2c-9bce-8d7753a5f37b",
@@ -24441,7 +24441,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "2f22060d-3daf-4080-931a-cd6d2f7b6dfc",
@@ -24459,7 +24459,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "2f296844-f925-48b7-b749-ab9131011230",
@@ -24765,7 +24765,7 @@
   "created_at": "2026-11-14 12:55:46.711563+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c2993e35-857e-49bd-b9d2-bf6a07059cb8"
  },
  {
   "id": "2fa2edcd-880b-4422-a833-b2819954da22",
@@ -24963,7 +24963,7 @@
   "created_at": "2026-11-14 12:50:36.694768+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "5d354e50-5505-44bd-a51b-73a1c78fbf2d"
  },
  {
   "id": "3018cd43-1e9c-4e50-baeb-4726765a7040",
@@ -25647,7 +25647,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "317157c0-85ad-44e8-b756-3a83d81d965f",
@@ -26331,7 +26331,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6e712a1a-aa7d-4c7f-b81f-50148fd5c974"
  },
  {
   "id": "32d2714a-8f24-4334-934f-46e1b3f31a60",
@@ -26385,7 +26385,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "32d6434f-e96f-4cbd-b415-6b626751ba45",
@@ -26619,7 +26619,7 @@
   "created_at": "2026-11-14 12:50:15.774959+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7b888775-5c63-449c-9911-361022bce664"
  },
  {
   "id": "335c75bf-bce4-477b-8cae-1fe6217083d6",
@@ -26673,7 +26673,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "336eb25f-b458-4522-b95c-ceaedb19ce43",
@@ -27069,7 +27069,7 @@
   "created_at": "2026-11-24 19:51:13.817984+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "3436bc75-d0c2-461b-aff8-84f719c8cc0e",
@@ -27231,7 +27231,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "3480a536-30ae-4205-8fb8-6fdbe0d7fc56",
@@ -27321,7 +27321,7 @@
   "created_at": "2026-11-14 12:43:28.016021+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "bed4507f-764f-4068-af6f-ec1d6a9ed2df"
  },
  {
   "id": "34ceaae5-6ecc-45eb-b7ea-1b173305edae",
@@ -27375,7 +27375,7 @@
   "created_at": "2026-11-14 12:43:44.141032+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "33fe0837-fcb3-4788-8bb0-04339866db91"
  },
  {
   "id": "34e187c1-f1f8-41df-9f2a-ea7f53066105",
@@ -27789,7 +27789,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "3599f3c4-8358-4739-a99c-dab3599429b6",
@@ -28167,7 +28167,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "362cf134-937b-4c64-940c-eaf0dae7b78d",
@@ -28347,7 +28347,7 @@
   "created_at": "2026-11-24 19:58:16.704611+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "3687c777-ce81-43f5-85c1-948e00ad3914",
@@ -28743,7 +28743,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "37339ace-70c6-40db-8ca0-09c88873f1c4",
@@ -29085,7 +29085,7 @@
   "created_at": "2026-11-14 12:43:28.968977+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "de21988d-8961-4728-8b32-9f06e1295683"
  },
  {
   "id": "37e43389-72d3-405c-9414-6744f63c120f",
@@ -29139,7 +29139,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "37f9c501-2034-4b04-9ac2-19d5b98ab85c",
@@ -29445,7 +29445,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "386a1987-6e84-4398-8691-726075f870ef",
@@ -29859,7 +29859,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "38f19366-1575-4c88-abac-af77916e3325",
@@ -30327,7 +30327,7 @@
   "created_at": "2026-11-24 19:51:10.795545+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "39c34bb9-3f9e-48ba-b263-7411743d30db",
@@ -30345,7 +30345,7 @@
   "created_at": "2026-11-14 12:50:12.947487+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92e2e627-b705-454f-94c0-d3cc6902547c"
  },
  {
   "id": "39d569a1-7c42-43cd-8da2-d21b4032fbb9",
@@ -30705,7 +30705,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6e712a1a-aa7d-4c7f-b81f-50148fd5c974"
  },
  {
   "id": "3a6961fe-d71c-46a0-95cf-021615d98d47",
@@ -30903,7 +30903,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "3aae7abe-7f29-4a83-ad9a-e7caf8b7514a",
@@ -31047,7 +31047,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "3af69da9-b980-4d28-93d6-a618199d0173",
@@ -31083,7 +31083,7 @@
   "created_at": "2026-11-24 20:05:33.299733+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9598f1d8-5754-47a6-85dc-2b4ed804affa"
  },
  {
   "id": "3b036ca1-27d9-407f-aabf-ce9f6bdc6fdf",
@@ -31155,7 +31155,7 @@
   "created_at": "2026-11-14 12:50:31.675162+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f7d4bc30-cc79-4c43-9181-19daf1a3b1fc"
  },
  {
   "id": "3b0d1339-5a6f-45b4-90ad-d5b7a40c34c3",
@@ -31281,7 +31281,7 @@
   "created_at": "2026-11-14 12:55:29.225637+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "53209f60-9416-4437-88eb-1b88c278df78"
  },
  {
   "id": "3b52695a-70fd-4c23-9d7d-b6f0fd146848",
@@ -31335,7 +31335,7 @@
   "created_at": "2026-11-14 12:50:29.682803+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4696ccdd-efdd-49e5-be63-e1cd5a6f1b83"
  },
  {
   "id": "3b70c556-e1a4-4b12-819d-23696967fd90",
@@ -31983,7 +31983,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "3c7a445f-9490-4a9c-b154-5d25ceab1979",
@@ -32595,7 +32595,7 @@
   "created_at": "2026-11-24 19:48:02.63396+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1d83eae2-a5c1-43bb-91ab-79217800ad20"
  },
  {
   "id": "3dad4a9c-4e86-416b-8915-013d80d665c4",
@@ -33423,7 +33423,7 @@
   "created_at": "2026-11-24 19:58:40.807471+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "3f4d5869-b551-49c8-b46c-71d9bd2967fa",
@@ -33477,7 +33477,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "3f6e9fb3-0f22-42b3-bd88-7bf8c24ba968",
@@ -33837,7 +33837,7 @@
   "created_at": "2026-11-14 12:49:22.086965+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "289f5da7-bec2-4c68-bef4-4be537745229"
  },
  {
   "id": "40207dd5-dc21-4342-99e9-b31803a0aa80",
@@ -33945,7 +33945,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "40377421-a123-4648-8592-0a2f094c6fde",
@@ -34683,7 +34683,7 @@
   "created_at": "2026-11-14 12:49:27.346508+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "be57ff94-008e-41af-90f3-bab78ada18d1"
  },
  {
   "id": "41490c26-832e-4c9d-8f76-2445dbabe12b",
@@ -34791,7 +34791,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6e712a1a-aa7d-4c7f-b81f-50148fd5c974"
  },
  {
   "id": "4180c222-9ed8-45af-b031-69238d50c4d8",
@@ -34863,7 +34863,7 @@
   "created_at": "2026-10-12 08:16:18.877979+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "41d6c3ee-4680-4b97-915e-d72b6cf500d3",
@@ -35277,7 +35277,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "429f065a-90ff-4473-876d-707d13bf0f01",
@@ -35385,7 +35385,7 @@
   "created_at": "2026-11-14 12:43:56.480012+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7416218e-e756-4083-a5e0-b546daee9339"
  },
  {
   "id": "42d6b15a-bd94-4b7a-a585-a9ccce78ac73",
@@ -35799,7 +35799,7 @@
   "created_at": "2026-11-14 12:43:56.180554+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7416218e-e756-4083-a5e0-b546daee9339"
  },
  {
   "id": "43b3cf4b-a1c8-40df-a4c3-11edd3469ce2",
@@ -36987,7 +36987,7 @@
   "created_at": "2026-11-24 19:58:39.25649+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "453e6bc3-e97f-4b00-a787-4a64bb35c5dd",
@@ -37275,7 +37275,7 @@
   "created_at": "2026-11-24 19:49:25.437787+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "bacea75b-0a59-429d-9c68-88bd0b2d8f12"
  },
  {
   "id": "45b96edc-9201-4bfc-a79f-ec995c14f833",
@@ -37383,7 +37383,7 @@
   "created_at": "2026-11-14 12:49:22.746518+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "815fb360-c123-4b2e-afd6-fc489ca44cf2"
  },
  {
   "id": "45ebbaea-bc1b-4bb7-b956-0180ce99ea3d",
@@ -37563,7 +37563,7 @@
   "created_at": "2026-11-14 12:39:02.397082+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "317f73c2-1a66-4965-9006-8d3048e62414"
  },
  {
   "id": "462e2906-a65b-4c3b-8982-e8bcf72795cf",
@@ -37653,7 +37653,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "46537a58-d619-4b1a-b0ff-a1434b998ad8",
@@ -38157,7 +38157,7 @@
   "created_at": "2026-11-14 12:39:01.690701+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c32a173b-4080-4d1b-8434-c2c17c18bd33"
  },
  {
   "id": "474a4cf8-8a78-4a04-97ef-5660422df276",
@@ -38265,7 +38265,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "476a5b33-19fb-464e-a969-185a46fcb4b1",
@@ -38337,7 +38337,7 @@
   "created_at": "2026-11-14 12:54:57.218635+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7ac9b4cd-fc30-44b0-8c8a-f6b8835600ce"
  },
  {
   "id": "479f5553-2556-45a2-b9c4-f80489b887ef",
@@ -38463,7 +38463,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "47ba58b0-1f11-46bb-8dbb-36a75ffafec1",
@@ -39039,7 +39039,7 @@
   "created_at": "2026-10-12 08:21:09.372374+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "48973080-aa7d-4369-b40d-2f07c2aa30a4",
@@ -39435,7 +39435,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6e712a1a-aa7d-4c7f-b81f-50148fd5c974"
  },
  {
   "id": "495f48a5-46c5-4e35-8f99-f6c97749dd15",
@@ -39669,7 +39669,7 @@
   "created_at": "2026-11-24 19:54:20.887688+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f8411197-7ab6-4a13-b329-24049490230a"
  },
  {
   "id": "498d5748-86f0-43cd-97b4-21eefee5fa5f",
@@ -40587,7 +40587,7 @@
   "created_at": "2026-11-24 19:51:08.848276+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "4b32d611-5d37-4b7b-8ddf-c038ff369e88",
@@ -41235,7 +41235,7 @@
   "created_at": "2026-11-14 12:49:32.597282+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "71e9380b-7f61-46cf-b6ef-1c7e16ba11b0"
  },
  {
   "id": "4c862b57-5942-409b-83cb-448e4d408ef4",
@@ -41253,7 +41253,7 @@
   "created_at": "2026-11-24 19:51:13.285929+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "4c8f6551-bcce-416a-b5f3-a104f26f3ab6",
@@ -41523,7 +41523,7 @@
   "created_at": "2026-11-14 12:54:56.73246+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7ac9b4cd-fc30-44b0-8c8a-f6b8835600ce"
  },
  {
   "id": "4d16b4f7-8a4a-46d7-8c46-ff26b642a507",
@@ -41595,7 +41595,7 @@
   "created_at": "2026-10-12 08:19:12.581533+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "4d21d9f9-9fff-44c8-bcff-a4487be226d0",
@@ -41631,7 +41631,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "4d344278-7b41-4fa8-b5f6-0c9d4f3ab9ed",
@@ -41667,7 +41667,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "4d3c1348-4381-4190-9e6b-31ffaa159e3d",
@@ -41829,7 +41829,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "4da01806-c3a7-4c45-b4ee-08697a6412fe",
@@ -41973,7 +41973,7 @@
   "created_at": "2026-11-14 12:43:45.695379+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d1b67b3a-ada0-4dfa-9b3c-8c5ee2d07fba"
  },
  {
   "id": "4e016334-b5e0-4494-867d-e89179fc08bf",
@@ -42423,7 +42423,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "4f08a1d5-1e68-403f-82f7-d3a8122efc55",
@@ -43089,7 +43089,7 @@
   "created_at": "2026-11-14 12:49:36.927604+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c9cb51a0-9c26-4995-8942-84d29889779a"
  },
  {
   "id": "505f853e-b5aa-42e7-944f-4f4f8891b473",
@@ -43233,7 +43233,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "50b4b46e-ea92-490c-846e-ce05a3c50999",
@@ -43377,7 +43377,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "50f9cfef-d452-467b-b956-703fa9f90923",
@@ -43467,7 +43467,7 @@
   "created_at": "2026-11-14 12:38:59.983481+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9d833633-7378-4bac-a76a-d14d730a7a8f"
  },
  {
   "id": "5111c2ea-ef3b-4ea7-9f56-b0fd2dd4e9c3",
@@ -43629,7 +43629,7 @@
   "created_at": "2026-10-12 08:21:09.372374+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "516c88ed-8679-4ca6-959b-e9fc96c305a0",
@@ -43845,7 +43845,7 @@
   "created_at": "2026-11-24 19:58:14.484125+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "51b268a4-839e-4df2-9b58-7796f6a58dee",
@@ -44061,7 +44061,7 @@
   "created_at": "2026-11-14 12:44:13.271084+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "51d14696-b798-403e-b5ad-cedd32c571f3"
  },
  {
   "id": "51f0e6ff-ed0d-41bb-862c-63c0178ef59b",
@@ -44655,7 +44655,7 @@
   "created_at": "2026-11-24 20:05:30.356545+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8da06623-f034-4144-8422-65eaae048f4b"
  },
  {
   "id": "52f87ca2-7dcf-4b18-ba97-f385315b1520",
@@ -45285,7 +45285,7 @@
   "created_at": "2026-10-12 08:18:04.865456+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "546e94c2-7b22-491a-ac9d-bb41f37399f3",
@@ -45717,7 +45717,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "554f8eb8-52a2-4aa3-9677-3645bc6dc167",
@@ -45933,7 +45933,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6e712a1a-aa7d-4c7f-b81f-50148fd5c974"
  },
  {
   "id": "55d3f001-3206-479c-8243-745e0968c2a3",
@@ -46257,7 +46257,7 @@
   "created_at": "2026-11-14 12:50:16.318151+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1063996e-83b5-4d07-bda3-87602f3980b3"
  },
  {
   "id": "56867894-623a-4f6d-91da-a5a13db036a8",
@@ -46419,7 +46419,7 @@
   "created_at": "2026-11-24 20:01:35.580585+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ceccb298-0e11-4e5b-9303-a94ecaeb2202"
  },
  {
   "id": "56af7063-ecdd-4390-94e0-afb7b21302ef",
@@ -46725,7 +46725,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "5750147b-4d3e-40af-ad75-85fc18378757",
@@ -46797,7 +46797,7 @@
   "created_at": "2026-11-14 12:55:11.878264+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "180aab7c-1432-471a-a6fe-8be83aafcefb"
  },
  {
   "id": "5771fe4e-6e7f-4b8f-b4dd-ea0e7563f11c",
@@ -46959,7 +46959,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "57bc70e7-f244-405c-bcb1-ba6917e43181",
@@ -47103,7 +47103,7 @@
   "created_at": "2026-11-14 12:55:08.153396+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "e13af02e-1b3a-427e-9d2d-31b6073e2178"
  },
  {
   "id": "5814fd82-360f-41db-917a-9f3b91dbda7c",
@@ -47967,7 +47967,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b9e4c17e-7b7a-4867-850a-393e54c02638"
  },
  {
   "id": "599af7df-4227-4567-b6d1-38a6499953b4",
@@ -48417,7 +48417,7 @@
   "created_at": "2026-11-14 12:55:45.684829+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b851a739-b62a-4552-8484-7c67be906fd6"
  },
  {
   "id": "5a3fc9f5-e2ae-4f3b-9fea-485cbd01cfbe",
@@ -48777,7 +48777,7 @@
   "created_at": "2026-11-24 19:53:01.724568+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b984ceb3-7f2d-44f7-9154-f1e41248ce72"
  },
  {
   "id": "5ada0ea2-0740-4224-9445-67270e3b71a5",
@@ -48867,7 +48867,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "5b0de239-292e-44c3-a948-8db2b9ea2973",
@@ -49461,7 +49461,7 @@
   "created_at": "2026-09-20 18:42:58.959478+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8dd36dbc-1c26-4116-853c-d8225ab32eda"
  },
  {
   "id": "5bf1050a-ceaf-4a58-8092-56d8062b3d16",
@@ -49479,7 +49479,7 @@
   "created_at": "2026-11-14 12:44:12.568522+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9fd9fcc3-5d7d-47b5-8698-60b8f71d4759"
  },
  {
   "id": "5c00a93f-96cf-4cb6-a665-4377b5d4a6cc",
@@ -49695,7 +49695,7 @@
   "created_at": "2026-11-14 12:50:39.571493+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3cf95c28-858a-49d4-b688-8b9329137546"
  },
  {
   "id": "5c542fd8-a9b3-4620-871c-c20c8b78db04",
@@ -49803,7 +49803,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "5c8289da-b2f5-4394-8669-fcdea41e548a",
@@ -49965,7 +49965,7 @@
   "created_at": "2026-10-12 07:58:23.924946+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "5ccb5c57-0693-4b81-8984-31e9bc86ff35",
@@ -50415,7 +50415,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "5d9b23b8-51f6-4aaf-bd28-1edede2c92ed",
@@ -50793,7 +50793,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "5e7603e6-d0d4-4b24-96e2-3b3fe6f4b307",
@@ -50811,7 +50811,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "5e9be31f-bc03-476b-a459-7a67501fb273",
@@ -50865,7 +50865,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "5eb7cba3-22bc-4f04-93fc-79c599fb63e9",
@@ -51423,7 +51423,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "5fd1ea95-5d0e-45be-a1fe-d22b1cdcc3da",
@@ -51531,7 +51531,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "600b3666-5423-43af-b98d-2f9e5e801100",
@@ -51909,7 +51909,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "60c25097-9b06-42c8-bde1-5d1433c37de8",
@@ -52089,7 +52089,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "6117edeb-eae2-46ca-b740-6729357bbf68",
@@ -53349,7 +53349,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "6314ebab-21cc-46d5-abb6-e5ca290dde7d",
@@ -53403,7 +53403,7 @@
   "created_at": "2026-11-24 19:51:01.277087+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "63272da5-402a-4e80-87d2-160eaeb7bb16",
@@ -53439,7 +53439,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "633013c9-89c8-4604-8bf2-8448738699b2",
@@ -54375,7 +54375,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "651ddeac-a8eb-4f92-b4e8-2f388bf11daa",
@@ -54825,7 +54825,7 @@
   "created_at": "2026-11-14 12:50:06.364618+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "e24354e0-0568-4f27-8b36-2fd17c5f28a2"
  },
  {
   "id": "660c4a90-fcc6-4302-961e-711e1bb2bfbe",
@@ -55023,7 +55023,7 @@
   "created_at": "2026-11-24 19:51:10.056796+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "669764ef-b427-41da-add5-b94c91a30dfc",
@@ -55059,7 +55059,7 @@
   "created_at": "2026-11-24 19:49:27.123965+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "aa83d6f3-2a9f-40a7-932c-e590c4a17cb7"
  },
  {
   "id": "66a10a91-ec10-4470-8f1d-a6df214f6151",
@@ -55131,7 +55131,7 @@
   "created_at": "2026-11-14 12:43:43.775496+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "33fe0837-fcb3-4788-8bb0-04339866db91"
  },
  {
   "id": "66bfa664-cba0-43d8-9111-635f238093d6",
@@ -55437,7 +55437,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "673e9092-aa12-4220-be26-33fe821b8941",
@@ -55545,7 +55545,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "678fb671-f17e-493a-afbb-726bb436436d",
@@ -56517,7 +56517,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "691d23ff-8e2d-418d-ba4a-6b9f2a40129a",
@@ -56877,7 +56877,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "69b544db-3635-4ae4-b887-80f6cb1ed9be",
@@ -57201,7 +57201,7 @@
   "created_at": "2026-11-14 12:39:24.746064+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "11cf17a5-12f6-4a13-85e4-eb41e481a6db"
  },
  {
   "id": "6a40962d-8053-4d07-b2ad-e02d8e640dff",
@@ -57327,7 +57327,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "6a71700b-b0ae-447c-aa82-ac9fb39bc36d",
@@ -57381,7 +57381,7 @@
   "created_at": "2026-11-24 19:48:14.058775+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c4b83475-70e3-4a5d-a173-f335e9da9049"
  },
  {
   "id": "6a92036c-1e53-47a0-bb08-c4f7cc4a744a",
@@ -57417,7 +57417,7 @@
   "created_at": "2026-11-24 20:01:25.134061+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "510e1546-8b8f-4a22-ac85-856c44ec7b1f"
  },
  {
   "id": "6aad0855-3b57-4dc2-b1e0-eeee890ab984",
@@ -57993,7 +57993,7 @@
   "created_at": "2026-11-24 20:06:56.740238+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f26a1b53-3f5a-42ae-b2e7-96965d766888"
  },
  {
   "id": "6bae131f-df10-435f-b2f4-2dfed96269d1",
@@ -58875,7 +58875,7 @@
   "created_at": "2026-11-14 12:55:15.111482+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "aee94e18-6728-4373-919c-98d9e66dda9b"
  },
  {
   "id": "6d20d302-2f0b-409e-a34b-e0adff9eaed5",
@@ -58911,7 +58911,7 @@
   "created_at": "2026-11-24 19:51:14.324542+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "6d275635-8682-4078-a283-de9ab6761fe0",
@@ -59127,7 +59127,7 @@
   "created_at": "2026-11-24 19:58:18.343838+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "6d7bb68a-4123-4cef-9445-fc22eee2c6d1",
@@ -59415,7 +59415,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "6e138226-6357-45a4-8400-a545eed5c4bc",
@@ -59595,7 +59595,7 @@
   "created_at": "2026-11-24 19:58:16.19029+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "6e5df0d5-1b9e-43c2-8bd3-fc2d7ae1cafe",
@@ -60279,7 +60279,7 @@
   "created_at": "2026-11-14 12:38:59.052246+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9d833633-7378-4bac-a76a-d14d730a7a8f"
  },
  {
   "id": "6f6ce8a4-1992-468f-812b-6bfdd1178fc0",
@@ -60423,7 +60423,7 @@
   "created_at": "2026-11-14 12:44:17.655557+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "840ee4c2-1042-4510-8cb3-4e3038b5c973"
  },
  {
   "id": "6fbcefc6-997b-4779-83b1-7c1df40fdbc4",
@@ -60783,7 +60783,7 @@
   "created_at": "2026-11-24 19:58:40.330035+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "70590724-ff5f-44b1-b653-6ba6618a673b",
@@ -61053,7 +61053,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "70c9d5ef-f17f-4311-9019-0ff16c49726c",
@@ -61143,7 +61143,7 @@
   "created_at": "2026-11-14 12:49:22.4025+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "289f5da7-bec2-4c68-bef4-4be537745229"
  },
  {
   "id": "70ea2c46-69f5-4bbc-920e-0f63a473b6ad",
@@ -61359,7 +61359,7 @@
   "created_at": "2026-10-13 14:35:09.159928+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "715e83f3-66d7-4d87-b1a1-1e346852b8bd",
@@ -61701,7 +61701,7 @@
   "created_at": "2026-11-24 19:58:15.08861+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "720b9f8b-52f3-442f-b09c-d7972f4a9daa",
@@ -61899,7 +61899,7 @@
   "created_at": "2026-11-14 12:38:59.675049+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9d833633-7378-4bac-a76a-d14d730a7a8f"
  },
  {
   "id": "7293b5de-5371-43eb-a4cb-ff56ad4a5e77",
@@ -62169,7 +62169,7 @@
   "created_at": "2026-11-14 12:55:11.308381+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "180aab7c-1432-471a-a6fe-8be83aafcefb"
  },
  {
   "id": "72ef8709-aa0b-40ff-bdf7-bb8df62ad08c",
@@ -62241,7 +62241,7 @@
   "created_at": "2026-11-14 12:44:10.826271+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "071e2926-35bb-4ee7-bcb3-b3370d88efbf"
  },
  {
   "id": "7306889b-4dfc-438d-817f-055fb798a276",
@@ -62529,7 +62529,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "735a06b2-c3b3-4b46-bfeb-3bdc2bb3cf63",
@@ -62547,7 +62547,7 @@
   "created_at": "2026-11-14 12:49:18.520784+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "2ff2a8cc-98b2-4cc4-a833-e6f55fcfc544"
  },
  {
   "id": "7363f520-e94a-44ad-8619-b948a68800c7",
@@ -62907,7 +62907,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "73f7d2e8-230c-4ef7-adca-9cfd06b168bc",
@@ -63411,7 +63411,7 @@
   "created_at": "2026-11-14 12:50:32.714908+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "174b9ff8-404d-437d-ab5f-9d685544eabf"
  },
  {
   "id": "74a98e3d-5991-49a0-8682-da2ea025ab14",
@@ -63663,7 +63663,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "7501a756-c7ba-48c0-8b04-b0abf9199e2b",
@@ -63915,7 +63915,7 @@
   "created_at": "2026-11-24 20:06:55.146806+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1fe25890-cfd4-4416-8e1e-91c0b61c120c"
  },
  {
   "id": "75751720-f5ea-4b33-9fc6-c71b46ea3d15",
@@ -64581,7 +64581,7 @@
   "created_at": "2026-11-14 12:55:01.987624+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "20a2c70b-562c-4cd7-8cd9-ae223f1a718b"
  },
  {
   "id": "7717de21-1dea-412c-b9e9-b397674aa6fb",
@@ -64707,7 +64707,7 @@
   "created_at": "2026-11-14 12:50:35.567568+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "5d354e50-5505-44bd-a51b-73a1c78fbf2d"
  },
  {
   "id": "774ddd67-8b75-494e-94f4-34260a12caf9",
@@ -65121,7 +65121,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "77f45579-8d83-4639-8dbf-1dd7eb2253f5",
@@ -65373,7 +65373,7 @@
   "created_at": "2026-11-24 19:58:22.238599+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "786124cb-f4d6-4d57-a450-0c7f27954fb4",
@@ -65409,7 +65409,7 @@
   "created_at": "2026-11-14 12:50:43.278379+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1937d996-144b-41f7-80c1-79cb84b6fa69"
  },
  {
   "id": "78644f6f-bf18-426b-aaa2-4a537226974a",
@@ -65841,7 +65841,7 @@
   "created_at": "2026-11-14 12:38:48.697392+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "51b5eba6-d34a-4728-8e6e-c621b52e8883"
  },
  {
   "id": "7929a061-5514-4404-a37c-5622b2924fe9",
@@ -65895,7 +65895,7 @@
   "created_at": "2026-11-24 19:58:18.791975+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "793f3ebd-7043-48fe-b5d1-3c7a00eb9606",
@@ -66147,7 +66147,7 @@
   "created_at": "2026-10-12 08:18:04.865456+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "79d2762f-c15d-4843-99e9-3d1429ae2558",
@@ -66381,7 +66381,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "7a3f2b73-a03a-4603-b55a-355b788de1a0",
@@ -66399,7 +66399,7 @@
   "created_at": "2026-11-24 19:48:05.103842+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7a3993e0-d83a-4063-b5c6-f292c9c69725"
  },
  {
   "id": "7a4e149f-9312-4641-8379-a25d0cdf5055",
@@ -66525,7 +66525,7 @@
   "created_at": "2026-11-24 19:49:13.101531+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "cdcd9ab0-4d2f-43a4-89ab-3be0413e4697"
  },
  {
   "id": "7a9f56d7-5e8e-49fd-8eca-2cf6be8213b5",
@@ -66579,7 +66579,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "7ab50887-e484-4c26-be5b-0e943fd58277",
@@ -66651,7 +66651,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "7ac64783-4e14-4032-a04a-89d1acd44016",
@@ -66903,7 +66903,7 @@
   "created_at": "2026-11-14 12:55:00.082308+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "93fdef90-53d0-40fe-8d34-c28f19c43de6"
  },
  {
   "id": "7b3b7746-cb8e-4fa6-b66d-441b27002cd6",
@@ -67191,7 +67191,7 @@
   "created_at": "2026-11-14 12:43:33.196793+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "47afc2a7-a168-4e92-9f48-ef40601768ae"
  },
  {
   "id": "7bb1899f-dd6d-4d3e-9e05-32c3597adbce",
@@ -67623,7 +67623,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "7c84ae5d-0e5e-49b5-9872-f5e948263167",
@@ -68091,7 +68091,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "7d87793a-215f-43a1-b992-86ddc7e334b6",
@@ -68145,7 +68145,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b9e4c17e-7b7a-4867-850a-393e54c02638"
  },
  {
   "id": "7dba0f89-6e12-4e84-a036-ea0930f180b1",
@@ -68307,7 +68307,7 @@
   "created_at": "2026-11-24 19:48:08.219763+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7552a5de-7c2a-4290-8e2f-654e95f80299"
  },
  {
   "id": "7e18c571-29d1-4c6f-957a-e4495d401430",
@@ -68361,7 +68361,7 @@
   "created_at": "2026-11-14 12:49:32.916761+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "71e9380b-7f61-46cf-b6ef-1c7e16ba11b0"
  },
  {
   "id": "7e38ac30-2a1f-4223-be3a-e086803025af",
@@ -68451,7 +68451,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "7e504ec5-a88d-4fc9-aec0-a33729f4e0e0",
@@ -68523,7 +68523,7 @@
   "created_at": "2026-11-14 12:43:53.33462+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "83fdb3b8-b93b-4fac-afae-6988e6dd5b03"
  },
  {
   "id": "7e5c4652-66f7-41b7-940e-8edf6da0293c",
@@ -68541,7 +68541,7 @@
   "created_at": "2026-11-24 19:51:04.884375+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "7e5f5c80-2764-4bd6-b44f-ed293aeffa87",
@@ -68649,7 +68649,7 @@
   "created_at": "2026-11-14 12:43:44.431875+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "33fe0837-fcb3-4788-8bb0-04339866db91"
  },
  {
   "id": "7e8cfb3f-f5f8-45c6-aef9-cd8c62bce8e2",
@@ -68865,7 +68865,7 @@
   "created_at": "2026-11-14 12:50:40.127642+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "a777ddd1-2633-4208-94cc-b5207c3f754b"
  },
  {
   "id": "7ef891e4-b171-4a29-bf50-d934bf093d5f",
@@ -69225,7 +69225,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "7f74b773-d9c5-4b35-b44a-5c3e25f75361",
@@ -69603,7 +69603,7 @@
   "created_at": "2026-11-24 19:53:11.45819+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b298db5c-85c8-4cac-ad80-6298a8cebafa"
  },
  {
   "id": "801dbcc5-7bdf-43fb-869a-e73d38313734",
@@ -69801,7 +69801,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b9e4c17e-7b7a-4867-850a-393e54c02638"
  },
  {
   "id": "806d6d0a-6aa1-436c-bbe1-c52d7ef71e40",
@@ -70107,7 +70107,7 @@
   "created_at": "2026-11-14 12:49:10.658492+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "a9bdb0d4-097c-42df-a49b-8d2b4fe171eb"
  },
  {
   "id": "8106f6f4-14a9-439e-ad25-5f8d8098a29e",
@@ -70179,7 +70179,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "8117c014-3752-4f74-a110-cc7dbe850149",
@@ -70215,7 +70215,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "811e6ccd-4754-434b-b3af-7d6583eaf76f",
@@ -70539,7 +70539,7 @@
   "created_at": "2026-11-14 12:44:17.973143+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "840ee4c2-1042-4510-8cb3-4e3038b5c973"
  },
  {
   "id": "81aa049b-abef-42ba-81c9-20c11a6b630e",
@@ -70881,7 +70881,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "828d82fe-abb3-4fdd-b946-c3bcf65c1457",
@@ -70917,7 +70917,7 @@
   "created_at": "2026-11-14 12:49:35.319377+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "096b229f-cf08-4c06-900e-035e59a55bb7"
  },
  {
   "id": "8292c0a5-11b5-4096-b33a-ffefbef03f36",
@@ -71151,7 +71151,7 @@
   "created_at": "2026-11-14 12:38:49.048943+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "51b5eba6-d34a-4728-8e6e-c621b52e8883"
  },
  {
   "id": "82fb3c30-60a5-4fd4-8338-dac3cd2e266c",
@@ -71331,7 +71331,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "835b2b30-f0ff-4bff-948c-0d6b8e16b16e",
@@ -71583,7 +71583,7 @@
   "created_at": "2026-11-14 12:38:51.687777+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "04f7f590-efeb-483d-a447-d8aa8f601eb7"
  },
  {
   "id": "83bc03bb-b3de-46f7-9ca7-fe193d32a558",
@@ -71637,7 +71637,7 @@
   "created_at": "2026-10-12 08:19:12.581533+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "83cc91fa-c347-46f7-95b8-d0931d932fdf",
@@ -72645,7 +72645,7 @@
   "created_at": "2026-11-14 12:39:25.740657+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b9311219-ded4-4eb9-9860-8d614c8b1c71"
  },
  {
   "id": "85a9ad57-1b1a-4221-8bfa-0e13b9750cdc",
@@ -72915,7 +72915,7 @@
   "created_at": "2026-11-24 19:49:11.024643+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ce858e8-43c5-4f29-b05a-792a7b59a5b5"
  },
  {
   "id": "860cfff6-935e-4f23-8fa3-c59fa0d8e612",
@@ -73041,7 +73041,7 @@
   "created_at": "2026-11-24 20:06:50.935836+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "82385891-c359-4bb9-841c-ea91fa256ca1"
  },
  {
   "id": "864b0575-12b3-4f2e-a732-05b15353c4fa",
@@ -73095,7 +73095,7 @@
   "created_at": "2026-11-14 12:38:54.920267+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0a9001ef-4d6f-47e2-ab9d-a2b91b6ce6cc"
  },
  {
   "id": "866aca39-0305-4936-b231-f2e5fb2f8af5",
@@ -73221,7 +73221,7 @@
   "created_at": "2026-11-24 19:49:26.513721+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "5b8f78f5-4d24-4b10-a778-f8378eff509c"
  },
  {
   "id": "86977154-1395-48ac-bb7c-ade17b25994d",
@@ -73617,7 +73617,7 @@
   "created_at": "2026-11-14 12:55:22.785636+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "881c66b0-32e5-4593-b149-896e795ef606"
  },
  {
   "id": "87353f3f-77eb-49c3-b1b2-a78d2af44678",
@@ -73671,7 +73671,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "87587927-f412-4952-82bb-396ea8c0d352",
@@ -74445,7 +74445,7 @@
   "created_at": "2026-11-14 12:43:37.728356+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "764618c7-9e70-4ad4-a159-a29bc2a13e5e"
  },
  {
   "id": "88e4f70a-e8db-4dbb-a906-f27bbb41e9d1",
@@ -74499,7 +74499,7 @@
   "created_at": "2026-10-13 14:35:09.159928+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "88f8233b-b7d0-42c2-b6ed-8496e668048c",
@@ -74697,7 +74697,7 @@
   "created_at": "2026-11-14 12:55:56.428286+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f74f2e35-9d5a-44dd-bec2-73c1db230bc6"
  },
  {
   "id": "89563275-9099-4aa6-b8da-23b78bd30a3e",
@@ -74805,7 +74805,7 @@
   "created_at": "2026-10-13 13:59:37.872525+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "897b4219-50ca-4261-a69b-8e3823b086fb",
@@ -74841,7 +74841,7 @@
   "created_at": "2026-11-24 19:58:21.736473+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "898960f5-256e-499f-94f7-331e4e43a466",
@@ -75237,7 +75237,7 @@
   "created_at": "2026-11-14 12:43:58.483657+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0c0e6011-de4e-4f70-8c7a-3f7e6dc3522a"
  },
  {
   "id": "8a62f2c2-c797-4179-89f1-d08edb368913",
@@ -75705,7 +75705,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "8bb142d1-96d1-4fb0-9dde-005a79ca4122",
@@ -75723,7 +75723,7 @@
   "created_at": "2026-11-24 20:01:23.634372+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "510e1546-8b8f-4a22-ac85-856c44ec7b1f"
  },
  {
   "id": "8bbf7560-daa6-453a-a2fe-6a4845c6f15b",
@@ -75885,7 +75885,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "8c279715-3d56-44c5-976e-5bd29ea00475",
@@ -76263,7 +76263,7 @@
   "created_at": "2026-11-24 19:58:41.344845+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "8d39d676-cffa-4ac0-b214-51756f797c41",
@@ -76533,7 +76533,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "8db349f7-3d73-4964-866f-8161af2b57ae",
@@ -76605,7 +76605,7 @@
   "created_at": "2026-11-14 12:39:10.175597+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "2a7633ef-65f8-49c6-96e3-65b866fece93"
  },
  {
   "id": "8dce0dba-4043-42cc-a30b-8af09113092a",
@@ -77037,7 +77037,7 @@
   "created_at": "2026-11-24 19:58:39.757582+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "8e9ef256-ef50-49c3-ab6d-277e1856a397",
@@ -77307,7 +77307,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "8f082835-320f-48c4-92b0-1a0b509186a0",
@@ -77757,7 +77757,7 @@
   "created_at": "2026-11-14 12:43:46.028186+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d1b67b3a-ada0-4dfa-9b3c-8c5ee2d07fba"
  },
  {
   "id": "8f770094-57a5-45db-8b3f-bc4de1b9b14f",
@@ -77955,7 +77955,7 @@
   "created_at": "2026-10-12 07:57:20.797039+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "8fd68596-28dd-4f44-8a94-645aebd540a3",
@@ -78153,7 +78153,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "903e2a86-1aa0-4c6a-8b41-798be03ad08b",
@@ -78513,7 +78513,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "911022c7-41d9-4c0a-b547-2a25c98bb4c7",
@@ -78549,7 +78549,7 @@
   "created_at": "2026-10-13 14:35:09.159928+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "91225558-b828-4309-ab05-6168c033c487",
@@ -78585,7 +78585,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "9128fde1-17bd-4fd6-a6b0-4893347ff248",
@@ -78621,7 +78621,7 @@
   "created_at": "2026-11-14 12:55:04.822743+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8c8a9963-a00e-4639-b9f9-0ec3c48e531f"
  },
  {
   "id": "9131edf6-bc62-4e89-a3f9-5e778d83768c",
@@ -78891,7 +78891,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "91b228ff-8a1f-49cf-830f-5c92c0dc64d5",
@@ -78909,7 +78909,7 @@
   "created_at": "2026-11-14 12:43:56.782909+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7416218e-e756-4083-a5e0-b546daee9339"
  },
  {
   "id": "91b4f0bc-07f4-495d-95d6-4cd9ef5038ef",
@@ -79071,7 +79071,7 @@
   "created_at": "2026-11-24 20:03:04.545838+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "91f4c72a-98b9-497e-80e4-c0aee387f0b9"
  },
  {
   "id": "920bb3f3-8a79-4233-9f60-3467026fd271",
@@ -79575,7 +79575,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "933ff6b9-6c50-4bf8-b4e3-69e677cfa30a",
@@ -79863,7 +79863,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "941ebde3-725f-4a3b-8f8d-b804e3721d34",
@@ -80007,7 +80007,7 @@
   "created_at": "2026-11-14 12:38:47.056482+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d83f3df8-f987-4050-8575-7645397e43b0"
  },
  {
   "id": "949375ec-bd43-46b8-ac25-a48d920c05b7",
@@ -80475,7 +80475,7 @@
   "created_at": "2026-11-24 19:53:00.091227+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7e3b7b55-098b-45dc-a44a-54b2883bcc6d"
  },
  {
   "id": "956206eb-8e34-4514-8a5c-7ecff4b4ef20",
@@ -80907,7 +80907,7 @@
   "created_at": "2026-11-24 20:05:32.738514+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "215996df-4544-4de4-8c88-c352ce2699f0"
  },
  {
   "id": "964a5f4b-b239-4065-8d34-46f038e0fbb0",
@@ -81645,7 +81645,7 @@
   "created_at": "2026-10-12 07:58:23.924946+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "979cc453-66f7-4fe2-a86a-4238a1667c63",
@@ -82023,7 +82023,7 @@
   "created_at": "2026-11-24 19:58:13.450466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "981d67a4-329b-4c1a-aed5-cee2c0fd27e0",
@@ -82077,7 +82077,7 @@
   "created_at": "2026-11-14 12:55:15.637912+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "aee94e18-6728-4373-919c-98d9e66dda9b"
  },
  {
   "id": "984996e7-fcca-4849-a3a4-ed53383b8a9f",
@@ -82167,7 +82167,7 @@
   "created_at": "2026-11-14 12:55:04.275284+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8c8a9963-a00e-4639-b9f9-0ec3c48e531f"
  },
  {
   "id": "986433e9-8fe7-4e84-b19d-a7b9bcafab6d",
@@ -82347,7 +82347,7 @@
   "created_at": "2026-11-14 12:43:48.390499+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d1b67b3a-ada0-4dfa-9b3c-8c5ee2d07fba"
  },
  {
   "id": "98d1debd-a175-4ab1-ad68-3d5fa4c1324f",
@@ -82509,7 +82509,7 @@
   "created_at": "2026-09-20 18:42:30.082488+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8c645dfd-2959-4326-bac2-cdf533aa83db"
+  "statement_id": null
  },
  {
   "id": "99430219-d3af-4b17-8039-ec09c4102260",
@@ -82617,7 +82617,7 @@
   "created_at": "2026-11-14 12:49:18.187086+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "2ff2a8cc-98b2-4cc4-a833-e6f55fcfc544"
  },
  {
   "id": "998182b4-b9c8-44d4-ab87-4ca2dd1c5194",
@@ -82743,7 +82743,7 @@
   "created_at": "2026-11-14 12:44:02.092482+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbded2eb-2cf7-4652-8007-eb20e9c5c6e8"
  },
  {
   "id": "99b50a9f-81d2-4db1-9ad1-2fcea2164c72",
@@ -83481,7 +83481,7 @@
   "created_at": "2026-11-14 12:44:17.264773+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "840ee4c2-1042-4510-8cb3-4e3038b5c973"
  },
  {
   "id": "9b500a68-a0b6-474b-88b0-4ae510ed7d4e",
@@ -83733,7 +83733,7 @@
   "created_at": "2026-11-24 19:48:15.483584+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c613e872-72c4-4caf-abeb-1232245a43e0"
  },
  {
   "id": "9bf36882-0d09-4fa0-b379-3060452276cc",
@@ -83787,7 +83787,7 @@
   "created_at": "2026-11-14 12:43:35.770576+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "47afc2a7-a168-4e92-9f48-ef40601768ae"
  },
  {
   "id": "9c02b870-a1fc-47f2-a7a0-fb9f3409189f",
@@ -84093,7 +84093,7 @@
   "created_at": "2026-10-12 07:58:23.924946+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "9c970f0e-aea9-41c4-bc30-c09d7174e5cd",
@@ -84219,7 +84219,7 @@
   "created_at": "2026-11-24 19:51:03.480438+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "9cc68aaa-5ecc-4783-a818-2c228e5cb961",
@@ -84435,7 +84435,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "9cfddb74-57aa-49cd-98c3-81742730267e",
@@ -84993,7 +84993,7 @@
   "created_at": "2026-10-12 08:19:12.581533+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "9e2073f4-5a8a-4fd0-88f2-8dc28b124754",
@@ -85263,7 +85263,7 @@
   "created_at": "2026-11-14 12:38:36.560683+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "e5294aa4-4b6c-4ff3-b2ce-39597c695040"
  },
  {
   "id": "9edf7659-ac83-43c4-a7fb-000d48901d20",
@@ -85407,7 +85407,7 @@
   "created_at": "2026-11-14 12:39:02.065502+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "317f73c2-1a66-4965-9006-8d3048e62414"
  },
  {
   "id": "9f1ceaea-d833-4222-a902-f745e386b714",
@@ -86001,7 +86001,7 @@
   "created_at": "2026-11-24 19:49:15.69799+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3a138518-14d6-4b4c-b61a-2d65c91da7aa"
  },
  {
   "id": "a05c7e9a-7f1b-4be3-bfaf-da83be5791a2",
@@ -86739,7 +86739,7 @@
   "created_at": "2026-11-14 12:50:35.107172+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "2b53880c-d7a3-4017-8e83-e4bc348f231b"
  },
  {
   "id": "a1b5a866-65a7-4ea3-b9f4-a3958e9dd304",
@@ -86847,7 +86847,7 @@
   "created_at": "2026-11-24 19:49:15.135796+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8983c1de-d3a8-411e-8283-5c3efaaac2e8"
  },
  {
   "id": "a1ef7153-453c-41ca-947a-e47e5559a0dd",
@@ -86865,7 +86865,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "a1f208ad-b37e-438c-963f-2201e1f204ae",
@@ -87027,7 +87027,7 @@
   "created_at": "2026-09-26 09:37:31.853038+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "a2273636-eac0-4c9a-ae64-c19a3ea36d87",
@@ -87081,7 +87081,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "a24545d4-9d9b-4cb8-aa80-f604a9134d61",
@@ -87099,7 +87099,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "a24fb7fe-065d-4655-85a7-61230643927f",
@@ -87477,7 +87477,7 @@
   "created_at": "2026-11-24 19:48:10.44834+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8134e105-1948-4cdd-b3f1-89c06c0d9546"
  },
  {
   "id": "a2ff7039-c335-41ee-a6ac-d8afc5a1a685",
@@ -87837,7 +87837,7 @@
   "created_at": "2026-10-12 08:21:09.372374+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "a3bc2c49-259c-44c0-bf4b-a3c9577e3c8f",
@@ -87891,7 +87891,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "a3d9d18d-fadb-4e9e-9d0c-2ec6756acc59",
@@ -87945,7 +87945,7 @@
   "created_at": "2026-11-14 12:43:58.042887+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0c0e6011-de4e-4f70-8c7a-3f7e6dc3522a"
  },
  {
   "id": "a3fb3d80-ad51-461f-bf84-f6db3d26de77",
@@ -88557,7 +88557,7 @@
   "created_at": "2026-11-24 20:03:03.411892+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "91f4c72a-98b9-497e-80e4-c0aee387f0b9"
  },
  {
   "id": "a57b388b-b3f1-432e-8401-ab3408bbb4fe",
@@ -89331,7 +89331,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "a6edc020-9270-4911-bd46-359e6eba994f",
@@ -89349,7 +89349,7 @@
   "created_at": "2026-11-14 12:38:46.04522+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d83f3df8-f987-4050-8575-7645397e43b0"
  },
  {
   "id": "a6f105e4-578b-4bbe-ae61-3598b2326be3",
@@ -89547,7 +89547,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "a751a30a-9bc3-4bd9-aef5-1bf9ffee8ea5",
@@ -89601,7 +89601,7 @@
   "created_at": "2026-11-14 12:43:30.429655+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "47afc2a7-a168-4e92-9f48-ef40601768ae"
  },
  {
   "id": "a75d03ca-1ec1-4dd3-929b-9beb0b38e9bc",
@@ -89781,7 +89781,7 @@
   "created_at": "2026-11-14 12:55:52.218269+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "76cfde48-524f-4226-8acd-3b9f10d3e117"
  },
  {
   "id": "a7df1821-bcb9-4fbf-bb71-303e73079e5e",
@@ -89817,7 +89817,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "a7ed434c-df16-4109-af27-50c7a0cb7ab6",
@@ -89961,7 +89961,7 @@
   "created_at": "2026-11-24 19:48:14.581823+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1b2f66d7-6df2-4b2f-9824-628dcf07f162"
  },
  {
   "id": "a860d57c-5bd4-42b0-b0ed-5655e1a76687",
@@ -90141,7 +90141,7 @@
   "created_at": "2026-11-24 19:58:19.986283+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "a8c74e40-3f96-4f81-a41c-f281c264c8e0",
@@ -90231,7 +90231,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "a8ef4fac-f091-4bb5-b0f0-5552db47501f",
@@ -90303,7 +90303,7 @@
   "created_at": "2026-10-12 08:18:04.865456+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "a92ad44b-497a-4357-be48-cce823efd860",
@@ -90321,7 +90321,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "a934bfd3-9336-4f12-a0da-2efbda85eac8",
@@ -90429,7 +90429,7 @@
   "created_at": "2026-11-14 12:49:36.624595+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "eacc644b-9133-4e3c-b40a-125bd1e3c8d7"
  },
  {
   "id": "a9757360-396e-4f61-bbc3-084970d334c2",
@@ -90537,7 +90537,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "a9a34d00-9900-4114-a9ed-802a12b8ec78",
@@ -90573,7 +90573,7 @@
   "created_at": "2026-11-24 19:58:37.821078+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4d97363c-8ad8-459b-84ed-608b804771b0"
  },
  {
   "id": "a9b566af-25db-4e58-a906-229044d096e2",
@@ -90627,7 +90627,7 @@
   "created_at": "2026-11-14 12:55:24.805775+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "10bafff8-a68e-4a9b-b16b-2dbf3a8a01d7"
  },
  {
   "id": "a9ce6277-c807-44ee-8b9f-239a1ad4f182",
@@ -90789,7 +90789,7 @@
   "created_at": "2026-11-24 20:05:32.266321+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c2a586e2-5a9a-4b61-8e73-497d34d65b2a"
  },
  {
   "id": "aa07b03b-4b52-4e2a-81b6-c1b651463e12",
@@ -91347,7 +91347,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "ab234eaa-f1ca-4e89-9f58-6c7929dcddc6",
@@ -91851,7 +91851,7 @@
   "created_at": "2026-10-12 07:57:20.797039+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "ac038842-e000-4cf5-bf46-c89304d6a034",
@@ -91869,7 +91869,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "ac09c007-30cd-4621-9dcd-0b984b5acdbd",
@@ -92265,7 +92265,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "accea5a8-56ec-4cde-beac-e505f321d393",
@@ -93381,7 +93381,7 @@
   "created_at": "2026-11-14 12:50:29.205581+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4696ccdd-efdd-49e5-be63-e1cd5a6f1b83"
  },
  {
   "id": "aec0c919-5e40-4d05-9519-e1a088c6bdfe",
@@ -93759,7 +93759,7 @@
   "created_at": "2026-11-24 19:47:58.023015+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ca4298b9-e6d0-42df-bbc6-3ad6c16e839f"
  },
  {
   "id": "afdc7caf-aee9-486d-a627-79a76c8028ad",
@@ -93939,7 +93939,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "b028bdab-b696-43fa-96e9-af78e42811ad",
@@ -94263,7 +94263,7 @@
   "created_at": "2026-11-14 12:43:53.968989+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "83fdb3b8-b93b-4fac-afae-6988e6dd5b03"
  },
  {
   "id": "b0c47b94-3623-4ffe-a28b-874d6ecafd94",
@@ -94443,7 +94443,7 @@
   "created_at": "2026-11-14 12:54:58.319293+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "e4e19ee1-248f-459c-9559-66069f82727c"
  },
  {
   "id": "b10256ce-f67f-45d4-ad48-574857bb926c",
@@ -94821,7 +94821,7 @@
   "created_at": "2026-11-24 19:51:07.154002+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "b1a9b393-9933-47f0-b9b8-25e244e76b38",
@@ -95181,7 +95181,7 @@
   "created_at": "2026-10-12 07:57:20.797039+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "b27c24ef-0770-4d37-bdc1-204a759f3be4",
@@ -95577,7 +95577,7 @@
   "created_at": "2026-11-14 12:43:55.89616+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7416218e-e756-4083-a5e0-b546daee9339"
  },
  {
   "id": "b3184781-b697-4c24-b2a2-61acf43f30a8",
@@ -95811,7 +95811,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "b3a283b8-beb1-4d4a-bdf0-aaa0b5847c75",
@@ -96243,7 +96243,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "b45c1c7e-c7a3-45fa-85de-ad1af202b85c",
@@ -97269,7 +97269,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "b6ca0534-f56b-44f1-90ae-64dd0797e60f",
@@ -97323,7 +97323,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "b6ffc8c0-6983-43ba-90c1-c1152ab3fbaf",
@@ -97647,7 +97647,7 @@
   "created_at": "2026-10-12 07:58:23.924946+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "b76a4c87-d4bb-4a7d-891a-b90f007b9392",
@@ -97719,7 +97719,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "b77366d5-f892-482b-a1f3-2afe4e41989e",
@@ -97755,7 +97755,7 @@
   "created_at": "2026-10-13 14:35:09.159928+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "b7976b53-3651-43fc-b8ad-64a72865ed6c",
@@ -97989,7 +97989,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "b8039f21-e1e9-4590-83cb-a8ffb7c7ce80",
@@ -98079,7 +98079,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "b814325c-4deb-4e21-ab08-930f2462d104",
@@ -98241,7 +98241,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "b8606e9b-7ccc-4fd4-a603-7177e71b1317",
@@ -98349,7 +98349,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "b8828da7-56ed-4563-9af3-fa92956f45fe",
@@ -98511,7 +98511,7 @@
   "created_at": "2026-11-24 19:49:13.617931+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "33f5e933-dd96-4961-9ae8-7bac05ebab59"
  },
  {
   "id": "b8b0682e-143e-4575-8b54-f622cfd8469c",
@@ -98961,7 +98961,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "b95af6ef-ccef-4222-9b1f-5be9df0e01b0",
@@ -99195,7 +99195,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "b9ec377e-1fcf-468f-bd7b-3f90a01887ad",
@@ -99249,7 +99249,7 @@
   "created_at": "2026-11-24 19:53:12.982476+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b3d1f889-2f92-4001-aefa-8aaeede069b1"
  },
  {
   "id": "ba1c003a-81a6-4325-86ad-7000343ba4b3",
@@ -99465,7 +99465,7 @@
   "created_at": "2026-11-14 12:39:08.36998+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b6a673cb-85b8-4d0c-95cc-2df134e5fbb6"
  },
  {
   "id": "baa31bdb-63bc-4d28-a523-c3e933f1bf33",
@@ -99501,7 +99501,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8d4ce756-fa5c-4676-90e2-bebcb431894d"
  },
  {
   "id": "bab82cae-da30-4431-a1d3-e9121984ed04",
@@ -99861,7 +99861,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "bb6e8996-c445-48c0-848f-9331ed8b7c89",
@@ -100131,7 +100131,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "bbe02d7f-83e2-440b-8c89-98ad30d5fb47",
@@ -100617,7 +100617,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "bcb8ebde-f3da-42c6-bcfd-f70005a6dba5",
@@ -100941,7 +100941,7 @@
   "created_at": "2026-11-14 12:50:41.87719+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6307a172-a75c-4154-99c5-d1254df691de"
  },
  {
   "id": "bd15c6a6-f2b7-4868-9e87-1950f8cea3c8",
@@ -101949,7 +101949,7 @@
   "created_at": "2026-11-24 19:49:14.176962+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8970e75f-7977-44bb-a426-068c280e2870"
  },
  {
   "id": "bf579d5a-338b-48f5-b2cb-adc10c128d7f",
@@ -102237,7 +102237,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "c03da4c7-456c-4cab-9271-4b1e876d5373",
@@ -102399,7 +102399,7 @@
   "created_at": "2026-11-14 12:50:04.267206+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c01c2219-d739-4dd7-a52c-3c1768fb3ad3"
  },
  {
   "id": "c0aa591a-8328-4fac-b6f3-111db05b5217",
@@ -102507,7 +102507,7 @@
   "created_at": "2026-11-14 12:43:30.811064+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "47afc2a7-a168-4e92-9f48-ef40601768ae"
  },
  {
   "id": "c0f44337-1756-4a88-b462-19ab49fb12ed",
@@ -102741,7 +102741,7 @@
   "created_at": "2026-11-24 19:51:11.275966+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "c17391be-f104-45b3-9ada-23c18930e485",
@@ -102903,7 +102903,7 @@
   "created_at": "2026-09-21 17:56:48.237815+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "c1c21440-86c3-441d-89a5-4cc12edbd306",
@@ -103011,7 +103011,7 @@
   "created_at": "2026-10-12 08:21:09.372374+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "c1f13126-c739-4828-baa5-c2c055fd3b39",
@@ -103731,7 +103731,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "c3567301-7ef8-4b24-8be3-a73f59ec38d8",
@@ -103965,7 +103965,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "c3c430c4-4cd8-407b-9766-641a6a95d985",
@@ -104037,7 +104037,7 @@
   "created_at": "2026-10-12 08:18:04.865456+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "c3d28864-f995-40fd-8245-062511d0c10e",
@@ -104163,7 +104163,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "c40d12ac-f9da-4593-86bf-7fd8d52749ab",
@@ -104217,7 +104217,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "c41c1b29-0416-4e39-b9f4-0eedf6259a08",
@@ -104325,7 +104325,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "c449b247-08da-42c0-aa0e-3eafb4866cbe",
@@ -104541,7 +104541,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "c4cc42ff-95ea-43a8-a2ce-8e03d86bbd14",
@@ -104595,7 +104595,7 @@
   "created_at": "2026-11-14 12:39:25.086326+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "11cf17a5-12f6-4a13-85e4-eb41e481a6db"
  },
  {
   "id": "c4dd60a4-e5a5-4c86-9dee-6bb446a8b80c",
@@ -105117,7 +105117,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "c5d7c969-4bd7-485e-925f-acf8ffc2f486",
@@ -105441,7 +105441,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "c62f26ce-72d3-408f-a5e7-012c02dbb2d5",
@@ -106359,7 +106359,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "c81296e5-2873-4ac0-ad00-76bda352179d",
@@ -106521,7 +106521,7 @@
   "created_at": "2026-11-14 12:38:49.429387+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "51b5eba6-d34a-4728-8e6e-c621b52e8883"
  },
  {
   "id": "c8706363-5f44-4581-acb6-7fee721e9c4b",
@@ -106827,7 +106827,7 @@
   "created_at": "2026-11-14 12:49:31.692895+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "71e9380b-7f61-46cf-b6ef-1c7e16ba11b0"
  },
  {
   "id": "c8d81672-54fa-4a09-8335-f96867905974",
@@ -106971,7 +106971,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "c9450ff4-2a13-4516-b5eb-e16c8964f4b2",
@@ -107133,7 +107133,7 @@
   "created_at": "2026-10-12 08:19:12.581533+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "c9b3287d-92e4-4e26-bbd9-c7f7c537d955",
@@ -107169,7 +107169,7 @@
   "created_at": "2026-11-14 12:38:53.443784+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0a9001ef-4d6f-47e2-ab9d-a2b91b6ce6cc"
  },
  {
   "id": "c9d1f092-93ef-425c-8a1c-c9ef86bd489c",
@@ -107565,7 +107565,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "ca99d860-7538-4342-ae3a-19fdb994dbe0",
@@ -107853,7 +107853,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "cb56092d-298f-4a7e-bb43-9500be503508",
@@ -108303,7 +108303,7 @@
   "created_at": "2026-11-14 12:50:21.825303+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "f21ccc18-abaa-491c-ab5d-8b4366e38ecc"
  },
  {
   "id": "cc5886a3-16eb-4554-8742-bfa1f8bd32c7",
@@ -108735,7 +108735,7 @@
   "created_at": "2026-10-12 08:21:09.372374+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "cd385c10-465a-4dcc-b4df-e97a1537e537",
@@ -108789,7 +108789,7 @@
   "created_at": "2026-10-12 07:58:23.924946+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "cd5c4b8a-5927-4e5d-ae2f-7a946143d812",
@@ -108861,7 +108861,7 @@
   "created_at": "2026-11-01 04:51:22.417808+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8d4ce756-fa5c-4676-90e2-bebcb431894d"
  },
  {
   "id": "cd69ab19-8cbd-4362-9979-9d0d03f69e3b",
@@ -109383,7 +109383,7 @@
   "created_at": "2026-11-14 12:50:38.468055+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "5a66d3b1-4740-48aa-9418-42bf2976e303"
  },
  {
   "id": "ce38fc4f-907a-42ce-ae91-fe411ee3478e",
@@ -109455,7 +109455,7 @@
   "created_at": "2026-11-14 12:54:52.675289+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "85e8c134-2925-40b2-9f10-cb783c7d1d98"
  },
  {
   "id": "ce48a38a-9729-4fa8-9c2a-75034e46f163",
@@ -109653,7 +109653,7 @@
   "created_at": "2026-11-24 19:51:02.436933+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "ceb90bb1-7318-4a06-a8c3-90e8ddae4b33",
@@ -109779,7 +109779,7 @@
   "created_at": "2026-11-14 12:39:28.784664+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "86e467b7-3425-4061-b97a-ad61becef1f7"
  },
  {
   "id": "ceecdfa9-1b8d-42af-bcca-e13a6ec9a368",
@@ -110445,7 +110445,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "d038af5c-1787-4b06-a162-f14a90213e88",
@@ -110499,7 +110499,7 @@
   "created_at": "2026-10-12 07:57:20.797039+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "d0446dd7-4f50-40cb-b8f0-91c86b0736b8",
@@ -110661,7 +110661,7 @@
   "created_at": "2026-09-20 17:50:54.567992+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "d0904fb0-7158-4907-9703-6d17c62ef5b3",
@@ -110931,7 +110931,7 @@
   "created_at": "2026-11-24 20:05:29.337732+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "db57fd8a-237b-4ee9-9fe8-ab4bd30de70e"
  },
  {
   "id": "d1060349-3c9e-4f23-a4ae-e1d6b4203cf7",
@@ -111093,7 +111093,7 @@
   "created_at": "2026-11-14 12:44:01.091039+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbded2eb-2cf7-4652-8007-eb20e9c5c6e8"
  },
  {
   "id": "d154b296-5741-4dc5-ae95-da102efe336d",
@@ -111291,7 +111291,7 @@
   "created_at": "2026-11-14 12:39:09.585759+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8c4a87af-695a-4dfc-9f63-f5889625e898"
  },
  {
   "id": "d1a43563-7e76-4847-bdd4-bc849ba4a206",
@@ -111381,7 +111381,7 @@
   "created_at": "2026-11-14 12:39:27.927438+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d961b239-e7c5-48c9-9128-189e9ca0c868"
  },
  {
   "id": "d1d34e1b-bdfd-4965-93ab-ace8e6019885",
@@ -111417,7 +111417,7 @@
   "created_at": "2026-11-14 12:44:26.663968+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ef7623a5-39ed-417a-aebc-e6297c35d372"
  },
  {
   "id": "d1d5d320-c655-4bbb-8349-afc092f5a1dd",
@@ -112101,7 +112101,7 @@
   "created_at": "2026-11-14 12:55:53.215183+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "76cfde48-524f-4226-8acd-3b9f10d3e117"
  },
  {
   "id": "d303bd5c-38e1-4a2b-a2ee-d8219f6d2e5f",
@@ -112353,7 +112353,7 @@
   "created_at": "2026-11-14 12:50:15.324353+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1063996e-83b5-4d07-bda3-87602f3980b3"
  },
  {
   "id": "d362a54c-0eef-45cf-a353-7fa9757c1563",
@@ -113721,7 +113721,7 @@
   "created_at": "2026-11-14 12:38:36.978717+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "1a3b005a-8018-488c-8aa8-1cf32b5c342e"
  },
  {
   "id": "d63b7e96-5fae-41d6-aa12-07b706e8a267",
@@ -113937,7 +113937,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e5a6df9-d804-4cfd-8e8f-9f8fab45144f"
  },
  {
   "id": "d69d6ce0-3640-4af7-b490-f9e17661f48d",
@@ -114099,7 +114099,7 @@
   "created_at": "2026-11-24 19:54:19.319885+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "66e960f3-a944-4ed0-8d20-e9dc5597aca4"
  },
  {
   "id": "d6dae8b4-abed-4a81-954c-b3b2be7f2a9e",
@@ -114189,7 +114189,7 @@
   "created_at": "2026-11-14 12:49:21.714133+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "815fb360-c123-4b2e-afd6-fc489ca44cf2"
  },
  {
   "id": "d6ff9d86-5fef-428c-8fe2-38cfde0e9974",
@@ -114549,7 +114549,7 @@
   "created_at": "2026-11-14 12:43:53.643958+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "83fdb3b8-b93b-4fac-afae-6988e6dd5b03"
  },
  {
   "id": "d7728878-4020-473a-94e5-2dbbb9a3a992",
@@ -115251,7 +115251,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "81d889f2-d0e5-4ce1-87ba-58c3a4add140"
  },
  {
   "id": "d8c27f8c-9bf1-4eb3-8502-7309902e37c6",
@@ -115593,7 +115593,7 @@
   "created_at": "2026-11-24 19:51:09.442139+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "d95a87aa-e89f-42cc-b78f-14c340a2730d",
@@ -115827,7 +115827,7 @@
   "created_at": "2026-11-24 19:58:19.329587+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "d9d62d51-caa4-49c8-b975-aa51f4a1194d",
@@ -116259,7 +116259,7 @@
   "created_at": "2026-11-14 12:55:53.684648+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "04a69738-604b-4f1a-ac80-9a5bb1a2a8f1"
  },
  {
   "id": "da5895d5-231b-42ca-b640-5a38d8757d80",
@@ -116277,7 +116277,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "da58d2d5-c948-449e-b0e8-c92cb26d4183",
@@ -116565,7 +116565,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "db02a2cb-2ca3-4883-97e6-1e2e69994684",
@@ -116583,7 +116583,7 @@
   "created_at": "2026-11-14 12:44:06.536685+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "35231def-d329-4de6-bc7a-2acbe67d2edc"
  },
  {
   "id": "db06f520-2f39-4630-ac87-1a202d478ff9",
@@ -116979,7 +116979,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "dbd12d4d-1cf1-47eb-a4c3-1667776e8eb1",
@@ -117177,7 +117177,7 @@
   "created_at": "2026-11-24 19:58:20.568006+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "dc231012-3d6c-4efc-8d7e-248950f7ec4a",
@@ -117231,7 +117231,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "dc487d91-b94c-4f08-8b92-916f5cb952dd",
@@ -117735,7 +117735,7 @@
   "created_at": "2026-10-16 07:30:56.98705+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "dd421bab-1e3f-47db-a328-0bc52f72d35a",
@@ -118005,7 +118005,7 @@
   "created_at": "2026-11-24 19:54:21.448678+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "22a06dab-1f68-46e4-af96-367a92c9ec0e"
  },
  {
   "id": "ddca0536-dac4-4fce-ba7b-04576d7fe02a",
@@ -118131,7 +118131,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "dde40148-70b5-48b4-85d3-a84105006678",
@@ -118599,7 +118599,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "ded64a65-d5cc-4e66-9e21-161d76592ecb",
@@ -119067,7 +119067,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "df9b628f-5123-4648-aec4-c9e2c191eafa",
@@ -119283,7 +119283,7 @@
   "created_at": "2026-11-24 20:01:47.022193+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "77782582-0df1-46ef-a992-a3fe93c07f11"
  },
  {
   "id": "dffe2fe8-665d-4aab-8434-7274359a683f",
@@ -119913,7 +119913,7 @@
   "created_at": "2026-11-14 12:38:50.709242+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "04f7f590-efeb-483d-a447-d8aa8f601eb7"
  },
  {
   "id": "e0f81ca4-7031-4f18-8940-b3f1c8ed786b",
@@ -120507,7 +120507,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "e205c062-6b5f-44fb-9248-e37b9b5addec",
@@ -120561,7 +120561,7 @@
   "created_at": "2026-10-12 08:19:12.581533+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
+  "statement_id": null
  },
  {
   "id": "e225ba0f-bc2c-48b4-871e-add0931c25da",
@@ -120615,7 +120615,7 @@
   "created_at": "2026-10-12 08:36:29.136796+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "a595e357-854b-4c9a-87fa-9182c945fa3f"
  },
  {
   "id": "e238a199-ea1f-4748-9f4c-4cc5afa14a6a",
@@ -120885,7 +120885,7 @@
   "created_at": "2026-11-24 19:51:16.205027+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "e29c020a-1aa4-4534-bd0c-2079316f025f",
@@ -121101,7 +121101,7 @@
   "created_at": "2026-11-24 19:51:01.825383+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
  },
  {
   "id": "e2ebe4b2-5b13-4231-b42f-4f308475d85f",
@@ -121515,7 +121515,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "e3e1ead9-81d4-4484-8f01-757411f61b4a",
@@ -121641,7 +121641,7 @@
   "created_at": "2026-09-20 17:50:51.51593+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "e4271437-1785-4708-ae4f-a2c7c619b64b",
@@ -121695,7 +121695,7 @@
   "created_at": "2026-11-14 12:50:12.472533+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d4b83b23-ae2b-40f7-9f79-2c128faa4f6d"
  },
  {
   "id": "e4350611-ee45-434f-b695-36ad438ae8ed",
@@ -122091,7 +122091,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "e53b8047-5fd0-4791-8331-3736e3c854b6",
@@ -122181,7 +122181,7 @@
   "created_at": "2026-11-14 12:55:01.292143+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "20a2c70b-562c-4cd7-8cd9-ae223f1a718b"
  },
  {
   "id": "e5536cc0-dba9-497a-94c5-0518ebfbb6a1",
@@ -122487,7 +122487,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b9e4c17e-7b7a-4867-850a-393e54c02638"
  },
  {
   "id": "e5c601d7-b398-4612-a000-67ba7273e8f0",
@@ -122685,7 +122685,7 @@
   "created_at": "2026-11-14 12:38:51.04232+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "04f7f590-efeb-483d-a447-d8aa8f601eb7"
  },
  {
   "id": "e6206639-7d0b-409f-a1aa-b920fba79561",
@@ -122739,7 +122739,7 @@
   "created_at": "2026-11-14 12:44:25.898412+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ef7623a5-39ed-417a-aebc-e6297c35d372"
  },
  {
   "id": "e6239325-4785-4d3e-9b6c-46d3b92723ce",
@@ -122919,7 +122919,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "e64d3d07-d411-41c1-b261-5dc962f00ee2",
@@ -123171,7 +123171,7 @@
   "created_at": "2026-11-24 19:51:14.798358+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "e69db5e0-9338-47b7-a131-b2a252f487f9",
@@ -123225,7 +123225,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "e6b05e7f-d63f-4659-98d3-87c7c6c95a19",
@@ -124107,7 +124107,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "e82e114f-a4e6-424f-ba8e-d31de1d3839d",
@@ -124233,7 +124233,7 @@
   "created_at": "2026-10-12 08:18:04.865456+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "e863c2e6-52d5-4834-9347-98e4fd0986b0",
@@ -124503,7 +124503,7 @@
   "created_at": "2026-11-01 05:11:49.3124+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b9e4c17e-7b7a-4867-850a-393e54c02638"
  },
  {
   "id": "e8eda60d-7537-43a0-8e25-6af840b04218",
@@ -124611,7 +124611,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "e911e34d-f2c2-4f85-a3a3-3f5da1640a40",
@@ -124881,7 +124881,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "e958570b-f607-4e6c-a11c-390a5df218ce",
@@ -124953,7 +124953,7 @@
   "created_at": "2026-10-12 08:16:18.877979+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "e991f03e-524c-4b31-8ac2-6771d10be9d9",
@@ -125043,7 +125043,7 @@
   "created_at": "2026-11-14 12:43:46.518142+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "d1b67b3a-ada0-4dfa-9b3c-8c5ee2d07fba"
  },
  {
   "id": "e9a826b3-7672-4705-af6c-0f15c6a1af93",
@@ -125223,7 +125223,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "ea0b55f0-7165-4a2f-9394-00934cde182d",
@@ -125439,7 +125439,7 @@
   "created_at": "2026-11-24 20:01:23.097405+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "510e1546-8b8f-4a22-ac85-856c44ec7b1f"
  },
  {
   "id": "ea87aa54-57da-44f6-bf35-dae5019a4336",
@@ -126375,7 +126375,7 @@
   "created_at": "2026-10-13 14:35:09.159928+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "c88d41c9-bfb3-4c5e-9f5e-31e31a918a01"
  },
  {
   "id": "eca9b327-cd96-4e86-acce-31fe96c59ccb",
@@ -126411,7 +126411,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "7dfa3ca2-e29c-450e-8ba6-8917531978d0"
  },
  {
   "id": "ecbf4f55-a445-4779-b4cd-793ec6ac733e",
@@ -126699,7 +126699,7 @@
   "created_at": "2026-11-14 12:44:02.513749+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbded2eb-2cf7-4652-8007-eb20e9c5c6e8"
  },
  {
   "id": "ed440de9-a48e-4199-a084-18cd23e86a12",
@@ -126717,7 +126717,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "ed47aedb-cdce-4710-a1a6-e56eebc2e78d",
@@ -127005,7 +127005,7 @@
   "created_at": "2026-11-24 19:58:21.101931+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0317ce62-0e9d-41c2-b590-07f20f1228e9"
  },
  {
   "id": "edb72806-e0a5-415c-9943-2281122ce493",
@@ -127023,7 +127023,7 @@
   "created_at": "2026-10-19 09:39:56.147114+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "64cdfcf3-8889-4816-861e-91b7be84de45"
  },
  {
   "id": "edbb6786-3f28-4fab-ab23-5032b332cc0d",
@@ -127095,7 +127095,7 @@
   "created_at": "2026-09-20 17:50:50.070682+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "eddfbef9-cb70-40a4-86a3-601156cf3897",
@@ -127293,7 +127293,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "ee2b8f2e-76f6-4b27-a2f4-2f872f7dcbd8",
@@ -127455,7 +127455,7 @@
   "created_at": "2026-11-14 12:44:25.532056+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ef7623a5-39ed-417a-aebc-e6297c35d372"
  },
  {
   "id": "ee75cd85-60ed-4b76-993e-2426988b7164",
@@ -127977,7 +127977,7 @@
   "created_at": "2026-11-24 19:51:07.713162+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "018668a8-911a-4f44-a0ef-fd7baf2f6e63"
  },
  {
   "id": "ef823f6d-9644-4220-a51a-22268cf829ac",
@@ -128067,7 +128067,7 @@
   "created_at": "2026-09-20 17:50:52.819466+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4459bf3b-b917-4644-981a-5dbb1e8ec70a"
  },
  {
   "id": "ef918d21-76b6-4b8e-a181-d7c94fdcc771",
@@ -128535,7 +128535,7 @@
   "created_at": "2026-11-14 12:38:39.642847+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3b7946b8-f03d-48de-a56a-2569721109a9"
  },
  {
   "id": "f0bf4ae7-a791-4085-8a01-3afd60293a69",
@@ -128733,7 +128733,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "check",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "f14089c9-e810-4e4e-b5ce-ae926e7671c2",
@@ -129435,7 +129435,7 @@
   "created_at": "2026-11-24 20:06:48.817638+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dff0f3ac-b5f1-4edb-88d0-d7ed00619ff5"
  },
  {
   "id": "f2565bd9-ce95-4f7e-b594-8cbd514a6d1c",
@@ -129723,7 +129723,7 @@
   "created_at": "2026-11-24 19:51:15.714676+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "dbe9b9aa-32a4-417a-a994-3d84de3ef14b"
  },
  {
   "id": "f2a0797a-8abc-485c-b633-efca850a4421",
@@ -129795,7 +129795,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "f2cb2771-7f80-4c1b-a03f-ca16e6952d60",
@@ -130407,7 +130407,7 @@
   "created_at": "2026-10-13 14:35:09.159928+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "f3889f80-9424-4a81-a157-21e569f7f0f5",
@@ -130461,7 +130461,7 @@
   "created_at": "2026-11-14 12:50:39.080881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "5a66d3b1-4740-48aa-9418-42bf2976e303"
  },
  {
   "id": "f3ac9682-c199-47c7-bdaf-9708f3f3062e",
@@ -130875,7 +130875,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "f4ceeccc-40b1-4caf-960a-246b650b978c",
@@ -131163,7 +131163,7 @@
   "created_at": "2026-11-14 12:55:31.422235+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "b006b13d-7c9f-4aae-af2e-d935ff3149af"
  },
  {
   "id": "f57e7c18-56c6-4ef8-aac5-32b76df75732",
@@ -131253,7 +131253,7 @@
   "created_at": "2026-11-24 19:49:26.017802+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9cfcee5c-0299-42b2-9cdb-b54b12f1359d"
  },
  {
   "id": "f59c634c-e327-41b7-b904-aee33cc63a14",
@@ -131397,7 +131397,7 @@
   "created_at": "2026-11-14 12:43:28.360832+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "bed4507f-764f-4068-af6f-ec1d6a9ed2df"
  },
  {
   "id": "f5cdc0bd-9026-4fb8-b463-94f6fc21061a",
@@ -131415,7 +131415,7 @@
   "created_at": "2026-11-14 12:43:59.365888+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "0c0e6011-de4e-4f70-8c7a-3f7e6dc3522a"
  },
  {
   "id": "f5cdd620-ee28-4694-acfd-dc4a9e06d98a",
@@ -131451,7 +131451,7 @@
   "created_at": "2026-09-20 18:43:03.999007+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "8d983a40-ff2e-4ce8-b823-75d4b7db77f5"
+  "statement_id": null
  },
  {
   "id": "f5dc3008-938f-43e5-8f9a-11d851ae2cd7",
@@ -132153,7 +132153,7 @@
   "created_at": "2026-11-24 19:58:12.901061+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8ca0c501-0aa3-4144-a938-6816ed309459"
  },
  {
   "id": "f7089992-fdb4-4451-be70-7c4d5c9aa5e4",
@@ -132513,7 +132513,7 @@
   "created_at": "2026-10-16 07:27:39.162171+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "f81fa5c0-6c0a-4d74-8270-f0451b96b219",
@@ -132549,7 +132549,7 @@
   "created_at": "2026-11-24 20:01:36.143784+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "9a075631-a3be-497f-b5e9-088e99caa51a"
  },
  {
   "id": "f83be715-932d-46b5-a326-e86117b4b53e",
@@ -132909,7 +132909,7 @@
   "created_at": "2026-10-12 08:16:18.877979+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "f902db67-e116-493b-bfd0-1e83c5f42634",
@@ -132927,7 +132927,7 @@
   "created_at": "2026-11-14 12:44:18.337447+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "840ee4c2-1042-4510-8cb3-4e3038b5c973"
  },
  {
   "id": "f9057f8a-91f4-4575-a73e-e3a7c39dc46d",
@@ -133161,7 +133161,7 @@
   "created_at": "2026-11-14 12:50:28.613113+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4696ccdd-efdd-49e5-be63-e1cd5a6f1b83"
  },
  {
   "id": "f95f3d83-a353-4007-a337-374d388e7768",
@@ -133485,7 +133485,7 @@
   "created_at": "2026-10-12 08:16:18.877979+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4e931ac9-c1fb-4bd2-9614-fc65bbb256ca"
  },
  {
   "id": "fa1cac3d-8b71-464d-a9ab-c61cd4f9715a",
@@ -133683,7 +133683,7 @@
   "created_at": "2026-09-20 18:42:58.959478+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "8dd36dbc-1c26-4116-853c-d8225ab32eda"
  },
  {
   "id": "fa576472-1b48-4c4d-87f9-dc9477d1a29f",
@@ -133881,7 +133881,7 @@
   "created_at": "2026-11-24 19:48:08.814071+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "bf73d862-06ef-4c15-83bc-3e6ea48c2486"
  },
  {
   "id": "fabd8e4c-d69f-4a87-b23f-3ca128a952ed",
@@ -133953,7 +133953,7 @@
   "created_at": "2026-10-12 20:03:59.658342+00",
   "difficulty": "drill",
   "objective_id": null,
-  "statement_id": "fb705b8c-c2e4-46ac-ae65-b632718cef5c"
+  "statement_id": null
  },
  {
   "id": "fadc4348-f42d-4250-8af6-ab8234e33f90",
@@ -134061,7 +134061,7 @@
   "created_at": "2026-09-20 18:42:57.167755+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "3d85c27c-fbbb-4e83-a5bd-b9cecbf10d73"
  },
  {
   "id": "fb177d11-c7b0-471e-ba89-72b789fdcc90",
@@ -134277,7 +134277,7 @@
   "created_at": "2026-11-14 12:49:34.360884+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "191dd0d6-0599-4e60-994c-50e410f9f886"
  },
  {
   "id": "fb8353cf-d071-41cf-a92f-1b611634d921",
@@ -134601,7 +134601,7 @@
   "created_at": "2026-11-01 04:49:00.636085+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "587d01b7-cf6c-4ec1-8d6e-f13e46eb1de7"
  },
  {
   "id": "fc38497b-0399-4fd3-8e14-15ab44caa26d",
@@ -134961,7 +134961,7 @@
   "created_at": "2026-09-20 18:43:00.821077+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": "4ad919db-fbbd-461d-afd8-0742d3398aae"
+  "statement_id": null
  },
  {
   "id": "fd0310ca-a522-4a1a-985a-b386bfdb5c8d",
@@ -135249,7 +135249,7 @@
   "created_at": "2026-11-14 12:38:37.628364+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "4c3f9bc9-a035-4dde-a6c7-8d1d2c4d03b5"
  },
  {
   "id": "fd9aff3d-6906-46cf-a3ec-4bd14111dd5c",
@@ -135519,7 +135519,7 @@
   "created_at": "2026-11-14 12:54:48.955822+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "a30b3274-a468-4b24-9998-43fbdee30cd2"
  },
  {
   "id": "fe063988-01d8-4a3c-b13a-0a35981f366d",
@@ -135807,7 +135807,7 @@
   "created_at": "2026-11-14 12:54:54.339442+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "ce105717-8e96-4ca3-b838-1950e79327a3"
  },
  {
   "id": "fe78438f-6815-4e2d-959f-849c36a36545",
@@ -135969,7 +135969,7 @@
   "created_at": "2026-11-01 04:50:17.289166+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "92a99694-c374-4549-af44-74a5b3b5f76f"
  },
  {
   "id": "feb58735-14fc-48d7-95ec-654cd57b90ce",
@@ -136311,7 +136311,7 @@
   "created_at": "2026-10-12 08:15:47.988009+00",
   "difficulty": "exam",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "63b2efca-d300-48db-a712-4515fd757101"
  },
  {
   "id": "ff4fb99f-6b18-4ac8-9747-439c1265cdb5",
@@ -136437,7 +136437,7 @@
   "created_at": "2026-09-21 17:57:02.406881+00",
   "difficulty": "medium",
   "objective_id": null,
-  "statement_id": null
+  "statement_id": "6dfd0cd0-a0e7-4338-a153-2d9fefc3c6fb"
  },
  {
   "id": "ff8bbade-b9a6-40d3-8894-b241b2014bd6",

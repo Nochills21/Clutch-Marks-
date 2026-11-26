@@ -429,9 +429,11 @@ export default function Index() {
             <Link to="/downloads#apps" className="transition-colors hover:text-foreground">Download apps</Link>
             <Link to="/privacy" className="transition-colors hover:text-foreground">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-foreground">Terms</Link>
-            <a href={`mailto:${SITE.supportEmail}`} className="transition-colors hover:text-foreground">
+            {/* The page, not a mailto: a visitor who wants to read what support
+                covers (or who has no mail client) gets somewhere. */}
+            <Link to="/support" className="transition-colors hover:text-foreground">
               Support
-            </a>
+            </Link>
           </div>
         </div>
 

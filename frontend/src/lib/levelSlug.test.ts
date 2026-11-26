@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect } from "./levelSlug";
+import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "./levelSlug";
 
 describe("canonicalLevelSlug", () => {
   it("maps each code to its URL segment", () => {
@@ -59,5 +59,39 @@ describe("levelNeedsRedirect", () => {
 
   it("is case-insensitive, so an upper-case address does not bounce", () => {
     expect(levelNeedsRedirect("OL", "OL")).toBe(false);
+  });
+});
+
+describe("pickLevelRow", () => {
+  const chemistryRows = [
+    { id: "igcse", level: "IGCSE" },
+    { id: "ol", level: "OL" },
+  ];
+
+  it("picks the row whose own segment is in the address", () => {
+    // Chemistry owns a Cambridge OL level beside an Edexcel IGCSE one; asking
+    // for both with limit(1) returned whichever row the table stored first and
+    // sent /study/chemistry/ol/... to /igcse/..., where the topic does not exist.
+    expect(pickLevelRow(chemistryRows, "ol")?.id).toBe("ol");
+    expect(pickLevelRow(chemistryRows, "igcse")?.id).toBe("igcse");
+    expect(pickLevelRow(chemistryRows, "o-level")?.id).toBe("ol");
+  });
+
+  it("is case-insensitive and decodes the segment", () => {
+    expect(pickLevelRow(chemistryRows, "OL")?.id).toBe("ol");
+    expect(pickLevelRow(chemistryRows, "%69gcse")?.id).toBe("igcse");
+  });
+
+  it("returns the only row when there is one", () => {
+    expect(pickLevelRow([{ id: "as", level: "AS" }], "as")?.id).toBe("as");
+  });
+
+  it("falls back to the first row when no spelling matches", () => {
+    expect(pickLevelRow(chemistryRows, "foundation")?.id).toBe("igcse");
+  });
+
+  it("returns null for no rows", () => {
+    expect(pickLevelRow([], "ol")).toBeNull();
+    expect(pickLevelRow(null, "ol")).toBeNull();
   });
 });

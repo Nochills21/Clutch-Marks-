@@ -60,7 +60,7 @@ export function SubjectPicker() {
           <DialogTitle>Choose your subjects</DialogTitle>
           <DialogDescription>
             {user
-              ? "Pick each subject and the level you study. Cambridge and OxfordAQA stay separate inside the card. Everything else is hidden across Lessons, Practice, Past Papers, Quizzes and Notes. At least one is required — nothing is ever deleted, and you can show all of them again at any time."
+              ? "Pick each subject and the level you study. Cambridge and OxfordAQA stay separate inside the card. Everything else is hidden across Lessons, Practise, Past Papers, Quizzes and Notes. At least one is required — nothing is ever deleted, and you can show all of them again at any time."
               : // Ticks made here cannot be carried through the sign-in redirect,
                 // so the copy must not imply they are kept.
                 "Saving your subjects needs an account. Sign in to choose them — they're then remembered on your profile and can be changed at any time."}
