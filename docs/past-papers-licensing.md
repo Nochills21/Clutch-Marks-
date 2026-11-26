@@ -3,6 +3,13 @@
 Written 2026-11-16. Every claim below is quoted from the board's own published
 policy, not inferred. Read this before adding a single board PDF to a bucket.
 
+**Update 2026-11-26.** The owner has chosen to host question papers anyway:
+`past_papers.hosted_paper_key` points into `public/papers/`, staged by
+`scripts/stage-past-papers.ts`, and the archive opens that copy first (see
+`docs/past-papers.md`). Nothing below is retracted — this analysis is why that is
+a risk decision rather than a licensed one, and why the permission requests and
+the centre-tenancy route are still the only ways to make it lawful.
+
 ## Where the estate stands today
 
 Measured against the live database on 2026-11-16:

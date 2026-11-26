@@ -1,0 +1,169 @@
+#!/usr/bin/env bun
+/**
+ * Link Google Drive files to archive rows.
+ *
+ * Run with Bun (`"$BUN" scripts/link-drive-papers.ts …`) because the filename
+ * matcher is the app's own TypeScript module — the same one the admin bulk
+ * attach and the static stager use.
+ *
+ *   bun scripts/link-drive-papers.ts --files <drive-files.json> [--apply] [--sql <file>]
+ *
+ * `--files` takes either a bare array or a Drive API listing:
+ *
+ *   [{ "id": "1y-Og6…", "name": "WMA12_01_que_20240118.pdf" }, …]
+ *   { "files": [{ "id": "…", "name": "…" }, …] }
+ *
+ * Get that listing from a shared folder (page it past 1,000):
+ *
+ *   GOOGLEDRIVE_FIND_FILE q="'<folder id>' in parents and mimeType = 'application/pdf'"
+ *
+ * What it does:
+ *   1. matches each `.pdf` name to a row with `matchPaperFiles`; ambiguous and
+ *      unmatched names are printed and skipped, never guessed;
+ *   2. refuses anything that is not a bare Drive id, so a URL can never land in
+ *      the column (the migration has the same check);
+ *   3. writes `update past_papers set drive_file_id = …` for the rows whose id
+ *      changed, and with `--apply` runs them in 50-row batches.
+ *
+ * Idempotent: a row already pointing at the same file is skipped.
+ *
+ * The file must be shared "anyone with the link" (sharing the parent folder is
+ * enough — Drive grants it to the children), or a signed-out student gets
+ * Google's sign-in page instead of the paper.
+ */
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { basename, resolve } from "node:path";
+import { createRequire } from "node:module";
+import { matchPaperFiles, type ArchivePaper } from "../frontend/src/lib/pastPaperFiles";
+
+const require = createRequire(import.meta.url);
+const { sql } = require("../.freebuff/lib/supabase.cjs") as {
+  sql: (query: string) => Promise<unknown[]>;
+};
+
+type PastPaperRow = ArchivePaper & { drive_file_id: string | null };
+type DriveFile = { id: string; name: string };
+
+const argv = process.argv.slice(2);
+const flag = (name: string): string | null => {
+  const index = argv.indexOf(name);
+  return index === -1 ? null : (argv[index + 1] ?? null);
+};
+
+const filesArg = flag("--files");
+const apply = argv.includes("--apply");
+const sqlPath = resolve(flag("--sql") ?? ".freebuff-tmp/drive-past-papers.sql");
+const DRIVE_ID = /^[A-Za-z0-9_-]{10,}$/;
+
+if (!filesArg) {
+  console.error("usage: bun scripts/link-drive-papers.ts --files <drive-files.json> [--apply] [--sql <file>]");
+  process.exit(2);
+}
+
+const listingPath = resolve(filesArg);
+if (!existsSync(listingPath)) {
+  console.error(`not a file: ${listingPath}`);
+  process.exit(2);
+}
+
+function readListing(): DriveFile[] {
+  const parsed = JSON.parse(readFileSync(listingPath, "utf8"));
+  const raw = Array.isArray(parsed) ? parsed : parsed?.files;
+  if (!Array.isArray(raw)) throw new Error("expected an array of { id, name } or a Drive listing with `files`");
+  return raw
+    .filter((item: unknown): item is DriveFile => {
+      if (!item || typeof item !== "object") return false;
+      const row = item as Record<string, unknown>;
+      return typeof row.id === "string" && typeof row.name === "string";
+    })
+    .filter((file) => file.name.toLowerCase().endsWith(".pdf"))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function quote(value: string): string {
+  return `'${value.replace(/'/g, "''")}'`;
+}
+
+async function main() {
+  const files = readListing();
+  if (files.length === 0) {
+    console.error(`no .pdf entries in ${listingPath}`);
+    process.exit(1);
+  }
+
+  const rows = (await sql(
+    "select id, title, year, session, paper_number, drive_file_id from public.past_papers order by year desc nulls last, id",
+  )) as PastPaperRow[];
+  const byId = new Map(rows.map((row) => [row.id, row]));
+
+  const matches = matchPaperFiles(files.map((file) => basename(file.name)), rows);
+  const updates: { id: string; driveId: string; name: string }[] = [];
+  const badId: string[] = [];
+  const ambiguous: string[] = [];
+  const unmatched: string[] = [];
+
+  for (let index = 0; index < matches.length; index += 1) {
+    const match = matches[index];
+    const file = files[index];
+    if (match.status === "ambiguous") {
+      ambiguous.push(`${file.name} — ${match.reason}`);
+      continue;
+    }
+    if (match.status === "unmatched" || !match.row) {
+      unmatched.push(`${file.name} — ${match.reason}`);
+      continue;
+    }
+    if (!DRIVE_ID.test(file.id)) {
+      badId.push(`${file.name} — not a bare Drive id`);
+      continue;
+    }
+    const row = byId.get(match.row.id);
+    if (!row) continue;
+    if (row.drive_file_id === file.id) continue;
+    updates.push({ id: row.id, driveId: file.id, name: file.name });
+  }
+
+  const statements = updates.map(
+    ({ id, driveId }) =>
+      `update public.past_papers set drive_file_id = ${quote(driveId)} where id = ${quote(id)};`,
+  );
+  mkdirSync(resolve(sqlPath, ".."), { recursive: true });
+  writeFileSync(
+    sqlPath,
+    [
+      "-- Generated by scripts/link-drive-papers.ts.",
+      `-- Apply with: node .freebuff/apply-sql-file.cjs ${sqlPath} --apply`,
+      "",
+      ...statements,
+      "",
+    ].join("\n"),
+  );
+
+  if (apply && updates.length > 0) {
+    for (let index = 0; index < updates.length; index += 50) {
+      const values = updates
+        .slice(index, index + 50)
+        .map(({ id, driveId }) => `(${quote(id)}, ${quote(driveId)})`)
+        .join(", ");
+      await sql(
+        `update public.past_papers p set drive_file_id = v.drive_id from (values ${values}) as v(id, drive_id) where p.id = v.id`,
+      );
+    }
+  }
+
+  console.log(`Drive PDFs listed:     ${files.length}`);
+  console.log(`ready to link:         ${updates.length}`);
+  console.log(`already linked:        ${files.length - updates.length - ambiguous.length - unmatched.length - badId.length}`);
+  console.log(`ambiguous (skipped):   ${ambiguous.length}`);
+  console.log(`unmatched (skipped):   ${unmatched.length}`);
+  console.log(`bad id (skipped):      ${badId.length}`);
+  console.log(`SQL:                   ${sqlPath}${apply ? " (applied)" : " (dry run)"}`);
+
+  for (const line of [...ambiguous, ...unmatched, ...badId].slice(0, 40)) console.log(`  - ${line}`);
+  if (!apply) console.log("\nDry run: no row was written. Re-run with --apply, then rebuild so the pages pick it up.");
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});

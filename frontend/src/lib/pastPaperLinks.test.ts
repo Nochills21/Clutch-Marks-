@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   boardPaperAccess,
+  drivePaperUrl,
+  hostedPaperUrl,
   officialPaperPage,
   paperAccessNote,
   paperDestination,
@@ -105,5 +107,73 @@ describe("paper access copy", () => {
     expect(boardPaperAccess(oxfordaqa)).toBe("schools");
     expect(paperLinkLabel("schools")).toBe("Past papers on OxfordAQA");
     expect(paperAccessNote("schools")).toMatch(/specimen/i);
+  });
+});
+
+describe("hosted copies", () => {
+  const staged: BoardLinkablePaper = {
+    ...edexcel,
+    hosted_paper_key: "papers/2f4c1a3e-0000-4000-8000-000000000000-0123456789ab.pdf",
+    official_paper_url:
+      "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Exam-materials/WMA12-01-que-20240118.pdf",
+  };
+
+  it("opens the staged copy before the board's own file", () => {
+    expect(paperDestination(staged)).toEqual({
+      url: "/papers/2f4c1a3e-0000-4000-8000-000000000000-0123456789ab.pdf",
+      exact: true,
+      hosted: true,
+    });
+  });
+
+  it("takes an unprefixed filename", () => {
+    expect(hostedPaperUrl("0580-s24-qp-22-0123456789ab.pdf")).toBe(
+      "/papers/0580-s24-qp-22-0123456789ab.pdf",
+    );
+  });
+
+  it("refuses anything that is not a flat pdf under papers/", () => {
+    for (const key of [
+      null,
+      "",
+      "https://evil.test/x.pdf",
+      "papers/../secret.pdf",
+      "papers/a/b.pdf",
+      "papers/x.html",
+      "papers/x.pdf?download=1",
+    ]) {
+      expect(hostedPaperUrl(key)).toBeNull();
+    }
+  });
+});
+
+describe("Drive files", () => {
+  const driveId = "1y-Og6CQiRMzX_2lhkB19ApW6zp0Km8ts";
+  const linked: BoardLinkablePaper = {
+    ...edexcel,
+    drive_file_id: driveId,
+    hosted_paper_key: "papers/whatever.pdf",
+    official_paper_url:
+      "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Exam-materials/WMA12-01-que-20240118.pdf",
+  };
+
+  it("opens the Drive file before every other destination", () => {
+    expect(paperDestination(linked)).toEqual({
+      url: `https://drive.google.com/file/d/${driveId}/view`,
+      exact: true,
+      drive: true,
+    });
+  });
+
+  it("refuses a URL or a short string in the id column", () => {
+    for (const id of [
+      null,
+      "",
+      "short",
+      "https://drive.google.com/file/d/1y-Og6CQiRMzX_2lhkB19ApW6zp0Km8ts/view",
+      "abc/def",
+    ]) {
+      expect(drivePaperUrl(id)).toBeNull();
+    }
   });
 });

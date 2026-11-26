@@ -224,3 +224,8 @@ desktop/secrets/
 !.freebuff/audit-cross-board-content.cjs
 !.freebuff/fix-cross-board-notes.cjs
 !.freebuff/board-match.cjs
+
+# Hosted past-paper PDFs: staged by scripts/stage-past-papers.ts and shipped in
+# dist/papers/. They are deployed with the site but never committed.
+/public/papers/*
+!/public/papers/.gitkeep

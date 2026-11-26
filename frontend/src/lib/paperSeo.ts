@@ -34,6 +34,10 @@ export interface PaperSeoInput {
   topicName: string | null;
   topicSlug: string | null;
   sourceUrl: string | null;
+  /** The paper's Google Drive file, when one is linked. */
+  driveFileId?: string | null;
+  /** A same-origin copy staged in the site's /papers/ folder. */
+  hostedPaperKey?: string | null;
   /** The board's own file for this exact paper, when the archive has one. */
   officialPaperUrl?: string | null;
   updated?: string | null;
@@ -70,6 +74,8 @@ export function paperDestinationFor(input: PaperSeoInput): PaperDestination | nu
     level: input.level,
     subject_slug: input.subjectSlug,
     source_url: input.sourceUrl,
+    drive_file_id: input.driveFileId ?? null,
+    hosted_paper_key: input.hostedPaperKey ?? null,
     official_paper_url: input.officialPaperUrl ?? null,
   });
 }
@@ -101,6 +107,12 @@ function descriptionOf(input: PaperSeoInput): string {
   const sitting = sittingOf(input);
   const where = qualification ? ` for ${qualification}` : "";
   const when = sitting ? `, ${sitting}` : "";
+  if (input.driveFileId) {
+    return `${input.title}${when}${where}. Read the paper and its mark scheme free on Clutch Marks — the paper opens in Google Drive.`;
+  }
+  if (input.hostedPaperKey) {
+    return `${input.title}${when}${where}. Read the paper and its mark scheme free on Clutch Marks — every paper in the archive is free to browse.`;
+  }
   return `${input.title}${when}${where}. Find this paper and its mark scheme on the ${board}'s own site — every paper is free to browse on Clutch Marks.`;
 }
 
@@ -188,9 +200,13 @@ export function paperBodyHtml(input: PaperSeoInput, related: PaperSeoInput[] = [
     year: input.year,
     source_url: input.sourceUrl,
   });
-  const accessNote = destination?.exact
-    ? `The board publishes this paper itself on the ${board} site.`
-    : paperAccessNote(access) ?? `Free to open on the ${board} site.`;
+  const accessNote = destination?.drive
+    ? "The paper opens in Google Drive, free, without an account."
+    : destination?.hosted
+      ? "The paper is hosted on Clutch Marks and opens here, free, without an account."
+      : destination?.exact
+      ? `The board publishes this paper itself on the ${board} site.`
+      : paperAccessNote(access) ?? `Free to open on the ${board} site.`;
   const subjectPath = paperSubjectPath(input);
   const topicPath = paperTopicPath(input);
   const sitting = sittingOf(input);
@@ -227,9 +243,9 @@ export function paperBodyHtml(input: PaperSeoInput, related: PaperSeoInput[] = [
     <nav aria-label="Breadcrumb" style="font-size:.9rem;opacity:.75;margin:0 0 1rem">${crumbs}</nav>
     <h1 style="margin:0 0 .75rem;font-size:1.7rem;line-height:1.25">${escapeHtml(input.title)}</h1>
     <p style="margin:0 0 .75rem;font-size:.9rem;opacity:.7">${escapeHtml([sitting, qualification].filter(Boolean).join(" · "))}</p>
-    <p style="margin:0 0 1rem">${escapeHtml(input.title)} is a past exam paper${qualification ? ` for ${qualification}` : ""}${sitting ? `, sat in ${sitting}` : ""}. The paper and its mark scheme are published by the exam board, and this page sends you to the board's own copy rather than hosting or mirroring it.</p>
+    <p style="margin:0 0 1rem">${escapeHtml(input.title)} is a past exam paper${qualification ? ` for ${qualification}` : ""}${sitting ? `, sat in ${sitting}` : ""}. ${input.driveFileId ? "This paper opens in Google Drive, free, without an account." : input.hostedPaperKey ? "This paper is hosted on Clutch Marks and opens here." : "The paper and its mark scheme are published by the exam board, and this page sends you to the board's own copy rather than mirroring it."}</p>
     <p style="margin:0 0 1rem">${escapeHtml(accessNote)} Clutch Marks does not charge for reading past papers or for finding them: the archive is open to everyone, and this paper has its own permanent page here.</p>
-    <p style="margin:0 0 1.5rem">${destination ? `<a href="${escapeAttr(destination.url)}" target="_blank" rel="noopener noreferrer" style="color:#0b5cad">${escapeHtml(destination.exact ? EXACT_PAPER_LABEL : paperLinkLabel(access))} on the ${escapeHtml(board)} site</a>` : `<a href="/past-papers" style="color:#0b5cad">Find this paper in the archive</a>`}</p>
+    <p style="margin:0 0 1.5rem">${destination ? `<a href="${escapeAttr(destination.url)}" target="_blank" rel="noopener noreferrer" style="color:#0b5cad">${escapeHtml(destination.exact ? EXACT_PAPER_LABEL : paperLinkLabel(access))}${destination.drive ? " on Google Drive" : destination.hosted ? " on Clutch Marks" : ` on the ${escapeHtml(board)} site`}</a>` : `<a href="/past-papers" style="color:#0b5cad">Find this paper in the archive</a>`}</p>
     <h2 style="font-size:1.15rem;margin:1.5rem 0 .5rem">Read more</h2>
     <ul style="margin:0 0 1.5rem;padding:0 0 0 1.1rem">
       <li style="margin:0 0 .3rem"><a href="/past-papers" style="color:inherit">Every past paper in the archive</a></li>

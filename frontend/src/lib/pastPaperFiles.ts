@@ -256,12 +256,16 @@ export function matchPaperFiles(fileNames: string[], rows: ArchivePaper[]): Pape
 /**
  * Where each qualification publishes its own past papers.
  *
- * The archive never serves a board's PDF and never links a mirror: every paper
- * card sends the student to the board's own page for that qualification, where
- * the papers are published under the board's own terms. That is a copyright
- * position, not a technical one — distributing scanned board papers is what we
- * are deliberately not doing, so nothing here may be replaced with a link to a
- * hosted copy (a third-party mirror included).
+ * A paper opens from the first of four places: a Google Drive file
+ * (`drive_file_id`), a copy hosted in this site's own `/papers/` folder
+ * (`hosted_paper_key`), the board's own file for that paper, then the board's
+ * page for the qualification. A third-party mirror is never a destination —
+ * when none of those exists the card offers no outbound link at all.
+ *
+ * Drive files are the owner's choice (2026-11-26): the account has the space,
+ * and one file per paper gives each row an exact, stable URL. Hosted copies
+ * and Drive files are both a copyright decision rather than a technical one —
+ * read `docs/past-papers-licensing.md` before adding more.
  *
  * Keyed `subject_slug/LEVEL/board`, because Physics AS is Cambridge 9702 for
  * some rows and Edexcel IAL for others, and Maths AS likewise. Every URL was
@@ -330,6 +334,10 @@ export function isOfficialBoardUrl(url: string | null | undefined): boolean {
 export interface BoardLinkablePaper extends ArchiveFilterablePaper {
   subject_slug?: string | null;
   level?: string | null;
+  /** The Drive file for this exact paper, when one is linked. */
+  drive_file_id?: string | null;
+  /** A same-origin copy in the site's /papers/ folder, when one is staged. */
+  hosted_paper_key?: string | null;
   /** The board's own file for this exact paper, when it publishes one. */
   official_paper_url?: string | null;
 }
@@ -341,11 +349,16 @@ export const EXACT_PAPER_LABEL = "Open the paper";
 export interface PaperDestination {
   url: string;
   /**
-   * `true` only when `url` is the board's own file for this exact paper. The
-   * copy depends on it: a qualification page cannot promise a paper, and a
-   * paper link should not warn about a sign-in it does not need.
+   * `true` only when `url` is the paper itself (ours or the board's), not the
+   * qualification page. The copy depends on it: a qualification page cannot
+   * promise a paper, and a paper link should not warn about a sign-in it does
+   * not need.
    */
   exact: boolean;
+  /** `true` when the paper opens in Google Drive. */
+  drive?: boolean;
+  /** `true` when the file is served from this site's own /papers/ folder. */
+  hosted?: boolean;
 }
 
 /**
@@ -360,10 +373,54 @@ export interface PaperDestination {
  * one thing this module must never do.
  */
 export function paperDestination(paper: BoardLinkablePaper): PaperDestination | null {
+  // A staged copy is the paper itself, so it outranks the board's link: it is
+  // the one destination that cannot rot, be moved behind a centre login or
+  // disappear when a board retires a qualification.
+  // Drive first: the owner's chosen home for the files, and the destination
+  // that is already populated.
+  const drive = drivePaperUrl(paper.drive_file_id);
+  if (drive) return { url: drive, exact: true, drive: true };
+  const hosted = hostedPaperUrl(paper.hosted_paper_key);
+  if (hosted) return { url: hosted, exact: true, hosted: true };
   const exact = typeof paper.official_paper_url === "string" ? paper.official_paper_url : null;
   if (exact && isOfficialBoardUrl(exact)) return { url: exact, exact: true };
   const page = officialPaperPage(paper);
   return page ? { url: page, exact: false } : null;
+}
+
+/** Drive ids are URL-safe; a URL pasted into this column is refused. */
+const DRIVE_FILE_ID_RE = /^[A-Za-z0-9_-]{10,}$/;
+
+/**
+ * The Drive file for a paper, or null when the stored id is malformed.
+ *
+ * `drive_file_id` is a column value, so it is untrusted: only an id shape is
+ * accepted, never a URL. `/view` is Drive's viewer, which is the destination
+ * that works for a signed-out reader without a download token; a `uc?export=`
+ * link forces a download and is the one that hits Drive's per-file quota.
+ */
+export function drivePaperUrl(id: string | null | undefined): string | null {
+  const value = String(id ?? "").trim();
+  if (!DRIVE_FILE_ID_RE.test(value)) return null;
+  return `https://drive.google.com/file/d/${value}/view`;
+}
+
+/**
+ * The same-origin URL for a staged paper, or null when the stored key is not a
+ * plain file under `papers/`.
+ *
+ * The key is a column value, so it is untrusted input: a scheme
+ * (`https://…`), a `..` segment or a nested path is refused rather than
+ * turned into a link, and only a `.pdf` is accepted. `scripts/stage-past-papers.ts`
+ * writes `papers/<uuid>-<hash>.pdf`, one flat file per paper.
+ */
+export function hostedPaperUrl(key: string | null | undefined): string | null {
+  if (!key) return null;
+  const trimmed = String(key).trim().replace(/^\/+/, "");
+  const file = trimmed.replace(/^papers\//i, "");
+  if (!file || file.includes("/") || file.includes("\\") || file.includes("..")) return null;
+  if (!/^[A-Za-z0-9._-]+\.pdf$/i.test(file)) return null;
+  return `/papers/${encodeURIComponent(file)}`;
 }
 
 /**

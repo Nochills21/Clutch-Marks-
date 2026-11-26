@@ -60,7 +60,10 @@ interface PaperPageRow {
   subject_slug: string | null;
   level: string | null;
   source_url: string | null;
-  /** Board's own URL for this exact paper, when it publishes one. */
+  /** Google Drive file for this paper, when one is linked. */
+  drive_file_id: string | null;
+  /** Same-origin copy in the site's /papers/ folder, when one is staged. */
+  hosted_paper_key: string | null;
   official_paper_url: string | null;
   updated_at: string | null;
   /** `mark_scheme_url is not null`, computed by the table (20261114120000). */
@@ -98,7 +101,7 @@ export default function PastPaper() {
         // `paper_url` is deliberately absent (private bucket path);
         // `official_paper_url` is the board's own public file for the paper.
         .select(
-          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, official_paper_url, updated_at, has_mark_scheme, mark_scheme_url, topics(name, slug, subject_levels(level, subjects(name, slug)))",
+          "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, drive_file_id, hosted_paper_key, official_paper_url, updated_at, has_mark_scheme, mark_scheme_url, topics(name, slug, subject_levels(level, subjects(name, slug)))",
         )
         .eq("id", paperId!)
         .maybeSingle();
@@ -124,6 +127,8 @@ export default function PastPaper() {
       topicName: paper.topics?.name ?? null,
       topicSlug: paper.topics?.slug ?? null,
       sourceUrl: paper.source_url,
+      driveFileId: paper.drive_file_id,
+      hostedPaperKey: paper.hosted_paper_key,
       officialPaperUrl: paper.official_paper_url,
       updated: paper.updated_at ? String(paper.updated_at).slice(0, 10) : null,
     };
@@ -249,9 +254,11 @@ export default function PastPaper() {
                 {seoInput.title}
               </CardTitle>
               <p className="text-sm text-muted-foreground">
-                Free to find and free to read. The paper is published by the exam
-                board, so this page links to the board's own copy instead of
-                mirroring it.
+                {destination?.drive
+                  ? "Free to find and free to read. This paper opens in Google Drive, free, without an account."
+                  : destination?.hosted
+                    ? "Free to find and free to read. This paper is hosted on Clutch Marks, so it opens here rather than on the board's site."
+                  : "Free to find and free to read. The paper is published by the exam board, so this page links to the board's own copy instead of mirroring it."}
               </p>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -332,7 +339,13 @@ export default function PastPaper() {
                       href={destination.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={`Open ${seoInput.title} on the board's own site`}
+                      title={
+                        destination.drive
+                          ? `Open ${seoInput.title} on Google Drive`
+                          : destination.hosted
+                            ? `Open ${seoInput.title}, hosted on Clutch Marks`
+                            : `Open ${seoInput.title} on the board's own site`
+                      }
                     >
                       {exact
                         ? EXACT_PAPER_LABEL

@@ -1157,6 +1157,10 @@ export type Database = {
           id: string
           level: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url: string | null
+          /** Google Drive file for this paper — see 20261126130000. */
+          drive_file_id: string | null
+          /** Staged copy in the site's /papers/ folder — see 20261126120000. */
+          hosted_paper_key: string | null
           /** Board's own URL for this exact paper — see 20261125170000. */
           official_paper_url: string | null
           paper_number: string | null
@@ -1174,6 +1178,8 @@ export type Database = {
           id?: string
           level?: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url?: string | null
+          drive_file_id?: string | null
+          hosted_paper_key?: string | null
           official_paper_url?: string | null
           paper_number?: string | null
           paper_url?: string | null
@@ -1190,6 +1196,8 @@ export type Database = {
           id?: string
           level?: Database["public"]["Enums"]["subject_level"] | null
           mark_scheme_url?: string | null
+          drive_file_id?: string | null
+          hosted_paper_key?: string | null
           official_paper_url?: string | null
           paper_number?: string | null
           paper_url?: string | null

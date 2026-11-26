@@ -64,6 +64,10 @@ interface TopicPaper {
   session: string | null;
   paper_number: string | null;
   paper_url: string | null;
+  /** Google Drive file for this paper, when one is linked. */
+  drive_file_id: string | null;
+  /** Same-origin copy in the site's /papers/ folder, when one is staged. */
+  hosted_paper_key: string | null;
   /** Board's own URL for this exact paper, when it publishes one. */
   official_paper_url: string | null;
   mark_scheme_url: string | null;
@@ -115,7 +119,7 @@ export default function TopicPapers() {
     () =>
       "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme" +
       (user ? ", mark_scheme_url" : "") +
-      ", official_paper_url, created_at, updated_at",
+      ", drive_file_id, hosted_paper_key, official_paper_url, created_at, updated_at",
     [user],
   );
   const { loaded: prefsLoaded, isAdmin: isAdminRole, needsSubjectPick } = useMySubjects();
@@ -407,7 +411,7 @@ export default function TopicPapers() {
                 No past papers have been linked to this topic yet.
               </p>
             }
-            hint="Choose a paper to see its sitting, where to read it on the board's site, and the notes and questions this topic is examined on."
+            hint="Choose a paper to see its sitting, where to read it, and the notes and questions this topic is examined on."
             renderDetail={(paper) => {
               // The board's own page for this qualification — the only place a
               // paper is opened from now on.
@@ -422,6 +426,8 @@ export default function TopicPapers() {
               };
               const destination = paperDestination(linkable);
               const exact = destination?.exact === true;
+              const drive = destination?.drive === true;
+              const hosted = destination?.hosted === true;
               const access = boardPaperAccess(linkable);
               const accessNote = paperAccessNote(access);
               const schemePath = paper.mark_scheme_url;
@@ -460,7 +466,13 @@ export default function TopicPapers() {
                           href={destination.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          title={`Open ${paper.title} on the board's own site`}
+                          title={
+                            drive
+                              ? `Open ${paper.title} on Google Drive`
+                              : hosted
+                                ? `Open ${paper.title}, hosted on Clutch Marks`
+                                : `Open ${paper.title} on the board's own site`
+                          }
                         >
                           {exact ? EXACT_PAPER_LABEL : paperLinkLabel(access)}{" "}
                           <ExternalLink className="h-3.5 w-3.5" />

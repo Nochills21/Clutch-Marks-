@@ -19,39 +19,106 @@ private `past-papers` bucket (`papers/…` / `mark-schemes/…`, UUID filenames)
 attached either by an admin through the Past Papers Bank or by the bulk ingest
 that downloaded the sourced PDFs (see below).
 
-## Papers are linked, never served
+## Papers: hosted copies first, board links second
 
-**The archive does not distribute board papers, and that is a legal position
-rather than a paywall.** Reading a past paper is free to everyone, signed in or
-not, and every card — on `/past-papers` and on each per-topic papers page —
-opens **the board's own copy of that exact paper** when the board publishes one,
-and the board's page for the qualification otherwise. `paperDestination` in
-`frontend/src/lib/pastPaperFiles.ts` decides: `official_paper_url` (the board's
-file for the paper, column-granted to `anon`) wins, and `officialPaperPage` — the
-older mapping, keyed `subject/LEVEL/board` because Physics AS is Cambridge 9702
-for some rows and Edexcel IAL for others — is the fallback. Neither ever returns
-a non-board domain: a row's `source_url` is used only when it is already
-official, so a third-party mirror can never be linked.
+**Changed 2026-11-26: the archive now hosts question papers of its own.** The
+licensing analysis in `docs/past-papers-licensing.md` did not change — all three
+boards refuse third-party website hosting — so read it before staging a folder.
+This section describes the mechanism, not a permission.
 
-Two consequences, both deliberate:
+Every card — on `/past-papers` and on each per-topic papers page — opens the
+first destination that exists, in this order (`paperDestination` in
+`frontend/src/lib/pastPaperFiles.ts`):
 
-- There is **no view and no download button for the question paper**, and no
-  watermarking path for one. `paper_url` stays in the table because admin tooling
-  reads it; the marker grounds on the *scheme*, not the paper.
-- **The mark scheme is served, free, and unmodified** (2026-11-16). The
-  `past-papers` bucket holds nothing but schemes at `mark-schemes/…`, and
-  `serve-material` hands them to any signed-in account with no plan check and no
-  admin check. The bytes are streamed exactly as stored — no tiled brand, no
-  "licensed to" footer — because the scheme is the board's document, not ours;
-  the audit row is the only thing we add. `mark_scheme_url` is column-granted to
-  `authenticated`, and the archive, topic and paper pages each expose a "Mark
-  scheme" button when `has_mark_scheme` is true.
-- The **plan gate sits entirely on the AI marker** ("Submit for marking"), which
-  is our own work. `serve-external-paper` is no longer called by the app.
+1. **`drive_file_id`** — the paper's own Google Drive file
+   (`https://drive.google.com/file/d/<id>/view`). Column-granted to `anon`;
+   `drivePaperUrl()` accepts only a bare id, never a URL.
+2. **`hosted_paper_key`** — a same-origin copy under `/papers/`, staged by
+   `scripts/stage-past-papers.ts`. `hostedPaperUrl()` refuses anything that is
+   not a flat `papers/<file>.pdf`, so a row can never point the app at another
+   origin.
+3. **`official_paper_url`** — the board's own file for that paper.
+4. **`officialPaperPage`** — the board's page for the qualification, keyed
+   `subject/LEVEL/board` because Physics AS is Cambridge 9702 for some rows and
+   Edexcel IAL for others.
 
-Don't reintroduce a hosted copy of a board paper: not into the bucket, not into
-a `study_materials` row, and not as a link to a mirror. If a card needs a paper,
-it points at the board.
+A row's `source_url` is used only when it is already an official board URL, so a
+third-party mirror can never be linked.
+
+### Staging a folder of papers
+
+```sh
+# dry run: matches filenames to rows, copies nothing, writes the SQL plan
+"$BUN" scripts/stage-past-papers.ts --dir <folder-of-pdfs>
+
+# copy into public/papers/ and write the rows
+"$BUN" scripts/stage-past-papers.ts --dir <folder-of-pdfs> --apply
+```
+
+The matcher is the app's own `matchPaperFiles`, so a filename means the same
+thing here as in the admin bulk attach. Ambiguous and unmatched files are listed
+and skipped, never guessed; a file whose bytes do not start `%PDF-` is refused.
+Each file becomes `papers/<row id>-<sha256 prefix>.pdf`, and the row stores that
+key. Re-running is idempotent: a row already pointing at the same key is skipped.
+
+The SQL plan lands in `.freebuff-tmp/hosted-past-papers.sql`; `--apply` runs it
+through the Management API in 50-row batches (the API throttles a long series of
+single writes).
+
+`public/papers/*` is gitignored; the PDFs ship inside `dist/papers/`, so **each
+add needs a rebuild and a redeploy**. `/papers/(.*)` carries
+`Cache-Control: public, max-age=31536000, immutable` in both `vercel.json` and
+`cloudflare/_worker.js` (the two copies must stay identical —
+`prepare-cloudflare-pages.cjs` fails the build otherwise), which the
+content-hashed filename makes safe.
+
+After staging, regenerate the page manifest so the prerendered paper pages know
+about the hosted copy too: `node scripts/generate-past-paper-page-manifest.cjs`.
+The React pages read the column live and do not need it, but the static body (and
+its crawler-facing wording) comes from the manifest.
+
+Question papers hosted this way are **free and unwatermarked**, like the mark
+schemes: the plan gate stays entirely on the AI marker, which is our own work.
+There is still no download button distinct from opening the paper.
+
+### Google Drive files (2026-11-26)
+
+The owner keeps the papers in Google Drive, so a row can carry the file id of its
+own paper instead of a hosted copy. One file per paper is what makes "exact URL
+for this paper" true; a compilation covering several papers must not be linked to
+one row.
+
+```sh
+# map a Drive listing to rows (dry run, then write)
+"$BUN" scripts/link-drive-papers.ts --files drive-files.json
+"$BUN" scripts/link-drive-papers.ts --files drive-files.json --apply
+```
+
+`--files` takes `[{ "id": "…", "name": "…" }]` or a Drive API listing
+(`{ "files": [...] }`). Matching is `matchPaperFiles`, so a file name must carry
+the board code, paper number and (for an unambiguous match) the year/session.
+Ambiguous, unmatched and non-id entries are listed and skipped.
+
+Access: the file must be shared **anyone with the link → Viewer**. Sharing the
+parent folder is enough — Drive grants it to the children — and withdrawing that
+folder share breaks every paper beneath it at once. A signed-out student who
+opens an unshared file gets Google's sign-in page, not the paper.
+
+`drive_file_id` has a shape check (`^[A-Za-z0-9_-]{10,}$`) so a pasted URL cannot
+land in it. The column and the Google link are the only Drive-specific parts: the
+mark-scheme flow, the timer, XP and the AI marker are unchanged.
+
+Drive is not a CDN: a widely opened file can answer "too many users have viewed
+or downloaded this file recently" for up to a day, and nothing we control changes
+that. The copy is also still a third-party reproduction of a board paper, which
+is the risk `docs/past-papers-licensing.md` describes.
+
+**The mark scheme is unchanged** (2026-11-16): the private `past-papers` bucket
+holds nothing but schemes at `mark-schemes/…`, and `serve-material` hands them to
+any signed-in account with no plan check and no admin check. The bytes are
+streamed exactly as stored, and `mark_scheme_url` stays column-granted to
+`authenticated`; the archive, topic and paper pages expose a "Mark scheme"
+button when `has_mark_scheme` is true.
 
 ## Sittings the board has not published (2026-11-26)
 

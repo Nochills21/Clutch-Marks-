@@ -37,6 +37,8 @@ from (
          coalesce(p.subject_slug, s.slug) as subject_slug,
          coalesce(p.level::text, sl.level::text) as level,
          p.source_url,
+         p.drive_file_id,
+         p.hosted_paper_key,
          p.official_paper_url,
          to_char(p.updated_at, 'YYYY-MM-DD') as updated,
          t.name as topic_name,
@@ -117,6 +119,8 @@ function serialise(rows) {
       topicName: row.topic_name ? tidy(row.topic_name) : null,
       topicSlug: row.topic_slug ? tidy(row.topic_slug).toLowerCase() : null,
       sourceUrl: row.source_url ? String(row.source_url).trim() : null,
+      driveFileId: row.drive_file_id ? String(row.drive_file_id).trim() : null,
+      hostedPaperKey: row.hosted_paper_key ? String(row.hosted_paper_key).trim() : null,
       officialPaperUrl: row.official_paper_url ? String(row.official_paper_url).trim() : null,
       updated: row.updated ?? new Date().toISOString().slice(0, 10),
     }))
@@ -145,6 +149,8 @@ function serialise(rows) {
       `topicName: ${JSON.stringify(entry.topicName)}, ` +
       `topicSlug: ${JSON.stringify(entry.topicSlug)}, ` +
       `sourceUrl: ${JSON.stringify(entry.sourceUrl)}, ` +
+      `driveFileId: ${JSON.stringify(entry.driveFileId)}, ` +
+      `hostedPaperKey: ${JSON.stringify(entry.hostedPaperKey)}, ` +
       `officialPaperUrl: ${JSON.stringify(entry.officialPaperUrl)}, ` +
       `updated: ${JSON.stringify(entry.updated)} },`,
   );
@@ -175,6 +181,10 @@ export interface PastPaperPageManifestEntry {
   topicName: string | null;
   topicSlug: string | null;
   sourceUrl: string | null;
+  /** Google Drive file id, when the paper is linked there. */
+  driveFileId: string | null;
+  /** Staged copy under /papers/; see the column comment on past_papers. */
+  hostedPaperKey: string | null;
   officialPaperUrl: string | null;
   updated: string;
 }

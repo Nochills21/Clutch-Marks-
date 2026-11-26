@@ -71,6 +71,10 @@ interface PastPaper {
   title: string;
   topic_id: string | null;
   paper_url: string | null;
+  /** Google Drive file for this paper, when one is linked. */
+  drive_file_id: string | null;
+  /** Same-origin copy in the site's /papers/ folder, when one is staged. */
+  hosted_paper_key: string | null;
   /** Board's own URL for this exact paper, when it publishes one. */
   official_paper_url: string | null;
   mark_scheme_url: string | null;
@@ -128,7 +132,7 @@ const archivePapersPage = (from: number) =>
     // not needed: `official_paper_url` is the public per-paper link. `mark_scheme_url` is
     // granted to a signed-in reader and is what the "Mark scheme" button opens;
     // `has_mark_scheme` stays the table's own yes/no about it.
-    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, official_paper_url, topics(name, subject_levels(level, subjects(name, slug)))")
+    .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, drive_file_id, hosted_paper_key, official_paper_url, topics(name, subject_levels(level, subjects(name, slug)))")
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);
@@ -668,6 +672,8 @@ export default function PastPapers() {
               // its qualification page otherwise.
               const destination = paperDestination(p);
               const exact = destination?.exact === true;
+              const drive = destination?.drive === true;
+              const hosted = destination?.hosted === true;
               const boardName = archiveBoard(p);
               // What the destination really offers: a paper, a sign-in, or a
               // schools-only release. The card used to promise a download for all
@@ -742,9 +748,13 @@ export default function PastPapers() {
                 <CardContent>
                   <p className="text-xs text-muted-foreground">
                     {paperLabel(p.paper_number)} ·{" "}
-                    {exact
-                      ? `Full paper on the ${boardName} site`
-                      : accessNote ?? `Free to read on the ${boardName} site`}
+                    {drive
+                      ? "Full paper on Google Drive"
+                      : hosted
+                        ? "Full paper hosted on Clutch Marks"
+                        : exact
+                        ? `Full paper on the ${boardName} site`
+                        : accessNote ?? `Free to read on the ${boardName} site`}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -755,9 +765,13 @@ export default function PastPapers() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title={
-                              exact
-                                ? `Open ${p.title} on ${boardName}'s own site`
-                                : `Open ${p.title} on the board's own site`
+                              drive
+                                ? `Open ${p.title} on Google Drive`
+                                : hosted
+                                  ? `Open ${p.title}, hosted on Clutch Marks`
+                                  : exact
+                                  ? `Open ${p.title} on ${boardName}'s own site`
+                                  : `Open ${p.title} on the board's own site`
                             }
                           >
                             {exact ? EXACT_PAPER_LABEL : paperLinkLabel(access)}{" "}
