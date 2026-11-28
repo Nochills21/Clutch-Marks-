@@ -235,7 +235,12 @@ export function SolvedPaperMarker({
     );
   }
 
-  if (isPreview || planBlocked) return <UpgradeCard lapsed={planBlocked} compact={compact} />;
+  // Marking a named paper is free for any signed-in account (2026-11-28): the
+  // worker exempts anything carrying a `paperRef`, because a paper and its mark
+  // scheme are the product there. Only the general "mark my work" form — no
+  // paper behind it — is the plan's. `planBlocked` still wins, because a stale
+  // client talking to an older worker should see the honest card.
+  if (planBlocked || (!paperRef && isPreview)) return <UpgradeCard lapsed={planBlocked} compact={compact} />;
 
   const busy = stage === "uploading" || stage === "marking";
   // A paper-scoped marking grounds each answer against the scheme row for the

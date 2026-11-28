@@ -765,30 +765,46 @@ export async function handler(req: Request): Promise<Response> {
       .maybeSingle();
     const isAdmin = roleRow?.role === "admin" && roleRow?.is_approved === true;
 
+    // ── input ───────────────────────────────────────────────────────────
+    // Read before the plan gate: whether this is a paper-scoped correction is
+    // what decides whether the plan applies at all. The handler used to gate
+    // every request first, which is why a free account could open a paper and
+    // then be refused the marking that ends the sitting.
+    const body = await req.json().catch(() => ({}));
+    const { paper: rawPaper, model } = body;
+
+    // Past papers are free for any signed-in account (2026-11-28): sitting a
+    // paper, and having that sitting marked against its mark scheme, are part
+    // of the paper rather than of the paid study desk. What stays plan-gated is
+    // a free-form script with no paper behind it — the AI marker's general
+    // "mark my work" surface, which is the product the plan actually sells.
+    const asksForPaper = Boolean(
+      body.paperRef &&
+        (body.paperRef.id || body.paperRef.markSchemeUrl || body.paperRef.title || body.paperRef.paperNumber),
+    );
+
     // ── plan gate ────────────────────────────────────────────────────
     // Fail closed. If the helper is missing (migration not applied) this is a
     // 503 rather than a 403 so the failure is not misreported to a paying
     // student as "you need to upgrade".
-    const { data: hasPlan, error: planError } = await admin.rpc("has_active_plan", {
-      _user_id: user.id,
-    });
-    if (planError) {
-      console.error("ai-correction: plan check failed:", planError.message);
-      return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+    if (!isAdmin && !asksForPaper) {
+      const { data: hasPlan, error: planError } = await admin.rpc("has_active_plan", {
+        _user_id: user.id,
+      });
+      if (planError) {
+        console.error("ai-correction: plan check failed:", planError.message);
+        return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+      }
+      if (!hasPlan) {
+        return json({
+          error: "AI marking is part of the full plan",
+          message:
+            "Upload a solved past paper and our AI examiner marks it, question by question, against the mark scheme. Upgrade to use it.",
+          code: "plan_required",
+          upgrade: true,
+        }, 403);
+      }
     }
-    if (!hasPlan) {
-      return json({
-        error: "AI marking is part of the full plan",
-        message:
-          "Upload a solved past paper and our AI examiner marks it, question by question, against the mark scheme. Upgrade to use it.",
-        code: "plan_required",
-        upgrade: true,
-      }, 403);
-    }
-
-        // ── input ───────────────────────────────────────────────────────────
-    const body = await req.json().catch(() => ({}));
-    const { paper: rawPaper, model } = body;
     const subjectLevelId = body.subjectLevelId ?? null;
 
     const paperRef = (body.paperRef ?? null) as

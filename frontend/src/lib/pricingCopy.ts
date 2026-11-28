@@ -14,14 +14,14 @@ import { PLAN_ROWS, money, perMonthOf, planById, savingsVsMonthly, totalOf } fro
 export const PLAN_FEATURES = [
   "Everything unlocked",
   "All levels: IGCSE, AS Level & A2 Level",
-  "Every lesson, note, quiz & past paper",
+  "Every lesson, note, quiz & flashcard deck",
   "AI marking of your handwritten scripts",
   "AI study planner",
   "Flashcards & smart revision",
 ];
 
 /** The page's own opening sentence, used by the page and the static body. */
-export const PRICING_INTRO = "Preview every level for free, then unlock the whole syllabus: all six subjects, IGCSE to A2, every lesson, note, quiz and past paper, plus AI marking and the study planner. Every paid plan starts with a free trial, and you can cancel any time.";
+export const PRICING_INTRO = "Every past paper is free once you sign in — all six subjects, IGCSE to A2, with timed practice and marking. The paid plans unlock the rest: every lesson, note and quiz, the AI marker for your own scripts, and the study planner. Every paid plan starts with a free trial, and you can cancel any time.";
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -346,7 +346,10 @@ export const ROUTE_META: RouteMeta[] = [
     description: `Timed exam-style topic quizzes with instant marking and worked answers for ${subjectList()}.`,
   },
   {
-    noindex: true,
+    // Indexable since 2026-11-28: the archive was noindex because it was behind
+    // the sign-in wall, and a gated page cannot honestly be indexed. The papers
+    // are free, so the page reads publicly and the actions (sit, mark, keep
+    // progress) are what need an account.
     path: "/past-papers",
     ogImage: "/og/past-papers.png",
     title: "Past Papers & Mark Schemes — Clutch Marks",

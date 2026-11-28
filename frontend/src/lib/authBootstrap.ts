@@ -40,17 +40,33 @@ export const PUBLIC_STANDALONE_PATHS = ["/", "/pricing", "/privacy", "/terms", "
  * was invisible to a visitor. That is cloaking, and it is why Search Console
  * showed those URLs ranking at position 1 with 0 clicks.
  *
- * What stays gated is everything account-scoped: past papers and the topic paper
- * lists are noindex and remain behind `AppLayout`'s redirect (the owner's call:
- * the archive is not a search surface), and so is anything personal — progress,
+ * What stays gated is everything account-scoped: anything personal — progress,
  * practice, the planner, settings, the dashboard. One note's reader
  * (`/notes/:id`) is gated too: it loads the note body, which is what a plan
- * buys.
+ * buys, and a body nobody may read is not a page to index. The paper archive is
+ * the opposite case since 2026-11-28: it is indexable, so it is public (see
+ * `isPublicPaperPath`), with the account required for the actions rather than
+ * the page.
  */
 export const PUBLIC_STUDY_PATHS = ["/subjects", "/lessons", "/notes", "/quizzes", "/flashcards", "/pseudocode"];
 
 /** Path prefixes that are public in full: the subject, level and topic pages. */
 export const PUBLIC_STUDY_PREFIXES = ["/study/"];
+
+/**
+ * The paper archive, readable without an account (2026-11-28).
+ *
+ * Papers are free, and since they are now indexable they must also be readable
+ * by the visitors Google sends: a page that a crawler reads and a human is
+ * bounced away from is cloaking, and the build deliberately refuses to ship it.
+ * So `/past-papers` and every paper page render for a signed-out reader; what
+ * still needs an account is doing something with a paper — sitting it, having it
+ * marked, keeping the attempt — because that writes rows against a user.
+ */
+export function isPublicPaperPath(pathname: string): boolean {
+  const normalised = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return normalised === "/past-papers" || normalised.startsWith("/past-papers/");
+}
 
 /** Pathname → one of the few marketing/legal pages, at any trailing slash. */
 export function isMarketingPath(pathname: string): boolean {
@@ -75,7 +91,7 @@ export function isPublicStudyPath(pathname: string): boolean {
  * `AppLayout`'s sign-in redirect.
  */
 export function isSignedOutOkPath(pathname: string): boolean {
-  return isMarketingPath(pathname) || isPublicStudyPath(pathname);
+  return isMarketingPath(pathname) || isPublicStudyPath(pathname) || isPublicPaperPath(pathname);
 }
 
 function browserStorage(): Storage | null {

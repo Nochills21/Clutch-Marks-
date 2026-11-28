@@ -7,13 +7,16 @@
        never list them). plugins/seoIndexDirectives.ts fails the build if the two
        disagree in either direction.
 
-       Indexable: these entries, plus /study/:subject/:level and each topic's
-       notes and quiz pages. NOT indexable, so deliberately absent: the
-       past-paper archive and per-paper pages (the owner keeps the archive out of
-       search), and every account-scoped page (/progress, /practice,
-       /study-planner, /settings, /dashboard, /leaderboard, /feedback,
-       /announcements, /auth, /reset-password) — those carry `noindex` instead of
-       a Disallow, because a Disallow would block the fetch and hide the noindex.
+       Indexable: these entries, plus /study/:subject/:level, each topic's notes
+       and quiz pages, and (since 2026-11-28) the past-paper archive with one
+       page per paper — 1,890 of them, generated from the committed paper-page
+       manifest, so only the archive itself is listed here. NOT indexable, so
+       deliberately absent: the per-topic paper list and a note's own reader
+       (the body a plan buys), and every account-scoped page (/progress,
+       /practice, /study-planner, /settings, /dashboard, /leaderboard,
+       /feedback, /announcements, /auth, /reset-password) — those carry
+       `noindex` instead of a Disallow, because a Disallow would block the
+       fetch and hide the noindex.
 
        <lastmod> is a freshness signal, and for these literal routes it is the
        date the page last changed — the build keeps the value that is checked in
@@ -45,6 +48,12 @@
   <url>
     <loc>https://clutchmarks.study/notes</loc>
     <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clutchmarks.study/past-papers</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

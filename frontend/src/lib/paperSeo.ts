@@ -135,8 +135,12 @@ export function paperHead(input: PaperSeoInput): RouteMeta {
   const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(updated) ? updated : null;
 
   const breadcrumbs = [{ name: "Past papers", path: "/past-papers" }];
-  // One page per paper, all behind the sign-in wall (2026-11-16): noindex, and
-  // kept out of the sitemap with the rest of the archive.
+  // One indexable page per paper (2026-11-28). It used to be noindex with the
+  // archive, and the archive was behind the sign-in wall — a page cannot be
+  // indexed and also bounce its human visitors to /auth, because the crawler
+  // renders the same redirect. So the paper reads publicly (title, board,
+  // session, topic, scheme state, the board's own link) and only the actions
+  // need an account: sitting it, having it marked, keeping progress.
   const subjectPath = paperSubjectPath(input);
   if (subjectPath) {
     breadcrumbs.push({ name: input.subjectName ?? input.subjectSlug ?? "Subject", path: subjectPath });
@@ -162,7 +166,7 @@ export function paperHead(input: PaperSeoInput): RouteMeta {
 
   return {
     path,
-    noindex: true,
+    noindex: false,
     title,
     description,
     jsonLd: [resource, breadcrumbJsonLd(breadcrumbs)],

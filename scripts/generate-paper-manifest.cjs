@@ -10,8 +10,10 @@
  * archived paper is filed under whichever paper the archive says, which for some
  * subjects is another paper than the spec assigns the topic to. That put
  * "Paper 1" on Programming and Algorithms notes, which Cambridge examines in
- * Paper 2. The archive is still used, but only for papers the spec has no
- * statements for (practical papers), where nothing else says what they cover.
+ * Paper 2. The archive is still used for papers the spec has no statements for
+ * (practical papers), where nothing else says what they cover — but only where a
+ * specification exists at all. A level with no `spec_papers` (chemistry-ial's
+ * five pointers were cleared on 2026-11-28) gets no filter, not a guess.
  *
  * A build must not depend on a database (a timeout would publish an empty
  * filter), so the result is committed, like the topic manifest.

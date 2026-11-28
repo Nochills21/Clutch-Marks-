@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   hasStoredSession,
   isMarketingPath,
+  isPublicPaperPath,
   isPublicStudyPath,
   isSignedOutOkPath,
   shouldBootstrapAuth,
@@ -62,20 +63,16 @@ describe("public routes", () => {
       "/study/mathematics/ol",
       "/study/chemistry/as/titration/notes",
       "/study/chemistry/as/titration/quiz",
-      "/study/chemistry/as/titration/papers",
     ]) {
       expect(isSignedOutOkPath(path), path).toBe(true);
       expect(isPublicStudyPath(path), path).toBe(true);
     }
   });
 
-  it("keeps the archive and the personal pages behind a sign-in", () => {
-    // The archive is the owner's exception: noindex, and not a surface a
-    // signed-out reader is offered. Everything personal stays gated too.
+  it("keeps the personal pages and the note reader behind a sign-in", () => {
+    // The archive is public because it is indexable (2026-11-28); what stays
+    // gated is anything account-scoped, and the note body a plan buys.
     for (const path of [
-      "/past-papers",
-      "/past-papers/8b1c",
-      // One note's reader loads the note body, which is what a plan buys.
       "/notes/8b1c",
       "/dashboard",
       "/practice",
@@ -87,6 +84,20 @@ describe("public routes", () => {
       "/mastery",
     ]) {
       expect(isSignedOutOkPath(path), path).toBe(false);
+    }
+  });
+
+  it("serves the indexable archive to anyone, and keeps the actions behind the sign-in", () => {
+    // A page Google is asked to index must render for the visitor Google sends.
+    for (const path of ["/past-papers", "/past-papers/8b1c", "/past-papers/", "/study/chemistry/as/titration/notes", "/study/mathematics/ol", "/subjects"]) {
+      expect(isSignedOutOkPath(path), path).toBe(true);
+    }
+    for (const path of ["/past-papers", "/past-papers/8b1c"]) {
+      expect(isPublicPaperPath(path), path).toBe(true);
+    }
+    // The prefix is not widened: only a real paper path matches.
+    for (const path of ["/past-papers-archive", "/study/chemistry/as/titration/papers"]) {
+      expect(isPublicPaperPath(path), path).toBe(false);
     }
   });
 
@@ -117,7 +128,10 @@ describe("shouldBootstrapAuth", () => {
   it("boots when the page needs to know who is signed in", () => {
     // A gated route has to know the answer before it can redirect, and a public
     // study page still wants the student's own view when they have one.
-    expect(shouldBootstrapAuth("/past-papers")).toBe(true);
+    // The archive now renders the same signed in or out — the account is what
+    // the *actions* need — so it does not have to boot auth to paint.
+    expect(shouldBootstrapAuth("/past-papers")).toBe(false);
+    expect(shouldBootstrapAuth("/notes/8b1c")).toBe(true);
     expect(shouldBootstrapAuth("/dashboard")).toBe(true);
     expect(shouldBootstrapAuth("/auth")).toBe(true);
     expect(shouldBootstrapAuth("/admin/content-integrity")).toBe(true);
