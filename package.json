@@ -35,10 +35,10 @@
     "load:test": "node scripts/load-fixture-over-rest.cjs",
     "backup:db": "node scripts/db-backup.cjs",
     "restore:db": "node scripts/db-restore.cjs",
-    "check:note-angles": "node .freebuff/escape-bare-angles-in-notes.cjs --check",
+    "check:note-angles": "node scripts/check-note-angles.cjs --check",
     "release:manifest": "node scripts/write-release-manifest.cjs",
     "check:paper-availability": "node .freebuff/check-paper-availability.cjs",
-    "check:paper-filing": "node .freebuff/lib/paper-filing.cjs --self-test",
+    "check:paper-filing": "node scripts/paper-filing.cjs --self-test",
     "check:note-explanations": "node .freebuff/gate-note-explanations.cjs",
     "check:release-manifest": "node scripts/write-release-manifest.cjs --check"
   },

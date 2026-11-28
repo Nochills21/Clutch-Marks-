@@ -343,7 +343,8 @@ in the archive but is not the paper a topic page shows.
 Run the read-only `node .freebuff/audit-paper-units.cjs` after any paper import
 or re-filing. It checks every row's qualification/level, enforces the exact
 OxfordAQA paper map (Paper 3 exempt), and enforces the exact Edexcel IAL map in
-`.freebuff/lib/paper-units.cjs`: Biology, Chemistry and Physics topics map to
+`scripts/paper-units.cjs` (`.freebuff/lib/paper-units.cjs` is an untracked shim
+that re-exports it): Biology, Chemistry and Physics topics map to
 their content unit(s), and Maths topics map to their named module(s) (P1/P2/M1/
 S1/P3/S2 in this archive). Units 3/6 and OxfordAQA Paper 3 are practical or
 synoptic and are exempt. Physics topics that genuinely span units list every
