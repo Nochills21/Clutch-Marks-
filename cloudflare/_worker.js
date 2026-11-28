@@ -75,6 +75,11 @@ const HEADER_RULES = [
     headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
   },
   {
+    // Staged question papers: content-hashed filenames, so a year is safe.
+    source: "/papers/(.*)",
+    headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+  },
+  {
     source: "/index.html",
     headers: [{ key: "Cache-Control", value: "no-cache" }],
   },

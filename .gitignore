@@ -229,3 +229,16 @@ desktop/secrets/
 # dist/papers/. They are deployed with the site but never committed.
 /public/papers/*
 !/public/papers/.gitkeep
+
+# A one-off PMT scraper and the board PDFs it downloaded (June/November papers and
+# mark schemes for 0580 Paper 1). Scratch: these are the mirror's files, not ours
+# to redistribute, and no gate or app path reads them.
+/pmt_scraper.py
+/pmt_src/
+
+# Authored revision packs are PRODUCT content, not scratch — `GATES.md` G1/G2 run
+# tools/verify-pack.cjs against these paths, and `backups/daily` already holds a
+# snapshot. Ignored in 2026-11-28 only so a blanket `git add -A` cannot publish 72
+# unreviewed packs by accident; bring them in with a deliberate
+# `git add -f revision-packs` once the set is signed off.
+/revision-packs/
