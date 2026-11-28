@@ -48,6 +48,18 @@
   "updated_at": "2026-11-06 10:24:48.18807+00"
  },
  {
+  "id": "3582c74c-db9a-4557-b28b-493686cb2710",
+  "name": "Biology (AQA)",
+  "slug": "biology-aqa",
+  "description": "AQA GCSE Biology (8461): cell biology, organisation, infection and response, bioenergetics, homeostasis, inheritance, variation and ecology.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 33,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
+ },
+ {
   "id": "3c8fb20d-4d3f-4db6-919b-0b022e47cf8a",
   "name": "English Language A (Edexcel)",
   "slug": "english-edexcel",
@@ -192,6 +204,30 @@
   "updated_at": "2026-11-03 13:17:11.386316+00"
  },
  {
+  "id": "937b5a82-7dac-4770-ac97-4f5fbabbbe55",
+  "name": "Physics (AQA)",
+  "slug": "physics-aqa",
+  "description": "AQA GCSE Physics (8463): energy, electricity, particle model, atomic structure, forces, waves and magnetism, at Foundation and Higher tier.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 31,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
+ },
+ {
+  "id": "ab10f248-5b95-4eb8-a7bf-ab2951e525d7",
+  "name": "Mathematics (AQA)",
+  "slug": "mathematics-aqa",
+  "description": "AQA GCSE Mathematics (8300): number, algebra, ratio and proportion, geometry, probability and statistics, at Foundation and Higher tier.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 30,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
+ },
+ {
   "id": "ad508383-df09-427b-9f31-71a6f9e15b01",
   "name": "Mathematics A (Edexcel)",
   "slug": "mathematics-edexcel",
@@ -204,6 +240,30 @@
   "updated_at": "2026-11-17 08:27:40.900161+00"
  },
  {
+  "id": "afe53eae-5427-49a7-8353-8126482f2266",
+  "name": "Computer Science (AQA)",
+  "slug": "computer-science-aqa",
+  "description": "AQA GCSE Computer Science (8525): algorithms, programming, data representation, computer systems, networks, cyber security and relational databases.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 34,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
+ },
+ {
+  "id": "b098dfb9-3a70-45e4-8a95-c4edb28194ca",
+  "name": "English Language (AQA)",
+  "slug": "english-language-aqa",
+  "description": "AQA GCSE English Language (8700): reading fiction and non-fiction, descriptive and narrative writing, and presenting a viewpoint.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 35,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
+ },
+ {
   "id": "b97ece66-cb60-4b13-8c2d-3fc0c6c6e578",
   "name": "English as a Second Language (Oxford)",
   "slug": "english-as-a-second-language-oxford",
@@ -214,6 +274,18 @@
   "is_active": true,
   "created_at": "2026-10-17 10:32:51.651562+00",
   "updated_at": "2026-10-17 10:32:51.651562+00"
+ },
+ {
+  "id": "c7de0ece-b731-47d0-9707-eadb5b3ce92c",
+  "name": "English Literature (AQA)",
+  "slug": "english-literature-aqa",
+  "description": "AQA GCSE English Literature (8702): Shakespeare, the 19th-century novel, modern texts and the poetry anthology.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 36,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
  },
  {
   "id": "e67ce851-9337-4342-92e0-fa5bbb19b258",
@@ -238,5 +310,17 @@
   "is_active": true,
   "created_at": "2026-11-17 05:47:56.997147+00",
   "updated_at": "2026-11-17 08:27:53.721261+00"
+ },
+ {
+  "id": "fec1e6db-a77b-48cf-bd43-8c48b9d188c6",
+  "name": "Chemistry (AQA)",
+  "slug": "chemistry-aqa",
+  "description": "AQA GCSE Chemistry (8462): atomic structure, bonding, quantitative chemistry, chemical changes, energy changes, rates, organic chemistry and analysis.",
+  "icon": "BookOpen",
+  "color": "primary",
+  "sort_order": 32,
+  "is_active": true,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00"
  }
 ]

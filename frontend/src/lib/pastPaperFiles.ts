@@ -310,6 +310,16 @@ const BOARD_PAPER_PAGES: Record<string, string> = {
   "physics-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-physics-9203/",
   "mathematics-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/",
   "computer-science-oxfordaqa/IGCSE/oxfordaqa": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science-9210/",
+  // UK AQA — the qualification's assessment-resources page, which lists the
+  // papers themselves. Added 2026-11-27; every row carries its own
+  // `official_paper_url`, so this page is only the fallback.
+  "mathematics-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300/assessment-resources",
+  "physics-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/assessment-resources",
+  "chemistry-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/assessment-resources",
+  "biology-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/assessment-resources",
+  "computer-science-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/computer-science/gcse/computer-science-8525/assessment-resources",
+  "english-language-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/english/gcse/english-8700/assessment-resources",
+  "english-literature-aqa/GCSE/aqa": "https://www.aqa.org.uk/subjects/english/gcse/english-literature-8702/assessment-resources",
 };
 
 /** Map `archiveBoard`'s label onto the key used above. */
@@ -319,12 +329,22 @@ const BOARD_KEY: Record<string, string> = {
   "OxfordAQA": "oxfordaqa",
 };
 
-/** True when a URL is on a board's own domain. */
+/**
+ * True when a URL is on a board's own domain.
+ *
+ * `cdn.sanity.io` is a special case: AQA stopped publishing 2024+ papers on
+ * `filestore.aqa.org.uk` (that host 404s for them) and serves them from its
+ * CMS's asset CDN instead. A bare Sanity URL is not a board, so only AQA's own
+ * project id counts — `p28bar15`, which is the project every aqa.org.uk
+ * assessment-resources page references.
+ */
 export function isOfficialBoardUrl(url: string | null | undefined): boolean {
   if (!url) return false;
   try {
-    const host = new URL(url).hostname.toLowerCase();
-    return ["cambridgeinternational.org", "pearson.com", "edexcel.com", "oxfordaqa.com"]
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    if (host === "cdn.sanity.io") return parsed.pathname.startsWith("/files/p28bar15/");
+    return ["cambridgeinternational.org", "pearson.com", "edexcel.com", "oxfordaqa.com", "aqa.org.uk"]
       .some((domain) => host === domain || host.endsWith(`.${domain}`));
   } catch {
     return false;
@@ -459,7 +479,8 @@ export type PaperAccess = "open" | "sign-in" | "schools";
 
 export function boardPaperAccess(paper: BoardLinkablePaper): PaperAccess {
   const board = archiveBoard(paper);
-  if (board === "Cambridge International") return "open";
+  // AQA publishes every past paper and mark scheme openly, like Cambridge.
+  if (board === "Cambridge International" || board === "AQA") return "open";
   if (board === "Pearson Edexcel") return "sign-in";
   return "schools";
 }
@@ -581,6 +602,10 @@ export function archiveBoard(p: ArchiveFilterablePaper): string {
   const title = String(p?.title ?? "");
   if (/^edexcel\b/i.test(title)) return "Pearson Edexcel";
   if (/^cambridge\b/i.test(title)) return "Cambridge International";
+  // AQA rows lead with the board ("AQA GCSE …"); without this they would fall
+  // through to the source link and then to Cambridge, filing every UK AQA paper
+  // under another board's filter.
+  if (/^aqa\b/i.test(title)) return "AQA";
   return boardLabel(p?.source_url) ?? "Cambridge International";
 }
 

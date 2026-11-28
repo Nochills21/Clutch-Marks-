@@ -38,6 +38,7 @@ import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SubjectGate } from "@/components/SubjectGate";
 import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSubjects";
 import { StudyLoadError } from "@/components/StudyLoadError";
+import { orderNotesForReading } from "@/lib/noteOrder";
 import type { Tables } from "@/integrations/supabase/types";
 
 export default function TopicNotes() {
@@ -217,7 +218,10 @@ export default function TopicNotes() {
         ]);
 
         setLessons((ls.data ?? []).filter(Boolean));
-        setMaterials((ms.data ?? []).filter(Boolean));
+        // Basic before advanced: a summary, then the full note, then the
+        // exam-technique sheet. `created_at desc` used to decide this, which is
+        // import order, not reading order.
+        setMaterials(orderNotesForReading((ms.data ?? []).filter(Boolean)));
         setQuizzes((qz.data ?? []).filter((q) => q.is_published));
       } catch (e) {
         setError(e.message ?? "Failed to load topic content");

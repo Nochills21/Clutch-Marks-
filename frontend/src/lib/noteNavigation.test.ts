@@ -46,6 +46,16 @@ describe("orderLevelNotes", () => {
     expect(orderLevelNotes(notes).at(-1)?.id).toBe("c1");
   });
 
+  it("reads a topic in the same order as the topic page", () => {
+    const rows = [
+      { id: "t", title: "Z exam technique", material_type: "exam-technique", topic_id: "a", topics: { sort_order: 1 } },
+      { id: "n", title: "Body", material_type: "notes", topic_id: "a", topics: { sort_order: 1 } },
+      { id: "s", title: "Summary", material_type: "summary", topic_id: "a", topics: { sort_order: 1 } },
+      { id: "b", title: "Other topic", material_type: "notes", topic_id: "b", topics: { sort_order: 2 } },
+    ];
+    expect(orderLevelNotes(rows).map((n) => n.id)).toEqual(["s", "n", "t", "b"]);
+  });
+
   it("does not mutate the array it was given", () => {
     const input = [...notes];
     orderLevelNotes(input);

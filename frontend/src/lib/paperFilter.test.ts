@@ -218,17 +218,17 @@ describe("the generated manifest", () => {
     expect(problems).toEqual([]);
   });
 
-  it("keeps Physics A2 to labels a student would recognise", () => {
-    // A real entry, so the shape cannot silently change. A2 Physics is examined
-    // in three papers and one unit, and the stored "U6" shorthand must not
-    // survive as a filter option of its own.
+  it("keeps Physics A2 to the papers the specification lists", () => {
+    // A real entry, so the shape cannot silently change. Cambridge A2 Physics is
+    // examined in Paper 4 and Paper 5 only. This level's archive also holds
+    // Edexcel IAL "U6" rows (misfiled papers, not a Cambridge unit); they used
+    // to add a "Unit 6" filter option that no note in this level belongs to.
     const physics = PAPER_MANIFEST.find((entry) => entry.subjectSlug === "physics" && entry.level === "A2");
     expect(physics).toBeDefined();
     const papers = paperOptions(physics);
-    expect(papers.length).toBeGreaterThanOrEqual(3);
-    expect(papers.every((paper) => /^(Paper \d+[A-Z]?|Unit \d+)$/.test(paper))).toBe(true);
+    expect(papers).toEqual(["Paper 4", "Paper 5"]);
     expect(papers).not.toContain("U6");
-    expect(papers).toContain("Unit 6");
+    expect(papers).not.toContain("Unit 6");
   });
 });
 

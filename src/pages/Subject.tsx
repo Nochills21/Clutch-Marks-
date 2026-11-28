@@ -21,6 +21,7 @@ import { specPaperPath } from "@/lib/specPaperUrls";
 import { usePreviewSlice, PreviewLimit, usePlanAccess } from "@/components/PreviewLimit";
 import { openableNoteIds, isLockedNote } from "@/lib/noteAccess";
 import { openableLessonIds, isLockedLesson, courseOrder, rankTopics } from "@/lib/lessonAccess";
+import { orderTopicNotes } from "@/lib/noteOrder";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { TeacherScopeNotice } from "@/components/TeacherScopeNotice";
 import { useMySubjects } from "@/hooks/useMySubjects";
@@ -232,7 +233,10 @@ export default function Subject() {
   const lessonOrder = useMemo(() => courseOrder(lessons, topicRank), [lessons, topicRank]);
 
   const visibleLessons = lessonOrder.filter((l) => matchesTopic(l.topic_id) && matchesText(l.title, topicNameMap.get(l.topic_id)));
-  const visibleMaterials = materials.filter((m) => matchesTopic(m.topic_id) && matchesText(m.title, m.material_type, topicNameMap.get(m.topic_id)));
+  // The same reading order the topic page uses: the board's topic order, then
+  // summary -> note -> exam technique. Filtering after ordering keeps the list
+  // a walk through the specification rather than through the import date.
+  const visibleMaterials = orderTopicNotes(materials, topicRank).filter((m) => matchesTopic(m.topic_id) && matchesText(m.title, m.material_type, topicNameMap.get(m.topic_id)));
   const visibleQuizzes = quizzes.filter((q) =>
     matchesTopic(q.topic_id) && matchesText(q.title, q.description) &&
     (examType === ALL || q.exam_type === examType));

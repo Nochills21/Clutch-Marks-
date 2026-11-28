@@ -2653,7 +2653,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "student" | "parent" | "teacher"
-      subject_level: "OL" | "AS" | "A2" | "IGCSE"
+      subject_level: "OL" | "AS" | "A2" | "IGCSE" | "GCSE" | "A_LEVEL"
     }
     CompositeTypes: {
       [_ in never]: never

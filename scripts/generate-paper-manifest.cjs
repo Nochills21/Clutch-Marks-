@@ -2,9 +2,16 @@
 /**
  * Regenerate frontend/src/lib/paperManifest.generated.ts from the live database.
  *
- * The notes library filters by paper, and `study_materials` has no paper column —
- * the papers already know their topic (`past_papers.topic_id`), so the mapping is
- * derived here instead of hand-tagging 589 notes.
+ * The notes library filters by paper, and `study_materials` has no paper column.
+ *
+ * The mapping comes from the specification (`paper_statements` -> a topic), which
+ * is the same source the paper pages render. It used to come from the past-paper
+ * archive (`past_papers.topic_id` + `paper_number`), and those two disagree: an
+ * archived paper is filed under whichever paper the archive says, which for some
+ * subjects is another paper than the spec assigns the topic to. That put
+ * "Paper 1" on Programming and Algorithms notes, which Cambridge examines in
+ * Paper 2. The archive is still used, but only for papers the spec has no
+ * statements for (practical papers), where nothing else says what they cover.
  *
  * A build must not depend on a database (a timeout would publish an empty
  * filter), so the result is committed, like the topic manifest.
@@ -23,7 +30,28 @@ const path = require("path");
 const REF = "zzliiazovezhxbmfeqco";
 const OUT = path.join(__dirname, "..", "frontend", "src", "lib", "paperManifest.generated.ts");
 
-const SQL = `
+/**
+ * Authoritative: which topics each paper's specification points belong to.
+ * Every paper is listed, including ones with no statements (practical papers), so
+ * an archived paper label can be resolved to the spec paper that owns it.
+ */
+const SPEC_SQL = `
+select json_agg(x order by x.subject_name, x.level, x.paper)::text as manifest
+from (
+  select s.slug as subject_slug, s.name as subject_name, sl.level, sl.id::text as level_id,
+         sp.code as paper, json_agg(distinct ss.topic_id::text) filter (where ss.topic_id is not null) as topics
+  from spec_papers sp
+  join subject_levels sl on sl.id = sp.subject_level_id
+  join subjects s on s.id = sl.subject_id
+  left join paper_statements ps on ps.paper_id = sp.id
+  left join syllabus_statements ss on ss.id = ps.statement_id
+  where s.is_active and sl.is_active
+  group by 1, 2, 3, 4, 5
+) x;
+`;
+
+/** Fallback for papers the spec carries no statements for — practical papers. */
+const ARCHIVE_SQL = `
 select json_agg(x order by x.subject_name, x.level, x.paper)::text as manifest
 from (
   select s.slug as subject_slug, s.name as subject_name, sl.level, sl.id::text as level_id,
@@ -97,24 +125,124 @@ function normalisePaper(raw) {
   return withoutVariant;
 }
 
-function build(rows) {
+function build(specRows, archiveRows) {
   const levels = new Map();
   const unmapped = new Set();
 
-  for (const row of rows) {
-    const paper = normalisePaper(row.paper);
-    if (!paper) {
-      unmapped.add(String(row.paper));
-      continue;
-    }
+  const entryFor = (row) => {
     const key = row.level_id;
     const entry =
       levels.get(key) ??
       { levelId: row.level_id, subjectSlug: row.subject_slug, subjectName: row.subject_name, level: row.level, papers: {} };
-    const topics = new Set(entry.papers[paper] ?? []);
-    for (const id of row.topics ?? []) topics.add(id);
-    entry.papers[paper] = [...topics].sort();
     levels.set(key, entry);
+    return entry;
+  };
+
+  const add = (entry, paper, topics) => {
+    const merged = new Set(entry.papers[paper] ?? []);
+    for (const id of topics ?? []) merged.add(id);
+    entry.papers[paper] = [...merged].sort();
+  };
+
+  // Every spec paper, by normalised label, with an exact code to resolve against.
+  const specByLabel = new Map();
+  const specByCode = new Map();
+
+  for (const row of specRows) {
+    const label = normalisePaper(row.paper);
+    if (!label) {
+      unmapped.add(String(row.paper));
+      continue;
+    }
+    const entry = entryFor(row);
+    const papers = row.topics ?? [];
+    const spec = { code: row.paper, label, hasStatements: papers.length > 0 };
+    const key = entry.levelId + "|" + label;
+    specByLabel.set(key, [...(specByLabel.get(key) ?? []), spec]);
+    specByCode.set(entry.levelId + "|" + row.paper, spec);
+    // Normalised, because `paperFilter` normalises before it reads: an optioned
+    // paper ("Paper 2 (Option A)") is one paper as far as the library is
+    // concerned, and keeping the parenthetical here would be a label the filter
+    // silently rewrites into a second "Paper 2" entry.
+    if (spec.hasStatements) add(entry, label, papers);
+  }
+
+  let archiveUsed = 0;
+  let archiveDropped = 0;
+  let ambiguous = 0;
+  const ambiguousLabels = new Set();
+  const archiveOnly = new Map(); // levelId -> label -> true
+
+  // The spec wins: an archived paper label whose spec paper has statements is
+  // ignored outright. Only a paper without statements (practical papers) may
+  // take its topics from the archive, and it keeps the spec's own label so the
+  // library and the paper page print the same words.
+  for (const row of archiveRows) {
+    const label = normalisePaper(row.paper);
+    if (!label) {
+      unmapped.add(String(row.paper));
+      continue;
+    }
+    const entry = entryFor(row);
+    const candidates = specByLabel.get(entry.levelId + "|" + label) ?? [];
+    const exact = specByCode.get(entry.levelId + "|" + String(row.paper).trim());
+
+    if (exact) {
+      if (exact.hasStatements) {
+        archiveDropped++;
+        continue;
+      }
+      archiveUsed++;
+      add(entry, exact.code, row.topics);
+      continue;
+    }
+
+    if (candidates.length === 0) {
+      // A paper the spec does not hold at all: its archive label is all we have.
+      archiveUsed++;
+      add(entry, label, row.topics);
+      archiveOnly.set(entry.levelId, { ...(archiveOnly.get(entry.levelId) ?? {}), [label]: true });
+      continue;
+    }
+
+    if (candidates.length === 1) {
+      // "Paper 1 (12)" in the archive is the spec's "Paper 1".
+      const [only] = candidates;
+      if (only.hasStatements) {
+        archiveDropped++;
+        continue;
+      }
+      archiveUsed++;
+      add(entry, only.code, row.topics);
+      continue;
+    }
+
+    // Two spec papers share this label (an optioned paper). Guessing between them
+    // would put a note under the wrong option; leaving it untagged is honest.
+    ambiguous++;
+    ambiguousLabels.add(`${entry.subjectSlug}/${entry.level}: ${row.paper}`);
+  }
+
+  // "Paper 1P" in the archive is the spec's "Paper 1" under the board's own
+  // code. When an archive-only label covers nothing its spec-named twin does not,
+  // it is a duplicate the library would offer as a second, identical filter.
+  for (const [levelId, labels] of archiveOnly) {
+    const entry = levels.get(levelId);
+    if (!entry) continue;
+    for (const label of Object.keys(labels)) {
+      const topics = entry.papers[label];
+      if (!topics) continue;
+      const duplicate = Object.entries(entry.papers).some(
+        ([other, otherTopics]) =>
+          other !== label &&
+          !labels[other] &&
+          topics.every((id) => otherTopics.includes(id)),
+      );
+      if (duplicate) {
+        delete entry.papers[label];
+        archiveDropped++;
+      }
+    }
   }
 
   return {
@@ -122,6 +250,10 @@ function build(rows) {
       (a, b) => a.subjectSlug.localeCompare(b.subjectSlug) || a.level.localeCompare(b.level),
     ),
     unmapped: [...unmapped],
+    archiveUsed,
+    archiveDropped,
+    ambiguous,
+    ambiguousLabels: [...ambiguousLabels],
   };
 }
 
@@ -174,14 +306,24 @@ ${entries.join("\n")}
     console.error("No Management API token: set SUPABASE_ACCESS_TOKEN or keep .freebuff/get-keys.cjs");
     process.exit(1);
   }
-  const rows = await query(SQL, token);
-  const raw = rows[0]?.manifest;
-  if (!raw) throw new Error("query returned no rows");
-  const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-  if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("manifest is empty — refusing to write");
+  const parseManifest = (response, label) => {
+    const raw = response[0]?.manifest;
+    if (!raw) throw new Error(`${label} query returned no rows`);
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (!Array.isArray(parsed) || parsed.length === 0) throw new Error(`${label} mapping is empty — refusing to write`);
+    return parsed;
+  };
 
-  const built = build(parsed);
+  const specRows = parseManifest(await query(SPEC_SQL, token), "spec");
+  const archiveRows = parseManifest(await query(ARCHIVE_SQL, token), "archive");
+
+  const built = build(specRows, archiveRows);
   if (built.unmapped.length) console.warn(`unmapped paper labels (kept as-is): ${built.unmapped.join(", ")}`);
+  console.log(
+    `spec papers: ${specRows.length} · archive labels used for papers with no statements: ${built.archiveUsed}` +
+      ` (${built.archiveDropped} archive labels overruled by the spec, ${built.ambiguous} ambiguous labels dropped)`,
+  );
+  if (built.ambiguousLabels.length) console.warn(`ambiguous paper labels: ${built.ambiguousLabels.join(", ")}`);
 
   const file = serialise(built);
   const check = process.argv.includes("--check");

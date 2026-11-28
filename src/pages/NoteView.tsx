@@ -319,15 +319,15 @@ export default function NoteView() {
     return () => { cancelled = true; };
   }, [hasPaid, isAdmin, teacherUnlocksLevel, material?.id, material?.topics?.subject_levels?.id]);
 
-  // The same note order the topic page shows (newest first, id tie-break), plus
-  // the topic's own sort_order so `orderLevelNotes` can group across topics.
+  // The same note order the topic page shows (summary, note, exam technique),
+  // plus the topic's own sort_order so `orderLevelNotes` can group across topics.
   const levelId = material?.topics?.subject_levels?.id ?? null;
   useEffect(() => {
     if (!levelId) { setLevelNotes([]); return; }
     let cancelled = false;
     supabase
       .from("study_materials")
-      .select("id, title, topic_id, topics!inner(subject_level_id, sort_order)")
+      .select("id, title, topic_id, material_type, topics!inner(subject_level_id, sort_order)")
       .eq("topics.subject_level_id", levelId)
       // Next/previous walks the topic notes a student can reach from the library;
       // a paper note would be a stop the library never offers.

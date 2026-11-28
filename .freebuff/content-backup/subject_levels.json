@@ -44,6 +44,17 @@
   "board": "cambridge"
  },
  {
+  "id": "1e73e564-0aa2-4b3e-b00b-f0cb8d4b7fed",
+  "subject_id": "fec1e6db-a77b-48cf-bd43-8c48b9d188c6",
+  "level": "A_LEVEL",
+  "description": "AQA A Level Chemistry (7405): physical, inorganic and organic chemistry, practical skills and required apparatus.",
+  "is_active": true,
+  "sort_order": 42,
+  "created_at": "2026-11-27 14:55:11.534419+00",
+  "updated_at": "2026-11-27 14:55:11.534419+00",
+  "board": "aqa"
+ },
+ {
   "id": "267ba725-44a9-409f-abc5-244dd7b49812",
   "subject_id": "3e9fe43e-ccce-4e41-8b4f-b600d370f0b6",
   "level": "IGCSE",
@@ -53,6 +64,17 @@
   "created_at": "2026-10-30 19:08:20.174536+00",
   "updated_at": "2026-11-17 04:56:14.080391+00",
   "board": "oxfordaqa"
+ },
+ {
+  "id": "29467fa5-e514-4ff0-9604-751e98c1547a",
+  "subject_id": "afe53eae-5427-49a7-8353-8126482f2266",
+  "level": "A_LEVEL",
+  "description": "AQA A Level Computer Science (7517): programming, data structures, algorithms, theory of computation and a practical project.",
+  "is_active": true,
+  "sort_order": 44,
+  "created_at": "2026-11-27 14:55:11.534419+00",
+  "updated_at": "2026-11-27 14:55:11.534419+00",
+  "board": "aqa"
  },
  {
   "id": "29e567f3-db13-4257-b019-716ad479d808",
@@ -108,6 +130,17 @@
   "created_at": "2026-11-17 06:31:35.047317+00",
   "updated_at": "2026-11-17 06:31:56.037927+00",
   "board": "edexcel"
+ },
+ {
+  "id": "55de3005-8664-47cb-83e7-391f8fe6abba",
+  "subject_id": "c7de0ece-b731-47d0-9707-eadb5b3ce92c",
+  "level": "A_LEVEL",
+  "description": "AQA A Level English Literature A (7712): tragedy, political and social protest writing, and non-exam assessment.",
+  "is_active": true,
+  "sort_order": 45,
+  "created_at": "2026-11-27 14:55:11.534419+00",
+  "updated_at": "2026-11-27 14:55:11.534419+00",
+  "board": "aqa"
  },
  {
   "id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
@@ -176,6 +209,17 @@
   "board": "oxfordaqa"
  },
  {
+  "id": "7831afa1-d331-4c27-8fb2-725a6ac1b562",
+  "subject_id": "937b5a82-7dac-4770-ac97-4f5fbabbbe55",
+  "level": "A_LEVEL",
+  "description": "AQA A Level Physics (7408): measurements, particles, mechanics, electricity, fields, nuclear and optional topics.",
+  "is_active": true,
+  "sort_order": 43,
+  "created_at": "2026-11-27 14:55:11.534419+00",
+  "updated_at": "2026-11-27 14:55:11.534419+00",
+  "board": "aqa"
+ },
+ {
   "id": "7dfc0d52-ca74-467b-bf4d-a141b885fa09",
   "subject_id": "48937e9d-30b1-43c6-92f5-b43765690b35",
   "level": "AS",
@@ -185,6 +229,17 @@
   "created_at": "2026-10-18 05:27:55.845031+00",
   "updated_at": "2026-11-17 04:56:14.080391+00",
   "board": "edexcel"
+ },
+ {
+  "id": "86014006-53c3-4f8f-9389-211465f8a1c6",
+  "subject_id": "3582c74c-db9a-4557-b28b-493686cb2710",
+  "level": "GCSE",
+  "description": "AQA GCSE Biology (8461): cell biology, organisation, infection and response, bioenergetics, homeostasis, inheritance, variation and ecology.",
+  "is_active": true,
+  "sort_order": 33,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
  },
  {
   "id": "86782ebe-20d8-46c4-8109-8b9900a914ab",
@@ -264,6 +319,17 @@
   "board": "edexcel"
  },
  {
+  "id": "a66ab9a3-681f-4c45-ab24-a32b2b3447fc",
+  "subject_id": "b098dfb9-3a70-45e4-8a95-c4edb28194ca",
+  "level": "GCSE",
+  "description": "AQA GCSE English Language (8700): reading fiction and non-fiction, descriptive and narrative writing, and presenting a viewpoint.",
+  "is_active": true,
+  "sort_order": 35,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
+ },
+ {
   "id": "a82ab89d-f3e6-400a-9056-9eddee3e690c",
   "subject_id": "7958fe46-62d1-4150-8a42-018d2d43cdab",
   "level": "A2",
@@ -284,6 +350,17 @@
   "created_at": "2026-11-03 07:45:14.331762+00",
   "updated_at": "2026-11-17 04:56:14.080391+00",
   "board": "oxfordaqa"
+ },
+ {
+  "id": "b798a4a6-0314-4317-b61a-49b50b395fd9",
+  "subject_id": "c7de0ece-b731-47d0-9707-eadb5b3ce92c",
+  "level": "GCSE",
+  "description": "AQA GCSE English Literature (8702): Shakespeare, the 19th-century novel, modern texts and the poetry anthology.",
+  "is_active": true,
+  "sort_order": 36,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
  },
  {
   "id": "b8100a48-b4f7-414b-a796-528259b28a84",
@@ -308,6 +385,17 @@
   "board": "edexcel"
  },
  {
+  "id": "c6b478a7-589d-49f5-b11b-f546262c9fd7",
+  "subject_id": "ab10f248-5b95-4eb8-a7bf-ab2951e525d7",
+  "level": "A_LEVEL",
+  "description": "AQA A Level Mathematics (7357): pure mathematics, mechanics and statistics, examined linearly.",
+  "is_active": true,
+  "sort_order": 40,
+  "created_at": "2026-11-27 14:55:11.534419+00",
+  "updated_at": "2026-11-27 14:55:11.534419+00",
+  "board": "aqa"
+ },
+ {
   "id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
   "subject_id": "ad508383-df09-427b-9f31-71a6f9e15b01",
   "level": "A2",
@@ -319,6 +407,17 @@
   "board": "edexcel"
  },
  {
+  "id": "cceba268-affa-4b20-9313-3f673afeb457",
+  "subject_id": "afe53eae-5427-49a7-8353-8126482f2266",
+  "level": "GCSE",
+  "description": "AQA GCSE Computer Science (8525): algorithms, programming, data representation, computer systems, networks, cyber security and relational databases.",
+  "is_active": true,
+  "sort_order": 34,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
+ },
+ {
   "id": "cfbdf471-418b-476f-8282-218bc6d3ad5e",
   "subject_id": "03288517-f973-42dc-9b5f-6023962f4b8d",
   "level": "A2",
@@ -328,6 +427,17 @@
   "created_at": "2026-11-03 06:12:38.063587+00",
   "updated_at": "2026-11-17 04:56:14.080391+00",
   "board": "oxfordaqa"
+ },
+ {
+  "id": "d1d60eb5-2c38-40c2-aae3-7054f0a3c771",
+  "subject_id": "3582c74c-db9a-4557-b28b-493686cb2710",
+  "level": "A_LEVEL",
+  "description": "AQA A Level Biology (7402): biological molecules, cells, organisms and their environment, genetics and populations.",
+  "is_active": true,
+  "sort_order": 41,
+  "created_at": "2026-11-27 14:55:11.534419+00",
+  "updated_at": "2026-11-27 14:55:11.534419+00",
+  "board": "aqa"
  },
  {
   "id": "d7a629ea-ffbc-4067-88bd-d556a8ced681",
@@ -350,6 +460,28 @@
   "created_at": "2026-11-17 05:45:17.841452+00",
   "updated_at": "2026-11-17 08:27:40.900161+00",
   "board": "edexcel"
+ },
+ {
+  "id": "dc8dcbd2-e80f-4e7b-ab77-2ef5aebf7e95",
+  "subject_id": "fec1e6db-a77b-48cf-bd43-8c48b9d188c6",
+  "level": "GCSE",
+  "description": "AQA GCSE Chemistry (8462): atomic structure, bonding, quantitative chemistry, chemical changes, energy changes, rates, organic chemistry and analysis.",
+  "is_active": true,
+  "sort_order": 32,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
+ },
+ {
+  "id": "e5f1b614-d613-45ba-9b71-1e0007ff2d14",
+  "subject_id": "937b5a82-7dac-4770-ac97-4f5fbabbbe55",
+  "level": "GCSE",
+  "description": "AQA GCSE Physics (8463): energy, electricity, particle model, atomic structure, forces, waves and magnetism, at Foundation and Higher tier.",
+  "is_active": true,
+  "sort_order": 31,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
  },
  {
   "id": "e7af57fc-acf9-47cd-b28f-9bc7d1cee4dc",
@@ -416,6 +548,17 @@
   "created_at": "2026-08-22 11:25:30.590181+00",
   "updated_at": "2026-11-17 04:56:14.080391+00",
   "board": "cambridge"
+ },
+ {
+  "id": "f9e8c25e-1772-4b28-bf7c-5f67b28e80e3",
+  "subject_id": "ab10f248-5b95-4eb8-a7bf-ab2951e525d7",
+  "level": "GCSE",
+  "description": "AQA GCSE Mathematics (8300): number, algebra, ratio and proportion, geometry, probability and statistics, at Foundation and Higher tier.",
+  "is_active": true,
+  "sort_order": 30,
+  "created_at": "2026-11-27 14:27:32.452148+00",
+  "updated_at": "2026-11-27 14:27:32.452148+00",
+  "board": "aqa"
  },
  {
   "id": "fc2155c8-9d4d-4896-b1c1-fac0a2810f5b",

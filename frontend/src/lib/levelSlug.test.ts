@@ -7,6 +7,8 @@ describe("canonicalLevelSlug", () => {
     expect(canonicalLevelSlug("IGCSE")).toBe("igcse");
     expect(canonicalLevelSlug("AS")).toBe("as");
     expect(canonicalLevelSlug("a2")).toBe("a2");
+    expect(canonicalLevelSlug("GCSE")).toBe("gcse");
+    expect(canonicalLevelSlug("A_LEVEL")).toBe("a-level");
   });
 
   it("keeps an unknown level as itself rather than inventing a segment", () => {
@@ -23,7 +25,9 @@ describe("levelAliasCodes", () => {
   it("accepts the written-out spellings", () => {
     expect(levelAliasCodes("o-level")).toEqual(["OL", "IGCSE"]);
     expect(levelAliasCodes("as-level")).toEqual(["AS"]);
-    expect(levelAliasCodes("a-level")).toEqual(["A2"]);
+    // `/a-level/` now serves two codes: the linear UK A-level first, then A2, so
+    // both the new qualification and every pre-existing A2 link still resolve.
+    expect(levelAliasCodes("a-level")).toEqual(["A_LEVEL", "A2"]);
   });
 
   it("does not resolve AS to A2 or vice versa", () => {

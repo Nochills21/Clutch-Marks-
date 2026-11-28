@@ -6,9 +6,9 @@
  * icons, and dragging an icon library into the Vite config bundle is both slow
  * and pointless — the plugin only needs the words.
  */
-export type SubjectLevelCode = "OL" | "AS" | "A2" | "IGCSE";
+export type SubjectLevelCode = "OL" | "AS" | "A2" | "IGCSE" | "GCSE" | "A_LEVEL";
 
-export const LEVELS: SubjectLevelCode[] = ["OL", "IGCSE", "AS", "A2"];
+export const LEVELS: SubjectLevelCode[] = ["OL", "IGCSE", "GCSE", "AS", "A2", "A_LEVEL"];
 
 /**
  * The levels a newly created subject gets rows for. IGCSE is opt-in: only
@@ -28,8 +28,12 @@ export const DEFAULT_SUBJECT_LEVELS: SubjectLevelCode[] = ["OL", "AS", "A2"];
 export const LEVEL_LABELS: Record<SubjectLevelCode, string> = {
   OL: "IGCSE",
   IGCSE: "IGCSE",
+  GCSE: "GCSE",
   AS: "AS Level",
   A2: "A2 Level",
+  // A UK A-level is examined as one linear qualification, so it is neither the
+  // AS nor the A2 half of Cambridge's/Edexcel's split.
+  A_LEVEL: "A Level",
 };
 
 /**
@@ -49,8 +53,10 @@ export const LEVEL_FILTER_LABELS: string[] = LEVELS.filter(
 export const LEVEL_DESCRIPTIONS: Record<SubjectLevelCode, string> = {
   OL: "IGCSE foundations",
   IGCSE: "IGCSE foundations",
+  GCSE: "UK GCSE (9-1)",
   AS: "First year of A Level",
   A2: "Second year of A Level",
+  A_LEVEL: "UK A Level (linear)",
 };
 
 /**

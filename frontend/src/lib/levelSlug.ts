@@ -23,8 +23,12 @@ import type { SubjectLevelCode } from "./levels";
 const CANONICAL: Record<SubjectLevelCode, string> = {
   OL: "ol",
   IGCSE: "igcse",
+  GCSE: "gcse",
   AS: "as",
   A2: "a2",
+  // "a-level" belongs to the linear UK qualification; A2 keeps `a2` as its own
+  // segment and stays reachable through the shared spelling below.
+  A_LEVEL: "a-level",
 };
 
 /**
@@ -35,8 +39,15 @@ const CANONICAL: Record<SubjectLevelCode, string> = {
  */
 const ALIAS_GROUPS: Array<{ codes: SubjectLevelCode[]; slugs: string[] }> = [
   { codes: ["OL", "IGCSE"], slugs: ["ol", "igcse", "o-level", "olevel", "o level"] },
+  // UK AQA is a GCSE, not an IGCSE: /gcse/ is the code's own segment, and
+  // "gcse-9-1" is how the 9-1 grading is written out in links.
+  { codes: ["GCSE"], slugs: ["gcse", "gcse-9-1"] },
   { codes: ["AS"], slugs: ["as", "as-level", "aslevel"] },
-  { codes: ["A2"], slugs: ["a2", "a-level", "alevel"] },
+  { codes: ["A2"], slugs: ["a2"] },
+  // `/a-level/` historically meant A2 (the second half of a split A-level). It
+  // now asks for both codes: A_LEVEL first, so a linear UK A-level row resolves
+  // to its own segment, and A2 second, so every existing link still lands.
+  { codes: ["A_LEVEL", "A2"], slugs: ["a-level", "alevel", "a level"] },
 ];
 
 /** The URL segment for a level code, e.g. `OL` -> `ol`. */

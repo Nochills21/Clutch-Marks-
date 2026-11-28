@@ -20,10 +20,10 @@ import { TOPIC_MANIFEST } from "./topicManifest.generated";
 const SUBJECT_ORDER = ["Maths", "Physics", "Chemistry", "Biology", "Computer Science", "English"];
 
 /** Level codes in the order a student meets them. OL and IGCSE read the same. */
-const LEVEL_ORDER = ["OL", "IGCSE", "AS", "A2"];
+const LEVEL_ORDER = ["OL", "IGCSE", "GCSE", "AS", "A2", "A_LEVEL"];
 
 /** How a level code is spoken in copy ("IGCSE, AS and A2", not "AS Level and A2 Level"). */
-const LEVEL_WORDS: Record<string, string> = { OL: "IGCSE", IGCSE: "IGCSE", AS: "AS", A2: "A2" };
+const LEVEL_WORDS: Record<string, string> = { OL: "IGCSE", IGCSE: "IGCSE", GCSE: "GCSE", AS: "AS", A2: "A2", A_LEVEL: "A Level" };
 
 /**
  * Copy names, where the database's own name is not what a student searches for.
@@ -48,7 +48,7 @@ const familyOf = (slug: string) => {
   // and "Maths Ial"), so the board suffix folds into the base family. The
   // subject picker is unaffected — it lists subject_levels, so every
   // qualification stays choosable.
-  return slug.replace(/-(oxfordaqa|ial|cambridge|edexcel)$/, "");
+  return slug.replace(/-(oxfordaqa|ial|cambridge|edexcel|aqa)$/, "");
 };
 
 /** `computer-science` → `Computer Science`: no database name can leak odd casing into copy. */

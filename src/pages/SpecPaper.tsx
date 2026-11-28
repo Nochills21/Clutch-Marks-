@@ -1,11 +1,20 @@
-// One page per specification paper, listing the notes written for that paper.
+// One page per specification paper, listing both kinds of note that reach it.
 //
 // Paper notes are stored with `paper_id` set and `topic_id` null, and every
 // topic surface filters them out (the hub and the library both ask for
 // `paper_id is null`) because a paper note already covers the topics it spans.
 // That left them reachable only by id. This page is the address the subject hub
 // links to: the paper's own code and name, how many specification points it
-// maps, and the notes that belong to it alone.
+// maps, the notes written for it alone — and the notes on the topics those
+// points belong to.
+//
+// The second list is why the page existed but was empty for half the estate.
+// 142 topics map to more than one paper (Cambridge AS Computer Science's nine
+// do), and a topic's note is stored once, on the topic, never on each paper. A
+// page that listed only `paper_id` rows therefore read "no notes" on a paper
+// whose whole specification is taught — which is what students reported. The
+// mapping is already in `paper_statements`, so the page derives its topics from
+// the board's own paper split instead of keeping a second, hand-filed list.
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,11 +31,20 @@ import { useMySubjects } from "@/hooks/useMySubjects";
 import { LEVEL_LABELS, subjectAccent, subjectIcon, type SubjectLevelCode } from "@/lib/subjects";
 import { canonicalLevelSlug, levelAliasCodes, levelNeedsRedirect, pickLevelRow } from "@/lib/levelSlug";
 import { specPaperSlug } from "@/lib/specPaperUrls";
+import { orderNotesForReading, orderTopicNotes } from "@/lib/noteOrder";
 import { loadFailureMessage } from "@/lib/net";
 import { ArrowLeft, ArrowRight, BookOpen, FileText } from "lucide-react";
 
 type SpecPaper = Pick<Tables<"spec_papers">, "id" | "code" | "name" | "scope" | "sort_order">;
 type PaperNote = Pick<Tables<"study_materials">, "id" | "title" | "material_type">;
+
+/** What each shelf material is called on this page. `notes` is the full note. */
+const MATERIAL_LABEL: Record<string, string> = {
+  summary: "Summary",
+  notes: "Revision note",
+  "exam-technique": "Exam technique",
+};
+type TPaperNote = PaperNote & { topic_id: string | null; topic_name: string | null };
 
 const SCOPE_LABELS: Record<string, string> = {
   partition: "Part of the specification",
@@ -45,6 +63,7 @@ export default function SpecPaper() {
   const [subjectLevel, setSubjectLevel] = useState<Tables<"subject_levels"> | null>(null);
   const [papers, setPapers] = useState<SpecPaper[]>([]);
   const [notes, setNotes] = useState<PaperNote[]>([]);
+  const [topicNotes, setTopicNotes] = useState<TPaperNote[]>([]);
   const [statementCount, setStatementCount] = useState<number | null>(null);
 
   const { loaded: prefsLoaded, isAdmin: isAdminRole, needsSubjectPick } = useMySubjects();
@@ -111,16 +130,15 @@ export default function SpecPaper() {
         return;
       }
 
-      const [notesRes, statementsRes] = await Promise.all([
+      const [notesRes, statementRowsRes] = await Promise.all([
         supabase
           .from("study_materials")
           .select("id, title, material_type")
           .eq("paper_id", row.id)
-          .eq("material_type", "notes")
-          .order("title"),
+          .eq("material_type", "notes"),
         supabase
           .from("paper_statements")
-          .select("statement_id", { count: "exact", head: true })
+          .select("statement_id")
           .eq("paper_id", row.id),
       ]);
       if (!active) return;
@@ -129,8 +147,57 @@ export default function SpecPaper() {
         setLoading(false);
         return;
       }
-      setNotes(notesRes.data ?? []);
-      setStatementCount(statementsRes.error ? null : statementsRes.count ?? null);
+      setNotes(orderNotesForReading(notesRes.data ?? []));
+      if (statementRowsRes.error) setStatementCount(null);
+
+      // The paper's specification points own its topic list. `sort_order` on the
+      // statement is the board's own order, so the first point a topic appears
+      // under is the rank the topic is read at on this paper.
+      const statementIds = (statementRowsRes.data ?? []).map((s) => s.statement_id);
+      let topicRank = new Map<string, number>();
+      const topicIds: string[] = [];
+      if (statementIds.length) {
+        const { data: statements } = await supabase
+          .from("syllabus_statements")
+          .select("id, topic_id, sort_order")
+          .in("id", statementIds)
+          .order("sort_order");
+        if (!active) return;
+        const rows = statements ?? [];
+        setStatementCount(statementRowsRes.error ? null : rows.length);
+        for (const s of rows) {
+          if (!s.topic_id || topicRank.has(s.topic_id)) continue;
+          topicRank.set(s.topic_id, s.sort_order ?? 0);
+          topicIds.push(s.topic_id);
+        }
+      } else if (!statementRowsRes.error) {
+        setStatementCount(0);
+      }
+
+      if (topicIds.length) {
+        // Topic notes only (`paper_id is null`): the paper's own notes were the
+        // first query and are listed separately, so a row filed under the paper
+        // is not shown twice.
+        const { data: topicRows } = await supabase
+          .from("study_materials")
+          .select("id, title, material_type, topic_id, topics(name)")
+          .in("topic_id", topicIds)
+          .is("paper_id", null)
+          // All three kinds the caption below promises, in reading order:
+          // summary, full note, then the exam-technique sheet.
+          .in("material_type", ["notes", "summary", "exam-technique"]);
+        if (!active) return;
+        const withTopic = ((topicRows ?? []) as unknown as { id: string; title: string; material_type: string | null; topic_id: string | null; topics: { name: string | null } | { name: string | null }[] | null }[]).map((m) => ({
+          id: m.id,
+          title: m.title,
+          material_type: m.material_type,
+          topic_id: m.topic_id,
+          topic_name: (Array.isArray(m.topics) ? m.topics[0]?.name : m.topics?.name) ?? null,
+        }));
+        setTopicNotes(orderTopicNotes(withTopic, topicRank));
+      } else {
+        setTopicNotes([]);
+      }
       setLoading(false);
     })();
     return () => {
@@ -251,32 +318,67 @@ export default function SpecPaper() {
         </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <FileText className="h-5 w-5 text-primary" /> Notes for this paper
-          </CardTitle>
-          <CardDescription>
-            Written for {paper.code} alone. A paper note is not listed on its topic pages, because it
-            spans every topic the paper examines.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          {notes.length === 0 ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              No notes have been written for this paper yet.
-            </p>
-          ) : (
-            notes.map((note) => (
+      {notes.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <FileText className="h-5 w-5 text-primary" /> Written for {paper.code}
+            </CardTitle>
+            <CardDescription>
+              A paper note is not listed on its topic pages, because it spans every topic the paper
+              examines.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {notes.map((note) => (
               <Link
                 key={note.id}
                 to={`/notes/${note.id}`}
                 className="flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors hover:border-primary/40"
               >
                 <div className="min-w-0">
-                  <p className="font-medium truncate">{note.title}</p>
+                  {/* Wrap instead of clamp: a two-line clamp still read
+                      "AS Level Computer Science (Cambridge):…" at 390px. */}
+                  <p className="font-medium break-words">{note.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {note.material_type === "notes" ? "Revision note" : note.material_type}
+                    {MATERIAL_LABEL[note.material_type ?? ""] ?? note.material_type}
+                  </p>
+                </div>
+                <span className="flex shrink-0 items-center gap-1 text-sm text-primary">
+                  <BookOpen className="h-3.5 w-3.5" /> Open <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg flex items-center gap-2">
+            <FileText className="h-5 w-5 text-primary" /> Notes for this paper's topics
+          </CardTitle>
+          <CardDescription>
+            The topics the specification places in {paper.code}, in the board's order: a summary
+            first, then the full note, then exam technique.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {topicNotes.length > 0 ? (
+            topicNotes.map((note) => (
+              <Link
+                key={note.id}
+                to={`/notes/${note.id}`}
+                className="flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors hover:border-primary/40"
+              >
+                <div className="min-w-0">
+                  {/* Wrap instead of truncate: at 390px a truncated line read
+                      "AS Level Computer Sc…" on every row, so the note's own
+                      subject was lost. */}
+                  <p className="font-medium break-words">{note.title}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {MATERIAL_LABEL[note.material_type ?? ""] ?? note.material_type}
+                    {note.topic_name ? ` · ${note.topic_name}` : ""}
                   </p>
                 </div>
                 <span className="flex shrink-0 items-center gap-1 text-sm text-primary">
@@ -284,6 +386,14 @@ export default function SpecPaper() {
                 </span>
               </Link>
             ))
+          ) : notes.length > 0 ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">
+              This paper's topics are covered by the notes written for the paper itself.
+            </p>
+          ) : (
+            <p className="py-8 text-center text-sm text-muted-foreground">
+              No notes have been written for this paper's topics yet.
+            </p>
           )}
         </CardContent>
       </Card>

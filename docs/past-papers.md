@@ -441,3 +441,107 @@ from its newest sitting of the same session, keeps that component's own
 `apply-sql-file.cjs` applies it after a rollback dry run. No `paper_url` was
 written: the archive still points at the board, and `serve-material` keeps
 refusing the bucket to non-admins.
+
+## UK AQA (added 2026-11-27)
+
+AQA publishes every past paper and mark scheme openly on its own site, so the
+archive now carries UK AQA GCSE as its own level. Three schema facts made that
+more than a row insert:
+
+- `subject_level` was `IGCSE | OL | AS | A2`; a UK GCSE is none of them, so
+  `20261127120000_aqa_gcse_level.sql` adds `GCSE` (its own transaction: PostgreSQL
+  will not let a statement use an enum value it adds in the same transaction).
+- `subject_levels` is unique on `(subject_id, level)`, so each qualification is a
+  new subject (`mathematics-aqa`, `physics-aqa`, …) rather than a level on the
+  existing ones — the same split `physics-edexcel` and `physics-oxfordaqa` use.
+- `subject_levels_board_check` allowed only cambridge/edexcel/oxfordaqa; it now
+  allows `aqa` as well.
+
+234 papers, 2017–2025, across Mathematics 8300, Physics 8463, Chemistry 8462,
+Biology 8461, Computer Science 8525, English Language 8700 and English Literature
+8702. The plan is built by `.freebuff/aqa-uk-harvest.cjs`, which verifies every
+URL answers `%PDF-` before the row is written.
+
+**The assessment-resources page is paginated, so it is the wrong source.** It
+renders ten results at a time ("Showing 142 results") and only ships the current
+page's records, which is how a first pass recorded one paper of a four-paper
+series. The page is backed by a public search endpoint that takes `limit` and
+`page`, and its `references` map carries each resource's title (tier, paper,
+series) and sanity URL:
+
+```
+/api/search?type=aqaResource&location=biology-8461/resources&page=1&limit=100
+  &subject=Biology&resourceType=assessment&specificationNumber=8461
+  &prefilter=subject,resourceType,specificationNumber&sort=relevance
+```
+
+Harvest from that, paging until `page × limit ≥ hits`. Two traps come with it.
+AQA's own titles are inconsistent — some question papers omit the tier that their
+mark scheme names, so pair by exact token first and fall back to
+the single unpaired scheme sharing a paper number, never when two schemes share
+it. And a title's `(Option A/B/C)` is a real distinct paper for Computer Science
+8525, while `(Option F/H)` is the parser mistaking a tier for an option.
+
+The library is also not complete for older sittings: Biology 8461's June 2018
+entry holds only Paper 1 (one Foundation question paper, one Higher mark scheme,
+plus a modified paper and reports), so the series' Paper 2 cannot be sourced
+from AQA at all.
+
+**AQA moved its recent papers off filestore.** `filestore.aqa.org.uk` still
+serves 2017–2023 (a 2024 path answers 404); from 2024 the files are CMS assets on
+`cdn.sanity.io/files/p28bar15/green/<hash>.pdf`, whose hash cannot be derived from
+a filename, so those URLs must be read from the page rather than constructed.
+`isOfficialBoardUrl` accepts that host only under AQA's own project id, and
+`archiveBoard` reads the board from the `AQA …` title prefix, because otherwise an
+AQA row with no `source_url` would be filed as Cambridge.
+
+### UK AQA A-level (added 2026-11-27)
+
+Six linear qualifications — Mathematics 7357, Biology 7402, Chemistry 7405,
+Physics 7408, Computer Science 7517 and English Literature A 7712 — 131 papers,
+2017–2025, every one with a mark scheme.
+
+`A_LEVEL` is its own `subject_level` value: a UK A-level is examined linearly,
+so it is neither Cambridge's/Edexcel's AS nor A2. The subjects are **shared with
+the GCSE rows** (`mathematics-aqa` etc.) because `subject_levels` is unique on
+`(subject_id, level)` — one subject, two levels — which is also why no new
+`subjects` rows were needed.
+
+`/a-level/` used to mean A2. It now asks for both codes, `A_LEVEL` first and `A2`
+second, and `pickLevelRow` prefers the row whose own canonical segment matches
+the address: an AQA A-level page resolves to `/a-level/`, a Cambridge A2 page
+still lands on `/a2/`, and every existing `/study/<subject>/a-level/` link keeps
+working. `levelSlug.test.ts` pins that order.
+
+### Cambridge: which rows can open the board's own PDF (2026-11-27)
+
+Cambridge's free inventory is smaller than any other board's, and it is the same
+on every qualification page: the **current sitting** (June 2024) as question
+paper + mark scheme + examiner report, then the **specimen set** for the current
+specification (2020 for 9709, 2021 for 9618, 2022 for 9702, 2023 for 0625,
+2025 for 0580, 2027 for 9709's next syllabus). Nothing older is published
+anonymously; 2015–2023 sits behind the School Support Hub login, so those rows
+correctly open the qualification page.
+
+`.freebuff/harvest-cambridge-pdfs.cjs [--apply] [--only 9709,9618]` reads those
+nine pages and matches a row by **syllabus code + sitting + paper number**,
+because the AS/A2 rows seeded from the calendar often carry neither a code nor a
+variant in their title. It refuses to guess between zones: when a page publishes
+several variants of one paper, only a row that names one of them is linked; when
+it publishes exactly one, that is the component's only public file. (26 IGCSE
+rows carry a calendar-seeder token such as `(0610/42)` while Cambridge publishes
+`-41.pdf`; those rows name the same paper and sitting, and the token is not a
+real variant — every June 2024 paper is published as zone 1 only.) Every URL is
+fetched and must answer `%PDF-` first, and a row whose title names another board
+(Edexcel content sits on a few Cambridge levels) is skipped rather than given
+the wrong board's paper.
+
+Measured after the run: **60 Cambridge rows** open the board's own file (was 32)
+and every one has a mark scheme, so `has_mark_scheme` is true on all 60. All 56
+June 2024 rows now have an exact file — 44 from Cambridge, the other 12 being
+Edexcel IAL rows filed on a Cambridge level, which keep their Pearson link. The
+remaining 972 Cambridge rows open the qualification page, broken down as 2015
+6, 2016 23, 2017 106, 2018 128, 2019 149, 2020 147, 2021 138, 2022 119, 2023 110,
+2024 22 (Feb/Mar and Oct/Nov) and 2026 24. Regenerate
+`pastPaperPageManifest.generated.ts` after any run: the per-paper pages read
+`official_paper_url`.
