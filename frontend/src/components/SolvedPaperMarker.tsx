@@ -77,13 +77,6 @@ export interface SolvedPaperMarkerProps {
   level?: string | null;
   /** Fired when a marking completes, so the host can refresh its history tab. */
   onMarked?: () => void;
-  /**
-   * One strip instead of the full upsell card when the account is locked.
-   * Used where this component sits above content that must stay visible (the
-   * past-paper archive), because the full card is tall enough to push a grid
-   * below the fold.
-   */
-  compact?: boolean;
 }
 
 type Stage = "idle" | "uploading" | "marking" | "done";
@@ -128,34 +121,7 @@ function checklistAvailable(points: { marks?: number }[]): number {
  * The gate card. Shown to free users and to anyone the worker has just refused,
  * so it never advertises a feature the account cannot use.
  */
-function UpgradeCard({ lapsed = false, compact = false }: { lapsed?: boolean; compact?: boolean }) {
-  if (compact) {
-    return (
-      <Card className="border-dashed">
-        <CardContent className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
-              <Lock className="h-4 w-4 text-primary" />
-            </div>
-            <div className="text-sm">
-              <p className="font-medium">
-                {lapsed ? "Your plan has ended — AI marking is paused" : "AI marking is part of the full plan"}
-              </p>
-              <p className="text-muted-foreground">
-                Mark a solved paper question by question, against its mark scheme.
-              </p>
-            </div>
-          </div>
-          <Button asChild size="sm" className="gap-2 shrink-0">
-            <Link to="/pricing">
-              <Sparkles className="h-4 w-4" /> View plans
-            </Link>
-          </Button>
-        </CardContent>
-      </Card>
-    );
-  }
-
+function UpgradeCard({ lapsed = false }: { lapsed?: boolean }) {
   return (
     <Card className="neon-border border-dashed">
       <CardContent className="flex flex-col items-center px-6 py-12 text-center">
@@ -204,7 +170,6 @@ export function SolvedPaperMarker({
   subject,
   level,
   onMarked,
-  compact = false,
 }: SolvedPaperMarkerProps) {
   const { user } = useAuth();
   const { loading: planLoading, isPreview } = usePlanAccess();
@@ -240,7 +205,7 @@ export function SolvedPaperMarker({
   // scheme are the product there. Only the general "mark my work" form — no
   // paper behind it — is the plan's. `planBlocked` still wins, because a stale
   // client talking to an older worker should see the honest card.
-  if (planBlocked || (!paperRef && isPreview)) return <UpgradeCard lapsed={planBlocked} compact={compact} />;
+  if (planBlocked || (!paperRef && isPreview)) return <UpgradeCard lapsed={planBlocked} />;
 
   const busy = stage === "uploading" || stage === "marking";
   // A paper-scoped marking grounds each answer against the scheme row for the

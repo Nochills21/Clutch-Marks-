@@ -153,6 +153,23 @@
   "updated_at": "2026-11-11 11:03:55.201477+00"
  },
  {
+  "id": "01cc75b3-4e2a-4c30-8b1e-c15530dcd8a2",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.8",
+  "title": "Integration",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "01da1d54-0f5c-420f-a06a-018181005ff1",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -712,6 +729,23 @@
   "sort_order": 3,
   "created_at": "2026-11-11 11:18:20.041918+00",
   "updated_at": "2026-11-11 11:18:20.041918+00"
+ },
+ {
+  "id": "050faf34-2370-452d-a138-7db2133085d8",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "11.3",
+  "title": "Data representation",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "05339368-b776-4e9b-89cf-8825c0fc4b17",
@@ -1292,6 +1326,23 @@
   "updated_at": "2026-10-19 11:43:02.354416+00"
  },
  {
+  "id": "08fefd11-c11b-488c-a64a-c0f8f56c91e7",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "5.2",
+  "title": "Searching and sorting algorithms",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "08ffacc5-fb23-4725-9c41-263a6370b981",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -1409,6 +1460,23 @@
   "sort_order": 9,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "09ad19fc-0c77-423d-a72b-ac13f919bc1a",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "4.2",
+  "title": "Data structures",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "09c04f27-7772-484b-9365-784c02ad698b",
@@ -1853,6 +1921,23 @@
   "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
+  "id": "0c7481d3-111f-424c-b64d-15632aff8b33",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "19.2",
+  "title": "Clean code",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "0c7d4d6f-d74d-4c23-b1e5-04b2bc3b7e14",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -2021,6 +2106,23 @@
   "sort_order": 2,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "0e13a202-5fe6-4683-8675-ed41f351d528",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "15.1",
+  "title": "Algorithm design",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "0e365301-22db-462d-bd6d-b851c1a8b004",
@@ -2293,6 +2395,23 @@
   "sort_order": 10,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "0f3abf01-e1f4-4907-b54a-73cdbc02d4da",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "5.6",
+  "title": "Astrophysics and Cosmology",
+  "area": "Unit 5",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "951a9f6d-eb5f-432b-96ae-e03865028af1",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "0f3e9809-b837-4a8c-99f8-b309e4df6566",
@@ -3298,6 +3417,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "147c20c5-9dff-4379-8a72-c04af16c6ce2",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P3.6",
+  "title": "Numerical methods",
+  "area": "Unit P3",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "14faa8a3-f234-408e-aca0-0e812aaa0e73",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -3432,6 +3568,23 @@
   "sort_order": 40,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "15f0efc1-8863-486b-b221-14e4ee5e73de",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "4.3",
+  "title": "Abstract data types (ADTs)",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "15fd5fd5-2e44-4313-8e0b-2e9180853f40",
@@ -4063,6 +4216,23 @@
   "updated_at": "2026-11-11 11:03:55.201477+00"
  },
  {
+  "id": "1a22846c-b06c-4371-9eb1-6a214f95795f",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "S1.6",
+  "title": "The Normal distribution",
+  "area": "Unit S1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "1a2eda13-c911-4fe9-91d3-87701abbcaaa",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -4522,6 +4692,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "1c524349-7721-45bd-bdf7-8c00d0c9fce0",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.7",
+  "title": "Differentiation",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "1c5ddf59-abae-457e-84f7-0a2a761e0e72",
   "board": "Edexcel",
   "spec_code": "4CP0",
@@ -4537,6 +4724,23 @@
   "sort_order": 11,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "1caffd75-1835-4bd5-ad6b-6029cabe78c1",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "6.3",
+  "title": "Planning",
+  "area": "Unit 6",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "7980b30e-d965-4217-9867-14d7723521ca",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "1cc8a43e-7d75-4cb7-9e57-32298dd217f9",
@@ -4794,6 +4998,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "1e5d8757-c17f-4c27-af6e-f405c7a558b9",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "M1.3",
+  "title": "Kinematics of a particle moving in a straight line",
+  "area": "Unit M1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "1eb0ca76-2b9b-4dec-bc09-45432fa0fc49",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -4911,6 +5132,23 @@
   "sort_order": 3,
   "created_at": "2026-11-03 06:12:38.063587+00",
   "updated_at": "2026-11-11 11:03:55.201477+00"
+ },
+ {
+  "id": "1f374d39-c98f-4903-b54c-0e23814d18e7",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "17.1",
+  "title": "Fundamental concepts",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "1f458db2-8cd7-4f59-a61f-61159367658b",
@@ -5098,6 +5336,23 @@
   "sort_order": 18,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "205c2fcc-b333-4b27-9b55-810dd268575f",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "12.1",
+  "title": "Networking",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "20a2c70b-562c-4cd7-8cd9-ae223f1a718b",
@@ -5508,6 +5763,40 @@
   "updated_at": "2026-10-21 09:08:26.998952+00"
  },
  {
+  "id": "2369611b-297b-443f-915a-3cfa0e168d54",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.2",
+  "title": "Algebra and functions",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
+  "id": "2388c623-843c-4c13-83bf-342f0a195ee8",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "6.3",
+  "title": "Tools",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 16,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "23a5143b-b4a3-4bd3-a4be-790fa19383e3",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -5676,6 +5965,23 @@
   "sort_order": 49,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "25145dce-bd85-41e9-ace5-ce8cd32c8c50",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "1.1",
+  "title": "Computer architecture",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "252248c7-a749-41ba-93c7-716f46597c2e",
@@ -5933,6 +6239,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "264b8f8b-8f58-405c-b4f0-d632a57d4aaf",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.6",
+  "title": "Trigonometry",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "2672b1a9-efaf-49d6-8023-ee4c03f7d11a",
   "board": "CAIE",
   "spec_code": "0625",
@@ -5982,6 +6305,23 @@
   "sort_order": 4,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "270b3f82-6ca9-4a98-a051-71878acaca1d",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "4.4",
+  "title": "Electric and Magnetic Fields",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "617d865b-b7e8-4afc-a8c1-b3808246640d",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "271d620a-d806-4d84-a718-3e3377741434",
@@ -6186,6 +6526,23 @@
   "sort_order": 3,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "28b30199-a45f-46a7-a748-e3ae3b477b61",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "M1.2",
+  "title": "Vectors in mechanics",
+  "area": "Unit M1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "2924f006-ae0f-4456-a1ea-0868cc9f563e",
@@ -6630,6 +6987,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "2c4c46e0-d543-4d8b-ba1b-237eef59d66d",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "M1.5",
+  "title": "Statics of a particle",
+  "area": "Unit M1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "2c62c017-8031-4438-9cd2-5dd8dfc0fb0a",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -7021,6 +7395,40 @@
   "updated_at": "2026-11-11 11:18:20.428517+00"
  },
  {
+  "id": "2ecd2826-e8f2-47b2-903d-bf5af734655c",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "12.3",
+  "title": "Cybersecurity",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
+  "id": "2eeaab6e-db0b-4461-a33b-489352efa44a",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "10.3",
+  "title": "Search and sort algorithms",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "2eef6a98-742f-4540-9692-8f5a96425361",
   "board": "CAIE",
   "spec_code": "9702",
@@ -7395,6 +7803,40 @@
   "updated_at": "2026-10-19 11:43:08.568492+00"
  },
  {
+  "id": "3131845d-9e1e-46a6-9e6f-e2cd7db3588c",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "10.1",
+  "title": "Computational thinking",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
+  "id": "3138e384-4780-4ba7-9207-8c3c40be930a",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "5.3",
+  "title": "Boolean logic",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "314d7078-68f0-425a-b332-48a37286367d",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -7616,6 +8058,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "328edf65-62d4-4705-a09d-2e93db4ec34b",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "4.3",
+  "title": "Further Mechanics",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "617d865b-b7e8-4afc-a8c1-b3808246640d",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "32983257-1bef-4ca9-9782-012f3b69a4ed",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -7767,6 +8226,23 @@
   "sort_order": 28,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "3379fb28-c4f5-417b-9bb4-774a4825eeea",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.4",
+  "title": "Sequences and series",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "337c4394-d9e7-4028-80a6-5f6c7b6df1fd",
@@ -8126,6 +8602,23 @@
   "updated_at": "2026-11-11 11:18:21.233432+00"
  },
  {
+  "id": "3528de2b-777e-4f7c-a02c-e6f505b0aeb5",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "8.3",
+  "title": "Relational databases",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "352e6a68-a073-4342-bc67-987f3d8fbc32",
   "board": "Edexcel",
   "spec_code": "4PH1",
@@ -8245,6 +8738,23 @@
   "updated_at": "2026-11-11 11:03:55.201477+00"
  },
  {
+  "id": "362bb03d-218b-4d37-b9a3-5d0af98b40fb",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "S1.5",
+  "title": "Discrete random variables",
+  "area": "Unit S1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "363c9091-6c87-4029-85bf-9d55779c431a",
   "board": "OxfordAQA",
   "spec_code": "9201",
@@ -8362,6 +8872,23 @@
   "sort_order": 13,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "3791bf86-516f-4e44-a4b6-7b29cb25e4ec",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "21.2",
+  "title": "Shortest path and compression",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 9,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "37be70a2-e500-43ff-9817-8f4de738c945",
@@ -8498,6 +9025,23 @@
   "sort_order": 4,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "388e8720-a40c-4ece-8f0f-4d4ac784034e",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "10.2",
+  "title": "Implementing algorithms",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "38c60840-99ab-436e-879c-5387bc78225f",
@@ -9008,6 +9552,23 @@
   "sort_order": 4,
   "created_at": "2026-11-01 04:13:48.780575+00",
   "updated_at": "2026-11-01 04:13:48.780575+00"
+ },
+ {
+  "id": "3c46025c-e753-449f-8e1f-a7e279d2424c",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "15.2",
+  "title": "Algorithms",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "3c5bb82e-08cd-418c-8d22-b16f07a7d02a",
@@ -9860,6 +10421,23 @@
   "updated_at": "2026-10-30 19:08:20.174536+00"
  },
  {
+  "id": "42b0997d-283d-4e43-9588-acbeafd1d645",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "2.2",
+  "title": "Binary arithmetic",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "42cd41e7-356c-4f8d-8cb4-f3daa583ab82",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -10064,6 +10642,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "444ac617-4ea5-46ab-afe4-f4ffc138498d",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "6.5",
+  "title": "Analysis",
+  "area": "Unit 6",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "7980b30e-d965-4217-9867-14d7723521ca",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "444c3afd-7a1f-4d8b-94aa-cdcc10f6ded2",
   "board": "OxfordAQA",
   "spec_code": "9630",
@@ -10183,6 +10778,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "44a5684b-29a1-4bdf-8077-7edcc1e80d0f",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P1.4",
+  "title": "Differentiation",
+  "area": "Unit P1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "0a3b2e70-ac7f-4eb8-a87b-030d633f29d0",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "44b51dd1-816a-4e78-b599-4fc8fa8cebcb",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -10251,6 +10863,23 @@
   "updated_at": "2026-10-30 19:08:19.066404+00"
  },
  {
+  "id": "46178af9-ee60-4c24-bc54-e389616d7be3",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "S2.2",
+  "title": "Continuous random variables",
+  "area": "Unit S2",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "ce998fb7-ef00-465e-8bac-479ba57570c4",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "461cf768-1017-42b5-a50a-b9d1226a6d6a",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -10266,6 +10895,23 @@
   "sort_order": 1,
   "created_at": "2026-11-03 07:45:14.331762+00",
   "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "4654c039-c2d8-4ea0-8dce-5ce75a93edcb",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "6.2",
+  "title": "Artificial intelligence (AI)",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 15,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "468ce555-0206-4ccc-8c34-a1677695e9b5",
@@ -10334,6 +10980,23 @@
   "sort_order": 144,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "46fa807f-59cf-4451-ad44-8bceed66c279",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "15.3",
+  "title": "Algorithmic efficiency",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 11,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "477249b4-45b0-4791-9daf-45a9deea0de4",
@@ -10472,6 +11135,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "48c92a6c-7b07-48c9-aab8-89428085bebd",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "18.1",
+  "title": "Data handling methods",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "48d04911-bcfd-4b27-a752-432764031412",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -10538,6 +11218,23 @@
   "sort_order": 36,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "4958b250-430e-403c-be42-7f2331018d14",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.5",
+  "title": "Exponentials and logarithms",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "495d90a3-b1ff-41c4-8a94-900b0c629ad1",
@@ -11084,6 +11781,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "4f7ba103-98d0-4728-aa1d-d218af22285a",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "5.1",
+  "title": "Tools and techniques",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "4fd2e367-d4a1-4648-afcf-9cb1e46751d9",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11611,6 +12325,23 @@
   "updated_at": "2026-10-21 09:08:28.88725+00"
  },
  {
+  "id": "53813035-4664-4a9a-ad35-a83c9a7c13c5",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "S2.1",
+  "title": "The Binomial and Poisson distributions",
+  "area": "Unit S2",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "ce998fb7-ef00-465e-8bac-479ba57570c4",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "5397cba6-69da-4f16-a0ae-8195839645b9",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -11864,6 +12595,23 @@
   "sort_order": 232,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "54ebc0fb-871a-405d-a42d-d26b3ec11066",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "S1.1",
+  "title": "Mathematical models in probability and statistics",
+  "area": "Unit S1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "55088fac-6a36-4fbc-bca9-34cc375c23d3",
@@ -12308,6 +13056,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "58b0ee6d-9687-4d06-b860-d0eec47c127b",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "10.4",
+  "title": "Recursion",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 10,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "58d6d9e8-bd65-4d3c-9861-64fcec9f44e8",
   "board": "Edexcel",
   "spec_code": "4CP0",
@@ -12393,6 +13158,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "592156d0-f8b0-4097-97e6-7c3c3807e446",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.4",
+  "title": "Binomial expansion",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "594d45ac-828e-42f3-b4b9-7111e3a93878",
   "board": "Edexcel",
   "spec_code": "4MA1",
@@ -12444,6 +13226,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "59ac6b86-d309-4b29-b020-50b1ddd54457",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "S1.3",
+  "title": "Probability",
+  "area": "Unit S1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "59c772f9-adca-4c13-8cd8-70c304257f70",
   "board": "CAIE",
   "spec_code": "0610",
@@ -12478,6 +13277,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "59df44e7-2fa5-43bf-ba60-32046abcc0c1",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P1.3",
+  "title": "Trigonometry",
+  "area": "Unit P1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "0a3b2e70-ac7f-4eb8-a87b-030d633f29d0",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "59ecb16a-c7dd-4f86-af90-37a37b75b632",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -12493,6 +13309,23 @@
   "sort_order": 17,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "5a0ca892-ffed-4986-a7bd-c313bebf5bc6",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "1.2",
+  "title": "The operating system (OS)",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "5a1eee50-a250-42af-80ee-140fe68c061c",
@@ -12782,6 +13615,23 @@
   "sort_order": 152,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "5d2b34a1-4636-4f73-92fe-1f684405059d",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "S1.4",
+  "title": "Correlation and regression",
+  "area": "Unit S1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "5d2e0e7f-3dcc-4847-9202-f1685d89ff34",
@@ -13702,6 +14552,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "62ebd47b-d200-4b9f-925d-1dac19200a5c",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "8.1",
+  "title": "Data types and structures",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "6307a172-a75c-4154-99c5-d1254df691de",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -13787,6 +14654,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "63649a8d-ef8a-4d95-9ed1-822eb9f7cd8a",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "M1.6",
+  "title": "Moments",
+  "area": "Unit M1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "636e6516-32cb-4d3b-9ee2-f6671711e675",
   "board": "CAIE",
   "spec_code": "9618",
@@ -13853,6 +14737,40 @@
   "sort_order": 14,
   "created_at": "2026-10-19 11:43:02.354416+00",
   "updated_at": "2026-10-19 11:43:02.354416+00"
+ },
+ {
+  "id": "63b4f474-f0c5-40f9-929a-7acff27f96ec",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "3.3",
+  "title": "Planning",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "b38a35d3-b563-47b2-836a-92eecaee94a5",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
+  "id": "63d3ba04-6a62-4373-bd2e-e7b23889d4a6",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "5.3",
+  "title": "Thermodynamics",
+  "area": "Unit 5",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "951a9f6d-eb5f-432b-96ae-e03865028af1",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "6442a794-3ce7-46a3-96a4-40b050e9f5e7",
@@ -14076,6 +14994,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "66a6ca6c-e76c-46c7-93ee-ce423f631665",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "15.4",
+  "title": "Boolean logic",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 12,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "66cae0ce-8794-447b-b683-54a7ae8833b6",
   "board": "CAIE",
   "spec_code": "0610",
@@ -14176,6 +15111,23 @@
   "sort_order": 23,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "675f36fe-ab6a-4e1e-a438-b09952bbd034",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "3.5",
+  "title": "Processing Results",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "b38a35d3-b563-47b2-836a-92eecaee94a5",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "676a950a-bb87-400f-8ce3-236dda873aaa",
@@ -14329,6 +15281,23 @@
   "sort_order": 168,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "68bc736a-322e-4acd-8199-5fa5af3b67fb",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.1",
+  "title": "Proof",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "68cb4faa-d24f-4f0b-96c5-b98843860a63",
@@ -14841,6 +15810,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "6d8a73ee-56b7-49fe-a309-7153d6e43a1f",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "9.1",
+  "title": "Program design",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "6d94ae22-8761-4829-bd26-6c39100bb75c",
   "board": "Edexcel",
   "spec_code": "4MA1",
@@ -15077,6 +16063,23 @@
   "sort_order": 41,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "7053a698-7c54-4c48-b8de-19f4e8843a65",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.5",
+  "title": "Differentiation",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "70670741-c83f-4e20-95ae-babc16b5d7a1",
@@ -15504,6 +16507,23 @@
   "updated_at": "2026-11-01 04:13:48.780575+00"
  },
  {
+  "id": "73f83129-0a69-418c-8d79-01e06b24ed94",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "14.1",
+  "title": "Abstract data types (ADTs)",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "740088d7-3b8d-4d8c-80fc-52e13c5a2915",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -15827,6 +16847,23 @@
   "updated_at": "2026-11-11 11:18:20.792254+00"
  },
  {
+  "id": "7659d1ae-8e1f-4e16-9394-6e4fe358c9dc",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "4.1",
+  "title": "Relational databases",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "767178a0-8e15-4cf3-93d1-042912cfbbde",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -15910,6 +16947,40 @@
   "sort_order": 52,
   "created_at": "2026-10-09 16:36:44.7663+00",
   "updated_at": "2026-10-09 20:19:00.345177+00"
+ },
+ {
+  "id": "76e8ce11-536c-4c68-8c6c-fceda1e236f6",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "M1.4",
+  "title": "Dynamics of a particle moving in a straight line or plane",
+  "area": "Unit M1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
+  "id": "76ee6c13-987d-434d-9be3-792d7f8cfc36",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P3.5",
+  "title": "Integration",
+  "area": "Unit P3",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "770e1e46-b337-4f73-90d2-020652bb7d92",
@@ -16779,6 +17850,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "7c6423af-f847-4145-9054-2455af611ea9",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "9.3",
+  "title": "Functionality",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "7cdc223a-46a2-48dc-aa0e-9adbe34a24cb",
   "board": "Edexcel",
   "spec_code": "4PH1",
@@ -17578,6 +18666,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "82b9e58a-ddb8-45d9-ac01-03fba6bcf9d2",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "1.4",
+  "title": "Materials",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "2315d539-17f4-4ce4-a766-7cab8b73b36a",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "82ecfb16-dcb2-4602-b85d-a775b4db564b",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -17663,6 +18768,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "83185029-d268-41ee-a810-3d54489d6861",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "2.4",
+  "title": "Electric Circuits",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "bdddcff6-2cba-4e37-adea-1a4f49aac75e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "83678357-4052-45fe-b797-c0e5c43ce306",
   "board": "Edexcel",
   "spec_code": "4MA1",
@@ -17746,6 +18868,23 @@
   "sort_order": 39,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "83d3e8e8-6301-46dd-b05c-5f54a281d98b",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "21.1",
+  "title": "Sorting algorithms",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 8,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "83fdb3b8-b93b-4fac-afae-6988e6dd5b03",
@@ -18156,6 +19295,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "869fe6bb-cbe6-4d33-b7d7-70fe55922654",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.3",
+  "title": "Coordinate geometry in the (x, y) plane",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "86c9208f-3a5d-4b13-af57-d4cbbd6f810e",
   "board": "CAIE",
   "spec_code": "0610",
@@ -18462,6 +19618,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "889d06ea-985d-47cc-a963-fcc56690134e",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "3.1",
+  "title": "Network fundamentals",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "88acfa7b-ea8b-480d-bc1a-eeeb5c484d54",
   "board": "Edexcel",
   "spec_code": "4MA1",
@@ -18564,6 +19737,23 @@
   "updated_at": "2026-11-02 13:42:11.821264+00"
  },
  {
+  "id": "89459f2f-d9a2-4263-ad69-f10b6c0c144c",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "S2.4",
+  "title": "Hypothesis tests",
+  "area": "Unit S2",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "ce998fb7-ef00-465e-8bac-479ba57570c4",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "8970e75f-7977-44bb-a426-068c280e2870",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -18647,6 +19837,23 @@
   "sort_order": 1,
   "created_at": "2026-11-02 13:42:11.821264+00",
   "updated_at": "2026-11-02 13:42:11.821264+00"
+ },
+ {
+  "id": "89f3f941-0e24-4ab1-a241-84b225b12f46",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.6",
+  "title": "Integration",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "8a08b7b7-bc34-4dc2-a56e-c6ea71f934d8",
@@ -19397,6 +20604,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "8e4b1a06-b1fb-41e8-972c-18d2254d1d80",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "16.2",
+  "title": "Professionalism",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "8e5a8a37-e496-4dcf-8b90-7f0b49ae1f49",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -19667,6 +20891,23 @@
   "sort_order": 17,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "908771ac-0680-4fe1-8ee3-279f65f81f08",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "5.4",
+  "title": "Nuclear Decay",
+  "area": "Unit 5",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "951a9f6d-eb5f-432b-96ae-e03865028af1",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "908b7f1d-0921-476a-92d2-f08aacd4f235",
@@ -22321,6 +23562,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "a4ad2160-7cb4-4e14-891d-d7f588ddca5f",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "2.1",
+  "title": "Numbers",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "a4dd866d-5798-4f0d-a098-824cfaa9699c",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -22370,6 +23628,23 @@
   "sort_order": 2,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "a554b19f-b5fc-4086-b83f-b1a24b59a5b9",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "M1.1",
+  "title": "Mathematical models in mechanics",
+  "area": "Unit M1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "a5719094-95fb-4daf-be17-c56cc8450bff",
@@ -22610,6 +23885,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "a6a2d83f-f4c5-4264-8e3f-cecbe4dbb32f",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "12.4",
+  "title": "Computing paradigms",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "a6b89ac8-eaaf-4bb8-96b2-2818037ae3ca",
   "board": "OxfordAQA",
   "spec_code": "9620",
@@ -22642,6 +23934,23 @@
   "sort_order": 310,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "a6d73e38-c6df-475e-b47f-659497425e98",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P3.1",
+  "title": "Algebra and functions",
+  "area": "Unit P3",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "a6eb1655-f1da-445c-b466-22da0da27aed",
@@ -22880,6 +24189,23 @@
   "sort_order": 13,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "a86b63b4-abb7-4524-ae41-c1ff0b189028",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "12.2",
+  "title": "The Internet of Things (IoT)",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "a86d9b08-eb19-4daf-8b3f-58e3b41a1544",
@@ -23426,6 +24752,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "ab0efd04-490c-4deb-828b-87dfe685496e",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "19.3",
+  "title": "Functionality",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "ab476b17-bf2b-47b1-934e-8793b9fd5db4",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -23441,6 +24784,23 @@
   "sort_order": 5,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "ab514560-6ad3-43db-84f3-04c6db8a3105",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P1.1",
+  "title": "Algebra and functions",
+  "area": "Unit P1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "0a3b2e70-ac7f-4eb8-a87b-030d633f29d0",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "ab5e5462-d36b-4b08-b407-4242a81715a1",
@@ -23543,6 +24903,23 @@
   "sort_order": 28,
   "created_at": "2026-10-21 09:08:26.998952+00",
   "updated_at": "2026-10-21 09:08:26.998952+00"
+ },
+ {
+  "id": "ac07b38b-a940-482f-ab20-d6b57249579e",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.3",
+  "title": "Coordinate geometry in the (x, y) plane",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "ac33eb53-bd13-458d-b5fe-bfb625fd62e6",
@@ -23713,6 +25090,23 @@
   "sort_order": 27,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "ace78957-15ee-47d2-92ee-f3a8812dd052",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "13.1",
+  "title": "Types of programming languages",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "ad123136-54ab-4c60-abd1-3d405b6326df",
@@ -23987,6 +25381,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "aee6b2c8-7afb-411c-8e50-728fa80f22b5",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "1.3",
+  "title": "Mechanics",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "2315d539-17f4-4ce4-a766-7cab8b73b36a",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "aee94e18-6728-4373-919c-98d9e66dda9b",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -24019,6 +25430,23 @@
   "sort_order": 12,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "af3c92a7-b147-4dac-824a-48b2b812fd99",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.2",
+  "title": "Algebra and functions",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "af53d573-c435-4e85-9825-cd5f7b537cea",
@@ -24257,6 +25685,23 @@
   "sort_order": 59,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "b07ee047-e583-4578-a47d-7ffc377a4144",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P1.2",
+  "title": "Coordinate geometry in the (x, y) plane",
+  "area": "Unit P1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "0a3b2e70-ac7f-4eb8-a87b-030d633f29d0",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "b0874cbe-9b4a-4aa0-b98e-872dae9ad246",
@@ -24531,6 +25976,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "b1f851e7-4cb4-47e3-a478-4ca171086e3e",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "S1.2",
+  "title": "Representation and summary of data",
+  "area": "Unit S1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "1b328b71-d415-49c9-9f8f-be9696f24367",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "b2102290-6c35-4ac0-89f3-15032b3710af",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -24616,6 +26078,23 @@
   "updated_at": "2026-11-11 11:03:55.201477+00"
  },
  {
+  "id": "b2dccfb3-73b9-41af-8cfe-e30506f14c08",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "6.4",
+  "title": "Implementation and Measurements",
+  "area": "Unit 6",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "7980b30e-d965-4217-9867-14d7723521ca",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "b2e5b7c0-62e5-4310-8cee-b6d4a34b4912",
   "board": "OxfordAQA",
   "spec_code": "9660",
@@ -24631,6 +26110,23 @@
   "sort_order": 3,
   "created_at": "2026-11-03 07:45:14.331762+00",
   "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "b2ee8192-e19a-4121-82cf-6d8575555913",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P3.3",
+  "title": "Exponential and logarithms",
+  "area": "Unit P3",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "b3174c8c-7996-445d-89c4-56e8c3293820",
@@ -25704,6 +27200,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "bb08200d-ccb5-4b3d-b3bc-8d43087fc333",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "5.4",
+  "title": "Programming paradigms",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "bb19b2ca-35d9-49bc-b368-7e009470a4f7",
   "board": "Edexcel",
   "spec_code": "4PH1",
@@ -25940,6 +27453,23 @@
   "sort_order": 26,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "bd53475f-a8e4-49fd-94ec-5de4f1f53d69",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "9.2",
+  "title": "Clean code",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 5,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "bd586ed6-47e4-437e-b46d-18c65bffd9eb",
@@ -27268,6 +28798,23 @@
   "updated_at": "2026-10-19 10:37:16.174172+00"
  },
  {
+  "id": "c6c0f5ee-a046-4a28-aadf-1479cbe693d2",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "19.1",
+  "title": "Program design",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "c6f42554-b0e2-44bc-99fd-f33d73e5d293",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -27948,6 +29495,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "cc89d857-835e-4fae-a03c-df69166401c6",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "3.4",
+  "title": "Implementation and measurements",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "b38a35d3-b563-47b2-836a-92eecaee94a5",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "cc9729cf-1829-4e45-952c-ae60112616ab",
   "board": "Edexcel",
   "spec_code": "9BI0",
@@ -28016,6 +29580,23 @@
   "updated_at": "2026-11-03 07:45:14.331762+00"
  },
  {
+  "id": "ccf8e487-02e0-4c46-814b-0d58cc72b9d2",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "17.2",
+  "title": "Creating solutions",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "cd3edf0d-e60a-4e8b-9bb0-3400099e1029",
   "board": "Edexcel",
   "spec_code": "4MA1",
@@ -28031,6 +29612,23 @@
   "sort_order": 14,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "cd45e01b-3477-4384-97a2-7660b09df178",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "16.1",
+  "title": "Emerging technologies",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 13,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "cd58bf2e-9914-4d4c-968b-ba658cb348bc",
@@ -28186,6 +29784,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "ce56424f-bb5a-46cd-affb-19cc06f262b0",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "S2.3",
+  "title": "Continuous distributions",
+  "area": "Unit S2",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "ce998fb7-ef00-465e-8bac-479ba57570c4",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "ce7585b1-059f-437f-ab3f-95caeb16d883",
   "board": "OxfordAQA",
   "spec_code": "9610",
@@ -28252,6 +29867,23 @@
   "sort_order": 50,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "ced461ab-3f7e-476d-b61c-2025eef54964",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P2.1",
+  "title": "Proof",
+  "area": "Unit P2",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "22df34aa-e81a-4a03-8095-7a3960791392",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "cf25e72b-bd95-472a-a7a2-087a901fc01b",
@@ -28354,6 +29986,23 @@
   "sort_order": 294,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "cff3007f-5f0c-4904-ac31-e21cca416d1f",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "18.2",
+  "title": "Methods to represent and handle ADTs",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "cffb2c7d-1aa6-4db2-a502-73038aa35f2d",
@@ -28866,6 +30515,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "d38866e7-63f7-4794-8d35-7b17477578a7",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "6.1",
+  "title": "Data science",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 14,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "d39df885-84fd-458b-ad2f-278410e18681",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -29325,6 +30991,23 @@
   "updated_at": "2026-10-09 20:19:00.345177+00"
  },
  {
+  "id": "d64188f1-1801-4020-9c2a-cdada838b240",
+  "board": "Edexcel",
+  "spec_code": "XMA01",
+  "level": "AS",
+  "code": "P1.5",
+  "title": "Integration",
+  "area": "Unit P1",
+  "tier": "both",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "topic_id": "0a3b2e70-ac7f-4eb8-a87b-030d633f29d0",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "d656f29a-df77-4d16-ab69-d247ef32f2c5",
   "board": "Edexcel",
   "spec_code": "4BI1",
@@ -29563,6 +31246,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "d7467eba-402b-42bf-964a-e06d3d45d682",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "2.3",
+  "title": "Text",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 4,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "d75da786-7d80-4a68-9e05-e466d16f1ff3",
   "board": "Edexcel",
   "spec_code": "9CH0",
@@ -29629,6 +31329,23 @@
   "sort_order": 32,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "d7a15ef6-2518-43a9-84ec-8eb1d1210eee",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "7.1",
+  "title": "Constructs",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "d7b9952d-3bec-45a2-ad3f-9bc1fb62c6ba",
@@ -30056,6 +31773,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "da8971b7-bc5d-45ec-8858-1cf881115598",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "5.5",
+  "title": "Oscillations",
+  "area": "Unit 5",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "951a9f6d-eb5f-432b-96ae-e03865028af1",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "dac14fbf-7a3f-4e71-8bf6-fa342aa560ed",
   "board": "CAIE",
   "spec_code": "0610",
@@ -30156,6 +31890,23 @@
   "sort_order": 5,
   "created_at": "2026-11-03 07:45:14.331762+00",
   "updated_at": "2026-11-03 07:45:14.331762+00"
+ },
+ {
+  "id": "db103186-a00e-44fe-9b1e-17a3dbb3edf1",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "3.2",
+  "title": "Encryption",
+  "area": "Unit 1",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "4e4970ff-3cd2-4870-b148-c86cf3bab789",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "db3475cb-99aa-4a38-9db9-f56be644eea1",
@@ -30649,6 +32400,40 @@
   "sort_order": 64,
   "created_at": "2026-10-19 09:09:57.502906+00",
   "updated_at": "2026-10-19 10:37:16.174172+00"
+ },
+ {
+  "id": "ddfd7d8c-c973-45eb-a129-a948ecfc8638",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "11.2",
+  "title": "The operating system",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
+  "id": "de1c1de9-60b7-441e-bf85-21279f9d35ae",
+  "board": "Edexcel",
+  "spec_code": "XCP01",
+  "level": "AS",
+  "code": "8.2",
+  "title": "Data handling methods",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "52d36968-b946-47dc-bb6f-ec20e23c2ec5",
+  "topic_id": "55ec9cda-fac4-4d8b-b38d-d7093787d9b8",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "de1fc606-3ffd-46ac-b509-c55008eda05f",
@@ -31363,6 +33148,23 @@
   "sort_order": 4,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "e31e3ebf-d21e-40e2-816b-a7fbc447c54b",
+  "board": "Edexcel",
+  "spec_code": "YPH11",
+  "level": "A2",
+  "code": "4.5",
+  "title": "Nuclear and Particle Physics",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "6d4d8515-38e4-4934-9689-ad9fcc469245",
+  "topic_id": "617d865b-b7e8-4afc-a8c1-b3808246640d",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 2,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "e35b5294-1b63-4ef0-befa-a2d98f3b167b",
@@ -32283,6 +34085,23 @@
   "updated_at": "2026-10-19 10:37:19.3141+00"
  },
  {
+  "id": "e891c564-7738-4e9e-be66-f2ec8a792d7c",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P4.7",
+  "title": "Vectors",
+  "area": "Unit P4",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "2ad35fca-db64-4168-93b4-04a033079f2f",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 6,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "e8922323-64c9-4adf-a31a-4fe7f584254c",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -32383,6 +34202,23 @@
   "sort_order": 169,
   "created_at": "2026-10-19 09:10:11.108528+00",
   "updated_at": "2026-10-19 10:37:19.3141+00"
+ },
+ {
+  "id": "e8ea9be5-c95c-48fb-b670-88f1978db123",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "20.1",
+  "title": "Object-oriented programming (OOP) and functional programming",
+  "area": "Unit 4",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "785eba1d-b49b-4533-8fb1-ee9909b3496e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 7,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "e93c3445-f60b-4fe8-8952-e8aafe6c262a",
@@ -32859,6 +34695,23 @@
   "sort_order": 6,
   "created_at": "2026-11-11 11:18:20.792254+00",
   "updated_at": "2026-11-11 11:18:20.792254+00"
+ },
+ {
+  "id": "ed34308b-4e33-4552-928a-eee1c334cfdc",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P3.4",
+  "title": "Differentiation",
+  "area": "Unit P3",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 3,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "ed3cc4db-bf36-4289-b4fc-7d02227f9ec7",
@@ -33626,6 +35479,23 @@
   "updated_at": "2026-11-18 08:47:14.985505+00"
  },
  {
+  "id": "f2f65815-7bda-46c2-b98d-7c51c8728706",
+  "board": "Edexcel",
+  "spec_code": "YCP01",
+  "level": "A2",
+  "code": "11.1",
+  "title": "Computer architecture",
+  "area": "Unit 3",
+  "tier": "both",
+  "subject_level_id": "01b6cff3-050a-4063-8f88-0908d3cbf6c8",
+  "topic_id": "0a50449a-45a4-4254-aa37-2aa5584d2246",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
+ },
+ {
   "id": "f3696ee0-7275-4d3e-b20f-56d81a31abbc",
   "board": "Edexcel",
   "spec_code": "4CH1",
@@ -33896,6 +35766,23 @@
   "sort_order": 25,
   "created_at": "2026-11-18 08:47:14.985505+00",
   "updated_at": "2026-11-18 08:47:14.985505+00"
+ },
+ {
+  "id": "f507c9b7-b7cd-4409-908a-a8aa8d95567d",
+  "board": "Edexcel",
+  "spec_code": "XPH11",
+  "level": "AS",
+  "code": "2.3",
+  "title": "Waves and Particle Nature of Light",
+  "area": "Unit 2",
+  "tier": "both",
+  "subject_level_id": "bf07512b-ad40-48d7-aeeb-49f13ac22170",
+  "topic_id": "bdddcff6-2cba-4e37-adea-1a4f49aac75e",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  "syllabus_years": null,
+  "sort_order": 0,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "f513bc8d-8d61-4363-b9a5-ffb2d499196b",
@@ -35052,6 +36939,23 @@
   "sort_order": 37,
   "created_at": "2026-10-21 09:08:28.88725+00",
   "updated_at": "2026-10-21 09:08:28.88725+00"
+ },
+ {
+  "id": "fc969f6a-84ba-4bba-a149-03efc2b1187f",
+  "board": "Edexcel",
+  "spec_code": "YMA01",
+  "level": "A2",
+  "code": "P3.2",
+  "title": "Trigonometry",
+  "area": "Unit P3",
+  "tier": "both",
+  "subject_level_id": "cb06123b-b75a-40ce-95a9-2c5a61b3f665",
+  "topic_id": "6a2504cc-8c31-4355-a88d-36a4b3d44940",
+  "source_url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  "syllabus_years": null,
+  "sort_order": 1,
+  "created_at": "2026-11-28 13:21:19.514503+00",
+  "updated_at": "2026-11-28 13:21:19.514503+00"
  },
  {
   "id": "fcaa116f-cfba-462a-9a1e-e6190623b4f2",

@@ -9,18 +9,35 @@
  * (`paperManifest.generated.ts`) rather than typed in.
  *
  * The one thing that cannot be generated is the label. Measured 2026-11-10,
- * `past_papers.paper_number` holds **41 distinct strings** for what students call
+ * `past_papers.paper_number` holds **94 distinct strings** for what students call
  * four or five papers: `Paper 1`, `Paper 1 (12)`, `Paper 2 (22)`, `Paper 4 (42)`,
- * `Paper 6 (62)`. The bracketed part is the board's variant code — it is not a
- * different paper and must not become a separate filter option. `normalisePaper`
- * is the single rule that collapses them, and nothing else may re-implement it.
+ * `Paper 6 (62)`, `Paper 1H (8461/1H)`. The bracketed part is the board's variant
+ * code — it is not a different paper and must not become a separate filter option.
+ * `normalisePaper` is the single rule that collapses them, and nothing else may
+ * re-implement it.
+ *
+ * A bracket that names an **option** is the exception, because there it is not a
+ * variant code. OxfordAQA IAL Maths A2 sets two alternative Paper 2s — Statistics 2
+ * and Mechanics 2 — as `Paper 2 (Option A)` and `Paper 2 (Option B)`, and they are
+ * in `spec_papers` with 12 and 11 statements. Stripping the bracket merged 13
+ * Statistics notes with 16 Mechanics ones under one "Paper 2 · 29", so an Option A
+ * student was shown M2 notes under their paper.
  */
 
-/** "Paper 4 (42)" → "Paper 4"; "U6" → "Unit 6"; "  paper   2 " → "Paper 2"; unknown text kept. */
+/**
+ * "Paper 4 (42)" → "Paper 4"; "U6" → "Unit 6"; "  paper   2 " → "Paper 2";
+ * "Paper 2 (Option A)" stays, because an option is a different paper, not a
+ * variant code. Unknown text is kept.
+ */
 export function normalisePaper(raw: string | null | undefined): string {
   const text = String(raw ?? "").replace(/\s+/g, " ").trim();
   if (!text) return "";
-  // The variant code is always a trailing bracket group: (12), (22), (42), (62).
+  // An option label is a real paper: canonicalise it rather than drop the bracket.
+  // Kept apart from the variant rule below so every other bracket still strips.
+  const option = text.match(/^paper\s*([0-9]+|[ivx]+)\s*\(\s*option\s+([a-z0-9]+)\s*\)$/i);
+  if (option) return `Paper ${option[1].toUpperCase()} (Option ${option[2].toUpperCase()})`;
+  // The variant code is always a trailing bracket group: (12), (22), (42), (62),
+  // (8300/2F), (WBI11/01).
   const withoutVariant = text.replace(/\s*\([^)]*\)\s*$/, "").trim();
   const match = withoutVariant.match(/^paper\s*([0-9]+|[ivx]+)$/i);
   if (match) return `Paper ${match[1].toUpperCase()}`;
@@ -39,8 +56,11 @@ export function normalisePaper(raw: string | null | undefined): string {
 
 /** Numeric ordering for the selector, with unknown labels last and stable. */
 export function comparePapers(a: string, b: string): number {
+  // Reads the number even when a qualifier follows it, so "Paper 2 (Option A)"
+  // sits with Paper 2 instead of after every numbered paper; the tie is broken
+  // alphabetically, which puts the bare "Paper 2" first.
   const num = (label: string) => {
-    const match = label.match(/^Paper\s+(\d+)$/i);
+    const match = label.match(/^Paper\s+(\d+)/i);
     return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
   };
   return num(a) - num(b) || a.localeCompare(b);

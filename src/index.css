@@ -692,14 +692,33 @@
     line-height: 1.72;
   }
 
+  /* Measured 2026-11-28 on a 2,402-word note at 390 px: 31 paragraphs of 63
+     words, separated by 18.9 px — 0.61 of a line, so a ninth line of text and a
+     new paragraph looked the same. The gap is now ~0.8 line, and `pretty` stops
+     the single-word last line (`widows` read 4 of 31 before). */
   .cm-notes p {
-    margin: 1.05em 0;
+    margin: 1.35em 0;
+    text-wrap: pretty;
   }
 
-  /* 18.4px headings over 18px body had no hierarchy at all. */
-  .cm-notes h2,
+  .cm-notes > :first-child {
+    margin-top: 0;
+  }
+
+  /* Both levels were 20 px over an 18 px body and both sat 0.97 line above the
+     text — on the 10,435-word notes that is 36 h3 sections that read as one
+     long column. h2 now owns the section break, h3 only its own run. */
+  .cm-notes h2 {
+    margin-top: 2.4em;
+    margin-bottom: 0.4em;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
   .cm-notes h3 {
-    font-size: 1.25rem;
+    margin-top: 1.9em;
+    margin-bottom: 0.3em;
+    font-size: 1.15rem;
     line-height: 1.25;
   }
 

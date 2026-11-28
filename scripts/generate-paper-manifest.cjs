@@ -117,6 +117,10 @@ function query(sql, token) {
 function normalisePaper(raw) {
   const text = String(raw ?? "").replace(/\s+/g, " ").trim();
   if (!text) return "";
+  // An option label is a real paper (IAL Maths A2's two Paper 2s): keep the
+  // bracket. Every other trailing bracket is the board's variant code.
+  const option = text.match(/^paper\s*([0-9]+|[ivx]+)\s*\(\s*option\s+([a-z0-9]+)\s*\)$/i);
+  if (option) return `Paper ${option[1].toUpperCase()} (Option ${option[2].toUpperCase()})`;
   const withoutVariant = text.replace(/\s*\([^)]*\)\s*$/, "").trim();
   const match = withoutVariant.match(/^paper\s*([0-9]+|[ivx]+)$/i);
   if (match) return `Paper ${match[1].toUpperCase()}`;

@@ -3720,6 +3720,16 @@
   "slug": "movement-into-and-out-of-cells"
  },
  {
+  "id": "e7ee42db-a037-4666-b8d1-57270a654276",
+  "name": "Mechanics 1",
+  "description": "Edexcel IAL Mathematics M1 (WME01): kinematics, forces, moments and energy.",
+  "sort_order": 4,
+  "created_at": "2026-11-28 12:50:27.234349+00",
+  "updated_at": "2026-11-28 12:50:27.234349+00",
+  "subject_level_id": "fd6ddeb9-5678-4665-8612-8a88cf9dabf1",
+  "slug": "mechanics-1"
+ },
+ {
   "id": "e80eaaac-5cef-42b0-9957-f574944c5a62",
   "name": "Particle Physics",
   "description": null,

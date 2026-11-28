@@ -9,7 +9,9 @@
 // The mark scheme is the one board file we do serve, and it is free: a card whose
 // `has_mark_scheme` is true carries a "Mark scheme" button that streams the
 // stored PDF through `serve-material` (unwatermarked, unmodified, audit-logged).
-// No plan check. What is paid is the AI marker ("Submit for marking").
+// Marking is free too, but only for a named paper: "Submit for marking" scopes
+// the AI marker to that paper's own mark scheme, so there is no paid step on
+// this page and nothing to upsell (the paper-less marker lives on /ai-marker).
 //
 // Nothing here filters by the student's picked subjects. The archive is a
 // catalogue, not a personal dashboard: anonymous, free, student, teacher, parent
@@ -58,7 +60,6 @@ import { relatedTopicPapers } from "@/lib/topicPapers";
 import { ialPaperUnitForTopic } from "@/lib/ialPaperUnits";
 import { Highlight } from "@/components/Highlight";
 import { AlertCircle, Loader2, FileText, Search, ExternalLink, Clock, Trophy, Wand2 } from "lucide-react";
-import { SolvedPaperMarker } from "@/components/SolvedPaperMarker";
 import { MarkPaperDialog, type MarkablePaper } from "@/components/MarkPaperDialog";
 import { QueryError } from "@/components/QueryError";
 import { loadFailureMessage } from "@/lib/net";
@@ -847,16 +848,6 @@ export default function PastPapers() {
           )}
         </div>
       )}
-
-      {/* AI marking of an uploaded solved paper. It sits *below* the archive on
-          purpose: the full form (and the upgrade card a free account gets
-          instead) is ~700px tall, and above the grid it pushed the first paper
-          past the fold — the page read as "no past papers here" (measured
-          2026-11-16: first card at y=1041 on a 900px viewport). `compact` keeps
-          the locked case to one strip. */}
-      <div className="max-w-4xl mx-auto">
-        <SolvedPaperMarker title="Mark a solved past paper" compact />
-      </div>
 
       {/* Timed, paper-scoped practice. Saving an attempt awards XP server-side
           and refreshes the per-card best score. */}

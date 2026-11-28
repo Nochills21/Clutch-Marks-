@@ -778,16 +778,35 @@ export async function handler(req: Request): Promise<Response> {
     // of the paper rather than of the paid study desk. What stays plan-gated is
     // a free-form script with no paper behind it — the AI marker's general
     // "mark my work" surface, which is the product the plan actually sells.
-    const asksForPaper = Boolean(
-      body.paperRef &&
-        (body.paperRef.id || body.paperRef.markSchemeUrl || body.paperRef.title || body.paperRef.paperNumber),
-    );
+    //
+    // The paper is resolved here, from the id the client sent, because everything
+    // else in `paperRef` is free text. The first version of this exemption read
+    // the presence of `title` or `paperNumber` as "this is paper-scoped", so a
+    // free account could post an invented title and be marked for nothing; the
+    // title only ever reached the prompt. A quarantined paper is not a paper a
+    // student can sit (every read filters it), so it does not unlock the path.
+    const PAPER_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const requestedPaperId = typeof body.paperRef?.id === "string" ? body.paperRef.id.trim() : "";
+    let paper: { id: string; mark_scheme_url: string | null } | null = null;
+    if (requestedPaperId && PAPER_ID.test(requestedPaperId)) {
+      const { data, error } = await admin
+        .from("past_papers")
+        .select("id, mark_scheme_url")
+        .eq("id", requestedPaperId)
+        .is("quarantined_at", null)
+        .maybeSingle();
+      if (error) {
+        console.error("ai-correction: paper lookup failed:", error.message);
+        return json({ error: "AI marking is temporarily unavailable. Please try again shortly." }, 503);
+      }
+      paper = data ?? null;
+    }
 
     // ── plan gate ────────────────────────────────────────────────────
     // Fail closed. If the helper is missing (migration not applied) this is a
     // 503 rather than a 403 so the failure is not misreported to a paying
     // student as "you need to upgrade".
-    if (!isAdmin && !asksForPaper) {
+    if (!isAdmin && !paper) {
       const { data: hasPlan, error: planError } = await admin.rpc("has_active_plan", {
         _user_id: user.id,
       });
@@ -807,7 +826,7 @@ export async function handler(req: Request): Promise<Response> {
     }
     const subjectLevelId = body.subjectLevelId ?? null;
 
-    const paperRef = (body.paperRef ?? null) as
+    const clientPaper = (body.paperRef ?? null) as
       | {
         id?: string;
         title?: string;
@@ -817,6 +836,12 @@ export async function handler(req: Request): Promise<Response> {
         markSchemeUrl?: string | null;
       }
       | null;
+    // When the row exists, its own id and mark-scheme link are what the marker
+    // uses; the request's copies of those two fields are only for the paper-less
+    // form, where no row was found and the plan gate has already decided access.
+    const paperRef = paper
+      ? { ...(clientPaper ?? {}), id: paper.id, markSchemeUrl: paper.mark_scheme_url }
+      : clientPaper;
 
     const answerFiles: AnswerFile[] = (Array.isArray(body.answerFiles) ? body.answerFiles : [])
       .slice(0, MAX_ANSWER_FILES)

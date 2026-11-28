@@ -39,6 +39,23 @@ describe("normalisePaper", () => {
     expect(normalisePaper("Paper 3 (32)")).toBe("Paper 3");
   });
 
+  it("drops a code-shaped variant too, not only a bare number", () => {
+    // 2,244 archive rows carry the board's full paper code in that bracket.
+    expect(normalisePaper("Paper 1 (7357/1)")).toBe("Paper 1");
+    expect(normalisePaper("Paper 1H (8461/1H)")).toBe("Paper 1H");
+    expect(normalisePaper("Paper 2A (7712/2A)")).toBe("Paper 2A");
+    expect(normalisePaper("Unit 1 (WBI11/01)")).toBe("Unit 1");
+  });
+
+  it("keeps an option, because Statistics 2 and Mechanics 2 are different papers", () => {
+    // OxfordAQA IAL Maths A2 sets two alternative Paper 2s. Collapsing them put 16
+    // Mechanics notes under an Option A student's "Paper 2".
+    expect(normalisePaper("Paper 2 (Option A)")).toBe("Paper 2 (Option A)");
+    expect(normalisePaper("Paper 2 (Option B)")).toBe("Paper 2 (Option B)");
+    expect(normalisePaper("paper 2 (option b)")).toBe("Paper 2 (Option B)");
+    expect(normalisePaper("Paper 2 (Option A)")).not.toBe(normalisePaper("Paper 2 (Option B)"));
+  });
+
   it("keeps a clean label and fixes casing and spacing", () => {
     expect(normalisePaper("Paper 2")).toBe("Paper 2");
     expect(normalisePaper("  paper   1 ")).toBe("Paper 1");
@@ -68,7 +85,7 @@ describe("normalisePaper", () => {
   });
 
   it("is idempotent — normalising twice changes nothing", () => {
-    for (const raw of ["Paper 1 (12)", "Paper 6 (62)", "Component 2", "Paper 2"]) {
+    for (const raw of ["Paper 1 (12)", "Paper 6 (62)", "Component 2", "Paper 2", "Paper 2 (Option A)"]) {
       expect(normalisePaper(normalisePaper(raw))).toBe(normalisePaper(raw));
     }
   });
@@ -85,6 +102,15 @@ describe("comparePapers", () => {
 
   it("puts a label it cannot number last", () => {
     expect(["Component 2", "Paper 1"].sort(comparePapers)).toEqual(["Paper 1", "Component 2"]);
+  });
+
+  it("keeps an option beside its own paper number", () => {
+    expect(["Paper 3", "Paper 2 (Option B)", "Paper 2", "Paper 2 (Option A)"].sort(comparePapers)).toEqual([
+      "Paper 2",
+      "Paper 2 (Option A)",
+      "Paper 2 (Option B)",
+      "Paper 3",
+    ]);
   });
 });
 
@@ -195,6 +221,19 @@ describe("the generated manifest", () => {
     expect(PAPER_MANIFEST.length).toBeGreaterThan(20);
     const ids = new Set(PAPER_MANIFEST.map((entry) => entry.levelId));
     expect(ids.size).toBe(PAPER_MANIFEST.length);
+  });
+
+  it("keeps IAL Maths' two Paper 2 options apart", () => {
+    // The live case: 12 statements under Option A (S2), 11 under Option B (M2).
+    const a2 = PAPER_MANIFEST.find((entry) => entry.subjectSlug === "mathematics-ial" && entry.level === "A2");
+    expect(a2).toBeDefined();
+    const papers = Object.keys(a2!.papers);
+    expect(papers).toContain("Paper 2 (Option A)");
+    expect(papers).toContain("Paper 2 (Option B)");
+    expect(papers).not.toContain("Paper 2");
+    const a = new Set(a2!.papers["Paper 2 (Option A)"]);
+    const b = new Set(a2!.papers["Paper 2 (Option B)"]);
+    for (const topic of a) expect(b.has(topic)).toBe(false);
   });
 
   it("holds only normalised labels", () => {
