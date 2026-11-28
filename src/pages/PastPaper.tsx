@@ -104,6 +104,8 @@ export default function PastPaper() {
           "id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, drive_file_id, hosted_paper_key, official_paper_url, updated_at, has_mark_scheme, mark_scheme_url, topics(name, slug, subject_levels(level, subjects(name, slug)))",
         )
         .eq("id", paperId!)
+        // A quarantined row is not in the archive, so its page is not either.
+        .is("quarantined_at", null)
         .maybeSingle();
       if (error) throw error;
       return (data as PaperPageRow | null) ?? null;

@@ -62,6 +62,7 @@ from (
   join subjects s on s.id = sl.subject_id
   where coalesce(p.paper_number, '') <> ''
     and coalesce(t.slug, '') <> ''
+    and p.quarantined_at is null
     and s.is_active and sl.is_active
   group by 1, 2, 3, 4, 5
 ) x;
@@ -144,105 +145,38 @@ function build(specRows, archiveRows) {
     entry.papers[paper] = [...merged].sort();
   };
 
-  // Every spec paper, by normalised label, with an exact code to resolve against.
-  const specByLabel = new Map();
-  const specByCode = new Map();
-
+  // The specification answers every level it describes. A paper it models with
+  // no statements (practical papers: "Paper 3 (AS Practical)", "Unit 6 …") gets
+  // no entry: those papers are not split by topic, and the archive's guess at
+  // which topics they cover is what put a note under the wrong paper.
+  const specLevels = new Set(specRows.map((row) => row.level_id));
   for (const row of specRows) {
     const label = normalisePaper(row.paper);
     if (!label) {
       unmapped.add(String(row.paper));
       continue;
     }
-    const entry = entryFor(row);
-    const papers = row.topics ?? [];
-    const spec = { code: row.paper, label, hasStatements: papers.length > 0 };
-    const key = entry.levelId + "|" + label;
-    specByLabel.set(key, [...(specByLabel.get(key) ?? []), spec]);
-    specByCode.set(entry.levelId + "|" + row.paper, spec);
     // Normalised, because `paperFilter` normalises before it reads: an optioned
     // paper ("Paper 2 (Option A)") is one paper as far as the library is
     // concerned, and keeping the parenthetical here would be a label the filter
     // silently rewrites into a second "Paper 2" entry.
-    if (spec.hasStatements) add(entry, label, papers);
+    if ((row.topics ?? []).length) add(entryFor(row), label, row.topics);
   }
 
-  let archiveUsed = 0;
-  let archiveDropped = 0;
-  let ambiguous = 0;
-  const ambiguousLabels = new Set();
-  const archiveOnly = new Map(); // levelId -> label -> true
-
-  // The spec wins: an archived paper label whose spec paper has statements is
-  // ignored outright. Only a paper without statements (practical papers) may
-  // take its topics from the archive, and it keeps the spec's own label so the
-  // library and the paper page print the same words.
+  // Five qualifications have no `spec_papers` rows at all (the three English
+  // levels, chemistry-ial AS/A2), because their specifications were never
+  // imported. The archive is the only statement of their papers, so it is used
+  // there and nowhere else.
+  const fallback = new Set();
   for (const row of archiveRows) {
+    if (specLevels.has(row.level_id)) continue;
     const label = normalisePaper(row.paper);
     if (!label) {
       unmapped.add(String(row.paper));
       continue;
     }
-    const entry = entryFor(row);
-    const candidates = specByLabel.get(entry.levelId + "|" + label) ?? [];
-    const exact = specByCode.get(entry.levelId + "|" + String(row.paper).trim());
-
-    if (exact) {
-      if (exact.hasStatements) {
-        archiveDropped++;
-        continue;
-      }
-      archiveUsed++;
-      add(entry, exact.code, row.topics);
-      continue;
-    }
-
-    if (candidates.length === 0) {
-      // A paper the spec does not hold at all: its archive label is all we have.
-      archiveUsed++;
-      add(entry, label, row.topics);
-      archiveOnly.set(entry.levelId, { ...(archiveOnly.get(entry.levelId) ?? {}), [label]: true });
-      continue;
-    }
-
-    if (candidates.length === 1) {
-      // "Paper 1 (12)" in the archive is the spec's "Paper 1".
-      const [only] = candidates;
-      if (only.hasStatements) {
-        archiveDropped++;
-        continue;
-      }
-      archiveUsed++;
-      add(entry, only.code, row.topics);
-      continue;
-    }
-
-    // Two spec papers share this label (an optioned paper). Guessing between them
-    // would put a note under the wrong option; leaving it untagged is honest.
-    ambiguous++;
-    ambiguousLabels.add(`${entry.subjectSlug}/${entry.level}: ${row.paper}`);
-  }
-
-  // "Paper 1P" in the archive is the spec's "Paper 1" under the board's own
-  // code. When an archive-only label covers nothing its spec-named twin does not,
-  // it is a duplicate the library would offer as a second, identical filter.
-  for (const [levelId, labels] of archiveOnly) {
-    const entry = levels.get(levelId);
-    if (!entry) continue;
-    for (const label of Object.keys(labels)) {
-      const topics = entry.papers[label];
-      if (!topics) continue;
-      const duplicate = Object.entries(entry.papers).some(
-        ([other, otherTopics]) =>
-          other !== label &&
-          !labels[other] &&
-          topics.every((id) => otherTopics.includes(id)),
-      );
-      if (duplicate) {
-        delete entry.papers[label];
-        archiveDropped++;
-      }
-    }
+    fallback.add(row.subject_slug + "/" + row.level);
+    add(entryFor(row), label, row.topics);
   }
 
   return {
@@ -250,10 +184,7 @@ function build(specRows, archiveRows) {
       (a, b) => a.subjectSlug.localeCompare(b.subjectSlug) || a.level.localeCompare(b.level),
     ),
     unmapped: [...unmapped],
-    archiveUsed,
-    archiveDropped,
-    ambiguous,
-    ambiguousLabels: [...ambiguousLabels],
+    fallback: [...fallback].sort(),
   };
 }
 
@@ -272,15 +203,22 @@ function serialise({ levels }) {
 
   return `// GENERATED FILE — do not hand-edit.
 //
-// Which topics each paper examines, per subject+level, derived from
-// public.past_papers (a paper row names its topic). The notes library filters by
-// paper with this: a note belongs to a paper when its topic has that paper.
+// Which topics each paper examines, per subject+level, derived from the
+// specification (public.paper_statements -> a topic) — the same mapping the paper
+// pages render. The notes library filters and tags by paper with this: a note
+// belongs to a paper when its topic has that paper, so a note cannot be labelled
+// with a paper the specification does not examine it in.
 //
-// \`study_materials\` has no paper column and 589 rows would have to be tagged by
-// hand — and re-tagged every time a paper is added. Deriving it means the filter
-// cannot disagree with the papers the site actually holds.
+// The past-paper archive is used only for the levels that have no spec_papers at
+// all (the three English qualifications, chemistry-ial AS/A2). Elsewhere its paper
+// numbers are ignored: the archive files a paper under whatever the board's page
+// said, which for some levels is a different paper than the spec assigns the
+// topic to — that is how Programming and Algorithms notes read "Paper 1".
 //
-// Regenerate after importing papers:
+// \`study_materials\` has no paper column and tagging 1,200 rows by hand would
+// drift from the papers the site actually holds.
+//
+// Regenerate after importing papers or specification statements:
 //   node scripts/generate-paper-manifest.cjs
 //
 // Generated: ${new Date().toISOString().slice(0, 10)} · ${levels.length} subject-levels · ${paperCount} papers · ${topicLinks} topic links
@@ -320,10 +258,10 @@ ${entries.join("\n")}
   const built = build(specRows, archiveRows);
   if (built.unmapped.length) console.warn(`unmapped paper labels (kept as-is): ${built.unmapped.join(", ")}`);
   console.log(
-    `spec papers: ${specRows.length} · archive labels used for papers with no statements: ${built.archiveUsed}` +
-      ` (${built.archiveDropped} archive labels overruled by the spec, ${built.ambiguous} ambiguous labels dropped)`,
+    `spec papers: ${specRows.length} · levels answered from the spec · archive-only levels: ${
+      built.fallback.length ? built.fallback.join(", ") : "none"
+    }`,
   );
-  if (built.ambiguousLabels.length) console.warn(`ambiguous paper labels: ${built.ambiguousLabels.join(", ")}`);
 
   const file = serialise(built);
   const check = process.argv.includes("--check");

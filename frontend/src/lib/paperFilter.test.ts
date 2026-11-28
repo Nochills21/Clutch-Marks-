@@ -218,17 +218,31 @@ describe("the generated manifest", () => {
     expect(problems).toEqual([]);
   });
 
-  it("keeps Physics A2 to the papers the specification lists", () => {
-    // A real entry, so the shape cannot silently change. Cambridge A2 Physics is
-    // examined in Paper 4 and Paper 5 only. This level's archive also holds
-    // Edexcel IAL "U6" rows (misfiled papers, not a Cambridge unit); they used
-    // to add a "Unit 6" filter option that no note in this level belongs to.
+  it("lists only the papers the specification splits by topic", () => {
+    // A real entry, so the shape cannot silently change. Cambridge 9702 has two
+    // A2 papers: Paper 4 (Structured) and Paper 5 (Planning, Analysis and
+    // Evaluation). Only Paper 4 has `paper_statements`; Paper 5 examines no
+    // topic, so it cannot be a note filter (a paper option that matches nothing
+    // is worse than no option). The level's archive also holds Edexcel IAL "U6"
+    // rows — misfiled papers, not a Cambridge unit — which used to put a "Unit
+    // 6" option in front of students.
     const physics = PAPER_MANIFEST.find((entry) => entry.subjectSlug === "physics" && entry.level === "A2");
     expect(physics).toBeDefined();
-    const papers = paperOptions(physics);
-    expect(papers).toEqual(["Paper 4", "Paper 5"]);
-    expect(papers).not.toContain("U6");
-    expect(papers).not.toContain("Unit 6");
+    expect(paperOptions(physics)).toEqual(["Paper 4"]);
+    expect(paperOptions(physics)).not.toContain("U6");
+    expect(paperOptions(physics)).not.toContain("Unit 6");
+  });
+
+  it("keeps a level the specification never imported, from the archive", () => {
+    // English qualifications and chemistry-ial have no `spec_papers` rows at all,
+    // so `paper_statements` says nothing about them and the archive is the only
+    // statement of their papers. Their labels must still reach the filter.
+    const english = PAPER_MANIFEST.find(
+      (entry) => entry.subjectSlug === "english-first-language-cambridge" && entry.level === "IGCSE",
+    );
+    expect(english).toBeDefined();
+    expect(paperOptions(english!).length).toBeGreaterThanOrEqual(2);
+    expect(paperOptions(english!).every((paper) => /^Paper \d+$/.test(paper))).toBe(true);
   });
 });
 

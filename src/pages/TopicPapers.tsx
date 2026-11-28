@@ -225,11 +225,15 @@ export default function TopicPapers() {
               .from("past_papers")
               .select(paperColumns)
               .eq("topic_id", topicRow.id)
+              // Quarantined rows name another board's paper; see
+              // `20261128120000_quarantine_misfiled_papers.sql`.
+              .is("quarantined_at", null)
               .order("year", { ascending: false }),
             supabase
               .from("past_papers")
               .select(paperColumns)
               .in("topic_id", levelTopicIds)
+              .is("quarantined_at", null)
               .order("year", { ascending: false }),
           ]);
           if (ownRes.error) throw ownRes.error;

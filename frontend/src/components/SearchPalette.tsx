@@ -176,10 +176,12 @@ export function SearchPalette() {
       // were filed. `order("id")` keeps the pages stable.
       const paperRows: { topic_id: string | null }[] = [];
       for (let from = 0; ; from += 1000) {
-        const { data, error } = await supabase
-          .from("past_papers")
-          .select("topic_id")
-          .order("id")
+        const { data, error } = await             supabase
+              .from("past_papers")
+              .select("topic_id")
+              // A quarantined row must not make its topic look like it has papers.
+              .is("quarantined_at", null)
+              .order("id")
           .range(from, from + 999);
         if (error) throw error;
         paperRows.push(...(data ?? []));

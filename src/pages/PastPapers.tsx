@@ -133,6 +133,9 @@ const archivePapersPage = (from: number) =>
     // granted to a signed-in reader and is what the "Mark scheme" button opens;
     // `has_mark_scheme` stays the table's own yes/no about it.
     .select("id, title, year, session, paper_number, topic_id, subject_slug, level, source_url, has_mark_scheme, mark_scheme_url, drive_file_id, hosted_paper_key, official_paper_url, topics(name, subject_levels(level, subjects(name, slug)))")
+    // Quarantined rows name a paper or board their level does not serve; see
+    // `20261128120000_quarantine_misfiled_papers.sql`.
+    .is("quarantined_at", null)
     .order("year", { ascending: false })
     .order("id")
     .range(from, from + 999);

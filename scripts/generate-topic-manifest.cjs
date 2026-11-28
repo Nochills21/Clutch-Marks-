@@ -43,7 +43,7 @@ from (
          ), '[]'::json) as statements,
          (select count(*)::int from study_materials m where m.topic_id = t.id) as materials,
          (select count(*)::int from lessons l where l.topic_id = t.id) as lessons,
-         (select count(*)::int from past_papers p where p.topic_id = t.id) as papers,
+         (select count(*)::int from past_papers p where p.topic_id = t.id and p.quarantined_at is null) as papers,
          (select count(*)::int from questions q join quizzes z on z.id = q.quiz_id where z.topic_id = t.id) as questions
   from topics t
   join subject_levels sl on sl.id = t.subject_level_id

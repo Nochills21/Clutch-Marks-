@@ -49,6 +49,8 @@ from (
   left join subject_levels sl on sl.id = t.subject_level_id
   left join subjects s on s.id = sl.subject_id
   where coalesce(p.title, '') <> ''
+    -- A quarantined row is hidden from every archive read, so it gets no page.
+    and p.quarantined_at is null
 ) x;
 `;
 
