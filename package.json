@@ -21,7 +21,7 @@
     "build:single": "vite build --config vite.single.config.ts && node scripts/build-single-file.cjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "verify": "npm run check:plans -- --allow-unavailable && npm run check:note-angles -- --allow-unavailable && npm run typecheck && npm run build && npm run test",
+    "verify": "npm run check:plans -- --allow-unavailable && npm run check:note-angles -- --allow-unavailable && npm run check:paper-filing && npm run typecheck && npm run build && npm run test",
     "check:plans": "node scripts/generate-plans-manifest.cjs --check",
     "backup:content": "node scripts/backup-content.cjs",
     "preview": "vite preview",
@@ -38,6 +38,8 @@
     "check:note-angles": "node .freebuff/escape-bare-angles-in-notes.cjs --check",
     "release:manifest": "node scripts/write-release-manifest.cjs",
     "check:paper-availability": "node .freebuff/check-paper-availability.cjs",
+    "check:paper-filing": "node .freebuff/lib/paper-filing.cjs --self-test",
+    "check:note-explanations": "node .freebuff/gate-note-explanations.cjs",
     "check:release-manifest": "node scripts/write-release-manifest.cjs --check"
   },
   "dependencies": {

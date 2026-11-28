@@ -154,7 +154,7 @@ export default function SpecPaper() {
       // statement is the board's own order, so the first point a topic appears
       // under is the rank the topic is read at on this paper.
       const statementIds = (statementRowsRes.data ?? []).map((s) => s.statement_id);
-      let topicRank = new Map<string, number>();
+      const topicRank = new Map<string, number>();
       const topicIds: string[] = [];
       if (statementIds.length) {
         const { data: statements } = await supabase
