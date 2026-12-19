@@ -1,3 +1,6 @@
+-- HELD BACK (2026-12-19): not applied anywhere. The past-papers page lists only
+-- active subject levels, so retiring these rows could hide the UK AQA papers.
+-- Move back into supabase/migrations/ with a new timestamp once that is decided.
 -- Phase 4 / M7: retire the UK AQA subject rows (outside the international scope).
 --
 -- 13 subject_levels rows (board 'aqa', levels GCSE and A_LEVEL) under 7

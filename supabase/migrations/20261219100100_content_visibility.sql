@@ -126,10 +126,14 @@ AS $function$
           where t.id = m.topic_id
             and public.teacher_covers_level(auth.uid(), t.subject_level_id)
        )
+       or exists (
+         select 1 from public.topics t
+          where t.id = m.topic_id
+            and public.free_level_covers(auth.uid(), t.subject_level_id)
+       )
        or public.note_is_free(m.id)
      );
 $function$;
-
 -- lesson_bodies: unchanged except the publication filter
 CREATE OR REPLACE FUNCTION public.lesson_bodies(_ids uuid[])
  RETURNS TABLE(id uuid, content text)
@@ -149,9 +153,13 @@ AS $function$
           where t.id = l.topic_id
             and public.teacher_covers_level(auth.uid(), t.subject_level_id)
        )
+       or exists (
+         select 1 from public.topics t
+          where t.id = l.topic_id
+            and public.free_level_covers(auth.uid(), t.subject_level_id)
+       )
      );
 $function$;
-
 -- note_body_presence: unchanged except the publication filter
 CREATE OR REPLACE FUNCTION public.note_body_presence(_ids uuid[])
  RETURNS TABLE(id uuid, has_body boolean)

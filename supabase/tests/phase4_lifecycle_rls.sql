@@ -147,9 +147,10 @@ insert into _r select 'student cannot read spec_statements table', not exists (s
 insert into _r select 'draft statement absent from public view', not exists (select 1 from spec_statements_public);
 reset role;
 
--- 9. UK AQA levels retired and hidden
+-- 9. UK AQA levels: retirement is held back (supabase/proposed/) until the
+--    past-papers decision, so the rows must be untouched and still visible.
 set local role anon;
-insert into _r select 'UK AQA levels hidden from anon', not exists (select 1 from subject_levels where board='aqa');
+insert into _r select 'UK AQA levels still visible (retirement held back)', exists (select 1 from subject_levels where board='aqa');
 reset role;
 insert into _r select 'UK AQA levels kept (13 rows)', (select count(*) from subject_levels where board='aqa') = 13;
 insert into _r select 'UK AQA past papers untouched (365)', (select count(*) from past_papers where subject_slug like '%-aqa') = 365;
