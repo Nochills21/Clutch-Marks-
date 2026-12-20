@@ -4,7 +4,7 @@ import { BookOpen, LayoutDashboard, FileText, Brain, BarChart3,
   Megaphone, LogOut, Users, FileCheck,
   Layers, Library, BookMarked, Archive, Sparkles, Database,
   Target, Eye, EyeOff, History, CreditCard, MessageSquareHeart, Trophy, MailX,
-  ShieldCheck, Wand2, ShieldAlert, ListChecks, Gauge, PenLine, CalendarDays, LogIn, Scale, Terminal,
+  ShieldCheck, Wand2, ShieldAlert, ListChecks, ClipboardCheck, Gauge, PenLine, CalendarDays, LogIn, Scale, Terminal,
   Settings as SettingsIcon, Instagram, Smartphone, ArrowRight,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
@@ -97,6 +97,9 @@ export const adminLinks = [
   // Coverage: the boards' own subtopic lists against our topics, so "the whole
   // specification is covered" is a number an admin can read, per spec.
   { title: "Syllabus Coverage", url: "/admin/syllabus-coverage", icon: ListChecks },
+  // Publication lifecycle: nothing reaches students until it is approved and
+  // published here.
+  { title: "Content Review", url: "/admin/review", icon: ClipboardCheck },
   // AI marking quota: papers marked today and Gemini refusals, from the audit log.
   { title: "AI Quota", url: "/admin/ai-quota", icon: Gauge },
   // Phase 3.2: marks a student awarded themselves, for an admin to confirm or

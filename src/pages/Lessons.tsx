@@ -25,6 +25,7 @@ import { SubjectGate } from "@/components/SubjectGate";
 import { FeedbackNudge } from "@/components/FeedbackNudge";
 import { SubjectPicker } from "@/components/SubjectPicker";
 import type { Tables } from "@/integrations/supabase/types";
+import type { LifecycleColumns } from "@/lib/contentLifecycle";
 
 // What the index needs to draw a row: everything but the body. `content` is the
 // bulk of the table and the list never renders it, so it is fetched only for the
@@ -39,7 +40,7 @@ export default function Lessons() {
   const [topics, setTopics] = useState<Tables<"topics">[]>([]);
   const [lessons, setLessons] = useState<LessonRow[]>([]);
   const [progress, setProgress] = useState<Record<string, boolean>>({});
-  const [selectedLesson, setSelectedLesson] = useState<Tables<"lessons"> | null>(null);
+  const [selectedLesson, setSelectedLesson] = useState<Omit<Tables<"lessons">, LifecycleColumns> | null>(null);
   // The row whose body is being fetched, so a click is acknowledged while it
   // travels. Without it a slow request looked like a dead button.
   const [openingId, setOpeningId] = useState<string | null>(null);
@@ -55,7 +56,7 @@ export default function Lessons() {
   // Save the open lesson as branded revision paper. The export loads the brand
   // tile and stamps the account watermark, so it is async and can fail (offline,
   // a blocked canvas) — awaited in a try/catch rather than fired into the void.
-  const saveLessonPdf = async (lesson: Tables<"lessons">) => {
+  const saveLessonPdf = async (lesson: Omit<Tables<"lessons">, LifecycleColumns>) => {
     try {
       const { exportLessonToPdf } = await import("@/lib/pdfExport");
       await exportLessonToPdf(lesson, { owner: user?.email ?? user?.id ?? null });

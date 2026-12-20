@@ -37,6 +37,7 @@ import { SubjectGate } from "@/components/SubjectGate";
 import { QuizFinder } from "@/components/QuizFinder";
 import { gradeBand } from "@/lib/gradeBand";
 import { formatSeconds, pacingSummary, toTimingRows, type PacingSummary, type QuestionTiming } from "@/lib/pacing";
+import type { LifecycleColumns } from "@/lib/contentLifecycle";
 
 function LocalLabel({ children, className }: { children: React.ReactNode; className?: string }) {
   return <label className={`text-sm font-medium ${className ?? ""}`}>{children}</label>;
@@ -78,7 +79,7 @@ type ReviewRow = {
 // The list read no longer includes the paper's file paths (they are not granted
 // to an anonymous caller, `20261103130000`); they arrive per quiz from
 // `quiz_files()` when a signed-in student opens one.
-type QuizRow = Omit<Tables<"quizzes">, "exam_file_url"> & {
+type QuizRow = Omit<Tables<"quizzes">, "exam_file_url" | LifecycleColumns> & {
   exam_file_url?: string | null;
   topics: Tables<"topics"> | null;
 };

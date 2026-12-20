@@ -23,12 +23,13 @@ import { getSafeUploadExtension, validateUploadFile } from "@/lib/fileValidation
 import { FileVersionHistory } from "@/components/FileVersionHistory";
 import { fetchNoteBodies } from "@/lib/contentBodies";
 import type { Tables } from "@/integrations/supabase/types";
+import type { LifecycleAuditColumns } from "@/lib/contentLifecycle";
 
 const UNASSIGNED = "unassigned";
 
 // No `content`: the body is not a readable column (`20261103130000`) and is
 // fetched for the one row whose editor is opening.
-type MaterialRow = Omit<Tables<"study_materials">, "content"> & { topics: { name: string } | null };
+type MaterialRow = Omit<Tables<"study_materials">, "content" | LifecycleAuditColumns> & { topics: { name: string } | null };
 
 interface TopicOption {
   id: string;
@@ -61,7 +62,7 @@ export default function AdminMaterials() {
     const [materialsRes, topicsRes] = await Promise.all([
       supabase
         .from("study_materials")
-        .select("id, title, material_type, topic_id, paper_id, file_url, preview_url, page_count, source_range, created_at, updated_at, topics(name)")
+        .select("id, title, material_type, topic_id, paper_id, file_url, preview_url, page_count, source_range, created_at, updated_at, status, topics(name)")
         .order("created_at", { ascending: false }),
       supabase.from("topics").select("id, name, subject_level_id").order("name"),
     ]);
