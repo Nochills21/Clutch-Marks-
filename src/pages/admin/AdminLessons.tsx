@@ -15,12 +15,13 @@ import { QueryError } from "@/components/QueryError";
 import { contentGuardMessage, contentSaveError } from "@/lib/contentGuards";
 import { fetchLessonBodies } from "@/lib/contentBodies";
 import type { Tables } from "@/integrations/supabase/types";
+import type { LifecycleAuditColumns } from "@/lib/contentLifecycle";
 
 /**
  * A lesson row with its topic embed. No `content`: the body is no longer a
  * readable column (`20261103130000`) and is fetched per row when the editor opens.
  */
-type LessonRow = Omit<Tables<"lessons">, "content"> & { topics: { name: string } | null };
+type LessonRow = Omit<Tables<"lessons">, "content" | LifecycleAuditColumns> & { topics: { name: string } | null };
 
 /** PostgREST's "no rows for .single()" code — an expected result here, not a failure. */
 const NO_ROWS = "PGRST116";
@@ -58,7 +59,7 @@ export default function AdminLessons() {
     clear();
     const { data, error } = await supabase
       .from("lessons")
-      .select("id, title, topic_id, video_url, zoom_url, sort_order, created_at, updated_at, topics(name)")
+      .select("id, title, topic_id, video_url, zoom_url, sort_order, created_at, updated_at, status, topics(name)")
       .order("sort_order");
     // Ignoring this showed an empty console to an admin whose request failed.
     if (error) {

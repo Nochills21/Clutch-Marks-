@@ -130,6 +130,7 @@ const AdminContentIntegrity = lazy(() => import("./pages/admin/AdminContentInteg
 // Coverage of the boards' own specifications: the claim "every statement is
 // covered, and here is where" has to be checkable by an admin, not asserted.
 const AdminSyllabusCoverage = lazy(() => import("./pages/admin/AdminSyllabusCoverage"));
+const AdminReview = lazy(() => import("./pages/admin/AdminReview"));
 const AdminAiQuota = lazy(() => import("./pages/admin/AdminAiQuota"));
 // Phase 3.2: marks a student awarded themselves against the marker's checklist.
 const AdminMarkDisputes = lazy(() => import("./pages/admin/AdminMarkDisputes"));
@@ -360,6 +361,7 @@ const App = () => (
                       <Route path="/admin/content-integrity" element={<AdminContentIntegrity />} />
                       <Route path="/admin/security" element={<AdminSecurity />} />
                       <Route path="/admin/syllabus-coverage" element={<AdminSyllabusCoverage />} />
+                      <Route path="/admin/review" element={<AdminReview />} />
                       <Route path="/admin/ai-quota" element={<AdminAiQuota />} />
                       <Route path="/admin/mark-disputes" element={<AdminMarkDisputes />} />
                     </Route>

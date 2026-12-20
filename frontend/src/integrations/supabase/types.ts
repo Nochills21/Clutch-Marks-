@@ -448,6 +448,14 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["content_status"]
+          submitted_at: string | null
+          submitted_by: string | null
           title: string
           topic_id: string | null
           updated_at: string
@@ -456,6 +464,14 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           title: string
           topic_id?: string | null
           updated_at?: string
@@ -464,6 +480,14 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           title?: string
           topic_id?: string | null
           updated_at?: string
@@ -641,7 +665,15 @@ export type Database = {
           content: string | null
           created_at: string
           id: string
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           sort_order: number
+          status: Database["public"]["Enums"]["content_status"]
+          submitted_at: string | null
+          submitted_by: string | null
           title: string
           topic_id: string
           updated_at: string
@@ -652,7 +684,15 @@ export type Database = {
           content?: string | null
           created_at?: string
           id?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           title: string
           topic_id: string
           updated_at?: string
@@ -663,7 +703,15 @@ export type Database = {
           content?: string | null
           created_at?: string
           id?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           title?: string
           topic_id?: string
           updated_at?: string
@@ -685,8 +733,16 @@ export type Database = {
           code: string
           created_at: string
           id: string
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           sort_order: number
           statement: string
+          status: Database["public"]["Enums"]["content_status"]
+          submitted_at: string | null
+          submitted_by: string | null
           teach: string | null
           topic_id: string
           updated_at: string
@@ -695,8 +751,16 @@ export type Database = {
           code: string
           created_at?: string
           id?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
           statement: string
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           teach?: string | null
           topic_id: string
           updated_at?: string
@@ -705,8 +769,16 @@ export type Database = {
           code?: string
           created_at?: string
           id?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
           statement?: string
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           teach?: string | null
           topic_id?: string
           updated_at?: string
@@ -1516,6 +1588,14 @@ export type Database = {
           id: string
           is_ai_generated: boolean
           is_published: boolean
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["content_status"]
+          submitted_at: string | null
+          submitted_by: string | null
           time_limit_minutes: number | null
           title: string
           topic_id: string | null
@@ -1529,6 +1609,14 @@ export type Database = {
           id?: string
           is_ai_generated?: boolean
           is_published?: boolean
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           time_limit_minutes?: number | null
           title: string
           topic_id?: string | null
@@ -1542,6 +1630,14 @@ export type Database = {
           id?: string
           is_ai_generated?: boolean
           is_published?: boolean
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           time_limit_minutes?: number | null
           title?: string
           topic_id?: string | null
@@ -1618,16 +1714,24 @@ export type Database = {
       }
       study_materials: {
         Row: {
+          /** Set on a note written for one paper; null on the 406 topic notes. */
           content: string | null
           created_at: string
           file_url: string | null
           id: string
           material_type: string
-          preview_url: string | null
           page_count: number | null
-          /** Set on a note written for one paper; null on the 406 topic notes. */
           paper_id: string | null
+          preview_url: string | null
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           source_range: string | null
+          status: Database["public"]["Enums"]["content_status"]
+          submitted_at: string | null
+          submitted_by: string | null
           title: string
           topic_id: string | null
           updated_at: string
@@ -1638,10 +1742,18 @@ export type Database = {
           file_url?: string | null
           id?: string
           material_type?: string
-          preview_url?: string | null
           page_count?: number | null
           paper_id?: string | null
+          preview_url?: string | null
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           source_range?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           title: string
           topic_id?: string | null
           updated_at?: string
@@ -1652,10 +1764,18 @@ export type Database = {
           file_url?: string | null
           id?: string
           material_type?: string
-          preview_url?: string | null
           page_count?: number | null
           paper_id?: string | null
+          preview_url?: string | null
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           source_range?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
+          submitted_at?: string | null
+          submitted_by?: string | null
           title?: string
           topic_id?: string | null
           updated_at?: string
@@ -1886,10 +2006,19 @@ export type Database = {
           created_at: string
           id: string
           level: string
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           sort_order: number
           source_url: string | null
           spec_code: string
+          spec_statement_id: string | null
+          status: Database["public"]["Enums"]["content_status"]
           subject_level_id: string | null
+          submitted_at: string | null
+          submitted_by: string | null
           syllabus_years: string | null
           tier: string
           title: string
@@ -1903,10 +2032,19 @@ export type Database = {
           created_at?: string
           id?: string
           level: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
           source_url?: string | null
           spec_code: string
+          spec_statement_id?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
           subject_level_id?: string | null
+          submitted_at?: string | null
+          submitted_by?: string | null
           syllabus_years?: string | null
           tier?: string
           title?: string
@@ -1920,10 +2058,19 @@ export type Database = {
           created_at?: string
           id?: string
           level?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sort_order?: number
           source_url?: string | null
           spec_code?: string
+          spec_statement_id?: string | null
+          status?: Database["public"]["Enums"]["content_status"]
           subject_level_id?: string | null
+          submitted_at?: string | null
+          submitted_by?: string | null
           syllabus_years?: string | null
           tier?: string
           title?: string
@@ -1947,15 +2094,212 @@ export type Database = {
           },
         ]
       }
+      content_versions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          entity_id: string
+          entity_type: string
+          id: string
+          note: string | null
+          reviewed_by: string | null
+          snapshot: Json
+          status: Database["public"]["Enums"]["content_status"]
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          entity_id: string
+          entity_type: string
+          id?: string
+          note?: string | null
+          reviewed_by?: string | null
+          snapshot: Json
+          status: Database["public"]["Enums"]["content_status"]
+          version: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          entity_id?: string
+          entity_type?: string
+          id?: string
+          note?: string | null
+          reviewed_by?: string | null
+          snapshot?: Json
+          status?: Database["public"]["Enums"]["content_status"]
+          version?: number
+        }
+        Relationships: []
+      }
+      spec_sources: {
+        Row: {
+          board: string
+          content_pages: string | null
+          created_at: string
+          exam_years: string | null
+          id: string
+          inventory_key: string
+          is_current: boolean
+          notes: string | null
+          qualification_title: string
+          retrieved_at: string
+          sha256: string
+          source_url: string
+          spec_code: string
+          subject: string
+          superseded_by: string | null
+          version_label: string
+        }
+        Insert: {
+          board: string
+          content_pages?: string | null
+          created_at?: string
+          exam_years?: string | null
+          id?: string
+          inventory_key: string
+          is_current?: boolean
+          notes?: string | null
+          qualification_title: string
+          retrieved_at: string
+          sha256: string
+          source_url: string
+          spec_code: string
+          subject: string
+          superseded_by?: string | null
+          version_label: string
+        }
+        Update: {
+          board?: string
+          content_pages?: string | null
+          created_at?: string
+          exam_years?: string | null
+          id?: string
+          inventory_key?: string
+          is_current?: boolean
+          notes?: string | null
+          qualification_title?: string
+          retrieved_at?: string
+          sha256?: string
+          source_url?: string
+          spec_code?: string
+          subject?: string
+          superseded_by?: string | null
+          version_label?: string
+        }
+        Relationships: []
+      }
+      spec_statements: {
+        Row: {
+          created_at: string
+          display_text: string | null
+          display_text_kind: string
+          flags: string | null
+          guidance_internal: string | null
+          id: string
+          level: Database["public"]["Enums"]["subject_level"] | null
+          official_ref: string | null
+          pdf_page: number | null
+          published_at: string | null
+          published_by: string | null
+          record_key: string
+          ref_is_official: boolean
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          sort_order: number
+          spec_source_id: string
+          status: Database["public"]["Enums"]["content_status"]
+          sub_heading: string | null
+          submitted_at: string | null
+          submitted_by: string | null
+          subtopic: string | null
+          tier_or_route: string | null
+          topic: string | null
+          unit_type: string
+          updated_at: string
+          wording_internal: string
+        }
+        Insert: {
+          created_at?: string
+          display_text?: string | null
+          display_text_kind?: string
+          flags?: string | null
+          guidance_internal?: string | null
+          id?: string
+          level?: Database["public"]["Enums"]["subject_level"] | null
+          official_ref?: string | null
+          pdf_page?: number | null
+          published_at?: string | null
+          published_by?: string | null
+          record_key: string
+          ref_is_official?: boolean
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          sort_order: number
+          spec_source_id: string
+          status?: Database["public"]["Enums"]["content_status"]
+          sub_heading?: string | null
+          submitted_at?: string | null
+          submitted_by?: string | null
+          subtopic?: string | null
+          tier_or_route?: string | null
+          topic?: string | null
+          unit_type?: string
+          updated_at?: string
+          wording_internal: string
+        }
+        Update: {
+          created_at?: string
+          display_text?: string | null
+          display_text_kind?: string
+          flags?: string | null
+          guidance_internal?: string | null
+          id?: string
+          level?: Database["public"]["Enums"]["subject_level"] | null
+          official_ref?: string | null
+          pdf_page?: number | null
+          published_at?: string | null
+          published_by?: string | null
+          record_key?: string
+          ref_is_official?: boolean
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          sort_order?: number
+          spec_source_id?: string
+          status?: Database["public"]["Enums"]["content_status"]
+          sub_heading?: string | null
+          submitted_at?: string | null
+          submitted_by?: string | null
+          subtopic?: string | null
+          tier_or_route?: string | null
+          topic?: string | null
+          unit_type?: string
+          updated_at?: string
+          wording_internal?: string
+        }
+        Relationships: []
+      }
       topics: {
         Row: {
           created_at: string
           description: string | null
           id: string
           name: string
+          published_at: string | null
+          published_by: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           slug: string | null
           sort_order: number
+          status: Database["public"]["Enums"]["content_status"]
           subject_level_id: string | null
+          submitted_at: string | null
+          submitted_by: string | null
           updated_at: string
         }
         Insert: {
@@ -1963,9 +2307,17 @@ export type Database = {
           description?: string | null
           id?: string
           name: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           slug?: string | null
           sort_order?: number
+          status?: Database["public"]["Enums"]["content_status"]
           subject_level_id?: string | null
+          submitted_at?: string | null
+          submitted_by?: string | null
           updated_at?: string
         }
         Update: {
@@ -1973,9 +2325,17 @@ export type Database = {
           description?: string | null
           id?: string
           name?: string
+          published_at?: string | null
+          published_by?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           slug?: string | null
           sort_order?: number
+          status?: Database["public"]["Enums"]["content_status"]
           subject_level_id?: string | null
+          submitted_at?: string | null
+          submitted_by?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -2226,6 +2586,14 @@ export type Database = {
       resolve_paper_link: { Args: { p_check_id: string }; Returns: Json }
       // Admin-only content health: damaged rows recomputed live from the tables
       // (supabase/migrations/20261008150000_content_integrity_report.sql).
+      set_content_status: {
+        Args: { _entity: string; _id: string; _to: Database["public"]["Enums"]["content_status"]; _note?: string | null }
+        Returns: Database["public"]["Enums"]["content_status"]
+      }
+      restore_content_version: {
+        Args: { _version_id: string }
+        Returns: string
+      }
       content_integrity_findings: {
         Args: Record<string, never>
         Returns: {
@@ -2652,7 +3020,20 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "student" | "parent" | "teacher"
+      app_role:
+        | "admin"
+        | "student"
+        | "parent"
+        | "teacher"
+        | "content_editor"
+        | "content_reviewer"
+      content_status:
+        | "draft"
+        | "under_review"
+        | "approved"
+        | "published"
+        | "unpublished"
+        | "archived"
       subject_level: "OL" | "AS" | "A2" | "IGCSE" | "GCSE" | "A_LEVEL"
     }
     CompositeTypes: {
@@ -2781,7 +3162,8 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "student", "parent", "teacher"],
+      app_role: ["admin", "student", "parent", "teacher", "content_editor", "content_reviewer"],
+      content_status: ["draft", "under_review", "approved", "published", "unpublished", "archived"],
       subject_level: ["OL", "AS", "A2", "IGCSE"],
     },
   },
