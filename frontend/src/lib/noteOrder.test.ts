@@ -82,3 +82,18 @@ describe("orderTopicNotes", () => {
     expect(orderTopicNotes(rows, rank).map((r) => r.title)).toEqual(["Intro", "Nowhere", "Orphan"]);
   });
 });
+
+describe("subtopic notes", () => {
+  it("splits a leading syllabus reference from the title", async () => {
+    const { splitSpecRef } = await import("./noteOrder");
+    expect(splitSpecRef("1.2 SI units (9702, rebuilt)")).toEqual({ ref: "1.2", rest: "SI units (9702, rebuilt)" });
+    expect(splitSpecRef("Quadratics")).toBeNull();
+    expect(splitSpecRef("2024 paper")).toBeNull();
+  });
+
+  it("orders subtopic notes by reference, with 1.10 after 1.9", async () => {
+    const { orderNotesForReading } = await import("./noteOrder");
+    const titles = ["1.10 Ten", "1.2 Two", "1.9 Nine", "1.1 One"].map((title) => ({ title, material_type: "notes" }));
+    expect(orderNotesForReading(titles).map((n) => n.title)).toEqual(["1.1 One", "1.2 Two", "1.9 Nine", "1.10 Ten"]);
+  });
+});
