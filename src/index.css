@@ -687,6 +687,24 @@
    17px / 1.78; only ≤430px gets the larger body.
    ========================================================================== */
 @media (max-width: 430px) {
+  /* Equation cards wrap on a phone instead of scrolling sideways: measured at
+     390 px, a "magnification = image size / actual size" card hid half of
+     each line behind a horizontal scroll. A wrapped line keeps the whole
+     equation visible; the continuation is indented so it reads as one line. */
+  .cm-notes .cm-eq pre {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.86rem;
+  }
+
+  .cm-notes .cm-eq pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .cm-notes aside.cm-box {
+    padding: 0.8rem 0.9rem;
+  }
+
   .cm-notes {
     font-size: 1.125rem; /* 18px: the single biggest readability lever */
     line-height: 1.72;
@@ -1096,6 +1114,364 @@
   .cm-notes td {
     padding: 0.5rem 0.75rem;
     border-top: 1px solid hsl(var(--border));
+  }
+
+  /* ---------- designed note vocabulary (2026-12-20) ----------
+     Rebuilt notes are written with a small set of semantic blocks so a long
+     note reads as an organised page rather than a wall of text. All of them
+     are plain HTML that DOMPurify keeps (aside, div, details, data-*), so a
+     note that uses none of them renders exactly as before.
+       h3 .cm-ref          spec reference chip in a section heading
+       h4 / h5             idea and sub-idea headings inside a section
+       p.cm-lead           the opening paragraph of a note
+       aside.cm-box        callout; data-kind = definition | key | example |
+                           mistake | exam | tip | spec, optional
+                           p.cm-box-title as its first child
+       div.cm-eq           equation card; data-name labels it, a pre inside
+                           holds the equation lines
+       ol.cm-steps         numbered method steps
+       ul.cm-checklist     syllabus checklist with ticks
+       details.cm-qa       exam question with a tap-to-reveal answer
+       strong[data-def]    keyword with an authored hover definition */
+  .cm-notes h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 2.25em;
+    padding-top: 0.25rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .cm-notes .cm-ref {
+    display: inline-block;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--gold) / 0.35);
+    background: hsl(var(--gold) / 0.1);
+    padding: 0.05rem 0.55rem;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: hsl(var(--gold-deep));
+    white-space: nowrap;
+  }
+
+  .dark .cm-notes .cm-ref {
+    color: hsl(var(--gold));
+  }
+
+  .cm-notes h4 {
+    position: relative;
+    margin: 1.6em 0 0.4em;
+    padding-left: 1.1rem;
+    font-size: 1.02rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .cm-notes h4::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.45em;
+    width: 0.5rem;
+    height: 0.5rem;
+    transform: rotate(45deg);
+    border-radius: 1px;
+    background: hsl(var(--gold));
+  }
+
+  .cm-notes h5 {
+    margin: 1.2em 0 0.3em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .cm-notes p.cm-lead {
+    font-size: 1.08em;
+    line-height: 1.7;
+    color: hsl(var(--foreground));
+  }
+
+  /* Keywords read as highlighted text, not as links: a soft marker stroke
+     under the term, and the dotted underline that says "hover me". */
+  .cm-notes strong.cm-keyword {
+    border-radius: 0.2rem;
+    background: linear-gradient(transparent 58%, hsl(var(--gold) / 0.22) 58%);
+    padding: 0 0.08em;
+  }
+
+  .cm-notes strong.cm-keyword:hover,
+  .cm-notes strong.cm-keyword[aria-expanded="true"] {
+    background: hsl(var(--gold) / 0.2);
+  }
+
+  /* Callouts. One accent hue per meaning, kept muted so the page stays calm. */
+  .cm-notes aside.cm-box {
+    --box-hue: 40 92% 38%;
+    position: relative;
+    margin: 1.4em 0;
+    border: 1px solid hsl(var(--box-hue) / 0.28);
+    border-left: 4px solid hsl(var(--box-hue));
+    border-radius: 0.75rem;
+    background: hsl(var(--box-hue) / 0.06);
+    padding: 0.9rem 1.1rem 0.95rem;
+  }
+
+  .cm-notes aside.cm-box[data-kind="key"] { --box-hue: 221 70% 50%; }
+  .cm-notes aside.cm-box[data-kind="example"] { --box-hue: 158 60% 34%; }
+  .cm-notes aside.cm-box[data-kind="mistake"] { --box-hue: 0 68% 48%; }
+  .cm-notes aside.cm-box[data-kind="exam"] { --box-hue: 268 55% 52%; }
+  .cm-notes aside.cm-box[data-kind="tip"] { --box-hue: 192 70% 38%; }
+  .cm-notes aside.cm-box[data-kind="spec"] { --box-hue: 240 6% 45%; }
+
+  .cm-notes aside.cm-box::before {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: hsl(var(--box-hue));
+    content: "Definition";
+  }
+
+  .cm-notes aside.cm-box[data-kind="key"]::before { content: "Key idea"; }
+  .cm-notes aside.cm-box[data-kind="example"]::before { content: "Worked example"; }
+  .cm-notes aside.cm-box[data-kind="mistake"]::before { content: "Common mistake"; }
+  .cm-notes aside.cm-box[data-kind="exam"]::before { content: "Exam technique"; }
+  .cm-notes aside.cm-box[data-kind="tip"]::before { content: "Tip"; }
+  .cm-notes aside.cm-box[data-kind="spec"]::before { content: "What the syllabus asks"; }
+
+  .cm-notes aside.cm-box > :first-child { margin-top: 0; }
+  .cm-notes aside.cm-box > :last-child { margin-bottom: 0; }
+
+  .cm-notes aside.cm-box .cm-box-title {
+    margin: 0 0 0.35rem;
+    font-weight: 650;
+    color: hsl(var(--foreground));
+  }
+
+  .cm-notes aside.cm-box pre {
+    background: hsl(var(--card));
+  }
+
+  /* Equations get a card of their own: a label, a larger monospaced line, and
+     the units legend underneath in the same block. */
+  .cm-notes .cm-eq {
+    margin: 1.3em 0;
+    overflow: hidden;
+    border: 1px solid hsl(var(--gold) / 0.35);
+    border-radius: 0.75rem;
+    background: hsl(var(--card));
+    box-shadow: 0 1px 0 hsl(var(--gold) / 0.12), 0 6px 18px -12px hsl(var(--gold) / 0.45);
+  }
+
+  .cm-notes .cm-eq[data-name]::before {
+    display: block;
+    border-bottom: 1px solid hsl(var(--gold) / 0.25);
+    background: hsl(var(--gold) / 0.1);
+    padding: 0.4rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: hsl(var(--gold-deep));
+    content: attr(data-name);
+  }
+
+  .dark .cm-notes .cm-eq[data-name]::before {
+    color: hsl(var(--gold));
+  }
+
+  .cm-notes .cm-eq pre {
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.95rem 1.1rem;
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.75;
+    color: hsl(var(--foreground));
+  }
+
+  /* The symbol key under an equation: proportional type, so it wraps like
+     prose on a phone while the equation lines above keep their alignment. */
+  .cm-notes .cm-eq ul.cm-eq-legend {
+    margin: 0;
+    border-top: 1px dashed hsl(var(--gold) / 0.3);
+    padding: 0.6rem 1.1rem 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .cm-notes .cm-eq ul.cm-eq-legend > li {
+    margin: 0.15em 0;
+    padding-left: 0;
+  }
+
+  .cm-notes .cm-eq ul.cm-eq-legend > li::before {
+    display: none;
+  }
+
+  .cm-notes .cm-eq ul.cm-eq-legend code {
+    background: hsl(var(--gold) / 0.12);
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+
+  /* Numbered method steps. */
+  .cm-notes ol.cm-steps {
+    counter-reset: cm-step;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .cm-notes ol.cm-steps > li {
+    counter-increment: cm-step;
+    position: relative;
+    margin: 0.6em 0;
+    padding-left: 2.4rem;
+  }
+
+  .cm-notes ol.cm-steps > li::before {
+    content: counter(cm-step);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 9999px;
+    background: hsl(var(--gold) / 0.14);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: hsl(var(--gold-deep));
+  }
+
+  .dark .cm-notes ol.cm-steps > li::before {
+    color: hsl(var(--gold));
+  }
+
+  /* Syllabus checklist: ticks instead of dots. */
+  .cm-notes ul.cm-checklist > li {
+    padding-left: 0.6rem;
+  }
+
+  .cm-notes ul.cm-checklist > li::before {
+    content: "✓";
+    left: -1.05rem;
+    top: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    font-weight: 700;
+    color: hsl(158 60% 38%);
+  }
+
+  /* Exam questions: the answer stays hidden until the student has tried. */
+  .cm-notes details.cm-qa {
+    margin: 0.75em 0;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    background: hsl(var(--card));
+    padding: 0.75rem 1rem;
+  }
+
+  .cm-notes details.cm-qa > summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 500;
+  }
+
+  .cm-notes details.cm-qa > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cm-notes details.cm-qa > summary::after {
+    content: "Show answer";
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: hsl(var(--gold-deep));
+  }
+
+  .cm-notes details.cm-qa[open] > summary::after {
+    content: "Hide answer";
+  }
+
+  .cm-notes details.cm-qa > :not(summary) {
+    margin-top: 0.6rem;
+    border-top: 1px dashed hsl(var(--border));
+    padding-top: 0.6rem;
+  }
+
+  /* "In this note" contents card, built by components/NoteContents.tsx. */
+  .cm-note-contents {
+    margin: 0 0 1.75rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.9rem;
+    background: hsl(var(--gold) / 0.04);
+    padding: 0.9rem 1.1rem;
+  }
+
+  .cm-note-contents-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .cm-note-contents ol {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .cm-note-contents ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+  }
+
+  .cm-note-contents a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    border-radius: 0.4rem;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.92rem;
+    color: hsl(var(--foreground));
+    text-decoration: none;
+  }
+
+  .cm-note-contents a:hover,
+  .cm-note-contents a:focus-visible {
+    background: hsl(var(--gold) / 0.1);
+  }
+
+  .cm-note-contents .cm-ref {
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: hsl(var(--gold) / 0.12);
+    padding: 0 0.45rem;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: hsl(var(--gold-deep));
   }
 
   /* ---------- manuscript: the luxury study surface ----------

@@ -119,3 +119,23 @@ describe("noteBodyText", () => {
     expect(noteBodyText(div as unknown as HTMLElement)).toBe("A LAN covers one site.");
   });
 });
+
+describe("authored definitions (data-def)", () => {
+  it("marks a data-def term even when the sentence heuristics would skip it", async () => {
+    const { explicitDefinition, markKeywordTerms } = await import("./keywordGlossary");
+    const root = document.createElement("div");
+    root.innerHTML =
+      '<p>A <strong data-def="The ability to distinguish two close points as separate.">resolution limit of a light microscope</strong> applies.</p>' +
+      "<p>Part <strong>(a)</strong> is a label.</p>";
+    const marked = markKeywordTerms(root, root.textContent ?? "");
+    expect(marked).toHaveLength(1);
+    expect(explicitDefinition(marked[0])).toBe("The ability to distinguish two close points as separate.");
+  });
+
+  it("ignores an empty data-def", async () => {
+    const { explicitDefinition } = await import("./keywordGlossary");
+    const el = document.createElement("strong");
+    el.setAttribute("data-def", "   ");
+    expect(explicitDefinition(el)).toBeNull();
+  });
+});

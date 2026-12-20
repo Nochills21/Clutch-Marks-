@@ -15,12 +15,14 @@
 //               from `markKeywordTerms`.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { definitionFor, headingFor, markKeywordTerms, noteBodyText } from "@/lib/keywordGlossary";
+import { definitionFor, explicitDefinition, headingFor, markKeywordTerms, noteBodyText } from "@/lib/keywordGlossary";
 
 interface Card {
   term: string;
   definition: string;
   heading: string | null;
+  /** True when the note's author wrote this definition for the term. */
+  authored: boolean;
   /** Viewport rectangle of the term, captured when the card opens. */
   rect: DOMRect;
 }
@@ -88,7 +90,8 @@ export function KeywordExplainer({
   const open = useCallback(
     (element: HTMLElement, bodyText: string, pin: boolean) => {
       const term = element.dataset.keyword ?? element.textContent?.trim() ?? "";
-      const found = definitionFor(term, bodyText);
+      const authored = explicitDefinition(element);
+      const found = authored ? { definition: authored } : definitionFor(term, bodyText);
       if (!found) return;
       cancelClose();
       if (activeTerm.current && activeTerm.current !== element) {
@@ -100,6 +103,7 @@ export function KeywordExplainer({
         term,
         definition: found.definition,
         heading: headingFor(element, element.ownerDocument),
+        authored: Boolean(authored),
         rect: element.getBoundingClientRect(),
       });
       setPinned(pin);
@@ -201,14 +205,16 @@ export function KeywordExplainer({
       className="fixed z-[70] rounded-lg border border-border bg-card p-3 text-left shadow-lg"
       style={{ left, top, width }}
     >
-      <p className="text-sm font-semibold text-foreground">{card.term}</p>
+      <p className="text-sm font-semibold text-[hsl(var(--gold-deep))] dark:text-[hsl(var(--gold))]">{card.term}</p>
       {card.heading ? (
         <p className="mt-0.5 text-[11px] uppercase tracking-wide text-muted-foreground">{card.heading}</p>
       ) : null}
-      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{card.definition}</p>
-      <p className="mt-2 text-[11px] text-muted-foreground/80">
-        From this note — the full section is the explanation.
-      </p>
+      <p className={`mt-1.5 text-sm leading-relaxed ${card.authored ? "text-foreground" : "text-muted-foreground"}`}>{card.definition}</p>
+      {card.authored ? null : (
+        <p className="mt-2 text-[11px] text-muted-foreground/80">
+          From this note — the full section is the explanation.
+        </p>
+      )}
     </div>,
     document.body,
   );
