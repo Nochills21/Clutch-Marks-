@@ -17,6 +17,7 @@ import { NoteProgressBar } from "@/components/NoteProgressBar";
 import { WatermarkOverlay } from "@/components/WatermarkOverlay";
 import { ManuscriptHead, ManuscriptSection } from "@/components/StudyManuscript";
 import { KeywordExplainer } from "@/components/KeywordExplainer";
+import { NoteContents } from "@/components/NoteContents";
 import { buildCramSheet, describeCramSheet } from "@/lib/cramSheet";
 import { StudyLoadError } from "@/components/StudyLoadError";
 import { useLoadFailure } from "@/hooks/useLoadFailure";
@@ -672,6 +673,8 @@ export default function NoteView() {
         </>
       ) : (
         <ManuscriptSection eyebrow="Notes">
+          {/* Built from the body's own section headings after it renders. */}
+          <NoteContents selector="[data-note-body]" contentKey={html} />
           <div
             ref={attachStacking}
             className="cm-notes"

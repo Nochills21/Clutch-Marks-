@@ -44,6 +44,8 @@ export function isKeywordText(text: string): boolean {
   // A bolded number, formula or sentence fragment is emphasis, not a term.
   if (!/[a-z]/i.test(clean)) return false;
   if (/[.!?]$/.test(clean)) return false;
+  // A part label such as "(a)" or "(iii)" numbers a question; it is not a term.
+  if (/^\(?[a-z0-9]{1,4}\)$/i.test(clean)) return false;
   return true;
 }
 
@@ -214,6 +216,32 @@ export function definitionFor(term: string, body: string): KeywordDefinition | n
   return { definition: trimToSentence(clauseAround(mentioning[0], clean)) };
 }
 
+/** Longest explicit definition shown on the card. */
+export const EXPLICIT_DEFINITION_MAX_CHARS = 400;
+
+/**
+ * The author's own definition for a term, written into the note as
+ * `<strong data-def="…">term</strong>`.
+ *
+ * Rebuilt notes define their key terms explicitly, so the card can say exactly
+ * what the term means instead of quoting whichever sentence mentions it first.
+ * Older notes have no `data-def` and keep the sentence heuristics above.
+ */
+export function explicitDefinition(element: Element): string | null {
+  const raw = element.getAttribute("data-def");
+  if (!raw) return null;
+  const clean = raw.replace(/\s+/g, " ").trim();
+  if (!clean) return null;
+  return trimTo(clean, EXPLICIT_DEFINITION_MAX_CHARS);
+}
+
+function trimTo(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${lastSpace > 80 ? cut.slice(0, lastSpace) : cut}…`;
+}
+
 /**
  * The heading a keyword sits under, for the popover's context line.
  *
@@ -247,8 +275,12 @@ export function markKeywordTerms(root: ParentNode, bodyText: string): Element[] 
   for (const strong of root.querySelectorAll("strong")) {
     if (strong.closest("a, h1, h2, h3, h4, button, [data-no-keyword]")) continue;
     const text = strong.textContent?.replace(/\s+/g, " ").trim() ?? "";
-    if (!isKeywordText(text)) continue;
-    if (!definitionFor(text, bodyText)) continue;
+    // A term the author defined explicitly is always explainable: the
+    // definition is written for it, so the shape heuristics do not apply.
+    if (!explicitDefinition(strong)) {
+      if (!isKeywordText(text)) continue;
+      if (!definitionFor(text, bodyText)) continue;
+    }
     strong.classList.add("cm-keyword");
     strong.setAttribute("tabindex", "0");
     strong.setAttribute("role", "button");

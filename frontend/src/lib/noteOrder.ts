@@ -68,3 +68,14 @@ export function orderTopicNotes<T extends ReadingNote & { topic_id?: string | nu
     return compareReadingOrder(a, b);
   });
 }
+
+/**
+ * A rebuilt note is one syllabus subtopic and its title starts with that
+ * subtopic's reference ("1.2 SI units"). Lists show the reference as a chip
+ * beside the title, so a topic reads as its subtopics in syllabus order.
+ * Returns null for a title that does not start with a dotted reference.
+ */
+export function splitSpecRef(title: string): { ref: string; rest: string } | null {
+  const match = /^(\d+(?:\.\d+)+)\s+(\S.*)$/.exec(title.trim());
+  return match ? { ref: match[1], rest: match[2] } : null;
+}

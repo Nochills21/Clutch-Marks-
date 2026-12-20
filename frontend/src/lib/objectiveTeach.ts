@@ -226,7 +226,7 @@ export const smallMarkdownToHtml = teachToHtml;
  */
 export function materialContentToHtml(content: string): string {
   const text = String(content ?? "");
-  if (/^\s*<(h[1-6]|p|ul|ol|div|table|pre|blockquote|hr|img)\b/i.test(text)) {
+  if (/^\s*<(h[1-6]|p|ul|ol|div|table|pre|blockquote|hr|img|aside|section|figure|details|nav)\b/i.test(text)) {
     return markdownHeadingsInHtml(text);
   }
   return teachToHtml(text);

@@ -38,7 +38,21 @@ import { useTeacherScope } from "@/hooks/useTeacherScope";
 import { SubjectGate } from "@/components/SubjectGate";
 import { NotInYourSubjects, useSubjectUnpicked } from "@/components/NotInYourSubjects";
 import { StudyLoadError } from "@/components/StudyLoadError";
-import { orderNotesForReading } from "@/lib/noteOrder";
+import { orderNotesForReading, splitSpecRef } from "@/lib/noteOrder";
+
+/** A subtopic note's title with its syllabus reference shown as a chip. */
+function NoteTitle({ title }: { title: string }) {
+  const split = splitSpecRef(title);
+  if (!split) return <>{title}</>;
+  return (
+    <>
+      <span className="mr-2 inline-block rounded-full border border-primary/30 bg-primary/10 px-2 py-px align-middle font-mono text-[11px] font-semibold text-primary">
+        {split.ref}
+      </span>
+      {split.rest}
+    </>
+  );
+}
 import type { Tables } from "@/integrations/supabase/types";
 
 export default function TopicNotes() {
@@ -367,7 +381,7 @@ export default function TopicNotes() {
                         <Lock className="h-4 w-4 text-muted-foreground" />
                       </div>
                       <div className="min-w-0 flex-1 px-3">
-                        <p className="font-medium truncate text-muted-foreground">{m.title}</p>
+                        <p className="font-medium truncate text-muted-foreground"><NoteTitle title={m.title} /></p>
                         <p className="text-xs text-muted-foreground mt-0.5 capitalize">
                           {m.material_type} · full plan
                         </p>
@@ -398,7 +412,7 @@ export default function TopicNotes() {
                   sourceRange={m.source_range}
                 />
                 <div className="min-w-0 flex-1 px-3">
-                  <p className="font-medium truncate">{m.title}</p>
+                  <p className="font-medium truncate"><NoteTitle title={m.title} /></p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {topicTitle}
                   </p>

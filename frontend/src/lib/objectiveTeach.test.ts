@@ -125,6 +125,16 @@ describe("materialContentToHtml", () => {
     expect(materialContentToHtml(html)).toBe(html);
   });
 
+  it("treats a note that opens with a callout or contents block as HTML", () => {
+    for (const html of [
+      '<aside class="cm-box" data-kind="spec"><p>Asks</p></aside>\n<h3>One</h3>',
+      "<section><p>x</p></section>",
+      "<details class=\"cm-qa\"><summary>Q</summary><p>A</p></details>",
+    ]) {
+      expect(materialContentToHtml(html)).toBe(html);
+    }
+  });
+
   it("converts markdown rows, so exam-technique notes keep working", () => {
     const html = materialContentToHtml("### Traps\n- Dividing by x loses a root.");
     expect(html).toContain("<h3>Traps</h3>");
